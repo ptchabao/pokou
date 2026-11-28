@@ -1,3 +1,4 @@
+import '../../../core/platform/store_policy.dart';
 import 'dart:async';
 import '../../../core/widgets/keyboard_height.dart';
 import 'dart:io';
@@ -750,10 +751,11 @@ class _GroupConversationScreenState
                 onPressed: () => Navigator.pop(dialogContext, false),
                 child: Text(_l.actionCancel),
               ),
-              FilledButton(
-                onPressed: () => Navigator.pop(dialogContext, true),
-                child: Text(_l.certTitle),
-              ),
+              if (!StorePolicy.hidesPaidFeatures)
+                FilledButton(
+                  onPressed: () => Navigator.pop(dialogContext, true),
+                  child: Text(_l.certTitle),
+                ),
             ],
           ),
         );

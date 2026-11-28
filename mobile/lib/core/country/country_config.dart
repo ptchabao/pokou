@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/presentation/auth_controller.dart';
+import '../platform/store_policy.dart';
 import '../providers.dart';
 
 /// Ce que Pokou ouvre dans le pays de la personne connectée (NAV-01).
@@ -11,7 +12,7 @@ import '../providers.dart';
 class CountryConfig {
   const CountryConfig({
     required this.country,
-    required this.modules,
+    required Set<String> modules,
     this.currency = 'XOF',
     this.vatRate = 0,
     this.deliveryPrice,
@@ -19,7 +20,7 @@ class CountryConfig {
     this.koryPlusFeeHt,
     this.testOnly = false,
     this.discoverVideoUrl,
-  });
+  }) : allModules = modules;
 
   /// Pays ouvert pour les testeurs seulement (la France) : paiements
   /// simulés, officines de démonstration.
@@ -34,7 +35,13 @@ class CountryConfig {
   final int? koryPlusFeeHt;
 
   final String? country;
-  final Set<String> modules;
+
+  /// Tous les modules ouverts dans le pays, selon le serveur.
+  final Set<String> allModules;
+
+  /// Ceux que CETTE application montre : sur iPhone, sans les fonctions
+  /// masquées par la politique App Store (voir StorePolicy).
+  Set<String> get modules => StorePolicy.countryModules(allModules);
   final String currency;
   final double vatRate;
   final int? deliveryPrice;

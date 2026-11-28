@@ -16,6 +16,7 @@ import '../../features/groups/presentation/group_controller.dart';
 import '../../features/groups/presentation/group_conversation_screen.dart';
 import '../../features/honam/presentation/courier_join_screen.dart';
 import '../../features/honam/presentation/honam_order_screen.dart';
+import '../platform/store_policy.dart';
 import '../../features/kory/presentation/kory_controller.dart';
 import '../../features/kory/presentation/kory_pot_screen.dart';
 import '../../features/messaging/presentation/conversation_screen.dart';
@@ -115,6 +116,12 @@ class DeepLinkService {
         rootNavigatorKey.currentState?.push(
           MaterialPageRoute(builder: (_) => KoryPotScreen(potId: potId)),
         );
+        return;
+      }
+      // HONAM n'existe pas dans la version App Store (StorePolicy).
+      if ((invite.kind == DeepLinkInviteKind.honamOrder ||
+              invite.kind == DeepLinkInviteKind.honamCourier) &&
+          StorePolicy.hidesHonam) {
         return;
       }
       if (invite.kind == DeepLinkInviteKind.honamOrder) {

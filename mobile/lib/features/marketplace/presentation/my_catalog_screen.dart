@@ -1,3 +1,4 @@
+import '../../../core/platform/store_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -348,14 +349,20 @@ class _ListingRow extends StatelessWidget {
                   _RowAction(label: l.assimeRenew, filled: true, onTap: onRenew)
                 else
                   _RowAction(label: l.assimeMarkSold, onTap: onMarkSold),
-                if (tab == _Tab.online && boostEnd == null && product.isActive)
+                if (tab == _Tab.online &&
+                    boostEnd == null &&
+                    product.isActive &&
+                    !StorePolicy.hidesPaidFeatures)
                   _RowAction(
                     label: l.assimePromote,
                     onTap: boosting ? null : onBoost,
                   )
                 else
                   _RowAction(label: l.conversationEdit, onTap: onEdit),
-                if (tab == _Tab.online && boostEnd == null && product.isActive)
+                if (tab == _Tab.online &&
+                    boostEnd == null &&
+                    product.isActive &&
+                    !StorePolicy.hidesPaidFeatures)
                   _RowAction(label: l.conversationEdit, onTap: onEdit),
               ],
             ),

@@ -1,3 +1,4 @@
+import '../../../core/platform/store_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -313,12 +314,13 @@ class AssimeForbiddenScreen extends StatelessWidget {
             text: l.assimeForbiddenBody,
           ),
           const SizedBox(height: 12),
-          ModuleQuietButton(
-            label: l.assimeGoHonam,
-            onPressed: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (_) => const HonamScreen()),
+          if (!StorePolicy.hidesHonam)
+            ModuleQuietButton(
+              label: l.assimeGoHonam,
+              onPressed: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (_) => const HonamScreen()),
+              ),
             ),
-          ),
           const SizedBox(height: 16),
           Text(
             l.assimeAlsoForbidden,

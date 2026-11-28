@@ -31,7 +31,11 @@ import 'pokoumoji_pack_verifier.dart';
 
 /// Build de développement : montre les entrées non approuvées et accepte
 /// le pack de vignettes provisoires.
-const bool kPokoumojiDev = kDebugMode || bool.fromEnvironment('POKOUMOJI_DEV');
+/// `POKOUMOJI_PROD=true` force le canal de production même en débogage
+/// (vidéos de démonstration, recette sur simulateur).
+const bool kPokoumojiDev =
+    (kDebugMode && !bool.fromEnvironment('POKOUMOJI_PROD')) ||
+    bool.fromEnvironment('POKOUMOJI_DEV');
 
 /// Cache local borné (§07).
 const _maxCacheBytes = 60 * 1024 * 1024;

@@ -1,3 +1,4 @@
+import '../../../core/platform/store_policy.dart';
 import 'package:flutter/material.dart';
 
 /// Un module activable, tel que le serveur le décrit.
@@ -115,9 +116,11 @@ class ModuleCatalogue {
   bool get isEmpty => mine.isEmpty && recommended.isEmpty && popular.isEmpty;
 
   factory ModuleCatalogue.fromJson(Map<String, dynamic> json) {
+    // Sur iPhone, les modules payants n'apparaissent pas (StorePolicy).
     List<AppModule> read(String key) => ((json[key] as List?) ?? const [])
         .cast<Map<String, dynamic>>()
         .map(AppModule.fromJson)
+        .where((m) => StorePolicy.showsAddOn(m.slug))
         .toList();
     return ModuleCatalogue(
       mine: read('mine'),
