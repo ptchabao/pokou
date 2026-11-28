@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_client.dart';
@@ -299,8 +301,22 @@ class AuthController extends StateNotifier<AuthState> {
   }
 
   Future<void> _onSignedIn(PokouUser user) async {
-    await _claimLocalData(user.id);
-    await _ws.connect();
+    // Ni la préparation des données locales ni la connexion temps réel ne
+    // doivent retenir quelqu'un sur l'écran du code : sur un réseau qui
+    // traîne, l'une ou l'autre pouvait ne jamais rendre la main, et la
+    // personne restait bloquée APRÈS avoir saisi un code juste. Passé le
+    // délai, elles continuent en arrière-plan.
+    await _claimLocalData(user.id).timeout(
+      const Duration(seconds: 12),
+      onTimeout: () =>
+          debugPrint('[Pokou/auth] données locales : délai dépassé'),
+    );
+    unawaited(
+      _ws.connect().timeout(
+        const Duration(seconds: 10),
+        onTimeout: () => debugPrint('[Pokou/auth] temps réel : délai dépassé'),
+      ),
+    );
     _setState(AuthState.authenticated(user));
     _push.drainPendingAcceptedCall();
     await _push.registerCurrentToken();

@@ -84,8 +84,10 @@ void main() {
       await tapAny(t, ['Accept and continue', 'Accepter et continuer'], pause: 6000);
       dump(t, 'code');
       await t.enterText(find.byType(TextField).first, '000000');
-      // La vérification part toute seule au 6e chiffre ; la connexion crée
-      // les clés de chiffrement, ce qui prend du temps en débogage.
+      await wait(t, 1500);
+      // Saisi par l'outil, le code ne déclenche pas la vérification
+      // automatique : on touche « Verify » (une seule vérification à la fois).
+      await tapAny(t, ['Verify'], pause: 1000);
       for (var i = 0; i < 90; i++) {
         await wait(t, 1000);
         if (find.text('Enter the code').evaluate().isEmpty) break;
