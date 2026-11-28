@@ -9,6 +9,7 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/country/country_config.dart';
+import '../../../core/platform/store_policy.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_elevation.dart';
 import '../../../core/theme/app_radius.dart';
@@ -256,19 +257,27 @@ class _PhoneEntryScreenState extends ConsumerState<PhoneEntryScreen> {
                               icon: Icons.donut_large_outlined,
                               label: L.of(context).welcomeServiceStatus,
                             ),
-                            _Service(
-                              icon: Icons.verified_outlined,
-                              label: L.of(context).welcomeServiceProof,
-                            ),
+                            if (!StorePolicy.hidesPaidFeatures)
+                              _Service(
+                                icon: Icons.verified_outlined,
+                                label: L.of(context).welcomeServiceProof,
+                              ),
                           ] else ...[
                             _Service(
                               icon: Icons.savings_outlined,
                               label: L.of(context).welcomeServiceKory,
                             ),
-                            _Service(
-                              icon: Icons.local_pharmacy_outlined,
-                              label: L.of(context).honamSubtitle,
-                            ),
+                            // HONAM n'existe pas dans la version App Store.
+                            if (StorePolicy.hidesHonam)
+                              _Service(
+                                icon: Icons.storefront_outlined,
+                                label: L.of(context).homeAssimeSubtitle,
+                              )
+                            else
+                              _Service(
+                                icon: Icons.local_pharmacy_outlined,
+                                label: L.of(context).honamSubtitle,
+                              ),
                           ],
                         ],
                       ),

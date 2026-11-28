@@ -103,8 +103,16 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
     super.dispose();
   }
 
+  /// Une vérification à la fois : le code part tout seul au 6e chiffre, et
+  /// un appui sur « Vérifier » pendant ce temps renvoyait le même code —
+  /// déjà consommé — et affichait « code invalide » à quelqu'un qui venait
+  /// de réussir.
+  bool _verifying = false;
+
   Future<void> _verify() async {
     if (_codeController.text.trim().length != _codeLength) return;
+    if (_verifying) return;
+    _verifying = true;
     setState(() => _error = null);
     try {
       await ref
@@ -147,6 +155,8 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
       _fail(e.message);
     } catch (_) {
       _fail(_l.errorNetwork);
+    } finally {
+      _verifying = false;
     }
   }
 
@@ -263,7 +273,8 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
 
   Widget _buildForm() {
     final l = L.of(context);
-    final canVerify = _codeController.text.trim().length == _codeLength;
+    final canVerify =
+        _codeController.text.trim().length == _codeLength && !_verifying;
     return Column(
       key: const ValueKey('form'),
       crossAxisAlignment: CrossAxisAlignment.stretch,

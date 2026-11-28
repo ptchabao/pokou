@@ -468,3 +468,30 @@ def test_conditions_cochees_avec_le_numero(client):
     assert body["user"]["terms_accepted_at"] is not None
     # Reste le nom affiché : l'étape « Profil, avec Baba ».
     assert body["user"]["needs_onboarding"] is True
+
+
+def test_the_review_account_is_not_throttled_by_the_request_limit(client):
+    """L'équipe de vérification se connecte et se déconnecte plusieurs
+    fois : la limite de demandes (qui protège la facture des SMS) ne doit
+    pas la bloquer — aucun SMS ne part pour ce numéro."""
+    with _with_review_account(), patch.object(
+        otp_service.sms_service, "send_sms", return_value=True
+    ), patch.object(otp_service, "_send_whatsapp_otp"):
+        for _ in range(otp_service.RATE_LIMIT_MAX_REQUESTS + 3):
+            requested = client.post("/api/v1/auth/phone/request-otp", json={"phone": _REVIEW_PHONE})
+            assert requested.status_code == 200, requested.text
+        verified = client.post(
+            "/api/v1/auth/phone/verify-otp", json={"phone": _REVIEW_PHONE, "code": _REVIEW_CODE}
+        )
+    assert verified.status_code == 200, verified.text
+
+
+def test_an_ordinary_number_is_still_throttled(client):
+    with patch.object(otp_service.sms_service, "send_sms", return_value=True), patch.object(
+        otp_service, "_send_whatsapp_otp"
+    ), patch.object(otp_service, "RESEND_MIN_SECONDS", 0):
+        codes = [
+            client.post("/api/v1/auth/phone/request-otp", json={"phone": "+22890123499"}).status_code
+            for _ in range(otp_service.RATE_LIMIT_MAX_REQUESTS + 1)
+        ]
+    assert codes[-1] == 429

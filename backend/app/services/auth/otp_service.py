@@ -188,6 +188,12 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
     inconnu est traité comme « both » plutôt que rejeté : un code qui part
     trop largement reste préférable à une connexion impossible."""
     phone = normalize_phone(raw_phone)
+    # Le numéro de démonstration des stores n'envoie aucun SMS : la limite de
+    # demandes (qui protège la facture d'envoi) ne le concerne pas. Sans
+    # cette exception, l'équipe de vérification d'Apple, qui se connecte et
+    # se déconnecte plusieurs fois, tombait sur « Trop de demandes de code »
+    # et ne pouvait plus entrer. Le plafond d'essais FAUX reste appliqué.
+    review = is_review_phone(phone)
 
     since = datetime.utcnow() - timedelta(minutes=RATE_LIMIT_WINDOW_MINUTES)
     recent_count = (
@@ -195,7 +201,7 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
         .filter(PhoneOTP.phone == phone, PhoneOTP.created_at >= since)
         .count()
     )
-    if recent_count >= RATE_LIMIT_MAX_REQUESTS:
+    if recent_count >= RATE_LIMIT_MAX_REQUESTS and not review:
         raise OTPRateLimitError(
             f"Trop de demandes de code pour ce numéro — réessayez dans {RATE_LIMIT_WINDOW_MINUTES} minutes."
         )
@@ -208,14 +214,19 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
         .order_by(PhoneOTP.created_at.desc())
         .first()
     )
-    if last is not None and (datetime.utcnow() - last[0]).total_seconds() < RESEND_MIN_SECONDS:
+    if (
+        not review
+        and last is not None
+        and (datetime.utcnow() - last[0]).total_seconds() < RESEND_MIN_SECONDS
+    ):
         wait = RESEND_MIN_SECONDS - int((datetime.utcnow() - last[0]).total_seconds())
         raise OTPRateLimitError(f"Patientez {wait} s avant de redemander un code.")
 
     # Compte de démonstration pour la revue des stores : code FIXE, aucun SMS.
     # Tout le reste du flux est identique — la ligne PhoneOTP est créée
-    # normalement, donc l'expiration, le plafond d'essais, l'usage unique et
-    # la limite de débit s'appliquent exactement comme pour n'importe qui.
+    # normalement, donc l'expiration, le plafond d'essais et l'usage unique
+    # s'appliquent comme pour n'importe qui (seule la limite de demandes est
+    # levée, voir plus haut : aucun SMS ne part).
     # C'est ce qui rend cette porte étroite : on ne saute PAS la
     # vérification, on prédétermine seulement le code.
     is_review = is_review_phone(phone)
