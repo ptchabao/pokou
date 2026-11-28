@@ -139,7 +139,10 @@ class StatusReplyNotice extends StatelessWidget {
           Flexible(
             child: Text(
               L.of(context).statusReplyNotice(authorName),
-              style: const TextStyle(fontSize: 11.5, color: AppColors.brandEbene),
+              style: const TextStyle(
+                fontSize: 11.5,
+                color: AppColors.brandEbene,
+              ),
             ),
           ),
         ],

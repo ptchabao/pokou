@@ -1,13 +1,19 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:screen_protector/screen_protector.dart';
 
 /// Interdire la capture d'écran le temps d'un affichage sensible — une vue
 /// unique — et seulement ce temps-là.
 ///
 /// Android : `FLAG_SECURE` sur la fenêtre (voir MainActivity.kt, canal
 /// `com.pokou.pokou/secure`) — capture, enregistrement et aperçu des récentes
-/// deviennent noirs. iOS n'offre aucun équivalent : la vue unique y reste
-/// une promesse de convenance.
+/// deviennent noirs.
+///
+/// iOS : aucune API publique n'interdit la capture ; `screen_protector` pose
+/// le contenu dans un champ de saisie sécurisé, que le système efface des
+/// captures et des enregistrements — la même technique que les messageries
+/// qui protègent leurs vues uniques. Sans elle, une vue unique, une photo de
+/// profil protégée ou un statut se capturaient librement sur iPhone.
 ///
 /// Compté, et non booléen : deux visionneuses empilées ne doivent pas
 /// libérer l'écran quand la première se ferme.
@@ -33,7 +39,22 @@ abstract final class SecureScreen {
   }
 
   static Future<void> _set(bool secure) async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb) return;
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      try {
+        if (secure) {
+          await ScreenProtector.preventScreenshotOn();
+        } else {
+          await ScreenProtector.preventScreenshotOff();
+        }
+      } on MissingPluginException {
+        // Tests : pas de plugin natif.
+      } on PlatformException {
+        // Fenêtre absente (fermeture en cours) : rien à défaire.
+      }
+      return;
+    }
+    if (defaultTargetPlatform != TargetPlatform.android) return;
     try {
       await _channel.invokeMethod<void>('setSecure', secure);
     } on MissingPluginException {

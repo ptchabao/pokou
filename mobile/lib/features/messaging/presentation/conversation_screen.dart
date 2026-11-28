@@ -924,9 +924,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       PokoumojiRuntime.instance.catalogue.value,
     );
     if (rich != null && rich.errors.isNotEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_l.pokoumojiTooMany)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
       return;
     }
     // Le message part : on n'écrit plus. Le dire tout de suite évite le
@@ -2663,11 +2663,11 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                     locked: message.isEncrypted,
                   )
                   case final text?)
-              ...messageTextActionTiles(
-                context: context,
-                text: text,
-                close: () => Navigator.pop(sheetContext),
-              ),
+                ...messageTextActionTiles(
+                  context: context,
+                  text: text,
+                  close: () => Navigator.pop(sheetContext),
+                ),
             if (canMark) ...[
               ListTile(
                 leading: Icon(

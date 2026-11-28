@@ -1346,17 +1346,26 @@ class PokouMessageStore {
   /// resterait affiché indéfiniment (l'événement WS `message:deleted` a été
   /// manqué). Bornée à la fenêtre couverte par la réponse, et ne touche
   /// jamais aux lignes en attente/en échec, qui n'existent que localement.
+  ///
+  /// `serverIds` : les identifiants de la page brute, y compris ceux que
+  /// cette version n'a pas su lire (voir messaging_repository.dart::
+  /// historyItemIds). Un message illisible est toujours sur le serveur : il
+  /// n'est pas supprimé, et sa copie locale déjà ouverte doit rester.
   Future<void> reconcileDirect({
     required int myUserId,
     required int contactUserId,
     required List<DirectMessage> serverMessages,
+    Set<String> serverIds = const {},
   }) async {
     if (serverMessages.isEmpty) return;
     final db = await _database;
     final oldest = serverMessages
         .map((message) => message.createdAt)
         .reduce((a, b) => a.isBefore(b) ? a : b);
-    final keptIds = serverMessages.map((message) => message.id).toSet();
+    final keptIds = {
+      ...serverMessages.map((message) => message.id),
+      ...serverIds,
+    };
     final rows = await db.query(
       'direct_messages',
       columns: ['id', 'created_at', 'payload'],

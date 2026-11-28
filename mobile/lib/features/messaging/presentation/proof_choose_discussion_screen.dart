@@ -19,10 +19,12 @@ class ProofChooseDiscussionScreen extends ConsumerStatefulWidget {
   const ProofChooseDiscussionScreen({super.key});
 
   @override
-  ConsumerState<ProofChooseDiscussionScreen> createState() => _ProofChooseDiscussionScreenState();
+  ConsumerState<ProofChooseDiscussionScreen> createState() =>
+      _ProofChooseDiscussionScreenState();
 }
 
-class _ProofChooseDiscussionScreenState extends ConsumerState<ProofChooseDiscussionScreen> {
+class _ProofChooseDiscussionScreenState
+    extends ConsumerState<ProofChooseDiscussionScreen> {
   final _search = TextEditingController();
   String _query = '';
   bool _busy = false;
@@ -45,16 +47,24 @@ class _ProofChooseDiscussionScreenState extends ConsumerState<ProofChooseDiscuss
     setState(() => _busy = true);
     try {
       if (isGroup) {
-        await ref.read(groupRepositoryProvider).setProofMode(discussion.id!, enabled: true);
+        await ref
+            .read(groupRepositoryProvider)
+            .setProofMode(discussion.id!, enabled: true);
       } else {
-        await ref.read(messagingRepositoryProvider).setProofMode(discussion.contactUserId!, true);
+        await ref
+            .read(messagingRepositoryProvider)
+            .setProofMode(discussion.contactUserId!, true);
       }
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.proofActivatedFor(discussion.displayName))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l.proofActivatedFor(discussion.displayName))),
+      );
       Navigator.of(context).pop();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.honamFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.honamFailed)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -79,14 +89,24 @@ class _ProofChooseDiscussionScreenState extends ConsumerState<ProofChooseDiscuss
           final items = all
               .where((d) => d.kind == 'contact' || d.kind == 'group')
               .where((d) => !d.isBot)
-              .where((d) => _query.isEmpty || d.displayName.toLowerCase().contains(_query.toLowerCase()))
+              .where(
+                (d) =>
+                    _query.isEmpty ||
+                    d.displayName.toLowerCase().contains(_query.toLowerCase()),
+              )
               .toList();
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ModuleCallout(tone: CalloutTone.beige, text: l.proofChooseDiscussionNote),
+              ModuleCallout(
+                tone: CalloutTone.beige,
+                text: l.proofChooseDiscussionNote,
+              ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 child: TextField(
                   controller: _search,
                   onChanged: (v) => setState(() => _query = v),
@@ -95,7 +115,10 @@ class _ProofChooseDiscussionScreenState extends ConsumerState<ProofChooseDiscuss
                     hintText: l.proofSearchDiscussion,
                     filled: true,
                     fillColor: AppColors.surfaceElevated,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
               ),
@@ -107,9 +130,17 @@ class _ProofChooseDiscussionScreenState extends ConsumerState<ProofChooseDiscuss
                     itemBuilder: (context, index) {
                       final d = items[index];
                       return ListTile(
-                        leading: ContactAvatar(avatar: d.avatar, displayName: d.displayName, size: 40),
+                        leading: ContactAvatar(
+                          avatar: d.avatar,
+                          displayName: d.displayName,
+                          size: 40,
+                        ),
                         title: Text(d.displayName),
-                        subtitle: Text(d.kind == 'group' ? l.proofGroupSubtitle : l.proofDirectSubtitle),
+                        subtitle: Text(
+                          d.kind == 'group'
+                              ? l.proofGroupSubtitle
+                              : l.proofDirectSubtitle,
+                        ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: _busy ? null : () => _activate(d),
                       );

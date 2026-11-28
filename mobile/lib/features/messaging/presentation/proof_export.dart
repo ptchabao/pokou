@@ -28,8 +28,12 @@ Future<File> exportDirectProof({
   required List<DirectMessage> messages,
   required ProofExportLabels labels,
 }) async {
-  final regular = pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-Regular.ttf'));
-  final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-SemiBold.ttf'));
+  final regular = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/Inter-Regular.ttf'),
+  );
+  final bold = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/Inter-SemiBold.ttf'),
+  );
   final stamp = DateFormat('dd/MM/yyyy HH:mm');
   final now = DateTime.now();
   const mediaTypes = {'IMAGE', 'VIDEO', 'AUDIO', 'DOCUMENT', 'STICKER'};
@@ -51,9 +55,14 @@ Future<File> exportDirectProof({
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Text(labels.title, style: pw.TextStyle(font: bold, fontSize: 16)),
-          pw.Text(labels.between(myName, contactName), style: const pw.TextStyle(fontSize: 11)),
-          pw.Text(labels.period(stamp.format(since.toLocal()), stamp.format(now)),
-              style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
+          pw.Text(
+            labels.between(myName, contactName),
+            style: const pw.TextStyle(fontSize: 11),
+          ),
+          pw.Text(
+            labels.period(stamp.format(since.toLocal()), stamp.format(now)),
+            style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
+          ),
           pw.Divider(),
         ],
       ),
@@ -76,18 +85,35 @@ Future<File> exportDirectProof({
                   m.content ?? labels.attachment,
                   style: pw.TextStyle(
                     fontSize: 10,
-                    decoration: m.deletedAt != null ? pw.TextDecoration.lineThrough : null,
+                    decoration: m.deletedAt != null
+                        ? pw.TextDecoration.lineThrough
+                        : null,
                   ),
                 ),
                 if (m.originalContent != null)
-                  pw.Text(labels.original(m.originalContent!),
-                      style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
+                  pw.Text(
+                    labels.original(m.originalContent!),
+                    style: const pw.TextStyle(
+                      fontSize: 9,
+                      color: PdfColors.grey700,
+                    ),
+                  ),
                 if (m.editedAt != null)
-                  pw.Text(labels.edited(stamp.format(m.editedAt!.toLocal())),
-                      style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
+                  pw.Text(
+                    labels.edited(stamp.format(m.editedAt!.toLocal())),
+                    style: const pw.TextStyle(
+                      fontSize: 8,
+                      color: PdfColors.grey700,
+                    ),
+                  ),
                 if (m.deletedAt != null)
-                  pw.Text(labels.deleted(stamp.format(m.deletedAt!.toLocal())),
-                      style: const pw.TextStyle(fontSize: 8, color: PdfColors.red700)),
+                  pw.Text(
+                    labels.deleted(stamp.format(m.deletedAt!.toLocal())),
+                    style: const pw.TextStyle(
+                      fontSize: 8,
+                      color: PdfColors.red700,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -95,7 +121,9 @@ Future<File> exportDirectProof({
     ),
   );
   final dir = await getTemporaryDirectory();
-  final file = File('${dir.path}/pokou-preuve-${DateFormat('yyyyMMdd-HHmm').format(now)}.pdf');
+  final file = File(
+    '${dir.path}/pokou-preuve-${DateFormat('yyyyMMdd-HHmm').format(now)}.pdf',
+  );
   return file.writeAsBytes(await doc.save(), flush: true);
 }
 

@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../groups/data/group_model.dart';
 import '../data/direct_message_model.dart';
+import 'view_once.dart';
 
 /// Une pièce jointe qui n'est pas encore partie.
 ///
@@ -40,6 +41,7 @@ class PendingMediaBubble extends ConsumerWidget {
     required this.onRetry,
   }) : localId = message.id,
        messageType = message.messageType,
+       viewOnce = message.viewOnce,
        fichier = message.pendingMedia;
 
   /// La même bulle pour un message de GROUPE.
@@ -55,10 +57,15 @@ class PendingMediaBubble extends ConsumerWidget {
     required this.onRetry,
   }) : localId = message.id,
        messageType = message.messageType,
+       viewOnce = message.viewOnce,
        fichier = message.pendingMedia;
 
   final String localId;
   final String messageType;
+
+  /// Vue unique : jamais d'aperçu, même chez l'expéditeur et même pendant
+  /// l'envoi — la pastille « 1 · Photo », comme une fois partie.
+  final bool viewOnce;
   final PendingMedia? fichier;
 
   /// Reprendre à la main, après un échec définitif.
@@ -72,7 +79,10 @@ class PendingMediaBubble extends ConsumerWidget {
         ref.watch(mediaUploadProgressProvider)[localId] ??
         const MediaSendState(MediaSendPhase.preparation);
 
-    final estImage = messageType == 'IMAGE' || messageType == 'VIDEO';
+    final estVideo = messageType == 'VIDEO';
+    final estImage = messageType == 'IMAGE' || estVideo;
+
+    if (viewOnce && estImage) return _vueUnique(l, etat, estVideo);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,14 +95,20 @@ class PendingMediaBubble extends ConsumerWidget {
               alignment: Alignment.center,
               children: [
                 // Le fichier est LOCAL : l'aperçu n'attend pas le réseau.
-                Image.file(
-                  File(fichier.path),
-                  width: 220,
-                  fit: BoxFit.cover,
-                  cacheWidth: (220 * MediaQuery.devicePixelRatioOf(context))
-                      .round(),
-                  errorBuilder: (_, _, _) => _CadreAbsent(l: l),
-                ),
+                // Une vidéo n'est pas une image : `Image.file` sur un .mp4
+                // échouait et laissait un cadre « fichier absent » trompeur.
+                // Un cadre vidéo sombre, l'icône caméra au coin.
+                if (estVideo)
+                  const _CadreVideo()
+                else
+                  Image.file(
+                    File(fichier.path),
+                    width: 220,
+                    fit: BoxFit.cover,
+                    cacheWidth: (220 * MediaQuery.devicePixelRatioOf(context))
+                        .round(),
+                    errorBuilder: (_, _, _) => _CadreAbsent(l: l),
+                  ),
                 // Voile sombre tant que ce n'est pas parti : l'image reste
                 // reconnaissable, mais on voit qu'elle n'est pas encore
                 // chez l'autre.
@@ -128,34 +144,7 @@ class PendingMediaBubble extends ConsumerWidget {
             ],
           ),
         const SizedBox(height: 4),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              _libelle(l, etat),
-              style: TextStyle(
-                fontSize: 11.5,
-                color: etat.phase == MediaSendPhase.echec
-                    ? AppColors.semanticError
-                    : AppColors.textMuted,
-              ),
-            ),
-            if (etat.phase == MediaSendPhase.echec) ...[
-              const SizedBox(width: 8),
-              InkWell(
-                onTap: onRetry,
-                child: Text(
-                  l.actionRetry,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.accentPrimaryDark,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
+        _etatRow(l, etat),
         if (fichier.caption != null && fichier.caption!.trim().isNotEmpty) ...[
           const SizedBox(height: 4),
           Text(
@@ -166,6 +155,69 @@ class PendingMediaBubble extends ConsumerWidget {
       ],
     );
   }
+
+  Widget _etatRow(L l, MediaSendState etat) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        _libelle(l, etat),
+        style: TextStyle(
+          fontSize: 11.5,
+          color: etat.phase == MediaSendPhase.echec
+              ? AppColors.semanticError
+              : AppColors.textMuted,
+        ),
+      ),
+      if (etat.phase == MediaSendPhase.echec) ...[
+        const SizedBox(width: 8),
+        InkWell(
+          onTap: onRetry,
+          child: Text(
+            l.actionRetry,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: AppColors.accentPrimaryDark,
+            ),
+          ),
+        ),
+      ],
+    ],
+  );
+
+  /// La pastille d'une vue unique en cours d'envoi : même allure que
+  /// [ViewOnceBubble] envoyée, avec l'état de l'envoi dessous. La légende
+  /// n'est pas montrée — elle dirait ce que la photo cache.
+  Widget _vueUnique(L l, MediaSendState etat, bool estVideo) => Column(
+    key: const ValueKey('pending-view-once'),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 24,
+              height: 24,
+              child: ViewOnceBadge(color: AppColors.chatActionGreen),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              estVideo ? l.msgFixViewOnceVideo : l.msgFixViewOncePhoto,
+              style: TextStyle(
+                color: AppColors.chatTextReceived,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 2),
+      _etatRow(l, etat),
+    ],
+  );
 
   String _libelle(L l, MediaSendState etat) => switch (etat.phase) {
     MediaSendPhase.preparation => l.mediaStatePreparing,
@@ -222,6 +274,27 @@ class _CadreAbsent extends StatelessWidget {
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
       ),
+    );
+  }
+}
+
+/// Le cadre d'une vidéo pas encore partie : aucune vignette n'est extraite
+/// sur l'appareil (pas de décodeur embarqué pour ça), mais un cadre sombre
+/// au format vidéo dit « c'est une vidéo » sans faire croire à un fichier
+/// perdu.
+class _CadreVideo extends StatelessWidget {
+  const _CadreVideo();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('pending-video-frame'),
+      width: 220,
+      height: 120,
+      color: Colors.black87,
+      alignment: Alignment.bottomLeft,
+      padding: const EdgeInsets.all(8),
+      child: const Icon(Icons.videocam_outlined, color: Colors.white70),
     );
   }
 }

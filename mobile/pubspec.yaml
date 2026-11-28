@@ -138,6 +138,7 @@ dependencies:
   google_sign_in: ^6.2.2
   flutter_svg: ^2.3.2
   unorm_dart: ^0.3.3
+  screen_protector: ^1.5.3
 
 dev_dependencies:
   integration_test:

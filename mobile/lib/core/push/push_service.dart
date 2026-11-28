@@ -537,6 +537,31 @@ class PushService {
         _isCurrentCall(message.data['room'])) {
       return;
     }
+    // Appli au PREMIER PLAN : un appel annoncé par push ouvre l'écran
+    // d'appel, comme s'il était arrivé par le WebSocket — une simple
+    // bannière passait inaperçue pendant qu'on utilisait l'appli.
+    if (message.data['type'] == 'call') {
+      final room = message.data['room']?.toString();
+      final from = int.tryParse(message.data['from_user_id']?.toString() ?? '');
+      if (room != null && from != null) {
+        final groupId = int.tryParse(
+          message.data['group_id']?.toString() ?? '',
+        );
+        showIncomingCall(
+          room: room,
+          fromUserId: from,
+          callType:
+              message.data['call_type']?.toString() ??
+              (groupId != null ? 'group' : '1:1'),
+          isVideo: _isVideo(message.data),
+          groupId: groupId,
+          groupName: message.data['group_name']?.toString(),
+          callerName: message.data['caller_name']?.toString(),
+          callerIsVerified: message.data['caller_is_verified'] == '1',
+        );
+        return;
+      }
+    }
     if (MessagePush.tryParse(message.data) != null) {
       unawaited(_showMessage(message.data));
       return;

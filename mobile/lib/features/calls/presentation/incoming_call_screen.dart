@@ -13,6 +13,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../contacts/data/contact_model.dart';
 import '../../contacts/presentation/contacts_controller.dart';
+import '../../contacts/presentation/discussions_controller.dart';
 import '../../messaging/presentation/messaging_controller.dart';
 import '../data/call_repository.dart';
 import 'call_controller.dart';
@@ -177,9 +178,17 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> {
     final failed = L.of(context).callReplyFailed;
     unawaited(_decline());
     try {
-      await ref
+      final saved = await ref
           .read(messagingRepositoryProvider)
           .send(recipientId: widget.fromUserId, content: text);
+      // Rangé et annoncé comme toute réponse envoyée hors de l'écran de
+      // conversation : le serveur n'a que le chiffré, et sans cette copie
+      // l'expéditeur ne voyait jamais sa propre phrase dans la discussion
+      // (« En attente de ce message… »).
+      final store = ref.read(pokouMessageStoreProvider);
+      await store.saveDirect([saved]);
+      store.announceSent(direct: saved);
+      ref.invalidate(discussionsProvider);
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(failed)));
     }

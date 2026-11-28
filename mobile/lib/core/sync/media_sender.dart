@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -243,10 +246,19 @@ class MediaSender {
         _progress.set(localId, MediaSendPhase.attenteReseau);
       }
       return false;
-    } catch (_) {
-      // Délai dépassé, réponse illisible : traité comme une coupure, donc
-      // réessayé plus tard. Perdre le fichier serait pire que réessayer.
+    } on TimeoutException {
+      // Délai dépassé : une coupure, réessayée plus tard.
       _progress.set(localId, MediaSendPhase.attenteReseau);
+      return false;
+    } catch (error) {
+      // Toute autre erreur (réponse illisible, fichier qui ne se lit pas,
+      // défaut de chiffrement) n'est PAS une coupure : la traiter comme
+      // telle laissait la bulle « en attente » indéfiniment, puisque la
+      // file ne réessaie qu'au retour du réseau. Échec visible, avec
+      // « Réessayer » — le fichier reste sur l'appareil, rien n'est perdu.
+      debugPrint('envoi de média $localId : échec ($error)');
+      await marquerEchec();
+      _progress.set(localId, MediaSendPhase.echec);
       return false;
     } finally {
       _enCours.remove(localId);

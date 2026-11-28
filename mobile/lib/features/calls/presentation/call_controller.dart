@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -73,25 +74,69 @@ final callSignalingProvider = Provider<void>((ref) {
     // Nom résolu par le serveur pour CET utilisateur (son carnet d'abord) :
     // annoncé même quand l'appelant n'est pas dans le carnet de l'appareil.
     final callerName = event['caller_name'] as String?;
-    MediaMeta? media(Object? raw) =>
-        raw is Map<String, dynamic> ? MediaMeta.fromJson(raw) : null;
-
-    rootNavigatorKey.currentState?.push(
-      MaterialPageRoute(
-        builder: (_) => IncomingCallScreen(
-          room: room,
-          fromUserId: fromUserId,
-          callType: callType,
-          isVideo: isVideo,
-          groupId: groupId,
-          groupName: groupName,
-          callerName: callerCertifiedName ?? callerName,
-          callerAvatar: media(event['caller_avatar']),
-          groupAvatar: media(event['group_avatar']),
-          callerIsVerified: callerIsVerified,
-        ),
-      ),
+    showIncomingCall(
+      room: room,
+      fromUserId: fromUserId,
+      callType: callType,
+      isVideo: isVideo,
+      groupId: groupId,
+      groupName: groupName,
+      callerName: callerCertifiedName ?? callerName,
+      callerAvatar: event['caller_avatar'] is Map<String, dynamic>
+          ? MediaMeta.fromJson(event['caller_avatar'] as Map<String, dynamic>)
+          : null,
+      groupAvatar: event['group_avatar'] is Map<String, dynamic>
+          ? MediaMeta.fromJson(event['group_avatar'] as Map<String, dynamic>)
+          : null,
+      callerIsVerified: callerIsVerified,
     );
   });
   ref.onDispose(subscription.cancel);
 });
+
+/// Les salles dont l'écran d'appel entrant est déjà affiché : le WebSocket et
+/// une notification push peuvent annoncer le même appel, il ne doit sonner
+/// qu'une fois.
+final Set<String> _shownIncomingRooms = {};
+
+/// Ouvre l'écran d'appel entrant, une seule fois par appel.
+///
+/// Appelé par le WebSocket (`call:invite`) ET par une notification d'appel
+/// reçue appli ouverte : quand le serveur passait par le push (socket jugé
+/// absent), une appli au premier plan n'affichait qu'une bannière et
+/// l'appel passait inaperçu.
+void showIncomingCall({
+  required String room,
+  required int fromUserId,
+  required String callType,
+  required bool isVideo,
+  int? groupId,
+  String? groupName,
+  String? callerName,
+  MediaMeta? callerAvatar,
+  MediaMeta? groupAvatar,
+  bool callerIsVerified = false,
+}) {
+  final current = activeCall.value;
+  if (current != null && !current.ended && current.roomName == room) return;
+  if (!_shownIncomingRooms.add(room)) return;
+  // Libérée au bout d'une minute : un rappel ultérieur dans la même salle
+  // (rare) doit pouvoir sonner de nouveau.
+  Timer(const Duration(minutes: 1), () => _shownIncomingRooms.remove(room));
+  rootNavigatorKey.currentState?.push(
+    MaterialPageRoute(
+      builder: (_) => IncomingCallScreen(
+        room: room,
+        fromUserId: fromUserId,
+        callType: callType,
+        isVideo: isVideo,
+        groupId: groupId,
+        groupName: groupName,
+        callerName: callerName,
+        callerAvatar: callerAvatar,
+        groupAvatar: groupAvatar,
+        callerIsVerified: callerIsVerified,
+      ),
+    ),
+  );
+}

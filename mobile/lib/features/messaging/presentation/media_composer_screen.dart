@@ -196,7 +196,7 @@ class _MediaComposerScreenState extends State<MediaComposerScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         TextField(
-  contextMenuBuilder: pokouContextMenuBuilder,
+                          contextMenuBuilder: pokouContextMenuBuilder,
                           controller: _captionController,
                           style: const TextStyle(color: Colors.white),
                           maxLines: 4,

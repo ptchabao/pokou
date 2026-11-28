@@ -141,7 +141,7 @@ class _ViewOnceBubbleState extends ConsumerState<ViewOnceBubble> {
                         strokeWidth: 2,
                         color: AppColors.chatActionGreen,
                       )
-                    : _OneBadge(
+                    : ViewOnceBadge(
                         color: _opened ? muted : AppColors.chatActionGreen,
                         dashed: _opened,
                       ),
@@ -164,8 +164,12 @@ class _ViewOnceBubbleState extends ConsumerState<ViewOnceBubble> {
 }
 
 /// Le « 1 » cerclé de la vue unique ; en pointillés une fois ouverte.
-class _OneBadge extends StatelessWidget {
-  const _OneBadge({required this.color, required this.dashed});
+///
+/// Public : la bulle d'une vue unique pas encore partie
+/// (pending_media_bubble.dart) porte la même pastille — l'expéditeur ne doit
+/// voir l'image en grand à aucun moment, pas même pendant l'envoi.
+class ViewOnceBadge extends StatelessWidget {
+  const ViewOnceBadge({super.key, required this.color, this.dashed = false});
 
   final Color color;
   final bool dashed;
