@@ -84,7 +84,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     { title: "Kory", url: "/kory/", icon: IconPigMoney, perm: "kory.view" },
     { title: "Honam", url: "/honam/", icon: IconFirstAidKit, perm: "honam.view", items: [
       { title: "Commandes", url: "/honam/" },
-      { title: "Officines", url: "/honam/officines/" },
+      { title: "Pharmacies", url: "/honam/officines/" },
       { title: "Coursiers", url: "/honam/coursiers/" },
       { title: "Liste d'attente", url: "/honam/liste-attente/", perm: "honam.manage" },
     ] },

@@ -5221,7 +5221,7 @@ class LEn extends L {
 
   @override
   String get onbProfileBody =>
-      'Your first name or a nickname. You can add a photo later, from your profile.';
+      'Your first name or a nickname, and a photo if you like (editable from your profile).';
 
   @override
   String get onbDisplayName => 'Display name';
@@ -6855,19 +6855,49 @@ class LEn extends L {
   }
 
   @override
+  String get aboutTagline => 'The Pan-African super app';
+
+  @override
+  String get aboutIntro =>
+      'Pokou brings together your conversations, community, and everyday services in one app. You can chat, pool money together, get medicines delivered, and buy or sell near you.\n\nPokou was born from our African cultures and is made for all peoples of the world. It is built for everyone.';
+
+  @override
   String get aboutNamesTitle => 'What our names mean';
 
   @override
-  String get aboutPokou => 'a Baoulé name';
+  String get aboutPokou =>
+      'the name of Queen Abla Pokou, Akan queen, daughter of King Osei Tutu of Ghana, who became the founding figure of the Baoulé people.';
 
   @override
-  String get aboutKory => 'the cowrie shell';
+  String get aboutKory =>
+      'the cowrie shell, an ancestral symbol of exchange and sharing. It is the group pot and tontine service.';
 
   @override
-  String get aboutHonam => '“help me”, in Ewe';
+  String get aboutHonam =>
+      '“help me” in Ewe. It is the service for accessing pharmacies and medicine delivery.';
 
   @override
-  String get aboutAssime => '“at the market”, in Ewe';
+  String get aboutAssime =>
+      '“at the market” in Ewe. It is the classifieds marketplace service.';
+
+  @override
+  String get aboutAblavi => '“Abla” refers in Ewe to girls born on Tuesday.';
+
+  @override
+  String get aboutKimia => '“peace” in Lingala.';
+
+  @override
+  String get aboutKomi => 'refers in Ewe to people born on Saturday.';
+
+  @override
+  String get aboutNanaOhene =>
+      'pronounced “Nana Ohini” in Akan (Ghana), meaning “grandfather, the wise one”.';
+
+  @override
+  String get aboutNanaOhemaa => 'means “Queen mother, grandmother, ancestor”.';
+
+  @override
+  String get aboutNana => 'is a royal title meaning “Your Highness”.';
 
   @override
   String get aboutWetri => '“month”, in Ewe';
@@ -6877,7 +6907,29 @@ class LEn extends L {
 
   @override
   String get aboutNextNames =>
-      'Our next services will also carry names from African languages.';
+      'This is only the beginning: each new service will also carry a name from an African language.';
+
+  @override
+  String get aboutCommitmentTitle => 'Our commitment';
+
+  @override
+  String get aboutCommitmentBody =>
+      'Pokou is a digital services ecosystem operated by P & ASSOCIÉS.\n\nPokou does not issue electronic money, hold payment accounts, or store any funds. Your payments go directly from your Mobile Money account through licensed payment service providers.\n\nHONAM does not sell medicines. It facilitates sending your prescriptions and organizing delivery, under the responsibility of your pharmacist.';
+
+  @override
+  String get aboutContactTitle => 'Contact us';
+
+  @override
+  String get aboutContactSupport => 'Customer support';
+
+  @override
+  String get aboutContactGeneral => 'Contact';
+
+  @override
+  String get aboutContactPrivacy => 'Data protection';
+
+  @override
+  String get aboutContactPhone => 'Phone & Pokou';
 
   @override
   String get aboutLicenses => 'Open-source licenses';
@@ -15974,4 +16026,17 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String get statusReplyUnavailable =>
+      'This status has expired or been deleted.';
+
+  @override
+  String get statusOverlayTextHint => 'Write over media…';
+
+  @override
+  String get statusColorFilter => 'Color';
+
+  @override
+  String get statusOriginalColor => 'Original';
 }

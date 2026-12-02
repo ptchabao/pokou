@@ -173,3 +173,31 @@ class StatusTextCanvas extends StatelessWidget {
     );
   }
 }
+
+/// Filtre coloré optionnel appliqué sur une photo ou une vidéo de statut.
+/// Indice `0` = original sans filtre ; indices `1..N` = teinte issue de
+/// [statusBackgrounds]. Partagé entre l'aperçu du compositeur et la visionneuse.
+class StatusMediaTint extends StatelessWidget {
+  const StatusMediaTint({
+    super.key,
+    required this.backgroundIndex,
+    required this.child,
+  });
+
+  final int backgroundIndex;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (backgroundIndex <= 0 || backgroundIndex >= statusBackgrounds.length) {
+      return child;
+    }
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(
+        statusBackgrounds[backgroundIndex].top.withValues(alpha: 0.26),
+        BlendMode.srcATop,
+      ),
+      child: child,
+    );
+  }
+}

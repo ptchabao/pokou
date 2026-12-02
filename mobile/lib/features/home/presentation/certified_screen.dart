@@ -278,16 +278,43 @@ class _OfferScreenState extends ConsumerState<_OfferScreen> {
               onPressed: _busy ? null : _startTrial,
             ),
             const SizedBox(height: 6),
-          ] else if (widget.status['status'] == 'EXPIRED') ...[
-            Text(
-              l.certExpired,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.feedbackDanger),
+            Center(
+              child: TextButton(
+                onPressed: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => CertifiedPayScreen(plan: plan),
+                    ),
+                  );
+                  widget.onTrialStarted();
+                },
+                child: Text(l.certPayNowShowBadge),
+              ),
             ),
-            const SizedBox(height: 10),
-          ],
-          Center(
-            child: TextButton(
+          ] else ...[
+            if (widget.status['status'] == 'TRIAL' &&
+                widget.status['trial_ends_at'] is String) ...[
+              ModuleCallout(
+                tone: CalloutTone.beige,
+                text: l.certTrialUntil(
+                  DateFormat.yMMMd(
+                    Localizations.localeOf(context).toLanguageTag(),
+                  ).format(
+                    parseServerTime(widget.status['trial_ends_at'] as String),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ] else if (widget.status['status'] == 'EXPIRED') ...[
+              Text(
+                l.certExpired,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.feedbackDanger),
+              ),
+              const SizedBox(height: 10),
+            ],
+            ModuleActionButton(
+              label: l.certPayNowShowBadge,
               onPressed: () async {
                 await Navigator.of(context).push(
                   MaterialPageRoute(
@@ -297,9 +324,8 @@ class _OfferScreenState extends ConsumerState<_OfferScreen> {
                 // Payé (ou simulé en pays de test) : l'état a changé.
                 widget.onTrialStarted();
               },
-              child: Text(l.certPayNowShowBadge),
             ),
-          ),
+          ],
         ],
       ),
     );

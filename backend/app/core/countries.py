@@ -50,7 +50,7 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "emergency_numbers": {},
         "honam_cities": ["Abidjan"],
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime"],
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
     },
     # ── PAYS DE TEST ──────────────────────────────────────────────────────
     # La France n'est PAS un pays de lancement : elle sert aux testeurs qui
@@ -102,7 +102,7 @@ _FALLBACK: dict[str, Any] = {
     "honam_demo_pharmacies": False,
     #: « Découvrir Pokou » (Accueil, sous Assimé) : la vidéo de présentation.
     #: Vide, l'entrée ne s'affiche pas.
-    "discover_video_url": None,
+    "discover_video_url": "https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS",
     #: La même application partout : Kory, Honam et Assimé sont ouverts par
     #: défaut dans tous les pays. Pokou certifié reste réservé aux pays où
     #: la vérification d'identité est en place.

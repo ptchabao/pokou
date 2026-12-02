@@ -258,10 +258,10 @@ export default function CountriesPage() {
                 <Field id="koryFee" label="Frais Kory Plus HT (FCFA)" error={errors.koryFee} hint="Par membre, une fois">
                   <Input id="koryFee" inputMode="numeric" value={form.koryFee} onChange={(e) => set({ koryFee: e.target.value })} />
                 </Field>
-                <Field id="monthly" label="Officine : mensuel (FCFA)" error={errors.monthly}>
+                <Field id="monthly" label="Pharmacie : mensuel (FCFA)" error={errors.monthly}>
                   <Input id="monthly" inputMode="numeric" value={form.monthly} onChange={(e) => set({ monthly: e.target.value })} />
                 </Field>
-                <Field id="yearly" label="Officine : annuel (FCFA)" error={errors.yearly}>
+                <Field id="yearly" label="Pharmacie : annuel (FCFA)" error={errors.yearly}>
                   <Input id="yearly" inputMode="numeric" value={form.yearly} onChange={(e) => set({ yearly: e.target.value })} />
                 </Field>
               </div>
@@ -299,13 +299,13 @@ export default function CountriesPage() {
                   <Checkbox checked={form.testPayments} disabled={!manage || !form.testOnly || PRODUCTION.has(d.code)}
                     onCheckedChange={(v) => set({ testPayments: !!v })} />
                   <span>Paiements simulés<span className="block text-xs text-muted-foreground">
-                    Abonnement officine, crédit, coursier et Pokou certifié activés sans Mobile Money, signalés « mode test » dans l&apos;app. Jamais au Togo ni en Côte d&apos;Ivoire.
+                    Abonnement pharmacie, crédit, coursier et Pokou certifié activés sans Mobile Money, signalés « mode test » dans l&apos;app. Jamais au Togo ni en Côte d&apos;Ivoire.
                   </span></span>
                 </label>
                 <label className="flex items-start gap-2">
                   <Checkbox checked={form.demoPharmacies} onCheckedChange={(v) => set({ demoPharmacies: !!v })} />
-                  <span>Officines de démonstration<span className="block text-xs text-muted-foreground">
-                    Les officines « Démo » créées par le seed apparaissent dans l&apos;annuaire Honam de ce pays.
+                  <span>Pharmacies de démonstration<span className="block text-xs text-muted-foreground">
+                    Les pharmacies « Démo » créées par le seed apparaissent dans l&apos;annuaire Honam de ce pays.
                   </span></span>
                 </label>
               </div>

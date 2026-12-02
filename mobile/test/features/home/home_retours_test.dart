@@ -1,10 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokou/core/country/country_config.dart';
+import 'package:pokou/core/theme/app_colors.dart';
 import 'package:pokou/features/contacts/data/conversation_summary.dart';
 import 'package:pokou/features/contacts/presentation/discussions_controller.dart';
 import 'package:pokou/features/home/data/home_banner.dart';
 import 'package:pokou/features/home/presentation/home_screen.dart';
+import 'package:pokou/features/honam/data/honam_models.dart';
+import 'package:pokou/features/honam/presentation/honam_controller.dart';
 import 'package:pokou/features/notifications/data/service_notification.dart';
 import 'package:pokou/features/notifications/presentation/notifications_center_screen.dart';
 
@@ -94,8 +98,54 @@ void main() {
   testWidgets('« Découvrir Pokou » apparaît quand la vidéo est réglée', (
     tester,
   ) async {
-    await _pump(tester, video: 'https://youtu.be/presentation');
+    await _pump(tester, video: 'https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS');
     await tester.scrollUntilVisible(find.text('Découvrir Pokou'), 200);
     expect(find.text('Découvrir Pokou'), findsOneWidget);
+  });
+
+  testWidgets('la carte Honam de l’accueil est verte (#1E7A46)', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        currentCountryConfigProvider.overrideWithValue(
+          const CountryConfig(country: 'TG', modules: {'honam'}),
+        ),
+        discussionsProvider.overrideWith(
+          (ref) => Stream.value(const <ConversationSummary>[]),
+        ),
+        honamOrdersProvider.overrideWith(
+          (ref) => Future.value(const <HonamOrder>[]),
+        ),
+        serviceNotificationsProvider.overrideWith(
+          (ref) async => const ServiceNotificationsPage(items: [], unread: 0),
+        ),
+        homeBannersProvider.overrideWith(
+          (ref) => Stream.value(const <HomeBanner>[]),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: localizedHarness(HomeScreen(onOpenTab: (_) {})),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final cardFinder = find.ancestor(
+      of: find.text('Envoyer une ordonnance'),
+      matching: find.byType(DecoratedBox),
+    );
+    final boxes = tester.widgetList<DecoratedBox>(cardFinder);
+    expect(
+      boxes.any(
+        (b) =>
+            b.decoration is BoxDecoration &&
+            (b.decoration as BoxDecoration).color == AppColors.feedbackSuccess,
+      ),
+      isTrue,
+    );
   });
 }

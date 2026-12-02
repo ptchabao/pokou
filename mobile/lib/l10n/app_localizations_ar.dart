@@ -6845,6 +6845,13 @@ class LAr extends L {
   }
 
   @override
+  String get aboutTagline => 'La super app panafricaine';
+
+  @override
+  String get aboutIntro =>
+      'Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s\'adresse à tous les peuples du monde. Elle est faite pour tout le monde.';
+
+  @override
   String get aboutNamesTitle => 'معنى أسمائنا';
 
   @override
@@ -6860,6 +6867,26 @@ class LAr extends L {
   String get aboutAssime => '«في السوق» بلغة الإيوي';
 
   @override
+  String get aboutAblavi => '“Abla” désigne en éwé les natives du mardi.';
+
+  @override
+  String get aboutKimia => '“la paix” en lingala';
+
+  @override
+  String get aboutKomi => 'désigne les natifs du “Samedi” en éwé.';
+
+  @override
+  String get aboutNanaOhene =>
+      'prononcé “Nana Ohini” en Akan (Ghana) signifie “le grand père, le sage”';
+
+  @override
+  String get aboutNanaOhemaa =>
+      'signifie “la Reine mère, grand mère, l\'ancêtre, ou encore Queen mother”';
+
+  @override
+  String get aboutNana => 'est un titre royal qui signifie “votre altesse”.';
+
+  @override
   String get aboutWetri => '«شهر» بلغة الإيوي';
 
   @override
@@ -6868,6 +6895,28 @@ class LAr extends L {
   @override
   String get aboutNextNames =>
       'ستحمل خدماتنا القادمة أيضًا أسماءً من لغات أفريقية.';
+
+  @override
+  String get aboutCommitmentTitle => 'Notre engagement';
+
+  @override
+  String get aboutCommitmentBody =>
+      'Pokou est un écosystème de services numériques exploité par P & ASSOCIÉS.\n\nPokou n\'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve aucun fonds. Tes paiements partent directement de ton compte Mobile Money et passent par des prestataires de services de paiement habilités.\n\nHONAM ne vend pas de médicaments. Il facilite l\'envoi de tes ordonnances et l\'organisation de la livraison, sous la responsabilité de ton pharmacien.';
+
+  @override
+  String get aboutContactTitle => 'Nous contacter';
+
+  @override
+  String get aboutContactSupport => 'Service client';
+
+  @override
+  String get aboutContactGeneral => 'Contact';
+
+  @override
+  String get aboutContactPrivacy => 'Protection des données';
+
+  @override
+  String get aboutContactPhone => 'Téléphone et Pokou';
 
   @override
   String get aboutLicenses => 'تراخيص البرمجيات الحرة';
@@ -10559,7 +10608,7 @@ class LAr extends L {
       'Nouveau numéro vérifié par code ; tous prévenus';
 
   @override
-  String get offiEntryTitle => 'Espace officine';
+  String get offiEntryTitle => 'Espace pharmacie';
 
   @override
   String offiEntryToDo(String pharmacy, int count) {
@@ -10567,11 +10616,11 @@ class LAr extends L {
   }
 
   @override
-  String get offiNotStaffTitle => 'Aucune officine sur ce compte';
+  String get offiNotStaffTitle => 'Aucune pharmacie sur ce compte';
 
   @override
   String get offiNotStaffBody =>
-      'Ce numéro n’est rattaché à l’équipe d’aucune officine Honam.';
+      'Ce numéro n’est rattaché à l’équipe d’aucune pharmacie Honam.';
 
   @override
   String get offiTabOrders => 'Commandes';
@@ -10586,7 +10635,7 @@ class LAr extends L {
   String get offiTabAccount => 'Compte';
 
   @override
-  String get offiLeave => 'Quitter l’espace officine';
+  String get offiLeave => 'Quitter l’espace pharmacie';
 
   @override
   String get offiOpen => 'Ouverte';
@@ -10596,7 +10645,7 @@ class LAr extends L {
 
   @override
   String offiSuspended(String reason) {
-    return 'Officine suspendue : $reason';
+    return 'Pharmacie suspendue : $reason';
   }
 
   @override
@@ -10775,7 +10824,7 @@ class LAr extends L {
 
   @override
   String offiOriginalNotice(String patient) {
-    return '$patient sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à l’officine.';
+    return '$patient sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à la pharmacie.';
   }
 
   @override
@@ -10880,7 +10929,7 @@ class LAr extends L {
 
   @override
   String offiReasonUnavailableHint(String patient) {
-    return '$patient verra d’autres officines proches';
+    return '$patient verra d’autres pharmacies proches';
   }
 
   @override
@@ -10894,7 +10943,7 @@ class LAr extends L {
 
   @override
   String offiReasonInPersonHint(String patient) {
-    return '$patient pourra la retirer à l’officine';
+    return '$patient pourra la retirer à la pharmacie';
   }
 
   @override
@@ -10908,7 +10957,7 @@ class LAr extends L {
 
   @override
   String offiReasonOutOfZoneHint(String patient) {
-    return '$patient verra des officines plus proches';
+    return '$patient verra des pharmacies plus proches';
   }
 
   @override
@@ -10924,7 +10973,7 @@ class LAr extends L {
 
   @override
   String offiRejectMsgUnavailable(String patient) {
-    return 'Bonjour $patient, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des officines proches qui peuvent vous servir.';
+    return 'Bonjour $patient, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des pharmacies proches qui peuvent vous servir.';
   }
 
   @override
@@ -10934,7 +10983,7 @@ class LAr extends L {
 
   @override
   String offiRejectMsgInPerson(String patient) {
-    return 'Bonjour $patient, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à l’officine.';
+    return 'Bonjour $patient, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à la pharmacie.';
   }
 
   @override
@@ -10944,7 +10993,7 @@ class LAr extends L {
 
   @override
   String offiRejectMsgOutOfZone(String patient) {
-    return 'Bonjour $patient, votre adresse est hors de notre zone de livraison. Honam vous propose des officines plus proches.';
+    return 'Bonjour $patient, votre adresse est hors de notre zone de livraison. Honam vous propose des pharmacies plus proches.';
   }
 
   @override
@@ -11005,7 +11054,7 @@ class LAr extends L {
 
   @override
   String get offiNext2 =>
-      'Honam lui propose les officines ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.';
+      'Honam lui propose les pharmacies ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.';
 
   @override
   String get offiNext3 =>
@@ -11097,7 +11146,7 @@ class LAr extends L {
       'Rien n’a été reçu : la commande est close sans remboursement, et la patiente est prévenue.';
 
   @override
-  String get offiCancelUnpaidReason => 'Paiement non reçu par l’officine';
+  String get offiCancelUnpaidReason => 'Paiement non reçu par la pharmacie';
 
   @override
   String get offiPaymentMissingTitle => 'Paiement non reçu';
@@ -11154,7 +11203,7 @@ class LAr extends L {
 
   @override
   String offiNotReceivedMessage(String patient, String amount, String wallet) {
-    return 'Bonjour $patient, l’officine n’a pas reçu vos $amount sur $wallet. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.';
+    return 'Bonjour $patient, la pharmacie n’a pas reçu vos $amount sur $wallet. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.';
   }
 
   @override
@@ -11164,7 +11213,7 @@ class LAr extends L {
     String expected,
     String rest,
   ) {
-    return 'Bonjour $patient, l’officine a reçu $received au lieu de $expected. Il reste $rest à payer pour que nous préparions votre commande.';
+    return 'Bonjour $patient, la pharmacie a reçu $received au lieu de $expected. Il reste $rest à payer pour que nous préparions votre commande.';
   }
 
   @override
@@ -11241,7 +11290,7 @@ class LAr extends L {
 
   @override
   String get offiCancelPaidReason =>
-      'Commande annulée par l’officine ; remboursement complet';
+      'Commande annulée par la pharmacie ; remboursement complet';
 
   @override
   String offiRefundTitle(String patient) {
@@ -11357,7 +11406,7 @@ class LAr extends L {
   String get offiCourseNoCourier => 'Course, aucun coursier appelé';
 
   @override
-  String get offiLeftForPharmacy => 'Reste pour l’officine';
+  String get offiLeftForPharmacy => 'Reste pour la pharmacie';
 
   @override
   String get offiWhatHonamKeeps => 'Ce que retient Honam';
@@ -11408,7 +11457,7 @@ class LAr extends L {
   String get offiBy => 'Par';
 
   @override
-  String get offiByYourWallet => 'Votre officine, sur son wallet';
+  String get offiByYourWallet => 'Votre pharmacie, sur son wallet';
 
   @override
   String offiSealedNote(String patient) {
@@ -11427,7 +11476,7 @@ class LAr extends L {
   String get offiRetrySearch => 'Actualiser la recherche';
 
   @override
-  String get offiProposePickupTitle => 'Proposer le retrait à l’officine';
+  String get offiProposePickupTitle => 'Proposer le retrait à la pharmacie';
 
   @override
   String offiProposePickupBody(String patient, String amount) {
@@ -11439,7 +11488,7 @@ class LAr extends L {
 
   @override
   String offiPickupMessage(String patient, String amount) {
-    return 'Bonjour $patient, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à l’officine : nous vous rembourserons alors la course de $amount.';
+    return 'Bonjour $patient, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à la pharmacie : nous vous rembourserons alors la course de $amount.';
   }
 
   @override
@@ -11565,7 +11614,7 @@ class LAr extends L {
 
   @override
   String offiOriginalReturnedAt(String date) {
-    return 'Rapportée à l’officine le $date.';
+    return 'Rapportée à la pharmacie le $date.';
   }
 
   @override
@@ -11598,7 +11647,7 @@ class LAr extends L {
 
   @override
   String offiInviteYourCouriersBody(int minutes) {
-    return 'Vos courses leur sont proposées en premier, pendant $minutes min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres officines. Ils doivent être coursiers Pokou validés.';
+    return 'Vos courses leur sont proposées en premier, pendant $minutes min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres pharmacies. Ils doivent être coursiers Pokou validés.';
   }
 
   @override
@@ -11673,7 +11722,7 @@ class LAr extends L {
 
   @override
   String offiChatNotice(String patient) {
-    return 'Discussion entre l’officine et le coursier, liée à la course de $patient. La patiente ne la voit pas. Les numéros restent masqués.';
+    return 'Discussion entre la pharmacie et le coursier, liée à la course de $patient. La patiente ne la voit pas. Les numéros restent masqués.';
   }
 
   @override
@@ -11914,7 +11963,7 @@ class LAr extends L {
   }
 
   @override
-  String get offiOnDuty => 'Officine de garde';
+  String get offiOnDuty => 'Pharmacie de garde';
 
   @override
   String get offiOnDutyHint =>
@@ -12323,7 +12372,7 @@ class LAr extends L {
 
   @override
   String get courierAccidentBody =>
-      'L’officine est prévenue et la course est réattribuée';
+      'La pharmacie est prévenue et la course est réattribuée';
 
   @override
   String get courierAddZone => 'Ajouter un quartier';
@@ -12373,7 +12422,7 @@ class LAr extends L {
 
   @override
   String get courierAwaitingPayment =>
-      'Livrée · paiement de l’officine en attente';
+      'Livrée · paiement de la pharmacie en attente';
 
   @override
   String get courierBack => 'le verso';
@@ -12512,7 +12561,7 @@ class LAr extends L {
 
   @override
   String courierEarningsNote(String wallet) {
-    return 'Chaque officine te paie la course sur ton wallet $wallet. Un paiement en retard se signale depuis la course.';
+    return 'Chaque pharmacie te paie la course sur ton wallet $wallet. Un paiement en retard se signale depuis la course.';
   }
 
   @override
@@ -12757,7 +12806,7 @@ class LAr extends L {
 
   @override
   String courierNotYetBody(String city) {
-    return 'Aucune officine de $city n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.';
+    return 'Aucune pharmacie de $city n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.';
   }
 
   @override
@@ -12821,14 +12870,15 @@ class LAr extends L {
 
   @override
   String get courierPaidByPharmacy =>
-      'versés par l’officine sur ton wallet, quand tu veux, près de chez toi';
+      'versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi';
 
   @override
   String get courierPaidByPharmacyShort =>
-      'payés par l’officine sur ton wallet';
+      'payés par la pharmacie sur ton wallet';
 
   @override
-  String get courierPaidOnYourWallet => 'Payée par l’officine sur ton wallet.';
+  String get courierPaidOnYourWallet =>
+      'Payée par la pharmacie sur ton wallet.';
 
   @override
   String courierPaidRides(int count) {
@@ -12861,7 +12911,7 @@ class LAr extends L {
   }
 
   @override
-  String get courierPharmacyWrote => 'Ce qu’a écrit l’officine';
+  String get courierPharmacyWrote => 'Ce qu’a écrit la pharmacie';
 
   @override
   String courierPickedUpAt(String when) {
@@ -12880,7 +12930,7 @@ class LAr extends L {
 
   @override
   String courierPositionShared(String name) {
-    return 'Ta position est partagée avec $name et l’officine jusqu’à la remise.';
+    return 'Ta position est partagée avec $name et la pharmacie jusqu’à la remise.';
   }
 
   @override
@@ -12910,7 +12960,7 @@ class LAr extends L {
       'Le patient veut te payer la course en espèces. Que fais-tu ?';
 
   @override
-  String get courierQuiz1Right => 'Je refuse : l’officine me paie';
+  String get courierQuiz1Right => 'Je refuse : la pharmacie me paie';
 
   @override
   String get courierQuiz1Wrong => 'J’accepte, c’est plus simple';
@@ -12963,7 +13013,7 @@ class LAr extends L {
   }
 
   @override
-  String get courierReturnParcel => 'Rapporter le colis à l’officine';
+  String get courierReturnParcel => 'Rapporter le colis à la pharmacie';
 
   @override
   String get courierReviewNotice =>
@@ -13000,7 +13050,8 @@ class LAr extends L {
   String get courierRule2 => 'Tu n’encaisses rien du patient';
 
   @override
-  String get courierRule2Body => 'L’officine te paie la course sur ton wallet.';
+  String get courierRule2Body =>
+      'La pharmacie te paie la course sur ton wallet.';
 
   @override
   String get courierRule3 => 'Le code vient du patient';
@@ -13257,7 +13308,7 @@ class LAr extends L {
 
   @override
   String get courierWalletNotice =>
-      'Les officines te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.';
+      'Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.';
 
   @override
   String get courierWalletNumber => 'Numéro du wallet';
@@ -13322,11 +13373,11 @@ class LAr extends L {
 
   @override
   String get courierRideReleased =>
-      'La course est rendue à l’officine, qui la réattribue. Ce n’est pas un défaut.';
+      'La course est rendue à la pharmacie, qui la réattribue. Ce n’est pas un défaut.';
 
   @override
   String get courierParcelReturned =>
-      'Colis à rapporter fermé à l’officine. Ce n’est pas un défaut.';
+      'Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.';
 
   @override
   String get courierBecomeHonam => 'Devenir coursier Honam';
@@ -14074,7 +14125,7 @@ class LAr extends L {
 
   @override
   String offiChatPatientNotice(String patient) {
-    return 'Discussion entre l’officine et $patient. Le coursier ne la voit pas. Les numéros restent masqués.';
+    return 'Discussion entre la pharmacie et $patient. Le coursier ne la voit pas. Les numéros restent masqués.';
   }
 
   @override
@@ -15961,4 +16012,16 @@ class LAr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
+
+  @override
+  String get statusReplyUnavailable => 'Ce statut a expiré ou a été supprimé.';
+
+  @override
+  String get statusOverlayTextHint => 'Écrire sur le média…';
+
+  @override
+  String get statusColorFilter => 'Couleur';
+
+  @override
+  String get statusOriginalColor => 'Original';
 }

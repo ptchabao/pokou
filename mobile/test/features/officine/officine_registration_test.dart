@@ -100,11 +100,11 @@ void main() {
       _app(repository, const Scaffold(body: OfficineEntryCard())),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Référencer mon officine'), findsOneWidget);
+    expect(find.text('Référencer ma pharmacie'), findsOneWidget);
 
-    await tester.tap(find.text('Référencer mon officine'));
+    await tester.tap(find.text('Référencer ma pharmacie'));
     await tester.pumpAndSettle();
-    expect(find.text('Référencer votre officine'), findsOneWidget);
+    expect(find.text('Référencer votre pharmacie'), findsOneWidget);
     expect(find.text('Étape 1 sur 3'), findsOneWidget);
     expect(find.text('Autorisation d’ouverture'), findsOneWidget);
   });
@@ -162,7 +162,7 @@ void main() {
     expect(find.text('Choisissez votre formule'), findsOneWidget);
     expect(find.text('Étape 2 sur 3'), findsOneWidget);
     expect(find.text('2 mois offerts'), findsOneWidget);
-    expect(find.text('Votre officine visible des patients proches'), findsOne);
+    expect(find.text('Votre pharmacie visible des patients proches'), findsOne);
 
     await tester.tap(find.text('Wétri HONAM'));
     await tester.pump();

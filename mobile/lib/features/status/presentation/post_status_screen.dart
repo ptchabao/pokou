@@ -42,8 +42,12 @@ class PostStatusScreen extends ConsumerStatefulWidget {
 class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   _Mode _mode = _Mode.text;
   StatusTextStyle _style = StatusTextStyle.plain;
+  StatusTextStyle _mediaStyle = StatusTextStyle.plain;
+  bool _showMediaTextEditor = false;
+  bool _showMediaColorBar = false;
   final _textController = TextEditingController();
   final _captionController = TextEditingController();
+  final _mediaOverlayFocus = FocusNode();
 
   XFile? _pickedFile;
   String? _pickedContentType; // IMAGE | VIDEO
@@ -72,6 +76,7 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   void dispose() {
     _textController.dispose();
     _captionController.dispose();
+    _mediaOverlayFocus.dispose();
     _previewController?.dispose();
     super.dispose();
   }
@@ -188,6 +193,9 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     setState(() {
       _pickedFile = picked;
       _pickedContentType = video ? 'VIDEO' : 'IMAGE';
+      _mediaStyle = StatusTextStyle.plain;
+      _showMediaTextEditor = false;
+      _showMediaColorBar = false;
       _mode = _Mode.mediaPreview;
     });
   }
@@ -220,6 +228,11 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     final file = _pickedFile;
     final contentType = _pickedContentType;
     if (file == null || contentType == null) return;
+    final rawCaption = _captionController.text.trim();
+    final hasCustomStyle = _mediaStyle.background != 0 || _mediaStyle.font != 0;
+    final encodedCaption = rawCaption.isEmpty && !hasCustomStyle
+        ? null
+        : StatusTextStyle.encode(_mediaStyle, rawCaption);
     try {
       final bytes = await file.readAsBytes();
       await ref
@@ -231,7 +244,7 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                 lookupMimeType(file.name) ??
                 (contentType == 'VIDEO' ? 'video/mp4' : 'image/jpeg'),
             contentType: contentType,
-            caption: _captionController.text,
+            caption: encodedCaption,
           );
     } catch (_) {
       _showPublishFailed();
@@ -246,7 +259,36 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
       _previewController = null;
       _pickedFile = null;
       _pickedContentType = null;
+      _mediaStyle = StatusTextStyle.plain;
+      _showMediaTextEditor = false;
+      _showMediaColorBar = false;
       _mode = _Mode.text;
+    });
+  }
+
+  void _toggleMediaTextEditor() {
+    setState(() {
+      _showMediaTextEditor = !_showMediaTextEditor;
+      if (_showMediaTextEditor) {
+        _showMediaColorBar = false;
+      }
+    });
+    if (_showMediaTextEditor) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _mediaOverlayFocus.requestFocus();
+      });
+    } else {
+      _mediaOverlayFocus.unfocus();
+    }
+  }
+
+  void _toggleMediaColorBar() {
+    _mediaOverlayFocus.unfocus();
+    setState(() {
+      _showMediaColorBar = !_showMediaColorBar;
+      if (_showMediaColorBar) {
+        _showMediaTextEditor = false;
+      }
     });
   }
 
@@ -456,12 +498,15 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
       fit: StackFit.expand,
       children: [
         Center(
-          child: isVideo
-              ? AspectRatio(
-                  aspectRatio: previewController.value.aspectRatio,
-                  child: VideoPlayer(previewController),
-                )
-              : Image.file(File(file.path), fit: BoxFit.contain),
+          child: StatusMediaTint(
+            backgroundIndex: _mediaStyle.background,
+            child: isVideo
+                ? AspectRatio(
+                    aspectRatio: previewController.value.aspectRatio,
+                    child: VideoPlayer(previewController),
+                  )
+                : Image.file(File(file.path), fit: BoxFit.contain),
+          ),
         ),
         // Un voile en haut et en bas : les commandes restent lisibles sur
         // une photo claire.
@@ -482,6 +527,50 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
             ),
           ),
         ),
+        if (_showMediaTextEditor)
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: TextField(
+                contextMenuBuilder: pokouContextMenuBuilder,
+                controller: _captionController,
+                focusNode: _mediaOverlayFocus,
+                maxLines: null,
+                maxLength: 700,
+                textAlign: TextAlign.center,
+                textCapitalization: TextCapitalization.sentences,
+                cursorColor: Colors.white,
+                style: _mediaStyle
+                    .textStyle(_captionController.text)
+                    .copyWith(
+                      color: Colors.white,
+                      fontSize: 28,
+                      shadows: const [
+                        Shadow(blurRadius: 8, color: Colors.black87),
+                      ],
+                    ),
+                decoration: InputDecoration(
+                  hintText: l.statusOverlayTextHint,
+                  hintStyle: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 22,
+                  ),
+                  filled: true,
+                  fillColor: Colors.black45,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(18),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                  counterText: '',
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ),
+          ),
         SafeArea(
           child: Column(
             children: [
@@ -495,11 +584,33 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                       icon: const Icon(Icons.close, color: Colors.white),
                     ),
                     const Spacer(),
-                    // « T » : ajouter une légende texte par-dessus la photo.
+                    if (_showMediaTextEditor) ...[
+                      _GlassButton(
+                        tooltip: l.statusChangeFont,
+                        ink: Colors.white,
+                        onTap: posting
+                            ? null
+                            : () => setState(
+                                () => _mediaStyle = _mediaStyle.copyWith(
+                                  font:
+                                      (_mediaStyle.font + 1) %
+                                      statusFonts.length,
+                                ),
+                              ),
+                        child: Text(
+                          'Aa',
+                          style: _mediaStyle
+                              .textStyle('Aa')
+                              .copyWith(color: Colors.white, fontSize: 17, height: 1),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    // « T » : ajouter une légende texte par-dessus le média.
                     _GlassButton(
                       tooltip: l.statusText,
                       ink: Colors.white,
-                      onTap: null,
+                      onTap: posting ? null : _toggleMediaTextEditor,
                       child: const Text(
                         'T',
                         style: TextStyle(
@@ -510,13 +621,11 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    // Le crayon ouvre le même champ : il n'y a qu'une seule
-                    // légende à cet écran, le réserver à un futur éditeur
-                    // (recadrage, dessin) n'a rien à annoncer aujourd'hui.
+                    // Crayon : filtre couleur optionnel sur le média.
                     _GlassButton(
-                      tooltip: l.actionEdit,
+                      tooltip: l.statusColorFilter,
                       ink: Colors.white,
-                      onTap: null,
+                      onTap: posting ? null : _toggleMediaColorBar,
                       child: const Icon(
                         Icons.edit_outlined,
                         color: Colors.white,
@@ -527,9 +636,67 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                 ),
               ),
               const Spacer(),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                child: TextField(
+              if (_showMediaColorBar)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: SizedBox(
+                    height: 44,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: statusBackgrounds.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
+                      itemBuilder: (context, index) => index == 0
+                          ? Semantics(
+                              button: true,
+                              selected: _mediaStyle.background == 0,
+                              label: l.statusOriginalColor,
+                              child: GestureDetector(
+                                onTap: () => setState(
+                                  () => _mediaStyle = _mediaStyle.copyWith(
+                                    background: 0,
+                                  ),
+                                ),
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 160),
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.black54,
+                                    border: Border.all(
+                                      color: _mediaStyle.background == 0
+                                          ? Colors.white
+                                          : Colors.white38,
+                                      width: _mediaStyle.background == 0 ? 2 : 1,
+                                    ),
+                                  ),
+                                  child: const Icon(
+                                    Icons.block,
+                                    color: Colors.white,
+                                    size: 18,
+                                  ),
+                                ),
+                              ),
+                            )
+                          : _Swatch(
+                              background: statusBackgrounds[index],
+                              selected: index == _mediaStyle.background,
+                              ring: Colors.white,
+                              label: l.statusBackgroundNumber('$index'),
+                              onTap: () => setState(
+                                () => _mediaStyle = _mediaStyle.copyWith(
+                                  background: index,
+                                ),
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+              if (!_showMediaTextEditor)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: TextField(
                   contextMenuBuilder: pokouContextMenuBuilder,
                   controller: _captionController,
                   minLines: 1,

@@ -1,4 +1,4 @@
-"""Les pages « projet » du site : Officine, Livreur, Kory.
+"""Les pages « projet » du site : Pharmacie, Livreur, Kory.
 
 Chacune explique le projet à qui il s'adresse et finit par l'inscription.
 Les montants qui changent d'un pays à l'autre (prix de la course, frais
@@ -55,12 +55,12 @@ def _header(active: str) -> str:
         {link("/#discussions", "Discussions", "")}
         {link("/kory", "Kory", "kory")}
         {link("/#honam", "Honam", "")}
-        {link("/officine", "Officine", "officine")}
+        {link("/officine", "Pharmacie", "officine")}
         {link("/livreur", "Livreur", "livreur")}
         {link("/#confidentialite", "Confidentialité", "")}
       </nav>
       <div class="nav__end">
-        <a class="nav__link" href="{OFFICINE_URL}">Espace officine</a>
+        <a class="nav__link" href="{OFFICINE_URL}">Espace pharmacie</a>
         <a class="btn btn--dark btn--sm" href="/#telecharger">Télécharger</a>
       </div>
     </div>
@@ -75,7 +75,7 @@ _FOOTER = f"""
         <p>La messagerie et les services du quotidien, pensés depuis l'Afrique.</p>
       </div>
       <nav aria-label="Pokou"><h4>Pokou</h4><a href="/#discussions">Discussions</a><a href="/kory">Kory</a><a href="/#honam">Honam</a><a href="/#assime">Assimé</a></nav>
-      <nav aria-label="Rejoindre"><h4>Rejoindre</h4><a href="/officine">Inscrire mon officine</a><a href="/livreur">Devenir livreur</a><a href="{OFFICINE_URL}">Espace officine</a></nav>
+      <nav aria-label="Rejoindre"><h4>Rejoindre</h4><a href="/officine">Inscrire ma pharmacie</a><a href="/livreur">Devenir livreur</a><a href="{OFFICINE_URL}">Espace pharmacie</a></nav>
       <nav aria-label="Aide"><h4>Aide</h4><a href="mailto:support@pokou.app">support@pokou.app</a><a href="/compte/suppression/">Supprimer mon compte</a></nav>
       <nav aria-label="Légal"><h4>Légal</h4><a href="/conditions">Conditions d'utilisation</a><a href="/confidentialite">Confidentialité</a></nav>
     </div>
@@ -180,7 +180,7 @@ def _store_button() -> str:
             '<span class="store__text"><small>Disponible sur</small>Google Play</span></a>')
 
 
-# ── Officine ────────────────────────────────────────────────────────────────
+# ── Pharmacie ────────────────────────────────────────────────────────────────
 
 def officine_page() -> str:
     body = f"""
@@ -188,11 +188,11 @@ def officine_page() -> str:
       <div class="hero hero--page mesh mesh--warm">
         <div class="hero__text">
           <span class="pill"><i class="ico ico--honam" aria-hidden="true"></i>Honam · pour les pharmacies</span>
-          <h1>Votre officine, à portée de tout le quartier.</h1>
+          <h1>Votre pharmacie, à portée de tout le quartier.</h1>
           <p class="lead">Recevez les ordonnances des patients proches, envoyez un devis en quelques gestes, encaissez par mobile money et faites livrer par un coursier Pokou. Sans site à créer, sans caisse à changer.</p>
           <div class="row">
-            <a class="btn btn--dark" href="#inscription">Inscrire mon officine</a>
-            <a class="btn btn--ghost" href="{OFFICINE_URL}">Déjà inscrite ? Espace officine</a>
+            <a class="btn btn--dark" href="#inscription">Inscrire ma pharmacie</a>
+            <a class="btn btn--ghost" href="{OFFICINE_URL}">Déjà inscrite ? Espace pharmacie</a>
           </div>
         </div>
         <div class="hero__visual hero__visual--shot" aria-hidden="true">
@@ -208,7 +208,7 @@ def officine_page() -> str:
         <span class="caps center-block">Comment ça marche</span>
         <h2 class="center">De l'ordonnance à la livraison.</h2>
         {_steps([
-            ("Le patient envoie son ordonnance", "Il la photographie dans Pokou et choisit votre officine parmi les pharmacies proches."),
+            ("Le patient envoie son ordonnance", "Il la photographie dans Pokou et choisit votre pharmacie parmi les pharmacies proches."),
             ("Vous répondez par un devis", "Médicaments disponibles, prix, et course de livraison : le patient voit le total avant de payer."),
             ("Le patient paie depuis son wallet", "Le paiement mobile money est confirmé dans votre espace. Vous préparez la commande."),
             ("Un coursier livre, contre un code", "Vous demandez un coursier Pokou ; la livraison est confirmée par le code que le patient remet."),
@@ -265,10 +265,10 @@ def officine_page() -> str:
         <div class="howto">
           <h3>S'inscrire en quatre étapes</h3>
           <ol>
-            <li>Installez Pokou et créez votre compte avec le numéro de l'officine.</li>
-            <li>Dans « Plus », ouvrez « Espace officine » puis « Référencer votre officine ».</li>
+            <li>Installez Pokou et créez votre compte avec le numéro de la pharmacie.</li>
+            <li>Dans « Plus », ouvrez « Espace pharmacie » puis « Référencer votre pharmacie ».</li>
             <li>Renseignez le nom, l'adresse, le n° d'autorisation d'exercice et l'autorisation d'ouverture.</li>
-            <li>Choisissez Wétri ou Épé : l'officine apparaît aux patients dès la validation par l'équipe Pokou.</li>
+            <li>Choisissez Wétri ou Épé : la pharmacie apparaît aux patients dès la validation par l'équipe Pokou.</li>
           </ol>
           <div class="row">{_store_button()}<a class="btn btn--ghost" href="mailto:support@pokou.app?subject=Inscription%20officine">Être rappelé</a></div>
         </div>
@@ -279,14 +279,14 @@ def officine_page() -> str:
       <div class="wrap narrow">
         <h2 class="center">Questions fréquentes</h2>
         {_faq([
-            ("Qui peut s'inscrire ?", "Les pharmacies autorisées dans leur pays. L'équipe Pokou vérifie l'autorisation avant d'ouvrir l'officine aux patients."),
+            ("Qui peut s'inscrire ?", "Les pharmacies autorisées dans leur pays. L'équipe Pokou vérifie l'autorisation avant d'ouvrir la pharmacie aux patients."),
             ("Les médicaments sur ordonnance sont-ils contrôlés ?", "Oui : un médicament sur ordonnance n'est délivré que sur présentation de l'ordonnance, sous la responsabilité du pharmacien. L'original est récupéré à la livraison quand il le faut."),
-            ("Qui paie le coursier ?", "La course est comprise dans le devis payé par le patient. L'officine verse au coursier le prix de la course sur son wallet."),
-            ("Faut-il un ordinateur ?", "Non. Tout se fait depuis l'application ; l'espace officine en ligne est un plus pour le comptoir."),
+            ("Qui paie le coursier ?", "La course est comprise dans le devis payé par le patient. La pharmacie verse au coursier le prix de la course sur son wallet."),
+            ("Faut-il un ordinateur ?", "Non. Tout se fait depuis l'application ; l'espace pharmacie en ligne est un plus pour le comptoir."),
         ])}
       </div>
     </section>
-    {_cta("Ouvrez votre comptoir à tout le quartier.", "L'inscription prend quelques minutes depuis l'application.", ("Inscrire mon officine", PLAY_URL), ("Espace officine", OFFICINE_URL))}"""
+    {_cta("Ouvrez votre comptoir à tout le quartier.", "L'inscription prend quelques minutes depuis l'application.", ("Inscrire ma pharmacie", PLAY_URL), ("Espace pharmacie", OFFICINE_URL))}"""
     return _page("Pokou pour les pharmacies – Honam",
                  "Recevez les ordonnances des patients proches, envoyez un devis, encaissez par mobile money et faites livrer par un coursier Pokou.",
                  "officine", body)
@@ -297,14 +297,14 @@ def officine_page() -> str:
 def livreur_page() -> str:
     togo = _togo()
     ride = _fcfa(togo.get("delivery_price"))
-    earn = f"{ride} par course au Togo" if ride else "le prix de la course, payé par l'officine"
+    earn = f"{ride} par course au Togo" if ride else "le prix de la course, payé par la pharmacie"
     body = f"""
     <section class="hero-shell">
       <div class="hero hero--page mesh mesh--warm">
         <div class="hero__text">
           <span class="pill"><i class="ico ico--coursier" aria-hidden="true"></i>Honam · devenir livreur</span>
           <h1>Gagne de l'argent en livrant près de chez toi.</h1>
-          <p class="lead">Livre les médicaments des pharmacies de ton quartier, à moto, à vélo ou à pied. Tu choisis tes courses, l'officine te paie sur ton wallet.</p>
+          <p class="lead">Livre les médicaments des pharmacies de ton quartier, à moto, à vélo ou à pied. Tu choisis tes courses, la pharmacie te paie sur ton wallet.</p>
           <div class="row">
             <a class="btn btn--dark" href="#inscription">Devenir livreur</a>
             <a class="btn btn--ghost" href="#comment">Comment ça marche</a>
@@ -314,7 +314,7 @@ def livreur_page() -> str:
           <div class="earn">
             <span class="earn__label">Tu gagnes</span>
             <strong class="earn__amount">{html.escape(ride or "—")}</strong>
-            <span class="earn__sub">par course · payé par l'officine</span>
+            <span class="earn__sub">par course · payé par la pharmacie</span>
             <div class="earn__rows">
               <span>Courses d'essai</span><b>5, sans commission</b>
               <span>Moto</span><b>jusqu'à 8 km</b>
@@ -333,10 +333,10 @@ def livreur_page() -> str:
         <span class="caps center-block">Comment ça marche</span>
         <h2 class="center">Une course, quatre étapes.</h2>
         {_steps([
-            ("Une officine demande un coursier", "Tu reçois la course si elle est à ta portée : adresse, distance et prix affichés."),
+            ("Une pharmacie demande un coursier", "Tu reçois la course si elle est à ta portée : adresse, distance et prix affichés."),
             ("Tu acceptes et tu récupères", "La commande t'attend au comptoir, prête et payée par le patient."),
             ("Tu livres le patient", "Il te remet son code de livraison : la course est confirmée tout de suite."),
-            ("L'officine te paie", f"Sur ton wallet mobile money : {earn}."),
+            ("La pharmacie te paie", f"Sur ton wallet mobile money : {earn}."),
         ])}
       </div>
     </section>
@@ -385,7 +385,7 @@ def livreur_page() -> str:
         <h2 class="center">Questions fréquentes</h2>
         {_faq([
             ("Je peux livrer quand je veux ?", "Oui. Tu te mets disponible quand tu veux, et tu acceptes seulement les courses qui t'arrangent."),
-            ("Qui me paie, et quand ?", "L'officine te verse le prix de la course sur ton wallet. Un paiement en retard se signale depuis la course."),
+            ("Qui me paie, et quand ?", "La pharmacie te verse le prix de la course sur ton wallet. Un paiement en retard se signale depuis la course."),
             ("Que se passe-t-il en cas de problème ?", "Un retard ou une livraison manquée se signale dans l'application. Trois défauts entraînent une suspension, pour protéger les patients."),
             ("Je peux inviter un ami ?", "Oui : ton code de parrainage lui offre des courses simples pour commencer, et toi des courses offertes à sa première livraison."),
         ])}

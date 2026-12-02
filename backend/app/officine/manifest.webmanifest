@@ -1,6 +1,6 @@
 {
-  "name": "Honam — espace officine",
-  "short_name": "Honam Officine",
+  "name": "Honam — espace pharmacie",
+  "short_name": "Honam Pharmacie",
   "start_url": "/officine/",
   "scope": "/officine/",
   "display": "standalone",

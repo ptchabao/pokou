@@ -71,9 +71,9 @@ const COURIER_DIALOG = {
 } as const
 
 const PHARMACY_DIALOG = {
-  suspend: { title: "Suspendre cette officine ?", description: "Elle disparaît de l'annuaire et ne reçoit plus d'ordonnance. Son équipe est prévenue.", confirm: "Suspendre", destructive: true },
-  reactivate: { title: "Réactiver cette officine ?", description: "Si un remboursement ou une course reste impayé, la règle HON-35 la suspendra de nouveau.", confirm: "Réactiver", destructive: false },
-  exclude: { title: "Exclure cette officine ?", description: "Décision définitive de l'équipe (HON-35) : elle ne se lève qu'à la main.", confirm: "Exclure", destructive: true },
+  suspend: { title: "Suspendre cette pharmacie ?", description: "Elle disparaît de l'annuaire et ne reçoit plus d'ordonnance. Son équipe est prévenue.", confirm: "Suspendre", destructive: true },
+  reactivate: { title: "Réactiver cette pharmacie ?", description: "Si un remboursement ou une course reste impayé, la règle HON-35 la suspendra de nouveau.", confirm: "Réactiver", destructive: false },
+  exclude: { title: "Exclure cette pharmacie ?", description: "Décision définitive de l'équipe (HON-35) : elle ne se lève qu'à la main.", confirm: "Exclure", destructive: true },
 } as const
 
 const EMPTY_PHARMACY = { country: "TG", name: "", address: "", phone: "", opening_hours: "", latitude: "", longitude: "", wallet_phone: "", titulaire_phone: "" }
@@ -96,7 +96,7 @@ export function HonamView({ tab }: { tab: string }) {
   const order = useApi<OrderDetail>(orderId ? `/admin/honam/orders/${orderId}` : null)
   const od = orderId && order.data?.id === orderId ? order.data : null
 
-  // Officines
+  // Pharmacies
   const [pq, setPq] = React.useState("")
   const [pstatus, setPstatus] = React.useState("all")
   const [ppage, setPpage] = React.useState(1)
@@ -129,7 +129,7 @@ export function HonamView({ tab }: { tab: string }) {
   }
 
   async function verifyWallet(id: number) {
-    await act(`/admin/honam/pharmacies/${id}/verify-wallet`, {}, "Wallet validé : l'officine peut recevoir des paiements").catch(() => {})
+    await act(`/admin/honam/pharmacies/${id}/verify-wallet`, {}, "Wallet validé : la pharmacie peut recevoir des paiements").catch(() => {})
     pharmacy.reload(); pharmacies.reload()
   }
 
@@ -143,7 +143,7 @@ export function HonamView({ tab }: { tab: string }) {
           opening_hours: creating.opening_hours || null,
           latitude: Number(creating.latitude), longitude: Number(creating.longitude),
         },
-      }, "Officine créée")
+      }, "Pharmacie créée")
       setCreating(null)
       pharmacies.reload()
       setPharmacyId(created.id)
@@ -153,8 +153,8 @@ export function HonamView({ tab }: { tab: string }) {
   const dialog = pending?.kind === "cancel"
     ? { title: "Annuler cette commande (litige) ?", confirm: "Annuler la commande", destructive: true,
         description: pending.order.refund_on_cancel && refund
-          ? "Le patient a payé l'officine : le remboursement complet devient dû (2 h, sinon suspension automatique de l'officine). Patient et officine voient ce motif."
-          : "Patient et officine sont prévenus et voient ce motif." }
+          ? "Le patient a payé la pharmacie : le remboursement complet devient dû (2 h, sinon suspension automatique de la pharmacie). Patient et pharmacie voient ce motif."
+          : "Patient et pharmacie sont prévenus et voient ce motif." }
     : pending?.kind === "pharmacy" ? PHARMACY_DIALOG[pending.action]
     : pending?.kind === "courier" ? COURIER_DIALOG[pending.action]
     : null
@@ -180,9 +180,9 @@ export function HonamView({ tab }: { tab: string }) {
   }
 
   return (
-    <ConsoleShell title={`Honam · ${({orders: "Commandes", pharmacies: "Officines", couriers: "Coursiers", waitlist: "Liste d'attente"} as Record<string, string>)[tab] ?? ""}`} permission="honam.view"
+    <ConsoleShell title={`Honam · ${({orders: "Commandes", pharmacies: "Pharmacies", couriers: "Coursiers", waitlist: "Liste d'attente"} as Record<string, string>)[tab] ?? ""}`} permission="honam.view"
       actions={manage && tab === "pharmacies" ? (
-        <Button size="sm" onClick={() => setCreating({ ...EMPTY_PHARMACY })}><IconPlus className="size-4" />Nouvelle officine</Button>
+        <Button size="sm" onClick={() => setCreating({ ...EMPTY_PHARMACY })}><IconPlus className="size-4" />Nouvelle pharmacie</Button>
       ) : undefined}>
       <Tabs value={tab}>
 
@@ -191,7 +191,7 @@ export function HonamView({ tab }: { tab: string }) {
             Données de santé protégées : la console ne montre jamais l&apos;ordonnance, les produits ni les notes du patient — seulement les étapes et les montants.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <SearchInput placeholder="N° de commande ou officine…" onSearch={(v) => { setOq(v); setOpage(1) }} />
+            <SearchInput placeholder="N° de commande ou pharmacie…" onSearch={(v) => { setOq(v); setOpage(1) }} />
             <Select value={ostatus} onValueChange={(v) => { setOstatus(v); setOpage(1) }}>
               <SelectTrigger className="w-52"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -209,7 +209,7 @@ export function HonamView({ tab }: { tab: string }) {
             onRowClick={(o) => setOrderId(o.id)} empty="Aucune commande." illustration="honam"
             columns={[
               { header: "N°", cell: (o) => `#${o.id}` },
-              { header: "Officine", cell: (o) => o.pharmacy ?? "—" },
+              { header: "Pharmacie", cell: (o) => o.pharmacy ?? "—" },
               { header: "Patient", cell: (o) => o.patient ?? "—" },
               { header: "Total", cell: (o) => o.total !== null ? <span className="tabular-nums">{fcfa(o.total)}</span> : "—" },
               { header: "Étape", cell: (o) => (
@@ -236,9 +236,9 @@ export function HonamView({ tab }: { tab: string }) {
           </div>
           {pharmacies.error && <p className="text-sm text-destructive">{pharmacies.error}</p>}
           <SimpleTable rows={pharmacies.data?.items ?? null} page={ppage} total={pharmacies.data?.total} size={25} onPage={setPpage}
-            onRowClick={(p) => setPharmacyId(p.id)} empty="Aucune officine." illustration="honam"
+            onRowClick={(p) => setPharmacyId(p.id)} empty="Aucune pharmacie." illustration="honam"
             columns={[
-              { header: "Officine", cell: (p) => (
+              { header: "Pharmacie", cell: (p) => (
                 <div className="flex flex-col"><span className="font-medium">{p.name}</span>
                   <span className="text-xs text-muted-foreground">{p.country} · {p.address}</span></div>
               ) },
@@ -295,7 +295,7 @@ export function HonamView({ tab }: { tab: string }) {
             columns={[
               { header: "Pays", cell: (w) => w.country },
               { header: "Ville", cell: (w) => w.city },
-              { header: "Rôle", cell: (w) => w.role === "COURIER" ? "Coursier" : w.role === "PHARMACY" ? "Officine" : w.role === "PATIENT" ? "Patient" : w.role },
+              { header: "Rôle", cell: (w) => w.role === "COURIER" ? "Coursier" : w.role === "PHARMACY" ? "Pharmacie" : w.role === "PATIENT" ? "Patient" : w.role },
               { header: "Inscrits", cell: (w) => <span className="tabular-nums">{w.count}</span> },
             ]} />
         </TabsContent>
@@ -313,11 +313,11 @@ export function HonamView({ tab }: { tab: string }) {
                 {od.refund_pending && <Badge variant="destructive">Remboursement attendu</Badge>}</div>
               <Fields rows={[
                 ["Patient", od.patient],
-                ["Officine", od.pharmacy],
+                ["Pharmacie", od.pharmacy],
                 ["Coursier", od.courier],
                 ["Médicaments", od.medicines_total !== null ? fcfa(od.medicines_total) : "—"],
                 ["Livraison", od.delivery_price !== null ? fcfa(od.delivery_price) : "—"],
-                ["Ordonnance", od.has_prescription ? "jointe (visible de l'officine seule)" : "—"],
+                ["Ordonnance", od.has_prescription ? "jointe (visible de la pharmacie seule)" : "—"],
                 ["Original exigé", od.original_required ? "Oui" : "Non"],
                 ["Paiement déclaré", when(od.patient_paid_declared_at)],
                 ["Paiement non reçu", when(od.payment_not_received_at)],
@@ -347,7 +347,7 @@ export function HonamView({ tab }: { tab: string }) {
               </Section>
               {manage && od.can_cancel && (od.status === "ACCEPTED" && od.refund_on_cancel ? (
                 <div className="flex flex-col gap-2">
-                  <span className="text-muted-foreground">Le patient a déclaré avoir payé, l&apos;officine ne l&apos;a pas confirmé :</span>
+                  <span className="text-muted-foreground">Le patient a déclaré avoir payé, l&apos;pharmacie ne l&apos;a pas confirmé :</span>
                   <div className="flex flex-wrap gap-2">
                     <Button variant="destructive" onClick={() => { setRefund(true); setPending({ kind: "cancel", order: od }) }}>Annuler et exiger le remboursement</Button>
                     <Button variant="outline" onClick={() => { setRefund(false); setPending({ kind: "cancel", order: od }) }}>Annuler sans remboursement</Button>
@@ -366,7 +366,7 @@ export function HonamView({ tab }: { tab: string }) {
       <Sheet open={pharmacyId !== null} onOpenChange={(o) => !o && setPharmacyId(null)}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
           <SheetHeader>
-            <SheetTitle>{pd?.name ?? "Officine"}</SheetTitle>
+            <SheetTitle>{pd?.name ?? "Pharmacie"}</SheetTitle>
             <SheetDescription>{pd ? `${pd.country} · ${pd.address}` : ""}</SheetDescription>
           </SheetHeader>
           {pd ? (
@@ -384,7 +384,7 @@ export function HonamView({ tab }: { tab: string }) {
                 ["Remboursements en attente", pd.refunds_pending],
                 ["Inscrite le", when(pd.created_at)],
               ]} />
-              <Section title="Équipe de l'officine">
+              <Section title="Équipe de la pharmacie">
                 {pd.staff.map((s, i) => <span key={i}>{s.name ?? "—"} · {s.phone ?? ""} <span className="text-muted-foreground">({s.role === "TITULAIRE" ? "titulaire" : "collaborateur"})</span></span>)}
               </Section>
               <Section title="Commandes">
@@ -427,7 +427,7 @@ export function HonamView({ tab }: { tab: string }) {
             order.reload(); orders.reload()
           } else if (pending.kind === "pharmacy") {
             await act(`/admin/honam/pharmacies/${pending.id}/${pending.action}`, { body: { reason } },
-              pending.action === "suspend" ? "Officine suspendue" : pending.action === "exclude" ? "Officine exclue" : "Officine réactivée")
+              pending.action === "suspend" ? "Pharmacie suspendue" : pending.action === "exclude" ? "Pharmacie exclue" : "Pharmacie réactivée")
             pharmacy.reload(); pharmacies.reload()
           } else {
             await act(`/admin/honam/couriers/${pending.c.user_id}/${pending.action}`, { body: { reason } }, "Décision enregistrée")
@@ -438,7 +438,7 @@ export function HonamView({ tab }: { tab: string }) {
       <Dialog open={creating !== null} onOpenChange={(o) => !o && setCreating(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Nouvelle officine</DialogTitle>
+            <DialogTitle>Nouvelle pharmacie</DialogTitle>
             <DialogDescription>Le titulaire doit déjà avoir installé Pokou avec son numéro. Le wallet sera à valider ensuite.</DialogDescription>
           </DialogHeader>
           {creating && (

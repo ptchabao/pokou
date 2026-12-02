@@ -74,6 +74,9 @@ import 'poll_composer.dart';
 import 'report_sheet.dart';
 import 'offline_banner.dart';
 import 'status_reply.dart';
+import '../../status/data/status_model.dart';
+import '../../status/presentation/status_controller.dart';
+import '../../status/presentation/story_viewer_screen.dart';
 import '../../../core/widgets/image_viewer.dart' show ViewerActions;
 import 'unknown_sender_card.dart';
 import '../../presence/presentation/typing_controller.dart';
@@ -906,6 +909,60 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     } catch (_) {
       // La discussion reste possible sans la fiche épinglée.
     }
+  }
+
+  Future<void> _openCommentedStatus({
+    required String? statusId,
+    required int authorUserId,
+    required String fallbackCaption,
+  }) async {
+    List<StatusFeedItem> feed;
+    try {
+      feed = await ref.read(statusFeedProvider.future);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_l.statusReplyUnavailable)),
+      );
+      return;
+    }
+    StatusFeedItem? matchedItem;
+    var matchedIndex = -1;
+    if (statusId != null) {
+      for (final item in feed) {
+        final idx = item.statuses.indexWhere((s) => s.id == statusId);
+        if (idx >= 0) {
+          matchedItem = item;
+          matchedIndex = idx;
+          break;
+        }
+      }
+    } else {
+      for (final item in feed) {
+        if (item.userId != authorUserId || item.statuses.isEmpty) continue;
+        matchedItem = item;
+        final captionMatch = item.statuses.indexWhere(
+          (s) => (s.textContent ?? '').trim() == fallbackCaption.trim(),
+        );
+        matchedIndex = captionMatch >= 0 ? captionMatch : 0;
+        break;
+      }
+    }
+    if (!mounted) return;
+    if (matchedItem == null || matchedIndex < 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_l.statusReplyUnavailable)),
+      );
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StoryViewerScreen(
+          item: matchedItem!,
+          initialIndex: matchedIndex,
+        ),
+      ),
+    );
   }
 
   Future<void> _send() async {
@@ -2318,6 +2375,19 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                                   : () => _scrollToMessage(
                                                       message.replyToId!,
                                                     ),
+                                              onOpenStatusReply:
+                                                  (statusId, caption) =>
+                                                      _openCommentedStatus(
+                                                        statusId: statusId,
+                                                        authorUserId:
+                                                            message.senderId ==
+                                                                widget.myUserId
+                                                            ? widget
+                                                                  .contactUserId
+                                                            : widget.myUserId,
+                                                        fallbackCaption:
+                                                            caption,
+                                                      ),
                                               onReactionPick: (emoji) =>
                                                   _reactTo(message, emoji),
                                               onViewOnceReveal: () =>
@@ -2633,7 +2703,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               },
               onMore: () async {
                 Navigator.pop(sheetContext);
-                final emoji = await promptCustomEmoji(context);
+                final emoji = await pickReactionEmoji(context);
                 if (emoji != null && emoji.isNotEmpty) _reactTo(message, emoji);
               },
             ),
@@ -3354,6 +3424,7 @@ class _Bubble extends StatefulWidget {
     required this.onPollVoted,
     required this.onSwipeReply,
     this.onTapReply,
+    this.onOpenStatusReply,
     this.quoted,
     this.onBotButton,
     this.onForward,
@@ -3398,6 +3469,9 @@ class _Bubble extends StatefulWidget {
   /// Défilement best-effort vers le message cité — `null` s'il n'y a pas de
   /// citation (le bandeau ne s'affiche alors pas non plus).
   final VoidCallback? onTapReply;
+
+  /// Ouverture du statut commenté depuis une carte « Statut ».
+  final void Function(String? statusId, String caption)? onOpenStatusReply;
 
   /// Le message cité, tel que CE téléphone l'a déchiffré — voir
   /// `_quotedOf`. `null` s'il n'est pas (ou plus) dans la conversation.
@@ -3662,6 +3736,12 @@ class _BubbleState extends State<_Bubble> {
                   : L.of(context).statusReplyCardMine,
               caption: statusReply.caption,
               isMine: isMine,
+              onTap: widget.onOpenStatusReply == null
+                  ? null
+                  : () => widget.onOpenStatusReply!(
+                      statusReply.statusId,
+                      statusReply.caption,
+                    ),
             ),
             LinkifiedText(text: statusReply.text, style: textStyle),
           ],

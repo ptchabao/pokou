@@ -3,12 +3,12 @@
 Trois publics, trois préfixes :
 
 - ``/honam/...`` : le patient (annuaire, ordonnance, devis, suivi) ;
-- ``/honam/pharmacy/...`` : l'équipe d'une officine (l'espace officine,
+- ``/honam/pharmacy/...`` : l'équipe d'une pharmacie (l'espace pharmacie,
   servi aussi en application web sous ``/officine``) ;
 - ``/honam/courier/...`` : le mode coursier Win Pokou.
 
 Ce que chacun voit est découpé à la main dans `_order_json` : le code de
-remise ne part QU'AU patient, l'ordonnance qu'à l'officine, et le coursier ne
+remise ne part QU'AU patient, l'ordonnance qu'à la pharmacie, et le coursier ne
 voit ni l'ordonnance ni les médicaments.
 """
 from datetime import date, datetime, timedelta
@@ -302,7 +302,7 @@ def _expire_quote_and_notify(db: Session, order: HonamOrder) -> bool:
 def _staff_pharmacy(db: Session, user_id: int) -> Pharmacy:
     staff = db.query(PharmacyStaff).filter(PharmacyStaff.user_id == user_id).first()
     if staff is None:
-        raise HTTPException(status_code=403, detail="Réservé à l'équipe d'une officine")
+        raise HTTPException(status_code=403, detail="Réservé à l'équipe d'une pharmacie")
     return db.query(Pharmacy).filter(Pharmacy.id == staff.pharmacy_id).first()
 
 
@@ -506,7 +506,7 @@ def _courier_profile_of(db: Session, user_id: Optional[int]) -> Optional[Courier
 
 def _delivery_distance(pharmacy: Optional[Pharmacy], order: HonamOrder) -> Optional[float]:
     """De l'officine à l'adresse de livraison, à vol d'oiseau (« 5,8 km »,
-    maquette Officine 8)."""
+    maquette Pharmacie 8)."""
     if pharmacy is None or order.delivery_latitude is None or order.delivery_longitude is None:
         return None
     return round(rules.distance_km(
@@ -676,7 +676,7 @@ def directory(
 def _create_order(db: Session, user: User, body: OrderCreate) -> HonamOrder:
     pharmacy = db.query(Pharmacy).filter(Pharmacy.id == body.pharmacy_id).first()
     if pharmacy is None or pharmacy.country != country_of_phone(user.phone) or not rules.pharmacy_accepts_orders(db, pharmacy):
-        raise HTTPException(status_code=404, detail="Officine indisponible")
+        raise HTTPException(status_code=404, detail="Pharmacie indisponible")
     order = HonamOrder(
         patient_id=user.id,
         pharmacy_id=pharmacy.id,
@@ -843,7 +843,7 @@ def resend_to_other_pharmacy(
     current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
 ):
     """Après un refus ou un devis expiré : la même ordonnance, une autre
-    officine — sans reprendre la photo."""
+    pharmacie — sans reprendre la photo."""
     user = _user(db, current_user)
     previous = _patient_order(db, order_id, user.id)
     if previous.status not in ("REJECTED", "EXPIRED", "CANCELLED"):
@@ -909,7 +909,7 @@ def refund_received(order_id: int, current_user: dict = Depends(get_current_user
 @router.get("/pharmacy/me")
 def pharmacy_dashboard(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """L'accueil de l'espace officine. Les statistiques sont incluses pour
-    TOUTES les officines (HON-07, HON-40) : pas d'offre premium."""
+    TOUTES les pharmacies (HON-07, HON-40) : pas d'offre premium."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     rules.refresh_pharmacy_status(db, pharmacy)
     month_start = datetime(datetime.utcnow().year, datetime.utcnow().month, 1)
@@ -986,7 +986,7 @@ def pharmacy_order(order_id: int, current_user: dict = Depends(get_current_user)
 @router.post("/pharmacy/orders/{order_id}/quote")
 def send_quote(order_id: int, body: QuoteBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Le devis. Le prix de la course est ajouté par HONAM, selon le pays
-    (BM-09) : l'officine ne le fixe pas."""
+    (BM-09) : la pharmacie ne le fixe pas."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _pharmacy_order(db, order_id, pharmacy)
     items = [item.model_dump() for item in body.items]
@@ -1016,7 +1016,7 @@ def reject_prescription(order_id: int, body: ReasonBody, current_user: dict = De
 @router.post("/pharmacy/orders/{order_id}/confirm-payment")
 def confirm_patient_payment(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """L'officine a reçu l'argent sur son wallet : la commande est PAYÉE,
-    le crédit officine est décompté et le code de remise naît."""
+    le crédit pharmacie est décompté et le code de remise naît."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _pharmacy_order(db, order_id, pharmacy)
     _move(db, order, "PAID", current_user["user_id"])
@@ -1036,7 +1036,7 @@ def payment_not_received(order_id: int, current_user: dict = Depends(get_current
     order.payment_not_received_at = datetime.utcnow()
     order.patient_paid_declared_at = None
     db.add(HonamOrderEvent(order_id=order.id, actor_id=current_user["user_id"], status="ACCEPTED",
-                           note="Paiement non reçu par l'officine"))
+                           note="Paiement non reçu par la pharmacie"))
     db.commit()
     return _order_json(db, order, "pharmacy")
 
@@ -1056,7 +1056,7 @@ def mark_ready(order_id: int, current_user: dict = Depends(get_current_user), db
 def missing_product(order_id: int, body: RefundBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Un produit payé manque. Le manque se signale PENDANT LA PRÉPARATION,
     avant tout appel de coursier (maquette A1) ; la patiente choisit ensuite
-    entre recevoir le reste et tout annuler. L'officine rembourse sous 2 h,
+    entre recevoir le reste et tout annuler. La pharmacie rembourse sous 2 h,
     sur le seul numéro qui a payé, sans quoi elle est suspendue (HON-35)."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _pharmacy_order(db, order_id, pharmacy)
@@ -1112,7 +1112,7 @@ def _searching_order(db: Session, order_id: int, pharmacy: Pharmacy) -> HonamOrd
     if order.status != "READY" or order.courier_id is not None:
         raise HTTPException(status_code=409, detail="Un coursier a déjà accepté la course")
     if order.pickup_at_pharmacy:
-        raise HTTPException(status_code=409, detail="La commande est retirée à l'officine")
+        raise HTTPException(status_code=409, detail="La commande est retirée à la pharmacie")
     return order
 
 
@@ -1137,7 +1137,7 @@ def relaunch_dispatch(order_id: int, current_user: dict = Depends(get_current_us
 @router.post("/pharmacy/orders/{order_id}/dispatch/widen")
 def widen_dispatch(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """« Élargir la zone à 8 km » : la recherche repart sur un rayon plus
-    grand autour de l'officine."""
+    grand autour de la pharmacie."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _searching_order(db, order_id, pharmacy)
     if _dispatch_radius(order) >= rules.WIDE_DISPATCH_RADIUS_KM:
@@ -1152,7 +1152,7 @@ def widen_dispatch(order_id: int, current_user: dict = Depends(get_current_user)
 @router.post("/pharmacy/orders/{order_id}/dispatch/cancel")
 def cancel_dispatch(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """« Annuler la demande » (maquette Officine 8) : la course n'est plus
-    proposée aux coursiers. La commande reste prête ; l'officine peut
+    proposée aux coursiers. La commande reste prête ; la pharmacie peut
     relancer la recherche ou proposer le retrait."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _searching_order(db, order_id, pharmacy)
@@ -1168,7 +1168,7 @@ def cancel_dispatch(order_id: int, current_user: dict = Depends(get_current_user
 @router.post("/pharmacy/orders/{order_id}/pickup/propose")
 def propose_pickup(order_id: int, body: PickupProposeBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """« Proposer le retrait à l'officine » (maquette Officine 9) : la
-    patiente est prévenue dans sa discussion avec l'officine, et la course
+    patiente est prévenue dans sa discussion avec la pharmacie, et la course
     n'est plus proposée aux coursiers pendant qu'elle répond."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _searching_order(db, order_id, pharmacy)
@@ -1176,7 +1176,7 @@ def propose_pickup(order_id: int, body: PickupProposeBody, current_user: dict = 
     order.pickup_proposed_at = now
     order.dispatch_cancelled_at = now
     db.add(HonamOrderEvent(order_id=order.id, actor_id=current_user["user_id"], status=order.status,
-                           note="Retrait à l'officine proposé à la patiente"))
+                           note="Retrait à la pharmacie proposé à la patiente"))
     message = None
     text = (body.message or "").strip()
     if text:
@@ -1195,7 +1195,7 @@ def propose_pickup(order_id: int, body: PickupProposeBody, current_user: dict = 
 @router.post("/pharmacy/orders/{order_id}/pickup/confirm")
 def confirm_pickup(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """La patiente a accepté de venir : la commande passe en retrait à
-    l'officine, et l'officine lui rembourse la course (2 h, sur le numéro
+    la pharmacie, et la pharmacie lui rembourse la course (2 h, sur le numéro
     qui a payé, comme tout remboursement)."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _searching_order(db, order_id, pharmacy)
@@ -1208,10 +1208,10 @@ def confirm_pickup(order_id: int, current_user: dict = Depends(get_current_user)
     if order.delivery_price:
         order.refund_due = (order.refund_due or 0) + order.delivery_price
         order.refund_requested_at = order.refund_requested_at or now
-        order.refund_reason = order.refund_reason or "Retrait à l'officine : course remboursée"
+        order.refund_reason = order.refund_reason or "Retrait à la pharmacie : course remboursée"
     order.updated_at = now
     db.add(HonamOrderEvent(order_id=order.id, actor_id=current_user["user_id"], status=order.status,
-                           note="Retrait à l'officine accepté ; course à rembourser"))
+                           note="Retrait à la pharmacie accepté ; course à rembourser"))
     _commit_order_change(db, order, current_user["user_id"])
     return _order_json(db, order, "pharmacy")
 
@@ -1223,7 +1223,7 @@ def hand_over_at_counter(order_id: int, body: CodeBody, current_user: dict = Dep
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     order = _pharmacy_order(db, order_id, pharmacy)
     if order.status != "READY" or not order.pickup_at_pharmacy:
-        raise HTTPException(status_code=409, detail="Cette commande n'est pas en retrait à l'officine")
+        raise HTTPException(status_code=409, detail="Cette commande n'est pas en retrait à la pharmacie")
     if (order.code_attempts or 0) >= rules.MAX_CODE_ATTEMPTS:
         raise HTTPException(status_code=429, detail="Trop d'essais : contactez le support Pokou")
     if body.code != order.delivery_code:
@@ -1233,7 +1233,7 @@ def hand_over_at_counter(order_id: int, body: CodeBody, current_user: dict = Dep
         db.commit()
         raise HTTPException(status_code=422, detail="Code de remise incorrect")
     order.delivered_at = datetime.utcnow()
-    _move(db, order, "DELIVERED", current_user["user_id"], "Retirée à l'officine")
+    _move(db, order, "DELIVERED", current_user["user_id"], "Retirée à la pharmacie")
     _commit_order_change(db, order, current_user["user_id"])
     return _order_json(db, order, "pharmacy")
 
@@ -1250,7 +1250,7 @@ def handed_over(order_id: int, current_user: dict = Depends(get_current_user), d
     order = _pharmacy_order(db, order_id, pharmacy)
     if order.status != "READY" or order.courier_id is None:
         raise HTTPException(status_code=409, detail="Aucun coursier n'a encore accepté la course")
-    _move(db, order, "IN_DELIVERY", current_user["user_id"], "Colis remis au coursier par l'officine")
+    _move(db, order, "IN_DELIVERY", current_user["user_id"], "Colis remis au coursier par la pharmacie")
     _commit_order_change(db, order, current_user["user_id"])
     return _order_json(db, order, "pharmacy")
 
@@ -1266,7 +1266,7 @@ def pharmacy_paid_courier(order_id: int, current_user: dict = Depends(get_curren
     if order.courier_paid_declared_at is None:
         order.courier_paid_declared_at = datetime.utcnow()
         db.add(HonamOrderEvent(order_id=order.id, actor_id=current_user["user_id"], status=order.status,
-                               note="Course payée au coursier, selon l'officine"))
+                               note="Course payée au coursier, selon la pharmacie"))
     db.commit()
     return _order_json(db, order, "pharmacy")
 
@@ -1282,7 +1282,7 @@ def original_received(order_id: int, current_user: dict = Depends(get_current_us
     if order.original_returned_at is None:
         order.original_returned_at = datetime.utcnow()
         db.add(HonamOrderEvent(order_id=order.id, actor_id=current_user["user_id"], status=order.status,
-                               note="Ordonnance originale rapportée à l'officine"))
+                               note="Ordonnance originale rapportée à la pharmacie"))
     db.commit()
     return _order_json(db, order, "pharmacy")
 
@@ -1298,7 +1298,7 @@ def refund_sent(order_id: int, body: RefundSentBody, current_user: dict = Depend
     order.refund_sent_at = datetime.utcnow()
     order.refund_reference = (body.reference or "").strip() or None
     db.add(HonamOrderEvent(order_id=order.id, actor_id=current_user["user_id"], status=order.status,
-                           note="Remboursement envoyé par l'officine"))
+                           note="Remboursement envoyé par la pharmacie"))
     db.commit()
     return _order_json(db, order, "pharmacy")
 
@@ -1316,7 +1316,7 @@ def pharmacy_cancel(order_id: int, body: ReasonBody, current_user: dict = Depend
         order.refund_requested_at = datetime.utcnow()
         order.refund_reason = reason
     elif order.status != "ACCEPTED":
-        raise HTTPException(status_code=409, detail="Cette commande ne peut plus être annulée par l'officine")
+        raise HTTPException(status_code=409, detail="Cette commande ne peut plus être annulée par la pharmacie")
     _move(db, order, "CANCELLED", current_user["user_id"], reason)
     _commit_order_change(db, order, current_user["user_id"])
     return _order_json(db, order, "pharmacy")
@@ -1371,7 +1371,7 @@ def set_on_duty(body: OnDutyBody, current_user: dict = Depends(get_current_user)
 def _staff_row(db: Session, user_id: int) -> PharmacyStaff:
     staff = db.query(PharmacyStaff).filter(PharmacyStaff.user_id == user_id).first()
     if staff is None:
-        raise HTTPException(status_code=403, detail="Réservé à l'équipe d'une officine")
+        raise HTTPException(status_code=403, detail="Réservé à l'équipe d'une pharmacie")
     return staff
 
 
@@ -1414,7 +1414,7 @@ def _masked(phone: Optional[str]) -> Optional[str]:
 @router.patch("/pharmacy/me")
 def update_pharmacy(body: PharmacyUpdate, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Adresse, téléphone, horaires, prochaine garde, fermeture temporaire
-    et sonnerie. Fermée, l'officine sort de l'annuaire et ne reçoit plus
+    et sonnerie. Fermée, la pharmacie sort de l'annuaire et ne reçoit plus
     d'ordonnances (`rules.pharmacy_accepts_orders`)."""
     staff = _staff_row(db, current_user["user_id"])
     pharmacy = db.query(Pharmacy).filter(Pharmacy.id == staff.pharmacy_id).first()
@@ -1472,7 +1472,7 @@ def counter_phones(current_user: dict = Depends(get_current_user), db: Session =
 @router.post("/pharmacy/phones", status_code=201)
 def add_counter_phone(body: PhoneBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Un téléphone du comptoir de plus : le compte Pokou d'un collaborateur
-    (« Téléphones du comptoir », maquette Officine 13)."""
+    (« Téléphones du comptoir », maquette Pharmacie 13)."""
     staff = _titulaire(db, current_user["user_id"])
     pharmacy = db.query(Pharmacy).filter(Pharmacy.id == staff.pharmacy_id).first()
     phone = normalize_e164(body.phone, pharmacy.country)
@@ -1481,7 +1481,7 @@ def add_counter_phone(body: PhoneBody, current_user: dict = Depends(get_current_
         raise HTTPException(status_code=404, detail="Ce numéro n'a pas encore installé Pokou")
     existing = db.query(PharmacyStaff).filter(PharmacyStaff.user_id == user.id).first()
     if existing is not None:
-        detail = "Ce téléphone est déjà au comptoir" if existing.pharmacy_id == pharmacy.id else "Ce numéro appartient à une autre officine"
+        detail = "Ce téléphone est déjà au comptoir" if existing.pharmacy_id == pharmacy.id else "Ce numéro appartient à une autre pharmacie"
         raise HTTPException(status_code=409, detail=detail)
     db.add(PharmacyStaff(pharmacy_id=pharmacy.id, user_id=user.id, role="COLLABORATEUR", added_at=datetime.utcnow()))
     db.commit()
@@ -1504,7 +1504,7 @@ def _remove_staff(db: Session, staff: PharmacyStaff) -> None:
 @router.delete("/pharmacy/phones/me")
 def leave_counter(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """« Se déconnecter de ce téléphone » : ce compte n'a plus accès à
-    l'espace officine. Le reste de l'équipe continue."""
+    l'espace pharmacie. Le reste de l'équipe continue."""
     staff = _staff_row(db, current_user["user_id"])
     _remove_staff(db, staff)
     db.commit()
@@ -1590,7 +1590,7 @@ def _registration_json(db: Session, user: User, application: Optional[PharmacyAp
 @router.get("/pharmacy/registration")
 def pharmacy_registration(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Où en est le dossier : NONE (rien envoyé), PENDING (vérification en
-    cours, écran 3/3), APPROVED (l'officine existe) ou REJECTED (motif)."""
+    cours, écran 3/3), APPROVED (la pharmacie existe) ou REJECTED (motif)."""
     user = _user(db, current_user)
     application = db.query(PharmacyApplication).filter(PharmacyApplication.user_id == user.id).first()
     return _registration_json(db, user, application)
@@ -1602,13 +1602,13 @@ def submit_pharmacy_registration(
 ):
     """Envoyer (ou renvoyer, après un refus) le dossier. Rien n'est payé
     avant la vérification : la formule choisie se règle ensuite par CashPay
-    depuis l'espace officine."""
+    depuis l'espace pharmacie."""
     user = _user(db, current_user)
     if db.query(PharmacyStaff.id).filter(PharmacyStaff.user_id == user.id).first() is not None:
-        raise HTTPException(status_code=409, detail="Ce compte appartient déjà à l'équipe d'une officine")
+        raise HTTPException(status_code=409, detail="Ce compte appartient déjà à l'équipe d'une pharmacie")
     country = country_of_phone(user.phone) or "TG"
     if not rules.pharmacy_prices(db, country).get(body.plan):
-        raise HTTPException(status_code=409, detail="Honam n'accueille pas encore d'officine dans votre pays")
+        raise HTTPException(status_code=409, detail="Honam n'accueille pas encore de pharmacie dans votre pays")
     application = db.query(PharmacyApplication).filter(PharmacyApplication.user_id == user.id).first()
     if application is not None and application.status in ("PENDING", "APPROVED"):
         raise HTTPException(status_code=409, detail="Un dossier est déjà en cours ou validé")
@@ -1717,7 +1717,7 @@ def _pack_rides(courier: CourierProfile) -> Optional[int]:
 
 def _attached_pharmacy_name(db: Session, courier: CourierProfile) -> Optional[str]:
     """« Invité par Pharmacie Démo » : la première officine qui a rattaché ce
-    coursier à ses livreurs habituels (Officine 6)."""
+    coursier à ses livreurs habituels (Pharmacie 6)."""
     row = (
         db.query(Pharmacy.name)
         .join(PharmacyCourier, PharmacyCourier.pharmacy_id == Pharmacy.id)
@@ -1743,7 +1743,7 @@ def _month_bounds(month: Optional[str] = None) -> tuple[datetime, datetime]:
 
 def _month_summary(db: Session, courier: CourierProfile, month: Optional[str] = None) -> dict:
     """Les courses LIVRÉES du mois et ce qu'elles rapportent : le prix de la
-    course, que l'officine verse au coursier (BM-09). « Payées » : celles
+    course, que la pharmacie verse au coursier (BM-09). « Payées » : celles
     dont le coursier a confirmé le versement."""
     start, end = _month_bounds(month)
     rows = db.query(HonamOrder.delivery_price, HonamOrder.courier_paid_at).filter(
@@ -1770,7 +1770,7 @@ def _month_summary(db: Session, courier: CourierProfile, month: Optional[str] = 
 
 def _originals_to_return(db: Session, courier: CourierProfile) -> list:
     """Maquette Coursiers 8 : les ordonnances originales récupérées chez le
-    patient et pas encore rendues à l'officine."""
+    patient et pas encore rendues à la pharmacie."""
     rows = db.query(HonamOrder).filter(
         HonamOrder.courier_id == courier.user_id,
         HonamOrder.original_required.is_(True),
@@ -2060,7 +2060,7 @@ def courier_welcomed(current_user: dict = Depends(get_current_user), db: Session
 @router.get("/courier/earnings")
 def courier_earnings(month: Optional[str] = None, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """« Mes courses et gains » (maquette Coursiers 22) : un mois, ses
-    courses livrées, payées ou en attente de versement par l'officine."""
+    courses livrées, payées ou en attente de versement par la pharmacie."""
     user = _user(db, current_user)
     courier = _courier(db, user)
     start, end = _month_bounds(month)
@@ -2268,9 +2268,9 @@ def accept_ride(order_id: int, current_user: dict = Depends(get_current_user), d
     if order is None or order.status != "READY" or order.courier_id is not None:
         raise HTTPException(status_code=409, detail="Course déjà prise")
     if order.dispatch_cancelled_at is not None or order.pickup_at_pharmacy:
-        raise HTTPException(status_code=409, detail="L'officine a retiré cette course")
+        raise HTTPException(status_code=409, detail="La pharmacie a retiré cette course")
     order.courier_id = user.id
-    db.add(HonamOrderEvent(order_id=order.id, actor_id=user.id, status="READY", note="Coursier en route vers l'officine"))
+    db.add(HonamOrderEvent(order_id=order.id, actor_id=user.id, status="READY", note="Coursier en route vers la pharmacie"))
     db.commit()
     return _order_json(db, order, "courier")
 
@@ -2295,7 +2295,7 @@ def deliver_ride(order_id: int, body: DeliverBody, current_user: dict = Depends(
         raise HTTPException(status_code=409, detail="Course pas encore récupérée")
     # 5 essais au plus, chacun enregistré (maquette Coursiers 11).
     if (order.code_attempts or 0) >= rules.MAX_CODE_ATTEMPTS:
-        raise HTTPException(status_code=429, detail="Trop d'essais : contacte l'officine")
+        raise HTTPException(status_code=429, detail="Trop d'essais : contacte la pharmacie")
     if body.code != order.delivery_code:
         order.code_attempts = (order.code_attempts or 0) + 1
         db.add(HonamOrderEvent(order_id=order.id, actor_id=user.id, status=order.status,
@@ -2324,7 +2324,7 @@ def ride_incident(order_id: int, body: IncidentBody, current_user: dict = Depend
       le coursier par message.
     - CODE : le code est refusé. Rien ne change : le coursier vérifie avec
       le patient et réessaie.
-    - ACCIDENT : accident ou panne. La course est rendue à l'officine, qui la
+    - ACCIDENT : accident ou panne. La course est rendue à la pharmacie, qui la
       réattribue ; ce n'est pas un défaut.
     """
     from app.services.notifications.inbox import notify
@@ -2366,7 +2366,7 @@ def ride_incident(order_id: int, body: IncidentBody, current_user: dict = Depend
 @router.post("/courier/rides/{order_id}/return")
 def ride_return(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """« Rapporter le colis à l'officine » : après 10 minutes sans réponse
-    du patient, le colis revient fermé à l'officine. Ce n'est pas un défaut
+    du patient, le colis revient fermé à la pharmacie. Ce n'est pas un défaut
     du coursier, et la course n'est pas décomptée."""
     user = _user(db, current_user)
     order = _courier_order(db, order_id, user.id)
@@ -2375,7 +2375,7 @@ def ride_return(order_id: int, current_user: dict = Depends(get_current_user), d
     waited = datetime.utcnow() - order.incident_at
     if waited < timedelta(minutes=rules.NO_ANSWER_WAIT_MINUTES):
         raise HTTPException(status_code=409, detail="Attends encore le patient")
-    _move(db, order, "READY", user.id, "Patient injoignable : colis rapporté fermé à l'officine")
+    _move(db, order, "READY", user.id, "Patient injoignable : colis rapporté fermé à la pharmacie")
     order.courier_id = None
     order.courier_latitude = order.courier_longitude = order.courier_location_at = None
     _commit_order_change(db, order, user.id)
@@ -2624,7 +2624,7 @@ def pharmacy_couriers(current_user: dict = Depends(get_current_user), db: Sessio
 @router.post("/pharmacy/couriers", status_code=201)
 def attach_courier(body: AttachCourierBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Rattacher un livreur habituel par son numéro. Il doit déjà être
-    coursier Pokou validé : l'officine ne contourne pas la validation."""
+    coursier Pokou validé : la pharmacie ne contourne pas la validation."""
     pharmacy = _staff_pharmacy(db, current_user["user_id"])
     phone = normalize_e164(body.phone, pharmacy.country)
     target = db.query(User).filter(User.phone == phone).first() if phone else None
@@ -2770,8 +2770,8 @@ def review_pharmacy_application(
     current_user: dict = Depends(require_permission_claims("honam.manage")), db: Session = Depends(get_db),
 ):
     """La décision du support, motivée en cas de refus. Valider crée
-    l'officine, son titulaire et le wallet vérifié — comme la création par
-    un commercial (`create_pharmacy`) ; l'officine reste hors de l'annuaire
+    la pharmacie, son titulaire et le wallet vérifié — comme la création par
+    un commercial (`create_pharmacy`) ; la pharmacie reste hors de l'annuaire
     jusqu'au paiement de sa formule."""
     from app.models import AuditLog
     from app.services.notifications.inbox import notify
@@ -2784,14 +2784,14 @@ def review_pharmacy_application(
         if note is None:
             raise HTTPException(status_code=422, detail="Dites au pharmacien ce qui ne va pas")
         application.status = "REJECTED"
-        message = f"Votre dossier d'officine n'a pas été retenu. Motif : « {note} »"
+        message = f"Votre dossier de pharmacie n'a pas été retenu. Motif : « {note} »"
     else:
         latitude = body.latitude if body.latitude is not None else application.latitude
         longitude = body.longitude if body.longitude is not None else application.longitude
         if latitude is None or longitude is None:
-            raise HTTPException(status_code=422, detail="Indiquez la position de l'officine")
+            raise HTTPException(status_code=422, detail="Indiquez la position de la pharmacie")
         if db.query(PharmacyStaff.id).filter(PharmacyStaff.user_id == application.user_id).first() is not None:
-            raise HTTPException(status_code=409, detail="Ce compte appartient déjà à l'équipe d'une officine")
+            raise HTTPException(status_code=409, detail="Ce compte appartient déjà à l'équipe d'une pharmacie")
         titulaire_phone = _phone(db, application.user_id)
         phone = normalize_e164(body.phone, application.country) if body.phone else titulaire_phone
         pharmacy = Pharmacy(
@@ -2809,7 +2809,7 @@ def review_pharmacy_application(
         db.add(AuditLog(user_id=current_user["user_id"], action="pharmacy_create", entity_type="pharmacy",
                         entity_id=pharmacy.id, changes={"name": pharmacy.name, "country": pharmacy.country,
                                                         "application_id": application.id}))
-        message = "Votre officine est validée : payez votre formule depuis l'espace officine pour l'ouvrir aux patients."
+        message = "Votre pharmacie est validée : payez votre formule depuis l'espace pharmacie pour l'ouvrir aux patients."
     application.review_note = note
     application.reviewed_at = datetime.utcnow()
     application.reviewer_id = current_user["user_id"]
@@ -2825,7 +2825,7 @@ def review_pharmacy_application(
 def verify_wallet(pharmacy_id: int, current_user: dict = Depends(require_permission_claims("honam.manage")), db: Session = Depends(get_db)):
     pharmacy = db.query(Pharmacy).filter(Pharmacy.id == pharmacy_id).first()
     if pharmacy is None:
-        raise HTTPException(status_code=404, detail="Officine introuvable")
+        raise HTTPException(status_code=404, detail="Pharmacie introuvable")
     if pharmacy.wallet_phone_pending:
         # Le nouveau wallet demandé par le titulaire devient celui des
         # paiements, une fois vérifié.
@@ -2870,7 +2870,7 @@ def exclude_pharmacy(pharmacy_id: int, body: ReasonBody, current_user: dict = De
     """L'exclusion, quand la suspension persiste (HON-35) : décision humaine."""
     pharmacy = db.query(Pharmacy).filter(Pharmacy.id == pharmacy_id).first()
     if pharmacy is None:
-        raise HTTPException(status_code=404, detail="Officine introuvable")
+        raise HTTPException(status_code=404, detail="Pharmacie introuvable")
     pharmacy.status = "EXCLUDED"
     pharmacy.suspension_reason = body.reason
     from app.models import AuditLog

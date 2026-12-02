@@ -43,9 +43,14 @@ const _kMaxVideoDuration = Duration(seconds: 60);
 /// statuts, façon WhatsApp/Instagram stories. Marque chaque statut comme vu
 /// dès qu'il s'affiche (sauf les siens, voir POST /status/{id}/view côté API).
 class StoryViewerScreen extends ConsumerStatefulWidget {
-  const StoryViewerScreen({super.key, required this.item});
+  const StoryViewerScreen({
+    super.key,
+    required this.item,
+    this.initialIndex = 0,
+  });
 
   final StatusFeedItem item;
+  final int initialIndex;
 
   @override
   ConsumerState<StoryViewerScreen> createState() => _StoryViewerScreenState();
@@ -70,6 +75,9 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     // Pas de capture d'écran d'un statut pendant qu'on le regarde
     // (FLAG_SECURE sur Android, le canal de la vue unique).
     unawaited(SecureScreen.acquire());
+    _index = widget.item.statuses.isEmpty
+        ? 0
+        : widget.initialIndex.clamp(0, widget.item.statuses.length - 1);
     _controller = AnimationController(vsync: this, duration: _kStoryDuration)
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _next();
@@ -226,6 +234,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
   /// son expéditeur. Sans ce rangement local, la réponse arrivait bien chez
   /// l'auteur, mais l'échange paraissait vide de notre côté.
   Future<void> _sendToAuthor(String text, L l) async {
+    final currentStatus = widget.item.statuses[_index];
     final saved = await ref
         .read(messagingRepositoryProvider)
         .send(
@@ -233,7 +242,11 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
           // La citation du statut voyage DANS le message chiffré (voir
           // messaging/presentation/status_reply.dart) : la discussion
           // l'affiche en carte « {Nom} · Statut ».
-          content: encodeStatusReply(caption: _replyCaption(l), text: text),
+          content: encodeStatusReply(
+            caption: _replyCaption(l),
+            text: text,
+            statusId: currentStatus.id,
+          ),
         );
     final store = ref.read(pokouMessageStoreProvider);
     await store.saveDirect([saved]);
@@ -323,6 +336,8 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
   @override
   Widget build(BuildContext context) {
     final status = widget.item.statuses[_index];
+    final isMine =
+        widget.item.userId == ref.watch(authControllerProvider).user?.id;
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
@@ -335,6 +350,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                 // première.
                 key: ValueKey(status.id),
                 status: status,
+                isMine: isMine,
                 onVideoReady: (duration) => _onVideoReady(status.id, duration),
               ),
             ),
@@ -659,10 +675,12 @@ class _StoryContent extends ConsumerWidget {
   const _StoryContent({
     super.key,
     required this.status,
+    required this.isMine,
     required this.onVideoReady,
   });
 
   final PokouStatus status;
+  final bool isMine;
 
   /// La durée réelle de la vidéo, ou `null` si elle n'a pas pu être lue.
   final ValueChanged<Duration?> onVideoReady;
@@ -697,40 +715,65 @@ class _StoryContent extends ConsumerWidget {
     final media = status.media;
     if (media == null) return const ColoredBox(color: Colors.black);
 
-    if (status.contentType == 'VIDEO') {
-      return _StoryVideo(media: media, onReady: onVideoReady);
-    }
+    final mediaView = status.contentType == 'VIDEO'
+        ? _StoryVideo(media: media, onReady: onVideoReady)
+        : Center(
+            // Plein écran : pas de `decodeWidth`, la définition est le sujet.
+            child: MediaImage.meta(
+              media,
+              fit: BoxFit.contain,
+              placeholder: const ColoredBox(
+                color: Colors.black,
+                child: Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                ),
+              ),
+            ),
+          );
 
     return Stack(
+      fit: StackFit.expand,
       alignment: Alignment.bottomCenter,
       children: [
         const ColoredBox(color: Colors.black),
-        // Plein écran : pas de `decodeWidth`, la définition est le sujet.
-        Center(
-          child: MediaImage.meta(
-            media,
-            fit: BoxFit.contain,
-            placeholder: const ColoredBox(
-              color: Colors.black,
-              child: Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              ),
-            ),
-          ),
+        StatusMediaTint(
+          backgroundIndex: status.textStyle.background,
+          child: mediaView,
         ),
         if (status.textContent != null && status.textContent!.trim().isNotEmpty)
-          _caption(status.textContent!),
+          _caption(status.textContent!, status.textStyle),
       ],
     );
   }
 
-  Widget _caption(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 32, left: 24, right: 24),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+  Widget _caption(String text, StatusTextStyle style) {
+    return Positioned(
+      left: 24,
+      right: 24,
+      bottom: isMine ? 104 : 114,
+      child: Center(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.black54,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              style: style
+                  .textStyle(text)
+                  .copyWith(
+                    color: Colors.white,
+                    fontSize: 16,
+                    shadows: const [
+                      Shadow(blurRadius: 6, color: Colors.black87),
+                    ],
+                  ),
+            ),
+          ),
+        ),
       ),
     );
   }
