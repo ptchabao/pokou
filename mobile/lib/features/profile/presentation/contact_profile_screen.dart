@@ -44,6 +44,7 @@ class ContactProfileScreen extends ConsumerStatefulWidget {
     required this.contactName,
     this.fromConversation = false,
     this.proofOn = false,
+    this.proofForced = false,
     this.canExportProof = false,
   });
 
@@ -57,6 +58,10 @@ class ContactProfileScreen extends ConsumerStatefulWidget {
   /// discussion exécute — c'est elle qui tient le fil et son état.
   final bool fromConversation;
   final bool proofOn;
+
+  /// Discussion avec un Pokou certifié Pro : le mode preuve est imposé, la
+  /// fiche ne propose pas de le couper.
+  final bool proofForced;
   final bool canExportProof;
 
   @override
@@ -656,6 +661,7 @@ class _ContactProfileScreenState extends ConsumerState<ContactProfileScreen> {
                         const SizedBox(height: 16),
                         _ConversationControls(
                           proofOn: widget.proofOn,
+                          proofForced: widget.proofForced,
                           canExportProof: widget.canExportProof,
                         ),
                       ],
@@ -710,6 +716,7 @@ class ContactProfileAction {
   static const starred = ContactProfileAction._('starred');
   static const toggleProof = ContactProfileAction._('proof');
   static const exportProof = ContactProfileAction._('export');
+  static const disappearing = ContactProfileAction._('disappearing');
 
   final String kind;
   final String? messageId;
@@ -720,10 +727,12 @@ class ContactProfileAction {
 class _ConversationControls extends StatelessWidget {
   const _ConversationControls({
     required this.proofOn,
+    required this.proofForced,
     required this.canExportProof,
   });
 
   final bool proofOn;
+  final bool proofForced;
   final bool canExportProof;
 
   @override
@@ -744,19 +753,46 @@ class _ConversationControls extends StatelessWidget {
             onTap: () => close(ContactProfileAction.starred),
           ),
           ListTile(
-            leading: const Icon(Icons.gavel_outlined),
+            leading: const Icon(Icons.timer_outlined),
             title: Text(
-              proofOn ? l.proofModeDisable : l.proofModeEnable,
+              l.dmDisappearingTitle,
               style: const TextStyle(fontSize: 14),
             ),
-            subtitle: proofOn
-                ? null
-                : Text(
-                    l.proofModeDirectHint,
-                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                  ),
-            onTap: () => close(ContactProfileAction.toggleProof),
+            onTap: () => close(ContactProfileAction.disappearing),
           ),
+          // Imposé par un Pro : une ligne qui explique, pas un interrupteur.
+          // Sinon, la discussion vérifie qui a la main avant d'agir.
+          if (proofForced)
+            ListTile(
+              leading: const Icon(Icons.gavel_outlined),
+              title: Text(
+                l.proofProForcedTitle,
+                style: const TextStyle(fontSize: 14),
+              ),
+              subtitle: Text(
+                l.proofProForcedBody,
+                style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+              ),
+              onTap: () => close(ContactProfileAction.toggleProof),
+            )
+          else
+            ListTile(
+              leading: const Icon(Icons.gavel_outlined),
+              title: Text(
+                proofOn ? l.proofModeDisable : l.proofModeEnable,
+                style: const TextStyle(fontSize: 14),
+              ),
+              subtitle: proofOn
+                  ? null
+                  : Text(
+                      l.proofModeDirectHint,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+              onTap: () => close(ContactProfileAction.toggleProof),
+            ),
           if (proofOn && canExportProof)
             ListTile(
               leading: const Icon(Icons.picture_as_pdf_outlined),

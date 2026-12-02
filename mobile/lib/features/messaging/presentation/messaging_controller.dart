@@ -252,6 +252,7 @@ class MessagingController extends StateNotifier<MessagingState> {
         contactUserId: _key.contactUserId,
         serverMessages: history,
       );
+      if (!page.keepsExpired) await _purgeExpired();
       if (!mounted) return;
       _applyCache(await _readCache());
       state = state.copyWith(hasOlder: _serverLoaded < page.total);
@@ -319,6 +320,20 @@ class MessagingController extends StateNotifier<MessagingState> {
       // Hors ligne ou panne : on garde ce qu'on a, le prochain geste vers
       // le haut réessaiera.
       if (mounted) state = state.copyWith(loadingOlder: false);
+    }
+  }
+
+  /// Non-certifié : un message éphémère échu disparaît aussi de ce
+  /// téléphone, même hors de la page que le serveur vient de rendre. Un
+  /// certifié, lui, le garde — le serveur le lui rend encore.
+  Future<void> _purgeExpired() async {
+    final now = DateTime.now();
+    final cached = await _readCache();
+    for (final message in cached.messages) {
+      final expiresAt = message.expiresAt;
+      if (expiresAt != null && expiresAt.isBefore(now)) {
+        await _store.deleteDirect(message.id);
+      }
     }
   }
 

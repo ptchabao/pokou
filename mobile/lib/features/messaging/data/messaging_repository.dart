@@ -323,7 +323,8 @@ class MessagingRepository {
   /// Une page d'historique, la plus récente quand `skip` vaut 0. `total` est
   /// le nombre de messages que le serveur connaît : la différence avec ce
   /// qu'on a déjà chargé dit s'il reste des pages plus anciennes.
-  Future<({List<DirectMessage> items, int total})> getConversationPage(
+  Future<({List<DirectMessage> items, int total, bool keepsExpired})>
+  getConversationPage(
     int contactUserId, {
     int skip = 0,
     int limit = kHistoryPageSize,
@@ -333,11 +334,10 @@ class MessagingRepository {
     );
     final items = (response['items'] as List).cast<Map<String, dynamic>>();
     return (
-      items: await _resolveEncrypted(
-        parseHistoryItems(items),
-        contactUserId,
-      ),
+      items: await _resolveEncrypted(parseHistoryItems(items), contactUserId),
       total: response['total'] as int? ?? items.length,
+      // Certifié : les éphémères échus restent (voir messages.py::_not_expired).
+      keepsExpired: response['keeps_expired'] as bool? ?? false,
     );
   }
 
@@ -671,6 +671,25 @@ class MessagingRepository {
             )
             as Map<String, dynamic>,
       );
+
+  // ── Messages éphémères à deux ───────────────────────────────────────────
+
+  Future<DirectDisappearing> disappearing(int contactUserId) async =>
+      DirectDisappearing.fromJson(
+        await _api.get('/messages/$contactUserId/disappearing')
+            as Map<String, dynamic>,
+      );
+
+  Future<DirectDisappearing> setDisappearing(
+    int contactUserId,
+    int? seconds,
+  ) async => DirectDisappearing.fromJson(
+    await _api.put(
+          '/messages/$contactUserId/disappearing',
+          body: {'seconds': seconds},
+        )
+        as Map<String, dynamic>,
+  );
 
   /// Pose OU remplace sa réaction (une seule par personne et par message,
   /// voir api/app/routes/messages.py::set_reaction) — le sélecteur rapide

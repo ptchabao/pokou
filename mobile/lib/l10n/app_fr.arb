@@ -2634,8 +2634,8 @@
   "onbContactsBody": "Je peux chercher lesquels de tes contacts sont déjà sur Pokou. Leurs numéros sont comparés sans que ton carnet d'adresses soit conservé. Tu pourras changer d'avis dans Confidentialité.",
   "onbContactsAllow": "Oui, retrouve-les",
   "onbLater": "Plus tard",
-  "proofModeDirectHint": "Tout ce qui s'écrit reste prouvable : un message supprimé reste barré, une modification garde l'original. Seule toi pourras le couper.",
-  "proofDisableReservedDirect": "Seule la personne qui a activé le mode preuve peut le désactiver.",
+  "proofModeDirectHint": "Tout ce qui s'écrit reste prouvable : un message supprimé reste barré, une modification garde l'original.",
+  "proofDisableReservedDirect": "Tu n'as pas la main sur le mode preuve de cette discussion.",
   "proofExportMe": "Moi",
   "proofExportTitle": "Pokou — export du mode preuve",
   "proofExportBetween": "Discussion entre {me} et {contact}",
@@ -10040,5 +10040,56 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "proofLowerTierTitle": "{name} a la main",
+  "@proofLowerTierTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proofLowerTierBody": "{name} a une offre Pokou certifié supérieure à la tienne : dans votre discussion, c'est cette offre qui décide du mode preuve. Passe à la même offre pour avoir la main.",
+  "@proofLowerTierBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proofUpgradeDifference": "{plan} : seulement la différence, {amount} TTC",
+  "@proofUpgradeDifference": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "proofUpgradeAction": "Passer à l'offre supérieure",
+  "proofUpgradeDecline": "Laisser la main",
+  "proofLeaveHand": "D'accord : {name} garde la main sur le mode preuve.",
+  "@proofLeaveHand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proofProForcedTitle": "Mode preuve automatique",
+  "proofProForcedBody": "Discussion avec un Pokou certifié Pro : le mode preuve est activé d'office et ne peut pas être désactivé tant que l'un de vous est Pro.",
+  "proofProForcedNotice": "Mode preuve activé automatiquement : discussion avec un Pokou certifié Pro",
+  "dmDisappearingTitle": "Messages éphémères",
+  "dmDisappearingHint": "Tes nouveaux messages dans cette discussion disparaîtront après la durée choisie.",
+  "dmDisappearingCertifiedWarning": "{name} est Pokou certifié : {name} continuera de voir ces messages après leur disparition chez toi.",
+  "@dmDisappearingCertifiedWarning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dmDisappearingFailed": "Impossible de modifier les messages éphémères."
 }

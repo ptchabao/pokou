@@ -242,6 +242,8 @@ def test_un_certifie_garde_les_ephemeres_echus(client):
     message_id = _expired_message(a_id, b_id)
     seen_by_a = client.get(f"/api/v1/messages/{b_id}", headers=a).json()["items"]
     seen_by_b = client.get(f"/api/v1/messages/{a_id}", headers=b).json()["items"]
+    assert client.get(f"/api/v1/messages/{b_id}", headers=a).json()["keeps_expired"] is False
+    assert client.get(f"/api/v1/messages/{a_id}", headers=b).json()["keeps_expired"] is True
     assert message_id not in [m["id"] for m in seen_by_a]
     assert message_id in [m["id"] for m in seen_by_b]
     assert client.get(f"/api/v1/messages/by-id/{message_id}", headers=a).status_code == 404

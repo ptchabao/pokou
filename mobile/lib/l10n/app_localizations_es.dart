@@ -5713,11 +5713,11 @@ class LEs extends L {
 
   @override
   String get proofModeDirectHint =>
-      'Todo lo escrito queda demostrable: un mensaje eliminado queda tachado, una edición conserva el original. Solo tú podrás desactivarlo.';
+      'Todo lo escrito queda demostrable: un mensaje eliminado queda tachado, una edición conserva el original.';
 
   @override
   String get proofDisableReservedDirect =>
-      'Solo quien activó el modo prueba puede desactivarlo.';
+      'No controlas el modo prueba de esta conversación.';
 
   @override
   String get proofExportMe => 'Yo';
@@ -16038,4 +16038,57 @@ class LEs extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Mantén pulsado: otras variantes';
+
+  @override
+  String proofLowerTierTitle(String name) {
+    return '$name tiene el control';
+  }
+
+  @override
+  String proofLowerTierBody(String name) {
+    return '$name tiene un plan Pokou certificado superior al tuyo: en vuestra conversación, ese plan decide el modo prueba. Pásate al mismo plan para tener el control.';
+  }
+
+  @override
+  String proofUpgradeDifference(String plan, String amount) {
+    return '$plan: solo la diferencia, $amount IVA incl.';
+  }
+
+  @override
+  String get proofUpgradeAction => 'Pasar al plan superior';
+
+  @override
+  String get proofUpgradeDecline => 'Dejarle el control';
+
+  @override
+  String proofLeaveHand(String name) {
+    return 'De acuerdo: $name mantiene el control del modo prueba.';
+  }
+
+  @override
+  String get proofProForcedTitle => 'Modo prueba automático';
+
+  @override
+  String get proofProForcedBody =>
+      'Conversación con un Pokou certificado Pro: el modo prueba se activa automáticamente y no puede desactivarse mientras uno de vosotros sea Pro.';
+
+  @override
+  String get proofProForcedNotice =>
+      'Modo prueba activado automáticamente: conversación con un Pokou certificado Pro';
+
+  @override
+  String get dmDisappearingTitle => 'Mensajes temporales';
+
+  @override
+  String get dmDisappearingHint =>
+      'Tus nuevos mensajes en esta conversación desaparecerán tras el tiempo elegido.';
+
+  @override
+  String dmDisappearingCertifiedWarning(String name) {
+    return '$name es Pokou certificado: $name seguirá viendo estos mensajes después de que desaparezcan para ti.';
+  }
+
+  @override
+  String get dmDisappearingFailed =>
+      'No se pudieron cambiar los mensajes temporales.';
 }

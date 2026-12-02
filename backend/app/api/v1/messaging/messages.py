@@ -374,6 +374,12 @@ def _require_reachable(
     raise HTTPException(status_code=403, detail="Vous ne pouvez pas écrire à cette personne")
 
 
+def _reader_keeps_expired(db: Session, viewer_id: int) -> bool:
+    from app.api.v1.certified.certified import is_certified
+
+    return is_certified(db, viewer_id)
+
+
 def _not_expired(db: Session, viewer_id: int):
     """Un message éphémère échu sort de l'historique à la LECTURE, sans
     tâche de fond ni purge : la date de disparition est déjà en base, la
@@ -384,9 +390,7 @@ def _not_expired(db: Session, viewer_id: int):
     D'où l'absence de purge : effacer la ligne l'enlèverait aussi au
     certifié. L'appli prévient le non-certifié qui active l'éphémère face à
     un certifié (voir get_disappearing)."""
-    from app.api.v1.certified.certified import is_certified
-
-    if is_certified(db, viewer_id):
+    if _reader_keeps_expired(db, viewer_id):
         return true()
     return or_(DirectMessage.expires_at.is_(None), DirectMessage.expires_at > datetime.utcnow())
 
@@ -1010,6 +1014,9 @@ async def get_conversation(
         # s'affiche à l'ouverture, les pages plus anciennes n'en ont pas
         # besoin.
         "pins": _pins_payload(db, user_id, contact_user_id) if skip == 0 else None,
+        # Un certifié garde les éphémères échus (voir _not_expired) : l'appli
+        # ne les efface alors pas de son cache.
+        "keeps_expired": _reader_keeps_expired(db, user_id),
     }
 
 

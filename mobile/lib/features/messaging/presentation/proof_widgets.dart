@@ -13,9 +13,18 @@ import '../../../l10n/app_localizations.dart';
 /// ouvre une explication complète — voir `showProofLearnMoreSheet` dans
 /// proof_sheets.dart.
 class ProofModeBanner extends StatelessWidget {
-  const ProofModeBanner({super.key, this.onLearnMore, this.activatedBy});
+  const ProofModeBanner({
+    super.key,
+    this.onLearnMore,
+    this.activatedBy,
+    this.forced = false,
+  });
 
   final VoidCallback? onLearnMore;
+
+  /// Discussion avec un Pokou certifié Pro : le bandeau le dit en clair,
+  /// à la place de « activé par », puisque personne ne peut le couper.
+  final bool forced;
 
   /// « Mode preuve activé par Afi. » (maquette 5) — qui l'a activé est aussi
   /// qui peut le couper.
@@ -36,7 +45,12 @@ class ProofModeBanner extends StatelessWidget {
               text: TextSpan(
                 style: const TextStyle(fontSize: 13, color: AppColors.feedbackInfo),
                 children: [
-                  if (activatedBy != null) ...[
+                  if (forced)
+                    TextSpan(
+                      text: L.of(context).proofProForcedBody,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    )
+                  else if (activatedBy != null) ...[
                     TextSpan(
                       text: L.of(context).proofBannerBy(activatedBy!),
                       style: const TextStyle(fontWeight: FontWeight.w700),

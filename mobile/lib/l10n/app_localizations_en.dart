@@ -5695,11 +5695,11 @@ class LEn extends L {
 
   @override
   String get proofModeDirectHint =>
-      'Everything written stays provable: a deleted message stays struck through, an edit keeps the original. Only you will be able to turn it off.';
+      'Everything written stays provable: a deleted message stays struck through, an edit keeps the original.';
 
   @override
   String get proofDisableReservedDirect =>
-      'Only the person who turned on proof mode can turn it off.';
+      'You don\'t control proof mode in this chat.';
 
   @override
   String get proofExportMe => 'Me';
@@ -15974,4 +15974,56 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String proofLowerTierTitle(String name) {
+    return '$name is in control';
+  }
+
+  @override
+  String proofLowerTierBody(String name) {
+    return '$name has a higher Pokou certified plan than yours: in your chat, that plan decides proof mode. Switch to the same plan to be in control.';
+  }
+
+  @override
+  String proofUpgradeDifference(String plan, String amount) {
+    return '$plan: only the difference, $amount incl. tax';
+  }
+
+  @override
+  String get proofUpgradeAction => 'Upgrade my plan';
+
+  @override
+  String get proofUpgradeDecline => 'Leave it to them';
+
+  @override
+  String proofLeaveHand(String name) {
+    return 'OK: $name stays in control of proof mode.';
+  }
+
+  @override
+  String get proofProForcedTitle => 'Automatic proof mode';
+
+  @override
+  String get proofProForcedBody =>
+      'Chat with a Pokou certified Pro: proof mode is on automatically and can\'t be turned off while one of you is Pro.';
+
+  @override
+  String get proofProForcedNotice =>
+      'Proof mode turned on automatically: chat with a Pokou certified Pro';
+
+  @override
+  String get dmDisappearingTitle => 'Disappearing messages';
+
+  @override
+  String get dmDisappearingHint =>
+      'Your new messages in this chat will disappear after the chosen time.';
+
+  @override
+  String dmDisappearingCertifiedWarning(String name) {
+    return '$name is Pokou certified: $name will still see these messages after they disappear for you.';
+  }
+
+  @override
+  String get dmDisappearingFailed => 'Couldn\'t change disappearing messages.';
 }

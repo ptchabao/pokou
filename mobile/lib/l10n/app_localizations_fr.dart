@@ -5729,11 +5729,11 @@ class LFr extends L {
 
   @override
   String get proofModeDirectHint =>
-      'Tout ce qui s\'écrit reste prouvable : un message supprimé reste barré, une modification garde l\'original. Seule toi pourras le couper.';
+      'Tout ce qui s\'écrit reste prouvable : un message supprimé reste barré, une modification garde l\'original.';
 
   @override
   String get proofDisableReservedDirect =>
-      'Seule la personne qui a activé le mode preuve peut le désactiver.';
+      'Tu n\'as pas la main sur le mode preuve de cette discussion.';
 
   @override
   String get proofExportMe => 'Moi';
@@ -16062,4 +16062,57 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
+
+  @override
+  String proofLowerTierTitle(String name) {
+    return '$name a la main';
+  }
+
+  @override
+  String proofLowerTierBody(String name) {
+    return '$name a une offre Pokou certifié supérieure à la tienne : dans votre discussion, c\'est cette offre qui décide du mode preuve. Passe à la même offre pour avoir la main.';
+  }
+
+  @override
+  String proofUpgradeDifference(String plan, String amount) {
+    return '$plan : seulement la différence, $amount TTC';
+  }
+
+  @override
+  String get proofUpgradeAction => 'Passer à l\'offre supérieure';
+
+  @override
+  String get proofUpgradeDecline => 'Laisser la main';
+
+  @override
+  String proofLeaveHand(String name) {
+    return 'D\'accord : $name garde la main sur le mode preuve.';
+  }
+
+  @override
+  String get proofProForcedTitle => 'Mode preuve automatique';
+
+  @override
+  String get proofProForcedBody =>
+      'Discussion avec un Pokou certifié Pro : le mode preuve est activé d\'office et ne peut pas être désactivé tant que l\'un de vous est Pro.';
+
+  @override
+  String get proofProForcedNotice =>
+      'Mode preuve activé automatiquement : discussion avec un Pokou certifié Pro';
+
+  @override
+  String get dmDisappearingTitle => 'Messages éphémères';
+
+  @override
+  String get dmDisappearingHint =>
+      'Tes nouveaux messages dans cette discussion disparaîtront après la durée choisie.';
+
+  @override
+  String dmDisappearingCertifiedWarning(String name) {
+    return '$name est Pokou certifié : $name continuera de voir ces messages après leur disparition chez toi.';
+  }
+
+  @override
+  String get dmDisappearingFailed =>
+      'Impossible de modifier les messages éphémères.';
 }
