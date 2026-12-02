@@ -34,6 +34,7 @@ DURABLE_EVENT_TYPES = frozenset({
     "e2ee:retry_delivered",
     "kory:updated",
     "honam:order_updated",
+    "assime:thread",
     "group:message:new",
     "group:message:edited",
     "group:message:reaction",

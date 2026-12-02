@@ -23,6 +23,7 @@ from app.api.v1.certified import certified
 from app.api.v1.config import banners, country, geo, instance
 from app.api.v1.communities import channels, communities
 from app.api.v1.marketplace import assime, handover as assime_handover, marketplace, marketplace_admin
+from app.api.v1.marketplace import threads as assime_threads
 from app.api.v1.media import media, stickers, status
 from app.api.v1.honam import honam
 from app.api.v1.kory import kory
@@ -69,6 +70,7 @@ for router in (
     channels.router,
     marketplace.router,
     assime_handover.router,
+    assime_threads.router,
     marketplace_admin.router,
     assime.router,
     assime.admin_router,

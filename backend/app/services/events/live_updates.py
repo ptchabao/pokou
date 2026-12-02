@@ -15,7 +15,9 @@ peut encore être annulé — on prévient les personnes concernées :
   `honam:order_updated` ;
 - un message de commande : les SEULS membres de son canal (voir
   services/honam/channels.py) → `honam:order_message`. Le reste des
-  participants n'en apprend même pas l'existence.
+  participants n'en apprend même pas l'existence ;
+- un message d'un fil Assimé (texte ou étape de la vente) : le vendeur et
+  l'acheteur du fil → `assime:thread`.
 
 L'événement ne porte que l'identifiant : chacun relit par l'API, qui
 applique ses propres droits.
@@ -33,7 +35,7 @@ _KEY = "pokou_live_updates"
 
 
 def _bucket(session: Session) -> dict:
-    return session.info.setdefault(_KEY, {"kory": set(), "honam": set(), "honam_messages": set()})
+    return session.info.setdefault(_KEY, {"kory": set(), "honam": set(), "honam_messages": set(), "assime": set()})
 
 
 def _collect(session: Session, flush_context=None, instances=None) -> None:
@@ -53,7 +55,7 @@ def _collect(session: Session, flush_context=None, instances=None) -> None:
 
 def _after_flush(session: Session, flush_context) -> None:
     # Les objets NOUVEAUX ont maintenant un identifiant.
-    from app.models import HonamOrder, HonamOrderMessage, KoryPot
+    from app.models import AssimeMessage, HonamOrder, HonamOrderMessage, KoryPot
 
     bucket = _bucket(session)
     for obj in session.identity_map.values():
@@ -63,6 +65,8 @@ def _after_flush(session: Session, flush_context) -> None:
             bucket["honam"].add(obj.id)
         elif isinstance(obj, HonamOrderMessage) and obj in session.new:
             bucket["honam_messages"].add(obj.id)
+        elif isinstance(obj, AssimeMessage) and obj in session.new:
+            bucket["assime"].add(obj.thread_id)
 
 
 _main_loop = None
@@ -80,10 +84,11 @@ def bind_loop() -> None:
 
 def _after_commit(session: Session) -> None:
     bucket = session.info.pop(_KEY, None)
-    if not bucket or not (bucket["kory"] or bucket["honam"] or bucket["honam_messages"]):
+    if not bucket or not (bucket["kory"] or bucket["honam"] or bucket["honam_messages"] or bucket["assime"]):
         return
     coro = _announce(
         session.get_bind(), set(bucket["kory"]), set(bucket["honam"]), set(bucket["honam_messages"]),
+        set(bucket["assime"]),
     )
     try:
         asyncio.get_running_loop().create_task(coro)
@@ -136,9 +141,10 @@ def honam_message_sends(db: Session, message_ids: Set[int]) -> list:
     return sends
 
 
-async def _announce(bind, pot_ids: Set[int], order_ids: Set[int], message_ids: Set[int] = frozenset()) -> None:
+async def _announce(bind, pot_ids: Set[int], order_ids: Set[int], message_ids: Set[int] = frozenset(),
+                    assime_thread_ids: Set[int] = frozenset()) -> None:
     from app.api.v1.messaging.ws import manager
-    from app.models import HonamOrder, KoryMember, KoryPot, PharmacyStaff
+    from app.models import AssimeThread, HonamOrder, KoryMember, KoryPot, PharmacyStaff
 
     try:
         with Session(bind=bind) as db:
@@ -175,6 +181,13 @@ async def _announce(bind, pot_ids: Set[int], order_ids: Set[int], message_ids: S
                         for uid in _available_couriers(db, order)
                     ]
             sends += honam_message_sends(db, set(message_ids))
+            for thread_id in assime_thread_ids:
+                thread = db.get(AssimeThread, thread_id)
+                if thread is not None:
+                    sends += [
+                        (u, {"type": "assime:thread", "thread_id": thread_id})
+                        for u in (thread.seller_id, thread.buyer_id)
+                    ]
         for user_id, payload in sends:
             try:
                 await manager.send_to_user(user_id, payload)

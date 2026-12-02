@@ -309,3 +309,49 @@ class MarketplaceHandover(Base):
     expires_at = Column(DateTime, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     closed_at = Column(DateTime, nullable=True)
+
+
+class AssimeThread(Base):
+    """Le fil Assimé d'UNE annonce entre son vendeur et UN acheteur.
+
+    Séparé des discussions Pokou, comme le fil d'une commande Honam : on y
+    parle de l'annonce, et la vente s'y conclut (« Commande validée et
+    livrée », code de remise, invitation à noter). Un acheteur n'a qu'un fil
+    par annonce : recontacter le vendeur rouvre le même.
+
+    Les messages ne sont PAS chiffrés de bout en bout (comme Honam) : le
+    serveur doit pouvoir y poser les étapes de la vente, et l'équipe relire
+    un litige signalé. Jamais de numéro de téléphone : chacun ne voit que le
+    nom de l'autre.
+    """
+    __tablename__ = "assime_threads"
+    __table_args__ = (UniqueConstraint("product_id", "buyer_id", name="uq_assime_thread_product_buyer"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    product_id = Column(Integer, ForeignKey("marketplace_products.id", ondelete="CASCADE"), nullable=False, index=True)
+    seller_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    buyer_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    #: Trie la boîte « Mes discussions Assimé ».
+    last_message_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
+
+
+class AssimeMessage(Base):
+    """Un message d'un fil Assimé : texte de l'un des deux, ou étape de la
+    vente posée par le serveur (`kind`)."""
+    __tablename__ = "assime_messages"
+
+    id = Column(Integer, primary_key=True, index=True)
+    thread_id = Column(Integer, ForeignKey("assime_threads.id", ondelete="CASCADE"), nullable=False, index=True)
+    #: L'auteur — pour une étape de vente, celui qui l'a déclenchée (le
+    #: vendeur) : elle compte comme non lue pour l'autre.
+    sender_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    #: text | handover (code de remise envoyé) | sold (vente clôturée)
+    kind = Column(String(12), nullable=False, default="text", server_default="text")
+    body = Column(String(1000), nullable=False, default="", server_default="")
+    #: handover : {"handover_id"} — le code n'y est JAMAIS copié : il se
+    #: relit dans marketplace_handovers, pour l'acheteur seul, tant qu'il
+    #: sert. sold : {"final_price"}.
+    payload = Column(JSON, nullable=True)
+    read_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
