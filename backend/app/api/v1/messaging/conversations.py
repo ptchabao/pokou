@@ -611,11 +611,14 @@ async def report_conversation(
 
 # ─── Liste unifiée ────────────────────────────────────────────────────────────
 
-def _not_expired():
+def _not_expired(db: Session, viewer_id: int):
     """Même règle qu'à la lecture d'une conversation (messages.py) : un
     message éphémère échu ne doit pas rester en aperçu dans la liste
-    d'accueil alors qu'il a disparu de l'historique."""
-    return or_(DirectMessage.expires_at.is_(None), DirectMessage.expires_at > datetime.utcnow())
+    d'accueil alors qu'il a disparu de l'historique — sauf pour un
+    certifié, qui continue de le voir."""
+    from app.api.v1.messaging.messages import _not_expired as reader_not_expired
+
+    return reader_not_expired(db, viewer_id)
 
 
 def _latest_direct_messages(db: Session, user_id: int, partner_ids: set) -> Dict[int, Any]:
@@ -674,7 +677,7 @@ def _latest_direct_messages(db: Session, user_id: int, partner_ids: set) -> Dict
                     DirectMessage.sender_id.in_(partner_ids),
                 ),
             ),
-            _not_expired(),
+            _not_expired(db, user_id),
         )
         .subquery()
     )
@@ -742,7 +745,7 @@ def _unread_direct_counts(
                     DirectMessage.sender_id == partner_id,
                     DirectMessage.status != MessageStatus.READ,
                     DirectMessage.created_at > since,
-                    _not_expired(),
+                    _not_expired(db, user_id),
                 )
                 .scalar()
             )
@@ -755,7 +758,7 @@ def _unread_direct_counts(
             DirectMessage.recipient_id == user_id,
             DirectMessage.sender_id.in_(partner_ids),
             DirectMessage.status != MessageStatus.READ,
-            _not_expired(),
+            _not_expired(db, user_id),
         )
         .group_by(DirectMessage.sender_id)
         .all()
@@ -870,7 +873,7 @@ async def list_conversations(
             db.query(DirectMessage.sender_id, DirectMessage.recipient_id)
             .filter(
                 or_(DirectMessage.sender_id == user_id, DirectMessage.recipient_id == user_id),
-                _not_expired(),
+                _not_expired(db, user_id),
             )
             .distinct()
             .all()
