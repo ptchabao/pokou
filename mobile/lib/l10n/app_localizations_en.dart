@@ -13931,6 +13931,9 @@ class LEn extends L {
   String get statusReplyCardMine => 'Your status';
 
   @override
+  String get statusReplyUnavailable => 'This status is no longer available';
+
+  @override
   String statusReplyNotice(String name) {
     return 'Your reply to $name\'s status arrived here, in private. Other contacts don\'t see it.';
   }

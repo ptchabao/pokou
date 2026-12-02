@@ -14009,6 +14009,9 @@ class LFr extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
+  String get statusReplyUnavailable => 'Ce statut n\'est plus disponible';
+
+  @override
   String statusReplyNotice(String name) {
     return 'Ta réponse au statut de $name est arrivée ici, en privé. Les autres contacts ne la voient pas.';
   }

@@ -337,7 +337,22 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     // que la place que le clavier libère (voir ComposerPanel) : la barre
     // ne bouge pas.
     FocusScope.of(context).unfocus();
+    // Certains claviers Android restent affichés après la perte du focus :
+    // le panneau, une fois posé à pleine hauteur, s'empilait alors sur eux
+    // et semblait coincé. On les congédie explicitement.
+    unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.hide'));
     setState(() => _emojiOpen = true);
+  }
+
+  /// Le champ reprend le focus alors que le panneau est ouvert (réponse,
+  /// modification, retour d'une autre page) : le clavier va monter, le
+  /// panneau doit lui céder la place. Sans cela, il restait affiché sous le
+  /// clavier — ou par-dessus la conversation — jusqu'à un nouvel appui sur
+  /// le bouton emoji.
+  void _onInputFocusChanged() {
+    if (!_inputFocus.hasFocus || !_emojiOpen) return;
+    if (_panelCloseTimer?.isActive ?? false) return;
+    _closePanelForKeyboard();
   }
 
   Timer? _panelCloseTimer;
@@ -397,6 +412,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   @override
   void initState() {
     super.initState();
+    _inputFocus.addListener(_onInputFocusChanged);
     // Le catalogue Pokoumoji : le champ et les bulles en ont besoin pour
     // dessiner les emojis (sinon, texte de repli).
     unawaited(
@@ -453,6 +469,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     _highlightTimer?.cancel();
     _inputController.removeListener(_onInputChanged);
     _inputController.dispose();
+    _inputFocus.removeListener(_onInputFocusChanged);
     _inputFocus.dispose();
     _scrollController.removeListener(_maybeLoadOlder);
     _scrollController.dispose();
@@ -1905,596 +1922,622 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       }
     });
 
-    return Scaffold(
-      backgroundColor: AppColors.chatBackground,
-      body: ChatWallpaper(
-        scope: scopeForContact(widget.contactUserId),
-        // `top: false` : la barre du haut gère elle-même l'encoche, pour
-        // que son blanc monte jusqu'en haut de l'écran. Laissé à SafeArea,
-        // le motif du papier peint réapparaissait dans la bande de statut,
-        // au-dessus d'une barre pourtant opaque.
-        child: SafeArea(
-          top: false,
-          // Panneau ouvert : il couvre lui-même le bas de l'écran.
-          bottom: !_emojiOpen,
-          child: Column(
-            children: [
-              Container(
-                // Barre opaque, et non plus transparente sur le papier
-                // peint : elle porte le nom du contact, son état de saisie
-                // et les boutons d'appel — de l'information qui doit rester
-                // lisible quel que soit le motif qui défile dessous.
-                color: AppColors.surface,
-                padding: EdgeInsets.only(
-                  top: MediaQuery.paddingOf(context).top,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                  child: Row(
-                    children: [
-                      _ChatIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () => context.canPop()
-                            ? context.pop()
-                            : Navigator.of(context).maybePop(),
-
-                        tooltip: L.of(context).a11yBack,
-                      ),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          onTap: () => _openContactProfile(),
-                          child: Row(
-                            children: [
-                              _AvatarRing(
-                                size: 36,
-                                // L'en-tête montre l'anneau et le point
-                                // comme partout ailleurs : c'est le
-                                // dernier endroit où l'on devrait avoir
-                                // à deviner si quelqu'un est joignable.
-                                child: IdentityAvatar(
-                                  userId: widget.contactUserId,
-                                  avatar: contactAvatar,
-                                  displayName: widget.contactName,
-                                  size: 36,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Flexible(
-                                          child: Text(
-                                            widget.contactName,
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 16,
-                                              color: AppColors.textPrimary,
-                                            ),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                        if (isContactVerified) ...[
-                                          const SizedBox(width: 5),
-                                          VerifiedBadge(
-                                            size: 15,
-                                            pro: isContactPro,
-                                          ),
-                                        ],
-                                        if (isContactBot) ...[
-                                          const SizedBox(width: 5),
-                                          const BotPill(),
-                                        ],
-                                      ],
-                                    ),
-                                    // « Discussion à deux · mode preuve
-                                    // actif » (maquette 5b) : prend la place
-                                    // de la ligne de chiffrement tant que le
-                                    // mode preuve est actif — les deux
-                                    // disent une garantie de la discussion,
-                                    // une seule à la fois suffit sous le nom.
-                                    if (proofOn)
-                                      Text(
-                                        _l.proofDirectHeaderSubtitle,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: AppColors.textSecondary,
-                                        ),
-                                      )
-                                    else
-                                      // L'état du chiffrement, sous le nom.
-                                      // Discret quand tout va bien, mais
-                                      // TOUJOURS là : c'est ce qui rend la
-                                      // garantie vérifiable par celui qui
-                                      // écrit, au lieu d'être une promesse
-                                      // faite ailleurs.
-                                      EncryptionHeaderLabel(state: _encryption),
-                                    // « écrit… » sous le nom, à la place
-                                    // qu'occupe le « vu à » dans les autres
-                                    // messageries. Il n'apparaît que
-                                    // lorsqu'il y a quelque chose à dire :
-                                    // une seconde ligne permanente et vide
-                                    // décalerait le nom pour rien.
-                                    if (ref
-                                        .watch(typingProvider)
-                                        .isTyping(
-                                          'contact',
-                                          widget.contactUserId,
-                                        ))
-                                      Text(
-                                        _l.chatsTyping,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          color: AppColors.accentPrimary,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      // Pas de loupe dans l'en-tête (Lot 1 · 2b) : la
-                      // recherche passe par le ⋮ et par Infos du contact.
-                      _ChatIconButton(
-                        icon: Icons.call_outlined,
-                        onPressed: () => _startCall(startWithVideo: false),
-
-                        tooltip: L.of(context).a11yVoiceCall,
-                      ),
-                      _ChatIconButton(
-                        icon: Icons.videocam_outlined,
-                        onPressed: () => _startCall(startWithVideo: true),
-
-                        tooltip: L.of(context).a11yVideoCall,
-                      ),
-                      if (!isContactBot)
-                        // Le ⋮ reste un ⋮, mode preuve ou non : l'état du
-                        // mode est déjà dit par son bandeau.
-                        _ChatIconButton(
-                          icon: Icons.more_vert,
-                          onPressed: () =>
-                              _openProofMenu(proofOn, state.messages),
-                          tooltip: L.of(context).a11yMoreOptions,
-                        ),
-                    ],
+    return PopScope(
+      // Retour avec le panneau emoji ouvert : on ferme le panneau, comme
+      // on fermerait le clavier — quitter la conversation à la place
+      // surprenait, et le brouillon semblait perdu.
+      canPop: !_emojiOpen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !_emojiOpen) return;
+        _panelCloseTimer?.cancel();
+        setState(() => _emojiOpen = false);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.chatBackground,
+        body: ChatWallpaper(
+          scope: scopeForContact(widget.contactUserId),
+          // `top: false` : la barre du haut gère elle-même l'encoche, pour
+          // que son blanc monte jusqu'en haut de l'écran. Laissé à SafeArea,
+          // le motif du papier peint réapparaissait dans la bande de statut,
+          // au-dessus d'une barre pourtant opaque.
+          child: SafeArea(
+            top: false,
+            // Panneau ouvert : il couvre lui-même le bas de l'écran.
+            bottom: !_emojiOpen,
+            child: Column(
+              children: [
+                Container(
+                  // Barre opaque, et non plus transparente sur le papier
+                  // peint : elle porte le nom du contact, son état de saisie
+                  // et les boutons d'appel — de l'information qui doit rester
+                  // lisible quel que soit le motif qui défile dessous.
+                  color: AppColors.surface,
+                  padding: EdgeInsets.only(
+                    top: MediaQuery.paddingOf(context).top,
                   ),
-                ),
-              ),
-              Expanded(
-                // Mode Bouclier "shrine" — pas de couleur, un retrait
-                // spatial : la zone de discussion se resserre vers le
-                // centre (marge noire qui grandit en haut/bas) plutôt que
-                // d'afficher un liseré coloré. Le paradoxe de l'attention :
-                // réduire l'espace visuel augmente le focus perçu.
-                child: AnimatedPadding(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.slowMiddle,
-                  padding: EdgeInsets.symmetric(vertical: 0),
-                  child: Column(
-                    children: [
-                      if (product != null) ...[
-                        _PinnedProductCard(product: product),
-                        // Assimé 19 : l'acheteur d'une vente confirmée est
-                        // invité à la noter, ici et nulle part ailleurs.
-                        if (!isSeller)
-                          AssimeRateInvitationCard(productId: product.id),
-                        if (isSeller)
-                          _OrderActions(
-                            currentStatus: _orderStatusFrom(state.messages),
-                            onAction: _sendOrderUpdate,
-                          ),
-                      ],
-                      // Au-dessus du fil, et non dans un menu : une
-                      // alerte de sécurité qu'il faut aller chercher n'est
-                      // pas une alerte.
-                      const OfflineBanner(),
-                      if (isContactBot)
-                        const BotConversationNotice()
-                      else
-                        EncryptionBanner(
-                          state: _encryption,
-                          peerName: widget.contactName,
-                          onAcceptIdentity: _acceptIdentity,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+                    child: Row(
+                      children: [
+                        _ChatIconButton(
+                          icon: Icons.arrow_back,
+                          onPressed: () => context.canPop()
+                              ? context.pop()
+                              : Navigator.of(context).maybePop(),
+
+                          tooltip: L.of(context).a11yBack,
                         ),
-                      // Discussions · 15 — avant même la première réponse :
-                      // ce numéro choisit lui-même le nom qu'il affiche.
-                      if (isUnknownSender && !isContactBot)
-                        UnknownSenderCard(
-                          onBlock: _blockUnknownSender,
-                          onReport: _reportUnknownSender,
-                          onAdd: _saveUnknownSenderToContacts,
-                        ),
-                      if (proofOn)
-                        ProofModeBanner(
-                          // À deux, qui peut couper est qui l'a activé.
-                          activatedBy: _proof.enabled
-                              ? (_proof.canDisable
-                                    ? (ref
-                                              .read(authControllerProvider)
-                                              .user
-                                              ?.fullName ??
-                                          _l.proofExportMe)
-                                    : widget.contactName)
-                              : null,
-                          onLearnMore: () => showProofLearnMoreSheet(context),
-                        ),
-                      PinnedMessagesBanner(
-                        pins: activePins,
-                        excerptFor: _pinExcerpt,
-                        onOpen: _revealMessage,
-                      ),
-                      Expanded(
-                        child: !state.initialCacheLoaded
-                            // L'attente a la forme d'une conversation — et seulement
-                            // si elle dure : le cache se lit en quelques
-                            // millisecondes.
-                            ? const DelayedSkeleton(child: SkeletonBubbles())
-                            : state.messages.isEmpty
-                            ? Center(
-                                child: Text(
-                                  _l.conversationSayHello(widget.contactName),
-                                  style: TextStyle(
-                                    color: AppColors.textSecondary,
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            onTap: () => _openContactProfile(),
+                            child: Row(
+                              children: [
+                                _AvatarRing(
+                                  size: 36,
+                                  // L'en-tête montre l'anneau et le point
+                                  // comme partout ailleurs : c'est le
+                                  // dernier endroit où l'on devrait avoir
+                                  // à deviner si quelqu'un est joignable.
+                                  child: IdentityAvatar(
+                                    userId: widget.contactUserId,
+                                    avatar: contactAvatar,
+                                    displayName: widget.contactName,
+                                    size: 36,
                                   ),
                                 ),
-                              )
-                            : ListView.builder(
-                                controller: _scrollController,
-                                padding: const EdgeInsets.all(16),
-                                itemCount: state.messages.length,
-                                itemBuilder: (context, index) {
-                                  final messages = state.messages;
-                                  final rawMessage = messages[index];
-                                  // Superposition des mises à jour temps réel non
-                                  // portées par MessagingController — voir
-                                  // _onRichContentEvent.
-                                  final message =
-                                      _patches[rawMessage.id] ?? rawMessage;
-                                  final isFirstInGroup =
-                                      index == 0 ||
-                                      messages[index - 1].senderId !=
-                                          message.senderId;
-                                  final isLastInGroup =
-                                      index == messages.length - 1 ||
-                                      messages[index + 1].senderId !=
-                                          message.senderId;
-                                  // Séparateur de date au changement de
-                                  // journée, façon WhatsApp — inséré dans le
-                                  // MÊME élément que la bulle plutôt qu'en
-                                  // doublant itemCount, pour que les index de
-                                  // `messages` restent ceux du fil.
-                                  final needsDaySeparator =
-                                      index == 0 ||
-                                      isDifferentDay(
-                                        messages[index - 1].createdAt,
-                                        message.createdAt,
-                                      );
-                                  return Column(
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      if (index == 0 && state.loadingOlder)
-                                        const OlderMessagesLoader(),
-                                      if (needsDaySeparator)
-                                        DaySeparator(
-                                          instant: message.createdAt,
-                                        ),
-                                      // Ma réponse à son statut : dire
-                                      // qu'elle est arrivée ici, en privé.
-                                      if (message.senderId == widget.myUserId &&
-                                          decodeStatusReply(
-                                                message.content,
-                                                _l,
-                                              ) !=
-                                              null)
-                                        StatusReplyNotice(
-                                          authorName: widget.contactName,
-                                        ),
-                                      if (_orderOf(message) != null)
-                                        _OrderStatusBubble(
-                                          label:
-                                              _orderOf(message)!['label']
-                                                  as String? ??
-                                              L.of(context).convOrderUpdated,
-                                        )
-                                      // Un appel terminé n'est pas une
-                                      // bulle : les deux personnes y
-                                      // étaient, donc l'aligner à droite
-                                      // ou à gauche raconterait « untel
-                                      // vous a dit quelque chose » là où
-                                      // il s'est passé quelque chose
-                                      // ENTRE les deux.
-                                      else if ((message.payload?['kind']) ==
-                                          'proof_mode')
-                                        ProofModeNotice(
-                                          text:
-                                              message.payload?['enabled'] ==
-                                                  true
-                                              ? _l.proofModeOn(
-                                                  _proofAuthor(message),
-                                                )
-                                              : _l.proofModeOff(
-                                                  _proofAuthor(message),
-                                                ),
-                                        )
-                                      else if (message.deletedAt != null ||
-                                          message.originalContent != null)
-                                        ProofKeptMessage(
-                                          key: _keyFor(message.id),
-                                          author: _proofAuthor(message),
-                                          content: message.content,
-                                          original: message.deletedAt == null
-                                              ? message.originalContent
-                                              : null,
-                                          editedAt: message.editedAt,
-                                          isMine:
-                                              message.senderId ==
-                                              widget.myUserId,
-                                        )
-                                      else if (message.messageType == 'CALL' &&
-                                          message.payload != null)
-                                        CallEventRow(
-                                          payload: message.payload!,
-                                          isMine:
-                                              message.senderId ==
-                                              widget.myUserId,
-                                          onCallBack: ({required video}) =>
-                                              _startCall(startWithVideo: video),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Flexible(
+                                            child: Text(
+                                              widget.contactName,
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                                color: AppColors.textPrimary,
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                          if (isContactVerified) ...[
+                                            const SizedBox(width: 5),
+                                            VerifiedBadge(
+                                              size: 15,
+                                              pro: isContactPro,
+                                            ),
+                                          ],
+                                          if (isContactBot) ...[
+                                            const SizedBox(width: 5),
+                                            const BotPill(),
+                                          ],
+                                        ],
+                                      ),
+                                      // « Discussion à deux · mode preuve
+                                      // actif » (maquette 5b) : prend la place
+                                      // de la ligne de chiffrement tant que le
+                                      // mode preuve est actif — les deux
+                                      // disent une garantie de la discussion,
+                                      // une seule à la fois suffit sous le nom.
+                                      if (proofOn)
+                                        Text(
+                                          _l.proofDirectHeaderSubtitle,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: AppColors.textSecondary,
+                                          ),
                                         )
                                       else
-                                        SearchHighlight(
-                                          key: _keyFor(message.id),
-                                          active: _highlightedId == message.id,
-                                          child: MessageAppear(
-                                            messageId: message.id,
+                                        // L'état du chiffrement, sous le nom.
+                                        // Discret quand tout va bien, mais
+                                        // TOUJOURS là : c'est ce qui rend la
+                                        // garantie vérifiable par celui qui
+                                        // écrit, au lieu d'être une promesse
+                                        // faite ailleurs.
+                                        EncryptionHeaderLabel(
+                                          state: _encryption,
+                                        ),
+                                      // « écrit… » sous le nom, à la place
+                                      // qu'occupe le « vu à » dans les autres
+                                      // messageries. Il n'apparaît que
+                                      // lorsqu'il y a quelque chose à dire :
+                                      // une seconde ligne permanente et vide
+                                      // décalerait le nom pour rien.
+                                      if (ref
+                                          .watch(typingProvider)
+                                          .isTyping(
+                                            'contact',
+                                            widget.contactUserId,
+                                          ))
+                                        Text(
+                                          _l.chatsTyping,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColors.accentPrimary,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        // Pas de loupe dans l'en-tête (Lot 1 · 2b) : la
+                        // recherche passe par le ⋮ et par Infos du contact.
+                        _ChatIconButton(
+                          icon: Icons.call_outlined,
+                          onPressed: () => _startCall(startWithVideo: false),
+
+                          tooltip: L.of(context).a11yVoiceCall,
+                        ),
+                        _ChatIconButton(
+                          icon: Icons.videocam_outlined,
+                          onPressed: () => _startCall(startWithVideo: true),
+
+                          tooltip: L.of(context).a11yVideoCall,
+                        ),
+                        if (!isContactBot)
+                          // Le ⋮ reste un ⋮, mode preuve ou non : l'état du
+                          // mode est déjà dit par son bandeau.
+                          _ChatIconButton(
+                            icon: Icons.more_vert,
+                            onPressed: () =>
+                                _openProofMenu(proofOn, state.messages),
+                            tooltip: L.of(context).a11yMoreOptions,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                Expanded(
+                  // Mode Bouclier "shrine" — pas de couleur, un retrait
+                  // spatial : la zone de discussion se resserre vers le
+                  // centre (marge noire qui grandit en haut/bas) plutôt que
+                  // d'afficher un liseré coloré. Le paradoxe de l'attention :
+                  // réduire l'espace visuel augmente le focus perçu.
+                  child: AnimatedPadding(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.slowMiddle,
+                    padding: EdgeInsets.symmetric(vertical: 0),
+                    child: Column(
+                      children: [
+                        if (product != null) ...[
+                          _PinnedProductCard(product: product),
+                          // Assimé 19 : l'acheteur d'une vente confirmée est
+                          // invité à la noter, ici et nulle part ailleurs.
+                          if (!isSeller)
+                            AssimeRateInvitationCard(productId: product.id),
+                          if (isSeller)
+                            _OrderActions(
+                              currentStatus: _orderStatusFrom(state.messages),
+                              onAction: _sendOrderUpdate,
+                            ),
+                        ],
+                        // Au-dessus du fil, et non dans un menu : une
+                        // alerte de sécurité qu'il faut aller chercher n'est
+                        // pas une alerte.
+                        const OfflineBanner(),
+                        if (isContactBot)
+                          const BotConversationNotice()
+                        else
+                          EncryptionBanner(
+                            state: _encryption,
+                            peerName: widget.contactName,
+                            onAcceptIdentity: _acceptIdentity,
+                          ),
+                        // Discussions · 15 — avant même la première réponse :
+                        // ce numéro choisit lui-même le nom qu'il affiche.
+                        if (isUnknownSender && !isContactBot)
+                          UnknownSenderCard(
+                            onBlock: _blockUnknownSender,
+                            onReport: _reportUnknownSender,
+                            onAdd: _saveUnknownSenderToContacts,
+                          ),
+                        if (proofOn)
+                          ProofModeBanner(
+                            // À deux, qui peut couper est qui l'a activé.
+                            activatedBy: _proof.enabled
+                                ? (_proof.canDisable
+                                      ? (ref
+                                                .read(authControllerProvider)
+                                                .user
+                                                ?.fullName ??
+                                            _l.proofExportMe)
+                                      : widget.contactName)
+                                : null,
+                            onLearnMore: () => showProofLearnMoreSheet(context),
+                          ),
+                        PinnedMessagesBanner(
+                          pins: activePins,
+                          excerptFor: _pinExcerpt,
+                          onOpen: _revealMessage,
+                        ),
+                        Expanded(
+                          child: !state.initialCacheLoaded
+                              // L'attente a la forme d'une conversation — et seulement
+                              // si elle dure : le cache se lit en quelques
+                              // millisecondes.
+                              ? const DelayedSkeleton(child: SkeletonBubbles())
+                              : state.messages.isEmpty
+                              ? Center(
+                                  child: Text(
+                                    _l.conversationSayHello(widget.contactName),
+                                    style: TextStyle(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                )
+                              : ListView.builder(
+                                  controller: _scrollController,
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: state.messages.length,
+                                  itemBuilder: (context, index) {
+                                    final messages = state.messages;
+                                    final rawMessage = messages[index];
+                                    // Superposition des mises à jour temps réel non
+                                    // portées par MessagingController — voir
+                                    // _onRichContentEvent.
+                                    final message =
+                                        _patches[rawMessage.id] ?? rawMessage;
+                                    final isFirstInGroup =
+                                        index == 0 ||
+                                        messages[index - 1].senderId !=
+                                            message.senderId;
+                                    final isLastInGroup =
+                                        index == messages.length - 1 ||
+                                        messages[index + 1].senderId !=
+                                            message.senderId;
+                                    // Séparateur de date au changement de
+                                    // journée, façon WhatsApp — inséré dans le
+                                    // MÊME élément que la bulle plutôt qu'en
+                                    // doublant itemCount, pour que les index de
+                                    // `messages` restent ceux du fil.
+                                    final needsDaySeparator =
+                                        index == 0 ||
+                                        isDifferentDay(
+                                          messages[index - 1].createdAt,
+                                          message.createdAt,
+                                        );
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        if (index == 0 && state.loadingOlder)
+                                          const OlderMessagesLoader(),
+                                        if (needsDaySeparator)
+                                          DaySeparator(
+                                            instant: message.createdAt,
+                                          ),
+                                        // Ma réponse à son statut : dire
+                                        // qu'elle est arrivée ici, en privé.
+                                        if (message.senderId ==
+                                                widget.myUserId &&
+                                            decodeStatusReply(
+                                                  message.content,
+                                                  _l,
+                                                ) !=
+                                                null)
+                                          StatusReplyNotice(
+                                            authorName: widget.contactName,
+                                          ),
+                                        if (_orderOf(message) != null)
+                                          _OrderStatusBubble(
+                                            label:
+                                                _orderOf(message)!['label']
+                                                    as String? ??
+                                                L.of(context).convOrderUpdated,
+                                          )
+                                        // Un appel terminé n'est pas une
+                                        // bulle : les deux personnes y
+                                        // étaient, donc l'aligner à droite
+                                        // ou à gauche raconterait « untel
+                                        // vous a dit quelque chose » là où
+                                        // il s'est passé quelque chose
+                                        // ENTRE les deux.
+                                        else if ((message.payload?['kind']) ==
+                                            'proof_mode')
+                                          ProofModeNotice(
+                                            text:
+                                                message.payload?['enabled'] ==
+                                                    true
+                                                ? _l.proofModeOn(
+                                                    _proofAuthor(message),
+                                                  )
+                                                : _l.proofModeOff(
+                                                    _proofAuthor(message),
+                                                  ),
+                                          )
+                                        else if (message.deletedAt != null ||
+                                            message.originalContent != null)
+                                          ProofKeptMessage(
+                                            key: _keyFor(message.id),
+                                            author: _proofAuthor(message),
+                                            content: message.content,
+                                            original: message.deletedAt == null
+                                                ? message.originalContent
+                                                : null,
+                                            editedAt: message.editedAt,
                                             isMine:
                                                 message.senderId ==
                                                 widget.myUserId,
-                                            isLast:
-                                                index == messages.length - 1,
-                                            child: _Bubble(
-                                              message: message,
-                                              starred: starredIds.contains(
-                                                message.id,
-                                              ),
-                                              onBotButton: isContactBot
-                                                  ? (title) => _sendBotButton(
-                                                      message,
-                                                      title,
-                                                    )
-                                                  : null,
+                                          )
+                                        else if (message.messageType ==
+                                                'CALL' &&
+                                            message.payload != null)
+                                          CallEventRow(
+                                            payload: message.payload!,
+                                            isMine:
+                                                message.senderId ==
+                                                widget.myUserId,
+                                            onCallBack: ({required video}) =>
+                                                _startCall(
+                                                  startWithVideo: video,
+                                                ),
+                                          )
+                                        else
+                                          SearchHighlight(
+                                            key: _keyFor(message.id),
+                                            active:
+                                                _highlightedId == message.id,
+                                            child: MessageAppear(
+                                              messageId: message.id,
                                               isMine:
                                                   message.senderId ==
                                                   widget.myUserId,
-                                              contactName: widget.contactName,
-                                              isFirstInGroup: isFirstInGroup,
-                                              isLastInGroup: isLastInGroup,
-                                              isPending: state.pendingIds
-                                                  .contains(message.id),
-                                              isFailed: state.failedIds
-                                                  .contains(message.id),
-                                              onSwipeReply: () =>
-                                                  _startReply(message),
-                                              onForward:
-                                                  message.isEncrypted ||
-                                                      message.viewOnce
-                                                  ? null
-                                                  : () => openForwardScreen(
-                                                      context,
-                                                      payload:
-                                                          ForwardPayload.fromDirect(
-                                                            message,
-                                                          ),
-                                                      myUserId: widget.myUserId,
-                                                    ),
-                                              onSave: message.viewOnce
-                                                  ? null
-                                                  : () => _saveMedia(message),
-                                              onLongPress: () =>
-                                                  _showMessageActions(message),
-                                              onRetry: () => ref
-                                                  .read(
-                                                    messagingControllerProvider(
-                                                      _key,
-                                                    ).notifier,
-                                                  )
-                                                  .retry(message.id),
-                                              quoted: _quotedOf(
-                                                message,
-                                                messages,
-                                              ),
-                                              onTapReply:
-                                                  message.replyToId == null
-                                                  ? null
-                                                  : () => _scrollToMessage(
-                                                      message.replyToId!,
-                                                    ),
-                                              onReactionPick: (emoji) =>
-                                                  _reactTo(message, emoji),
-                                              onViewOnceReveal: () =>
-                                                  _markViewOnceViewed(message),
-                                              onPollVoted: (updated) {
-                                                setState(
-                                                  () => _patches[message.id] =
-                                                      message.copyWith(
-                                                        poll: updated,
+                                              isLast:
+                                                  index == messages.length - 1,
+                                              child: _Bubble(
+                                                message: message,
+                                                starred: starredIds.contains(
+                                                  message.id,
+                                                ),
+                                                onBotButton: isContactBot
+                                                    ? (title) => _sendBotButton(
+                                                        message,
+                                                        title,
+                                                      )
+                                                    : null,
+                                                isMine:
+                                                    message.senderId ==
+                                                    widget.myUserId,
+                                                contactName: widget.contactName,
+                                                isFirstInGroup: isFirstInGroup,
+                                                isLastInGroup: isLastInGroup,
+                                                isPending: state.pendingIds
+                                                    .contains(message.id),
+                                                isFailed: state.failedIds
+                                                    .contains(message.id),
+                                                onSwipeReply: () =>
+                                                    _startReply(message),
+                                                onForward:
+                                                    message.isEncrypted ||
+                                                        message.viewOnce
+                                                    ? null
+                                                    : () => openForwardScreen(
+                                                        context,
+                                                        payload:
+                                                            ForwardPayload.fromDirect(
+                                                              message,
+                                                            ),
+                                                        myUserId:
+                                                            widget.myUserId,
                                                       ),
-                                                );
-                                              },
+                                                onSave: message.viewOnce
+                                                    ? null
+                                                    : () => _saveMedia(message),
+                                                onLongPress: () =>
+                                                    _showMessageActions(
+                                                      message,
+                                                    ),
+                                                onRetry: () => ref
+                                                    .read(
+                                                      messagingControllerProvider(
+                                                        _key,
+                                                      ).notifier,
+                                                    )
+                                                    .retry(message.id),
+                                                quoted: _quotedOf(
+                                                  message,
+                                                  messages,
+                                                ),
+                                                onTapReply:
+                                                    message.replyToId == null
+                                                    ? null
+                                                    : () => _scrollToMessage(
+                                                        message.replyToId!,
+                                                      ),
+                                                onReactionPick: (emoji) =>
+                                                    _reactTo(message, emoji),
+                                                onViewOnceReveal: () =>
+                                                    _markViewOnceViewed(
+                                                      message,
+                                                    ),
+                                                onPollVoted: (updated) {
+                                                  setState(
+                                                    () => _patches[message.id] =
+                                                        message.copyWith(
+                                                          poll: updated,
+                                                        ),
+                                                  );
+                                                },
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      // Discussions · 15 — repéré SUR CE
-                                      // TÉLÉPHONE, après déchiffrement :
-                                      // Pokou ne lit jamais le message.
-                                      if (isUnknownSender &&
-                                          message.senderId != widget.myUserId &&
-                                          asksForSecretCode(message.content))
-                                        const SecretCodeAlert(),
-                                    ],
-                                  );
-                                },
-                              ),
-                      ),
-                      if (state.error != null)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.error_outline,
-                                size: 14,
-                                color: AppColors.semanticError,
-                              ),
-                              const SizedBox(width: 6),
-                              Flexible(
-                                child: Text(
-                                  state.error!,
-                                  style: const TextStyle(
-                                    color: AppColors.semanticError,
-                                    fontSize: 12,
+                                        // Discussions · 15 — repéré SUR CE
+                                        // TÉLÉPHONE, après déchiffrement :
+                                        // Pokou ne lit jamais le message.
+                                        if (isUnknownSender &&
+                                            message.senderId !=
+                                                widget.myUserId &&
+                                            asksForSecretCode(message.content))
+                                          const SecretCodeAlert(),
+                                      ],
+                                    );
+                                  },
+                                ),
+                        ),
+                        if (state.error != null)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.error_outline,
+                                  size: 14,
+                                  color: AppColors.semanticError,
+                                ),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    state.error!,
+                                    style: const TextStyle(
+                                      color: AppColors.semanticError,
+                                      fontSize: 12,
+                                    ),
                                   ),
                                 ),
-                              ),
+                              ],
+                            ),
+                          ),
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            16,
+                            8,
+                            16,
+                            _emojiOpen ? 8 : 16,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // Assimé 4 : conseils et réponses rapides,
+                              // tant que l'acheteur n'a encore rien écrit.
+                              if (product != null &&
+                                  !isSeller &&
+                                  state.messages.isEmpty)
+                                AssimeContactPanel(
+                                  onQuickReply: (text) {
+                                    _inputController.text = text;
+                                    _inputFocus.requestFocus();
+                                  },
+                                ),
+                              // Discussions · 14 — en mode preuve, dire AVANT
+                              // de confirmer que l'original restera visible.
+                              if (_editingMessage?.proofMode == true)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Icon(
+                                        Icons.history_toggle_off,
+                                        size: 15,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Expanded(
+                                        child: Text(
+                                          _l.proofEditNote,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            height: 1.35,
+                                            color: AppColors.textSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              if (_editingMessage != null)
+                                _EditingBar(
+                                  message: _editingMessage!,
+                                  onClose: _cancelEditing,
+                                )
+                              else if (_replyingTo != null)
+                                _ReplyingToBar(
+                                  message: _replyingTo!,
+                                  senderLabel:
+                                      _replyingTo!.senderId == widget.myUserId
+                                      ? L.of(context).callYou
+                                      : widget.contactName,
+                                  onClose: () =>
+                                      setState(() => _replyingTo = null),
+                                ),
+                              // Le cadenas n'apparaît QUE pendant un
+                              // enregistrement non verrouillé : un cadenas
+                              // affiché en permanence n'apprend rien, et le
+                              // garder après verrouillage répéterait ce que
+                              // la barre dit déjà.
+                              if (_composer.mode == ComposerMode.recording ||
+                                  _composer.mode == ComposerMode.cancelling)
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                      right: 8,
+                                      bottom: 8,
+                                    ),
+                                    child: LockAffordance(
+                                      progress: _composer.lockProgress,
+                                    ),
+                                  ),
+                                ),
+                              _composerRow(state),
+                              // Le panneau emoji, SOUS la barre — à la place
+                              // exacte du clavier, dont il reprend la
+                              // hauteur. Le mettre ailleurs ferait sauter la
+                              // conversation à chaque ouverture.
+                              // Les suggestions, SOUS la barre de saisie.
+                              // Jamais en même temps que le panneau : il
+                              // montre déjà des stickers, et les deux
+                              // feraient deux grilles superposées.
+                              if (!_emojiOpen)
+                                StickerSuggestionBar(
+                                  emoji: _trailingEmoji,
+                                  onSelected: _sendSticker,
+                                ),
                             ],
                           ),
                         ),
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          16,
-                          8,
-                          16,
-                          _emojiOpen ? 8 : 16,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            // Assimé 4 : conseils et réponses rapides,
-                            // tant que l'acheteur n'a encore rien écrit.
-                            if (product != null &&
-                                !isSeller &&
-                                state.messages.isEmpty)
-                              AssimeContactPanel(
-                                onQuickReply: (text) {
-                                  _inputController.text = text;
-                                  _inputFocus.requestFocus();
-                                },
-                              ),
-                            // Discussions · 14 — en mode preuve, dire AVANT
-                            // de confirmer que l'original restera visible.
-                            if (_editingMessage?.proofMode == true)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Icon(
-                                      Icons.history_toggle_off,
-                                      size: 15,
-                                      color: AppColors.textSecondary,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: Text(
-                                        _l.proofEditNote,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          height: 1.35,
-                                          color: AppColors.textSecondary,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            if (_editingMessage != null)
-                              _EditingBar(
-                                message: _editingMessage!,
-                                onClose: _cancelEditing,
-                              )
-                            else if (_replyingTo != null)
-                              _ReplyingToBar(
-                                message: _replyingTo!,
-                                senderLabel:
-                                    _replyingTo!.senderId == widget.myUserId
-                                    ? L.of(context).callYou
-                                    : widget.contactName,
-                                onClose: () =>
-                                    setState(() => _replyingTo = null),
-                              ),
-                            // Le cadenas n'apparaît QUE pendant un
-                            // enregistrement non verrouillé : un cadenas
-                            // affiché en permanence n'apprend rien, et le
-                            // garder après verrouillage répéterait ce que
-                            // la barre dit déjà.
-                            if (_composer.mode == ComposerMode.recording ||
-                                _composer.mode == ComposerMode.cancelling)
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                    right: 8,
-                                    bottom: 8,
-                                  ),
-                                  child: LockAffordance(
-                                    progress: _composer.lockProgress,
-                                  ),
-                                ),
-                              ),
-                            _composerRow(state),
-                            // Le panneau emoji, SOUS la barre — à la place
-                            // exacte du clavier, dont il reprend la
-                            // hauteur. Le mettre ailleurs ferait sauter la
-                            // conversation à chaque ouverture.
-                            // Les suggestions, SOUS la barre de saisie.
-                            // Jamais en même temps que le panneau : il
-                            // montre déjà des stickers, et les deux
-                            // feraient deux grilles superposées.
-                            if (!_emojiOpen)
-                              StickerSuggestionBar(
-                                emoji: _trailingEmoji,
-                                onSelected: _sendSticker,
-                              ),
-                          ],
-                        ),
-                      ),
-                      // Le panneau emoji/stickers occupe TOUTE la largeur et descend
-                      // jusqu'au bas de l'écran, comme le clavier qu'il remplace : il
-                      // flottait en retrait, avec le papier peint visible autour.
-                      if (_emojiOpen)
-                        ComposerPanel(
-                          controller: _inputController,
-                          height: KeyboardHeight.of(context),
-                          onBackspace: _emojiBackspace,
-                          tab: _panelTab,
-                          onTabChanged: (tab) =>
-                              setState(() => _panelTab = tab),
-                          onStickerSelected: _sendSticker,
-                          onPokoumojiSticker: _sendPokoumojiSticker,
-                          // Le panneau se referme : le sélecteur de
-                          // fichiers prend l'écran, et le retrouver
-                          // ouvert derrière au retour ferait un
-                          // empilement que personne n'a demandé.
-                          onGifRequested: () {
-                            setState(() => _emojiOpen = false);
-                            _pickAndSendGif();
-                          },
-                        ),
-                    ],
+                        // Le panneau emoji/stickers occupe TOUTE la largeur et descend
+                        // jusqu'au bas de l'écran, comme le clavier qu'il remplace : il
+                        // flottait en retrait, avec le papier peint visible autour.
+                        if (_emojiOpen)
+                          ComposerPanel(
+                            controller: _inputController,
+                            height: KeyboardHeight.of(context),
+                            onBackspace: _emojiBackspace,
+                            tab: _panelTab,
+                            onTabChanged: (tab) =>
+                                setState(() => _panelTab = tab),
+                            onStickerSelected: _sendSticker,
+                            onPokoumojiSticker: _sendPokoumojiSticker,
+                            // Le panneau se referme : le sélecteur de
+                            // fichiers prend l'écran, et le retrouver
+                            // ouvert derrière au retour ferait un
+                            // empilement que personne n'a demandé.
+                            onGifRequested: () {
+                              setState(() => _emojiOpen = false);
+                              _pickAndSendGif();
+                            },
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -2633,7 +2676,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               },
               onMore: () async {
                 Navigator.pop(sheetContext);
-                final emoji = await promptCustomEmoji(context);
+                final emoji = await pickReactionEmoji(context);
                 if (emoji != null && emoji.isNotEmpty) _reactTo(message, emoji);
               },
             ),
@@ -3662,6 +3705,15 @@ class _BubbleState extends State<_Bubble> {
                   : L.of(context).statusReplyCardMine,
               caption: statusReply.caption,
               isMine: isMine,
+              // Rouvre le statut commenté ; une réponse d'avant la
+              // référence reste une simple citation.
+              onTap: statusReply.statusId == null
+                  ? null
+                  : () => openRepliedStatus(
+                      context,
+                      statusId: statusReply.statusId!,
+                      authorId: statusReply.authorId,
+                    ),
             ),
             LinkifiedText(text: statusReply.text, style: textStyle),
           ],

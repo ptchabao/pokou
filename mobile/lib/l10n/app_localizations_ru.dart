@@ -14036,6 +14036,9 @@ class LRu extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
+  String get statusReplyUnavailable => 'Этот статус больше недоступен';
+
+  @override
   String statusReplyNotice(String name) {
     return 'Ta réponse au statut de $name est arrivée ici, en privé. Les autres contacts ne la voient pas.';
   }

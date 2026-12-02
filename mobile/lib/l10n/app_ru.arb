@@ -3808,6 +3808,7 @@
   "mentionPickerTitle": "Mentionner",
   "statusReplyCardTitle": "{name} · Statut",
   "statusReplyCardMine": "Ton statut",
+  "statusReplyUnavailable": "Этот статус больше недоступен",
   "statusReplyNotice": "Ta réponse au statut de {name} est arrivée ici, en privé. Les autres contacts ne la voient pas.",
   "proofEditNote": "Le mode preuve est actif. La version d'origine de ton message restera visible pour vous deux, avec l'heure de la modification.",
   "pollKindSingle": "Sondage · un seul choix",

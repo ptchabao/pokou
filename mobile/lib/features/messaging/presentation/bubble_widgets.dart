@@ -4,12 +4,12 @@ import '../../../l10n/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../data/direct_message_model.dart';
-import '../../../core/widgets/pokou_context_menu.dart';
+import '../../../core/widgets/reaction_emoji_sheet.dart';
 
-/// Émojis de réaction rapide, façon barre WhatsApp — six choix courants
-/// suffisent à la plupart des réactions, le bouton "plus" couvre le reste
-/// sans qu'il faille embarquer un sélecteur d'émojis complet pour ça.
-const List<String> kQuickReactionEmojis = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+// La rangée rapide et la palette complète vivent dans core/widgets : la
+// visionneuse d'image (core) s'en sert aussi.
+export '../../../core/widgets/reaction_emoji_sheet.dart'
+    show kQuickReactionEmojis, pickReactionEmoji;
 
 /// Barre d'émojis de réaction rapide, partagée par les bulles 1:1 et de
 /// groupe — ouverte depuis l'appui long sur une bulle.
@@ -54,36 +54,6 @@ class ReactionQuickBar extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Boîte de dialogue minimale pour un émoji "libre" — le clavier du système
-/// donne déjà accès à tous les émojis (onglet dédié), inutile d'embarquer un
-/// sélecteur pour n'en choisir qu'un.
-Future<String?> promptCustomEmoji(BuildContext context) {
-  final controller = TextEditingController();
-  return showDialog<String>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(L.of(context).reactWith),
-      content: TextField(
-        contextMenuBuilder: pokouContextMenuBuilder,
-        controller: controller,
-        autofocus: true,
-        maxLength: 16,
-        decoration: InputDecoration(hintText: L.of(context).reactPickEmoji),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: Text(L.of(context).actionCancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
-          child: Text(L.of(context).reactAction),
-        ),
-      ],
-    ),
-  );
 }
 
 /// Pastille de réaction superposée au coin de la bulle (façon WhatsApp/

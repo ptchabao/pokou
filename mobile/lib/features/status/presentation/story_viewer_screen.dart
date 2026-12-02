@@ -43,9 +43,18 @@ const _kMaxVideoDuration = Duration(seconds: 60);
 /// statuts, façon WhatsApp/Instagram stories. Marque chaque statut comme vu
 /// dès qu'il s'affiche (sauf les siens, voir POST /status/{id}/view côté API).
 class StoryViewerScreen extends ConsumerStatefulWidget {
-  const StoryViewerScreen({super.key, required this.item});
+  const StoryViewerScreen({
+    super.key,
+    required this.item,
+    this.initialStatusId,
+  });
 
   final StatusFeedItem item;
+
+  /// Ouvrir sur CE statut plutôt que sur le premier de l'auteur — depuis la
+  /// carte d'une réponse dans une discussion (voir status_reply.dart).
+  /// Inconnu ou nul : le premier, comme avant.
+  final String? initialStatusId;
 
   @override
   ConsumerState<StoryViewerScreen> createState() => _StoryViewerScreenState();
@@ -70,6 +79,10 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     // Pas de capture d'écran d'un statut pendant qu'on le regarde
     // (FLAG_SECURE sur Android, le canal de la vue unique).
     unawaited(SecureScreen.acquire());
+    final start = widget.item.statuses.indexWhere(
+      (s) => s.id == widget.initialStatusId,
+    );
+    if (start > 0) _index = start;
     _controller = AnimationController(vsync: this, duration: _kStoryDuration)
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _next();
@@ -233,7 +246,14 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
           // La citation du statut voyage DANS le message chiffré (voir
           // messaging/presentation/status_reply.dart) : la discussion
           // l'affiche en carte « {Nom} · Statut ».
-          content: encodeStatusReply(caption: _replyCaption(l), text: text),
+          // L'identifiant du statut voyage aussi (invisible) : toucher la
+          // carte dans la discussion rouvre ce statut.
+          content: encodeStatusReply(
+            caption: _replyCaption(l),
+            text: text,
+            statusId: widget.item.statuses[_index].id,
+            authorId: widget.item.userId,
+          ),
         );
     final store = ref.read(pokouMessageStoreProvider);
     await store.saveDirect([saved]);

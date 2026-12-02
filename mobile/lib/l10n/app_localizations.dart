@@ -22963,6 +22963,12 @@ abstract class L {
   /// **'Ton statut'**
   String get statusReplyCardMine;
 
+  /// No description provided for @statusReplyUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce statut n\'est plus disponible'**
+  String get statusReplyUnavailable;
+
   /// No description provided for @statusReplyNotice.
   ///
   /// In fr, this message translates to:
