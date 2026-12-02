@@ -187,6 +187,7 @@ class _GroupConversationScreenState
   @override
   void initState() {
     super.initState();
+    _inputFocus.addListener(_onInputFocusChanged);
     // Le catalogue Pokoumoji : le champ et les bulles en ont besoin pour
     // dessiner les emojis (sinon, texte de repli).
     unawaited(
@@ -260,6 +261,7 @@ class _GroupConversationScreenState
   void dispose() {
     _inputController.removeListener(_onInputChanged);
     _inputController.dispose();
+    _inputFocus.removeListener(_onInputFocusChanged);
     _inputFocus.dispose();
     _scrollController.removeListener(_maybeLoadOlder);
     _scrollController.dispose();
@@ -499,10 +501,10 @@ class _GroupConversationScreenState
                   )
                   case final text?)
                 ...messageTextActionTiles(
-                context: context,
-                text: text,
-                close: () => Navigator.pop(sheetContext),
-              ),
+                  context: context,
+                  text: text,
+                  close: () => Navigator.pop(sheetContext),
+                ),
             // Épingler : la règle des réglages du groupe (« modifier les
             // infos » — admins, ou tous si le groupe l'autorise), la même
             // que le serveur applique.
@@ -921,7 +923,22 @@ class _GroupConversationScreenState
     // que la place que le clavier libère (voir ComposerPanel) : la barre
     // ne bouge pas.
     FocusScope.of(context).unfocus();
+    // Certains claviers Android restent affichés après la perte du focus :
+    // le panneau, une fois posé à pleine hauteur, s'empilait alors sur eux
+    // et semblait coincé. On les congédie explicitement.
+    unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.hide'));
     setState(() => _emojiOpen = true);
+  }
+
+  /// Le champ reprend le focus alors que le panneau est ouvert (réponse,
+  /// modification, retour d'une autre page) : le clavier va monter, le
+  /// panneau doit lui céder la place. Sans cela, il restait affiché sous le
+  /// clavier — ou par-dessus la conversation — jusqu'à un nouvel appui sur
+  /// le bouton emoji.
+  void _onInputFocusChanged() {
+    if (!_inputFocus.hasFocus || !_emojiOpen) return;
+    if (_panelCloseTimer?.isActive ?? false) return;
+    _closePanelForKeyboard();
   }
 
   Timer? _panelCloseTimer;
@@ -1050,9 +1067,9 @@ class _GroupConversationScreenState
       PokoumojiRuntime.instance.catalogue.value,
     );
     if (rich != null && rich.errors.isNotEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(L.of(context).pokoumojiTooMany)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(L.of(context).pokoumojiTooMany)));
       return;
     }
     final replyTo = _replyingTo;
@@ -1914,435 +1931,457 @@ class _GroupConversationScreenState
     _rememberKeyboardHeight(context);
     _scrollToBottom();
 
-    return Scaffold(
-      backgroundColor: AppColors.chatBackground,
-      body: ChatWallpaper(
-        scope: scopeForGroup(widget.groupId),
-        // Même traitement qu'en 1:1 : la barre gère l'encoche elle-même pour
-        // que son blanc monte jusqu'en haut, sinon le motif réapparaît dans
-        // la bande de statut au-dessus d'elle.
-        child: SafeArea(
-          top: false,
-          // Panneau ouvert : il couvre lui-même le bas de l'écran.
-          bottom: !_emojiOpen,
-          child: Column(
-            children: [
-              Container(
-                color: AppColors.surface,
-                padding: EdgeInsets.only(
-                  top: MediaQuery.paddingOf(context).top,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                  child: Row(
-                    children: [
-                      _ChatIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () => Navigator.of(context).maybePop(),
+    return PopScope(
+      // Retour avec le panneau emoji ouvert : on ferme le panneau, comme
+      // on fermerait le clavier — quitter la conversation à la place
+      // surprenait, et le brouillon semblait perdu.
+      canPop: !_emojiOpen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !_emojiOpen) return;
+        _panelCloseTimer?.cancel();
+        setState(() => _emojiOpen = false);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.chatBackground,
+        body: ChatWallpaper(
+          scope: scopeForGroup(widget.groupId),
+          // Même traitement qu'en 1:1 : la barre gère l'encoche elle-même pour
+          // que son blanc monte jusqu'en haut, sinon le motif réapparaît dans
+          // la bande de statut au-dessus d'elle.
+          child: SafeArea(
+            top: false,
+            // Panneau ouvert : il couvre lui-même le bas de l'écran.
+            bottom: !_emojiOpen,
+            child: Column(
+              children: [
+                Container(
+                  color: AppColors.surface,
+                  padding: EdgeInsets.only(
+                    top: MediaQuery.paddingOf(context).top,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+                    child: Row(
+                      children: [
+                        _ChatIconButton(
+                          icon: Icons.arrow_back,
+                          onPressed: () => Navigator.of(context).maybePop(),
 
-                        tooltip: L.of(context).a11yBack,
-                      ),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          onTap: () => _showGroupSheet(group),
-                          child: Row(
-                            children: [
-                              // La photo du groupe : elle n'apparaissait
-                              // pas, l'en-tête montrait toujours l'icône.
-                              group?.avatar != null
-                                  ? ContactAvatar(
-                                      avatar: group!.avatar,
-                                      displayName: group.name,
-                                      size: 36,
-                                    )
-                                  : Container(
-                                      width: 36,
-                                      height: 36,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: AppColors.surfaceElevated,
-                                      ),
-                                      child: Icon(
-                                        Icons.groups,
-                                        size: 20,
-                                        color: AppColors.textMuted,
-                                      ),
-                                    ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      group?.name ?? widget.groupName,
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 16,
-                                        color: AppColors.textPrimary,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    // Discussions · 1 — « 9 membres », et
-                                    // non la liste des prénoms : elle ne
-                                    // tient pas sur une ligne passé 4.
-                                    if (group != null)
-                                      Text(
-                                        group.proofMode
-                                            // « N membres · mode preuve
-                                            // actif » (maquette 5).
-                                            ? _l.proofGroupHeaderSubtitle(
-                                                '${group.memberCount}',
-                                              )
-                                            : _l.groupInvitationMembers(
-                                                group.members.length,
-                                              ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: AppColors.textSecondary,
-                                          fontSize: 11,
+                          tooltip: L.of(context).a11yBack,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            onTap: () => _showGroupSheet(group),
+                            child: Row(
+                              children: [
+                                // La photo du groupe : elle n'apparaissait
+                                // pas, l'en-tête montrait toujours l'icône.
+                                group?.avatar != null
+                                    ? ContactAvatar(
+                                        avatar: group!.avatar,
+                                        displayName: group.name,
+                                        size: 36,
+                                      )
+                                    : Container(
+                                        width: 36,
+                                        height: 36,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: AppColors.surfaceElevated,
+                                        ),
+                                        child: Icon(
+                                          Icons.groups,
+                                          size: 20,
+                                          color: AppColors.textMuted,
                                         ),
                                       ),
-                                  ],
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        group?.name ?? widget.groupName,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 16,
+                                          color: AppColors.textPrimary,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      // Discussions · 1 — « 9 membres », et
+                                      // non la liste des prénoms : elle ne
+                                      // tient pas sur une ligne passé 4.
+                                      if (group != null)
+                                        Text(
+                                          group.proofMode
+                                              // « N membres · mode preuve
+                                              // actif » (maquette 5).
+                                              ? _l.proofGroupHeaderSubtitle(
+                                                  '${group.memberCount}',
+                                                )
+                                              : _l.groupInvitationMembers(
+                                                  group.members.length,
+                                                ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: AppColors.textSecondary,
+                                            fontSize: 11,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      // Vidéo puis audio, dans l'ordre de la maquette.
-                      _ChatIconButton(
-                        icon: Icons.videocam_outlined,
-                        onPressed: _startingCall
-                            ? null
-                            : () => _startOrJoinCall(withVideo: true),
-
-                        tooltip: L.of(context).a11yVideoCall,
-                      ),
-                      _ChatIconButton(
-                        icon: Icons.call_outlined,
-                        onPressed: _startingCall
-                            ? null
-                            : () => _startOrJoinCall(withVideo: false),
-
-                        tooltip: L.of(context).a11yVoiceCall,
-                      ),
-                      _ChatIconButton(
-                        icon: Icons.more_vert,
-                        onPressed: () => _showGroupSheet(group),
-
-                        tooltip: L.of(context).a11yMoreOptions,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const OfflineBanner(),
-              GroupKoryBanner(groupId: widget.groupId),
-              if (group?.proofMode ?? false)
-                ProofModeBanner(
-                  activatedBy: group?.proofModeByName,
-                  onLearnMore: () => showProofLearnMoreSheet(context),
-                ),
-              _ActiveCallBanner(
-                groupId: widget.groupId,
-                onJoin: _startingCall
-                    ? null
-                    : () => _startOrJoinCall(withVideo: false),
-              ),
-              PinnedMessagesBanner(
-                pins: activePins,
-                excerptFor: _pinExcerpt,
-                onOpen: _revealMessage,
-              ),
-              Expanded(
-                child: !state.initialCacheLoaded
-                    // L'attente a la forme d'une conversation — et seulement
-                    // si elle dure : le cache se lit en quelques
-                    // millisecondes.
-                    ? const DelayedSkeleton(child: SkeletonBubbles())
-                    : state.messages.isEmpty
-                    ? ListView(
-                        padding: const EdgeInsets.all(16),
-                        children: [
-                          const GroupEncryptionNotice(),
-                          const SizedBox(height: 24),
-                          Center(
-                            child: Text(
-                              _l.groupNoMessage,
-                              style: TextStyle(color: AppColors.textSecondary),
+                              ],
                             ),
                           ),
-                        ],
-                      )
-                    : ListView.builder(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.all(16),
-                        itemCount: state.messages.length,
-                        itemBuilder: (context, index) {
-                          final messages = state.messages;
-                          final rawMessage = messages[index];
-                          // Superposition des mises à jour temps réel non
-                          // portées par GroupChatController — voir
-                          // _onRichContentEvent.
-                          final message = _patches[rawMessage.id] ?? rawMessage;
-                          final isFirstInGroup =
-                              index == 0 ||
-                              messages[index - 1].senderId != message.senderId;
-                          final isLastInGroup =
-                              index == messages.length - 1 ||
-                              messages[index + 1].senderId != message.senderId;
-                          // Séparateur de date au changement de journée,
-                          // même règle que dans une conversation 1:1 (voir
-                          // day_separator.dart).
-                          final needsDaySeparator =
-                              index == 0 ||
-                              isDifferentDay(
-                                messages[index - 1].createdAt,
-                                message.createdAt,
-                              );
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              // En tête du fil, une seule fois : il est le
-                              // début de l'historique, pas d'une page.
-                              if (index == 0 && !state.hasOlder)
-                                const GroupEncryptionNotice(),
-                              if (index == 0 && state.loadingOlder)
-                                const OlderMessagesLoader(),
-                              if (needsDaySeparator)
-                                DaySeparator(instant: message.createdAt),
-                              // Un appel terminé se range au centre, pas en
-                              // bulle : c'est un événement du groupe, pas la
-                              // parole de quelqu'un. « Rappeler » relance ou
-                              // rejoint l'appel en cours, exactement comme
-                              // le bandeau du haut.
-                              if (message.messageType == 'CALL' &&
-                                  message.payload != null)
-                                CallEventRow(
-                                  payload: message.payload!,
-                                  isMine: message.senderId == widget.myUserId,
-                                  onCallBack: ({required video}) =>
-                                      _startOrJoinCall(withVideo: video),
-                                )
-                              // La vie d'une collecte Kory du groupe :
-                              // écrite par le serveur, en carte discrète.
-                              else if (isKoryActivity(message.payload))
-                                KoryActivityRow(payload: message.payload!)
-                              else if ((message.payload?['kind']) ==
-                                  'proof_mode')
-                                ProofModeNotice(
-                                  text: message.payload?['enabled'] == true
-                                      ? _l.proofModeOn(
-                                          _authorName(
-                                            message.senderId,
-                                            message.senderName,
+                        ),
+                        // Vidéo puis audio, dans l'ordre de la maquette.
+                        _ChatIconButton(
+                          icon: Icons.videocam_outlined,
+                          onPressed: _startingCall
+                              ? null
+                              : () => _startOrJoinCall(withVideo: true),
+
+                          tooltip: L.of(context).a11yVideoCall,
+                        ),
+                        _ChatIconButton(
+                          icon: Icons.call_outlined,
+                          onPressed: _startingCall
+                              ? null
+                              : () => _startOrJoinCall(withVideo: false),
+
+                          tooltip: L.of(context).a11yVoiceCall,
+                        ),
+                        _ChatIconButton(
+                          icon: Icons.more_vert,
+                          onPressed: () => _showGroupSheet(group),
+
+                          tooltip: L.of(context).a11yMoreOptions,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const OfflineBanner(),
+                GroupKoryBanner(groupId: widget.groupId),
+                if (group?.proofMode ?? false)
+                  ProofModeBanner(
+                    activatedBy: group?.proofModeByName,
+                    onLearnMore: () => showProofLearnMoreSheet(context),
+                  ),
+                _ActiveCallBanner(
+                  groupId: widget.groupId,
+                  onJoin: _startingCall
+                      ? null
+                      : () => _startOrJoinCall(withVideo: false),
+                ),
+                PinnedMessagesBanner(
+                  pins: activePins,
+                  excerptFor: _pinExcerpt,
+                  onOpen: _revealMessage,
+                ),
+                Expanded(
+                  child: !state.initialCacheLoaded
+                      // L'attente a la forme d'une conversation — et seulement
+                      // si elle dure : le cache se lit en quelques
+                      // millisecondes.
+                      ? const DelayedSkeleton(child: SkeletonBubbles())
+                      : state.messages.isEmpty
+                      ? ListView(
+                          padding: const EdgeInsets.all(16),
+                          children: [
+                            const GroupEncryptionNotice(),
+                            const SizedBox(height: 24),
+                            Center(
+                              child: Text(
+                                _l.groupNoMessage,
+                                style: TextStyle(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      : ListView.builder(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.all(16),
+                          itemCount: state.messages.length,
+                          itemBuilder: (context, index) {
+                            final messages = state.messages;
+                            final rawMessage = messages[index];
+                            // Superposition des mises à jour temps réel non
+                            // portées par GroupChatController — voir
+                            // _onRichContentEvent.
+                            final message =
+                                _patches[rawMessage.id] ?? rawMessage;
+                            final isFirstInGroup =
+                                index == 0 ||
+                                messages[index - 1].senderId !=
+                                    message.senderId;
+                            final isLastInGroup =
+                                index == messages.length - 1 ||
+                                messages[index + 1].senderId !=
+                                    message.senderId;
+                            // Séparateur de date au changement de journée,
+                            // même règle que dans une conversation 1:1 (voir
+                            // day_separator.dart).
+                            final needsDaySeparator =
+                                index == 0 ||
+                                isDifferentDay(
+                                  messages[index - 1].createdAt,
+                                  message.createdAt,
+                                );
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                // En tête du fil, une seule fois : il est le
+                                // début de l'historique, pas d'une page.
+                                if (index == 0 && !state.hasOlder)
+                                  const GroupEncryptionNotice(),
+                                if (index == 0 && state.loadingOlder)
+                                  const OlderMessagesLoader(),
+                                if (needsDaySeparator)
+                                  DaySeparator(instant: message.createdAt),
+                                // Un appel terminé se range au centre, pas en
+                                // bulle : c'est un événement du groupe, pas la
+                                // parole de quelqu'un. « Rappeler » relance ou
+                                // rejoint l'appel en cours, exactement comme
+                                // le bandeau du haut.
+                                if (message.messageType == 'CALL' &&
+                                    message.payload != null)
+                                  CallEventRow(
+                                    payload: message.payload!,
+                                    isMine: message.senderId == widget.myUserId,
+                                    onCallBack: ({required video}) =>
+                                        _startOrJoinCall(withVideo: video),
+                                  )
+                                // La vie d'une collecte Kory du groupe :
+                                // écrite par le serveur, en carte discrète.
+                                else if (isKoryActivity(message.payload))
+                                  KoryActivityRow(payload: message.payload!)
+                                else if ((message.payload?['kind']) ==
+                                    'proof_mode')
+                                  ProofModeNotice(
+                                    text: message.payload?['enabled'] == true
+                                        ? _l.proofModeOn(
+                                            _authorName(
+                                              message.senderId,
+                                              message.senderName,
+                                            ),
+                                          )
+                                        : _l.proofModeOff(
+                                            _authorName(
+                                              message.senderId,
+                                              message.senderName,
+                                            ),
                                           ),
-                                        )
-                                      : _l.proofModeOff(
+                                  )
+                                else if (message.deletedAt != null)
+                                  ProofKeptMessage(
+                                    key: _keyFor(message.id),
+                                    author: _authorName(
+                                      message.senderId,
+                                      message.senderName,
+                                      certifiedName:
+                                          message.senderCertifiedName,
+                                    ),
+                                    content: message.content,
+                                    isMine: message.senderId == widget.myUserId,
+                                  )
+                                else if (message.originalContent != null)
+                                  // Modifié en mode preuve (maquette 14) : la
+                                  // version d'origine reste lisible de tous.
+                                  ProofKeptMessage(
+                                    key: _keyFor(message.id),
+                                    author: _authorName(
+                                      message.senderId,
+                                      message.senderName,
+                                      certifiedName:
+                                          message.senderCertifiedName,
+                                    ),
+                                    content: message.content,
+                                    original: message.originalContent,
+                                    editedAt: message.editedAt,
+                                    isMine: message.senderId == widget.myUserId,
+                                  )
+                                else
+                                  KeyedSubtree(
+                                    key: _keyFor(message.id),
+                                    child: MessageAppear(
+                                      messageId: message.id,
+                                      isMine:
+                                          message.senderId == widget.myUserId,
+                                      isLast: index == messages.length - 1,
+                                      child: _GroupBubble(
+                                        onSenderTap: () => _messageMember(
+                                          message.senderId,
                                           _authorName(
                                             message.senderId,
                                             message.senderName,
+                                            certifiedName:
+                                                message.senderCertifiedName,
                                           ),
                                         ),
-                                )
-                              else if (message.deletedAt != null)
-                                ProofKeptMessage(
-                                  key: _keyFor(message.id),
-                                  author: _authorName(
-                                    message.senderId,
-                                    message.senderName,
-                                    certifiedName: message.senderCertifiedName,
-                                  ),
-                                  content: message.content,
-                                  isMine: message.senderId == widget.myUserId,
-                                )
-                              else if (message.originalContent != null)
-                                // Modifié en mode preuve (maquette 14) : la
-                                // version d'origine reste lisible de tous.
-                                ProofKeptMessage(
-                                  key: _keyFor(message.id),
-                                  author: _authorName(
-                                    message.senderId,
-                                    message.senderName,
-                                    certifiedName: message.senderCertifiedName,
-                                  ),
-                                  content: message.content,
-                                  original: message.originalContent,
-                                  editedAt: message.editedAt,
-                                  isMine: message.senderId == widget.myUserId,
-                                )
-                              else
-                                KeyedSubtree(
-                                  key: _keyFor(message.id),
-                                  child: MessageAppear(
-                                    messageId: message.id,
-                                    isMine: message.senderId == widget.myUserId,
-                                    isLast: index == messages.length - 1,
-                                    child: _GroupBubble(
-                                      onSenderTap: () => _messageMember(
-                                        message.senderId,
-                                        _authorName(
+                                        message: message,
+                                        senderDisplayName: _authorName(
                                           message.senderId,
                                           message.senderName,
                                           certifiedName:
                                               message.senderCertifiedName,
                                         ),
+                                        replySenderDisplayName:
+                                            message.replyTo == null
+                                            ? null
+                                            : _authorName(
+                                                message.replyTo!.senderId,
+                                                message.replyTo!.senderName ??
+                                                    _l.commonUnknownName,
+                                                certifiedName: message
+                                                    .replyTo!
+                                                    .senderCertifiedName,
+                                              ),
+                                        isMine:
+                                            message.senderId == widget.myUserId,
+                                        isFirstInGroup: isFirstInGroup,
+                                        isLastInGroup: isLastInGroup,
+                                        isPending: state.pendingIds.contains(
+                                          message.id,
+                                        ),
+                                        isFailed: state.failedIds.contains(
+                                          message.id,
+                                        ),
+                                        onRetry: () => ref
+                                            .read(
+                                              groupChatControllerProvider(
+                                                widget.groupId,
+                                              ).notifier,
+                                            )
+                                            .retry(message.id),
+                                        starred: starredIds.contains(
+                                          message.id,
+                                        ),
+                                        onLongPress: () =>
+                                            _showReactionSheet(message),
+                                        onViewOnceOpen: () => ref
+                                            .read(
+                                              groupChatControllerProvider(
+                                                widget.groupId,
+                                              ).notifier,
+                                            )
+                                            .openViewOnce(message),
+                                        onReactionPick: (emoji) =>
+                                            _reactTo(message, emoji),
+                                        onTapReply: message.replyToId == null
+                                            ? null
+                                            : () => _scrollToMessage(
+                                                message.replyToId!,
+                                              ),
+                                        onPollVoted: (updated) {
+                                          setState(
+                                            () => _patches[message.id] = message
+                                                .copyWith(poll: updated),
+                                          );
+                                        },
                                       ),
-                                      message: message,
-                                      senderDisplayName: _authorName(
-                                        message.senderId,
-                                        message.senderName,
-                                        certifiedName:
-                                            message.senderCertifiedName,
-                                      ),
-                                      replySenderDisplayName:
-                                          message.replyTo == null
-                                          ? null
-                                          : _authorName(
-                                              message.replyTo!.senderId,
-                                              message.replyTo!.senderName ??
-                                                  _l.commonUnknownName,
-                                              certifiedName: message
-                                                  .replyTo!
-                                                  .senderCertifiedName,
-                                            ),
-                                      isMine:
-                                          message.senderId == widget.myUserId,
-                                      isFirstInGroup: isFirstInGroup,
-                                      isLastInGroup: isLastInGroup,
-                                      isPending: state.pendingIds.contains(
-                                        message.id,
-                                      ),
-                                      isFailed: state.failedIds.contains(
-                                        message.id,
-                                      ),
-                                      onRetry: () => ref
-                                          .read(
-                                            groupChatControllerProvider(
-                                              widget.groupId,
-                                            ).notifier,
-                                          )
-                                          .retry(message.id),
-                                      starred: starredIds.contains(message.id),
-                                      onLongPress: () =>
-                                          _showReactionSheet(message),
-                                      onViewOnceOpen: () => ref
-                                          .read(
-                                            groupChatControllerProvider(
-                                              widget.groupId,
-                                            ).notifier,
-                                          )
-                                          .openViewOnce(message),
-                                      onReactionPick: (emoji) =>
-                                          _reactTo(message, emoji),
-                                      onTapReply: message.replyToId == null
-                                          ? null
-                                          : () => _scrollToMessage(
-                                              message.replyToId!,
-                                            ),
-                                      onPollVoted: (updated) {
-                                        setState(
-                                          () => _patches[message.id] = message
-                                              .copyWith(poll: updated),
-                                        );
-                                      },
                                     ),
                                   ),
-                                ),
-                            ],
-                          );
-                        },
-                      ),
-              ),
-              if (state.error != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.error_outline,
-                        size: 14,
-                        color: AppColors.semanticError,
-                      ),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          state.error!,
-                          style: const TextStyle(
-                            color: AppColors.semanticError,
-                            fontSize: 12,
+                              ],
+                            );
+                          },
+                        ),
+                ),
+                if (state.error != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.error_outline,
+                          size: 14,
+                          color: AppColors.semanticError,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            state.error!,
+                            style: const TextStyle(
+                              color: AppColors.semanticError,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                      ),
+                      ],
+                    ),
+                  ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, _emojiOpen ? 8 : 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_composer.mode == ComposerMode.recording ||
+                          _composer.mode == ComposerMode.cancelling)
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 8, bottom: 8),
+                            child: LockAffordance(
+                              progress: _composer.lockProgress,
+                            ),
+                          ),
+                        ),
+                      if (_mentionQuery != null && state.group != null)
+                        MentionPicker(
+                          query: _mentionQuery!,
+                          members: state.group!.members,
+                          myUserId: widget.myUserId,
+                          onPick: (member) =>
+                              _inputController.value = insertMention(
+                                _inputController.value,
+                                member.displayName,
+                              ),
+                        ),
+                      if (_replyingTo case final replyingTo?)
+                        _GroupReplyComposerPreview(
+                          message: replyingTo,
+                          onClose: () => setState(() => _replyingTo = null),
+                        ),
+                      _composerRow(state),
+                      // Les suggestions, SOUS la barre. Jamais en même temps
+                      // que le panneau, qui montre déjà des stickers.
+                      if (!_emojiOpen)
+                        StickerSuggestionBar(
+                          emoji: _trailingEmoji,
+                          onSelected: _sendSticker,
+                        ),
                     ],
                   ),
                 ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(16, 8, 16, _emojiOpen ? 8 : 16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (_composer.mode == ComposerMode.recording ||
-                        _composer.mode == ComposerMode.cancelling)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 8, bottom: 8),
-                          child: LockAffordance(
-                            progress: _composer.lockProgress,
-                          ),
-                        ),
-                      ),
-                    if (_mentionQuery != null && state.group != null)
-                      MentionPicker(
-                        query: _mentionQuery!,
-                        members: state.group!.members,
-                        myUserId: widget.myUserId,
-                        onPick: (member) =>
-                            _inputController.value = insertMention(
-                              _inputController.value,
-                              member.displayName,
-                            ),
-                      ),
-                    if (_replyingTo case final replyingTo?)
-                      _GroupReplyComposerPreview(
-                        message: replyingTo,
-                        onClose: () => setState(() => _replyingTo = null),
-                      ),
-                    _composerRow(state),
-                    // Les suggestions, SOUS la barre. Jamais en même temps
-                    // que le panneau, qui montre déjà des stickers.
-                    if (!_emojiOpen)
-                      StickerSuggestionBar(
-                        emoji: _trailingEmoji,
-                        onSelected: _sendSticker,
-                      ),
-                  ],
-                ),
-              ),
-              // Le panneau emoji/stickers occupe TOUTE la largeur et descend
-              // jusqu'au bas de l'écran, comme le clavier qu'il remplace : il
-              // flottait en retrait, avec le papier peint visible autour.
-              if (_emojiOpen)
-                ComposerPanel(
-                  controller: _inputController,
-                  height: KeyboardHeight.of(context),
-                  onBackspace: _emojiBackspace,
-                  tab: _panelTab,
-                  onTabChanged: (tab) => setState(() => _panelTab = tab),
-                  onStickerSelected: _sendSticker,
-                  onPokoumojiSticker: _sendPokoumojiSticker,
-                  onGifRequested: () {
-                    setState(() => _emojiOpen = false);
-                    _pickAndSendGif();
-                  },
-                ),
-            ],
+                // Le panneau emoji/stickers occupe TOUTE la largeur et descend
+                // jusqu'au bas de l'écran, comme le clavier qu'il remplace : il
+                // flottait en retrait, avec le papier peint visible autour.
+                if (_emojiOpen)
+                  ComposerPanel(
+                    controller: _inputController,
+                    height: KeyboardHeight.of(context),
+                    onBackspace: _emojiBackspace,
+                    tab: _panelTab,
+                    onTabChanged: (tab) => setState(() => _panelTab = tab),
+                    onStickerSelected: _sendSticker,
+                    onPokoumojiSticker: _sendPokoumojiSticker,
+                    onGifRequested: () {
+                      setState(() => _emojiOpen = false);
+                      _pickAndSendGif();
+                    },
+                  ),
+              ],
+            ),
           ),
         ),
       ),

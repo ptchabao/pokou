@@ -8605,6 +8605,7 @@
     }
   },
   "statusReplyCardMine": "Ton statut",
+  "statusReplyUnavailable": "Ce statut n'est plus disponible",
   "statusReplyNotice": "Ta réponse au statut de {name} est arrivée ici, en privé. Les autres contacts ne la voient pas.",
   "@statusReplyNotice": {
     "placeholders": {

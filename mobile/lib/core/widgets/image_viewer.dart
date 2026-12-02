@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'pokou_sheet.dart';
+import 'reaction_emoji_sheet.dart';
 
 /// Une photo de la visionneuse.
 class ViewerImage {
@@ -378,10 +379,11 @@ class _ImageViewerState extends State<ImageViewer>
     );
   }
 
-  /// La barre rapide de réactions, la même que sur une bulle.
+  /// La barre rapide de réactions, la même que sur une bulle — et son
+  /// « + » vers la palette complète, comme dans la conversation.
   Future<void> _pickReaction(ValueChanged<String> onReact) async {
-    const emojis = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
-    final emoji = await showPokouSheet<String>(
+    const more = '\u0000more';
+    final picked = await showPokouSheet<String>(
       context: context,
       builder: (sheetContext) => SafeArea(
         child: Padding(
@@ -389,18 +391,28 @@ class _ImageViewerState extends State<ImageViewer>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              for (final e in emojis)
+              for (final e in kQuickReactionEmojis)
                 IconButton(
                   onPressed: () => Navigator.pop(sheetContext, e),
                   tooltip: e,
                   icon: Text(e, style: const TextStyle(fontSize: 26)),
                 ),
+              IconButton(
+                key: const ValueKey('viewer-reaction-more'),
+                onPressed: () => Navigator.pop(sheetContext, more),
+                tooltip: L.of(sheetContext).reactWith,
+                icon: const Icon(Icons.add_circle_outline),
+              ),
             ],
           ),
         ),
       ),
     );
-    if (emoji != null) onReact(emoji);
+    if (!mounted || picked == null) return;
+    // La palette s'ouvre APRÈS la fermeture de la rangée : deux feuilles
+    // empilées laisseraient la première en dessous au retour.
+    final emoji = picked == more ? await pickReactionEmoji(context) : picked;
+    if (emoji != null && emoji.isNotEmpty) onReact(emoji);
   }
 
   Widget _page(int index) {

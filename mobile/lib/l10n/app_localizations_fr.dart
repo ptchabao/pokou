@@ -14064,6 +14064,9 @@ class LFr extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
+  String get statusReplyUnavailable => 'Ce statut a expiré ou a été supprimé.';
+
+  @override
   String statusReplyNotice(String name) {
     return 'Ta réponse au statut de $name est arrivée ici, en privé. Les autres contacts ne la voient pas.';
   }
@@ -16118,9 +16121,6 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
-
-  @override
-  String get statusReplyUnavailable => 'Ce statut a expiré ou a été supprimé.';
 
   @override
   String get statusOverlayTextHint => 'Écrire sur le média…';

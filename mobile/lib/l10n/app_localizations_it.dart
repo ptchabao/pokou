@@ -14056,6 +14056,9 @@ class LIt extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
+  String get statusReplyUnavailable => 'Questo stato non è più disponibile';
+
+  @override
   String statusReplyNotice(String name) {
     return 'Ta réponse au statut de $name est arrivée ici, en privé. Les autres contacts ne la voient pas.';
   }
@@ -16112,9 +16115,6 @@ class LIt extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Pressione lunga: altre varianti';
-
-  @override
-  String get statusReplyUnavailable => 'Ce statut a expiré ou a été supprimé.';
 
   @override
   String get statusOverlayTextHint => 'Écrire sur le média…';

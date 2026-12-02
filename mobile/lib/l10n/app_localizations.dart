@@ -23053,6 +23053,12 @@ abstract class L {
   /// **'Ton statut'**
   String get statusReplyCardMine;
 
+  /// No description provided for @statusReplyUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce statut a expiré ou a été supprimé.'**
+  String get statusReplyUnavailable;
+
   /// No description provided for @statusReplyNotice.
   ///
   /// In fr, this message translates to:
@@ -26344,12 +26350,6 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Appui long : autres variantes'**
   String get pokoumojiVariantsHint;
-
-  /// No description provided for @statusReplyUnavailable.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce statut a expiré ou a été supprimé.'**
-  String get statusReplyUnavailable;
 
   /// No description provided for @statusOverlayTextHint.
   ///

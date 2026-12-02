@@ -79,20 +79,15 @@ class EmojiPanel extends StatelessWidget {
             // On arrive sur les VISAGES : l'onglet des récents est vide la
             // première fois, et le panneau s'ouvrait sur un écran blanc.
             initCategory: Category.SMILEYS,
-            // La recherche, au bout de la rangée des catégories.
-            extraTab: CategoryExtraTab.SEARCH,
+            // Plus d'onglet recherche : son champ faisait monter le clavier
+            // PAR-DESSUS le panneau sans le refermer, et l'on se retrouvait
+            // avec les deux empilés, la conversation écrasée — le panneau
+            // « coincé ». Les catégories et les récents suffisent ; qui
+            // veut chercher a le clavier système.
           ),
           // Plus de barre du bas : ses deux boutons flottaient sur la
-          // grille. Effacer est dans la barre du panneau, chercher dans la
-          // rangée des catégories.
+          // grille. Effacer est dans la barre du panneau.
           bottomActionBarConfig: const BottomActionBarConfig(enabled: false),
-          searchViewConfig: SearchViewConfig(
-            backgroundColor: AppColors.chatComposerBg,
-            buttonIconColor: AppColors.textSecondary,
-            hintText: l.emojiSearchHint,
-            hintTextStyle: TextStyle(color: AppColors.textMuted),
-            inputTextStyle: TextStyle(color: AppColors.textPrimary),
-          ),
           skinToneConfig: const SkinToneConfig(enabled: true),
         ),
       ),
