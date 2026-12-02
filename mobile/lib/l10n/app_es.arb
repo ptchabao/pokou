@@ -4355,5 +4355,18 @@
   "pokoumojiRecentsEmpty": "Tus Pokoumoji recientes aparecerán aquí.",
   "pokoumojiSkinTone": "Tono de piel {tone}",
   "pokoumojiBubbles": "Burbujas",
-  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes"
+  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes",
+  "assimeThreadsTitle": "Mis conversaciones Assimé",
+  "assimeThreadsEmpty": "Aún no hay conversaciones. Contacta a un vendedor desde un anuncio: vuestros mensajes sobre ese anuncio aparecerán aquí.",
+  "assimeThreadYouSell": "Vendes",
+  "assimeThreadYouBuy": "Compras",
+  "assimeThreadSoldBadge": "Vendido",
+  "assimeThreadUnavailable": "Anuncio retirado",
+  "assimeThreadCodeUsed": "Código usado: la venta está cerrada.",
+  "assimeThreadSaleClosed": "Venta cerrada",
+  "assimeThreadSoldSeller": "Venta cerrada con {buyer} por {price}. {buyer} está invitado a valorarte.",
+  "assimeThreadSoldElsewhere": "Este anuncio se ha vendido.",
+  "assimeThreadPickListing": "¿Sobre qué anuncio?",
+  "assimeThreadNoListing": "Este vendedor no tiene ningún anuncio publicado por ahora.",
+  "assimeThreadOpenFailed": "No se pudo abrir la conversación por ahora."
 }

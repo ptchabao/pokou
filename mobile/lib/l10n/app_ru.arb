@@ -4355,5 +4355,18 @@
   "pokoumojiRecentsEmpty": "Здесь появятся ваши недавние Pokoumoji.",
   "pokoumojiSkinTone": "Оттенок кожи {tone}",
   "pokoumojiBubbles": "Пузыри",
-  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты"
+  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты",
+  "assimeThreadsTitle": "Мои чаты Assimé",
+  "assimeThreadsEmpty": "Пока нет чатов. Напишите продавцу из объявления: ваша переписка по этому объявлению появится здесь.",
+  "assimeThreadYouSell": "Вы продаёте",
+  "assimeThreadYouBuy": "Вы покупаете",
+  "assimeThreadSoldBadge": "Продано",
+  "assimeThreadUnavailable": "Объявление снято",
+  "assimeThreadCodeUsed": "Код использован: продажа завершена.",
+  "assimeThreadSaleClosed": "Продажа завершена",
+  "assimeThreadSoldSeller": "Продажа {buyer} за {price} завершена. {buyer} может оценить вас.",
+  "assimeThreadSoldElsewhere": "Это объявление продано.",
+  "assimeThreadPickListing": "По какому объявлению?",
+  "assimeThreadNoListing": "У этого продавца сейчас нет объявлений.",
+  "assimeThreadOpenFailed": "Не удалось открыть чат."
 }

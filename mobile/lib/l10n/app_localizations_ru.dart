@@ -16104,4 +16104,46 @@ class LRu extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Долгое нажатие: другие варианты';
+
+  @override
+  String get assimeThreadsTitle => 'Мои чаты Assimé';
+
+  @override
+  String get assimeThreadsEmpty =>
+      'Пока нет чатов. Напишите продавцу из объявления: ваша переписка по этому объявлению появится здесь.';
+
+  @override
+  String get assimeThreadYouSell => 'Вы продаёте';
+
+  @override
+  String get assimeThreadYouBuy => 'Вы покупаете';
+
+  @override
+  String get assimeThreadSoldBadge => 'Продано';
+
+  @override
+  String get assimeThreadUnavailable => 'Объявление снято';
+
+  @override
+  String get assimeThreadCodeUsed => 'Код использован: продажа завершена.';
+
+  @override
+  String get assimeThreadSaleClosed => 'Продажа завершена';
+
+  @override
+  String assimeThreadSoldSeller(String buyer, String price) {
+    return 'Продажа $buyer за $price завершена. $buyer может оценить вас.';
+  }
+
+  @override
+  String get assimeThreadSoldElsewhere => 'Это объявление продано.';
+
+  @override
+  String get assimeThreadPickListing => 'По какому объявлению?';
+
+  @override
+  String get assimeThreadNoListing => 'У этого продавца сейчас нет объявлений.';
+
+  @override
+  String get assimeThreadOpenFailed => 'Не удалось открыть чат.';
 }

@@ -15961,4 +15961,47 @@ class LAr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
+
+  @override
+  String get assimeThreadsTitle => 'محادثاتي في Assimé';
+
+  @override
+  String get assimeThreadsEmpty =>
+      'لا توجد محادثات بعد. تواصل مع بائع من إعلان: ستظهر رسائلكما حول هذا الإعلان هنا.';
+
+  @override
+  String get assimeThreadYouSell => 'أنت تبيع';
+
+  @override
+  String get assimeThreadYouBuy => 'أنت تشتري';
+
+  @override
+  String get assimeThreadSoldBadge => 'مُباع';
+
+  @override
+  String get assimeThreadUnavailable => 'إعلان محذوف';
+
+  @override
+  String get assimeThreadCodeUsed => 'تم استخدام الرمز: أُغلقت عملية البيع.';
+
+  @override
+  String get assimeThreadSaleClosed => 'أُغلقت عملية البيع';
+
+  @override
+  String assimeThreadSoldSeller(String buyer, String price) {
+    return 'أُغلقت عملية البيع مع $buyer مقابل $price. يُدعى $buyer إلى تقييمك.';
+  }
+
+  @override
+  String get assimeThreadSoldElsewhere => 'تم بيع هذا الإعلان.';
+
+  @override
+  String get assimeThreadPickListing => 'بخصوص أي إعلان؟';
+
+  @override
+  String get assimeThreadNoListing =>
+      'ليس لدى هذا البائع أي إعلان منشور حاليًا.';
+
+  @override
+  String get assimeThreadOpenFailed => 'تعذّر فتح المحادثة حاليًا.';
 }

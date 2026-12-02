@@ -10040,5 +10040,28 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "assimeThreadsTitle": "Mes discussions Assimé",
+  "assimeThreadsEmpty": "Aucune discussion pour l’instant. Contacte un vendeur depuis une annonce : vos échanges sur cette annonce se retrouvent ici.",
+  "assimeThreadYouSell": "Tu vends",
+  "assimeThreadYouBuy": "Tu achètes",
+  "assimeThreadSoldBadge": "Vendue",
+  "assimeThreadUnavailable": "Annonce retirée",
+  "assimeThreadCodeUsed": "Code utilisé : la vente est clôturée.",
+  "assimeThreadSaleClosed": "Vente clôturée",
+  "assimeThreadSoldSeller": "Vente clôturée avec {buyer} pour {price}. {buyer} est invité à te noter.",
+  "@assimeThreadSoldSeller": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeThreadSoldElsewhere": "Cette annonce a été vendue.",
+  "assimeThreadPickListing": "À propos de quelle annonce ?",
+  "assimeThreadNoListing": "Ce vendeur n’a aucune annonce en ligne pour l’instant.",
+  "assimeThreadOpenFailed": "Impossible d’ouvrir la discussion pour l’instant."
 }

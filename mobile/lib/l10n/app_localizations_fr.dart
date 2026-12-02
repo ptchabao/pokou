@@ -16062,4 +16062,48 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
+
+  @override
+  String get assimeThreadsTitle => 'Mes discussions Assimé';
+
+  @override
+  String get assimeThreadsEmpty =>
+      'Aucune discussion pour l’instant. Contacte un vendeur depuis une annonce : vos échanges sur cette annonce se retrouvent ici.';
+
+  @override
+  String get assimeThreadYouSell => 'Tu vends';
+
+  @override
+  String get assimeThreadYouBuy => 'Tu achètes';
+
+  @override
+  String get assimeThreadSoldBadge => 'Vendue';
+
+  @override
+  String get assimeThreadUnavailable => 'Annonce retirée';
+
+  @override
+  String get assimeThreadCodeUsed => 'Code utilisé : la vente est clôturée.';
+
+  @override
+  String get assimeThreadSaleClosed => 'Vente clôturée';
+
+  @override
+  String assimeThreadSoldSeller(String buyer, String price) {
+    return 'Vente clôturée avec $buyer pour $price. $buyer est invité à te noter.';
+  }
+
+  @override
+  String get assimeThreadSoldElsewhere => 'Cette annonce a été vendue.';
+
+  @override
+  String get assimeThreadPickListing => 'À propos de quelle annonce ?';
+
+  @override
+  String get assimeThreadNoListing =>
+      'Ce vendeur n’a aucune annonce en ligne pour l’instant.';
+
+  @override
+  String get assimeThreadOpenFailed =>
+      'Impossible d’ouvrir la discussion pour l’instant.';
 }

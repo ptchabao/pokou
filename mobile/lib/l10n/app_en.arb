@@ -4411,5 +4411,18 @@
   "pokoumojiRecentsEmpty": "Your recent Pokoumoji will appear here.",
   "pokoumojiSkinTone": "Skin tone {tone}",
   "pokoumojiBubbles": "Bubbles",
-  "pokoumojiVariantsHint": "Long press: other variants"
+  "pokoumojiVariantsHint": "Long press: other variants",
+  "assimeThreadsTitle": "My Assimé chats",
+  "assimeThreadsEmpty": "No chats yet. Contact a seller from a listing: your messages about that listing will appear here.",
+  "assimeThreadYouSell": "You’re selling",
+  "assimeThreadYouBuy": "You’re buying",
+  "assimeThreadSoldBadge": "Sold",
+  "assimeThreadUnavailable": "Listing removed",
+  "assimeThreadCodeUsed": "Code used: the sale is closed.",
+  "assimeThreadSaleClosed": "Sale closed",
+  "assimeThreadSoldSeller": "Sale closed with {buyer} for {price}. {buyer} is invited to rate you.",
+  "assimeThreadSoldElsewhere": "This listing has been sold.",
+  "assimeThreadPickListing": "About which listing?",
+  "assimeThreadNoListing": "This seller has no listing online right now.",
+  "assimeThreadOpenFailed": "Couldn’t open the chat right now."
 }

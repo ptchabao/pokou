@@ -8,7 +8,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
-import '../../messaging/presentation/conversation_screen.dart';
+import 'assime_threads.dart';
 import '../../modules/shared/module_ui.dart';
 import '../data/product_model.dart';
 import 'assime_reviews.dart';
@@ -174,17 +174,12 @@ class AssimeSellerProfileScreen extends ConsumerWidget {
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.chat_bubble_outline, size: 18),
                         label: Text(l.assimeMessage),
+                        // Un fil Assimé porte sur UNE annonce : l'acheteur
+                        // choisit laquelle, plutôt qu'une discussion Pokou.
                         onPressed: myUserId == null
                             ? null
-                            : () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => ConversationScreen(
-                                    myUserId: myUserId,
-                                    contactUserId: sellerId,
-                                    contactName: profile.sellerName,
-                                  ),
-                                ),
-                              ),
+                            : () =>
+                                  pickListingAndContact(context, ref, products),
                       ),
                     ),
                     const SizedBox(width: 10),

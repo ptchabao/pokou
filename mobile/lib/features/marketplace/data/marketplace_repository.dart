@@ -1,6 +1,7 @@
 import '../../../core/api/api_client.dart';
 import '../../messaging/data/direct_message_model.dart';
 import 'ad_model.dart';
+import 'assime_thread_model.dart';
 import 'product_model.dart';
 import '../../../core/time/server_time.dart';
 
@@ -481,6 +482,48 @@ class MarketplaceRepository {
   /// ANN-19 : la vente que l'acheteur va noter.
   Future<Map<String, dynamic>> sale(int productId) async =>
       await _api.get('/marketplace/$productId/sale') as Map<String, dynamic>;
+
+  // ── Mes discussions Assimé : un fil par annonce et par acheteur ────────
+
+  /// « Contacter le vendeur » : ouvre le fil de cette annonce, ou rouvre
+  /// celui qui existe. Rien n'est envoyé au vendeur.
+  Future<AssimeThread> openThread(int productId) async => AssimeThread.fromJson(
+    await _api.post('/assime/threads', body: {'product_id': productId})
+        as Map<String, dynamic>,
+  );
+
+  Future<({List<AssimeThread> items, int unread})> threads() async {
+    final json = await _api.get('/assime/threads') as Map<String, dynamic>;
+    return (
+      items: [
+        for (final item in (json['items'] as List? ?? const []))
+          AssimeThread.fromJson(item as Map<String, dynamic>),
+      ],
+      unread: json['unread'] as int? ?? 0,
+    );
+  }
+
+  Future<int> threadsUnread() async =>
+      ((await _api.get('/assime/threads/unread')
+                  as Map<String, dynamic>)['unread']
+              as int?) ??
+      0;
+
+  /// Le fil et ses messages ; l'ouvrir marque ceux de l'autre comme lus.
+  Future<AssimeThreadPage> thread(int threadId) async {
+    final json =
+        await _api.get('/assime/threads/$threadId') as Map<String, dynamic>;
+    return AssimeThreadPage(
+      thread: AssimeThread.fromJson(json['thread'] as Map<String, dynamic>),
+      messages: [
+        for (final item in (json['items'] as List? ?? const []))
+          AssimeThreadMessage.fromJson(item as Map<String, dynamic>),
+      ],
+    );
+  }
+
+  Future<void> sendThreadMessage(int threadId, String body) =>
+      _api.post('/assime/threads/$threadId/messages', body: {'body': body});
 
   Future<void> deleteMyReview(int sellerId) =>
       _api.delete('/marketplace/sellers/$sellerId/review');

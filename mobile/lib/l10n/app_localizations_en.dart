@@ -15974,4 +15974,47 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String get assimeThreadsTitle => 'My Assimé chats';
+
+  @override
+  String get assimeThreadsEmpty =>
+      'No chats yet. Contact a seller from a listing: your messages about that listing will appear here.';
+
+  @override
+  String get assimeThreadYouSell => 'You’re selling';
+
+  @override
+  String get assimeThreadYouBuy => 'You’re buying';
+
+  @override
+  String get assimeThreadSoldBadge => 'Sold';
+
+  @override
+  String get assimeThreadUnavailable => 'Listing removed';
+
+  @override
+  String get assimeThreadCodeUsed => 'Code used: the sale is closed.';
+
+  @override
+  String get assimeThreadSaleClosed => 'Sale closed';
+
+  @override
+  String assimeThreadSoldSeller(String buyer, String price) {
+    return 'Sale closed with $buyer for $price. $buyer is invited to rate you.';
+  }
+
+  @override
+  String get assimeThreadSoldElsewhere => 'This listing has been sold.';
+
+  @override
+  String get assimeThreadPickListing => 'About which listing?';
+
+  @override
+  String get assimeThreadNoListing =>
+      'This seller has no listing online right now.';
+
+  @override
+  String get assimeThreadOpenFailed => 'Couldn’t open the chat right now.';
 }

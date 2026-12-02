@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../honam/presentation/honam_order_screen.dart';
 import '../../kory/presentation/kory_pot_screen.dart';
 import '../../marketplace/presentation/assime_sale_screens.dart';
+import '../../marketplace/presentation/assime_threads.dart';
 import '../../settings/presentation/support_screens.dart';
 import '../data/service_notification.dart';
 import '../../../core/widgets/pokou_illustration.dart';
@@ -46,6 +47,12 @@ void openServiceRoute(NavigatorState navigator, String? route) {
     // Vente en main propre : le code à donner au vendeur.
     final id = int.tryParse(parts[2]);
     if (id != null) screen = AssimeHandoverCodeScreen(productId: id);
+  } else if (parts.length == 3 &&
+      parts[0] == 'assime' &&
+      parts[1] == 'thread') {
+    // Un fil « Mes discussions Assimé » : message, ou code de remise.
+    final id = int.tryParse(parts[2]);
+    if (id != null) screen = AssimeThreadScreen(threadId: id);
   } else if (parts.length == 3 && parts[0] == 'honam' && parts[1] == 'order') {
     final id = int.tryParse(parts[2]);
     if (id != null) screen = HonamOrderScreen(orderId: id);
