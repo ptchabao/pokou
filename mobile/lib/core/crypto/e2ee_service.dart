@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cryptography/cryptography.dart' show SimpleKeyPair;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/presentation/auth_controller.dart';
@@ -60,11 +61,21 @@ class E2EEService {
   static const mediaCapability = 'media-v1';
   static const callCapability = 'call-v1';
   static const groupCapability = 'group-sender-key-v1';
+
+  /// Statuts au format « une clé par statut » (voir status_key_box.dart).
+  /// Un contact sans cette capacité reçoit encore l'ancien format.
+  static const statusKeyCapability = 'status-key-v1';
   static const capabilities = [
     mediaCapability,
     callCapability,
     groupCapability,
+    statusKeyCapability,
   ];
+
+  /// La clé d'identité X25519 de cet appareil — celle qui ouvre les clés de
+  /// statut (StatusKeyBox), et qui ne s'use pas contrairement au cliquet.
+  Future<SimpleKeyPair> identityKeyPair() async =>
+      (await _store.loadOrCreateIdentity()).identityKeyPair;
 
   /// Ce que l'on sait du correspondant, gardé deux minutes : une photo
   /// envoyée après une autre n'a pas à reposer la question, mais une

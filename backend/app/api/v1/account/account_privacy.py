@@ -518,7 +518,9 @@ def _delete_media_if_orphan(db: Session, asset_ids: Iterable[int]) -> int:
             or db.query(Community.id).filter(Community.avatar_media_id == asset_id).first()
             or db.query(DirectMessage.id).filter(DirectMessage.media_asset_id == asset_id).first()
             or db.query(GroupMessage.id).filter(GroupMessage.media_asset_id == asset_id).first()
-            or db.query(Status.id).filter(Status.media_asset_id == asset_id).first()
+            or db.query(Status.id).filter(
+                (Status.media_asset_id == asset_id) | (Status.audio_asset_id == asset_id)
+            ).first()
         )
         if still_used:
             continue
@@ -603,6 +605,7 @@ def erase_account(db: Session, user: User) -> dict:
     statuses = db.query(Status).filter(Status.user_id == user.id).all()
     status_ids = [status_row.id for status_row in statuses]
     media_candidates = [status_row.media_asset_id for status_row in statuses]
+    media_candidates += [status_row.audio_asset_id for status_row in statuses]
     media_candidates.append(user.avatar_media_id)
 
     views_received = 0

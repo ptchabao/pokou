@@ -15974,4 +15974,67 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String get statusAudioMute => 'Mute';
+
+  @override
+  String get statusAudioUnmute => 'Unmute';
+
+  @override
+  String get statusAddText => 'Add text';
+
+  @override
+  String get statusOverlayHint => 'Type your text…';
+
+  @override
+  String get statusOverlayDragHint => 'Drag the text to place it';
+
+  @override
+  String get statusTextSize => 'Size';
+
+  @override
+  String get statusFilters => 'Filters';
+
+  @override
+  String get statusFilterNone => 'None';
+
+  @override
+  String get statusFilterWarm => 'Warm';
+
+  @override
+  String get statusFilterCool => 'Cool';
+
+  @override
+  String get statusFilterMono => 'Black & white';
+
+  @override
+  String get statusFilterSepia => 'Sepia';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'This GIF is too large for a status (15 MB max).';
+
+  @override
+  String get statusMusic => 'Music';
+
+  @override
+  String get statusMusicRemove => 'Remove music';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'Clip starts at $time';
+  }
+
+  @override
+  String get statusMusicClipNote => 'Up to 30 seconds play during the status.';
+
+  @override
+  String get statusMusicTooLarge => 'This audio file is too large (15 MB max).';
+
+  @override
+  String get statusMusicUnreadable => 'This audio file cannot be played.';
 }

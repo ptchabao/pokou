@@ -15961,4 +15961,68 @@ class LAr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
+
+  @override
+  String get statusAudioMute => 'كتم الصوت';
+
+  @override
+  String get statusAudioUnmute => 'تشغيل الصوت';
+
+  @override
+  String get statusAddText => 'إضافة نص';
+
+  @override
+  String get statusOverlayHint => 'اكتب نصك…';
+
+  @override
+  String get statusOverlayDragHint => 'اسحب النص لوضعه';
+
+  @override
+  String get statusTextSize => 'الحجم';
+
+  @override
+  String get statusFilters => 'المرشحات';
+
+  @override
+  String get statusFilterNone => 'بدون';
+
+  @override
+  String get statusFilterWarm => 'دافئ';
+
+  @override
+  String get statusFilterCool => 'بارد';
+
+  @override
+  String get statusFilterMono => 'أبيض وأسود';
+
+  @override
+  String get statusFilterSepia => 'بني داكن';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'ملف GIF هذا كبير جدًا للحالة (15 ميغابايت كحد أقصى).';
+
+  @override
+  String get statusMusic => 'موسيقى';
+
+  @override
+  String get statusMusicRemove => 'إزالة الموسيقى';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'بداية المقطع: $time';
+  }
+
+  @override
+  String get statusMusicClipNote => 'يُشغَّل 30 ثانية كحد أقصى أثناء الحالة.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'ملف الصوت هذا كبير جدًا (15 ميغابايت كحد أقصى).';
+
+  @override
+  String get statusMusicUnreadable => 'لا يمكن تشغيل ملف الصوت هذا.';
 }

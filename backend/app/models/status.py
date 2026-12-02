@@ -35,17 +35,38 @@ class Status(Base):
     # figée : la palette de l'app peut changer sans réécrire les statuts
     # déjà publiés.
     background_color = Column(String(9), nullable=True)
+    # Format « clé de statut » (sk1) : le contenu est chiffré UNE fois avec
+    # une clé tirée pour ce statut, et seule cette clé est enveloppée pour
+    # chaque destinataire (et pour l'auteur) dans `StatusRecipient`. Le
+    # format précédent scellait tout le contenu avec le cliquet des messages
+    # directs, dont chaque clé ne sert qu'une fois : un cache vidé ou une
+    # réinstallation laissait le statut définitivement sous cadenas. Nul
+    # pour les statuts de l'ancien format, qui expirent en 24 h.
+    # {"v": 1, "iv": base64, "ciphertext": base64} — opaque pour le serveur.
+    encrypted_body = Column(JSON, nullable=True)
+    # Extrait musical joint à un statut PHOTO : un second bloc chiffré,
+    # aussi opaque que le média principal (sa clé voyage dans le contenu
+    # chiffré). Une colonne plutôt qu'un nouveau type de statut : le statut
+    # reste une photo, la musique l'accompagne.
+    audio_asset_id = Column(Integer, ForeignKey("media_assets.id"), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
     expires_at = Column(DateTime, nullable=False, index=True)
 
     user = relationship("User")
-    media_asset = relationship("MediaAsset")
+    media_asset = relationship("MediaAsset", foreign_keys=[media_asset_id])
+    audio_asset = relationship("MediaAsset", foreign_keys=[audio_asset_id])
     views = relationship("StatusView", cascade="all, delete-orphan", backref="status")
     recipients = relationship("StatusRecipient", cascade="all, delete-orphan", backref="status")
 
 
 class StatusRecipient(Base):
-    """Enveloppe E2EE individuelle, scellée par l'auteur pour un spectateur."""
+    """Enveloppe E2EE individuelle, scellée par l'auteur pour un spectateur.
+
+    `encryption` vaut « v1 » (ancien format : tout le contenu scellé avec le
+    cliquet, ouvrable une seule fois) ou « sk1 » (seule la clé du statut,
+    scellée à la clé d'identité du destinataire — ouvrable autant de fois
+    que nécessaire). Au format sk1, l'auteur a SA propre ligne : c'est ce
+    qui lui permet de relire ses statuts après une réinstallation."""
     __tablename__ = "status_recipients"
 
     id = Column(Integer, primary_key=True)

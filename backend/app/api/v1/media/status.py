@@ -39,6 +39,19 @@ class StatusRecipientCreate(BaseModel):
             ciphertext_bytes = base64.b64decode(self.ciphertext, validate=True)
         except (TypeError, ValueError, binascii.Error):
             return False
+        if self.encryption == STATUS_KEY_ENCRYPTION:
+            # Clé du statut (32 octets) + étiquette GCM (16), scellée avec
+            # une clé éphémère X25519 (32 octets publics).
+            try:
+                ephemeral = base64.b64decode(self.envelope.get("epk"), validate=True)
+            except (TypeError, ValueError, binascii.Error):
+                return False
+            return (
+                self.envelope.get("v") == 1
+                and len(ephemeral) == 32
+                and len(nonce_bytes) == 12
+                and len(ciphertext_bytes) == 48
+            )
         return (
             self.encryption == "v1"
             and self.envelope.get("v") == 1
@@ -51,14 +64,54 @@ class StatusRecipientCreate(BaseModel):
         )
 
 
-class StatusCreate(BaseModel):
-    content_type: str
-    media_asset_id: Optional[int] = None
-    background_color: Optional[str] = Field(None, max_length=9, pattern=r"^#[0-9A-Fa-f]{6}$")
-    recipients: List[StatusRecipientCreate] = Field(default_factory=list, max_length=1000)
+#: Enveloppe qui ne porte que la clé du statut (voir models/status.py).
+STATUS_KEY_ENCRYPTION = "sk1"
+
+
+class StatusEncryptedBody(BaseModel):
+    """Le contenu du statut, chiffré une seule fois avec la clé du statut.
+    16 Kio de base64 : 700 caractères de texte, une clé de média, celle de
+    l'extrait musical et les réglages d'affichage tiennent largement."""
+    v: int
+    iv: str = Field(min_length=16, max_length=24)
+    ciphertext: str = Field(min_length=1, max_length=16384)
 
     class Config:
         extra = "forbid"
+
+    def valid(self) -> bool:
+        try:
+            nonce = base64.b64decode(self.iv, validate=True)
+            ciphertext = base64.b64decode(self.ciphertext, validate=True)
+        except (TypeError, ValueError, binascii.Error):
+            return False
+        return self.v == 1 and len(nonce) == 12 and len(ciphertext) >= 16
+
+
+class StatusCreate(BaseModel):
+    content_type: str
+    media_asset_id: Optional[int] = None
+    audio_asset_id: Optional[int] = None
+    background_color: Optional[str] = Field(None, max_length=9, pattern=r"^#[0-9A-Fa-f]{6}$")
+    encrypted_body: Optional[StatusEncryptedBody] = None
+    recipients: List[StatusRecipientCreate] = Field(default_factory=list, max_length=1001)
+
+    class Config:
+        extra = "forbid"
+
+
+def _opaque_asset(db: Session, asset_id: int, user_id: int) -> MediaAsset:
+    """Un bloc téléversé par l'auteur, chiffré et opaque — ou une erreur."""
+    asset = db.query(MediaAsset).filter(MediaAsset.id == asset_id).first()
+    if not asset or asset.uploader_id != user_id:
+        raise HTTPException(status_code=404, detail="Pièce jointe introuvable")
+    if (
+        asset.mime_type != "application/octet-stream"
+        or asset.original_filename != "pokou.bin"
+        or asset.size_bytes < 16
+    ):
+        raise HTTPException(status_code=400, detail="Le média du statut doit être chiffré et opaque")
+    return asset
 
 
 def _require_contact(db: Session, owner_id: int, contact_user_id: int) -> None:
@@ -105,8 +158,11 @@ def _serialize_status(
             if encrypted_content is not None
             else None
         ),
+        # Le contenu chiffré une fois (format sk1) — nul pour l'ancien format.
+        "encrypted_body": status.encrypted_body,
         "background_color": status.background_color,
         "media": _serialize_media(status.media_asset) if status.media_asset else None,
+        "audio": _serialize_media(status.audio_asset) if status.audio_asset else None,
         "created_at": status.created_at.isoformat(),
         "expires_at": status.expires_at.isoformat(),
         "viewed_by_me": viewed_by_me,
@@ -129,32 +185,56 @@ async def create_status(
 
     audience = status_privacy_service.viewer_ids_for(db, user_id)
     recipient_ids = [recipient.user_id for recipient in payload.recipients]
-    if len(recipient_ids) != len(set(recipient_ids)) or set(recipient_ids) != audience:
+    if len(recipient_ids) != len(set(recipient_ids)):
+        raise HTTPException(status_code=400, detail="Destinataire E2EE en double")
+    if any(not recipient.valid_e2ee_payload() for recipient in payload.recipients):
+        raise HTTPException(status_code=400, detail="Enveloppe E2EE de statut invalide")
+
+    body = payload.encrypted_body
+    if body is not None and not body.valid():
+        raise HTTPException(status_code=400, detail="Contenu chiffré de statut invalide")
+    key_envelopes = {r.user_id for r in payload.recipients if r.encryption == STATUS_KEY_ENCRYPTION}
+    if body is None:
+        # Ancien format : aucune clé de statut, et l'auteur n'a pas de ligne
+        # (son clair ne vivait que dans son cache local).
+        if key_envelopes:
+            raise HTTPException(status_code=400, detail="Clé de statut sans contenu chiffré")
+        if user_id in recipient_ids:
+            raise HTTPException(status_code=400, detail="L'auteur ne doit pas être un destinataire E2EE")
+        expected = audience
+    else:
+        # Format sk1 : l'auteur garde SA clé, pour relire ses statuts sur un
+        # appareil dont le cache est vide. Les destinataires dont la version
+        # ne connaît pas encore sk1 reçoivent l'ancien format (v1), mêlé
+        # dans le même statut.
+        if user_id not in key_envelopes:
+            raise HTTPException(status_code=400, detail="L'auteur doit garder la clé de son statut")
+        expected = audience | {user_id}
+    if set(recipient_ids) != expected:
         raise HTTPException(
             status_code=409,
             detail="L'audience a changé. Rechargez-la puis chiffrez à nouveau le statut.",
         )
-    if any(not recipient.valid_e2ee_payload() for recipient in payload.recipients):
-        raise HTTPException(status_code=400, detail="Enveloppe E2EE de statut invalide")
-    if user_id in recipient_ids:
-        raise HTTPException(status_code=400, detail="L'auteur ne doit pas être un destinataire E2EE")
 
     media_asset = None
+    audio_asset = None
     if content_type == StatusContentType.TEXT:
         if payload.media_asset_id is not None:
             raise HTTPException(status_code=400, detail="Un statut texte ne peut pas avoir de pièce jointe")
     else:
         if not payload.media_asset_id:
             raise HTTPException(status_code=400, detail="Une pièce jointe est requise pour ce type de statut")
-        media_asset = db.query(MediaAsset).filter(MediaAsset.id == payload.media_asset_id).first()
-        if not media_asset or media_asset.uploader_id != user_id:
-            raise HTTPException(status_code=404, detail="Pièce jointe introuvable")
-        if (
-            media_asset.mime_type != "application/octet-stream"
-            or media_asset.original_filename != "pokou.bin"
-            or media_asset.size_bytes < 16
-        ):
-            raise HTTPException(status_code=400, detail="Le média du statut doit être chiffré et opaque")
+        media_asset = _opaque_asset(db, payload.media_asset_id, user_id)
+    if payload.audio_asset_id is not None:
+        # La musique n'accompagne qu'une photo : une vidéo a déjà son son,
+        # un texte n'a pas de média auquel la rattacher.
+        if content_type != StatusContentType.IMAGE:
+            raise HTTPException(status_code=400, detail="Seul un statut photo accepte un extrait audio")
+        if body is None:
+            raise HTTPException(status_code=400, detail="L'extrait audio exige le contenu chiffré du statut")
+        if payload.audio_asset_id == payload.media_asset_id:
+            raise HTTPException(status_code=400, detail="Extrait audio invalide")
+        audio_asset = _opaque_asset(db, payload.audio_asset_id, user_id)
 
     now = datetime.utcnow()
     status_row = Status(
@@ -162,6 +242,8 @@ async def create_status(
         content_type=content_type,
         background_color=payload.background_color or "#3F6212",
         media_asset_id=media_asset.id if media_asset else None,
+        audio_asset_id=audio_asset.id if audio_asset else None,
+        encrypted_body=body.model_dump() if body is not None else None,
         created_at=now,
         expires_at=now + timedelta(hours=24),
     )

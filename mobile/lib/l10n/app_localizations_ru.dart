@@ -16104,4 +16104,70 @@ class LRu extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Долгое нажатие: другие варианты';
+
+  @override
+  String get statusAudioMute => 'Выключить звук';
+
+  @override
+  String get statusAudioUnmute => 'Включить звук';
+
+  @override
+  String get statusAddText => 'Добавить текст';
+
+  @override
+  String get statusOverlayHint => 'Напиши текст…';
+
+  @override
+  String get statusOverlayDragHint => 'Перетащи текст, чтобы разместить его';
+
+  @override
+  String get statusTextSize => 'Размер';
+
+  @override
+  String get statusFilters => 'Фильтры';
+
+  @override
+  String get statusFilterNone => 'Без фильтра';
+
+  @override
+  String get statusFilterWarm => 'Тёплый';
+
+  @override
+  String get statusFilterCool => 'Холодный';
+
+  @override
+  String get statusFilterMono => 'Чёрно-белый';
+
+  @override
+  String get statusFilterSepia => 'Сепия';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'Этот GIF слишком большой для статуса (не более 15 МБ).';
+
+  @override
+  String get statusMusic => 'Музыка';
+
+  @override
+  String get statusMusicRemove => 'Убрать музыку';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'Начало фрагмента: $time';
+  }
+
+  @override
+  String get statusMusicClipNote =>
+      'Во время статуса звучит не более 30 секунд.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'Этот аудиофайл слишком большой (не более 15 МБ).';
+
+  @override
+  String get statusMusicUnreadable =>
+      'Этот аудиофайл невозможно воспроизвести.';
 }

@@ -10040,5 +10040,32 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "statusAudioMute": "Couper le son",
+  "statusAudioUnmute": "Remettre le son",
+  "statusAddText": "Ajouter un texte",
+  "statusOverlayHint": "Écris ton texte…",
+  "statusOverlayDragHint": "Fais glisser le texte pour le placer",
+  "statusTextSize": "Taille",
+  "statusFilters": "Filtres",
+  "statusFilterNone": "Aucun",
+  "statusFilterWarm": "Chaud",
+  "statusFilterCool": "Froid",
+  "statusFilterMono": "Noir et blanc",
+  "statusFilterSepia": "Sépia",
+  "statusGif": "GIF",
+  "statusGifTooLarge": "Ce GIF est trop lourd pour un statut (15 Mo au plus).",
+  "statusMusic": "Musique",
+  "statusMusicRemove": "Retirer la musique",
+  "statusMusicStart": "Début de l’extrait : {time}",
+  "@statusMusicStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusMusicClipNote": "30 secondes au plus sont lues pendant le statut.",
+  "statusMusicTooLarge": "Ce fichier audio est trop lourd (15 Mo au plus).",
+  "statusMusicUnreadable": "Ce fichier audio ne peut pas être lu."
 }

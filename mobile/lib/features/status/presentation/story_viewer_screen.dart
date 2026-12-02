@@ -16,7 +16,10 @@ import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../data/status_content.dart';
 import '../data/status_model.dart';
+import 'status_audio_player.dart';
+import 'status_effects_view.dart';
 import 'status_controller.dart';
 import 'status_time.dart';
 import 'status_viewers_sheet.dart';
@@ -63,6 +66,10 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
   /// Le cœur posé sur le statut d'un autre — optimiste, puis confirmé par
   /// le serveur (`/status/{id}/like`).
   final Set<String> _liked = {};
+
+  /// Son coupé pour la musique des statuts — gardé d'un statut à l'autre
+  /// pendant la visionneuse, comme sur les autres applications.
+  bool _muted = false;
 
   @override
   void initState() {
@@ -130,6 +137,15 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
   void _startCurrent() {
     final current = widget.item.statuses[_index];
     _controller.duration = _kStoryDuration;
+    // Une photo en musique dure le temps de son extrait (30 s au plus).
+    if (current.audio != null && !current.contentUnavailable) {
+      final clip = current.audioDuration;
+      _controller.duration = clip < _kStoryDuration
+          ? _kStoryDuration
+          : (clip > StatusAudioClip.maxDuration
+                ? StatusAudioClip.maxDuration
+                : clip);
+    }
     // Une vidéo attend d'être chargée pour connaître sa durée : la barre
     // partirait sinon sur 6 s, puis sauterait au statut suivant.
     if (current.contentType == 'VIDEO' && current.media != null) {
@@ -320,9 +336,20 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     }
   }
 
+  /// La légende d'un statut photo, vidéo ou GIF — `null` sinon. Dessinée
+  /// par l'écran, et non par le média : c'est ce qui la place au-dessus des
+  /// commandes du bas (et l'affiche enfin sous une vidéo).
+  String? _captionOf(PokouStatus status) {
+    if (status.contentType == 'TEXT' || status.contentUnavailable) return null;
+    final text = status.textContent?.trim() ?? '';
+    return text.isEmpty ? null : text;
+  }
+
   @override
   Widget build(BuildContext context) {
     final status = widget.item.statuses[_index];
+    final mine =
+        widget.item.userId == ref.watch(authControllerProvider).user?.id;
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
@@ -338,6 +365,16 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                 onVideoReady: (duration) => _onVideoReady(status.id, duration),
               ),
             ),
+            // La musique d'un statut photo : lue pendant qu'il s'affiche,
+            // coupée par le bouton haut-parleur.
+            if (status.audio != null && !status.contentUnavailable)
+              StatusAudioPlayer(
+                key: ValueKey('audio-${status.id}'),
+                media: status.audio!,
+                start: status.audioStart,
+                duration: status.audioDuration,
+                muted: _muted,
+              ),
             Positioned.fill(
               child: Row(
                 children: [
@@ -386,159 +423,187 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                 ],
               ),
             ),
-            // « Vu par N » — seulement sur MES statuts : l'API réserve la
-            // liste des spectateurs à l'auteur, et l'afficher ailleurs
-            // n'aurait rien à montrer.
-            if (widget.item.userId ==
-                ref.watch(authControllerProvider).user?.id)
-              Positioned(
-                bottom: 24,
-                left: 24,
-                right: 24,
-                child: Center(
-                  child: InkWell(
-                    onTap: () {
-                      // La progression continue pendant la feuille : on la
-                      // met en pause, sinon le statut défile derrière elle.
-                      _controller.stop();
-                      StatusViewersSheet.show(context, status: status).then((
-                        deleted,
-                      ) {
-                        if (deleted == true && mounted) {
-                          ref.invalidate(statusFeedProvider);
-                          Navigator.of(context).maybePop();
-                          return;
-                        }
-                        if (mounted) _controller.forward();
-                      });
-                    },
-                    borderRadius: BorderRadius.circular(20),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black54,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.visibility_outlined,
-                            size: 16,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            L.of(context).statusSeenBy(status.viewCount),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+            // Le bas de l'écran, EMPILÉ et non superposé : la légende
+            // au-dessus de « Vu par » / Booster (mes statuts) ou de la barre
+            // de réponse et de « Ta réponse arrive en privé » (ceux des
+            // autres). Positionnés chacun à une hauteur fixe, ils se
+            // chevauchaient dès que la légende dépassait une ligne.
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                // Voile dégradé : la légende reste lisible sur une photo
+                // claire.
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x00000000), Color(0xB3000000)],
                   ),
                 ),
-              ),
-            // Pas de mise en avant payante au lot 1 : Assimé n'y est pas
-            // ouvert.
-            if (widget.item.userId ==
-                    ref.watch(authControllerProvider).user?.id &&
-                !isLot1(ref.watch(currentCountryConfigProvider).modules))
-              Positioned(
-                bottom: 70,
-                left: 24,
-                right: 24,
-                child: Center(
-                  child: FilledButton.icon(
-                    onPressed: _boostCurrent,
-                    icon: const Icon(Icons.trending_up, size: 16),
-                    label: Text(L.of(context).statusBoostAction),
-                  ),
-                ),
-              ),
-            // STA-2 : répondre à quelqu'un d'autre — pause pendant la saisie.
-            if (widget.item.userId !=
-                ref.watch(authControllerProvider).user?.id)
-              Positioned(
-                bottom: 12,
-                left: 12,
-                right: 12,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            contextMenuBuilder: pokouContextMenuBuilder,
-                            controller: _reply,
-                            focusNode: _replyFocus,
-                            onTap: _controller.stop,
-                            onSubmitted: (_) => _sendReply(),
-                            textInputAction: TextInputAction.send,
-                            style: const TextStyle(color: Colors.white),
-                            decoration: InputDecoration(
-                              hintText: L
-                                  .of(context)
-                                  .statusReplyHint(widget.item.displayName),
-                              hintStyle: const TextStyle(color: Colors.white70),
-                              filled: true,
-                              fillColor: Colors.black54,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(24),
-                                borderSide: BorderSide.none,
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 10,
-                              ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 28, 12, 12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_captionOf(status) case final caption?)
+                        _StoryCaption(text: caption),
+                      if (mine &&
+                          !isLot1(
+                            ref.watch(currentCountryConfigProvider).modules,
+                          ))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Center(
+                            child: FilledButton.icon(
+                              onPressed: _boostCurrent,
+                              icon: const Icon(Icons.trending_up, size: 16),
+                              label: Text(L.of(context).statusBoostAction),
                             ),
                           ),
                         ),
-                        // Le cœur fait un commentaire rapide sans écrire ;
-                        // dès qu'on tape, c'est l'envoi qui prend sa place.
-                        AnimatedBuilder(
-                          animation: _reply,
-                          builder: (context, _) => _reply.text.trim().isEmpty
-                              ? IconButton(
-                                  tooltip: L.of(context).statusLikeAction,
-                                  onPressed: _toggleLike,
-                                  icon: Icon(
-                                    _liking
-                                        ? Icons.favorite
-                                        : Icons.favorite_border,
-                                    color: _liking
-                                        ? AppColors.semanticError
-                                        : Colors.white,
-                                  ),
-                                )
-                              : IconButton(
-                                  tooltip: L.of(context).actionSend,
-                                  onPressed: _sendingReply ? null : _sendReply,
-                                  icon: const Icon(
-                                    Icons.send,
-                                    color: Colors.white,
+                      if (mine)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Center(
+                            child: InkWell(
+                              onTap: () {
+                                // La progression continue pendant la feuille : on la
+                                // met en pause, sinon le statut défile derrière elle.
+                                _controller.stop();
+                                StatusViewersSheet.show(
+                                  context,
+                                  status: status,
+                                ).then((deleted) {
+                                  if (deleted == true && mounted) {
+                                    ref.invalidate(statusFeedProvider);
+                                    Navigator.of(context).maybePop();
+                                    return;
+                                  }
+                                  if (mounted) _controller.forward();
+                                });
+                              },
+                              borderRadius: BorderRadius.circular(20),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black54,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.visibility_outlined,
+                                      size: 16,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      L
+                                          .of(context)
+                                          .statusSeenBy(status.viewCount),
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      else
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    contextMenuBuilder: pokouContextMenuBuilder,
+                                    controller: _reply,
+                                    focusNode: _replyFocus,
+                                    onTap: _controller.stop,
+                                    onSubmitted: (_) => _sendReply(),
+                                    textInputAction: TextInputAction.send,
+                                    style: const TextStyle(color: Colors.white),
+                                    decoration: InputDecoration(
+                                      hintText: L
+                                          .of(context)
+                                          .statusReplyHint(
+                                            widget.item.displayName,
+                                          ),
+                                      hintStyle: const TextStyle(
+                                        color: Colors.white70,
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.black54,
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(24),
+                                        borderSide: BorderSide.none,
+                                      ),
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                            vertical: 10,
+                                          ),
+                                    ),
                                   ),
                                 ),
+                                // Le cœur fait un commentaire rapide sans écrire ;
+                                // dès qu'on tape, c'est l'envoi qui prend sa place.
+                                AnimatedBuilder(
+                                  animation: _reply,
+                                  builder: (context, _) =>
+                                      _reply.text.trim().isEmpty
+                                      ? IconButton(
+                                          tooltip: L
+                                              .of(context)
+                                              .statusLikeAction,
+                                          onPressed: _toggleLike,
+                                          icon: Icon(
+                                            _liking
+                                                ? Icons.favorite
+                                                : Icons.favorite_border,
+                                            color: _liking
+                                                ? AppColors.semanticError
+                                                : Colors.white,
+                                          ),
+                                        )
+                                      : IconButton(
+                                          tooltip: L.of(context).actionSend,
+                                          onPressed: _sendingReply
+                                              ? null
+                                              : _sendReply,
+                                          icon: const Icon(
+                                            Icons.send,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              L.of(context).statusReplyPrivate,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      L.of(context).statusReplyPrivate,
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
+            ),
             Positioned(
               top: 20,
               left: 4,
@@ -606,6 +671,17 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                       ],
                     ),
                   ),
+                  if (status.audio != null && !status.contentUnavailable)
+                    IconButton(
+                      icon: Icon(
+                        _muted ? Icons.volume_off : Icons.volume_up,
+                        color: Colors.white,
+                      ),
+                      onPressed: () => setState(() => _muted = !_muted),
+                      tooltip: _muted
+                          ? L.of(context).statusAudioUnmute
+                          : L.of(context).statusAudioMute,
+                    ),
                   if (widget.item.userId ==
                       ref.watch(authControllerProvider).user?.id)
                     IconButton(
@@ -698,48 +774,75 @@ class _StoryContent extends ConsumerWidget {
     if (media == null) return const ColoredBox(color: Colors.black);
 
     if (status.contentType == 'VIDEO') {
-      return _StoryVideo(media: media, onReady: onVideoReady);
+      return _StoryVideo(
+        media: media,
+        effects: status.effects,
+        onReady: onVideoReady,
+      );
     }
 
-    return Stack(
-      alignment: Alignment.bottomCenter,
-      children: [
-        const ColoredBox(color: Colors.black),
+    // Photo ou GIF (animé tel quel : le fichier n'a pas été réencodé). Le
+    // filtre et le texte d'une photo sont incrustés dans l'image ; ceux d'un
+    // GIF arrivent en effets d'affichage.
+    return ColoredBox(
+      color: Colors.black,
+      child: StatusEffectsFrame(
+        effects: status.effects,
         // Plein écran : pas de `decodeWidth`, la définition est le sujet.
-        Center(
-          child: MediaImage.meta(
-            media,
-            fit: BoxFit.contain,
-            placeholder: const ColoredBox(
-              color: Colors.black,
-              child: Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              ),
+        child: MediaImage.meta(
+          media,
+          fit: BoxFit.contain,
+          placeholder: const ColoredBox(
+            color: Colors.black,
+            child: Center(
+              child: CircularProgressIndicator(color: Colors.white),
             ),
           ),
         ),
-        if (status.textContent != null && status.textContent!.trim().isNotEmpty)
-          _caption(status.textContent!),
-      ],
+      ),
     );
   }
+}
 
-  Widget _caption(String text) {
+/// La légende d'un statut média, au-dessus des commandes du bas.
+class _StoryCaption extends StatelessWidget {
+  const _StoryCaption({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 32, left: 24, right: 24),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      child: ConstrainedBox(
+        // Une longue légende défile plutôt que de couvrir tout le statut.
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.3,
+        ),
+        child: SingleChildScrollView(
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              height: 1.3,
+              shadows: [Shadow(color: Colors.black54, blurRadius: 4)],
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
 class _StoryVideo extends ConsumerStatefulWidget {
-  const _StoryVideo({required this.media, required this.onReady});
+  const _StoryVideo({required this.media, required this.onReady, this.effects});
 
   final MediaMeta media;
+
+  /// Filtre et texte : une vidéo n'est pas réencodée, ils s'appliquent ici.
+  final StatusEffects? effects;
   final ValueChanged<Duration?> onReady;
 
   @override
@@ -813,7 +916,9 @@ class _StoryVideoState extends ConsumerState<_StoryVideo> {
     }
     return ColoredBox(
       color: Colors.black,
-      child: Center(
+      child: StatusEffectsFrame(
+        effects: widget.effects,
+        aspectRatio: controller.value.aspectRatio,
         child: AspectRatio(
           aspectRatio: controller.value.aspectRatio,
           child: VideoPlayer(controller),

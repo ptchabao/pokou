@@ -16062,4 +16062,69 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
+
+  @override
+  String get statusAudioMute => 'Couper le son';
+
+  @override
+  String get statusAudioUnmute => 'Remettre le son';
+
+  @override
+  String get statusAddText => 'Ajouter un texte';
+
+  @override
+  String get statusOverlayHint => 'Écris ton texte…';
+
+  @override
+  String get statusOverlayDragHint => 'Fais glisser le texte pour le placer';
+
+  @override
+  String get statusTextSize => 'Taille';
+
+  @override
+  String get statusFilters => 'Filtres';
+
+  @override
+  String get statusFilterNone => 'Aucun';
+
+  @override
+  String get statusFilterWarm => 'Chaud';
+
+  @override
+  String get statusFilterCool => 'Froid';
+
+  @override
+  String get statusFilterMono => 'Noir et blanc';
+
+  @override
+  String get statusFilterSepia => 'Sépia';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'Ce GIF est trop lourd pour un statut (15 Mo au plus).';
+
+  @override
+  String get statusMusic => 'Musique';
+
+  @override
+  String get statusMusicRemove => 'Retirer la musique';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'Début de l’extrait : $time';
+  }
+
+  @override
+  String get statusMusicClipNote =>
+      '30 secondes au plus sont lues pendant le statut.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'Ce fichier audio est trop lourd (15 Mo au plus).';
+
+  @override
+  String get statusMusicUnreadable => 'Ce fichier audio ne peut pas être lu.';
 }

@@ -16038,4 +16038,70 @@ class LEs extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Mantén pulsado: otras variantes';
+
+  @override
+  String get statusAudioMute => 'Silenciar';
+
+  @override
+  String get statusAudioUnmute => 'Activar sonido';
+
+  @override
+  String get statusAddText => 'Añadir texto';
+
+  @override
+  String get statusOverlayHint => 'Escribe tu texto…';
+
+  @override
+  String get statusOverlayDragHint => 'Arrastra el texto para colocarlo';
+
+  @override
+  String get statusTextSize => 'Tamaño';
+
+  @override
+  String get statusFilters => 'Filtros';
+
+  @override
+  String get statusFilterNone => 'Ninguno';
+
+  @override
+  String get statusFilterWarm => 'Cálido';
+
+  @override
+  String get statusFilterCool => 'Frío';
+
+  @override
+  String get statusFilterMono => 'Blanco y negro';
+
+  @override
+  String get statusFilterSepia => 'Sepia';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'Este GIF es demasiado pesado para un estado (15 MB como máximo).';
+
+  @override
+  String get statusMusic => 'Música';
+
+  @override
+  String get statusMusicRemove => 'Quitar la música';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'Inicio del fragmento: $time';
+  }
+
+  @override
+  String get statusMusicClipNote =>
+      'Se reproducen 30 segundos como máximo durante el estado.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'Este archivo de audio es demasiado pesado (15 MB como máximo).';
+
+  @override
+  String get statusMusicUnreadable =>
+      'Este archivo de audio no se puede reproducir.';
 }

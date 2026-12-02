@@ -210,45 +210,47 @@ class Scheduler:
                     expired = db.query(Status).filter(Status.expires_at < datetime.utcnow()).all()
                     purged = 0
                     for status_row in expired:
-                        media_asset = status_row.media_asset
+                        # La photo ET son extrait musical éventuel : deux blocs à libérer.
+                        assets = [a for a in (status_row.media_asset, status_row.audio_asset) if a is not None]
                         db.delete(status_row)
                         db.commit()
                         purged += 1
 
-                        if media_asset is None:
-                            continue
+                        for media_asset in assets:
+                            # Le même média peut avoir été partagé ailleurs : on
+                            # vérifie TOUTES les tables qui peuvent le référencer
+                            # avant de le supprimer. Oublier les messages de
+                            # groupe ou les avatars casserait une pièce jointe
+                            # encore affichée.
+                            referenced = (
+                                db.query(DirectMessage)
+                                .filter(DirectMessage.media_asset_id == media_asset.id)
+                                .first()
+                                or db.query(GroupMessage)
+                                .filter(GroupMessage.media_asset_id == media_asset.id)
+                                .first()
+                                or db.query(Status)
+                                .filter(
+                                    (Status.media_asset_id == media_asset.id)
+                                    | (Status.audio_asset_id == media_asset.id)
+                                )
+                                .first()
+                                or db.query(User)
+                                .filter(User.avatar_media_id == media_asset.id)
+                                .first()
+                                or db.query(Group)
+                                .filter(Group.avatar_media_id == media_asset.id)
+                                .first()
+                            )
+                            if referenced:
+                                continue
 
-                        # Le même média peut avoir été partagé ailleurs : on
-                        # vérifie TOUTES les tables qui peuvent le référencer
-                        # avant de le supprimer. Oublier les messages de
-                        # groupe ou les avatars casserait une pièce jointe
-                        # encore affichée.
-                        referenced = (
-                            db.query(DirectMessage)
-                            .filter(DirectMessage.media_asset_id == media_asset.id)
-                            .first()
-                            or db.query(GroupMessage)
-                            .filter(GroupMessage.media_asset_id == media_asset.id)
-                            .first()
-                            or db.query(Status)
-                            .filter(Status.media_asset_id == media_asset.id)
-                            .first()
-                            or db.query(User)
-                            .filter(User.avatar_media_id == media_asset.id)
-                            .first()
-                            or db.query(Group)
-                            .filter(Group.avatar_media_id == media_asset.id)
-                            .first()
-                        )
-                        if referenced:
-                            continue
-
-                        # delete_content et non un unlink() : le contenu vit
-                        # peut-être dans le stockage objet, où un unlink de
-                        # chemin local ne supprimerait rien du tout.
-                        delete_content(media_asset)
-                        db.delete(media_asset)
-                        db.commit()
+                            # delete_content et non un unlink() : le contenu vit
+                            # peut-être dans le stockage objet, où un unlink de
+                            # chemin local ne supprimerait rien du tout.
+                            delete_content(media_asset)
+                            db.delete(media_asset)
+                            db.commit()
 
                     if purged > 0:
                         logger.info("[STATUS_PURGE] %d statut(s) expiré(s) supprimé(s)", purged)
