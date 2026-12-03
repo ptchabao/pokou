@@ -10,6 +10,7 @@ rattaché et ceux qui l'ont rejointe par son code. Les autres reçoivent 404,
 pour ne pas révéler qu'elle existe.
 """
 import hashlib
+import re
 import secrets
 from datetime import datetime, timedelta
 from typing import List, Optional
@@ -25,7 +26,7 @@ from app.core.security import get_current_user
 from sqlalchemy.orm.attributes import flag_modified
 
 from app.models import Group, GroupMember, KoryArchive, KoryEntry, KoryInvite, KoryMember, KoryPot, KoryRound, User
-from app.models.kory import KorySwap
+from app.models.kory import KoryReceiveMethod, KorySwap
 from app.services.kory import activity as kory_activity
 from app.services.kory import cotisation as cotisation_service
 from app.services.events.outbox import record_event
@@ -594,6 +595,10 @@ def _pot_json(db: Session, pot: KoryPot, viewer_id: int, *, with_entries: bool =
     # des seuls participants, ce que `_get_visible_pot` a déjà vérifié.
     collector = db.query(User).filter(User.id == pot.collector_id).first()
     data["collector_phone"] = collector.phone if collector else None
+    # Wero (diaspora en France) : l'identifiant du collecteur — ou du
+    # bénéficiaire du tour — s'il en a indiqué un. Même visibilité que le
+    # numéro : les seuls participants.
+    data["collector_wero_id"] = _wero_id_of(db, collector)
     if pot.kind == "TONTINE":
         data["rounds"] = _rounds_json(db, pot)
         current = next((r for r in data["rounds"] if r["status"] == "CURRENT"), None)
@@ -1025,6 +1030,85 @@ def set_archive(
         db.delete(row)
     db.commit()
     return _pot_json(db, pot, me)
+
+
+# ── Moyen de réception : Wero, pour la diaspora en France ───────────────
+#
+# Kory ne fait transiter aucun argent (BM-01) : le collecteur dit OÙ il
+# reçoit, chacun envoie de son côté. Au mobile money du numéro s'ajoute
+# Wero, le virement instantané de personne à personne des banques
+# européennes. Pas d'API Wero : c'est une instruction, comme le wallet.
+
+#: Les pays où Wero sert aux particuliers ; Kory ne l'offre qu'aux comptes
+#: dont le numéro en relève (la France d'abord, pour la diaspora).
+WERO_COUNTRIES = frozenset({"FR", "BE", "DE"})
+_EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
+
+
+def _wero_available(user: Optional[User]) -> bool:
+    return user is not None and country_of_phone(user.phone) in WERO_COUNTRIES
+
+
+def _wero_id_of(db: Session, user: Optional[User]) -> Optional[str]:
+    if not _wero_available(user):
+        return None
+    row = db.get(KoryReceiveMethod, user.id)
+    return row.wero_id if row is not None else None
+
+
+def _clean_wero_id(value: str) -> str:
+    """Wero s'adresse à un numéro de mobile ou à une adresse e-mail."""
+    from app.services.auth.otp_service import OTPInvalidError, normalize_phone
+
+    raw = value.strip()
+    if "@" in raw:
+        if len(raw) > 254 or not _EMAIL_RE.match(raw):
+            raise HTTPException(status_code=422, detail="Adresse e-mail Wero invalide")
+        return raw.lower()
+    try:
+        return normalize_phone(raw)
+    except OTPInvalidError:
+        raise HTTPException(
+            status_code=422, detail="Indique le numéro (+33…) ou l'e-mail de ton compte Wero"
+        ) from None
+
+
+class ReceiveMethodBody(BaseModel):
+    #: Vide ou absent : retirer Wero, ne recevoir qu'en mobile money.
+    wero_id: Optional[str] = Field(None, max_length=254)
+
+
+def _receive_json(db: Session, user: User) -> dict:
+    return {
+        "wero_available": _wero_available(user),
+        "wero_id": _wero_id_of(db, user),
+    }
+
+
+@router.get("/me/receive")
+def my_receive_method(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    user = _require_kory_open(db, _me(current_user))
+    return _receive_json(db, user)
+
+
+@router.put("/me/receive")
+def set_receive_method(
+    body: ReceiveMethodBody,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    user = _require_kory_open(db, _me(current_user))
+    if not _wero_available(user):
+        raise HTTPException(status_code=403, detail="Wero n'est proposé qu'aux comptes en France")
+    row = db.get(KoryReceiveMethod, user.id)
+    wero_id = _clean_wero_id(body.wero_id) if (body.wero_id or "").strip() else None
+    if row is None:
+        row = KoryReceiveMethod(user_id=user.id)
+        db.add(row)
+    row.wero_id = wero_id
+    row.updated_at = datetime.utcnow()
+    db.commit()
+    return _receive_json(db, user)
 
 
 @router.get("/summary")

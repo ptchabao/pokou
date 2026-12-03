@@ -26272,6 +26272,72 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Saisis la référence de la transaction ({min} à {max} caractères) : le collecteur la vérifie avant de confirmer.'**
   String koryXTransactionRefError(int min, int max);
+
+  /// No description provided for @koryWeroSendVia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoie ta participation via Wero à {id}'**
+  String koryWeroSendVia(String id);
+
+  /// No description provided for @koryWeroHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis l’appli de ta banque. Kory ne fait pas transiter l’argent.'**
+  String get koryWeroHint;
+
+  /// No description provided for @koryWeroCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier l’identifiant Wero'**
+  String get koryWeroCopy;
+
+  /// No description provided for @koryWeroSetupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir aussi via Wero'**
+  String get koryWeroSetupTitle;
+
+  /// No description provided for @koryWeroSetupNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non indiqué : mobile money seulement'**
+  String get koryWeroSetupNone;
+
+  /// No description provided for @koryWeroIdLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de mobile ou e-mail Wero'**
+  String get koryWeroIdLabel;
+
+  /// No description provided for @koryWeroIdHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Celui de ton compte Wero (+33… ou adresse e-mail). Les participants le verront pour t’envoyer leur participation.'**
+  String get koryWeroIdHelp;
+
+  /// No description provided for @koryWeroRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get koryWeroRemove;
+
+  /// No description provided for @koryWeroSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get koryWeroSave;
+
+  /// No description provided for @koryWeroSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen de réception enregistré'**
+  String get koryWeroSaved;
+
+  /// No description provided for @koryWeroInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail.'**
+  String get koryWeroInvalid;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

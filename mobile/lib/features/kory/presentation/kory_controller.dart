@@ -34,6 +34,13 @@ final koryPotProvider = FutureProvider.autoDispose.family<KoryPot, int>((
   return ref.watch(koryRepositoryProvider).pot(potId);
 });
 
+/// Mon moyen de réception (Wero, pour les comptes en France).
+final koryReceiveMethodProvider = FutureProvider.autoDispose<KoryReceiveMethod>(
+  (ref) {
+    return ref.watch(koryRepositoryProvider).receiveMethod();
+  },
+);
+
 /// « Archives » : les collectes finies que J'AI rangées.
 final koryArchivedPotsProvider = FutureProvider.autoDispose<List<KoryPot>>((
   ref,

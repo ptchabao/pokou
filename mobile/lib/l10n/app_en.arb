@@ -4414,5 +4414,16 @@
   "pokoumojiVariantsHint": "Long press: other variants",
   "koryTestPaymentNotice": "Test payment: no charge, takes effect immediately.",
   "koryXTransactionRefRequired": "Transaction reference (required)",
-  "koryXTransactionRefError": "Enter the transaction reference ({min} to {max} characters): the collector checks it before confirming."
+  "koryXTransactionRefError": "Enter the transaction reference ({min} to {max} characters): the collector checks it before confirming.",
+  "koryWeroSendVia": "Send your contribution via Wero to {id}",
+  "koryWeroHint": "From your banking app. Kory never handles the money.",
+  "koryWeroCopy": "Copy Wero ID",
+  "koryWeroSetupTitle": "Also receive via Wero",
+  "koryWeroSetupNone": "Not set: mobile money only",
+  "koryWeroIdLabel": "Wero mobile number or email",
+  "koryWeroIdHelp": "The one on your Wero account (+33… or email). Participants will see it to send you their contribution.",
+  "koryWeroRemove": "Remove",
+  "koryWeroSave": "Save",
+  "koryWeroSaved": "Receiving method saved",
+  "koryWeroInvalid": "Invalid Wero ID: a number (+33…) or an email address."
 }

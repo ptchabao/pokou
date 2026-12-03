@@ -15986,4 +15986,42 @@ class LEn extends L {
   String koryXTransactionRefError(int min, int max) {
     return 'Enter the transaction reference ($min to $max characters): the collector checks it before confirming.';
   }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'Send your contribution via Wero to $id';
+  }
+
+  @override
+  String get koryWeroHint =>
+      'From your banking app. Kory never handles the money.';
+
+  @override
+  String get koryWeroCopy => 'Copy Wero ID';
+
+  @override
+  String get koryWeroSetupTitle => 'Also receive via Wero';
+
+  @override
+  String get koryWeroSetupNone => 'Not set: mobile money only';
+
+  @override
+  String get koryWeroIdLabel => 'Wero mobile number or email';
+
+  @override
+  String get koryWeroIdHelp =>
+      'The one on your Wero account (+33… or email). Participants will see it to send you their contribution.';
+
+  @override
+  String get koryWeroRemove => 'Remove';
+
+  @override
+  String get koryWeroSave => 'Save';
+
+  @override
+  String get koryWeroSaved => 'Receiving method saved';
+
+  @override
+  String get koryWeroInvalid =>
+      'Invalid Wero ID: a number (+33…) or an email address.';
 }

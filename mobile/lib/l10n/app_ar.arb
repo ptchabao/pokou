@@ -4358,5 +4358,16 @@
   "pokoumojiVariantsHint": "ضغطة مطولة: أشكال أخرى",
   "koryTestPaymentNotice": "دفع تجريبي: دون أي خصم، والمفعول فوري.",
   "koryXTransactionRefRequired": "مرجع المعاملة (إلزامي)",
-  "koryXTransactionRefError": "أدخل مرجع المعاملة (من {min} إلى {max} حرفًا): يتحقق منه المُحصِّل قبل التأكيد."
+  "koryXTransactionRefError": "أدخل مرجع المعاملة (من {min} إلى {max} حرفًا): يتحقق منه المُحصِّل قبل التأكيد.",
+  "koryWeroSendVia": "أرسل مساهمتك عبر Wero إلى {id}",
+  "koryWeroHint": "من تطبيق مصرفك. لا يمرّ المال عبر Kory.",
+  "koryWeroCopy": "نسخ معرّف Wero",
+  "koryWeroSetupTitle": "الاستلام أيضًا عبر Wero",
+  "koryWeroSetupNone": "غير محدد: المحفظة الإلكترونية فقط",
+  "koryWeroIdLabel": "رقم الجوال أو البريد الإلكتروني في Wero",
+  "koryWeroIdHelp": "المرتبط بحسابك في Wero (‎+33… أو البريد الإلكتروني). سيراه المشاركون لإرسال مساهماتهم إليك.",
+  "koryWeroRemove": "إزالة",
+  "koryWeroSave": "حفظ",
+  "koryWeroSaved": "تم حفظ وسيلة الاستلام",
+  "koryWeroInvalid": "معرّف Wero غير صالح: رقم (‎+33…) أو عنوان بريد إلكتروني."
 }

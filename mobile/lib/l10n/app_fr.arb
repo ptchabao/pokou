@@ -10044,5 +10044,17 @@
   "koryTestPaymentNotice": "Paiement de test : aucun débit, l’effet est immédiat.",
   "koryXTransactionRefRequired": "Référence de transaction (obligatoire)",
   "koryXTransactionRefError": "Saisis la référence de la transaction ({min} à {max} caractères) : le collecteur la vérifie avant de confirmer.",
-  "@koryXTransactionRefError": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}}
+  "@koryXTransactionRefError": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "koryWeroSendVia": "Envoie ta participation via Wero à {id}",
+  "@koryWeroSendVia": {"placeholders": {"id": {"type": "String"}}},
+  "koryWeroHint": "Depuis l’appli de ta banque. Kory ne fait pas transiter l’argent.",
+  "koryWeroCopy": "Copier l’identifiant Wero",
+  "koryWeroSetupTitle": "Recevoir aussi via Wero",
+  "koryWeroSetupNone": "Non indiqué : mobile money seulement",
+  "koryWeroIdLabel": "Numéro de mobile ou e-mail Wero",
+  "koryWeroIdHelp": "Celui de ton compte Wero (+33… ou adresse e-mail). Les participants le verront pour t’envoyer leur participation.",
+  "koryWeroRemove": "Retirer",
+  "koryWeroSave": "Enregistrer",
+  "koryWeroSaved": "Moyen de réception enregistré",
+  "koryWeroInvalid": "Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail."
 }

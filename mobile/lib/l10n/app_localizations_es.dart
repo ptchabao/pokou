@@ -16051,4 +16051,42 @@ class LEs extends L {
   String koryXTransactionRefError(int min, int max) {
     return 'Introduce la referencia de la transacción ($min a $max caracteres): el recaudador la verifica antes de confirmar.';
   }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'Envía tu aportación por Wero a $id';
+  }
+
+  @override
+  String get koryWeroHint =>
+      'Desde la app de tu banco. Kory no gestiona el dinero.';
+
+  @override
+  String get koryWeroCopy => 'Copiar el identificador Wero';
+
+  @override
+  String get koryWeroSetupTitle => 'Recibir también por Wero';
+
+  @override
+  String get koryWeroSetupNone => 'Sin indicar: solo dinero móvil';
+
+  @override
+  String get koryWeroIdLabel => 'Número de móvil o correo de Wero';
+
+  @override
+  String get koryWeroIdHelp =>
+      'El de tu cuenta Wero (+33… o correo). Los participantes lo verán para enviarte su aportación.';
+
+  @override
+  String get koryWeroRemove => 'Quitar';
+
+  @override
+  String get koryWeroSave => 'Guardar';
+
+  @override
+  String get koryWeroSaved => 'Medio de recepción guardado';
+
+  @override
+  String get koryWeroInvalid =>
+      'Identificador Wero no válido: un número (+33…) o un correo.';
 }

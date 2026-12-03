@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/kory_model.dart';
 import 'kory_controller.dart';
 import 'kory_ui.dart';
+import 'kory_wero.dart';
 import 'kory_wallet.dart';
 
 /// Ouvre « Contribuer » (KOR-2), puis « J'ai envoyé » (KOR-3). Au retour,
@@ -209,6 +210,12 @@ class _KoryContributeScreenState extends State<KoryContributeScreen> {
               ],
             ),
           ),
+          // Wero (diaspora en France) : une autre façon d'envoyer au même
+          // collecteur, de banque à banque — Kory n'y touche pas non plus.
+          if (pot.collectorWeroId != null && !pot.isCollector) ...[
+            const SizedBox(height: 12),
+            KoryWeroInstruction(weroId: pot.collectorWeroId!),
+          ],
           const SizedBox(height: 12),
           KoryNotice(tone: KoryTone.warning, text: l.koryXNoTransferNotice),
           const SizedBox(height: 16),

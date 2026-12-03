@@ -15972,4 +15972,41 @@ class LAr extends L {
   String koryXTransactionRefError(int min, int max) {
     return 'أدخل مرجع المعاملة (من $min إلى $max حرفًا): يتحقق منه المُحصِّل قبل التأكيد.';
   }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'أرسل مساهمتك عبر Wero إلى $id';
+  }
+
+  @override
+  String get koryWeroHint => 'من تطبيق مصرفك. لا يمرّ المال عبر Kory.';
+
+  @override
+  String get koryWeroCopy => 'نسخ معرّف Wero';
+
+  @override
+  String get koryWeroSetupTitle => 'الاستلام أيضًا عبر Wero';
+
+  @override
+  String get koryWeroSetupNone => 'غير محدد: المحفظة الإلكترونية فقط';
+
+  @override
+  String get koryWeroIdLabel => 'رقم الجوال أو البريد الإلكتروني في Wero';
+
+  @override
+  String get koryWeroIdHelp =>
+      'المرتبط بحسابك في Wero (‎+33… أو البريد الإلكتروني). سيراه المشاركون لإرسال مساهماتهم إليك.';
+
+  @override
+  String get koryWeroRemove => 'إزالة';
+
+  @override
+  String get koryWeroSave => 'حفظ';
+
+  @override
+  String get koryWeroSaved => 'تم حفظ وسيلة الاستلام';
+
+  @override
+  String get koryWeroInvalid =>
+      'معرّف Wero غير صالح: رقم (‎+33…) أو عنوان بريد إلكتروني.';
 }

@@ -82,6 +82,21 @@ class KoryRepository {
     return KoryPot.fromJson(response as Map<String, dynamic>);
   }
 
+  /// Wero : où je reçois quand je collecte (en plus du mobile money).
+  Future<KoryReceiveMethod> receiveMethod() async {
+    final response = await _api.get('/kory/me/receive');
+    return KoryReceiveMethod.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// [weroId] vide : retirer Wero.
+  Future<KoryReceiveMethod> setWeroId(String weroId) async {
+    final response = await _api.put(
+      '/kory/me/receive',
+      body: {'wero_id': weroId},
+    );
+    return KoryReceiveMethod.fromJson(response as Map<String, dynamic>);
+  }
+
   Future<KoryPot> join(String code) async {
     final response = await _api.post('/kory/join', body: {'code': code});
     return KoryPot.fromJson(response as Map<String, dynamic>);

@@ -16116,4 +16116,42 @@ class LRu extends L {
   String koryXTransactionRefError(int min, int max) {
     return 'Укажите номер транзакции (от $min до $max символов): сборщик проверит его перед подтверждением.';
   }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'Отправьте свой взнос через Wero на $id';
+  }
+
+  @override
+  String get koryWeroHint =>
+      'Из приложения вашего банка. Kory не проводит деньги через себя.';
+
+  @override
+  String get koryWeroCopy => 'Скопировать идентификатор Wero';
+
+  @override
+  String get koryWeroSetupTitle => 'Получать также через Wero';
+
+  @override
+  String get koryWeroSetupNone => 'Не указано: только мобильные деньги';
+
+  @override
+  String get koryWeroIdLabel => 'Номер телефона или e-mail Wero';
+
+  @override
+  String get koryWeroIdHelp =>
+      'Тот, что указан в вашем аккаунте Wero (+33… или e-mail). Участники увидят его, чтобы отправить вам взнос.';
+
+  @override
+  String get koryWeroRemove => 'Удалить';
+
+  @override
+  String get koryWeroSave => 'Сохранить';
+
+  @override
+  String get koryWeroSaved => 'Способ получения сохранён';
+
+  @override
+  String get koryWeroInvalid =>
+      'Неверный идентификатор Wero: номер (+33…) или адрес e-mail.';
 }

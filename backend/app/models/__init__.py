@@ -157,6 +157,7 @@ from app.models.kory import (  # noqa: F401
     KoryRound,
     KoryInvite,
     KoryArchive,
+    KoryReceiveMethod,
 )
 from app.models.events import (  # noqa: F401
     OutboxEvent,

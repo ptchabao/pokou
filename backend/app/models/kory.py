@@ -238,3 +238,22 @@ class KoryArchive(Base):
     pot_id = Column(Integer, ForeignKey("kory_pots.id", ondelete="CASCADE"), nullable=False, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     archived_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class KoryReceiveMethod(Base):
+    """Comment UN membre reçoit l'argent quand il collecte (ou bénéficie
+    d'un tour) : aujourd'hui, en plus du mobile money de son numéro, un
+    identifiant Wero pour la diaspora en France.
+
+    Kory ne fait toujours rien transiter (BM-01) : c'est une instruction de
+    virement de personne à personne, comme le numéro du wallet. Aucune API
+    Wero n'est appelée — il n'y en a pas d'ouverte pour ce cas. Un réglage
+    par personne, pas par collecte : le bénéficiaire d'une tontine change à
+    chaque tour, et chacun reçoit à SON identifiant.
+    """
+    __tablename__ = "kory_receive_methods"
+
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    #: Numéro de mobile (E.164) ou adresse e-mail enregistrés chez Wero.
+    wero_id = Column(String(254), nullable=True)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)

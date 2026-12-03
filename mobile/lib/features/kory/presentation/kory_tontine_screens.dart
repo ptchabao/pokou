@@ -22,6 +22,7 @@ import 'kory_pot_screen.dart';
 import 'kory_review_screen.dart';
 import 'kory_screen.dart';
 import 'kory_ui.dart';
+import 'kory_wero.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
 /// Mon identifiant, pour savoir quel tour est le mien.
@@ -172,7 +173,11 @@ class _PlusFeeCard extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.science_outlined, size: 16, color: AppColors.accentPrimary),
+                Icon(
+                  Icons.science_outlined,
+                  size: 16,
+                  color: AppColors.accentPrimary,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -1262,6 +1267,9 @@ class _TontineView extends ConsumerWidget {
                 ],
               ),
             ],
+            // Chacun bénéficie d'un tour : en France, il peut y recevoir
+            // aussi via Wero.
+            if (pot.isOpen) const KoryWeroSetupRow(),
             KoryJournalPreview(pot: pot),
           ],
         ),

@@ -16074,4 +16074,42 @@ class LIt extends L {
   String koryXTransactionRefError(int min, int max) {
     return 'Inserisci il riferimento della transazione (da $min a $max caratteri): il collettore lo verifica prima di confermare.';
   }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'Invia la tua quota tramite Wero a $id';
+  }
+
+  @override
+  String get koryWeroHint =>
+      'Dall’app della tua banca. Kory non gestisce il denaro.';
+
+  @override
+  String get koryWeroCopy => 'Copia l’identificativo Wero';
+
+  @override
+  String get koryWeroSetupTitle => 'Ricevi anche tramite Wero';
+
+  @override
+  String get koryWeroSetupNone => 'Non indicato: solo mobile money';
+
+  @override
+  String get koryWeroIdLabel => 'Numero di cellulare o e-mail Wero';
+
+  @override
+  String get koryWeroIdHelp =>
+      'Quello del tuo account Wero (+33… o e-mail). I partecipanti lo vedranno per inviarti la loro quota.';
+
+  @override
+  String get koryWeroRemove => 'Rimuovi';
+
+  @override
+  String get koryWeroSave => 'Salva';
+
+  @override
+  String get koryWeroSaved => 'Metodo di ricezione salvato';
+
+  @override
+  String get koryWeroInvalid =>
+      'Identificativo Wero non valido: un numero (+33…) o un indirizzo e-mail.';
 }
