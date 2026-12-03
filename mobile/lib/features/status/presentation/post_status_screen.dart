@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:just_audio/just_audio.dart';
 
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,9 +13,12 @@ import 'package:mime/mime.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../data/status_content.dart';
 import '../data/status_model.dart';
 import '../data/status_text_style.dart';
 import 'status_controller.dart';
+import 'status_effects_view.dart';
+import 'status_photo_renderer.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
@@ -26,6 +32,24 @@ enum StatusComposerStart { text, photo, video }
 /// lue dans le fichier d'un enregistrement « de 60 s » dépasse souvent de
 /// quelques images.
 const kStatusMaxVideoDuration = Duration(seconds: 60, milliseconds: 500);
+
+/// Poids maximal d'un GIF ou d'un fichier audio de statut : au-delà, le
+/// téléversement chiffré devient long sur une connexion mobile, pour un
+/// contenu qui disparaît en 24 h.
+const _kMaxAttachmentBytes = 15 * 1024 * 1024;
+
+/// L'extrait musical choisi, avant publication.
+class _AudioDraft {
+  const _AudioDraft({
+    required this.path,
+    required this.name,
+    required this.total,
+  });
+
+  final String path;
+  final String name;
+  final Duration total;
+}
 
 /// Écran de publication d'un statut — texte, ou photo/vidéo (galerie ou
 /// caméra) avec légende optionnelle. Retourne `true` via `Navigator.pop`
@@ -52,6 +76,22 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   XFile? _pickedFile;
   String? _pickedContentType; // IMAGE | VIDEO
   VideoPlayerController? _previewController;
+  final _textFocus = FocusNode();
+
+  /// Un GIF reste un statut IMAGE, mais il n'est jamais réencodé : son
+  /// filtre et son texte voyagent en effets d'affichage, comme une vidéo.
+  bool _isGif = false;
+
+  /// Largeur / hauteur du média choisi — le texte se place sur ce cadre.
+  double? _aspectRatio;
+
+  // ── Crayon : filtre de couleur (le « T » est la légende stylée) ─────
+  StatusFilter _filter = StatusFilter.none;
+
+  // ── Musique (statut photo seulement) ────────────────────────────────
+  _AudioDraft? _audio;
+  Duration _audioStart = Duration.zero;
+  AudioPlayer? _audioPreview;
 
   /// « Qui voit mes statuts » — chargée pour l'afficher dans le sélecteur
   /// « Mes contacts ⌄ », au même endroit qu'à l'écran Statuts et dans
@@ -78,6 +118,8 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     _captionController.dispose();
     _mediaOverlayFocus.dispose();
     _previewController?.dispose();
+    _textFocus.dispose();
+    unawaited(_audioPreview?.dispose());
     super.dispose();
   }
 
@@ -164,7 +206,11 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
             source: source,
             maxDuration: kStatusMaxVideoDuration,
           )
-        : await picker.pickImage(source: source, imageQuality: 85);
+        // Pas d'`imageQuality` : il réencode le fichier, et un GIF choisi
+        // dans la galerie perdait son animation. Une photo ordinaire est
+        // recompressée à la publication (renderStatusPhoto) ; un GIF part
+        // tel quel.
+        : await picker.pickImage(source: source);
     if (picked == null) return;
 
     if (video) {
@@ -190,13 +236,161 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
       setState(() => _previewController = controller);
     }
 
+    var gif = false;
+    double? ratio;
+    if (video) {
+      ratio = _previewController?.value.aspectRatio;
+    } else {
+      final head = await picked
+          .openRead(0, 6)
+          .fold<List<int>>([], (all, chunk) => all..addAll(chunk));
+      gif = isGifBytes(head);
+      ratio = await _imageAspectRatio(File(picked.path));
+    }
+    if (!mounted) return;
+    _resetEdits();
     setState(() {
       _pickedFile = picked;
       _pickedContentType = video ? 'VIDEO' : 'IMAGE';
+      _isGif = gif;
+      _aspectRatio = ratio;
       _mediaStyle = StatusTextStyle.plain;
       _showMediaTextEditor = false;
       _showMediaColorBar = false;
       _mode = _Mode.mediaPreview;
+    });
+  }
+
+  /// Un GIF animé, choisi dans les fichiers (la galerie de certains
+  /// téléphones ne les montre pas, ou les convertit).
+  Future<void> _pickGif() async {
+    final l = L.of(context);
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const ['gif'],
+    );
+    final path = result?.files.single.path;
+    if (path == null) return;
+    final file = File(path);
+    if (await file.length() > _kMaxAttachmentBytes) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.statusGifTooLarge)));
+      }
+      return;
+    }
+    final ratio = await _imageAspectRatio(file);
+    if (!mounted) return;
+    _previewController?.dispose();
+    _resetEdits();
+    setState(() {
+      _previewController = null;
+      _pickedFile = XFile(path, name: result!.files.single.name);
+      _pickedContentType = 'IMAGE';
+      _isGif = true;
+      _aspectRatio = ratio;
+      _mode = _Mode.mediaPreview;
+    });
+  }
+
+  /// Les proportions de l'image TELLE QU'AFFICHÉE (orientation appliquée),
+  /// lues par le même chemin que l'aperçu.
+  Future<double?> _imageAspectRatio(File file) {
+    final completer = Completer<double?>();
+    final stream = FileImage(file).resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (info, _) {
+        final image = info.image;
+        if (!completer.isCompleted) {
+          completer.complete(
+            image.height == 0 ? null : image.width / image.height,
+          );
+        }
+        stream.removeListener(listener);
+      },
+      onError: (error, _) {
+        if (!completer.isCompleted) completer.complete(null);
+        stream.removeListener(listener);
+      },
+    );
+    stream.addListener(listener);
+    return completer.future;
+  }
+
+  void _resetEdits() {
+    unawaited(_audioPreview?.dispose());
+    _filter = StatusFilter.none;
+    _audio = null;
+    _audioStart = Duration.zero;
+    _audioPreview = null;
+  }
+
+  /// La musique d'un statut photo : un fichier du téléphone, lu en boucle
+  /// à l'aperçu sur la fenêtre choisie (30 s au plus).
+  Future<void> _pickMusic() async {
+    final l = L.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await FilePicker.pickFiles(type: FileType.audio);
+    final picked = result?.files.single;
+    final path = picked?.path;
+    if (picked == null || path == null) return;
+    if (await File(path).length() > _kMaxAttachmentBytes) {
+      messenger.showSnackBar(SnackBar(content: Text(l.statusMusicTooLarge)));
+      return;
+    }
+    final player = AudioPlayer();
+    Duration? total;
+    try {
+      total = await player.setFilePath(path);
+    } catch (error) {
+      debugPrint('Musique de statut illisible : $error');
+    }
+    if (total == null || total <= Duration.zero || !mounted) {
+      await player.dispose();
+      messenger.showSnackBar(SnackBar(content: Text(l.statusMusicUnreadable)));
+      return;
+    }
+    unawaited(_audioPreview?.dispose());
+    setState(() {
+      _audio = _AudioDraft(path: path, name: picked.name, total: total!);
+      _audioStart = Duration.zero;
+      _audioPreview = player;
+    });
+    await _playAudioPreview();
+  }
+
+  Duration get _audioClipLength {
+    final audio = _audio;
+    if (audio == null) return Duration.zero;
+    final rest = audio.total - _audioStart;
+    return rest < StatusAudioClip.maxDuration
+        ? rest
+        : StatusAudioClip.maxDuration;
+  }
+
+  Future<void> _playAudioPreview() async {
+    final player = _audioPreview;
+    if (player == null) return;
+    try {
+      await player.setClip(
+        start: _audioStart,
+        end: _audioStart + _audioClipLength,
+      );
+      await player.setLoopMode(LoopMode.one);
+      unawaited(player.play());
+    } catch (error) {
+      debugPrint('Aperçu de la musique impossible : $error');
+    }
+  }
+
+  void _removeMusic() {
+    unawaited(_audioPreview?.dispose());
+    setState(() {
+      _audio = null;
+      _audioPreview = null;
+      _audioStart = Duration.zero;
     });
   }
 
@@ -228,34 +422,81 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     final file = _pickedFile;
     final contentType = _pickedContentType;
     if (file == null || contentType == null) return;
+    final direction = Directionality.of(context);
     final rawCaption = _captionController.text.trim();
     final hasCustomStyle = _mediaStyle.background != 0 || _mediaStyle.font != 0;
     final encodedCaption = rawCaption.isEmpty && !hasCustomStyle
         ? null
         : StatusTextStyle.encode(_mediaStyle, rawCaption);
     try {
-      final bytes = await file.readAsBytes();
+      var bytes = await file.readAsBytes();
+      var filename = file.name;
+      var mimeType =
+          lookupMimeType(file.name) ??
+          (contentType == 'VIDEO' ? 'video/mp4' : 'image/jpeg');
+      StatusEffects? effects;
+      if (contentType == 'IMAGE' && !_isGif) {
+        // Photo : filtre incrusté, et recompression (c'est elle qui
+        // remplace l'ancien `imageQuality: 85`).
+        try {
+          bytes = await renderStatusPhoto(
+            bytes,
+            filter: _filter,
+            textDirection: direction,
+          );
+          mimeType = 'image/jpeg';
+          final dot = filename.lastIndexOf('.');
+          filename = '${dot > 0 ? filename.substring(0, dot) : filename}.jpg';
+        } catch (error) {
+          debugPrint('Rendu de la photo de statut impossible : $error');
+          // Sans retouche, la photo d'origine fait l'affaire ; avec, on ne
+          // publie pas autre chose que ce que l'auteur a composé.
+          if (_filter != StatusFilter.none) rethrow;
+        }
+      } else {
+        // Vidéo ou GIF : pas de réencodage — le filtre voyage dans le
+        // contenu chiffré et s'applique à la lecture.
+        if (_isGif) mimeType = 'image/gif';
+        final fx = StatusEffects(filter: _filter, aspectRatio: _aspectRatio);
+        effects = fx.isEmpty ? null : fx;
+      }
+      final audio = _audio;
+      StatusAudioUpload? audioUpload;
+      if (audio != null && contentType == 'IMAGE') {
+        audioUpload = StatusAudioUpload(
+          bytes: await File(audio.path).readAsBytes(),
+          filename: audio.name,
+          mimeType: lookupMimeType(audio.name) ?? 'audio/mpeg',
+          start: _audioStart,
+          duration: _audioClipLength,
+        );
+      }
       await ref
           .read(statusPostControllerProvider.notifier)
           .postMedia(
             bytes: bytes,
-            filename: file.name,
-            mimeType:
-                lookupMimeType(file.name) ??
-                (contentType == 'VIDEO' ? 'video/mp4' : 'image/jpeg'),
+            filename: filename,
+            mimeType: mimeType,
             contentType: contentType,
             caption: encodedCaption,
+            effects: effects,
+            audio: audioUpload,
           );
-    } catch (_) {
+    } catch (error) {
+      debugPrint('Publication du statut impossible : $error');
       _showPublishFailed();
       return;
     }
+    unawaited(_audioPreview?.pause());
     if (mounted) Navigator.of(context).pop(true);
   }
 
   void _backToText() {
     _previewController?.dispose();
+    _resetEdits();
     setState(() {
+      _isGif = false;
+      _aspectRatio = null;
       _previewController = null;
       _pickedFile = null;
       _pickedContentType = null;
@@ -369,6 +610,7 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                   child: TextField(
                     contextMenuBuilder: pokouContextMenuBuilder,
                     controller: _textController,
+                    focusNode: _textFocus,
                     autofocus: true,
                     maxLines: null,
                     maxLength: 700,
@@ -433,7 +675,9 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                     label: l.statusText,
                     ink: ink,
                     selected: true,
-                    onTap: () {},
+                    // Déjà en mode texte : la pastille ramène au champ (et
+                    // au clavier) plutôt que de ne rien faire.
+                    onTap: () => _textFocus.requestFocus(),
                   ),
                   const SizedBox(width: 8),
                   _ModePill(
@@ -448,6 +692,13 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                     ink: ink,
                     selected: false,
                     onTap: posting ? null : () => _chooseSource(video: true),
+                  ),
+                  const SizedBox(width: 8),
+                  _ModePill(
+                    label: l.statusGif,
+                    ink: ink,
+                    selected: false,
+                    onTap: posting ? null : _pickGif,
                   ),
                 ],
               ),
@@ -484,6 +735,79 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     );
   }
 
+  String _filterLabel(L l, StatusFilter filter) => switch (filter) {
+    StatusFilter.none => l.statusFilterNone,
+    StatusFilter.warm => l.statusFilterWarm,
+    StatusFilter.cool => l.statusFilterCool,
+    StatusFilter.mono => l.statusFilterMono,
+    StatusFilter.sepia => l.statusFilterSepia,
+  };
+
+  static String _clock(Duration d) =>
+      '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
+  /// L'extrait choisi : son nom, de quoi le retirer, et — s'il dure plus de
+  /// 30 s — le curseur du début de la fenêtre lue.
+  Widget _buildMusicBar(L l) {
+    final audio = _audio!;
+    final latestStart = audio.total - StatusAudioClip.maxDuration;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.black54,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.music_note, color: Colors.white, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      audio.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l.statusMusicRemove,
+                    onPressed: _removeMusic,
+                    icon: const Icon(Icons.close, color: Colors.white),
+                  ),
+                ],
+              ),
+              if (latestStart > Duration.zero) ...[
+                Text(
+                  l.statusMusicStart(_clock(_audioStart)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
+                Slider(
+                  value: _audioStart.inMilliseconds.toDouble(),
+                  max: latestStart.inMilliseconds.toDouble(),
+                  onChanged: (v) => setState(
+                    () => _audioStart = Duration(milliseconds: v.round()),
+                  ),
+                  onChangeEnd: (_) => _playAudioPreview(),
+                ),
+              ],
+              Text(
+                l.statusMusicClipNote,
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              const SizedBox(height: 4),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildMediaPreview(bool posting) {
     final l = L.of(context);
     final file = _pickedFile;
@@ -497,7 +821,10 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Center(
+        // L'aperçu avec le filtre choisi au crayon — le même rendu que la
+        // visionneuse (StatusEffectsFrame). Un GIF s'anime ici aussi.
+        StatusEffectsFrame(
+          effects: StatusEffects(filter: _filter),
           child: StatusMediaTint(
             backgroundIndex: _mediaStyle.background,
             child: isVideo
@@ -601,7 +928,11 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                           'Aa',
                           style: _mediaStyle
                               .textStyle('Aa')
-                              .copyWith(color: Colors.white, fontSize: 17, height: 1),
+                              .copyWith(
+                                color: Colors.white,
+                                fontSize: 17,
+                                height: 1,
+                              ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -621,9 +952,26 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    // Crayon : filtre couleur optionnel sur le média.
+                    // Musique : une photo (ou un GIF) seulement — une vidéo
+                    // a déjà son propre son.
+                    if (_pickedContentType == 'IMAGE') ...[
+                      _GlassButton(
+                        tooltip: l.statusMusic,
+                        ink: Colors.white,
+                        onTap: posting ? null : _pickMusic,
+                        child: Icon(
+                          _audio == null
+                              ? Icons.music_note_outlined
+                              : Icons.music_note,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    // Crayon : filtre de couleur sur la photo ou la vidéo.
                     _GlassButton(
-                      tooltip: l.statusColorFilter,
+                      tooltip: l.statusFilters,
                       ink: Colors.white,
                       onTap: posting ? null : _toggleMediaColorBar,
                       child: const Icon(
@@ -640,90 +988,55 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: SizedBox(
-                    height: 44,
+                    height: 40,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: statusBackgrounds.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 10),
-                      itemBuilder: (context, index) => index == 0
-                          ? Semantics(
-                              button: true,
-                              selected: _mediaStyle.background == 0,
-                              label: l.statusOriginalColor,
-                              child: GestureDetector(
-                                onTap: () => setState(
-                                  () => _mediaStyle = _mediaStyle.copyWith(
-                                    background: 0,
-                                  ),
-                                ),
-                                child: AnimatedContainer(
-                                  duration: const Duration(milliseconds: 160),
-                                  width: 44,
-                                  height: 44,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.black54,
-                                    border: Border.all(
-                                      color: _mediaStyle.background == 0
-                                          ? Colors.white
-                                          : Colors.white38,
-                                      width: _mediaStyle.background == 0 ? 2 : 1,
-                                    ),
-                                  ),
-                                  child: const Icon(
-                                    Icons.block,
-                                    color: Colors.white,
-                                    size: 18,
-                                  ),
-                                ),
-                              ),
-                            )
-                          : _Swatch(
-                              background: statusBackgrounds[index],
-                              selected: index == _mediaStyle.background,
-                              ring: Colors.white,
-                              label: l.statusBackgroundNumber('$index'),
-                              onTap: () => setState(
-                                () => _mediaStyle = _mediaStyle.copyWith(
-                                  background: index,
-                                ),
-                              ),
-                            ),
+                      itemCount: StatusFilter.values.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, index) {
+                        final filter = StatusFilter.values[index];
+                        return ChoiceChip(
+                          label: Text(_filterLabel(l, filter)),
+                          selected: filter == _filter,
+                          onSelected: (_) => setState(() => _filter = filter),
+                        );
+                      },
                     ),
                   ),
                 ),
+              if (_audio != null) _buildMusicBar(l),
               if (!_showMediaTextEditor)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                   child: TextField(
-                  contextMenuBuilder: pokouContextMenuBuilder,
-                  controller: _captionController,
-                  minLines: 1,
-                  maxLines: 4,
-                  maxLength: 700,
-                  textCapitalization: TextCapitalization.sentences,
-                  cursorColor: Colors.white,
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
-                  decoration: InputDecoration(
-                    hintText: l.composerCaptionHint,
-                    hintStyle: const TextStyle(color: Colors.white70),
-                    filled: true,
-                    fillColor: Colors.white.withValues(alpha: 0.16),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(26),
-                      borderSide: BorderSide(
-                        color: Colors.white.withValues(alpha: 0.28),
+                    contextMenuBuilder: pokouContextMenuBuilder,
+                    controller: _captionController,
+                    minLines: 1,
+                    maxLines: 4,
+                    maxLength: 700,
+                    textCapitalization: TextCapitalization.sentences,
+                    cursorColor: Colors.white,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    decoration: InputDecoration(
+                      hintText: l.composerCaptionHint,
+                      hintStyle: const TextStyle(color: Colors.white70),
+                      filled: true,
+                      fillColor: Colors.white.withValues(alpha: 0.16),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(26),
+                        borderSide: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.28),
+                        ),
                       ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 10,
+                      ),
+                      counterText: '',
                     ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 10,
-                    ),
-                    counterText: '',
                   ),
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Row(

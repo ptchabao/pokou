@@ -6883,11 +6883,11 @@ class LEs extends L {
   }
 
   @override
-  String get aboutTagline => 'La super app panafricaine';
+  String get aboutTagline => 'La superapp panafricana';
 
   @override
   String get aboutIntro =>
-      'Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s\'adresse à tous les peuples du monde. Elle est faite pour tout le monde.';
+      'Pokou reúne tus conversaciones, tu comunidad y tus servicios del día a día en una sola aplicación. Puedes chatear, hacer aportaciones en grupo, recibir medicamentos a domicilio y comprar o vender cerca de ti.\n\nPokou nace de nuestras culturas africanas y está hecha para todos los pueblos del mundo. Es para todos.';
 
   @override
   String get aboutNamesTitle => 'El sentido de nuestros nombres';
@@ -6905,24 +6905,24 @@ class LEs extends L {
   String get aboutAssime => '«en el mercado», en ewe';
 
   @override
-  String get aboutAblavi => '“Abla” désigne en éwé les natives du mardi.';
+  String get aboutAblavi => '«Abla» designa en ewe a las nacidas en martes.';
 
   @override
-  String get aboutKimia => '“la paix” en lingala';
+  String get aboutKimia => '«la paz» en lingala';
 
   @override
-  String get aboutKomi => 'désigne les natifs du “Samedi” en éwé.';
+  String get aboutKomi => 'designa en ewe a los nacidos en sábado.';
 
   @override
   String get aboutNanaOhene =>
-      'prononcé “Nana Ohini” en Akan (Ghana) signifie “le grand père, le sage”';
+      'pronunciado «Nana Ohini» en akan (Ghana), significa «el abuelo, el sabio»';
 
   @override
   String get aboutNanaOhemaa =>
-      'signifie “la Reine mère, grand mère, l\'ancêtre, ou encore Queen mother”';
+      'significa «la reina madre, la abuela, la antepasada»';
 
   @override
-  String get aboutNana => 'est un titre royal qui signifie “votre altesse”.';
+  String get aboutNana => 'es un título real que significa «su alteza».';
 
   @override
   String get aboutWetri => '«mes», en ewe';
@@ -6935,26 +6935,26 @@ class LEs extends L {
       'Nuestros próximos servicios también llevarán nombres de lenguas africanas.';
 
   @override
-  String get aboutCommitmentTitle => 'Notre engagement';
+  String get aboutCommitmentTitle => 'Nuestro compromiso';
 
   @override
   String get aboutCommitmentBody =>
-      'Pokou est un écosystème de services numériques exploité par P & ASSOCIÉS.\n\nPokou n\'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve aucun fonds. Tes paiements partent directement de ton compte Mobile Money et passent par des prestataires de services de paiement habilités.\n\nHONAM ne vend pas de médicaments. Il facilite l\'envoi de tes ordonnances et l\'organisation de la livraison, sous la responsabilité de ton pharmacien.';
+      'Pokou es un ecosistema de servicios digitales operado por P & ASSOCIÉS.\n\nPokou no emite dinero electrónico, no gestiona cuentas de pago ni guarda fondos. Tus pagos salen directamente de tu cuenta de Mobile Money a través de proveedores de servicios de pago autorizados.\n\nHONAM no vende medicamentos. Facilita el envío de tus recetas y organiza la entrega, bajo la responsabilidad de tu farmacéutico.';
 
   @override
-  String get aboutContactTitle => 'Nous contacter';
+  String get aboutContactTitle => 'Contáctanos';
 
   @override
-  String get aboutContactSupport => 'Service client';
+  String get aboutContactSupport => 'Atención al cliente';
 
   @override
-  String get aboutContactGeneral => 'Contact';
+  String get aboutContactGeneral => 'Contacto';
 
   @override
-  String get aboutContactPrivacy => 'Protection des données';
+  String get aboutContactPrivacy => 'Protección de datos';
 
   @override
-  String get aboutContactPhone => 'Téléphone et Pokou';
+  String get aboutContactPhone => 'Teléfono y Pokou';
 
   @override
   String get aboutLicenses => 'Licencias de software libre';
@@ -14036,7 +14036,8 @@ class LEs extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
-  String get statusReplyUnavailable => 'Este estado ya no está disponible';
+  String get statusReplyUnavailable =>
+      'Este estado ha caducado o se ha eliminado.';
 
   @override
   String statusReplyNotice(String name) {
@@ -16094,10 +16095,64 @@ class LEs extends L {
   String get pokoumojiVariantsHint => 'Mantén pulsado: otras variantes';
 
   @override
-  String get statusOverlayTextHint => 'Écrire sur le média…';
+  String get statusAudioMute => 'Silenciar';
 
   @override
-  String get statusColorFilter => 'Couleur';
+  String get statusAudioUnmute => 'Activar sonido';
+
+  @override
+  String get statusFilters => 'Filtros';
+
+  @override
+  String get statusFilterNone => 'Ninguno';
+
+  @override
+  String get statusFilterWarm => 'Cálido';
+
+  @override
+  String get statusFilterCool => 'Frío';
+
+  @override
+  String get statusFilterMono => 'Blanco y negro';
+
+  @override
+  String get statusFilterSepia => 'Sepia';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'Este GIF es demasiado pesado para un estado (15 MB como máximo).';
+
+  @override
+  String get statusMusic => 'Música';
+
+  @override
+  String get statusMusicRemove => 'Quitar la música';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'Inicio del fragmento: $time';
+  }
+
+  @override
+  String get statusMusicClipNote =>
+      'Se reproducen 30 segundos como máximo durante el estado.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'Este archivo de audio es demasiado pesado (15 MB como máximo).';
+
+  @override
+  String get statusMusicUnreadable =>
+      'Este archivo de audio no se puede reproducir.';
+
+  @override
+  String get statusOverlayTextHint => 'Escribe sobre el contenido…';
+
+  @override
+  String get statusColorFilter => 'Color';
 
   @override
   String get statusOriginalColor => 'Original';

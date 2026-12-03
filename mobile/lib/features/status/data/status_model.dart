@@ -1,6 +1,7 @@
 import '../../../core/media/media_repository.dart' show MediaMeta;
 import '../../../l10n/app_localizations.dart';
 import '../../../core/time/server_time.dart';
+import 'status_content.dart';
 import 'status_text_style.dart';
 
 class PokouStatus {
@@ -17,6 +18,10 @@ class PokouStatus {
     this.contentUnavailable = false,
     this.textStyle = StatusTextStyle.plain,
     this.likedByMe = false,
+    this.effects,
+    this.audio,
+    this.audioStart = Duration.zero,
+    this.audioDuration = StatusAudioClip.maxDuration,
   });
 
   final String id;
@@ -37,8 +42,18 @@ class PokouStatus {
   /// (`liked_by_me`) : l'auteur, lui, les voit tous dans « Vu par ».
   final bool likedByMe;
 
+  /// Filtre et texte superposé appliqués à l'AFFICHAGE (vidéo, GIF) — lus
+  /// dans le contenu chiffré. `null` sans effet.
+  final StatusEffects? effects;
+
+  /// L'extrait musical d'un statut photo, et la fenêtre à lire.
+  final MediaMeta? audio;
+  final Duration audioStart;
+  final Duration audioDuration;
+
   factory PokouStatus.fromJson(Map<String, dynamic> json) {
     final mediaJson = json['media'] as Map<String, dynamic>?;
+    final audioJson = json['status_audio'] as Map?;
     // Le style voyage devant le texte, en caractères invisibles : on le
     // sépare ici, une fois, pour que `textContent` soit partout le texte
     // que l'auteur a écrit.
@@ -59,6 +74,16 @@ class PokouStatus {
       viewCount: json['view_count'] as int? ?? 0,
       contentUnavailable: json['status_unavailable'] as bool? ?? false,
       likedByMe: json['liked_by_me'] as bool? ?? false,
+      effects: StatusEffects.tryFromJson(json['status_effects']),
+      audio: audioJson != null
+          ? MediaMeta.fromJson(Map<String, dynamic>.from(audioJson))
+          : null,
+      audioStart: Duration(milliseconds: (audioJson?['s'] as int?) ?? 0),
+      audioDuration: Duration(
+        milliseconds:
+            (audioJson?['d'] as int?) ??
+            StatusAudioClip.maxDuration.inMilliseconds,
+      ),
     );
   }
 }

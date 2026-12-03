@@ -26,20 +26,21 @@ void main() {
     }
   });
 
-  test('une ancienne version ne voit que le texte : le style est invisible', () {
-    final sent = StatusTextStyle.encode(
-      const StatusTextStyle(background: 3, font: 1),
-      'Bonne fête',
-    );
-    final visible = sent.replaceAll(RegExp('[⁣​‌]'), '');
-    expect(visible, 'Bonne fête');
-  });
+  test(
+    'une ancienne version ne voit que le texte : le style est invisible',
+    () {
+      final sent = StatusTextStyle.encode(
+        const StatusTextStyle(background: 3, font: 1),
+        'Bonne fête',
+      );
+      final visible = sent.replaceAll(RegExp('[⁣​‌]'), '');
+      expect(visible, 'Bonne fête');
+    },
+  );
 
   test('un style inconnu ou abîmé ne casse rien', () {
     // Indice hors palette (version future) : premier fond.
-    final (style, text) = StatusTextStyle.decode(
-      '⁣${'​' * 40}⁣⁣Salut',
-    );
+    final (style, text) = StatusTextStyle.decode('⁣${'​' * 40}⁣⁣Salut');
     expect(style.background, 0);
     expect(text, 'Salut');
     // Marqueur incomplet : tout est du texte.
@@ -75,7 +76,10 @@ void main() {
       const MaterialApp(
         home: Column(
           children: [
-            StatusMediaTint(backgroundIndex: 0, child: SizedBox(key: Key('raw'))),
+            StatusMediaTint(
+              backgroundIndex: 0,
+              child: SizedBox(key: Key('raw')),
+            ),
             StatusMediaTint(
               backgroundIndex: 2,
               child: SizedBox(key: Key('tinted')),

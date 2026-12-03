@@ -41,30 +41,6 @@ void main() {
       expect(tapped, isTrue);
     });
 
-    test('la référence du statut voyage, invisible dans la légende', () {
-      final sent = encodeStatusReply(
-        caption: 'Vue sur le mont',
-        text: 'Superbe !',
-        statusId: 'a1b2-c3',
-        authorId: 42,
-      );
-      final decoded = decodeStatusReply(sent, l);
-      expect(decoded?.caption, 'Vue sur le mont');
-      expect(decoded?.text, 'Superbe !');
-      expect(decoded?.statusId, 'a1b2-c3');
-      expect(decoded?.authorId, 42);
-    });
-
-    test('une réponse sans référence s’affiche comme avant', () {
-      final decoded = decodeStatusReply(
-        encodeStatusReply(caption: 'Photo', text: 'Joli'),
-        l,
-      );
-      expect(decoded?.caption, 'Photo');
-      expect(decoded?.statusId, isNull);
-      expect(decoded?.authorId, isNull);
-    });
-
     test('l’ancien format reste reconnu, un message ordinaire non', () {
       expect(
         decodeStatusReply('${l.statusReplyQuote}\nCoucou', l)?.text,

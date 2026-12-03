@@ -616,3 +616,142 @@ def test_on_ne_retire_pas_le_statut_d_un_autre(client):
     assert client.delete(f"/api/v1/status/{created['id']}", headers=headers_b).status_code == 404
     feed_a = client.get("/api/v1/status/feed", headers=headers_a).json()["items"]
     assert len(feed_a) == 1
+
+
+# ─── Format sk1 : une clé par statut, relisible par l'auteur ─────────────────
+
+def _key_envelope(user_id):
+    return {
+        "user_id": user_id,
+        "encryption": "sk1",
+        "ciphertext": base64.b64encode(b"\x01" * 48).decode(),
+        "envelope": {
+            "v": 1,
+            "epk": base64.b64encode(b"\x02" * 32).decode(),
+            "iv": base64.b64encode(b"\x03" * 12).decode(),
+        },
+    }
+
+
+def _body():
+    return {
+        "v": 1,
+        "iv": base64.b64encode(b"\x04" * 12).decode(),
+        "ciphertext": base64.b64encode(b"\x05" * 64).decode(),
+    }
+
+
+def _pair(client, phone_a, phone_b):
+    headers_a, id_a, _ = _signup(client, phone_a)
+    headers_b, id_b, _ = _signup(client, phone_b)
+    client.post("/api/v1/contacts", json={"phone": phone_b, "display_name": "Bob"}, headers=headers_a)
+    client.post("/api/v1/contacts", json={"phone": phone_a, "display_name": "Alice"}, headers=headers_b)
+    return headers_a, id_a, headers_b, id_b
+
+
+def test_statut_sk1_l_auteur_garde_sa_cle_et_le_contenu_est_stocke_une_fois(client):
+    headers_a, id_a, headers_b, id_b = _pair(client, "+22892000200", "+22892000201")
+    response = client.post(
+        "/api/v1/status",
+        json={
+            "content_type": "TEXT",
+            "encrypted_body": _body(),
+            "recipients": [_key_envelope(id_a), _key_envelope(id_b)],
+        },
+        headers=headers_a,
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["encrypted_body"] == _body()
+
+    # L'auteur relit SA clé dans le fil — c'est ce qui le sort du cadenas
+    # après une réinstallation ou un cache vidé.
+    mine = client.get("/api/v1/status/feed", headers=headers_a).json()["items"][0]["statuses"][0]
+    assert mine["encrypted_content"]["encryption"] == "sk1"
+    assert mine["encrypted_body"] == _body()
+    theirs = client.get("/api/v1/status/feed", headers=headers_b).json()["items"][0]["statuses"][0]
+    assert theirs["encrypted_content"]["encryption"] == "sk1"
+    assert theirs["encrypted_body"] == _body()
+    # La ligne de l'auteur ne compte pas comme une vue.
+    assert theirs["view_count"] == 0
+
+
+def test_statut_sk1_sans_cle_pour_l_auteur_est_refuse(client):
+    headers_a, _, _, id_b = _pair(client, "+22892000202", "+22892000203")
+    response = client.post(
+        "/api/v1/status",
+        json={"content_type": "TEXT", "encrypted_body": _body(), "recipients": [_key_envelope(id_b)]},
+        headers=headers_a,
+    )
+    assert response.status_code == 400
+
+
+def test_cle_de_statut_sans_contenu_chiffre_est_refusee(client):
+    headers_a, id_a, _, id_b = _pair(client, "+22892000204", "+22892000205")
+    response = client.post(
+        "/api/v1/status",
+        json={"content_type": "TEXT", "recipients": [_key_envelope(id_a), _key_envelope(id_b)]},
+        headers=headers_a,
+    )
+    assert response.status_code == 400
+
+
+def test_statut_sk1_melange_ancien_format_pour_une_ancienne_version(client):
+    headers_a, id_a, _, id_b = _pair(client, "+22892000206", "+22892000207")
+    legacy = _recipient_payload(client, headers_a)
+    assert [r["user_id"] for r in legacy] == [id_b]
+    response = client.post(
+        "/api/v1/status",
+        json={"content_type": "TEXT", "encrypted_body": _body(), "recipients": [_key_envelope(id_a), *legacy]},
+        headers=headers_a,
+    )
+    assert response.status_code == 200, response.text
+
+
+def test_enveloppe_sk1_malformee_est_refusee(client):
+    headers_a, id_a, _, id_b = _pair(client, "+22892000208", "+22892000209")
+    bad = _key_envelope(id_b)
+    bad["ciphertext"] = base64.b64encode(b"\x01" * 20).decode()
+    response = client.post(
+        "/api/v1/status",
+        json={"content_type": "TEXT", "encrypted_body": _body(), "recipients": [_key_envelope(id_a), bad]},
+        headers=headers_a,
+    )
+    assert response.status_code == 400
+
+
+def test_extrait_audio_joint_a_une_photo_lisible_par_le_public(client):
+    headers_a, id_a, headers_b, id_b = _pair(client, "+22892000210", "+22892000211")
+    photo = _upload_opaque(client, headers_a)
+    audio = _upload_opaque(client, headers_a)
+    response = client.post(
+        "/api/v1/status",
+        json={
+            "content_type": "IMAGE",
+            "media_asset_id": photo["id"],
+            "audio_asset_id": audio["id"],
+            "encrypted_body": _body(),
+            "recipients": [_key_envelope(id_a), _key_envelope(id_b)],
+        },
+        headers=headers_a,
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["audio"]["id"] == audio["id"]
+    assert client.get(f"/api/v1/media/{audio['id']}", headers=headers_b).status_code == 200
+
+
+def test_extrait_audio_refuse_sur_une_video(client):
+    headers_a, id_a, _, id_b = _pair(client, "+22892000212", "+22892000213")
+    video = _upload_opaque(client, headers_a)
+    audio = _upload_opaque(client, headers_a)
+    response = client.post(
+        "/api/v1/status",
+        json={
+            "content_type": "VIDEO",
+            "media_asset_id": video["id"],
+            "audio_asset_id": audio["id"],
+            "encrypted_body": _body(),
+            "recipients": [_key_envelope(id_a), _key_envelope(id_b)],
+        },
+        headers=headers_a,
+    )
+    assert response.status_code == 400

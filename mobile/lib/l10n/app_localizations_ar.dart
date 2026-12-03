@@ -6845,11 +6845,11 @@ class LAr extends L {
   }
 
   @override
-  String get aboutTagline => 'La super app panafricaine';
+  String get aboutTagline => 'التطبيق الشامل الأفريقي';
 
   @override
   String get aboutIntro =>
-      'Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s\'adresse à tous les peuples du monde. Elle est faite pour tout le monde.';
+      'يجمع Pokou محادثاتك ومجتمعك وخدماتك اليومية في تطبيق واحد. يمكنك الدردشة، والمساهمة الجماعية، وتوصيل الأدوية، والشراء أو البيع بالقرب منك.\n\nوُلد Pokou من ثقافاتنا الأفريقية وصُنع لجميع شعوب العالم. إنه للجميع.';
 
   @override
   String get aboutNamesTitle => 'معنى أسمائنا';
@@ -6867,24 +6867,23 @@ class LAr extends L {
   String get aboutAssime => '«في السوق» بلغة الإيوي';
 
   @override
-  String get aboutAblavi => '“Abla” désigne en éwé les natives du mardi.';
+  String get aboutAblavi => '«أبلا» تعني بلغة الإيوي المولودات يوم الثلاثاء.';
 
   @override
-  String get aboutKimia => '“la paix” en lingala';
+  String get aboutKimia => '«السلام» بلغة اللينغالا';
 
   @override
-  String get aboutKomi => 'désigne les natifs du “Samedi” en éwé.';
+  String get aboutKomi => 'تعني بلغة الإيوي المولودين يوم السبت.';
 
   @override
   String get aboutNanaOhene =>
-      'prononcé “Nana Ohini” en Akan (Ghana) signifie “le grand père, le sage”';
+      'تُنطق «نانا أوهيني» بلغة الأكان (غانا)، وتعني «الجد، الحكيم»';
 
   @override
-  String get aboutNanaOhemaa =>
-      'signifie “la Reine mère, grand mère, l\'ancêtre, ou encore Queen mother”';
+  String get aboutNanaOhemaa => 'تعني «الملكة الأم، الجدة، السلف»';
 
   @override
-  String get aboutNana => 'est un titre royal qui signifie “votre altesse”.';
+  String get aboutNana => 'لقب ملكي يعني «سموّكم».';
 
   @override
   String get aboutWetri => '«شهر» بلغة الإيوي';
@@ -6897,26 +6896,26 @@ class LAr extends L {
       'ستحمل خدماتنا القادمة أيضًا أسماءً من لغات أفريقية.';
 
   @override
-  String get aboutCommitmentTitle => 'Notre engagement';
+  String get aboutCommitmentTitle => 'التزامنا';
 
   @override
   String get aboutCommitmentBody =>
-      'Pokou est un écosystème de services numériques exploité par P & ASSOCIÉS.\n\nPokou n\'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve aucun fonds. Tes paiements partent directement de ton compte Mobile Money et passent par des prestataires de services de paiement habilités.\n\nHONAM ne vend pas de médicaments. Il facilite l\'envoi de tes ordonnances et l\'organisation de la livraison, sous la responsabilité de ton pharmacien.';
+      'Pokou منظومة خدمات رقمية تديرها P & ASSOCIÉS.\n\nلا يُصدر Pokou نقودًا إلكترونية، ولا يدير حسابات دفع، ولا يحتفظ بأي أموال. تتم مدفوعاتك مباشرة من حساب Mobile Money الخاص بك عبر مزودي خدمات دفع مرخّصين.\n\nلا تبيع HONAM الأدوية. بل تسهّل إرسال وصفاتك الطبية وتنظيم التوصيل، تحت مسؤولية الصيدلي.';
 
   @override
-  String get aboutContactTitle => 'Nous contacter';
+  String get aboutContactTitle => 'اتصل بنا';
 
   @override
-  String get aboutContactSupport => 'Service client';
+  String get aboutContactSupport => 'خدمة العملاء';
 
   @override
-  String get aboutContactGeneral => 'Contact';
+  String get aboutContactGeneral => 'التواصل';
 
   @override
-  String get aboutContactPrivacy => 'Protection des données';
+  String get aboutContactPrivacy => 'حماية البيانات';
 
   @override
-  String get aboutContactPhone => 'Téléphone et Pokou';
+  String get aboutContactPhone => 'الهاتف وPokou';
 
   @override
   String get aboutLicenses => 'تراخيص البرمجيات الحرة';
@@ -13970,7 +13969,7 @@ class LAr extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
-  String get statusReplyUnavailable => 'لم تعد هذه الحالة متاحة';
+  String get statusReplyUnavailable => 'انتهت صلاحية هذه الحالة أو تم حذفها.';
 
   @override
   String statusReplyNotice(String name) {
@@ -16017,13 +16016,65 @@ class LAr extends L {
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
 
   @override
-  String get statusOverlayTextHint => 'Écrire sur le média…';
+  String get statusAudioMute => 'كتم الصوت';
 
   @override
-  String get statusColorFilter => 'Couleur';
+  String get statusAudioUnmute => 'تشغيل الصوت';
 
   @override
-  String get statusOriginalColor => 'Original';
+  String get statusFilters => 'المرشحات';
+
+  @override
+  String get statusFilterNone => 'بدون';
+
+  @override
+  String get statusFilterWarm => 'دافئ';
+
+  @override
+  String get statusFilterCool => 'بارد';
+
+  @override
+  String get statusFilterMono => 'أبيض وأسود';
+
+  @override
+  String get statusFilterSepia => 'بني داكن';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'ملف GIF هذا كبير جدًا للحالة (15 ميغابايت كحد أقصى).';
+
+  @override
+  String get statusMusic => 'موسيقى';
+
+  @override
+  String get statusMusicRemove => 'إزالة الموسيقى';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'بداية المقطع: $time';
+  }
+
+  @override
+  String get statusMusicClipNote => 'يُشغَّل 30 ثانية كحد أقصى أثناء الحالة.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'ملف الصوت هذا كبير جدًا (15 ميغابايت كحد أقصى).';
+
+  @override
+  String get statusMusicUnreadable => 'لا يمكن تشغيل ملف الصوت هذا.';
+
+  @override
+  String get statusOverlayTextHint => 'اكتب فوق الوسائط…';
+
+  @override
+  String get statusColorFilter => 'اللون';
+
+  @override
+  String get statusOriginalColor => 'الأصلي';
 
   @override
   String get babaSemanticLabel => 'بابا، الذكاء الاصطناعي في Pokou';

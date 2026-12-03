@@ -90,6 +90,9 @@ dependencies:
   # que l'utilisateur connaît déjà, et le redimensionnement est fait par la
   # plateforme plutôt que par du code Dart sur une image de 12 mégapixels.
   image_cropper: ^8.1.0
+  # Encodage JPEG d'une photo de statut retouchée (filtre, texte incrusté),
+  # dans un isolat. Déjà tiré par `pdf` : aucun code de plus dans l'app.
+  image: ^4.5.0
   video_player: ^2.11.1    # lecture vidéo inline dans les bulles (borné par le SDK Dart 3.11.0 installé)
   permission_handler: ^13.0.1  # permissions micro/caméra/stockage à l'exécution
   # Cache disque temporaire pour les médias téléchargés (audio/vidéo) —

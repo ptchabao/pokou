@@ -1,4 +1,7 @@
+import 'package:cryptography/cryptography.dart' show SimpleKeyPair;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../auth/presentation/auth_controller.dart';
 
 import '../../../core/identity/identity_providers.dart';
 import '../../../core/sync/offline_list.dart';
@@ -9,6 +12,7 @@ import '../../../core/providers.dart';
 import '../../../core/crypto/e2ee_service.dart';
 import '../../../core/crypto/e2ee_outcome.dart';
 import '../../../core/crypto/media_cipher.dart';
+import '../data/status_content.dart';
 import '../data/status_model.dart';
 import '../data/status_repository.dart';
 import '../data/status_text_style.dart';
@@ -38,6 +42,13 @@ class _StatusCryptoAdapter implements StatusCrypto {
     required int peerUserId,
     required String plaintext,
   }) => service.seal(peerUserId: peerUserId, plaintext: plaintext);
+
+  @override
+  Future<SimpleKeyPair> identityKeyPair() => service.identityKeyPair();
+
+  @override
+  Future<String?> publishedIdentityKey(int userId) async =>
+      (await service.peerCrypto(userId)).identityKey;
 }
 
 final statusRepositoryProvider = Provider<StatusRepository>((ref) {
@@ -46,6 +57,7 @@ final statusRepositoryProvider = Provider<StatusRepository>((ref) {
     crypto: _StatusCryptoAdapter(ref.watch(e2eeServiceProvider)),
     store: ref.watch(pokouMessageStoreProvider),
     mutations: ref.watch(mutationQueueProvider),
+    myUserId: () => ref.read(authControllerProvider).user?.id,
   );
 });
 
@@ -138,9 +150,32 @@ class StatusPostController extends StateNotifier<bool> {
     required String mimeType,
     required String contentType,
     String? caption,
+    StatusEffects? effects,
+    StatusAudioUpload? audio,
   }) async {
     state = true;
     try {
+      // La musique d'abord : si elle ne part pas, rien n'est publié.
+      StatusAudioClip? clip;
+      if (audio != null) {
+        final sealedAudio = await MediaCipher.encrypt(
+          audio.bytes,
+          mimeType: audio.mimeType,
+          filename: audio.filename,
+        );
+        final uploadedAudio = await _media.upload(
+          bytes: sealedAudio.blob,
+          filename: MediaCipher.uploadFilename,
+          mimeType: MediaCipher.uploadMimeType,
+          messageType: 'DOCUMENT',
+          memoriser: false,
+        );
+        clip = StatusAudioClip(
+          key: sealedAudio.key.withAssetId(uploadedAudio.id),
+          start: audio.start,
+          duration: audio.duration,
+        );
+      }
       final encrypted = await MediaCipher.encrypt(
         bytes,
         mimeType: mimeType,
@@ -158,6 +193,8 @@ class StatusPostController extends StateNotifier<bool> {
         contentType: contentType,
         mediaAssetId: uploaded.id,
         mediaKey: encrypted.key.withAssetId(uploaded.id),
+        audio: clip,
+        effects: effects,
       );
       final extension = filename.contains('.')
           ? filename.split('.').last
@@ -172,6 +209,23 @@ class StatusPostController extends StateNotifier<bool> {
       state = false;
     }
   }
+}
+
+/// L'extrait musical choisi dans le compositeur, avant chiffrement.
+class StatusAudioUpload {
+  const StatusAudioUpload({
+    required this.bytes,
+    required this.filename,
+    required this.mimeType,
+    this.start = Duration.zero,
+    this.duration = StatusAudioClip.maxDuration,
+  });
+
+  final List<int> bytes;
+  final String filename;
+  final String mimeType;
+  final Duration start;
+  final Duration duration;
 }
 
 final statusPostControllerProvider =

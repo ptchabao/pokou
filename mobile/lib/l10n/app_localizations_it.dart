@@ -6898,11 +6898,11 @@ class LIt extends L {
   }
 
   @override
-  String get aboutTagline => 'La super app panafricaine';
+  String get aboutTagline => 'La super app panafricana';
 
   @override
   String get aboutIntro =>
-      'Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s\'adresse à tous les peuples du monde. Elle est faite pour tout le monde.';
+      'Pokou riunisce le tue conversazioni, la tua comunità e i tuoi servizi quotidiani in un’unica app. Puoi chattare, fare collette di gruppo, farti consegnare i medicinali e comprare o vendere vicino a te.\n\nPokou nasce dalle nostre culture africane ed è fatta per tutti i popoli del mondo. È per tutti.';
 
   @override
   String get aboutNamesTitle => 'Il senso dei nostri nomi';
@@ -6920,24 +6920,24 @@ class LIt extends L {
   String get aboutAssime => '«al mercato», in ewe';
 
   @override
-  String get aboutAblavi => '“Abla” désigne en éwé les natives du mardi.';
+  String get aboutAblavi => '«Abla» indica in ewe le nate di martedì.';
 
   @override
-  String get aboutKimia => '“la paix” en lingala';
+  String get aboutKimia => '«la pace» in lingala';
 
   @override
-  String get aboutKomi => 'désigne les natifs du “Samedi” en éwé.';
+  String get aboutKomi => 'indica in ewe i nati di sabato.';
 
   @override
   String get aboutNanaOhene =>
-      'prononcé “Nana Ohini” en Akan (Ghana) signifie “le grand père, le sage”';
+      'pronunciato «Nana Ohini» in akan (Ghana), significa «il nonno, il saggio»';
 
   @override
   String get aboutNanaOhemaa =>
-      'signifie “la Reine mère, grand mère, l\'ancêtre, ou encore Queen mother”';
+      'significa «la regina madre, la nonna, l’antenata»';
 
   @override
-  String get aboutNana => 'est un titre royal qui signifie “votre altesse”.';
+  String get aboutNana => 'è un titolo reale che significa «vostra altezza».';
 
   @override
   String get aboutWetri => '«mese», in ewe';
@@ -6950,26 +6950,26 @@ class LIt extends L {
       'Anche i nostri prossimi servizi porteranno nomi di lingue africane.';
 
   @override
-  String get aboutCommitmentTitle => 'Notre engagement';
+  String get aboutCommitmentTitle => 'Il nostro impegno';
 
   @override
   String get aboutCommitmentBody =>
-      'Pokou est un écosystème de services numériques exploité par P & ASSOCIÉS.\n\nPokou n\'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve aucun fonds. Tes paiements partent directement de ton compte Mobile Money et passent par des prestataires de services de paiement habilités.\n\nHONAM ne vend pas de médicaments. Il facilite l\'envoi de tes ordonnances et l\'organisation de la livraison, sous la responsabilité de ton pharmacien.';
+      'Pokou è un ecosistema di servizi digitali gestito da P & ASSOCIÉS.\n\nPokou non emette moneta elettronica, non gestisce conti di pagamento e non custodisce fondi. I tuoi pagamenti partono direttamente dal tuo conto Mobile Money tramite prestatori di servizi di pagamento autorizzati.\n\nHONAM non vende medicinali. Facilita l’invio delle tue ricette e organizza la consegna, sotto la responsabilità del tuo farmacista.';
 
   @override
-  String get aboutContactTitle => 'Nous contacter';
+  String get aboutContactTitle => 'Contattaci';
 
   @override
-  String get aboutContactSupport => 'Service client';
+  String get aboutContactSupport => 'Assistenza clienti';
 
   @override
-  String get aboutContactGeneral => 'Contact';
+  String get aboutContactGeneral => 'Contatto';
 
   @override
-  String get aboutContactPrivacy => 'Protection des données';
+  String get aboutContactPrivacy => 'Protezione dei dati';
 
   @override
-  String get aboutContactPhone => 'Téléphone et Pokou';
+  String get aboutContactPhone => 'Telefono e Pokou';
 
   @override
   String get aboutLicenses => 'Licenze del software libero';
@@ -14056,7 +14056,8 @@ class LIt extends L {
   String get statusReplyCardMine => 'Ton statut';
 
   @override
-  String get statusReplyUnavailable => 'Questo stato non è più disponibile';
+  String get statusReplyUnavailable =>
+      'Questo stato è scaduto o è stato eliminato.';
 
   @override
   String statusReplyNotice(String name) {
@@ -16117,13 +16118,67 @@ class LIt extends L {
   String get pokoumojiVariantsHint => 'Pressione lunga: altre varianti';
 
   @override
-  String get statusOverlayTextHint => 'Écrire sur le média…';
+  String get statusAudioMute => 'Disattiva audio';
 
   @override
-  String get statusColorFilter => 'Couleur';
+  String get statusAudioUnmute => 'Riattiva audio';
 
   @override
-  String get statusOriginalColor => 'Original';
+  String get statusFilters => 'Filtri';
+
+  @override
+  String get statusFilterNone => 'Nessuno';
+
+  @override
+  String get statusFilterWarm => 'Caldo';
+
+  @override
+  String get statusFilterCool => 'Freddo';
+
+  @override
+  String get statusFilterMono => 'Bianco e nero';
+
+  @override
+  String get statusFilterSepia => 'Seppia';
+
+  @override
+  String get statusGif => 'GIF';
+
+  @override
+  String get statusGifTooLarge =>
+      'Questa GIF è troppo pesante per uno stato (massimo 15 MB).';
+
+  @override
+  String get statusMusic => 'Musica';
+
+  @override
+  String get statusMusicRemove => 'Rimuovi la musica';
+
+  @override
+  String statusMusicStart(String time) {
+    return 'Inizio dell’estratto: $time';
+  }
+
+  @override
+  String get statusMusicClipNote =>
+      'Durante lo stato vengono riprodotti al massimo 30 secondi.';
+
+  @override
+  String get statusMusicTooLarge =>
+      'Questo file audio è troppo pesante (massimo 15 MB).';
+
+  @override
+  String get statusMusicUnreadable =>
+      'Questo file audio non può essere riprodotto.';
+
+  @override
+  String get statusOverlayTextHint => 'Scrivi sul contenuto…';
+
+  @override
+  String get statusColorFilter => 'Colore';
+
+  @override
+  String get statusOriginalColor => 'Originale';
 
   @override
   String get babaSemanticLabel => 'BABA, l\'IA di Pokou';

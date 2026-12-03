@@ -26351,6 +26351,102 @@ abstract class L {
   /// **'Appui long : autres variantes'**
   String get pokoumojiVariantsHint;
 
+  /// No description provided for @statusAudioMute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couper le son'**
+  String get statusAudioMute;
+
+  /// No description provided for @statusAudioUnmute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettre le son'**
+  String get statusAudioUnmute;
+
+  /// No description provided for @statusFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get statusFilters;
+
+  /// No description provided for @statusFilterNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get statusFilterNone;
+
+  /// No description provided for @statusFilterWarm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaud'**
+  String get statusFilterWarm;
+
+  /// No description provided for @statusFilterCool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Froid'**
+  String get statusFilterCool;
+
+  /// No description provided for @statusFilterMono.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noir et blanc'**
+  String get statusFilterMono;
+
+  /// No description provided for @statusFilterSepia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sépia'**
+  String get statusFilterSepia;
+
+  /// No description provided for @statusGif.
+  ///
+  /// In fr, this message translates to:
+  /// **'GIF'**
+  String get statusGif;
+
+  /// No description provided for @statusGifTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce GIF est trop lourd pour un statut (15 Mo au plus).'**
+  String get statusGifTooLarge;
+
+  /// No description provided for @statusMusic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Musique'**
+  String get statusMusic;
+
+  /// No description provided for @statusMusicRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la musique'**
+  String get statusMusicRemove;
+
+  /// No description provided for @statusMusicStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début de l’extrait : {time}'**
+  String statusMusicStart(String time);
+
+  /// No description provided for @statusMusicClipNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 secondes au plus sont lues pendant le statut.'**
+  String get statusMusicClipNote;
+
+  /// No description provided for @statusMusicTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier audio est trop lourd (15 Mo au plus).'**
+  String get statusMusicTooLarge;
+
+  /// No description provided for @statusMusicUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier audio ne peut pas être lu.'**
+  String get statusMusicUnreadable;
+
   /// No description provided for @statusOverlayTextHint.
   ///
   /// In fr, this message translates to:

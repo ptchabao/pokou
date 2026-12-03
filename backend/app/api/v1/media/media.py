@@ -237,7 +237,10 @@ def _can_access(db: Session, asset: MediaAsset, user_id: int) -> bool:
     # Statut (photo/vidéo) — exactement la même règle de visibilité que le
     # fil. Sans ce verrou ici, il suffirait d'appeler GET /media/{id} pour
     # voir la photo d'un statut qu'on n'a pas le droit de voir.
-    linked_status = db.query(Status).filter(Status.media_asset_id == asset.id).first()
+    # L'extrait musical d'un statut photo suit la même règle que la photo.
+    linked_status = db.query(Status).filter(
+        (Status.media_asset_id == asset.id) | (Status.audio_asset_id == asset.id)
+    ).first()
     if linked_status is not None and status_privacy_service.can_view_statuses_of(
         db, linked_status.user_id, user_id
     ) and db.query(StatusRecipient.id).filter(

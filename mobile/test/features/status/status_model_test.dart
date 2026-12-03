@@ -29,7 +29,12 @@ void main() {
         'user_id': 1,
         'content_type': 'IMAGE',
         'text_content': 'légende',
-        'media': {'id': 7, 'mime_type': 'image/jpeg', 'size_bytes': 1024, 'original_filename': 'photo.jpg'},
+        'media': {
+          'id': 7,
+          'mime_type': 'image/jpeg',
+          'size_bytes': 1024,
+          'original_filename': 'photo.jpg',
+        },
         'created_at': '2026-08-12T10:00:00',
         'expires_at': '2026-08-13T10:00:00',
         'viewed_by_me': true,
@@ -68,7 +73,10 @@ void main() {
     test('allViewed is true only when every status has been viewed', () {
       expect(itemWith([true, true]).allViewed, isTrue);
       expect(itemWith([true, false]).allViewed, isFalse);
-      expect(itemWith([]).allViewed, isTrue); // vacuous truth, matches List.every semantics
+      expect(
+        itemWith([]).allViewed,
+        isTrue,
+      ); // vacuous truth, matches List.every semantics
     });
 
     test('fromJson parses a list of statuses for one author', () {

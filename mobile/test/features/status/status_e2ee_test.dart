@@ -1,4 +1,6 @@
+import 'package:cryptography/cryptography.dart' show SimpleKeyPair;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokou/core/crypto/e2ee_primitives.dart';
 import 'package:pokou/core/api/api_client.dart';
 import 'package:pokou/core/crypto/e2ee_outcome.dart';
 import 'package:pokou/core/crypto/media_cipher.dart';
@@ -38,6 +40,7 @@ class _Api extends ApiClient {
   Future<dynamic> get(String path, {bool authenticated = true}) async {
     if (path == '/status/audience') {
       return {
+        'author_id': 1,
         'recipient_ids': [2],
       };
     }
@@ -99,6 +102,15 @@ class _E2EE implements StatusCrypto {
 
   @override
   Future<Set<String>> capabilitiesOf(int peerUserId) async => {'media-v1'};
+
+  SimpleKeyPair? _identity;
+
+  @override
+  Future<SimpleKeyPair> identityKeyPair() async =>
+      _identity ??= await E2EEPrimitives.generateExchangeKeyPair();
+
+  @override
+  Future<String?> publishedIdentityKey(int userId) async => null;
 }
 
 StatusRepository _repository({
@@ -193,14 +205,18 @@ void main() {
     await repository.createText('secret');
     final body = api.posts.single;
     expect(body.containsKey('text_content'), isFalse);
-    expect(body['recipients'], [
-      {
-        'user_id': 2,
-        'encryption': 'v1',
-        'ciphertext': 'ciphertext',
-        'envelope': {'sid': 'session'},
-      },
-    ]);
+    expect(body.toString(), isNot(contains('secret')));
+    final recipients = (body['recipients'] as List).cast<Map>();
+    // L'auteur garde SA clé de statut (sk1) ; le contact dont l'application
+    // ne connaît pas sk1 reçoit l'ancien format.
+    expect(recipients.first['user_id'], 1);
+    expect(recipients.first['encryption'], 'sk1');
+    expect(recipients.last, {
+      'user_id': 2,
+      'encryption': 'v1',
+      'ciphertext': 'ciphertext',
+      'envelope': {'sid': 'session'},
+    });
   });
 
   test(
@@ -277,7 +293,7 @@ void main() {
       expect(body.toString(), isNot(contains('private caption')));
       expect(body.toString(), isNot(contains('private.jpg')));
       expect(body.containsKey('text_content'), isFalse);
-      expect(body['recipients'].single['ciphertext'], 'media-key-ciphertext');
+      expect(body['recipients'].last['ciphertext'], 'media-key-ciphertext');
       expect(e2ee.sealCount, 1);
     },
   );
