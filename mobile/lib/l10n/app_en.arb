@@ -4732,5 +4732,6 @@
   "comOnRequest": "on request",
   "comInviteNumberNote": "Your number is only shown to admins and members of the groups you join.",
   "comAnnouncementsAdminsOnly": "Only admins send announcements.",
-  "comAnnouncementsLongPress": "Long-press an announcement to react or reply privately to its author."
+  "comAnnouncementsLongPress": "Long-press an announcement to react or reply privately to its author.",
+  "forwardContactNotToGroup": "A contact card can't be forwarded to a group: every member would see the number."
 }

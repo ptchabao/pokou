@@ -15,7 +15,7 @@ from app.core.database import get_db
 from app.models import Contact, MarketplaceBoost, MediaAsset, Status, StatusContentType, StatusRecipient, StatusView, User
 from app.api.v1.messaging.ws import manager
 from app.services.privacy import status_privacy_service
-from app.utils.identity import est_certifie, forme_du_badge, nom_affiche
+from app.utils.identity import est_certifie, forme_du_badge, nom_affiche, nom_sans_numero
 from app.core.security import get_current_user
 
 logger = logging.getLogger(__name__)
@@ -307,7 +307,8 @@ async def _announce_status(db: Session, current_user: dict, status_row: Status, 
         event = {
             "type": "status:new",
             "user_id": status_row.user_id,
-            "display_name": (author.full_name or author.phone or "Utilisateur") if author else None,
+            # Diffusé à tous les spectateurs du statut : jamais le numéro.
+            "display_name": nom_sans_numero(author) if author else None,
             "status_id": status_row.id,
         }
         for viewer_id in viewers:

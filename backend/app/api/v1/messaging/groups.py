@@ -15,10 +15,10 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import or_
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, object_session, selectinload
 
 from app.core.database import get_db
-from app.models import Contact, Group, GroupInvitation, GroupJoinRequest, GroupMember, GroupMessage, GroupMessageMention, GroupMessagePin, GroupMessageReaction, GroupMessageView, GroupPollVote, GroupSenderKeyDistribution, MediaAsset, MessageType, Poll, PollOption, PollVoteWindow, User
+from app.models import Contact, Group, GroupInvitation, GroupJoinRequest, GroupMember, GroupMessage, GroupMessageMention, GroupMessagePin, GroupMessageReaction, GroupMessageView, GroupPollVote, GroupSenderKeyDistribution, MediaAsset, MessageType, Poll, PollOption, PollVoteWindow, PrivacyAudience, User
 from app.utils.editing import MESSAGE_EDIT_WINDOW_MINUTES
 from app.utils.identity import est_certifie, forme_du_badge, nom_certifie, nom_sans_numero
 from app.services.kory import activity as kory_activity
@@ -163,18 +163,58 @@ def _display_name(user: Optional[User]) -> str:
     return nom_sans_numero(user)
 
 
-def _serialize_member(member: GroupMember) -> dict:
+def _photo_publique(user: Optional[User]) -> bool:
+    """La photo de cette personne est-elle montrée à TOUT le monde ?
+
+    Sert aux événements diffusés : un même objet part à N membres, il ne
+    peut pas appliquer la règle « mes contacts » de chacun. On n'y met donc
+    la photo que si la règle l'autorise pour n'importe qui — le détail du
+    groupe, lu par chaque membre, applique la règle exacte."""
+    if user is None:
+        return False
+    if getattr(user, "is_bot", False):
+        return True
+    return privacy_service.regle(user, privacy_service.Aspect.PHOTO_DE_PROFIL) == PrivacyAudience.EVERYONE
+
+
+def _photos_visibles(db: Session, user_ids, viewer_id: Optional[int]) -> Optional[set]:
+    """Ceux dont la photo est visible par ce lecteur (réglage « Photo de
+    profil »), en deux requêtes quelle que soit la taille du groupe. `None`
+    sans lecteur connu : on retombe alors sur `_photo_publique`."""
+    if viewer_id is None:
+        return None
+    return privacy_service.filtrer_visibles(
+        db, set(user_ids), viewer_id, privacy_service.Aspect.PHOTO_DE_PROFIL
+    )
+
+
+def _avatar_de(user: Optional[User], visibles: Optional[set]) -> Optional[dict]:
+    """La photo d'un membre, ou `None` si son réglage la cache à ce lecteur.
+    Le serveur ne l'envoie pas : un champ masqué côté application finit tôt
+    ou tard dans un cache."""
+    if user is None or user.avatar_media is None:
+        return None
+    visible = user.id in visibles if visibles is not None else _photo_publique(user)
+    return _serialize_media(user.avatar_media) if visible else None
+
+
+def _serialize_member(member: GroupMember, visibles: Optional[set] = None) -> dict:
     return {
         "user_id": member.user_id,
         "role": member.role,
         # Nom résolu côté serveur : sans ça le client devrait faire un appel
         # par membre pour afficher l'auteur de chaque bulle (problème N+1).
         "display_name": _display_name(member.user),
+        # La photo, selon le réglage « Photo de profil » du membre : la liste
+        # des membres et les bulles reçues l'affichent.
+        "avatar": _avatar_de(member.user, visibles),
         "joined_at": member.joined_at.isoformat(),
     }
 
 
-def _serialize_group(group: Group, *, with_members: bool = False) -> dict:
+def _serialize_group(
+    group: Group, *, with_members: bool = False, visibles: Optional[set] = None
+) -> dict:
     payload: Dict[str, Any] = {
         "id": group.id,
         "name": group.name,
@@ -211,7 +251,7 @@ def _serialize_group(group: Group, *, with_members: bool = False) -> dict:
         "crypto_epoch": group.crypto_epoch,
     }
     if with_members:
-        payload["members"] = [_serialize_member(member) for member in group.members]
+        payload["members"] = [_serialize_member(member, visibles) for member in group.members]
     return payload
 
 
@@ -219,7 +259,13 @@ def _serialize_group_for(group: Group, viewer_id: int, *, with_members: bool = F
     """Ce que le groupe est POUR CELUI QUI REGARDE : son rôle et le lien
     d'invitation. Le lien n'est renvoyé qu'aux administrateurs — un membre
     simple ne doit pas pouvoir diffuser d'invitation."""
-    payload = _serialize_group(group, with_members=with_members)
+    visibles = None
+    db = object_session(group)
+    if with_members and db is not None:
+        # Le détail est lu par UN membre : on peut lui appliquer la règle
+        # exacte de chacun (« mes contacts » compris).
+        visibles = _photos_visibles(db, [m.user_id for m in group.members], viewer_id)
+    payload = _serialize_group(group, with_members=with_members, visibles=visibles)
     role = next((m.role for m in group.members if m.user_id == viewer_id), None)
     payload["my_role"] = role
     payload["can_manage"] = role in _MANAGER_ROLES
@@ -319,12 +365,20 @@ def _serialize_poll(poll: Poll, viewer_id: Optional[int]) -> dict:
     }
 
 
-def _serialize_message(message: GroupMessage, viewer_id: Optional[int] = None) -> dict:
+def _serialize_message(
+    message: GroupMessage,
+    viewer_id: Optional[int] = None,
+    photos_visibles: Optional[set] = None,
+) -> dict:
     return {
         "id": message.id,
         "group_id": message.group_id,
         "sender_id": message.sender_id,
         "sender_name": _display_name(message.sender),
+        # La photo de l'auteur, à côté des bulles reçues. `photos_visibles`
+        # applique son réglage au lecteur ; sans lui (événement diffusé à
+        # tous), seulement si elle est publique — voir _avatar_de.
+        "sender_avatar": _avatar_de(message.sender, photos_visibles),
         # Le même message part à tous les membres : le nom du CARNET de
         # chacun se résout chez lui. Seul le nom d'un compte certifié, qui
         # l'emporte sur tous les carnets, vient d'ici (utils/identity.py).
@@ -1485,8 +1539,11 @@ async def list_group_messages(
     has_more = len(messages) > limit
     messages = messages[:limit]
     messages.reverse()  # rendu chronologique côté client
+    # Une seule question de confidentialité pour toute la page, pas une par
+    # bulle : la photo de chaque auteur selon SON réglage, vu par ce lecteur.
+    photos = _photos_visibles(db, {m.sender_id for m in messages}, user_id)
     return {
-        "items": [_serialize_message(message, user_id) for message in messages],
+        "items": [_serialize_message(message, user_id, photos) for message in messages],
         "total": len(messages),
         "has_more": has_more,
         # Épingles en cours, avec la page la plus récente seulement.

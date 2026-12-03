@@ -17298,4 +17298,8 @@ class LRu extends L {
   @override
   String get comAnnouncementsLongPress =>
       'Нажми и удерживай объявление, чтобы отреагировать или ответить автору лично.';
+
+  @override
+  String get forwardContactNotToGroup =>
+      'Карточку контакта нельзя переслать в группу: номер увидят все участники.';
 }

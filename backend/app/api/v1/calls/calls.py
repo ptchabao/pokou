@@ -23,7 +23,7 @@ from app.services.calls import call_housekeeping, call_thread_service, livekit_s
 from app.services.messaging import notification_policy
 from app.services.notifications.push_service import send_push
 from app.services.privacy import privacy_service
-from app.utils.identity import est_certifie, forme_du_badge, nom_affiche, nom_certifie
+from app.utils.identity import est_certifie, forme_du_badge, nom_certifie, nom_pour
 from app.core.security import get_current_user
 
 router = APIRouter(prefix="/calls", tags=["Pokou calls"])
@@ -198,8 +198,11 @@ async def _ring(
         invitee_contact = db.query(Contact).filter(
             Contact.owner_user_id == invitee_id, Contact.contact_user_id == caller.id
         ).first()
-        caller_name = nom_affiche(
-            caller, invitee_contact.display_name if invitee_contact else None, repli="Pokou"
+        # Jamais le numéro en clair d'un membre de groupe qui ne le montre pas
+        # à cet invité (réglage « Mon numéro de téléphone ») : voir
+        # utils/identity.py::nom_pour.
+        caller_name = nom_pour(
+            db, caller, invitee_id, invitee_contact.display_name if invitee_contact else None
         )
         # La photo, seulement si l'appelant la montre à CET invité (réglage
         # « Photo de profil ») — même règle que le profil.
@@ -598,7 +601,7 @@ async def list_ongoing_group_calls(
             ).first()
             people.append({
                 "user_id": person.id,
-                "name": nom_affiche(person, contact.display_name if contact else None, repli="Pokou"),
+                "name": nom_pour(db, person, user_id, contact.display_name if contact else None),
                 # La photo, seulement si la personne la montre à celui qui
                 # regarde — même règle que le profil.
                 "avatar": (
@@ -1095,6 +1098,10 @@ def _serialize_call_log(db: Session, call: CallLog, viewer_id: int) -> dict:
         ).all()
     } if other_user_ids else {}
 
+    photos_visibles = privacy_service.filtrer_visibles(
+        db, other_user_ids, viewer_id, privacy_service.Aspect.PHOTO_DE_PROFIL
+    ) if other_user_ids else set()
+
     status = call.status
     if direction == "incoming":
         mine = next((p for p in call.participants if p.user_id == viewer_id), None)
@@ -1124,8 +1131,10 @@ def _serialize_call_log(db: Session, call: CallLog, viewer_id: int) -> dict:
         "others": [
             {
                 "id": u.id,
-                "display_name": nom_affiche(u, petnames.get(u.id)),
-                "avatar": _serialize_avatar(u.avatar_media),
+                "display_name": nom_pour(db, u, viewer_id, petnames.get(u.id)),
+                # La photo, seulement si la personne la montre à ce spectateur
+                # (réglage « Photo de profil ») — le journal la servait à tous.
+                "avatar": _serialize_avatar(u.avatar_media) if u.id in photos_visibles else None,
                 "is_verified": est_certifie(u),
                 "badge": forme_du_badge(u),
             }

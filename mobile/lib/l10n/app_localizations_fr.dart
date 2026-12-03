@@ -17291,4 +17291,8 @@ class LFr extends L {
   @override
   String get comAnnouncementsLongPress =>
       'Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur.';
+
+  @override
+  String get forwardContactNotToGroup =>
+      'Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres.';
 }

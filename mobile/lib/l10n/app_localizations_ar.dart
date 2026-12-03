@@ -17142,4 +17142,8 @@ class LAr extends L {
   @override
   String get comAnnouncementsLongPress =>
       'اضغط مطولًا على إعلان للتفاعل أو الرد على كاتبه بشكل خاص.';
+
+  @override
+  String get forwardContactNotToGroup =>
+      'لا يمكن إعادة توجيه بطاقة جهة اتصال إلى مجموعة: سيرى جميع الأعضاء الرقم.';
 }

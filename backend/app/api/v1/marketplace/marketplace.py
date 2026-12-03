@@ -25,7 +25,7 @@ from app.models import AbuseReport, Contact, DirectMessage, MarketplaceFavorite,
 from app.api.v1.messaging.messages import _deliver as deliver_direct_message
 from app.api.v1.messaging.messages import _serialize as serialize_direct_message
 from app.core.security import get_current_user
-from app.utils.identity import est_vendeur_verifie
+from app.utils.identity import est_vendeur_verifie, nom_sans_numero
 from app.services.marketplace import marketplace_config_service
 from app.services.marketplace.marketplace_monetization_service import (
     BOOST_FORBIDDEN_CATEGORIES,
@@ -842,7 +842,8 @@ async def ad_feed(placement: str = Query("MARKET", pattern="^(MARKET|STATUS)$"),
 def _advertiser_name(user: Optional[User]) -> str:
     if user is None:
         return "Annonceur"
-    return user.full_name or user.phone or "Annonceur"
+    # Public : jamais le numéro de l'annonceur (identity.nom_sans_numero).
+    return nom_sans_numero(user, repli="Annonceur")
 
 
 @router.post("/ads/{ad_id}/contact")
@@ -1009,7 +1010,7 @@ async def get_seller_profile(
         "member_since": seller.created_at.isoformat() if getattr(seller, "created_at", None) else None,
         "area": latest[0] if latest else None,
         "seller_id": seller.id,
-        "seller_name": seller.full_name or seller.phone or "Vendeur",
+        "seller_name": nom_sans_numero(seller, repli="Vendeur"),
         "is_certified": est_vendeur_verifie(seller),
         "is_pro": seller.id in _pro_seller_ids(db, [seller.id]),
         "certified_at": seller.certified_seller_at.isoformat() if seller.certified_seller_at else None,

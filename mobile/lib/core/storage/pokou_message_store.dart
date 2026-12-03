@@ -482,6 +482,38 @@ class PokouMessageStore {
     return cleared;
   }
 
+  /// Le compte propriétaire de cette base (`<instance>:<compte>`, voir
+  /// [claimFor]) — `null` si inconnu.
+  Future<int?> _ownerUserId(DatabaseExecutor db) async {
+    final rows = await db.query(
+      'sync_state',
+      columns: ['cursor'],
+      where: 'scope = ?',
+      whereArgs: [_ownerScope],
+      limit: 1,
+    );
+    final owner = rows.isEmpty ? null : rows.single['cursor'] as String?;
+    if (owner == null) return null;
+    return int.tryParse(owner.split(':').last);
+  }
+
+  /// Les réactions d'un événement `group:message:reaction`, avec `mine`
+  /// recalculé pour [me] : l'événement est UN objet envoyé à tous les
+  /// membres, il ne peut pas le porter (voir groups.py::_serialize_reactions).
+  static List<Map<String, dynamic>> groupReactionsFor(
+    List<dynamic> reactions,
+    int? me,
+  ) => [
+    for (final raw in reactions)
+      if (raw is Map)
+        {
+          ...Map<String, dynamic>.from(raw),
+          'mine':
+              me != null &&
+              ((raw['user_ids'] as List<dynamic>?) ?? const []).contains(me),
+        },
+  ];
+
   Future<String?> syncCursor(String scope) async {
     final db = await _database;
     final rows = await db.query(
@@ -673,6 +705,31 @@ class PokouMessageStore {
             'failed': _pendingFalse,
             'payload': jsonEncode(keptGroup.toJson()),
           }, conflictAlgorithm: ConflictAlgorithm.replace);
+        case 'group:message:reaction':
+          // Réaction de groupe reçue (en direct ou rattrapée après une
+          // coupure) : écrite dans le message en cache, sans quoi elle
+          // n'apparaissait qu'au rechargement de la conversation. Un message
+          // absent du cache n'a rien à mettre à jour : l'événement est soldé.
+          final messageId = event.payload['message_id']?.toString();
+          final reactions = event.payload['reactions'];
+          if (messageId == null || reactions is! List) return false;
+          final rows = await txn.query(
+            'group_messages',
+            where: 'id = ?',
+            whereArgs: [messageId],
+            limit: 1,
+          );
+          if (rows.isNotEmpty) {
+            final me = await _ownerUserId(txn);
+            final payload = _payloadOf(rows.single);
+            payload['reactions'] = groupReactionsFor(reactions, me);
+            await txn.update(
+              'group_messages',
+              {'payload': jsonEncode(payload)},
+              where: 'id = ?',
+              whereArgs: [messageId],
+            );
+          }
         default:
           return false;
       }

@@ -142,6 +142,8 @@ dependencies:
   flutter_svg: ^2.3.2
   unorm_dart: ^0.3.3
   screen_protector: ^1.5.3
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
 
 dev_dependencies:
   integration_test:

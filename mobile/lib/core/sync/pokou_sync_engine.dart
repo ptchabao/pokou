@@ -64,6 +64,9 @@ class PokouSyncEngine extends StateNotifier<PokouSyncState> {
     // pendant qu'il était hors ligne.
     'message:reaction',
     'message:viewed',
+    // Même chose en groupe : la réaction posée pendant la coupure n'arrivait
+    // qu'au rechargement de la conversation.
+    'group:message:reaction',
   ];
 
   void _onConnectionChanged(bool connected) {
@@ -205,7 +208,7 @@ class PokouSyncEngine extends StateNotifier<PokouSyncState> {
                   directMessage: DirectMessage.fromJson(raw),
                 ) ||
                 madeProgress;
-          case 'message:deleted':
+          case 'message:deleted' || 'group:message:reaction':
             madeProgress =
                 await _store.applySyncEvent(event: event) || madeProgress;
           case 'group:message:new':

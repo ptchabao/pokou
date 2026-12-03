@@ -4676,5 +4676,6 @@
   "comOnRequest": "bajo solicitud",
   "comInviteNumberNote": "Tu número solo se muestra a los administradores y a los miembros de los grupos a los que te unas.",
   "comAnnouncementsAdminsOnly": "Solo los administradores envían anuncios.",
-  "comAnnouncementsLongPress": "Mantén pulsado un anuncio para reaccionar o responder en privado a su autor."
+  "comAnnouncementsLongPress": "Mantén pulsado un anuncio para reaccionar o responder en privado a su autor.",
+  "forwardContactNotToGroup": "Una ficha de contacto no se reenvía a un grupo: todos los miembros verían el número."
 }

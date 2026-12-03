@@ -14,7 +14,7 @@ from app.models import Contact, MarketplaceProduct, DirectConversationClear, Dir
 from app.services.media import sticker_service
 from app.services.auth.otp_service import OTPInvalidError, normalize_phone
 from app.utils.editing import MESSAGE_EDIT_WINDOW, MESSAGE_EDIT_WINDOW_MINUTES
-from app.utils.identity import nom_affiche
+from app.utils.identity import nom_pour
 from app.core.security import get_current_user
 from app.api.v1.modules import streak_lock
 from app.api.v1.messaging.ws import manager
@@ -574,8 +574,11 @@ async def _deliver(
     ).first()
     # Même règle que partout (utils/identity.py::nom_affiche) : un compte
     # certifié garde son nom, sinon le carnet du destinataire l'emporte.
-    sender_name = nom_affiche(
-        sender, recipient_contact.display_name if recipient_contact else None, repli="Pokou"
+    # Le numéro, seulement si l'expéditeur le montre au destinataire
+    # (identity.nom_pour) : un inconnu qui écrit ne livre pas son numéro.
+    sender_name = nom_pour(
+        db, sender, message.recipient_id,
+        recipient_contact.display_name if recipient_contact else None,
     )
     # La décision AVANT l'envoi : une conversation en sourdine ne doit pas
     # faire sonner le téléphone, et c'est ici qu'on le sait (voir
@@ -1360,8 +1363,8 @@ def _push_reaction(db: Session, message: DirectMessage, *, reactor_id: int, emoj
     author_contact = db.query(Contact).filter(
         Contact.owner_user_id == author_id, Contact.contact_user_id == reactor_id
     ).first()
-    reactor_name = nom_affiche(
-        reactor, author_contact.display_name if author_contact else None, repli="Pokou"
+    reactor_name = nom_pour(
+        db, reactor, author_id, author_contact.display_name if author_contact else None
     )
     send_push(
         db,

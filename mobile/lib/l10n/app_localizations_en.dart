@@ -17189,4 +17189,8 @@ class LEn extends L {
   @override
   String get comAnnouncementsLongPress =>
       'Long-press an announcement to react or reply privately to its author.';
+
+  @override
+  String get forwardContactNotToGroup =>
+      'A contact card can\'t be forwarded to a group: every member would see the number.';
 }

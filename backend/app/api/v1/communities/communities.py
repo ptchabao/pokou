@@ -36,6 +36,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from app.utils.identity import nom_sans_numero
 from app.core.database import get_db
 from app.models import (
     Community,

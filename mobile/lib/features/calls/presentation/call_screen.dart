@@ -19,6 +19,7 @@ import '../../contacts/presentation/contacts_controller.dart';
 import '../../messaging/presentation/conversation_screen.dart';
 import '../data/call_repository.dart';
 import 'call_controller.dart';
+import 'call_reaction_picker.dart';
 import 'call_session.dart';
 import 'ringtone_player.dart';
 import '../../../core/widgets/verified_badge.dart';
@@ -123,7 +124,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
 
   /// Fait avancer la durée affichée en tête, une fois par seconde.
   Timer? _clock;
-  String? _visibleReaction;
+  CallReaction? _visibleReaction;
   bool _closing = false;
 
   @override
@@ -202,9 +203,17 @@ class _CallScreenState extends ConsumerState<CallScreen> {
   Future<void> _toggleSpeaker() => _s.toggleSpeaker();
   Future<void> _flipCamera() => _s.flipCamera();
 
+  /// Ouvre le sélecteur ; le choix part aux autres participants et
+  /// s'affiche ici aussi (la session le renvoie sur son propre flux).
+  Future<void> _pickReaction() async {
+    final picked = await showCallReactionPicker(context);
+    if (picked == null || !mounted) return;
+    await _s.sendReaction(picked.emoji, pokoumojiId: picked.pokoumojiId);
+  }
+
   void _showReaction(CallReaction reaction) {
     if (!mounted) return;
-    setState(() => _visibleReaction = reaction.emoji);
+    setState(() => _visibleReaction = reaction);
     _reactionTimer?.cancel();
     _reactionTimer = Timer(const Duration(seconds: 2), () {
       if (mounted) setState(() => _visibleReaction = null);
@@ -758,7 +767,10 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    // Cinq commandes avec « Réagir » : chacune cède de la
+                    // largeur plutôt que de déborder sur un petit écran.
                     children: [
+                      for (final control in <Widget>[
                       if (videoOn && !isGroup) ...[
                         _CallRoundControl(
                           icon: Icons.flip_camera_ios_outlined,
@@ -794,12 +806,22 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                           active: videoOn,
                           onTap: _toggleCamera,
                         ),
+                      // Réagir : une rangée d'émojis, et les Pokoumoji
+                      // quand le pack est là. L'émoji s'affiche en grand
+                      // chez tous les participants (canal de données).
+                      _CallRoundControl(
+                        icon: Icons.add_reaction_outlined,
+                        label: l.viewerReact,
+                        onTap: _pickReaction,
+                      ),
                       _CallRoundControl(
                         icon: Icons.call_end,
                         label: isGroup ? l.callQuit : l.callHangUpShort,
                         danger: true,
                         onTap: _confirmHangUp,
                       ),
+                      ])
+                        Flexible(child: control),
                     ],
                   ),
                 ),
@@ -813,9 +835,9 @@ class _CallScreenState extends ConsumerState<CallScreen> {
               right: 0,
               child: IgnorePointer(
                 child: Center(
-                  child: Text(
-                    _visibleReaction!,
-                    style: const TextStyle(fontSize: 72),
+                  child: CallReactionGlyph(
+                    reaction: _visibleReaction!,
+                    size: 72,
                   ),
                 ),
               ),

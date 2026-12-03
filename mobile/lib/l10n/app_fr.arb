@@ -10703,5 +10703,6 @@
   "comOnRequest": "sur demande",
   "comInviteNumberNote": "Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras.",
   "comAnnouncementsAdminsOnly": "Seuls les administrateurs envoient des annonces.",
-  "comAnnouncementsLongPress": "Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur."
+  "comAnnouncementsLongPress": "Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur.",
+  "forwardContactNotToGroup": "Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres."
 }

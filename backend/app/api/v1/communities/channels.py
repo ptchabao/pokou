@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
+from app.utils.identity import nom_sans_numero
 from app.core.rbac import require_admin_role
 from app.core.database import get_db
 from app.api.v1.messaging.ws import manager
@@ -171,7 +172,8 @@ def _serialize_post(post: ChannelPost, viewer_id: int) -> dict:
         "id": post.id,
         "channel_id": post.channel_id,
         "author_id": post.author_id,
-        "author_name": (post.author.full_name or post.author.phone or "Chaîne") if post.author else "Chaîne",
+        # Lu par tous les abonnés : jamais le numéro de l'auteur.
+        "author_name": nom_sans_numero(post.author, repli="Chaîne"),
         "text_content": post.text_content,
         "media": {
             "id": media.id,

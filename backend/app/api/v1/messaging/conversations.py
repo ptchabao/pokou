@@ -24,7 +24,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.core import report_crypto
 from app.core.database import get_db
 from app.models import Community, Contact, DirectConversationClear, DirectMessage, Group, GroupMember, GroupMessage, MediaAsset, MessageStatus, User
-from app.utils.identity import est_certifie, forme_du_badge, nom_affiche
+from app.utils.identity import MEMBRE_NEUTRE, est_certifie, forme_du_badge, nom_affiche, nom_pour
 from app.core.security import get_current_user
 
 router = APIRouter(prefix="/conversations", tags=["Pokou conversations"])
@@ -481,7 +481,7 @@ async def list_blocked(
             "display_name": (
                 masked_phone(contact.phone)
                 if contact.added_by_block
-                else nom_affiche(contact.contact_user, contact.display_name)
+                else nom_affiche(contact.contact_user, contact.display_name, numero_visible=True)
             ),
             "is_unknown_contact": bool(contact.added_by_block),
             "avatar": _serialize_media(
@@ -770,9 +770,9 @@ def _sender_names(db: Session, sender_ids: set) -> Dict[int, str]:
     if not sender_ids:
         return {}
     rows = db.query(User.id, User.full_name, User.phone).filter(User.id.in_(sender_ids)).all()
-    # Ces noms servent aussi aux aperçus de GROUPE : jamais le numéro en
-    # clair (voir identity.nom_sans_numero).
-    return {row[0]: (row[1] or masked_phone(row[2]) or f"#{row[0]}") for row in rows}
+    # Ces noms servent aussi aux aperçus de GROUPE : jamais le numéro, ni en
+    # clair ni masqué (voir identity.nom_sans_numero).
+    return {row[0]: ((row[1] or "").strip() or MEMBRE_NEUTRE) for row in rows}
 
 
 def _last_message_payload(row: Any, user_id: int, sender_name: Optional[str]) -> dict:
@@ -936,7 +936,7 @@ async def list_conversations(
         sender_name = (
             names.get(last.sender_id)
             if last.sender_id == user_id
-            else nom_affiche(contact.contact_user, contact.display_name)
+            else nom_affiche(contact.contact_user, contact.display_name, numero_visible=True)
         )
         payload = {
             "kind": "contact",
@@ -950,7 +950,7 @@ async def list_conversations(
             "is_unknown_contact": False,
             # Le carnet l'emporte, SAUF pour un compte certifié qui a un nom
             # (voir utils/identity.py::nom_affiche).
-            "name": nom_affiche(contact.contact_user, contact.display_name),
+            "name": nom_affiche(contact.contact_user, contact.display_name, numero_visible=True),
             "avatar": _serialize_media(
                 contact.contact_user.avatar_media if contact.contact_user else None
             ),
@@ -975,8 +975,9 @@ async def list_conversations(
         if last is None:
             continue
         # Pas de petname possible (pas de Contact) : nom de profil, puis le
-        # numéro — jamais une ligne vide dans la liste.
-        display_name = stranger.full_name or stranger.phone or "Utilisateur Pokou"
+        # numéro SI la personne le montre (identity.nom_pour), puis un
+        # libellé neutre — jamais une ligne vide dans la liste.
+        display_name = nom_pour(db, stranger, user_id, repli="Utilisateur Pokou")
         payload = {
             "kind": "contact",
             "is_verified": est_certifie(stranger),

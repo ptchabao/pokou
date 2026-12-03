@@ -28180,6 +28180,12 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur.'**
   String get comAnnouncementsLongPress;
+
+  /// No description provided for @forwardContactNotToGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres.'**
+  String get forwardContactNotToGroup;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -17261,4 +17261,8 @@ class LEs extends L {
   @override
   String get comAnnouncementsLongPress =>
       'Mantén pulsado un anuncio para reaccionar o responder en privado a su autor.';
+
+  @override
+  String get forwardContactNotToGroup =>
+      'Una ficha de contacto no se reenvía a un grupo: todos los miembros verían el número.';
 }

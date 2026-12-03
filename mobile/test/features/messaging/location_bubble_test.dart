@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokou/core/api/api_client.dart';
@@ -23,6 +24,22 @@ Widget _wrap(Widget child) => ProviderScope(
 );
 
 void main() {
+  // Pas de réseau en test : la carte s'affiche sans ses tuiles.
+  setUpAll(() => LocationBubble.showTiles = false);
+  tearDownAll(() => LocationBubble.showTiles = true);
+
+  testWidgets('une mini-carte OpenStreetMap, avec son repère et son attribution', (tester) async {
+    await tester.pumpWidget(_wrap(const LocationBubble(
+      payload: {'latitude': 6.1319, 'longitude': 1.2228, 'label': null, 'live_until': null},
+    )));
+    await tester.pump();
+
+    expect(find.byType(FlutterMap), findsOneWidget);
+    expect(find.byIcon(Icons.location_on), findsOneWidget);
+    // Exigée par la politique d'usage des tuiles OSM.
+    expect(find.text('© OpenStreetMap'), findsOneWidget);
+  });
+
   testWidgets('affiche l\'étiquette, le lieu (jamais les coordonnées) et le bouton Maps', (tester) async {
     await tester.pumpWidget(_wrap(const LocationBubble(
       payload: {'latitude': 6.1319, 'longitude': 1.2228, 'label': 'Grand marché', 'live_until': null},

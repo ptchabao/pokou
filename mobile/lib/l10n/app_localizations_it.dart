@@ -17284,4 +17284,8 @@ class LIt extends L {
   @override
   String get comAnnouncementsLongPress =>
       'Tieni premuto un annuncio per reagire o rispondere in privato all’autore.';
+
+  @override
+  String get forwardContactNotToGroup =>
+      'Una scheda contatto non si inoltra in un gruppo: tutti i membri vedrebbero il numero.';
 }

@@ -217,12 +217,20 @@ class GroupInfoScreen extends ConsumerWidget {
               children: [
                 for (final member in members)
                   ListTile(
-                    leading: IdentityAvatar(
-                      userId: member.userId,
-                      avatar: null,
-                      displayName: member.displayName,
-                      size: 38,
-                      showStatusRing: false,
+                    // La photo du membre, si son réglage la montre (le
+                    // serveur l'envoie à `null` sinon). La toucher ouvre
+                    // la discussion à deux, comme dans WhatsApp.
+                    leading: GestureDetector(
+                      onTap: member.userId == myUserId
+                          ? null
+                          : () => act('dm:${member.userId}'),
+                      child: IdentityAvatar(
+                        userId: member.userId,
+                        avatar: member.avatar,
+                        displayName: member.displayName,
+                        size: 38,
+                        showStatusRing: false,
+                      ),
                     ),
                     title: Text(
                       member.userId == myUserId ? l.navYou : member.displayName,

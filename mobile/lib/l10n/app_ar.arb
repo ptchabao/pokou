@@ -4676,5 +4676,6 @@
   "comOnRequest": "عند الطلب",
   "comInviteNumberNote": "لا يظهر رقمك إلا للمشرفين وأعضاء المجموعات التي ستنضم إليها.",
   "comAnnouncementsAdminsOnly": "المشرفون وحدهم يرسلون الإعلانات.",
-  "comAnnouncementsLongPress": "اضغط مطولًا على إعلان للتفاعل أو الرد على كاتبه بشكل خاص."
+  "comAnnouncementsLongPress": "اضغط مطولًا على إعلان للتفاعل أو الرد على كاتبه بشكل خاص.",
+  "forwardContactNotToGroup": "لا يمكن إعادة توجيه بطاقة جهة اتصال إلى مجموعة: سيرى جميع الأعضاء الرقم."
 }
