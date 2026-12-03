@@ -30,6 +30,7 @@ from typing import List, Optional
 from sqlalchemy.orm import Session
 
 from app.models import Group, GroupInvitation, GroupInvitationStatus, GroupMember, User
+from app.utils.identity import nom_pour
 
 logger = logging.getLogger(__name__)
 
@@ -211,8 +212,10 @@ def serialiser(db: Session, invitation: GroupInvitation) -> dict:
         },
         "invited_by": {
             "id": invitant.id if invitant else None,
+            # Le numéro, seulement si l'invitant le montre à l'invité
+            # (identity.nom_pour) : l'invité ne l'a pas forcément.
             "display_name": (
-                (invitant.full_name or invitant.phone) if invitant else None
+                nom_pour(db, invitant, invitation.user_id) if invitant else None
             ),
         },
         "status": invitation.status.value

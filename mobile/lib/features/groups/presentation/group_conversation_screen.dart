@@ -87,6 +87,7 @@ import '../../messaging/presentation/proof_export_screens.dart';
 import '../../messaging/presentation/proof_sheets.dart';
 import '../../messaging/presentation/proof_widgets.dart';
 import '../data/group_model.dart';
+import '../../../core/widgets/identity_avatar.dart';
 import '../data/group_poll.dart';
 import 'group_poll_bubble.dart';
 import '../../messaging/presentation/poll_composer.dart';
@@ -1224,6 +1225,22 @@ class _GroupConversationScreenState
     }
   }
 
+  /// La photo de l'auteur d'une bulle : celle du message, sinon celle de la
+  /// liste des membres (lue par CE lecteur, donc avec la règle exacte du
+  /// réglage « Photo de profil » — un événement diffusé n'a que les photos
+  /// publiques).
+  MediaMeta? _senderAvatar(GroupMessage message) {
+    final own = message.senderAvatar;
+    if (own != null) return own;
+    final members =
+        ref.read(groupChatControllerProvider(widget.groupId)).group?.members ??
+        const <GroupMember>[];
+    for (final member in members) {
+      if (member.userId == message.senderId) return member.avatar;
+    }
+    return null;
+  }
+
   /// Écrire à un membre, à deux. Le serveur l'autorise : partager un
   /// groupe suffit pour joindre quelqu'un (messages.py::_require_reachable,
   /// règle 4). Son numéro, lui, ne vient jamais du groupe.
@@ -2193,6 +2210,7 @@ class _GroupConversationScreenState
                                         ),
                                       ),
                                       message: message,
+                                      senderAvatar: _senderAvatar(message),
                                       senderDisplayName: _authorName(
                                         message.senderId,
                                         message.senderName,
@@ -2643,9 +2661,14 @@ class _GroupBubble extends StatefulWidget {
     this.starred = false,
     this.onViewOnceOpen,
     this.onSenderTap,
+    this.senderAvatar,
   });
 
   final GroupMessage message;
+
+  /// La photo de l'auteur (réglage « Photo de profil » respecté par le
+  /// serveur) — `null` : l'initiale.
+  final MediaMeta? senderAvatar;
 
   /// Toucher le nom au-dessus de la bulle : écrire à son auteur, à deux.
   final VoidCallback? onSenderTap;
@@ -3057,7 +3080,8 @@ class _GroupBubbleState extends State<_GroupBubble> {
         alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
         child: Padding(
           padding: EdgeInsets.only(top: marginTop),
-          child: Column(
+          child: _withSenderAvatar(
+            Column(
             crossAxisAlignment: isMine
                 ? CrossAxisAlignment.end
                 : CrossAxisAlignment.start,
@@ -3093,10 +3117,49 @@ class _GroupBubbleState extends State<_GroupBubble> {
               ?_persistentStateBadge(),
             ],
           ),
+          ),
         ),
       ),
     );
   }
+
+  /// Bulle reçue : la petite photo de l'auteur à sa gauche, comme WhatsApp
+  /// — seulement sous la DERNIÈRE bulle d'une série du même auteur ; les
+  /// autres gardent la place vide pour rester alignées. La toucher ouvre la
+  /// discussion à deux (même geste que le nom au-dessus de la bulle).
+  Widget _withSenderAvatar(Widget column) {
+    if (isMine) return column;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        SizedBox(
+          width: _senderAvatarSlot,
+          child: widget.isLastInGroup
+              ? Padding(
+                  // Aligné sur le bas de la bulle, au-dessus de l'heure.
+                  padding: const EdgeInsets.only(bottom: 18, right: 6),
+                  child: GestureDetector(
+                    onTap: widget.onSenderTap,
+                    child: IdentityAvatar(
+                      userId: message.senderId,
+                      avatar: widget.senderAvatar,
+                      displayName: widget.senderDisplayName,
+                      size: _senderAvatarSize,
+                      showPresence: false,
+                      showStatusRing: false,
+                    ),
+                  ),
+                )
+              : null,
+        ),
+        Flexible(child: column),
+      ],
+    );
+  }
+
+  static const _senderAvatarSize = 28.0;
+  static const _senderAvatarSlot = _senderAvatarSize + 6;
 }
 
 /// Texte d'un message de groupe avec mentions "@Nom" en surbrillance ET

@@ -35,6 +35,7 @@ from app.models import Channel, ChannelMember, ChannelPost, Contact, DirectMessa
 from app.api.v1.messaging.ws import manager
 from app.services.messaging import notification_policy, poll_window
 from app.services.notifications.push_service import send_push
+from app.utils.identity import nom_sans_numero
 from app.utils.phone import normalize_e164
 from app.core.security import get_current_user
 
@@ -115,9 +116,9 @@ class ContactCardCreate(_TargetedCreate):
 # ─── Sérialisation ────────────────────────────────────────────────────────────
 
 def _display_name(user: Optional[User]) -> str:
-    if not user:
-        return "Inconnu"
-    return user.full_name or user.phone or f"#{user.id}"
+    # Ce nom part aussi aux membres d'un GROUPE (sondage, position) : jamais
+    # le numéro, voir utils/identity.py::nom_sans_numero.
+    return nom_sans_numero(user)
 
 
 def _serialize_poll(poll: Poll, viewer_id: Optional[int], *, reveal_voters: bool = True) -> dict:

@@ -29,7 +29,10 @@ def test_sans_certification_le_carnet_l_emporte():
     assert nom_affiche(_user("Kossi A.", verified=False), "Tonton Kossi") == "Tonton Kossi"
 
 
-def test_sans_carnet_le_nom_choisi_puis_le_numero():
+def test_sans_carnet_le_nom_choisi_puis_le_numero_seulement_s_il_est_visible():
     assert nom_affiche(_user("Kossi A."), None) == "Kossi A."
-    assert nom_affiche(_user(None, phone="+22891111111"), None) == "+22891111111"
+    # Sans nom : le numéro seulement si l'appelant a vérifié qu'il est
+    # visible ; sinon un libellé neutre (le numéro en clair fuyait jadis).
+    assert nom_affiche(_user(None, phone="+22891111111"), None, numero_visible=True) == "+22891111111"
+    assert nom_affiche(_user(None, phone="+22891111111"), None) == "Membre Pokou"
     assert nom_affiche(None, None, repli="Pokou") == "Pokou"

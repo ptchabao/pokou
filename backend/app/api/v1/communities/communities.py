@@ -18,6 +18,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from app.utils.identity import nom_sans_numero
 from app.core.database import get_db
 from app.models import Community, CommunityMember, Group, GroupMember, MediaAsset, User
 from app.api.v1.messaging.ws import manager
@@ -523,7 +524,8 @@ async def join_community_by_invite(
     db.refresh(community)
 
     joiner = db.query(User).filter(User.id == user_id).first()
-    display_name = (joiner.full_name or joiner.phone or "Utilisateur") if joiner else "Utilisateur"
+    # Diffusé à tous les membres : jamais le numéro (identity.nom_sans_numero).
+    display_name = nom_sans_numero(joiner)
     for member in community.members:
         if member.user_id == user_id:
             continue

@@ -36,11 +36,16 @@ class GroupMember {
     required this.role,
     required this.displayName,
     this.joinedAt,
+    this.avatar,
   });
 
   final int userId;
   final String role;
   final String displayName;
+
+  /// Sa photo, si son réglage « Photo de profil » la montre à ce lecteur —
+  /// le serveur ne l'envoie pas sinon (groups.py::_avatar_de).
+  final MediaMeta? avatar;
 
   /// Entrée dans le groupe : un membre ne peut se faire re-livrer que ce
   /// qui a été écrit APRÈS (voir e2ee_retry_service.dart).
@@ -57,6 +62,9 @@ class GroupMember {
     role: json['role'] as String? ?? 'MEMBER',
     displayName: json['display_name'] as String? ?? 'Inconnu',
     joinedAt: _parseJoinedAt(json['joined_at']),
+    avatar: json['avatar'] is Map<String, dynamic>
+        ? MediaMeta.fromJson(json['avatar'] as Map<String, dynamic>)
+        : null,
   );
 
   static DateTime? _parseJoinedAt(Object? raw) {
@@ -286,6 +294,7 @@ class GroupMessage {
     required this.senderName,
     this.senderCertifiedName,
     this.senderIsVerified = false,
+    this.senderAvatar,
     required this.messageType,
     required this.content,
     this.encryption,
@@ -354,6 +363,11 @@ class GroupMessage {
   /// carnet de CET appareil de nommer l'auteur.
   final String? senderCertifiedName;
   final bool senderIsVerified;
+
+  /// La photo de l'auteur, si SON réglage « Photo de profil » la montre à
+  /// ce lecteur (voir groups.py::_avatar_de). `null` sinon : la bulle
+  /// retombe sur la photo de la liste des membres, puis sur l'initiale.
+  final MediaMeta? senderAvatar;
   final String messageType;
   final String? content;
   final String? encryption;
@@ -400,6 +414,7 @@ class GroupMessage {
     'sender_name': senderName,
     'sender_certified_name': senderCertifiedName,
     'sender_is_verified': senderIsVerified,
+    if (senderAvatar != null) 'sender_avatar': senderAvatar!.toJson(),
     'message_type': messageType,
     'content': content,
     if (encryption != null) 'encryption': encryption,
@@ -438,6 +453,9 @@ class GroupMessage {
       senderName: json['sender_name'] as String? ?? 'Inconnu',
       senderCertifiedName: json['sender_certified_name'] as String?,
       senderIsVerified: json['sender_is_verified'] as bool? ?? false,
+      senderAvatar: json['sender_avatar'] is Map<String, dynamic>
+          ? MediaMeta.fromJson(json['sender_avatar'] as Map<String, dynamic>)
+          : null,
       messageType: json['message_type'] as String? ?? 'TEXT',
       content: json['content'] as String?,
       encryption: json['encryption'] as String?,
@@ -505,6 +523,7 @@ class GroupMessage {
       senderName: senderName,
       senderCertifiedName: senderCertifiedName,
       senderIsVerified: senderIsVerified,
+      senderAvatar: senderAvatar,
       messageType: messageType,
       content: content ?? this.content,
       encryption: clearCiphertext ? null : encryption ?? this.encryption,

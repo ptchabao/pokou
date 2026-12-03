@@ -47,7 +47,8 @@ def _serialize(contact: Contact) -> dict:
         # Le carnet, sauf pour un compte certifié qui a un nom — voir
         # utils/identity.py::nom_affiche. L'application n'édite pas ce nom :
         # le renvoyer résolu ne prive personne de rien.
-        "display_name": nom_affiche(registered_user, contact.display_name)
+        # Le numéro est déjà dans MON carnet : il peut servir de repli.
+        "display_name": nom_affiche(registered_user, contact.display_name, numero_visible=True)
         if registered_user
         else contact.display_name,
         "contact_user_id": contact.contact_user_id,

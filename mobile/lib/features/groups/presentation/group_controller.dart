@@ -19,7 +19,7 @@ import '../../../core/crypto/group_sender_keys.dart';
 import '../../../core/crypto/media_cipher.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../messaging/data/direct_message_model.dart'
-    show MessageReplyPreview, PendingMedia;
+    show MessageReactionSummary, MessageReplyPreview, PendingMedia;
 import '../data/group_model.dart';
 import '../data/group_repository.dart';
 
@@ -184,6 +184,30 @@ class GroupChatController extends StateNotifier<GroupChatState> {
   StreamSubscription<SyncInboxEvent>? _syncSubscription;
 
   Future<void> _onSyncUpdate(SyncInboxEvent event) async {
+    if (event.type == 'group:message:reaction') {
+      // Rattrapée après une coupure ou reçue en direct : déjà écrite dans
+      // le cache par le moteur de synchronisation ; l'écran ouvert la
+      // reprend ici, sans attendre un rechargement.
+      final reactions = event.payload['reactions'];
+      final messageId = event.payload['message_id']?.toString();
+      if (event.payload['group_id'] != groupId ||
+          messageId == null ||
+          reactions is! List) {
+        return;
+      }
+      final summaries = PokouMessageStore.groupReactionsFor(
+        reactions,
+        _myUserId,
+      ).map(MessageReactionSummary.fromJson).toList();
+      if (!mounted) return;
+      state = state.copyWith(
+        messages: [
+          for (final m in state.messages)
+            m.id == messageId ? m.copyWith(reactions: summaries) : m,
+        ],
+      );
+      return;
+    }
     if (event.type != 'group:message:new') return;
     final raw = event.payload['message'];
     if (raw is! Map<String, dynamic> || raw['group_id'] != groupId) return;

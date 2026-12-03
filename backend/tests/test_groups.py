@@ -15,7 +15,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.main import app
 from app.core.database import Base, get_db
-from app.models import GroupInvitation, GroupInvitationStatus, GroupMessage, User
+from app.models import GroupInvitation, GroupInvitationStatus, GroupMessage, MediaAsset, PrivacyAudience, User
 from app.services.messaging import group_invitation_service
 from app.services.auth import otp_service
 from app.utils.editing import MESSAGE_EDIT_WINDOW
@@ -1435,3 +1435,127 @@ def test_l_exception_sticker_ne_s_etend_pas_aux_autres_medias_en_groupe(client):
         headers=headers_a,
     )
     assert refus.status_code == 404
+
+
+# ─── Numéros, photos des membres, réactions hors ligne ───────────────────────
+
+def _texte(response) -> str:
+    return response.text if hasattr(response, "text") else str(response)
+
+
+def test_aucun_numero_de_membre_ne_sort_d_un_groupe(client):
+    """Un membre sans nom de profil apparaît sous un libellé neutre chez les
+    autres membres — ni son numéro en clair, ni une forme masquée."""
+    headers_a, _, _ = _signup(client, "+22892210001")
+    headers_b, user_id_b, _ = _signup(client, "+22892210002")
+    headers_c, user_id_c, _ = _signup(client, "+22892210003")
+    group = _make_group(
+        client, headers_a, "Quartier", [("+22892210002", user_id_b), ("+22892210003", user_id_c)]
+    )
+    client.post(f"/api/v1/groups/{group['id']}/messages", json={"content": "salut"}, headers=headers_b)
+
+    detail = client.get(f"/api/v1/groups/{group['id']}", headers=headers_c)
+    messages = client.get(f"/api/v1/groups/{group['id']}/messages", headers=headers_c)
+    for response in (detail, messages):
+        assert response.status_code == 200, response.text
+        assert "92210002" not in response.text
+        assert "92210001" not in response.text
+        assert "•" not in response.text
+    noms = {m["user_id"]: m["display_name"] for m in detail.json()["members"]}
+    assert noms[user_id_b] == "Membre Pokou"
+    assert messages.json()["items"][-1]["sender_name"] == "Membre Pokou"
+
+
+def test_nom_affiche_ne_retombe_plus_sur_le_numero_par_defaut():
+    from app.utils.identity import MEMBRE_NEUTRE, nom_affiche, nom_sans_numero
+
+    class Anonyme:
+        id = 7
+        full_name = None
+        phone = "+22890000007"
+        is_verified = False
+
+    assert nom_affiche(Anonyme()) == MEMBRE_NEUTRE
+    assert nom_affiche(Anonyme(), numero_visible=True) == "+22890000007"
+    assert nom_sans_numero(Anonyme()) == MEMBRE_NEUTRE
+
+
+def _donner_une_photo(user_id: int, regle: PrivacyAudience) -> int:
+    with TestingSessionLocal() as db:
+        asset = MediaAsset(
+            uploader_id=user_id,
+            storage_path=f"avatars/{user_id}.jpg",
+            mime_type="image/jpeg",
+            size_bytes=10,
+            original_filename="moi.jpg",
+        )
+        db.add(asset)
+        db.flush()
+        user = db.get(User, user_id)
+        user.avatar_media_id = asset.id
+        user.privacy_profile_photo = regle
+        db.commit()
+        return asset.id
+
+
+def test_la_photo_des_membres_suit_leur_reglage(client):
+    headers_a, user_id_a, _ = _signup(client, "+22892210011")
+    headers_b, user_id_b, _ = _signup(client, "+22892210012")
+    headers_c, user_id_c, _ = _signup(client, "+22892210013")
+    group = _make_group(
+        client, headers_a, "Photos", [("+22892210012", user_id_b), ("+22892210013", user_id_c)]
+    )
+    photo_b = _donner_une_photo(user_id_b, PrivacyAudience.EVERYONE)
+    photo_c = _donner_une_photo(user_id_c, PrivacyAudience.CONTACTS)
+    client.post(f"/api/v1/groups/{group['id']}/messages", json={"content": "b"}, headers=headers_b)
+    client.post(f"/api/v1/groups/{group['id']}/messages", json={"content": "c"}, headers=headers_c)
+
+    def avatars(headers):
+        detail = client.get(f"/api/v1/groups/{group['id']}", headers=headers).json()
+        return {m["user_id"]: (m["avatar"] or {}).get("id") for m in detail["members"]}
+
+    # B la montre à tout le monde ; C seulement à ses contacts — A l'a dans
+    # son carnet, B non.
+    assert avatars(headers_b)[user_id_b] == photo_b
+    assert avatars(headers_b)[user_id_c] is None
+    assert avatars(headers_a)[user_id_c] == photo_c
+
+    items = client.get(f"/api/v1/groups/{group['id']}/messages", headers=headers_b).json()["items"]
+    par_auteur = {m["sender_id"]: m["sender_avatar"] for m in items}
+    assert par_auteur[user_id_b]["id"] == photo_b
+    assert par_auteur[user_id_c] is None
+    items_a = client.get(f"/api/v1/groups/{group['id']}/messages", headers=headers_a).json()["items"]
+    assert {m["sender_id"]: m["sender_avatar"] for m in items_a}[user_id_c]["id"] == photo_c
+
+
+def test_une_reaction_recue_hors_ligne_est_rattrapable(client, monkeypatch):
+    """Le membre hors ligne retrouve la réaction dans son journal de
+    synchronisation : son application la range dans le cache local."""
+    from app.models.sync import SyncEvent
+    from app.services.messaging import sync_service
+
+    monkeypatch.setattr(sync_service, "SessionLocal", TestingSessionLocal)
+    headers_a, user_id_a, _ = _signup(client, "+22892210021")
+    headers_b, user_id_b, _ = _signup(client, "+22892210022")
+    group = _make_group(client, headers_a, "Hors ligne", [("+22892210022", user_id_b)])
+    message = client.post(
+        f"/api/v1/groups/{group['id']}/messages", json={"content": "ping"}, headers=headers_a
+    ).json()
+
+    reacted = client.put(
+        f"/api/v1/groups/{group['id']}/messages/{message['id']}/reaction",
+        json={"emoji": "🔥"},
+        headers=headers_b,
+    )
+    assert reacted.status_code == 200, reacted.text
+
+    with TestingSessionLocal() as db:
+        events = (
+            db.query(SyncEvent)
+            .filter(SyncEvent.user_id == user_id_a, SyncEvent.event_type == "group:message:reaction")
+            .all()
+        )
+    assert len(events) == 1
+    assert events[0].payload["message_id"] == message["id"]
+    assert events[0].payload["reactions"][0]["emoji"] == "🔥"
+    assert events[0].payload["reactions"][0]["user_ids"] == [user_id_b]

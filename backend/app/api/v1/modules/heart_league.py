@@ -15,6 +15,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from app.utils.identity import nom_sans_numero
 from app.core.database import get_db
 from app.models import AppModule, HeartLeaguePass, HeartLeagueProfile, User, UserModuleActivation
 from app.services.modules import heart_league_service as league
@@ -187,7 +188,7 @@ async def leaderboard(
             {
                 "rank": index + 1,
                 "user_id": profile.user_id,
-                "display_name": user.full_name or user.phone or "Joueur",
+                "display_name": nom_sans_numero(user, repli="Joueur"),
                 "points": profile.points,
                 "league": league.league_for(profile.points).code,
                 "is_me": profile.user_id == user_id,
