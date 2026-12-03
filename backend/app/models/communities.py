@@ -2,7 +2,7 @@
 from datetime import datetime
 import uuid
 
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey, Text, UniqueConstraint
+from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey, Text, UniqueConstraint, text
 from sqlalchemy.orm import relationship
 
 from app.core.database import Base
@@ -27,6 +27,23 @@ class Community(Base):
     invite_code = Column(String(32), unique=True, nullable=True, index=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
+    # Réglages de la maquette « Gérer la communauté » (COM-11).
+    #
+    # Approuver les nouveaux membres : activé par défaut, parce que le lien
+    # circule (une école, une association) et qu'un lien transféré une fois
+    # de trop ferait entrer n'importe qui dans les annonces.
+    join_approval = Column(Boolean, default=True, nullable=False, server_default=text("true"))
+    # « Qui ajoute des groupes » : faux = les administrateurs seuls ; vrai =
+    # les membres PROPOSENT un groupe, un administrateur valide.
+    members_propose_groups = Column(Boolean, default=False, nullable=False, server_default=text("false"))
+    # Réponses privées aux annonces : un membre répond à l'auteur seul, en
+    # message direct, jamais dans le groupe d'annonces.
+    private_replies = Column(Boolean, default=True, nullable=False, server_default=text("true"))
+    # Désactivée par son créateur (COM-17) : définitif. Les groupes sont
+    # détachés, Annonces passe en lecture seule, le lien ne marche plus. La
+    # ligne reste pour que l'historique d'Annonces garde un titre.
+    deactivated_at = Column(DateTime, nullable=True)
+
     creator = relationship("User", foreign_keys=[created_by])
     avatar_media = relationship("MediaAsset")
     members = relationship("CommunityMember", back_populates="community", cascade="all, delete-orphan")
@@ -49,6 +66,48 @@ class CommunityMember(Base):
 
     community = relationship("Community", back_populates="members")
     user = relationship("User")
+
+
+class CommunityJoinRequest(Base):
+    """Demande d'entrée par le lien, quand la communauté exige l'accord d'un
+    administrateur (COM-13). Refusée, la personne ne voit que « Demande non
+    acceptée » : ni qui a refusé, ni pourquoi."""
+    __tablename__ = "community_join_requests"
+    __table_args__ = (UniqueConstraint("community_id", "user_id", name="uq_community_join_request"),)
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    community_id = Column(
+        Integer, ForeignKey("communities.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    #: PENDING, APPROVED ou REJECTED.
+    status = Column(String(12), nullable=False, default="PENDING")
+    decided_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    decided_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    user = relationship("User", foreign_keys=[user_id])
+
+
+class CommunityGroupProposal(Base):
+    """Un groupe proposé par un membre, en attente d'un administrateur de la
+    communauté (« Les membres proposent, un admin valide »)."""
+    __tablename__ = "community_group_proposals"
+    __table_args__ = (UniqueConstraint("community_id", "group_id", name="uq_community_group_proposal"),)
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    community_id = Column(
+        Integer, ForeignKey("communities.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    group_id = Column(Integer, ForeignKey("groups.id", ondelete="CASCADE"), nullable=False)
+    proposed_by = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    status = Column(String(12), nullable=False, default="PENDING")
+    decided_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    decided_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    group = relationship("Group")
+    proposer = relationship("User", foreign_keys=[proposed_by])
 
 
 class Channel(Base):

@@ -225,6 +225,20 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
                         ),
                       ),
                     ),
+                    // COM-3 — « Nouvelle communauté », juste sous
+                    // « Nouveau groupe », avec son icône CARRÉE : la forme
+                    // d'une communauté partout dans l'appli.
+                    _CreateRow(
+                      icon: Icons.holiday_village_outlined,
+                      label: L.of(context).newChatNewCommunity,
+                      subtitle: L.of(context).comNewCommunityHint,
+                      square: true,
+                      onTap: () => showCreateCommunitySheet(
+                        context,
+                        ref,
+                        myUserId: me.id,
+                      ),
+                    ),
                     // Discussions · 5 — « Inviter sur Pokou » : la feuille
                     // de partage du système, avec le lien d'invitation.
                     _CreateRow(
@@ -233,17 +247,8 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
                       subtitle: L.of(context).newChatInviteRowHint,
                       onTap: () => InviteSharing.share(context),
                     ),
-                    // Absents de la maquette, gardés : c'est la seule porte
-                    // vers une communauté et vers un lien reçu.
-                    _CreateRow(
-                      icon: Icons.groups_outlined,
-                      label: L.of(context).newChatNewCommunity,
-                      onTap: () => showCreateCommunitySheet(
-                        context,
-                        ref,
-                        myUserId: me.id,
-                      ),
-                    ),
+                    // Absent de la maquette, gardé : c'est la seule porte
+                    // vers un lien reçu.
                     // Une seule porte pour les deux : personne ne sait, en
                     // collant un lien, s'il mène à un groupe ou à une
                     // communauté. C'est le lien qui le dit.
@@ -342,9 +347,11 @@ class _CreateRow extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.subtitle,
+    this.square = false,
   });
 
   final IconData icon;
+  final bool square;
   final String label;
   final String? subtitle;
   final VoidCallback onTap;
@@ -360,9 +367,10 @@ class _CreateRow extends StatelessWidget {
             Container(
               width: 40,
               height: 40,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.accentPrimary,
-                shape: BoxShape.circle,
+                shape: square ? BoxShape.rectangle : BoxShape.circle,
+                borderRadius: square ? BorderRadius.circular(11) : null,
               ),
               child: Icon(icon, color: Colors.white, size: 20),
             ),

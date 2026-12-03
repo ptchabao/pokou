@@ -16567,4 +16567,735 @@ class LRu extends L {
 
   @override
   String get channelTranslateFailed => 'Перевод сейчас недоступен.';
+
+  @override
+  String get comFilter => 'Сообщества';
+
+  @override
+  String get comNewCommunityHint =>
+      'Объедини несколько групп вокруг одной темы';
+
+  @override
+  String get comAnnouncements => 'Объявления';
+
+  @override
+  String comMembersAndGroups(int members, int groups) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: 'Участников: $members',
+      one: '1 участник',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: 'групп: $groups',
+      one: '1 группа',
+      zero: 'нет групп',
+    );
+    return '$_temp0 · Объявления и $_temp1';
+  }
+
+  @override
+  String comSeeAllGroups(int count) {
+    return 'Все группы: $count';
+  }
+
+  @override
+  String get comNoMessageYet => 'Пока нет сообщений';
+
+  @override
+  String get comYesterday => 'Вчера';
+
+  @override
+  String get comEmptyTitle => 'Пока нет сообществ';
+
+  @override
+  String get comEmptyBody =>
+      'Сообщество объединяет несколько групп вокруг одной темы: твоя школа, твой район, твоя ассоциация.';
+
+  @override
+  String get comCreateCta => 'Создать сообщество';
+
+  @override
+  String get comEmptyLinkHint =>
+      'Получил ссылку? Открой её в чате, где тебе её прислали.';
+
+  @override
+  String get comIntroTitle => 'Объедини свои группы в сообщество';
+
+  @override
+  String get comIntroBody =>
+      'Для школы, района, ассоциации: одно место для всех и группы по темам.';
+
+  @override
+  String get comIntroAnnounceTitle => 'Одно объявление для всех';
+
+  @override
+  String get comIntroAnnounceBody =>
+      'Группа «Объявления» отправляет твои сообщения всем участникам сразу.';
+
+  @override
+  String get comIntroGroupsTitle => 'Группы по темам';
+
+  @override
+  String get comIntroGroupsBody =>
+      'Классы, поездки, попутчики: каждый вступает в те, что ему нужны.';
+
+  @override
+  String get comIntroNumbersTitle => 'Номера защищены';
+
+  @override
+  String get comIntroNumbersBody =>
+      'Участник видит номера только в своих группах. В остальных местах — имя профиля.';
+
+  @override
+  String get comIntroControlTitle => 'Ты всё контролируешь';
+
+  @override
+  String get comIntroControlBody =>
+      'Администраторы одобряют новых участников и предложенные группы.';
+
+  @override
+  String get comStart => 'Начать';
+
+  @override
+  String get comStepName => 'Название';
+
+  @override
+  String get comStepGroups => 'Группы';
+
+  @override
+  String get comStepCheck => 'Проверка';
+
+  @override
+  String get comStepSubtitleName => 'название и описание';
+
+  @override
+  String get comStepSubtitleGroups => 'группы';
+
+  @override
+  String get comStepSubtitleCheck => 'проверка';
+
+  @override
+  String comStepOf(int step, int total, String label) {
+    return 'Шаг $step из $total · $label';
+  }
+
+  @override
+  String get comContinue => 'Продолжить';
+
+  @override
+  String comContinueWithGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'групп: $count',
+      one: '1 группа',
+    );
+    return 'Продолжить ($_temp0)';
+  }
+
+  @override
+  String get comCreateCommunity => 'Создать сообщество';
+
+  @override
+  String get comPhotoTitle => 'Фото сообщества';
+
+  @override
+  String get comPhotoHint =>
+      'Необязательно. Отображается квадратом, чтобы отличать от группы.';
+
+  @override
+  String comNameCounter(int count, int max) {
+    return '$count из $max символов';
+  }
+
+  @override
+  String get comDescriptionLabel => 'Описание';
+
+  @override
+  String get comPublicInfoNote =>
+      'Название, фото и описание видны всем, кто получит ссылку-приглашение.';
+
+  @override
+  String get comNewGroupHint => 'Она создаётся прямо в сообществе';
+
+  @override
+  String get comYourGroups => 'Твои группы';
+
+  @override
+  String get comYourGroupsShort => 'Твои группы';
+
+  @override
+  String get comOnlyAdminGroups =>
+      'Можно добавить только группы, где ты администратор.';
+
+  @override
+  String comMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Участников: $count',
+      one: '1 участник',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comAnnouncementsCreatedNote =>
+      'Группа «Объявления» создаётся автоматически: её получают все участники добавленных групп.';
+
+  @override
+  String get comCreatedByYou => 'Сообщество · создано тобой';
+
+  @override
+  String get comCheckGroups => 'Группы';
+
+  @override
+  String get comCheckMembers => 'Участники';
+
+  @override
+  String get comCheckAdmin => 'Администратор';
+
+  @override
+  String get comCheckWhoAddsGroups => 'Кто добавляет группы';
+
+  @override
+  String get comCheckNewMembers => 'Новые участники';
+
+  @override
+  String comAnnouncementsPlus(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'групп: $count',
+      one: '1 группа',
+      zero: 'нет групп',
+    );
+    return 'Объявления + $_temp0';
+  }
+
+  @override
+  String comAnnouncementsPlusShort(int count) {
+    return 'Объявления + $count';
+  }
+
+  @override
+  String comPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Человек: $count',
+      one: '1 человек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comYou => 'Ты';
+
+  @override
+  String get comTheAdmins => 'Администраторы';
+
+  @override
+  String get comAdminsShort => 'Админы';
+
+  @override
+  String get comValidatedByAdmin => 'Одобряет админ';
+
+  @override
+  String comMembersWarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Участники ($count) получат уведомление',
+      one: 'Участник получит уведомление',
+    );
+    return '$_temp0 в своей группе. Теперь они получают объявления и могут покинуть сообщество в любой момент.';
+  }
+
+  @override
+  String get comReadyTitle => 'Твоё сообщество готово';
+
+  @override
+  String comReadyBody(String name, int groups, int members) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: 'групп: $groups',
+      one: '1 группа',
+      zero: 'нет групп',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: 'Участники ($members) уведомлены',
+      one: '1 участник',
+    );
+    return '$name: Объявления и $_temp0. $_temp1.';
+  }
+
+  @override
+  String get comInviteOthers => 'Пригласить других';
+
+  @override
+  String get comInviteOthersBody =>
+      'Поделись ссылкой: каждый увидит превью, затем администратор одобрит вступление.';
+
+  @override
+  String get comCopy => 'Копировать';
+
+  @override
+  String get comShare => 'Поделиться';
+
+  @override
+  String get comSave => 'Сохранить';
+
+  @override
+  String get comQrCode => 'QR-код';
+
+  @override
+  String get comLinkCopied => 'Ссылка скопирована';
+
+  @override
+  String get comOpenCommunity => 'Открыть сообщество';
+
+  @override
+  String get comWriteFirstAnnouncement => 'Написать первое объявление';
+
+  @override
+  String get comQrSaved => 'QR-код сохранён в фото';
+
+  @override
+  String get comResetLink => 'Сбросить ссылку';
+
+  @override
+  String get comResetLinkHint => 'Старые ссылка и код перестанут работать';
+
+  @override
+  String get comResetLinkConfirm => 'Сбросить';
+
+  @override
+  String get comInviteLinkTitle => 'Ссылка-приглашение';
+
+  @override
+  String get comNoLink => 'Сейчас нет активной ссылки.';
+
+  @override
+  String get comApproveMembers => 'Одобрять новых участников';
+
+  @override
+  String get comApproveMembersHint =>
+      'Администратор одобряет каждое вступление';
+
+  @override
+  String get comApproveMembersLinkHint =>
+      'Рекомендуется для школы или ассоциации';
+
+  @override
+  String get comLinkOutsideNote =>
+      'Вне Pokou ссылка открывает страницу превью с предложением установить приложение.';
+
+  @override
+  String get comNoLongerMember => 'Ты больше не состоишь в этом сообществе.';
+
+  @override
+  String comHeaderSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'участников: $count',
+      one: '1 участник',
+    );
+    return 'Сообщество · $_temp0';
+  }
+
+  @override
+  String get comManageTitle => 'Управление сообществом';
+
+  @override
+  String get comInfoTitle => 'О сообществе';
+
+  @override
+  String get comDeactivatedNote =>
+      'Сообщество отключено. Группы продолжают работать без него; «Объявления» доступны только для чтения.';
+
+  @override
+  String get comWelcomeMember =>
+      'Добро пожаловать! Ты получаешь объявления сообщества. Вступай в интересные группы.';
+
+  @override
+  String get comOtherGroups => 'Другие группы';
+
+  @override
+  String get comGroupsToJoin => 'Группы, в которые можно вступить';
+
+  @override
+  String comMembersOnRequest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'участников: $count',
+      one: '1 участник',
+    );
+    return '$_temp0 · по заявке';
+  }
+
+  @override
+  String get comRequested => 'Заявка отправлена';
+
+  @override
+  String get comAsk => 'Попросить';
+
+  @override
+  String get comJoin => 'Вступить';
+
+  @override
+  String get comOnRequestNote =>
+      'Группы «по заявке» открываются после согласия администратора группы.';
+
+  @override
+  String get comInvite => 'Пригласить';
+
+  @override
+  String get comGroup => 'Группа';
+
+  @override
+  String get comMembers => 'Участники';
+
+  @override
+  String get comRequests => 'Заявки';
+
+  @override
+  String get comGroupRequestSent => 'Заявка отправлена администраторам группы.';
+
+  @override
+  String get comCommunityGroup => 'Группа сообщества';
+
+  @override
+  String comMembersCreatedBy(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'участников: $count',
+      one: '1 участник',
+    );
+    return '$_temp0 · создал(а) $name';
+  }
+
+  @override
+  String comContactsInGroup(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'контактов: $count',
+      one: '1 твой контакт',
+    );
+    return '$names и ещё $_temp0';
+  }
+
+  @override
+  String comGroupVisibilityNote(int count) {
+    return 'В этой группе твои имя и номер увидят её участники ($count).';
+  }
+
+  @override
+  String get comAskToJoin => 'Попросить вступить';
+
+  @override
+  String get comJoinGroup => 'Вступить в группу';
+
+  @override
+  String get comNotNow => 'Не сейчас';
+
+  @override
+  String get comPermissions => 'Разрешения';
+
+  @override
+  String get comWhoAddsGroups => 'Кто добавляет группы';
+
+  @override
+  String get comEveryone => 'Все';
+
+  @override
+  String get comEveryoneShort => 'все';
+
+  @override
+  String get comMembersProposeHint => 'Участники предлагают, админ одобряет';
+
+  @override
+  String get comOnlyAdminsAddGroups => 'Группы добавляют только администраторы';
+
+  @override
+  String get comPrivateReplies => 'Личные ответы на объявления';
+
+  @override
+  String get comPrivateRepliesHint => 'Участники отвечают только автору';
+
+  @override
+  String get comNamePhotoDescription => 'Название, фото и описание';
+
+  @override
+  String get comAdminsOnly => 'Только для администраторов';
+
+  @override
+  String get comGroupsTitle => 'Группы';
+
+  @override
+  String get comMembersAndAdmins => 'Участники и администраторы';
+
+  @override
+  String get comPendingRequests => 'Ожидающие заявки';
+
+  @override
+  String get comLinkActive => 'Активна';
+
+  @override
+  String get comLinkInactive => 'Неактивна';
+
+  @override
+  String get comDeactivate => 'Отключить сообщество';
+
+  @override
+  String get comGroupsKeepSettings =>
+      'Каждая группа сохраняет своих администраторов и настройки, включая режим доказательства.';
+
+  @override
+  String comNameAndMembers(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'участников: $count',
+      one: '1 участник',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get comAddOneOfYourGroups => 'Добавить свою группу';
+
+  @override
+  String comInCommunity(String groups) {
+    return 'В сообществе · $groups';
+  }
+
+  @override
+  String get comFixed => 'Постоянная';
+
+  @override
+  String get comRemove => 'Убрать';
+
+  @override
+  String get comRemoveGroupNote =>
+      'Удаление группы из сообщества не удаляет её: она снова становится самостоятельной.';
+
+  @override
+  String comAddGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'групп: $count',
+      one: '1 группа',
+    );
+    return 'Добавить ($_temp0)';
+  }
+
+  @override
+  String comAgoMinutes(int count) {
+    return '$count мин назад';
+  }
+
+  @override
+  String comAgoHours(int count) {
+    return '$count ч назад';
+  }
+
+  @override
+  String comAgoDays(int count) {
+    return '$count дн. назад';
+  }
+
+  @override
+  String comProposedBy(String name, int count) {
+    return 'Предложил(а) $name · участников: $count';
+  }
+
+  @override
+  String comByCommunityLink(String ago) {
+    return 'По ссылке сообщества · $ago';
+  }
+
+  @override
+  String get comRefuse => 'Отклонить';
+
+  @override
+  String get comAccept => 'Принять';
+
+  @override
+  String get comNoRequests => 'Нет ожидающих заявок.';
+
+  @override
+  String get comNewMembers => 'Новые участники';
+
+  @override
+  String get comProposedGroups => 'Предложенные группы';
+
+  @override
+  String get comRefusedNote =>
+      'Те, чью заявку отклонили, не узнают подробностей: они видят «Заявка не принята».';
+
+  @override
+  String get comRequestNotAccepted => 'Заявка не принята';
+
+  @override
+  String comMemberSince(String date) {
+    return 'Участник с $date';
+  }
+
+  @override
+  String comWriteTo(String name) {
+    return 'Написать $name';
+  }
+
+  @override
+  String get comSeeProfile => 'Профиль';
+
+  @override
+  String get comMakeAdmin => 'Назначить администратором сообщества';
+
+  @override
+  String get comMakeAdminHint =>
+      'Сможет управлять группами, участниками и объявлениями';
+
+  @override
+  String get comDismissAdmin => 'Снять права администратора';
+
+  @override
+  String get comRemoveFromCommunity => 'Удалить из сообщества';
+
+  @override
+  String comRemoveFromCommunityHint(String name) {
+    return '$name также покинет свои группы в сообществе';
+  }
+
+  @override
+  String get comMemberMenuNote =>
+      'Это меню видят только администраторы. Удалённый участник увидит «Ты больше не состоишь в этом сообществе».';
+
+  @override
+  String get comCreator => 'Создатель';
+
+  @override
+  String get comAdmin => 'Админ';
+
+  @override
+  String get comAdmins => 'Администраторы';
+
+  @override
+  String get comSearchMember => 'Найти участника';
+
+  @override
+  String get comNumbersVisibleNote =>
+      'Ты видишь номера, потому что ты администратор. Участник видит их только в своих группах.';
+
+  @override
+  String get comDeactivated => 'Сообщество отключено.';
+
+  @override
+  String comDeactivateTitle(String name) {
+    return 'Отключить «$name»?';
+  }
+
+  @override
+  String get comDeactivateBody =>
+      'Группы не исчезают: прекращает работу только объединяющее их сообщество.';
+
+  @override
+  String get comWhatChanges => 'Что изменится';
+
+  @override
+  String comDeactivateGroupsStay(int count) {
+    return 'Группы ($count) остаются с участниками и сообщениями: они снова становятся самостоятельными.';
+  }
+
+  @override
+  String get comDeactivateReadOnly =>
+      '«Объявления» становятся только для чтения: история сохраняется у всех.';
+
+  @override
+  String get comDeactivateLinkStops =>
+      'Ссылка-приглашение и QR-код перестанут работать.';
+
+  @override
+  String comDeactivateMembersWarned(int count) {
+    return 'Участники ($count) получат уведомление.';
+  }
+
+  @override
+  String get comDefinitive => 'Я понимаю, что это навсегда.';
+
+  @override
+  String comCreatedByOn(String name, String date) {
+    return 'создано: $name, $date';
+  }
+
+  @override
+  String comCreatedBy(String name) {
+    return 'создатель: $name';
+  }
+
+  @override
+  String get comAnnouncementNotifications => 'Уведомления об объявлениях';
+
+  @override
+  String get comNumberPrivacy =>
+      'Твой номер видят администраторы и участники твоих групп. В остальной части сообщества видно имя профиля.';
+
+  @override
+  String comLeaveBody(String name, String groups) {
+    return 'Ты покидаешь «$name» и свои группы: $groups.';
+  }
+
+  @override
+  String get comLeaveNote =>
+      'Уведомление получат только администраторы. История чатов сохранится.';
+
+  @override
+  String get comStay => 'Остаться';
+
+  @override
+  String get comReport => 'Пожаловаться на сообщество';
+
+  @override
+  String get comReportBody =>
+      'Команда Pokou проверит сообщество. Администраторы не узнают, кто пожаловался.';
+
+  @override
+  String get comReportConfirm => 'Пожаловаться';
+
+  @override
+  String get comReported => 'Спасибо, жалоба отправлена.';
+
+  @override
+  String get comJoinCommunity => 'Вступить в сообщество';
+
+  @override
+  String get comJoinRequestSent =>
+      'Заявка отправлена: администратор должен её одобрить.';
+
+  @override
+  String get comOnRequest => 'по заявке';
+
+  @override
+  String get comInviteNumberNote =>
+      'Твой номер видят только администраторы и участники групп, в которые ты вступишь.';
+
+  @override
+  String get comAnnouncementsAdminsOnly =>
+      'Объявления отправляют только администраторы.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'Нажми и удерживай объявление, чтобы отреагировать или ответить автору лично.';
 }

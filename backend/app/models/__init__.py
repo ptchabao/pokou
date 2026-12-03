@@ -67,6 +67,8 @@ from app.models.groups import (  # noqa: F401
 from app.models.communities import (  # noqa: F401
     Community,
     CommunityMember,
+    CommunityJoinRequest,
+    CommunityGroupProposal,
     Channel,
     ChannelMember,
     ChannelPost,

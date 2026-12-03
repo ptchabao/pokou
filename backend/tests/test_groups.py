@@ -1153,7 +1153,7 @@ def test_the_announcement_group_stays_admin_only(client):
     administrateurs alors que le réglage y est à faux."""
     headers_a, _, _ = _signup(client, "+228892200131")
     headers_b, _, _ = _signup(client, "+228892200132")
-    community = client.post("/api/v1/communities", json={"name": "Marché"}, headers=headers_a).json()
+    community = client.post("/api/v1/communities", json={"name": "Marché", "join_approval": False}, headers=headers_a).json()
     announcements = next(group for group in community["groups"] if group["is_announcement"])
     seen = client.get(f"/api/v1/groups/{announcements['id']}", headers=headers_a).json()
     assert seen["is_announcement"] is True

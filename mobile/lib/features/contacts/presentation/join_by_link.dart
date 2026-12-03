@@ -8,8 +8,7 @@ import '../../../core/api/api_exceptions.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../communities/data/community_model.dart';
-import '../../communities/presentation/community_controller.dart';
-import '../../communities/presentation/community_detail_screen.dart';
+import '../../communities/presentation/community_invite_sheet.dart';
 import '../../groups/data/group_model.dart';
 import '../../groups/presentation/group_controller.dart';
 import '../../groups/presentation/group_conversation_screen.dart';
@@ -159,70 +158,14 @@ Future<void> _joinGroup(
   }
 }
 
+/// COM-18 : l'aperçu de la communauté (nom, créateur, groupes), puis
+/// l'entrée ou la demande — la même feuille que pour un lien touché.
 Future<void> _joinCommunity(
   BuildContext context,
   WidgetRef ref,
   String code,
   int myUserId,
-) async {
-  final repository = ref.read(communityRepositoryProvider);
-  CommunityInvitePreview preview;
-  try {
-    preview = await repository.previewInvite(code);
-  } catch (exc) {
-    _say(
-      context,
-      exc is ApiException ? exc.message : L.of(context).joinLinkUnreadable,
-    );
-    return;
-  }
-  if (!context.mounted) return;
-
-  if (preview.alreadyMember) {
-    _say(context, L.of(context).joinAlreadyMember(preview.name));
-    return;
-  }
-
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(preview.name),
-      content: Text(
-        '${L.of(context).joinCommunityCounts(preview.memberCount, preview.groupCount)}'
-        '\n\n${L.of(context).joinCommunityBody}',
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(L.of(context).actionCancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(L.of(context).joinAction),
-        ),
-      ],
-    ),
-  );
-  if (confirmed != true || !context.mounted) return;
-
-  try {
-    final community = await repository.joinByInvite(code);
-    ref.invalidate(myCommunitiesProvider);
-    ref.invalidate(myGroupsProvider);
-    ref.invalidate(discussionsProvider);
-    if (!context.mounted) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => CommunityDetailScreen(
-          communityId: community.id,
-          myUserId: myUserId,
-        ),
-      ),
-    );
-  } catch (_) {
-    _say(context, L.of(context).joinCommunityFailed);
-  }
-}
+) => showCommunityInviteSheet(context, code: code, myUserId: myUserId);
 
 void _say(BuildContext context, String message) {
   if (!context.mounted) return;

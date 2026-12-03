@@ -27,7 +27,9 @@ import '../../chat/data/minou_repository.dart';
 import '../../chat/presentation/chat_controller.dart'
     show kNoMonitor, minouStatusProvider;
 import '../../chat/presentation/daily_digest_service.dart';
+import '../../communities/presentation/communities_filter_view.dart';
 import '../../communities/presentation/community_detail_screen.dart';
+import '../../communities/presentation/community_widgets.dart';
 import '../../presence/presentation/typing_controller.dart';
 import '../../groups/presentation/group_conversation_screen.dart';
 import '../../messaging/presentation/conversation_screen.dart';
@@ -795,7 +797,9 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                         ),
                       ),
                     ),
-                    data: (allDiscussions) => allDiscussions.isEmpty
+                    data: (allDiscussions) => _filter == ChatFilter.communities
+                        ? CommunitiesFilterView(myUserId: myUserId)
+                        : allDiscussions.isEmpty
                         ? _ChatsEmptyState(myUserId: myUserId)
                         : _discussionList(allDiscussions, myUserId),
                   ),
@@ -958,6 +962,43 @@ class _AvatarWithKind extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (discussion.isAnnouncement && discussion.communityName != null) {
+      // COM-1 : l'avatar CARRÉ de la communauté, et un porte-voix dans le
+      // coin — c'est ainsi qu'on reconnaît Annonces dans la liste.
+      return SizedBox(
+        width: 48,
+        height: 48,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            CommunityAvatar(
+              name: discussion.communityName!,
+              avatar: discussion.communityAvatar,
+              size: 48,
+            ),
+            Positioned(
+              right: -3,
+              bottom: -3,
+              child: Container(
+                width: 19,
+                height: 19,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.terracottaTint,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: AppColors.surface),
+                ),
+                child: Icon(
+                  Icons.campaign_outlined,
+                  size: 12,
+                  color: AppColors.accentPrimaryDark,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     final (icone, couleur) = switch (discussion.kind) {
       'group' => (Icons.groups, AppColors.chatAiLinkColor),
       'community' => (Icons.diversity_3, AppColors.chatAiLinkColor),
@@ -1279,11 +1320,15 @@ class _DiscussionTile extends ConsumerWidget {
     // Une communauté s'OUVRE sur ses groupes : elle n'a pas de fil à elle.
     // C'est ce qui justifie que ses groupes n'apparaissent pas séparément
     // dans la liste — ils sont ici, et nulle part ailleurs.
-    if (discussion.isCommunity) {
+    // COM-1 : la ligne Annonces ouvre l'accueil de sa communauté.
+    if (discussion.isCommunity ||
+        (discussion.isAnnouncement && discussion.communityId != null)) {
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => CommunityDetailScreen(
-            communityId: discussion.id!,
+            communityId: discussion.isCommunity
+                ? discussion.id!
+                : discussion.communityId!,
             myUserId: myUserId,
           ),
         ),
@@ -1514,9 +1559,45 @@ class _DiscussionTile extends ConsumerWidget {
                           ],
                         ],
                       ),
+                      // COM-1 : un groupe de communauté porte le nom de sa
+                      // communauté sous le sien, en vert, avec la maison.
+                      if (discussion.communityName != null &&
+                          !discussion.isAnnouncement)
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.holiday_village_outlined,
+                              size: 13,
+                              color: AppColors.feedbackSuccess,
+                            ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                discussion.communityName!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.feedbackSuccess,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       const SizedBox(height: 2),
                       Row(
                         children: [
+                          if (discussion.isAnnouncement) ...[
+                            Text(
+                              '${L.of(context).comAnnouncements} · ',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ],
                           if (discussion.isMuted) ...[
                             Icon(
                               Icons.notifications_off,
@@ -1742,7 +1823,11 @@ enum ChatFilter {
   all,
   unread,
   favorites,
-  groups;
+  groups,
+
+  /// COM-2 : pas d'onglet de plus, un filtre. Il ne filtre pas la liste —
+  /// il la remplace par les cartes des communautés (CommunitiesFilterView).
+  communities;
 
   List<ConversationSummary> apply(List<ConversationSummary> items) =>
       switch (this) {
@@ -1756,6 +1841,8 @@ enum ChatFilter {
         // distinction entre « groupe » et « communauté » n'existe pas — il
         // cherche ce qui n'est pas une conversation à deux.
         ChatFilter.groups => items.where((d) => d.kind != 'contact').toList(),
+        ChatFilter.communities =>
+          items.where((d) => d.communityId != null).toList(),
       };
 
   String labelOf(L l) => switch (this) {
@@ -1763,6 +1850,7 @@ enum ChatFilter {
     ChatFilter.unread => l.chatsFilterUnread,
     ChatFilter.favorites => l.assimeFavorites,
     ChatFilter.groups => l.chatsFilterGroups,
+    ChatFilter.communities => l.comFilter,
   };
 }
 

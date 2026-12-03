@@ -10,8 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/channels/presentation/channel_controller.dart';
 import '../../features/channels/presentation/channel_screen.dart';
-import '../../features/communities/presentation/community_controller.dart';
-import '../../features/communities/presentation/community_detail_screen.dart';
+import '../../features/communities/presentation/community_invite_sheet.dart';
 import '../../features/groups/presentation/group_controller.dart';
 import '../../features/groups/presentation/group_conversation_screen.dart';
 import '../../features/honam/presentation/courier_join_screen.dart';
@@ -181,17 +180,17 @@ class DeepLinkService {
           ),
         );
       } else {
-        final community = await _ref
-            .read(communityRepositoryProvider)
-            .joinByInvite(invite.code);
-        rootNavigatorKey.currentState?.push(
-          MaterialPageRoute(
-            builder: (_) => CommunityDetailScreen(
-              communityId: community.id,
-              myUserId: myUserId,
-            ),
-          ),
-        );
+        // COM-18 : un lien de communauté ouvre d'abord son APERÇU — on
+        // n'entre pas dans une communauté (et ses annonces) d'un seul
+        // toucher, sans savoir qui l'a créée ni ce qu'elle contient.
+        final context = rootNavigatorKey.currentContext;
+        if (context != null && context.mounted) {
+          await showCommunityInviteSheet(
+            context,
+            code: invite.code,
+            myUserId: myUserId,
+          );
+        }
       }
     } catch (exc) {
       // Code expiré/invalide, déjà membre en erreur (rare, l'API est
