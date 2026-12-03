@@ -7,7 +7,7 @@ d'atterrissage des liens d'invitation, destinées à un navigateur.
 """
 from fastapi import APIRouter
 
-from app.api.public import console, deeplinks, legal, officine, pokoumoji, site, suppression, wellknown
+from app.api.public import console, deeplinks, legal, officine, pokoumoji, site, site_payment, suppression, wellknown
 from app.api.v1.account import account_privacy, contacts, phone_change, profile
 from app.api.v1.baba import baba
 from app.api.v1.e2ee_retry import e2ee_retry
@@ -116,6 +116,8 @@ public_router.include_router(deeplinks.router)
 public_router.include_router(officine.router)
 public_router.include_router(console.router)
 public_router.include_router(suppression.router)
+# La page de paiement du site (pokou.app/paiement) : servie sous chaque nom.
+public_router.include_router(site_payment.router)
 public_router.include_router(pokoumoji.router)
 # Aussi sous /api/v1, pour que l'application les lise avec son client habituel.
 public_router.include_router(legal.router)

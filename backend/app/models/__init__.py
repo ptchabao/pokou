@@ -201,3 +201,9 @@ from app.models.banners import (  # noqa: F401
 from app.models.support import (  # noqa: F401
     SupportTicket,
 )
+from app.models.payments import (  # noqa: F401,E402
+    PaymentCheckoutToken,
+    PaymentSubscription,
+    PaymentWebhookEvent,
+    StripeConnectAccount,
+)

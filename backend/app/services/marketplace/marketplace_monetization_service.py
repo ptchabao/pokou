@@ -83,13 +83,28 @@ def create_payment(
     description: str,
     metadata: dict[str, Any],
     client_phone: str | None = None,
+    method: str | None = None,
 ) -> MarketplacePayment:
-    """Crée une intention de paiement et son checkout Semoa.
+    """Crée une intention de paiement et l'ouvre chez le bon fournisseur.
 
     Rien n'est activé ici: seule la confirmation signée du webhook le peut.
     `client_phone` : le wallet choisi pour payer (« Payer avec »), s'il
     n'est pas le numéro du compte.
+
+    Routage (voir services/payments/ et docs/paiements.md) :
+    - mode « web » (PAYMENT_CHECKOUT_MODE, par défaut) et `method` absent :
+      `payment_url` est la page pokou.app/paiement/{jeton}, où l'acheteur
+      choisit mobile money (PayDunya) ou carte (Stripe). Les achats
+      numériques se règlent sur le site, pas dans l'appli.
+    - `method` donné (« mobile_money » | « card »), ou mode « direct » : la
+      session est ouverte tout de suite chez le fournisseur — carte →
+      Stripe ; mobile money → PayDunya, ou Semoa tant que PayDunya n'est pas
+      configuré.
     """
+    from app.core.config import get_settings
+    from app.services.payments import checkout, paydunya_client
+    from app.services.payments.base import METHOD_MOBILE_MONEY
+
     if not user.phone:
         raise ValueError("Un numéro de téléphone est nécessaire pour Mobile Money")
     test_mode = is_test_payment(db, user, kind)
@@ -116,19 +131,41 @@ def create_payment(
         confirm_payment(db, payment.provider_reference)
         db.refresh(payment)
         return payment
+    payer_phone = client_phone or user.phone
+    payment.metadata_json = {**metadata, "checkout_label": description[:200],
+                             **({"checkout_phone": client_phone} if client_phone else {})}
+    if method is None and get_settings().payment_checkout_mode == "web":
+        payment.provider = "web"
+        payment.provider_reference = f"web-payment-{payment.id}"
+        payment.payment_url = checkout.page_url(checkout.issue_token(db, payment))
+        db.commit()
+        db.refresh(payment)
+        return payment
+    method = method or METHOD_MOBILE_MONEY
+    if method != METHOD_MOBILE_MONEY or paydunya_client.provider.is_configured():
+        try:
+            checkout.start_checkout(db, payment, method, user)
+        except Exception:
+            logger.exception("Échec de l'initiation du paiement %s (%s)", payment.id, method)
+            payment.status = "FAILED"
+        db.commit()
+        db.refresh(payment)
+        return payment
+    # Repli historique : Semoa (CashPay), tant que PayDunya n'est pas configuré.
     try:
         body = semoa_client.create_order(
             db,
             amount=amount,
             description=description,
             merchant_reference=f"marketplace-payment-{payment.id}",
-            client_phone=client_phone or user.phone,
+            client_phone=payer_phone,
             client_firstname=user.full_name or user.phone,
             client_lastname=user.full_name or user.phone,
             callback_url=semoa_client.build_callback_url(db, "marketplace-payment"),
         )
         payment.provider_reference = body.get("order_reference") or f"marketplace-payment-{payment.id}"
         payment.payment_url = body.get("payment_url")
+        payment.metadata_json = {**(payment.metadata_json or {}), "method": METHOD_MOBILE_MONEY}
     except Exception:
         logger.exception("Échec de l'initiation du paiement Marketplace %s", payment.id)
         payment.status = "FAILED"

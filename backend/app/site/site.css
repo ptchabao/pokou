@@ -459,3 +459,39 @@ a.store:hover { transform: translateY(-1px); }
 .pair { isolation: isolate; }
 .pair .phone:first-child { position: relative; z-index: 2; }
 .pair .phone--back { z-index: 1; }
+
+/* ── Paiement (pokou.app/paiement) — api/public/site_payment.py ───────── */
+.pay-body { background: var(--soft); }
+.pay-secure { font-size: 14px; color: var(--muted); }
+.pay { max-width: 520px; margin: 0 auto; padding: 32px 16px 48px; }
+.pay__card { background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px 24px; }
+.pay__card h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 12px; color: var(--ink); }
+.pay__card h2 { font-size: 18px; margin: 28px 0 10px; color: var(--ink); }
+.pay__lead { color: var(--body); margin: 0 0 18px; }
+.pay__price { font-size: 32px; font-weight: 700; color: var(--ink); margin: 8px 0 4px; }
+.pay__price small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+.pay__note { font-size: 14px; color: var(--muted); margin: 6px 0; }
+.pay__note a, .pay__legal a { color: var(--terracotta); }
+.pay__error { background: #FDECEA; color: #8E1F1F; border-radius: var(--radius-md); padding: 10px 14px; font-size: 14px; }
+.pay__choose { font-weight: 600; color: var(--ink); margin: 22px 0 10px; }
+.pay__methods { display: grid; gap: 10px; }
+.pay__method { display: grid; gap: 2px; text-align: left; width: 100%; padding: 16px 18px; border: 1.5px solid var(--line);
+  border-radius: var(--radius-md); background: #FFFFFF; font: inherit; color: var(--ink); cursor: pointer; }
+.pay__method strong { font-size: 16px; }
+.pay__method small { color: var(--muted); font-size: 13px; }
+.pay__method:hover:not([disabled]), .pay__method:focus-visible { border-color: var(--terracotta); outline: none; }
+.pay__method[disabled] { opacity: .5; cursor: not-allowed; }
+.pay__form { display: grid; gap: 10px; }
+.pay__form label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.pay__form input:not([type=radio]) { font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--radius-md); width: 100%; }
+.pay__form input:focus { border-color: var(--terracotta); outline: none; }
+.pay__option { font-weight: 400 !important; display: flex; gap: 8px; align-items: center; }
+.pay__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pay__list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pay__list span { display: grid; }
+.pay__list small { color: var(--muted); font-size: 13px; }
+.pay__link { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 14px; margin-top: 24px; cursor: pointer; padding: 0; }
+.pay__state { width: 44px; height: 44px; border-radius: 50%; background: var(--gold); margin-bottom: 8px; }
+.pay__state--ok { background: var(--green); }
+.pay__state--ko { background: var(--terracotta); }
+.pay__legal { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
