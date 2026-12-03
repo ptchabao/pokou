@@ -7,6 +7,8 @@ import 'package:livekit_client/livekit_client.dart';
 import '../../../core/calls/native_call_bridge.dart';
 import '../../../core/crypto/call_keys.dart';
 import '../../../core/ws/ws_client.dart';
+import '../../pokoumoji/data/pokoumoji_runtime.dart';
+import '../../pokoumoji/domain/pokoumoji.dart';
 import '../data/call_repository.dart';
 import 'ringtone_player.dart';
 
@@ -81,13 +83,55 @@ List<int> endSignalTargets({
 enum CallNotice { noAnswer, flipFailed, inviteFailed, reactionFailed }
 
 class CallReaction {
-  const CallReaction({required this.emoji, required this.senderId});
+  const CallReaction({
+    required this.emoji,
+    required this.senderId,
+    this.pokoumojiId,
+  });
 
+  /// L'émoji affiché — pour un Pokoumoji, son repli (ce que montre un
+  /// appareil qui n'a pas encore le pack).
   final String emoji;
   final int? senderId;
+
+  /// Identifiant d'un Pokoumoji du catalogue, rendu en image par l'écran.
+  final String? pokoumojiId;
 }
 
 const callReactionEmojis = ['👍', '❤️', '😂', '😮', '😢', '👏'];
+
+/// Une réaction d'appel venue du canal de données, ou `null` si elle n'est
+/// pas recevable.
+///
+/// Format : `{"type": "call_reaction", "emoji": "👍"}`, ou pour un Pokoumoji
+/// `{"type": "call_reaction", "pokoumoji": "<id>", "emoji": "<repli>"}`.
+/// N'est accepté qu'un émoji de la liste fermée, ou un identifiant que le
+/// catalogue local connaît et montre : un participant ne doit pas pouvoir
+/// faire afficher un texte arbitraire en grand sur l'écran des autres.
+/// Un appareil d'avant ce format ignore le Pokoumoji (son repli n'est pas
+/// dans la liste) : rien ne s'affiche plutôt qu'une chose fausse.
+CallReaction? parseCallReaction(
+  Object? payload, {
+  required int? senderId,
+  required PokoumojiCatalogue? catalogue,
+}) {
+  if (payload is! Map || payload['type'] != 'call_reaction') return null;
+  final id = payload['pokoumoji'];
+  if (id != null) {
+    final entry = catalogue?.resolve(id);
+    if (entry == null || entry.isSticker || !catalogue!.isVisible(entry)) {
+      return null;
+    }
+    return CallReaction(
+      emoji: entry.fallback,
+      senderId: senderId,
+      pokoumojiId: entry.id,
+    );
+  }
+  final emoji = payload['emoji'];
+  if (emoji is! String || !callReactionEmojis.contains(emoji)) return null;
+  return CallReaction(emoji: emoji, senderId: senderId);
+}
 
 /// L'appel en cours dans l'application — un seul à la fois.
 ///
@@ -493,15 +537,30 @@ class CallSession extends ChangeNotifier {
     await _applySpeaker();
   }
 
-  Future<void> sendReaction(String emoji) async {
-    if (ended || !callReactionEmojis.contains(emoji)) return;
+  /// Envoie un émoji de [callReactionEmojis], ou un Pokoumoji
+  /// ([pokoumojiId], vérifié contre le catalogue) — voir [parseCallReaction].
+  Future<void> sendReaction(String emoji, {String? pokoumojiId}) async {
+    if (ended) return;
+    final message = {
+      'type': 'call_reaction',
+      'emoji': emoji,
+      'pokoumoji': ?pokoumojiId,
+    };
+    // Même contrôle qu'à la réception : on n'envoie que ce que les autres
+    // accepteront d'afficher.
+    final reaction = parseCallReaction(
+      message,
+      senderId: null,
+      catalogue: PokoumojiRuntime.instance.catalogue.value,
+    );
+    if (reaction == null) return;
     try {
       await lkRoom.localParticipant?.publishData(
-        utf8.encode(jsonEncode({'type': 'call_reaction', 'emoji': emoji})),
+        utf8.encode(jsonEncode(message)),
         reliable: true,
         topic: 'pokou.call.reaction',
       );
-      _reactions.add(CallReaction(emoji: emoji, senderId: null));
+      _reactions.add(reaction);
     } catch (_) {
       _notices.add(CallNotice.reactionFailed);
     }
@@ -510,20 +569,12 @@ class CallSession extends ChangeNotifier {
   void _onDataReceived(DataReceivedEvent event) {
     if (event.topic != 'pokou.call.reaction') return;
     try {
-      final payload = jsonDecode(utf8.decode(event.data));
-      if (payload is! Map<String, dynamic> ||
-          payload['type'] != 'call_reaction' ||
-          payload['emoji'] is! String) {
-        return;
-      }
-      final emoji = payload['emoji'] as String;
-      if (!callReactionEmojis.contains(emoji)) return;
-      _reactions.add(
-        CallReaction(
-          emoji: emoji,
-          senderId: int.tryParse(event.participant?.identity ?? ''),
-        ),
+      final reaction = parseCallReaction(
+        jsonDecode(utf8.decode(event.data)),
+        senderId: int.tryParse(event.participant?.identity ?? ''),
+        catalogue: PokoumojiRuntime.instance.catalogue.value,
       );
+      if (reaction != null) _reactions.add(reaction);
     } on FormatException {
       return;
     }
