@@ -877,11 +877,7 @@ class _SponsoredStatusViewerState extends ConsumerState<SponsoredStatusViewer>
         .countSponsoredContact(widget.sponsored.boostId)
         .ignore();
     // Le fil Assimé de l'annonce, comme depuis sa fiche.
-    await openAssimeThreadForProduct(
-      context,
-      ref,
-      widget.sponsored.product.id,
-    );
+    await openAssimeThreadForProduct(context, ref, widget.sponsored.product.id);
   }
 
   @override

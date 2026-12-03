@@ -30,9 +30,7 @@ void _liveAssime(Ref ref) => listenDurableEventTypes(ref, (type) {
 });
 
 final assimeThreadsProvider =
-    FutureProvider.autoDispose<({List<AssimeThread> items, int unread})>((
-      ref,
-    ) {
+    FutureProvider.autoDispose<({List<AssimeThread> items, int unread})>((ref) {
       _liveAssime(ref);
       return ref.watch(marketplaceRepositoryProvider).threads();
     });
@@ -64,7 +62,9 @@ Future<void> openAssimeThreadForProduct(
         .openThread(productId);
     if (!context.mounted) return;
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => AssimeThreadScreen(threadId: thread.id)),
+      MaterialPageRoute(
+        builder: (_) => AssimeThreadScreen(threadId: thread.id),
+      ),
     );
   } on ApiException catch (error) {
     messenger.showSnackBar(SnackBar(content: Text(error.message)));
@@ -331,9 +331,8 @@ class _AssimeThreadScreenState extends ConsumerState<AssimeThreadScreen> {
     ref.invalidate(assimeThreadsUnreadProvider);
   }
 
-  void _toast(String text) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(text)));
+  void _toast(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _send() async {
     final body = _input.text.trim();
@@ -871,7 +870,8 @@ class _MessageTile extends StatelessWidget {
     }
     final String? detail = switch (status) {
       'DONE' => l.assimeThreadCodeUsed,
-      'PENDING' => thread.isSeller ? l.assXAskCode(thread.otherName, '15') : null,
+      'PENDING' =>
+        thread.isSeller ? l.assXAskCode(thread.otherName, '15') : null,
       _ => thread.isSeller ? null : l.assXCodeExpired,
     };
     return _card([

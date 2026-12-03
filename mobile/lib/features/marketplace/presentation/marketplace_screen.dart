@@ -996,9 +996,9 @@ class _AssimeThreadsButton extends ConsumerWidget {
         child: const Icon(Icons.forum_outlined),
       ),
       onPressed: () async {
-        await Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const AssimeThreadsScreen()),
-        );
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const AssimeThreadsScreen()));
         ref.invalidate(assimeThreadsUnreadProvider);
       },
     );
