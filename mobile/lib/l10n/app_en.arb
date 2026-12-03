@@ -4431,5 +4431,15 @@
   "statusReplyUnavailable": "This status has expired or been deleted.",
   "statusOverlayTextHint": "Write over media…",
   "statusColorFilter": "Color",
-  "statusOriginalColor": "Original"
+  "statusOriginalColor": "Original",
+  "babaSemanticLabel": "BABA, Pokou's AI",
+  "babaStateAsleep": "resting",
+  "babaStateWaking": "waking up",
+  "babaStateListening": "listening",
+  "babaStateThinking": "thinking",
+  "babaStateFallingAsleep": "falling asleep",
+  "searchScopeAds": "Ads",
+  "searchScopePots": "Money pools",
+  "searchScopePharmacies": "Pharmacies",
+  "searchScopeChannels": "Channels"
 }

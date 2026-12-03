@@ -166,7 +166,7 @@ class KoryPot {
   final int? amountPerMember;
   final String? period; // WEEKLY | MONTHLY
   final DateTime? dueAt;
-  final String status; // OPEN | CLOSED
+  final String status; // OPEN | PENDING (tontine) | CLOSED | FROZEN
   final int confirmedTotal;
   final int myConfirmedTotal;
   final int? pendingCount;
@@ -175,7 +175,15 @@ class KoryPot {
   final String joinCode;
   final List<KoryEntry> entries;
 
+  /// Ouverte aux contributions. Une tontine qui attend encore ses membres
+  /// (PENDING) ne l'est pas — mais elle n'est pas clôturée pour autant :
+  /// pour ranger une collecte, voir [isClosed].
   bool get isOpen => status == 'OPEN';
+
+  /// Terminée pour de bon. Seul ce statut range une collecte sous
+  /// « Clôturées » : une tontine naît PENDING, et `!isOpen` l'y mettait
+  /// avant même qu'elle commence.
+  bool get isClosed => status == 'CLOSED';
 
   /// Gelée par l'équipe le temps d'une vérification : lisible, figée.
   bool get isFrozen => status == 'FROZEN';

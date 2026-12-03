@@ -10060,5 +10060,15 @@
   "statusReplyUnavailable": "Ce statut a expiré ou a été supprimé.",
   "statusOverlayTextHint": "Écrire sur le média…",
   "statusColorFilter": "Couleur",
-  "statusOriginalColor": "Original"
+  "statusOriginalColor": "Original",
+  "babaSemanticLabel": "BABA, l'IA de Pokou",
+  "babaStateAsleep": "au repos",
+  "babaStateWaking": "se réveille",
+  "babaStateListening": "à l'écoute",
+  "babaStateThinking": "réfléchit",
+  "babaStateFallingAsleep": "s'endort",
+  "searchScopeAds": "Annonces",
+  "searchScopePots": "Cagnottes",
+  "searchScopePharmacies": "Pharmacies",
+  "searchScopeChannels": "Chaînes"
 }

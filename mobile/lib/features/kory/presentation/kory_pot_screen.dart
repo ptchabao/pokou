@@ -317,8 +317,15 @@ class _CagnotteView extends ConsumerWidget {
   }
 }
 
-/// « Ouverte » / « Clôturée » : icône et mot, jamais la couleur seule.
-Widget koryOpenPill(L l, KoryPot pot) => pot.isOpen
+/// « Ouverte » / « En attente » / « Clôturée » : icône et mot, jamais la
+/// couleur seule. Une tontine en attente de ses membres n'est pas close.
+Widget koryOpenPill(L l, KoryPot pot) => pot.isPending
+    ? KoryStatusPill(
+        icon: Icons.hourglass_empty,
+        label: l.koryXWaiting,
+        color: AppColors.securityWarning,
+      )
+    : pot.isOpen
     ? KoryStatusPill(
         icon: Icons.lock_open,
         label: l.koryOpen,

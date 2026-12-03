@@ -18,8 +18,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../settings/presentation/backup_screens.dart';
 import '../../status/presentation/status_strip.dart';
 import '../../../core/theme/app_radius.dart';
-import '../../../core/widgets/assistant_orb.dart';
-import '../../../core/widgets/pokou_illustration.dart';
+import '../../../core/widgets/baba_avatar.dart';
 import '../../../core/widgets/identity_avatar.dart';
 import '../../groups/presentation/group_invitation_card.dart';
 import '../../../core/widgets/verified_badge.dart';
@@ -1703,7 +1702,7 @@ class _BabaFab extends ConsumerWidget {
             ),
             for (final monitor in monitors)
               ListTile(
-                leading: const AssistantOrb(size: 32),
+                leading: const BabaAvatar(size: 32, interactive: false),
                 title: Text(monitor.name),
                 subtitle: Text(
                   monitor.intention,
@@ -1723,31 +1722,12 @@ class _BabaFab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // La tête du vieil homme, sur un rond clair bordé : il se distingue de
-    // la bulle « + », plus grande et pleine, juste dessous.
-    return Semantics(
-      button: true,
-      label: L.of(context).navBaba,
-      child: Material(
-        color: AppColors.surface,
-        elevation: 2,
-        shape: const CircleBorder(
-          side: BorderSide(color: AppColors.brandOr, width: 1.5),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => _open(context, ref),
-          child: const SizedBox(
-            width: 46,
-            height: 46,
-            child: Padding(
-              padding: EdgeInsets.all(3),
-              child: PokouIllustration(PokouIllustrations.baba, height: 40),
-            ),
-          ),
-        ),
-      ),
-    );
+    // Le médaillon de BABA, cadre doré compris : plus de rond ni de
+    // ClipOval autour (le guide interdit de recadrer). Au toucher il ouvre
+    // les yeux, puis la discussion s'ouvre (onOpen) — 350 ms qui montrent
+    // qu'on réveille quelqu'un. 46 dp : au-dessus de la zone tactile de
+    // 44 dp exigée.
+    return BabaAvatar(size: 46, onOpen: () => _open(context, ref));
   }
 }
 

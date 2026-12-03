@@ -216,6 +216,10 @@ flutter:
     - assets/fonts/
     - assets/audio/ringback.wav
     - assets/illustrations/
+    # BABA, l'IA de Pokou (pack d'intégration v1.0) : cinq états en WebP,
+    # variantes 2.0x/ 3.0x/ 4.0x/ choisies par Flutter selon la densité —
+    # voir core/widgets/baba_avatar.dart.
+    - assets/baba/
     # Icônes et logos dessinés pour Pokou (paquet « pokou-icones » du
     # 6 novembre 2026, voir core/widgets/pokou_icon.dart).
     - assets/icons/modules/

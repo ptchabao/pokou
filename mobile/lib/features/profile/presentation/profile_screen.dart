@@ -18,7 +18,7 @@ import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_elevation.dart';
 import '../../../core/theme/app_radius.dart';
-import '../../../core/widgets/assistant_orb.dart';
+import '../../../core/widgets/baba_avatar.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../../core/security/app_lock.dart';
@@ -308,7 +308,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             for (final monitor in monitors)
               ListTile(
-                leading: const AssistantOrb(size: 32),
+                leading: const BabaAvatar(size: 32, interactive: false),
                 title: Text(monitor.name),
                 subtitle: Text(
                   monitor.intention,
@@ -794,7 +794,7 @@ class _MahizuCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const AssistantOrb(size: 36),
+            const BabaAvatar(size: 36, interactive: false),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

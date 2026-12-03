@@ -73,7 +73,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '+22890123456');
     await tester.pump();
     await _acceptTermsAndContinue(tester);
-    // Pas de pumpAndSettle : AssistantOrb anime en continu (voir plus bas) ;
+    // Pas de pumpAndSettle : BabaAvatar peut animer en continu (voir plus bas) ;
     // quelques pump() bornés suffisent à laisser la navigation vers /otp se
     // produire.
     await tester.pump();
@@ -98,7 +98,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '+22890123456');
     await tester.pump();
     await _acceptTermsAndContinue(tester);
-    // Pas de pumpAndSettle ici : AssistantOrb tourne une animation "respiration"
+    // Pas de pumpAndSettle ici : BabaAvatar peut tourner une animation
     // infinie tant que cet écran reste visible (elle ne se met en pause que
     // hors-écran, via TickerMode), donc pumpAndSettle n'atteindrait jamais un
     // état stable — quelques pump() bornés suffisent pour laisser le Future

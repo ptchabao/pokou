@@ -16101,4 +16101,34 @@ class LEs extends L {
 
   @override
   String get statusOriginalColor => 'Original';
+
+  @override
+  String get babaSemanticLabel => 'BABA, la IA de Pokou';
+
+  @override
+  String get babaStateAsleep => 'en reposo';
+
+  @override
+  String get babaStateWaking => 'se despierta';
+
+  @override
+  String get babaStateListening => 'escuchando';
+
+  @override
+  String get babaStateThinking => 'pensando';
+
+  @override
+  String get babaStateFallingAsleep => 'se duerme';
+
+  @override
+  String get searchScopeAds => 'Anuncios';
+
+  @override
+  String get searchScopePots => 'Botes';
+
+  @override
+  String get searchScopePharmacies => 'Farmacias';
+
+  @override
+  String get searchScopeChannels => 'Canales';
 }

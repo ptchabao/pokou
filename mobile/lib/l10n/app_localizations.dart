@@ -26368,6 +26368,66 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Original'**
   String get statusOriginalColor;
+
+  /// No description provided for @babaSemanticLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'BABA, l\'IA de Pokou'**
+  String get babaSemanticLabel;
+
+  /// No description provided for @babaStateAsleep.
+  ///
+  /// In fr, this message translates to:
+  /// **'au repos'**
+  String get babaStateAsleep;
+
+  /// No description provided for @babaStateWaking.
+  ///
+  /// In fr, this message translates to:
+  /// **'se réveille'**
+  String get babaStateWaking;
+
+  /// No description provided for @babaStateListening.
+  ///
+  /// In fr, this message translates to:
+  /// **'à l\'écoute'**
+  String get babaStateListening;
+
+  /// No description provided for @babaStateThinking.
+  ///
+  /// In fr, this message translates to:
+  /// **'réfléchit'**
+  String get babaStateThinking;
+
+  /// No description provided for @babaStateFallingAsleep.
+  ///
+  /// In fr, this message translates to:
+  /// **'s\'endort'**
+  String get babaStateFallingAsleep;
+
+  /// No description provided for @searchScopeAds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces'**
+  String get searchScopeAds;
+
+  /// No description provided for @searchScopePots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cagnottes'**
+  String get searchScopePots;
+
+  /// No description provided for @searchScopePharmacies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacies'**
+  String get searchScopePharmacies;
+
+  /// No description provided for @searchScopeChannels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaînes'**
+  String get searchScopeChannels;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

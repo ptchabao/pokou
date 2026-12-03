@@ -16167,4 +16167,34 @@ class LRu extends L {
 
   @override
   String get statusOriginalColor => 'Original';
+
+  @override
+  String get babaSemanticLabel => 'БАБА, ИИ Pokou';
+
+  @override
+  String get babaStateAsleep => 'отдыхает';
+
+  @override
+  String get babaStateWaking => 'просыпается';
+
+  @override
+  String get babaStateListening => 'слушает';
+
+  @override
+  String get babaStateThinking => 'думает';
+
+  @override
+  String get babaStateFallingAsleep => 'засыпает';
+
+  @override
+  String get searchScopeAds => 'Объявления';
+
+  @override
+  String get searchScopePots => 'Сборы';
+
+  @override
+  String get searchScopePharmacies => 'Аптеки';
+
+  @override
+  String get searchScopeChannels => 'Каналы';
 }

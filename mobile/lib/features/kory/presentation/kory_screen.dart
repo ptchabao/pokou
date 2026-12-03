@@ -48,6 +48,10 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
 
   void _showAll() => setState(() => _filter = KoryHomeFilter.all);
 
+  void _openArchives() => Navigator.of(context).push(
+    MaterialPageRoute(builder: (_) => const KoryArchivesScreen()),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -55,7 +59,9 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
     final summary = ref.watch(korySummaryProvider);
     final items = pots.valueOrNull;
     final toReview = summary.valueOrNull?.toReviewCount ?? 0;
-    final open = [...?items?.where((pot) => pot.isOpen)];
+    // Les collectes en cours, tontines en attente comprises : le compteur
+    // suit le filtre « En cours ».
+    final open = [...?items?.where((pot) => !pot.isClosed)];
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -82,10 +88,17 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
                 leading: const PokouModuleLogo(PokouModule.kory, size: 38),
                 // Maquette p.14 : ni cloche ni photo dans l'en-tête de Kory.
                 // La loupe y prend la place de la barre de recherche, qui
-                // mangeait le haut de la page ; elle mène aussi aux archives.
+                // mangeait le haut de la page. Les archives ont leur propre
+                // entrée à côté : passer par la recherche pour les trouver
+                // n'était pas évident.
                 showBell: false,
                 showAvatar: false,
                 actions: [
+                  IconButton(
+                    tooltip: l.koryTArchives,
+                    icon: const Icon(Icons.inventory_2_outlined),
+                    onPressed: _openArchives,
+                  ),
                   IconButton(
                     tooltip: l.koryTSearch,
                     icon: const Icon(Icons.search),
@@ -231,7 +244,7 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
       for (final pot in items)
         if (filter.matches(pot)) pot,
     ];
-    final shownOpen = shown.where((pot) => pot.isOpen).length;
+    final shownOpen = shown.where((pot) => !pot.isClosed).length;
     // « À la une » : les collectes ouvertes qui ont une échéance, la plus
     // proche d'abord. Un filtre la replie : on cherche alors dans la liste,
     // pas dans une vitrine.
@@ -313,6 +326,18 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
             itemBuilder: (_, index) => KoryPotCard(pot: shown[index]),
           ),
         ),
+      // Au bout de la liste, là où l'on cherche une collecte terminée.
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: KoryActionRow(
+            icon: Icons.inventory_2_outlined,
+            title: l.koryTArchives,
+            subtitle: l.koryTArchivesHint,
+            onTap: _openArchives,
+          ),
+        ),
+      ),
       const SliverToBoxAdapter(child: SizedBox(height: 120)),
     ];
   }
@@ -449,7 +474,14 @@ class KoryPotCard extends ConsumerWidget {
         : round?.beneficiaryName != null
         ? l.koryHomeBeneficiary(round!.beneficiaryName!)
         : l.koryTotalConfirmed;
-    final signal = !pot.isOpen
+    final signal = pot.isPending
+        // Tontine qui attend ses membres : ni ouverte ni clôturée.
+        ? KoryStatusPill(
+            icon: Icons.hourglass_empty,
+            label: l.koryXWaiting,
+            color: AppColors.securityWarning,
+          )
+        : !pot.isOpen
         ? KoryStatusPill(
             icon: Icons.lock_outline,
             label: l.koryClosed,

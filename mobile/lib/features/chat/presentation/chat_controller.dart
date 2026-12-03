@@ -160,8 +160,8 @@ class ChatController extends StateNotifier<ChatState> {
           sending: false,
         );
       }
-      // Prolonge le signal visuel silencieux de l'Orb dans le physique —
-      // voir assistant_orb.dart et le brief "design sombre et silencieux".
+      // Prolonge dans le physique la fin de réflexion de BABA (sa bulle
+      // « … » s'efface) — voir baba_avatar.dart.
       HapticFeedback.lightImpact();
     } catch (error) {
       // Un échec côté client ne veut pas dire que le serveur n'a rien fait :
