@@ -32,11 +32,18 @@ Future<void> openDiscussion(
   }
   final me = myUserId;
   // Une communauté s'OUVRE sur ses groupes : elle n'a pas de fil à elle.
-  if (discussion.isCommunity) {
+  // COM-1 : la ligne Annonces mène à l'ACCUEIL de sa communauté, d'où l'on
+  // voit ses annonces et tous ses groupes.
+  if (discussion.isCommunity ||
+      (discussion.isAnnouncement && discussion.communityId != null)) {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) =>
-            CommunityDetailScreen(communityId: discussion.id!, myUserId: me),
+        builder: (_) => CommunityDetailScreen(
+          communityId: discussion.isCommunity
+              ? discussion.id!
+              : discussion.communityId!,
+          myUserId: me,
+        ),
       ),
     );
     return;

@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
-
-import '../../../l10n/app_localizations.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
 
+import '../../../core/api/api_exceptions.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_radius.dart';
-import '../../../core/widgets/contact_avatar.dart';
+import '../../../core/widgets/pokou_sheet.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../contacts/data/conversation_summary.dart';
+import '../../contacts/presentation/discussions_controller.dart';
 import '../../groups/presentation/group_controller.dart';
 import '../../groups/presentation/group_conversation_screen.dart';
 import '../data/community_model.dart';
+import '../data/community_repository.dart';
+import 'communities_filter_view.dart';
+import 'community_admin_screens.dart';
 import 'community_controller.dart';
-import '../../../core/widgets/pokou_context_menu.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/pokou_sheet.dart';
+import 'community_info_screen.dart';
+import 'community_link_screen.dart';
+import 'community_widgets.dart';
 
-/// Détail d'une communauté : son groupe d'annonces en tête, puis ses autres
-/// groupes. Les actions d'administration n'apparaissent que si le serveur
-/// nous en donne le droit (`can_manage`).
+/// L'accueil d'une communauté : vue administratrice (COM-9) ou vue membre
+/// (COM-19), selon ce que le serveur dit de mes droits (`can_manage`).
+///
+/// Garde le nom historique `CommunityDetailScreen` : la liste, les liens
+/// profonds et « Rejoindre par lien » l'ouvrent déjà sous ce nom.
 class CommunityDetailScreen extends ConsumerWidget {
   const CommunityDetailScreen({
     super.key,
@@ -29,7 +33,320 @@ class CommunityDetailScreen extends ConsumerWidget {
   final int communityId;
   final int myUserId;
 
-  void _openGroup(BuildContext context, CommunityGroup group) {
+  Future<void> _refresh(WidgetRef ref) async {
+    ref.invalidate(communityDetailProvider(communityId));
+    await ref.read(communityDetailProvider(communityId).future);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L.of(context);
+    final async = ref.watch(communityDetailProvider(communityId));
+    final community = async.valueOrNull;
+    final discussions =
+        ref.watch(discussionsProvider).valueOrNull ?? const [];
+    final byGroup = {
+      for (final d in discussions)
+        if (d.kind == 'group' && d.id != null) d.id!: d,
+    };
+
+    if (community == null) {
+      final error = async.error;
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: CommunityAppBar(title: l.communityOne),
+        body: Center(
+          child: async.isLoading
+              ? const CircularProgressIndicator()
+              : Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    // 403 : retiré, ou parti — « Tu ne fais plus partie de
+                    // cette communauté » (COM-15).
+                    error is ApiException && error.statusCode == 403
+                        ? l.comNoLongerMember
+                        : l.communityUnavailable,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.textSecondary),
+                  ),
+                ),
+        ),
+      );
+    }
+
+    final admin = community.canManage;
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: CommunityAppBar(
+        title: community.name,
+        subtitle: l.comHeaderSubtitle(community.memberCount),
+        subtitleIcon: Icons.holiday_village_outlined,
+        leading: CommunityAvatar(
+          name: community.name,
+          avatar: community.avatar,
+          size: 40,
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(admin ? Icons.settings_outlined : Icons.info_outline),
+            color: AppColors.textPrimary,
+            tooltip: admin ? l.comManageTitle : l.comInfoTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => admin
+                    ? CommunityManageScreen(
+                        communityId: communityId,
+                        myUserId: myUserId,
+                      )
+                    : CommunityInfoScreen(
+                        communityId: communityId,
+                        myUserId: myUserId,
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: () => _refresh(ref),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+          children: [
+            if (!community.isActive) ...[
+              CommunityCallout(text: l.comDeactivatedNote),
+              const SizedBox(height: 12),
+            ] else if (admin) ...[
+              if ((community.description ?? '').isNotEmpty) ...[
+                Text(
+                  community.description!,
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    height: 1.4,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              _AdminActions(community: community, myUserId: myUserId),
+              const SizedBox(height: 12),
+            ] else ...[
+              CommunityCallout(
+                text: l.comWelcomeMember,
+                tone: CalloutTone.green,
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (community.announcements != null)
+              CommunityCard(
+                children: [
+                  CommunityGroupActivityRow(
+                    group: community.announcements!,
+                    title: l.comAnnouncements,
+                    summary: byGroup[community.announcements!.id],
+                    onTap: () => _openGroup(
+                      context,
+                      community.announcements!,
+                      community.name,
+                    ),
+                  ),
+                ],
+              ),
+            ..._groupSections(context, ref, l, community, byGroup),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openGroup(BuildContext context, CommunityGroup group, String title) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => GroupConversationScreen(
+          myUserId: myUserId,
+          groupId: group.id,
+          groupName: title,
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _groupSections(
+    BuildContext context,
+    WidgetRef ref,
+    L l,
+    Community community,
+    Map<int, ConversationSummary> byGroup,
+  ) {
+    final mine = community.topicGroups.where((g) => g.isMember).toList();
+    final others = community.topicGroups.where((g) => !g.isMember).toList();
+    return [
+      if (mine.isNotEmpty) ...[
+        CommunitySectionLabel(l.comYourGroups, count: mine.length),
+        CommunityCard(
+          children: [
+            for (final group in mine)
+              CommunityGroupActivityRow(
+                group: group,
+                title: group.name,
+                subtitle: l.comMemberCount(group.memberCount),
+                summary: byGroup[group.id],
+                onTap: () => _openGroup(context, group, group.name),
+              ),
+          ],
+        ),
+      ],
+      if (others.isNotEmpty && community.isActive) ...[
+        CommunitySectionLabel(
+          community.canManage ? l.comOtherGroups : l.comGroupsToJoin,
+          count: others.length,
+        ),
+        CommunityCard(
+          children: [
+            for (final group in others)
+              CommunityTile(
+                leading: CommunityAvatar(
+                  name: group.name,
+                  avatar: group.avatar,
+                  square: false,
+                  size: 42,
+                ),
+                title: group.name,
+                subtitle: group.joinApproval
+                    ? l.comMembersOnRequest(group.memberCount)
+                    : l.comMemberCount(group.memberCount),
+                trailing: group.requestPending
+                    ? Text(
+                        l.comRequested,
+                        style: TextStyle(color: AppColors.textSecondary),
+                      )
+                    : CommunityPillButton(
+                        label: group.joinApproval ? l.comAsk : l.comJoin,
+                        onPressed: () => showCommunityGroupSheet(
+                          context,
+                          ref,
+                          community: community,
+                          group: group,
+                          myUserId: myUserId,
+                        ),
+                      ),
+                onTap: () => showCommunityGroupSheet(
+                  context,
+                  ref,
+                  community: community,
+                  group: group,
+                  myUserId: myUserId,
+                ),
+              ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+          child: Text(
+            l.comOnRequestNote,
+            style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+          ),
+        ),
+      ],
+    ];
+  }
+}
+
+/// « Inviter · Groupe · Membres · Demandes » (COM-9).
+class _AdminActions extends StatelessWidget {
+  const _AdminActions({required this.community, required this.myUserId});
+  final Community community;
+  final int myUserId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    void push(Widget screen) => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => screen));
+    return Row(
+      children: [
+        Expanded(
+          child: CommunityActionBox(
+            icon: Icons.person_add_alt_outlined,
+            label: l.comInvite,
+            onTap: () =>
+                push(CommunityLinkScreen(communityId: community.id)),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: CommunityActionBox(
+            icon: Icons.add,
+            label: l.comGroup,
+            onTap: () => push(
+              CommunityGroupsScreen(
+                communityId: community.id,
+                myUserId: myUserId,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: CommunityActionBox(
+            icon: Icons.group_outlined,
+            label: l.comMembers,
+            onTap: () => push(
+              CommunityMembersScreen(
+                communityId: community.id,
+                myUserId: myUserId,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: CommunityActionBox(
+            icon: Icons.notifications_none,
+            label: l.comRequests,
+            badge: community.pendingCount,
+            onTap: () =>
+                push(CommunityRequestsScreen(communityId: community.id)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// COM-21 — l'aperçu d'un groupe, puis « Rejoindre le groupe » (ou
+/// « Demander » pour un groupe sur demande).
+Future<void> showCommunityGroupSheet(
+  BuildContext context,
+  WidgetRef ref, {
+  required Community community,
+  required CommunityGroup group,
+  required int myUserId,
+}) async {
+  final repository = ref.read(communityRepositoryProvider);
+  final joined = await showPokouSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    showDragHandle: true,
+    builder: (sheetContext) => _GroupSheet(
+      community: community,
+      group: group,
+      preview: repository.previewGroup(
+        communityId: community.id,
+        groupId: group.id,
+      ),
+    ),
+  );
+  if (joined != true || !context.mounted) return;
+  final l = L.of(context);
+  try {
+    await repository.joinGroup(communityId: community.id, groupId: group.id);
+    ref.invalidate(communityDetailProvider(community.id));
+    ref.invalidate(myCommunitiesProvider);
+    ref.invalidate(myGroupsProvider);
+    ref.invalidate(discussionsProvider);
+    if (!context.mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => GroupConversationScreen(
@@ -39,751 +356,133 @@ class CommunityDetailScreen extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _refresh(WidgetRef ref) async {
-    ref.invalidate(communityDetailProvider(communityId));
-    await ref.read(communityDetailProvider(communityId).future);
-  }
-
-  Future<void> _rename(
-    BuildContext context,
-    WidgetRef ref,
-    Community community,
-  ) async {
-    final nameController = TextEditingController(text: community.name);
-    final descriptionController = TextEditingController(
-      text: community.description ?? '',
-    );
-    final saved = await showPokouSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
-      builder: (sheetContext) => Padding(
-        padding: EdgeInsets.only(
-          left: 20,
-          right: 20,
-          top: 20,
-          bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 20,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              L.of(context).communityEdit,
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              contextMenuBuilder: pokouContextMenuBuilder,
-              controller: nameController,
-              autofocus: true,
-              maxLength: 255,
-              decoration: InputDecoration(
-                hintText: L.of(context).commonName,
-                counterText: '',
-              ),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              contextMenuBuilder: pokouContextMenuBuilder,
-              controller: descriptionController,
-              maxLength: 2000,
-              maxLines: 3,
-              decoration: InputDecoration(
-                hintText: L.of(context).marketDescription,
-                counterText: '',
-              ),
-            ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(sheetContext, true),
-              child: Text(L.of(context).actionSave),
-            ),
-          ],
-        ),
-      ),
-    );
-    final name = nameController.text.trim();
-    final description = descriptionController.text.trim();
-    nameController.dispose();
-    descriptionController.dispose();
-    if (saved != true || name.isEmpty || !context.mounted) return;
-
-    try {
-      await ref
-          .read(communityRepositoryProvider)
-          .update(
-            communityId: communityId,
-            name: name,
-            description: description,
-          );
-      ref.invalidate(communityDetailProvider(communityId));
-      ref.invalidate(myCommunitiesProvider);
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).communityEditFailed)),
-        );
-      }
-    }
-  }
-
-  /// Rattacher un groupe existant que j'administre, ou en créer un dans la
-  /// communauté.
-  Future<void> _addGroup(
-    BuildContext context,
-    WidgetRef ref,
-    Community community,
-  ) async {
-    final attachedIds = community.groups.map((group) => group.id).toSet();
-    final mine = ref
-        .read(myGroupsProvider)
-        .maybeWhen(
-          data: (groups) =>
-              groups.where((g) => !attachedIds.contains(g.id)).toList(),
-          orElse: () => const [],
-        );
-
-    final choice = await showPokouSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
-      builder: (sheetContext) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
-              child: Text(
-                L.of(context).communityAddGroup,
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
-            ),
-            ListTile(
-              leading: Icon(
-                Icons.group_add_outlined,
-                color: AppColors.accentPrimaryDark,
-              ),
-              title: Text(L.of(context).communityNewGroup),
-              onTap: () => Navigator.pop(sheetContext, 'new'),
-            ),
-            if (mine.isNotEmpty) ...[
-              const Divider(height: 1),
-              Padding(
-                padding: EdgeInsets.fromLTRB(20, 12, 20, 4),
-                child: Text(
-                  L.of(context).communityAttachGroup,
-                  style: TextStyle(fontSize: 12, color: AppColors.textMuted),
-                ),
-              ),
-              for (final group in mine)
-                ListTile(
-                  leading: Icon(
-                    Icons.groups_outlined,
-                    color: AppColors.textMuted,
-                  ),
-                  title: Text(group.name),
-                  subtitle: Text(
-                    '${group.memberCount} participant${group.memberCount > 1 ? 's' : ''}',
-                  ),
-                  onTap: () =>
-                      Navigator.pop(sheetContext, 'attach:${group.id}'),
-                ),
-            ] else
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                child: Text(
-                  L.of(context).communityNoGroupToAttach,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textMuted,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (choice == null || !context.mounted) return;
-
-    if (choice == 'new') {
-      final controller = TextEditingController();
-      final name = await showPokouSheet<String>(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: AppColors.surface,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.bottomSheet,
-        ),
-        builder: (sheetContext) => Padding(
-          padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 20,
-            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 20,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                L.of(context).groupName,
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                contextMenuBuilder: pokouContextMenuBuilder,
-                controller: controller,
-                autofocus: true,
-                maxLength: 255,
-                decoration: const InputDecoration(counterText: ''),
-                onSubmitted: (value) => Navigator.pop(sheetContext, value),
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () => Navigator.pop(sheetContext, controller.text),
-                child: Text(L.of(context).actionCreate),
-              ),
-            ],
-          ),
-        ),
+  } on CommunityGroupJoinPending {
+    ref.invalidate(communityDetailProvider(community.id));
+    if (context.mounted) communitySnack(context, l.comGroupRequestSent);
+  } catch (exc) {
+    if (context.mounted) {
+      communitySnack(
+        context,
+        exc is ApiException ? exc.message : l.communityActionFailed,
       );
-      final trimmed = name?.trim() ?? '';
-      controller.dispose();
-      if (trimmed.isEmpty || !context.mounted) return;
-      await _submitAddGroup(context, ref, name: trimmed);
-      return;
-    }
-
-    final groupId = int.tryParse(choice.substring('attach:'.length));
-    if (groupId != null) await _submitAddGroup(context, ref, groupId: groupId);
-  }
-
-  Future<void> _submitAddGroup(
-    BuildContext context,
-    WidgetRef ref, {
-    int? groupId,
-    String? name,
-  }) async {
-    try {
-      await ref
-          .read(communityRepositoryProvider)
-          .addGroup(communityId: communityId, groupId: groupId, name: name);
-      ref.invalidate(communityDetailProvider(communityId));
-      ref.invalidate(myGroupsProvider);
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).communityAddGroupFailed)),
-        );
-      }
     }
   }
+}
 
-  Future<void> _detachGroup(
-    BuildContext context,
-    WidgetRef ref,
-    CommunityGroup group,
-  ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(L.of(context).communityDetachTitle(group.name)),
-        content: Text(L.of(context).communityDetachBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(L.of(context).actionCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(L.of(context).communityDetach),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !context.mounted) return;
+class _GroupSheet extends StatelessWidget {
+  const _GroupSheet({
+    required this.community,
+    required this.group,
+    required this.preview,
+  });
 
-    try {
-      await ref
-          .read(communityRepositoryProvider)
-          .removeGroup(communityId: communityId, groupId: group.id);
-      ref.invalidate(communityDetailProvider(communityId));
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).communityDetachFailed)),
-        );
-      }
-    }
-  }
-
-  Future<void> _manageInviteLink(
-    BuildContext context,
-    WidgetRef ref,
-    Community community,
-  ) async {
-    final repository = ref.read(communityRepositoryProvider);
-    var code = community.inviteCode;
-    if (code == null) {
-      try {
-        code = await repository.createInviteLink(communityId);
-        ref.invalidate(communityDetailProvider(communityId));
-      } catch (_) {
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(L.of(context).communityLinkFailed)),
-          );
-        }
-        return;
-      }
-    }
-    if (!context.mounted) return;
-
-    final link = communityInviteLinkFor(code);
-    final action = await showPokouSheet<String>(
-      scrollable: true,
-      context: context,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
-              child: Text(
-                L.of(context).groupInviteLink,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-              child: Text(
-                link,
-                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                L.of(context).communityLinkNote,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textMuted,
-                  height: 1.4,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            ListTile(
-              leading: Icon(
-                Icons.share_outlined,
-                color: AppColors.accentPrimaryDark,
-              ),
-              title: Text(L.of(context).actionShare),
-              onTap: () => Navigator.pop(sheetContext, 'share'),
-            ),
-            ListTile(
-              leading: Icon(Icons.copy, color: AppColors.accentPrimaryDark),
-              title: Text(L.of(context).groupCopyLink),
-              onTap: () => Navigator.pop(sheetContext, 'copy'),
-            ),
-            ListTile(
-              leading: Icon(
-                Icons.autorenew,
-                color: AppColors.accentPrimaryDark,
-              ),
-              title: Text(L.of(context).groupRegenLink),
-              onTap: () => Navigator.pop(sheetContext, 'rotate'),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.link_off,
-                color: AppColors.semanticError,
-              ),
-              title: Text(
-                L.of(context).groupDisableLink,
-                style: TextStyle(color: AppColors.semanticError),
-              ),
-              onTap: () => Navigator.pop(sheetContext, 'revoke'),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (action == null || !context.mounted) return;
-
-    if (action == 'share') {
-      await Share.share(
-        '${community.name} — Rejoignez notre communauté sur Pokou Messenger : $link',
-        subject: community.name,
-      );
-      return;
-    }
-    if (action == 'copy') {
-      await Clipboard.setData(ClipboardData(text: link));
-      if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(L.of(context).groupLinkCopied)));
-      }
-      return;
-    }
-    try {
-      if (action == 'rotate') {
-        await repository.createInviteLink(communityId);
-      } else {
-        await repository.revokeInviteLink(communityId);
-      }
-      ref.invalidate(communityDetailProvider(communityId));
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).communityActionFailed)),
-        );
-      }
-    }
-  }
-
-  Future<void> _leave(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(L.of(context).communityLeaveTitle),
-        content: Text(L.of(context).communityLeaveBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(L.of(context).actionCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(L.of(context).groupLeaveAction),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !context.mounted) return;
-
-    try {
-      await ref
-          .read(communityRepositoryProvider)
-          .removeMember(communityId: communityId, userId: myUserId);
-      ref.invalidate(myCommunitiesProvider);
-      ref.invalidate(myGroupsProvider);
-      if (context.mounted) Navigator.of(context).maybePop();
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).communityLeaveFailed)),
-        );
-      }
-    }
-  }
+  final Community community;
+  final CommunityGroup group;
+  final Future<CommunityGroup> preview;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final async = ref.watch(communityDetailProvider(communityId));
-
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: IconThemeData(color: AppColors.textPrimary),
-        title: Text(
-          async.maybeWhen(
-            data: (community) => community.name,
-            orElse: () => L.of(context).communityOne,
-          ),
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
-        ),
-      ),
-      body: SafeArea(
-        child: async.when(
-          loading: () => const SkeletonList(),
-          error: (_, _) => Center(
-            child: Padding(
-              padding: EdgeInsets.all(24),
-              child: Text(
-                L.of(context).communityUnavailable,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.textSecondary),
-              ),
-            ),
-          ),
-          data: (community) => RefreshIndicator(
-            onRefresh: () => _refresh(ref),
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: 32),
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return FutureBuilder<CommunityGroup>(
+      future: preview,
+      builder: (context, snapshot) {
+        final detail = snapshot.data ?? group;
+        final contacts = detail.contactsInGroup;
+        final creator = detail.creatorName;
+        return CommunitySheetFrame(
+          title: group.name,
+          children: [
+            Row(
               children: [
-                _Header(community: community),
-                if (community.canManage)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        _Action(
-                          icon: Icons.edit_outlined,
-                          label: L.of(context).conversationEdit,
-                          onTap: () => _rename(context, ref, community),
-                        ),
-                        _Action(
-                          icon: Icons.group_add_outlined,
-                          label: L.of(context).communityAddGroup,
-                          onTap: () => _addGroup(context, ref, community),
-                        ),
-                        _Action(
-                          icon: Icons.link,
-                          label: community.inviteCode == null
-                              ? L.of(context).communityCreateLink
-                              : L.of(context).groupInviteLink,
-                          onTap: () =>
-                              _manageInviteLink(context, ref, community),
-                        ),
-                      ],
-                    ),
-                  ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(20, 24, 20, 8),
-                  child: Text(
-                    L.of(context).communityGroups,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textMuted,
-                      letterSpacing: 0.4,
-                    ),
-                  ),
+                CommunityAvatar(
+                  name: group.name,
+                  avatar: group.avatar,
+                  square: false,
+                  size: 56,
                 ),
-                for (final group in community.groups)
-                  _GroupRow(
-                    group: group,
-                    canManage: community.canManage,
-                    onTap: () => _openGroup(context, group),
-                    onDetach: () => _detachGroup(context, ref, group),
-                  ),
-                const SizedBox(height: 24),
-                Center(
-                  child: TextButton(
-                    onPressed: () => _leave(context, ref),
-                    child: Text(
-                      L.of(context).communityLeave,
-                      style: TextStyle(
-                        color: AppColors.semanticError,
-                        fontWeight: FontWeight.w600,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.comCommunityGroup,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
-                    ),
+                      Text(
+                        creator == null
+                            ? l.comMemberCount(detail.memberCount)
+                            : l.comMembersCreatedBy(
+                                detail.memberCount,
+                                creator,
+                              ),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.community});
-
-  final Community community;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-      child: Column(
-        children: [
-          if (community.avatar != null)
-            ContactAvatar(
-              avatar: community.avatar,
-              displayName: community.name,
-              size: 72,
-            )
-          else
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.surfaceElevated,
-              ),
-              child: Icon(
-                Icons.workspaces_outline,
-                color: AppColors.textMuted,
-                size: 32,
-              ),
-            ),
-          const SizedBox(height: 12),
-          Text(
-            community.name,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '${community.memberCount} membre${community.memberCount > 1 ? 's' : ''} · '
-            '${community.groupCount} groupe${community.groupCount > 1 ? 's' : ''}',
-            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-          ),
-          if (community.description != null &&
-              community.description!.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text(
-              community.description!,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                color: AppColors.textSecondary,
-                height: 1.4,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Action extends StatelessWidget {
-  const _Action({required this.icon, required this.label, required this.onTap});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: AppRadius.chip,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          borderRadius: AppRadius.chip,
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 16, color: AppColors.accentPrimaryDark),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: AppColors.accentPrimaryDark,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _GroupRow extends StatelessWidget {
-  const _GroupRow({
-    required this.group,
-    required this.canManage,
-    required this.onTap,
-    required this.onDetach,
-  });
-
-  final CommunityGroup group;
-  final bool canManage;
-  final VoidCallback onTap;
-  final VoidCallback onDetach;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            if (group.avatar != null)
-              ContactAvatar(
-                avatar: group.avatar,
-                displayName: group.name,
-                size: 40,
-              )
-            else
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.surfaceElevated,
-                ),
-                child: Icon(
-                  group.isAnnouncement ? Icons.campaign_outlined : Icons.groups,
-                  color: AppColors.textMuted,
-                  size: 20,
-                ),
-              ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            if (contacts.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              Row(
                 children: [
-                  Text(
-                    group.name,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    group.isAnnouncement
-                        ? L.of(context).communityAnnouncements
-                        : '${group.memberCount} participant${group.memberCount > 1 ? 's' : ''}',
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
+                  for (final name in contacts.take(4))
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: CommunityAvatar(
+                        name: name,
+                        square: false,
+                        size: 32,
+                      ),
+                    ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      contacts.length <= 2
+                          ? contacts.join(', ')
+                          : l.comContactsInGroup(
+                              contacts.take(2).join(', '),
+                              contacts.length - 2,
+                            ),
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ),
                 ],
               ),
+            ],
+            const SizedBox(height: 14),
+            CommunityCallout(
+              text: l.comGroupVisibilityNote(detail.memberCount),
             ),
-            // Le groupe d'annonces ne se détache pas : il n'existe que par la
-            // communauté.
-            if (canManage && !group.isAnnouncement)
-              IconButton(
-                icon: Icon(
-                  Icons.link_off,
-                  size: 18,
-                  color: AppColors.textMuted,
-                ),
-                tooltip: L.of(context).communityDetach,
-                onPressed: onDetach,
+            const SizedBox(height: 14),
+            CommunityPrimaryButton(
+              label: group.joinApproval ? l.comAskToJoin : l.comJoinGroup,
+              onPressed: () => Navigator.of(context).pop(true),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.accentPrimaryDark,
+                minimumSize: const Size.fromHeight(48),
               ),
+              child: Text(
+                l.comNotNow,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 }

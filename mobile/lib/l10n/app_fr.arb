@@ -10040,5 +10040,449 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "comFilter": "Communautés",
+  "comNewCommunityHint": "Réunis plusieurs groupes autour d’un même sujet",
+  "comAnnouncements": "Annonces",
+  "comMembersAndGroups": "{members, plural, =1{1 membre} other{{members} membres}} · Annonces et {groups, plural, =0{aucun groupe} =1{1 groupe} other{{groups} groupes}}",
+  "@comMembersAndGroups": {
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "comSeeAllGroups": "Voir les {count} groupes",
+  "@comSeeAllGroups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comNoMessageYet": "Aucun message pour l’instant",
+  "comYesterday": "Hier",
+  "comEmptyTitle": "Aucune communauté pour l’instant",
+  "comEmptyBody": "Une communauté réunit plusieurs groupes autour d’un même sujet : ton école, ton quartier, ton association.",
+  "comCreateCta": "Créer une communauté",
+  "comEmptyLinkHint": "Tu as reçu un lien ? Ouvre-le dans la discussion où on te l’a envoyé.",
+  "comIntroTitle": "Réunis tes groupes dans une communauté",
+  "comIntroBody": "Pour une école, un quartier, une association : un seul endroit pour tous, et des groupes par sujet.",
+  "comIntroAnnounceTitle": "Une annonce pour tous",
+  "comIntroAnnounceBody": "Le groupe Annonces envoie tes messages à tous les membres, en une fois.",
+  "comIntroGroupsTitle": "Des groupes par sujet",
+  "comIntroGroupsBody": "Classes, sorties, covoiturage : chacun rejoint ceux qui le concernent.",
+  "comIntroNumbersTitle": "Des numéros protégés",
+  "comIntroNumbersBody": "Un membre ne voit les numéros que dans ses propres groupes. Ailleurs, il voit le nom de profil.",
+  "comIntroControlTitle": "Tu gardes la main",
+  "comIntroControlBody": "Les administrateurs valident les nouveaux membres et les groupes proposés.",
+  "comStart": "Commencer",
+  "comStepName": "Nom",
+  "comStepGroups": "Groupes",
+  "comStepCheck": "Vérifier",
+  "comStepSubtitleName": "nom et description",
+  "comStepSubtitleGroups": "groupes",
+  "comStepSubtitleCheck": "vérifier",
+  "comStepOf": "Étape {step} sur {total} · {label}",
+  "@comStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "comContinue": "Continuer",
+  "comContinueWithGroups": "Continuer avec {count, plural, =1{1 groupe} other{{count} groupes}}",
+  "@comContinueWithGroups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comCreateCommunity": "Créer la communauté",
+  "comPhotoTitle": "Photo de la communauté",
+  "comPhotoHint": "Facultative. Elle s’affiche en carré, pour la distinguer d’un groupe.",
+  "comNameCounter": "{count} sur {max} caractères",
+  "@comNameCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "comDescriptionLabel": "Description",
+  "comPublicInfoNote": "Le nom, la photo et la description sont visibles de toute personne qui reçoit le lien d’invitation.",
+  "comNewGroupHint": "Il naît directement dans la communauté",
+  "comYourGroups": "Tes groupes",
+  "comYourGroupsShort": "Tes groupes",
+  "comOnlyAdminGroups": "Seuls les groupes dont tu es administrateur peuvent être ajoutés.",
+  "comMemberCount": "{count, plural, =1{1 membre} other{{count} membres}}",
+  "@comMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAnnouncementsCreatedNote": "Le groupe Annonces est créé d’office : tous les membres des groupes ajoutés le reçoivent.",
+  "comCreatedByYou": "Communauté · créée par toi",
+  "comCheckGroups": "Groupes",
+  "comCheckMembers": "Membres",
+  "comCheckAdmin": "Administration",
+  "comCheckWhoAddsGroups": "Qui ajoute des groupes",
+  "comCheckNewMembers": "Nouveaux membres",
+  "comAnnouncementsPlus": "Annonces + {count, plural, =0{aucun groupe} =1{1 groupe} other{{count} groupes}}",
+  "@comAnnouncementsPlus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAnnouncementsPlusShort": "Annonces + {count}",
+  "@comAnnouncementsPlusShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comPeople": "{count, plural, =1{1 personne} other{{count} personnes}}",
+  "@comPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comYou": "Toi",
+  "comTheAdmins": "Les administrateurs",
+  "comAdminsShort": "Admins",
+  "comValidatedByAdmin": "Validés par un admin",
+  "comMembersWarned": "{count, plural, =1{Le membre est prévenu} other{Les {count} membres sont prévenus}} dans leur groupe. Ils reçoivent désormais les annonces et peuvent quitter la communauté à tout moment.",
+  "@comMembersWarned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comReadyTitle": "Ta communauté est prête",
+  "comReadyBody": "{name} : Annonces et {groups, plural, =0{aucun groupe} =1{1 groupe} other{{groups} groupes}}. {members, plural, =1{1 membre} other{Les {members} membres ont été prévenus}}.",
+  "@comReadyBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "groups": {
+        "type": "int"
+      },
+      "members": {
+        "type": "int"
+      }
+    }
+  },
+  "comInviteOthers": "Inviter d’autres personnes",
+  "comInviteOthersBody": "Partage le lien : chaque personne voit un aperçu, puis un administrateur valide son entrée.",
+  "comCopy": "Copier",
+  "comShare": "Partager",
+  "comSave": "Enregistrer",
+  "comQrCode": "Code QR",
+  "comLinkCopied": "Lien copié",
+  "comOpenCommunity": "Ouvrir la communauté",
+  "comWriteFirstAnnouncement": "Écrire la première annonce",
+  "comQrSaved": "Code QR enregistré dans tes photos",
+  "comResetLink": "Réinitialiser le lien",
+  "comResetLinkHint": "L’ancien lien et l’ancien code ne marchent plus",
+  "comResetLinkConfirm": "Réinitialiser",
+  "comInviteLinkTitle": "Lien d’invitation",
+  "comNoLink": "Pas de lien actif pour l’instant.",
+  "comApproveMembers": "Approuver les nouveaux membres",
+  "comApproveMembersHint": "Un administrateur valide chaque entrée",
+  "comApproveMembersLinkHint": "Recommandé pour une école ou une association",
+  "comLinkOutsideNote": "Hors de Pokou, le lien ouvre une page d’aperçu qui invite à installer l’application.",
+  "comNoLongerMember": "Tu ne fais plus partie de cette communauté.",
+  "comHeaderSubtitle": "Communauté · {count, plural, =1{1 membre} other{{count} membres}}",
+  "@comHeaderSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comManageTitle": "Gérer la communauté",
+  "comInfoTitle": "Infos de la communauté",
+  "comDeactivatedNote": "Cette communauté a été désactivée. Ses groupes continuent sans elle ; Annonces reste lisible, en lecture seule.",
+  "comWelcomeMember": "Bienvenue ! Tu reçois les annonces de la communauté. Rejoins les groupes qui t’intéressent.",
+  "comOtherGroups": "Autres groupes",
+  "comGroupsToJoin": "Groupes que tu peux rejoindre",
+  "comMembersOnRequest": "{count, plural, =1{1 membre} other{{count} membres}} · sur demande",
+  "@comMembersOnRequest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comRequested": "Demandé",
+  "comAsk": "Demander",
+  "comJoin": "Rejoindre",
+  "comOnRequestNote": "Les groupes « sur demande » s’ouvrent après l’accord d’un administrateur du groupe.",
+  "comInvite": "Inviter",
+  "comGroup": "Groupe",
+  "comMembers": "Membres",
+  "comRequests": "Demandes",
+  "comGroupRequestSent": "Demande envoyée aux administrateurs du groupe.",
+  "comCommunityGroup": "Groupe de la communauté",
+  "comMembersCreatedBy": "{count, plural, =1{1 membre} other{{count} membres}} · créé par {name}",
+  "@comMembersCreatedBy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "comContactsInGroup": "{names} et {count, plural, =1{1 autre de tes contacts} other{{count} autres de tes contacts}}",
+  "@comContactsInGroup": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comGroupVisibilityNote": "Dans ce groupe, ton nom et ton numéro seront visibles de ses {count, plural, =1{1 membre} other{{count} membres}}.",
+  "@comGroupVisibilityNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAskToJoin": "Demander à rejoindre",
+  "comJoinGroup": "Rejoindre le groupe",
+  "comNotNow": "Pas maintenant",
+  "comPermissions": "Autorisations",
+  "comWhoAddsGroups": "Qui ajoute des groupes",
+  "comEveryone": "Tous",
+  "comEveryoneShort": "tous",
+  "comMembersProposeHint": "Les membres proposent, un admin valide",
+  "comOnlyAdminsAddGroups": "Seuls les administrateurs ajoutent des groupes",
+  "comPrivateReplies": "Réponses privées aux annonces",
+  "comPrivateRepliesHint": "Les membres répondent à l’auteur seulement",
+  "comNamePhotoDescription": "Nom, photo et description",
+  "comAdminsOnly": "Réservé aux administrateurs",
+  "comGroupsTitle": "Groupes",
+  "comMembersAndAdmins": "Membres et administrateurs",
+  "comPendingRequests": "Demandes en attente",
+  "comLinkActive": "Actif",
+  "comLinkInactive": "Inactif",
+  "comDeactivate": "Désactiver la communauté",
+  "comGroupsKeepSettings": "Chaque groupe garde ses propres administrateurs et réglages, mode preuve compris.",
+  "comNameAndMembers": "{name} · {count, plural, =1{1 membre} other{{count} membres}}",
+  "@comNameAndMembers": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAddOneOfYourGroups": "Ajouter un de tes groupes",
+  "comInCommunity": "Dans la communauté · {groups}",
+  "@comInCommunity": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
+  "comFixed": "Fixe",
+  "comRemove": "Retirer",
+  "comRemoveGroupNote": "Retirer un groupe ne le supprime pas : il redevient un groupe indépendant.",
+  "comAddGroups": "Ajouter {count, plural, =1{1 groupe} other{{count} groupes}}",
+  "@comAddGroups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAgoMinutes": "il y a {count} min",
+  "@comAgoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAgoHours": "il y a {count} h",
+  "@comAgoHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAgoDays": "il y a {count} j",
+  "@comAgoDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comProposedBy": "Proposé par {name} · {count, plural, =1{1 membre} other{{count} membres}}",
+  "@comProposedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comByCommunityLink": "Par le lien de la communauté · {ago}",
+  "@comByCommunityLink": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "comRefuse": "Refuser",
+  "comAccept": "Accepter",
+  "comNoRequests": "Aucune demande en attente.",
+  "comNewMembers": "Nouveaux membres",
+  "comProposedGroups": "Groupes proposés",
+  "comRefusedNote": "Ceux dont la demande est refusée n’en sont pas informés en détail : ils voient « Demande non acceptée ».",
+  "comRequestNotAccepted": "Demande non acceptée",
+  "comMemberSince": "Membre depuis le {date}",
+  "@comMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "comWriteTo": "Écrire à {name}",
+  "@comWriteTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "comSeeProfile": "Voir le profil",
+  "comMakeAdmin": "Nommer administrateur de la communauté",
+  "comMakeAdminHint": "Il pourra gérer les groupes, les membres et les annonces",
+  "comDismissAdmin": "Retirer le rôle d’administrateur",
+  "comRemoveFromCommunity": "Retirer de la communauté",
+  "comRemoveFromCommunityHint": "{name} quitte aussi ses groupes de la communauté",
+  "@comRemoveFromCommunityHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "comMemberMenuNote": "Seuls les administrateurs voient ce menu. La personne retirée voit « Tu ne fais plus partie de cette communauté ».",
+  "comCreator": "Créateur",
+  "comAdmin": "Admin",
+  "comAdmins": "Administrateurs",
+  "comSearchMember": "Rechercher un membre",
+  "comNumbersVisibleNote": "Tu vois les numéros parce que tu es administrateur. Un membre ne les voit que dans ses propres groupes.",
+  "comDeactivated": "Communauté désactivée.",
+  "comDeactivateTitle": "Désactiver {name} ?",
+  "@comDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "comDeactivateBody": "Les groupes ne disparaissent pas : seule la communauté qui les relie s’arrête.",
+  "comWhatChanges": "Ce qui change",
+  "comDeactivateGroupsStay": "{count, plural, =0{Les groupes restent} =1{Le groupe reste} other{Les {count} groupes restent}}, avec leurs membres et leurs messages : ils redeviennent des groupes indépendants.",
+  "@comDeactivateGroupsStay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comDeactivateReadOnly": "Annonces passe en lecture seule : chacun garde l’historique.",
+  "comDeactivateLinkStops": "Le lien d’invitation et le code QR ne marchent plus.",
+  "comDeactivateMembersWarned": "{count, plural, =1{Le membre est prévenu.} other{Les {count} membres sont prévenus.}}",
+  "@comDeactivateMembersWarned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comDefinitive": "Je comprends que c’est définitif.",
+  "comCreatedByOn": "créée par {name} le {date}",
+  "@comCreatedByOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "comCreatedBy": "créée par {name}",
+  "@comCreatedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "comAnnouncementNotifications": "Notifications des annonces",
+  "comNumberPrivacy": "Ton numéro est visible des administrateurs et des membres de tes groupes. Ailleurs dans la communauté, on voit ton nom de profil.",
+  "comLeaveBody": "Tu quittes {name} et les groupes où tu es : {groups}.",
+  "@comLeaveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
+  "comLeaveNote": "Seuls les administrateurs sont prévenus. Tu gardes l’historique de tes discussions.",
+  "comStay": "Rester",
+  "comReport": "Signaler la communauté",
+  "comReportBody": "L’équipe Pokou examinera cette communauté. Les administrateurs ne savent pas qui l’a signalée.",
+  "comReportConfirm": "Signaler",
+  "comReported": "Merci, la communauté a été signalée.",
+  "comJoinCommunity": "Rejoindre la communauté",
+  "comJoinRequestSent": "Demande envoyée : un administrateur doit valider ton entrée.",
+  "comOnRequest": "sur demande",
+  "comInviteNumberNote": "Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras."
 }

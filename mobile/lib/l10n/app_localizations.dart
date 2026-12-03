@@ -26254,6 +26254,1068 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Appui long : autres variantes'**
   String get pokoumojiVariantsHint;
+
+  /// No description provided for @comFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Communautés'**
+  String get comFilter;
+
+  /// No description provided for @comNewCommunityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunis plusieurs groupes autour d’un même sujet'**
+  String get comNewCommunityHint;
+
+  /// No description provided for @comAnnouncements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces'**
+  String get comAnnouncements;
+
+  /// No description provided for @comMembersAndGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'{members, plural, =1{1 membre} other{{members} membres}} · Annonces et {groups, plural, =0{aucun groupe} =1{1 groupe} other{{groups} groupes}}'**
+  String comMembersAndGroups(int members, int groups);
+
+  /// No description provided for @comSeeAllGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les {count} groupes'**
+  String comSeeAllGroups(int count);
+
+  /// No description provided for @comNoMessageYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message pour l’instant'**
+  String get comNoMessageYet;
+
+  /// No description provided for @comYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get comYesterday;
+
+  /// No description provided for @comEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune communauté pour l’instant'**
+  String get comEmptyTitle;
+
+  /// No description provided for @comEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une communauté réunit plusieurs groupes autour d’un même sujet : ton école, ton quartier, ton association.'**
+  String get comEmptyBody;
+
+  /// No description provided for @comCreateCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une communauté'**
+  String get comCreateCta;
+
+  /// No description provided for @comEmptyLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as reçu un lien ? Ouvre-le dans la discussion où on te l’a envoyé.'**
+  String get comEmptyLinkHint;
+
+  /// No description provided for @comIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunis tes groupes dans une communauté'**
+  String get comIntroTitle;
+
+  /// No description provided for @comIntroBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour une école, un quartier, une association : un seul endroit pour tous, et des groupes par sujet.'**
+  String get comIntroBody;
+
+  /// No description provided for @comIntroAnnounceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une annonce pour tous'**
+  String get comIntroAnnounceTitle;
+
+  /// No description provided for @comIntroAnnounceBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le groupe Annonces envoie tes messages à tous les membres, en une fois.'**
+  String get comIntroAnnounceBody;
+
+  /// No description provided for @comIntroGroupsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des groupes par sujet'**
+  String get comIntroGroupsTitle;
+
+  /// No description provided for @comIntroGroupsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classes, sorties, covoiturage : chacun rejoint ceux qui le concernent.'**
+  String get comIntroGroupsBody;
+
+  /// No description provided for @comIntroNumbersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des numéros protégés'**
+  String get comIntroNumbersTitle;
+
+  /// No description provided for @comIntroNumbersBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un membre ne voit les numéros que dans ses propres groupes. Ailleurs, il voit le nom de profil.'**
+  String get comIntroNumbersBody;
+
+  /// No description provided for @comIntroControlTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu gardes la main'**
+  String get comIntroControlTitle;
+
+  /// No description provided for @comIntroControlBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les administrateurs valident les nouveaux membres et les groupes proposés.'**
+  String get comIntroControlBody;
+
+  /// No description provided for @comStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get comStart;
+
+  /// No description provided for @comStepName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get comStepName;
+
+  /// No description provided for @comStepGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes'**
+  String get comStepGroups;
+
+  /// No description provided for @comStepCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier'**
+  String get comStepCheck;
+
+  /// No description provided for @comStepSubtitleName.
+  ///
+  /// In fr, this message translates to:
+  /// **'nom et description'**
+  String get comStepSubtitleName;
+
+  /// No description provided for @comStepSubtitleGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'groupes'**
+  String get comStepSubtitleGroups;
+
+  /// No description provided for @comStepSubtitleCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'vérifier'**
+  String get comStepSubtitleCheck;
+
+  /// No description provided for @comStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {step} sur {total} · {label}'**
+  String comStepOf(int step, int total, String label);
+
+  /// No description provided for @comContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get comContinue;
+
+  /// No description provided for @comContinueWithGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec {count, plural, =1{1 groupe} other{{count} groupes}}'**
+  String comContinueWithGroups(int count);
+
+  /// No description provided for @comCreateCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer la communauté'**
+  String get comCreateCommunity;
+
+  /// No description provided for @comPhotoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de la communauté'**
+  String get comPhotoTitle;
+
+  /// No description provided for @comPhotoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultative. Elle s’affiche en carré, pour la distinguer d’un groupe.'**
+  String get comPhotoHint;
+
+  /// No description provided for @comNameCounter.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} sur {max} caractères'**
+  String comNameCounter(int count, int max);
+
+  /// No description provided for @comDescriptionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get comDescriptionLabel;
+
+  /// No description provided for @comPublicInfoNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom, la photo et la description sont visibles de toute personne qui reçoit le lien d’invitation.'**
+  String get comPublicInfoNote;
+
+  /// No description provided for @comNewGroupHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il naît directement dans la communauté'**
+  String get comNewGroupHint;
+
+  /// No description provided for @comYourGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes groupes'**
+  String get comYourGroups;
+
+  /// No description provided for @comYourGroupsShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes groupes'**
+  String get comYourGroupsShort;
+
+  /// No description provided for @comOnlyAdminGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les groupes dont tu es administrateur peuvent être ajoutés.'**
+  String get comOnlyAdminGroups;
+
+  /// No description provided for @comMemberCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 membre} other{{count} membres}}'**
+  String comMemberCount(int count);
+
+  /// No description provided for @comAnnouncementsCreatedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le groupe Annonces est créé d’office : tous les membres des groupes ajoutés le reçoivent.'**
+  String get comAnnouncementsCreatedNote;
+
+  /// No description provided for @comCreatedByYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Communauté · créée par toi'**
+  String get comCreatedByYou;
+
+  /// No description provided for @comCheckGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes'**
+  String get comCheckGroups;
+
+  /// No description provided for @comCheckMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membres'**
+  String get comCheckMembers;
+
+  /// No description provided for @comCheckAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administration'**
+  String get comCheckAdmin;
+
+  /// No description provided for @comCheckWhoAddsGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui ajoute des groupes'**
+  String get comCheckWhoAddsGroups;
+
+  /// No description provided for @comCheckNewMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveaux membres'**
+  String get comCheckNewMembers;
+
+  /// No description provided for @comAnnouncementsPlus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces + {count, plural, =0{aucun groupe} =1{1 groupe} other{{count} groupes}}'**
+  String comAnnouncementsPlus(int count);
+
+  /// No description provided for @comAnnouncementsPlusShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces + {count}'**
+  String comAnnouncementsPlusShort(int count);
+
+  /// No description provided for @comPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 personne} other{{count} personnes}}'**
+  String comPeople(int count);
+
+  /// No description provided for @comYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toi'**
+  String get comYou;
+
+  /// No description provided for @comTheAdmins.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les administrateurs'**
+  String get comTheAdmins;
+
+  /// No description provided for @comAdminsShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admins'**
+  String get comAdminsShort;
+
+  /// No description provided for @comValidatedByAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validés par un admin'**
+  String get comValidatedByAdmin;
+
+  /// No description provided for @comMembersWarned.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Le membre est prévenu} other{Les {count} membres sont prévenus}} dans leur groupe. Ils reçoivent désormais les annonces et peuvent quitter la communauté à tout moment.'**
+  String comMembersWarned(int count);
+
+  /// No description provided for @comReadyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta communauté est prête'**
+  String get comReadyTitle;
+
+  /// No description provided for @comReadyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} : Annonces et {groups, plural, =0{aucun groupe} =1{1 groupe} other{{groups} groupes}}. {members, plural, =1{1 membre} other{Les {members} membres ont été prévenus}}.'**
+  String comReadyBody(String name, int groups, int members);
+
+  /// No description provided for @comInviteOthers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter d’autres personnes'**
+  String get comInviteOthers;
+
+  /// No description provided for @comInviteOthersBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partage le lien : chaque personne voit un aperçu, puis un administrateur valide son entrée.'**
+  String get comInviteOthersBody;
+
+  /// No description provided for @comCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get comCopy;
+
+  /// No description provided for @comShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get comShare;
+
+  /// No description provided for @comSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get comSave;
+
+  /// No description provided for @comQrCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code QR'**
+  String get comQrCode;
+
+  /// No description provided for @comLinkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié'**
+  String get comLinkCopied;
+
+  /// No description provided for @comOpenCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la communauté'**
+  String get comOpenCommunity;
+
+  /// No description provided for @comWriteFirstAnnouncement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire la première annonce'**
+  String get comWriteFirstAnnouncement;
+
+  /// No description provided for @comQrSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code QR enregistré dans tes photos'**
+  String get comQrSaved;
+
+  /// No description provided for @comResetLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser le lien'**
+  String get comResetLink;
+
+  /// No description provided for @comResetLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’ancien lien et l’ancien code ne marchent plus'**
+  String get comResetLinkHint;
+
+  /// No description provided for @comResetLinkConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get comResetLinkConfirm;
+
+  /// No description provided for @comInviteLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien d’invitation'**
+  String get comInviteLinkTitle;
+
+  /// No description provided for @comNoLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de lien actif pour l’instant.'**
+  String get comNoLink;
+
+  /// No description provided for @comApproveMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuver les nouveaux membres'**
+  String get comApproveMembers;
+
+  /// No description provided for @comApproveMembersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un administrateur valide chaque entrée'**
+  String get comApproveMembersHint;
+
+  /// No description provided for @comApproveMembersLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommandé pour une école ou une association'**
+  String get comApproveMembersLinkHint;
+
+  /// No description provided for @comLinkOutsideNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors de Pokou, le lien ouvre une page d’aperçu qui invite à installer l’application.'**
+  String get comLinkOutsideNote;
+
+  /// No description provided for @comNoLongerMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu ne fais plus partie de cette communauté.'**
+  String get comNoLongerMember;
+
+  /// No description provided for @comHeaderSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Communauté · {count, plural, =1{1 membre} other{{count} membres}}'**
+  String comHeaderSubtitle(int count);
+
+  /// No description provided for @comManageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer la communauté'**
+  String get comManageTitle;
+
+  /// No description provided for @comInfoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Infos de la communauté'**
+  String get comInfoTitle;
+
+  /// No description provided for @comDeactivatedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette communauté a été désactivée. Ses groupes continuent sans elle ; Annonces reste lisible, en lecture seule.'**
+  String get comDeactivatedNote;
+
+  /// No description provided for @comWelcomeMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue ! Tu reçois les annonces de la communauté. Rejoins les groupes qui t’intéressent.'**
+  String get comWelcomeMember;
+
+  /// No description provided for @comOtherGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres groupes'**
+  String get comOtherGroups;
+
+  /// No description provided for @comGroupsToJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes que tu peux rejoindre'**
+  String get comGroupsToJoin;
+
+  /// No description provided for @comMembersOnRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 membre} other{{count} membres}} · sur demande'**
+  String comMembersOnRequest(int count);
+
+  /// No description provided for @comRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandé'**
+  String get comRequested;
+
+  /// No description provided for @comAsk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander'**
+  String get comAsk;
+
+  /// No description provided for @comJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre'**
+  String get comJoin;
+
+  /// No description provided for @comOnRequestNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les groupes « sur demande » s’ouvrent après l’accord d’un administrateur du groupe.'**
+  String get comOnRequestNote;
+
+  /// No description provided for @comInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter'**
+  String get comInvite;
+
+  /// No description provided for @comGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe'**
+  String get comGroup;
+
+  /// No description provided for @comMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membres'**
+  String get comMembers;
+
+  /// No description provided for @comRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes'**
+  String get comRequests;
+
+  /// No description provided for @comGroupRequestSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée aux administrateurs du groupe.'**
+  String get comGroupRequestSent;
+
+  /// No description provided for @comCommunityGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe de la communauté'**
+  String get comCommunityGroup;
+
+  /// No description provided for @comMembersCreatedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 membre} other{{count} membres}} · créé par {name}'**
+  String comMembersCreatedBy(int count, String name);
+
+  /// No description provided for @comContactsInGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'{names} et {count, plural, =1{1 autre de tes contacts} other{{count} autres de tes contacts}}'**
+  String comContactsInGroup(String names, int count);
+
+  /// No description provided for @comGroupVisibilityNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans ce groupe, ton nom et ton numéro seront visibles de ses {count, plural, =1{1 membre} other{{count} membres}}.'**
+  String comGroupVisibilityNote(int count);
+
+  /// No description provided for @comAskToJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander à rejoindre'**
+  String get comAskToJoin;
+
+  /// No description provided for @comJoinGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre le groupe'**
+  String get comJoinGroup;
+
+  /// No description provided for @comNotNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas maintenant'**
+  String get comNotNow;
+
+  /// No description provided for @comPermissions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisations'**
+  String get comPermissions;
+
+  /// No description provided for @comWhoAddsGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui ajoute des groupes'**
+  String get comWhoAddsGroups;
+
+  /// No description provided for @comEveryone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get comEveryone;
+
+  /// No description provided for @comEveryoneShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'tous'**
+  String get comEveryoneShort;
+
+  /// No description provided for @comMembersProposeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les membres proposent, un admin valide'**
+  String get comMembersProposeHint;
+
+  /// No description provided for @comOnlyAdminsAddGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les administrateurs ajoutent des groupes'**
+  String get comOnlyAdminsAddGroups;
+
+  /// No description provided for @comPrivateReplies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponses privées aux annonces'**
+  String get comPrivateReplies;
+
+  /// No description provided for @comPrivateRepliesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les membres répondent à l’auteur seulement'**
+  String get comPrivateRepliesHint;
+
+  /// No description provided for @comNamePhotoDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom, photo et description'**
+  String get comNamePhotoDescription;
+
+  /// No description provided for @comAdminsOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé aux administrateurs'**
+  String get comAdminsOnly;
+
+  /// No description provided for @comGroupsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes'**
+  String get comGroupsTitle;
+
+  /// No description provided for @comMembersAndAdmins.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membres et administrateurs'**
+  String get comMembersAndAdmins;
+
+  /// No description provided for @comPendingRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes en attente'**
+  String get comPendingRequests;
+
+  /// No description provided for @comLinkActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get comLinkActive;
+
+  /// No description provided for @comLinkInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inactif'**
+  String get comLinkInactive;
+
+  /// No description provided for @comDeactivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver la communauté'**
+  String get comDeactivate;
+
+  /// No description provided for @comGroupsKeepSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque groupe garde ses propres administrateurs et réglages, mode preuve compris.'**
+  String get comGroupsKeepSettings;
+
+  /// No description provided for @comNameAndMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {count, plural, =1{1 membre} other{{count} membres}}'**
+  String comNameAndMembers(String name, int count);
+
+  /// No description provided for @comAddOneOfYourGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un de tes groupes'**
+  String get comAddOneOfYourGroups;
+
+  /// No description provided for @comInCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans la communauté · {groups}'**
+  String comInCommunity(String groups);
+
+  /// No description provided for @comFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fixe'**
+  String get comFixed;
+
+  /// No description provided for @comRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get comRemove;
+
+  /// No description provided for @comRemoveGroupNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer un groupe ne le supprime pas : il redevient un groupe indépendant.'**
+  String get comRemoveGroupNote;
+
+  /// No description provided for @comAddGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter {count, plural, =1{1 groupe} other{{count} groupes}}'**
+  String comAddGroups(int count);
+
+  /// No description provided for @comAgoMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {count} min'**
+  String comAgoMinutes(int count);
+
+  /// No description provided for @comAgoHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {count} h'**
+  String comAgoHours(int count);
+
+  /// No description provided for @comAgoDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {count} j'**
+  String comAgoDays(int count);
+
+  /// No description provided for @comProposedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposé par {name} · {count, plural, =1{1 membre} other{{count} membres}}'**
+  String comProposedBy(String name, int count);
+
+  /// No description provided for @comByCommunityLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par le lien de la communauté · {ago}'**
+  String comByCommunityLink(String ago);
+
+  /// No description provided for @comRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get comRefuse;
+
+  /// No description provided for @comAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get comAccept;
+
+  /// No description provided for @comNoRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande en attente.'**
+  String get comNoRequests;
+
+  /// No description provided for @comNewMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveaux membres'**
+  String get comNewMembers;
+
+  /// No description provided for @comProposedGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes proposés'**
+  String get comProposedGroups;
+
+  /// No description provided for @comRefusedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ceux dont la demande est refusée n’en sont pas informés en détail : ils voient « Demande non acceptée ».'**
+  String get comRefusedNote;
+
+  /// No description provided for @comRequestNotAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande non acceptée'**
+  String get comRequestNotAccepted;
+
+  /// No description provided for @comMemberSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre depuis le {date}'**
+  String comMemberSince(String date);
+
+  /// No description provided for @comWriteTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire à {name}'**
+  String comWriteTo(String name);
+
+  /// No description provided for @comSeeProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le profil'**
+  String get comSeeProfile;
+
+  /// No description provided for @comMakeAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nommer administrateur de la communauté'**
+  String get comMakeAdmin;
+
+  /// No description provided for @comMakeAdminHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il pourra gérer les groupes, les membres et les annonces'**
+  String get comMakeAdminHint;
+
+  /// No description provided for @comDismissAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le rôle d’administrateur'**
+  String get comDismissAdmin;
+
+  /// No description provided for @comRemoveFromCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la communauté'**
+  String get comRemoveFromCommunity;
+
+  /// No description provided for @comRemoveFromCommunityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} quitte aussi ses groupes de la communauté'**
+  String comRemoveFromCommunityHint(String name);
+
+  /// No description provided for @comMemberMenuNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les administrateurs voient ce menu. La personne retirée voit « Tu ne fais plus partie de cette communauté ».'**
+  String get comMemberMenuNote;
+
+  /// No description provided for @comCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get comCreator;
+
+  /// No description provided for @comAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admin'**
+  String get comAdmin;
+
+  /// No description provided for @comAdmins.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administrateurs'**
+  String get comAdmins;
+
+  /// No description provided for @comSearchMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un membre'**
+  String get comSearchMember;
+
+  /// No description provided for @comNumbersVisibleNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vois les numéros parce que tu es administrateur. Un membre ne les voit que dans ses propres groupes.'**
+  String get comNumbersVisibleNote;
+
+  /// No description provided for @comDeactivated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Communauté désactivée.'**
+  String get comDeactivated;
+
+  /// No description provided for @comDeactivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver {name} ?'**
+  String comDeactivateTitle(String name);
+
+  /// No description provided for @comDeactivateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les groupes ne disparaissent pas : seule la communauté qui les relie s’arrête.'**
+  String get comDeactivateBody;
+
+  /// No description provided for @comWhatChanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui change'**
+  String get comWhatChanges;
+
+  /// No description provided for @comDeactivateGroupsStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Les groupes restent} =1{Le groupe reste} other{Les {count} groupes restent}}, avec leurs membres et leurs messages : ils redeviennent des groupes indépendants.'**
+  String comDeactivateGroupsStay(int count);
+
+  /// No description provided for @comDeactivateReadOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces passe en lecture seule : chacun garde l’historique.'**
+  String get comDeactivateReadOnly;
+
+  /// No description provided for @comDeactivateLinkStops.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le lien d’invitation et le code QR ne marchent plus.'**
+  String get comDeactivateLinkStops;
+
+  /// No description provided for @comDeactivateMembersWarned.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Le membre est prévenu.} other{Les {count} membres sont prévenus.}}'**
+  String comDeactivateMembersWarned(int count);
+
+  /// No description provided for @comDefinitive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je comprends que c’est définitif.'**
+  String get comDefinitive;
+
+  /// No description provided for @comCreatedByOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'créée par {name} le {date}'**
+  String comCreatedByOn(String name, String date);
+
+  /// No description provided for @comCreatedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'créée par {name}'**
+  String comCreatedBy(String name);
+
+  /// No description provided for @comAnnouncementNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications des annonces'**
+  String get comAnnouncementNotifications;
+
+  /// No description provided for @comNumberPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton numéro est visible des administrateurs et des membres de tes groupes. Ailleurs dans la communauté, on voit ton nom de profil.'**
+  String get comNumberPrivacy;
+
+  /// No description provided for @comLeaveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu quittes {name} et les groupes où tu es : {groups}.'**
+  String comLeaveBody(String name, String groups);
+
+  /// No description provided for @comLeaveNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les administrateurs sont prévenus. Tu gardes l’historique de tes discussions.'**
+  String get comLeaveNote;
+
+  /// No description provided for @comStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rester'**
+  String get comStay;
+
+  /// No description provided for @comReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler la communauté'**
+  String get comReport;
+
+  /// No description provided for @comReportBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’équipe Pokou examinera cette communauté. Les administrateurs ne savent pas qui l’a signalée.'**
+  String get comReportBody;
+
+  /// No description provided for @comReportConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get comReportConfirm;
+
+  /// No description provided for @comReported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, la communauté a été signalée.'**
+  String get comReported;
+
+  /// No description provided for @comJoinCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre la communauté'**
+  String get comJoinCommunity;
+
+  /// No description provided for @comJoinRequestSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée : un administrateur doit valider ton entrée.'**
+  String get comJoinRequestSent;
+
+  /// No description provided for @comOnRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'sur demande'**
+  String get comOnRequest;
+
+  /// No description provided for @comInviteNumberNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras.'**
+  String get comInviteNumberNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

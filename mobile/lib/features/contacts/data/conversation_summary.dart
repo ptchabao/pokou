@@ -113,6 +113,9 @@ class ConversationSummary {
     required this.id,
     required this.name,
     this.communityName,
+    this.communityId,
+    this.communityAvatar,
+    this.isAnnouncement = false,
     required this.avatar,
     required this.isPinned,
     required this.isMuted,
@@ -136,6 +139,12 @@ class ConversationSummary {
   final int? id;
   final String name;
   final String? communityName;
+
+  /// Groupe d'une communauté (maquette COM-1) : sa communauté, son avatar
+  /// CARRÉ, et s'il s'agit de son groupe Annonces.
+  final int? communityId;
+  final MediaMeta? communityAvatar;
+  final bool isAnnouncement;
   final MediaMeta? avatar;
   final bool isPinned;
   final bool isMuted;
@@ -181,8 +190,12 @@ class ConversationSummary {
 
   bool get isCommunity => kind == 'community';
 
-  String get displayName =>
-      communityName == null ? name : '$communityName - $name';
+  /// Le titre de la ligne. Annonces porte le nom de SA COMMUNAUTÉ (COM-1 :
+  /// « Parents des Flamboyants », puis « Annonces · … ») ; un autre groupe
+  /// de communauté garde le sien, la communauté s'écrit en dessous.
+  String get displayName => isAnnouncement && communityName != null
+      ? communityName!
+      : name;
 
   factory ConversationSummary.fromJson(Map<String, dynamic> json) {
     final avatarJson = json['avatar'] as Map<String, dynamic>?;
@@ -194,6 +207,11 @@ class ConversationSummary {
       // sert qu'à ne pas planter sur une charge utile abîmée.
       name: json['name'] as String? ?? '',
       communityName: json['community_name'] as String?,
+      communityId: json['community_id'] as int?,
+      communityAvatar: json['community_avatar'] != null
+          ? MediaMeta.fromJson(json['community_avatar'] as Map<String, dynamic>)
+          : null,
+      isAnnouncement: json['is_announcement'] as bool? ?? false,
       avatar: avatarJson != null ? MediaMeta.fromJson(avatarJson) : null,
       isPinned: json['is_pinned'] as bool? ?? false,
       isMuted: json['is_muted'] as bool? ?? false,

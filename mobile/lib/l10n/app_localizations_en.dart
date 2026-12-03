@@ -15974,4 +15974,750 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String get comFilter => 'Communities';
+
+  @override
+  String get comNewCommunityHint =>
+      'Bring several groups together around one topic';
+
+  @override
+  String get comAnnouncements => 'Announcements';
+
+  @override
+  String comMembersAndGroups(int members, int groups) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members members',
+      one: '1 member',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groups',
+      one: '1 group',
+      zero: 'no groups',
+    );
+    return '$_temp0 · Announcements and $_temp1';
+  }
+
+  @override
+  String comSeeAllGroups(int count) {
+    return 'See all $count groups';
+  }
+
+  @override
+  String get comNoMessageYet => 'No messages yet';
+
+  @override
+  String get comYesterday => 'Yesterday';
+
+  @override
+  String get comEmptyTitle => 'No communities yet';
+
+  @override
+  String get comEmptyBody =>
+      'A community brings several groups together around one topic: your school, your neighbourhood, your association.';
+
+  @override
+  String get comCreateCta => 'Create a community';
+
+  @override
+  String get comEmptyLinkHint =>
+      'Got a link? Open it in the chat where it was sent to you.';
+
+  @override
+  String get comIntroTitle => 'Bring your groups together in a community';
+
+  @override
+  String get comIntroBody =>
+      'For a school, a neighbourhood, an association: one place for everyone, and groups by topic.';
+
+  @override
+  String get comIntroAnnounceTitle => 'One announcement for everyone';
+
+  @override
+  String get comIntroAnnounceBody =>
+      'The Announcements group sends your messages to every member at once.';
+
+  @override
+  String get comIntroGroupsTitle => 'Groups by topic';
+
+  @override
+  String get comIntroGroupsBody =>
+      'Classes, outings, carpooling: everyone joins the ones that matter to them.';
+
+  @override
+  String get comIntroNumbersTitle => 'Protected numbers';
+
+  @override
+  String get comIntroNumbersBody =>
+      'A member only sees numbers in their own groups. Elsewhere, they see the profile name.';
+
+  @override
+  String get comIntroControlTitle => 'You stay in control';
+
+  @override
+  String get comIntroControlBody =>
+      'Admins approve new members and proposed groups.';
+
+  @override
+  String get comStart => 'Get started';
+
+  @override
+  String get comStepName => 'Name';
+
+  @override
+  String get comStepGroups => 'Groups';
+
+  @override
+  String get comStepCheck => 'Review';
+
+  @override
+  String get comStepSubtitleName => 'name and description';
+
+  @override
+  String get comStepSubtitleGroups => 'groups';
+
+  @override
+  String get comStepSubtitleCheck => 'review';
+
+  @override
+  String comStepOf(int step, int total, String label) {
+    return 'Step $step of $total · $label';
+  }
+
+  @override
+  String get comContinue => 'Continue';
+
+  @override
+  String comContinueWithGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return 'Continue with $_temp0';
+  }
+
+  @override
+  String get comCreateCommunity => 'Create the community';
+
+  @override
+  String get comPhotoTitle => 'Community photo';
+
+  @override
+  String get comPhotoHint =>
+      'Optional. It shows as a square, to tell it apart from a group.';
+
+  @override
+  String comNameCounter(int count, int max) {
+    return '$count of $max characters';
+  }
+
+  @override
+  String get comDescriptionLabel => 'Description';
+
+  @override
+  String get comPublicInfoNote =>
+      'The name, photo and description are visible to anyone who receives the invite link.';
+
+  @override
+  String get comNewGroupHint => 'It starts right inside the community';
+
+  @override
+  String get comYourGroups => 'Your groups';
+
+  @override
+  String get comYourGroupsShort => 'Your groups';
+
+  @override
+  String get comOnlyAdminGroups => 'Only groups you administer can be added.';
+
+  @override
+  String comMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comAnnouncementsCreatedNote =>
+      'The Announcements group is created automatically: every member of the added groups receives it.';
+
+  @override
+  String get comCreatedByYou => 'Community · created by you';
+
+  @override
+  String get comCheckGroups => 'Groups';
+
+  @override
+  String get comCheckMembers => 'Members';
+
+  @override
+  String get comCheckAdmin => 'Admin';
+
+  @override
+  String get comCheckWhoAddsGroups => 'Who adds groups';
+
+  @override
+  String get comCheckNewMembers => 'New members';
+
+  @override
+  String comAnnouncementsPlus(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+      zero: 'no groups',
+    );
+    return 'Announcements + $_temp0';
+  }
+
+  @override
+  String comAnnouncementsPlusShort(int count) {
+    return 'Announcements + $count';
+  }
+
+  @override
+  String comPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comYou => 'You';
+
+  @override
+  String get comTheAdmins => 'The admins';
+
+  @override
+  String get comAdminsShort => 'Admins';
+
+  @override
+  String get comValidatedByAdmin => 'Approved by an admin';
+
+  @override
+  String comMembersWarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count members are notified',
+      one: 'The member is notified',
+    );
+    return '$_temp0 in their group. They now receive announcements and can leave the community at any time.';
+  }
+
+  @override
+  String get comReadyTitle => 'Your community is ready';
+
+  @override
+  String comReadyBody(String name, int groups, int members) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groups',
+      one: '1 group',
+      zero: 'no groups',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: 'The $members members have been notified',
+      one: '1 member',
+    );
+    return '$name: Announcements and $_temp0. $_temp1.';
+  }
+
+  @override
+  String get comInviteOthers => 'Invite other people';
+
+  @override
+  String get comInviteOthersBody =>
+      'Share the link: each person sees a preview, then an admin approves their entry.';
+
+  @override
+  String get comCopy => 'Copy';
+
+  @override
+  String get comShare => 'Share';
+
+  @override
+  String get comSave => 'Save';
+
+  @override
+  String get comQrCode => 'QR code';
+
+  @override
+  String get comLinkCopied => 'Link copied';
+
+  @override
+  String get comOpenCommunity => 'Open the community';
+
+  @override
+  String get comWriteFirstAnnouncement => 'Write the first announcement';
+
+  @override
+  String get comQrSaved => 'QR code saved to your photos';
+
+  @override
+  String get comResetLink => 'Reset the link';
+
+  @override
+  String get comResetLinkHint => 'The old link and code stop working';
+
+  @override
+  String get comResetLinkConfirm => 'Reset';
+
+  @override
+  String get comInviteLinkTitle => 'Invite link';
+
+  @override
+  String get comNoLink => 'No active link right now.';
+
+  @override
+  String get comApproveMembers => 'Approve new members';
+
+  @override
+  String get comApproveMembersHint => 'An admin approves each entry';
+
+  @override
+  String get comApproveMembersLinkHint =>
+      'Recommended for a school or an association';
+
+  @override
+  String get comLinkOutsideNote =>
+      'Outside Pokou, the link opens a preview page that invites people to install the app.';
+
+  @override
+  String get comNoLongerMember => 'You’re no longer part of this community.';
+
+  @override
+  String comHeaderSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return 'Community · $_temp0';
+  }
+
+  @override
+  String get comManageTitle => 'Manage community';
+
+  @override
+  String get comInfoTitle => 'Community info';
+
+  @override
+  String get comDeactivatedNote =>
+      'This community has been deactivated. Its groups carry on without it; Announcements stays readable, read-only.';
+
+  @override
+  String get comWelcomeMember =>
+      'Welcome! You receive the community’s announcements. Join the groups you’re interested in.';
+
+  @override
+  String get comOtherGroups => 'Other groups';
+
+  @override
+  String get comGroupsToJoin => 'Groups you can join';
+
+  @override
+  String comMembersOnRequest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0 · on request';
+  }
+
+  @override
+  String get comRequested => 'Requested';
+
+  @override
+  String get comAsk => 'Ask';
+
+  @override
+  String get comJoin => 'Join';
+
+  @override
+  String get comOnRequestNote =>
+      '“On request” groups open once a group admin agrees.';
+
+  @override
+  String get comInvite => 'Invite';
+
+  @override
+  String get comGroup => 'Group';
+
+  @override
+  String get comMembers => 'Members';
+
+  @override
+  String get comRequests => 'Requests';
+
+  @override
+  String get comGroupRequestSent => 'Request sent to the group’s admins.';
+
+  @override
+  String get comCommunityGroup => 'Community group';
+
+  @override
+  String comMembersCreatedBy(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0 · created by $name';
+  }
+
+  @override
+  String comContactsInGroup(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other contacts of yours',
+      one: '1 other contact of yours',
+    );
+    return '$names and $_temp0';
+  }
+
+  @override
+  String comGroupVisibilityNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return 'In this group, your name and number will be visible to its $_temp0.';
+  }
+
+  @override
+  String get comAskToJoin => 'Ask to join';
+
+  @override
+  String get comJoinGroup => 'Join the group';
+
+  @override
+  String get comNotNow => 'Not now';
+
+  @override
+  String get comPermissions => 'Permissions';
+
+  @override
+  String get comWhoAddsGroups => 'Who adds groups';
+
+  @override
+  String get comEveryone => 'Everyone';
+
+  @override
+  String get comEveryoneShort => 'everyone';
+
+  @override
+  String get comMembersProposeHint => 'Members propose, an admin approves';
+
+  @override
+  String get comOnlyAdminsAddGroups => 'Only admins add groups';
+
+  @override
+  String get comPrivateReplies => 'Private replies to announcements';
+
+  @override
+  String get comPrivateRepliesHint => 'Members reply to the author only';
+
+  @override
+  String get comNamePhotoDescription => 'Name, photo and description';
+
+  @override
+  String get comAdminsOnly => 'Admins only';
+
+  @override
+  String get comGroupsTitle => 'Groups';
+
+  @override
+  String get comMembersAndAdmins => 'Members and admins';
+
+  @override
+  String get comPendingRequests => 'Pending requests';
+
+  @override
+  String get comLinkActive => 'Active';
+
+  @override
+  String get comLinkInactive => 'Inactive';
+
+  @override
+  String get comDeactivate => 'Deactivate the community';
+
+  @override
+  String get comGroupsKeepSettings =>
+      'Each group keeps its own admins and settings, proof mode included.';
+
+  @override
+  String comNameAndMembers(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get comAddOneOfYourGroups => 'Add one of your groups';
+
+  @override
+  String comInCommunity(String groups) {
+    return 'In the community · $groups';
+  }
+
+  @override
+  String get comFixed => 'Fixed';
+
+  @override
+  String get comRemove => 'Remove';
+
+  @override
+  String get comRemoveGroupNote =>
+      'Removing a group doesn’t delete it: it becomes an independent group again.';
+
+  @override
+  String comAddGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return 'Add $_temp0';
+  }
+
+  @override
+  String comAgoMinutes(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String comAgoHours(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String comAgoDays(int count) {
+    return '$count d ago';
+  }
+
+  @override
+  String comProposedBy(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return 'Proposed by $name · $_temp0';
+  }
+
+  @override
+  String comByCommunityLink(String ago) {
+    return 'Via the community link · $ago';
+  }
+
+  @override
+  String get comRefuse => 'Decline';
+
+  @override
+  String get comAccept => 'Accept';
+
+  @override
+  String get comNoRequests => 'No pending requests.';
+
+  @override
+  String get comNewMembers => 'New members';
+
+  @override
+  String get comProposedGroups => 'Proposed groups';
+
+  @override
+  String get comRefusedNote =>
+      'People whose request is declined aren’t told the details: they see “Request not accepted”.';
+
+  @override
+  String get comRequestNotAccepted => 'Request not accepted';
+
+  @override
+  String comMemberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String comWriteTo(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String get comSeeProfile => 'View profile';
+
+  @override
+  String get comMakeAdmin => 'Make community admin';
+
+  @override
+  String get comMakeAdminHint =>
+      'They’ll be able to manage groups, members and announcements';
+
+  @override
+  String get comDismissAdmin => 'Remove admin role';
+
+  @override
+  String get comRemoveFromCommunity => 'Remove from community';
+
+  @override
+  String comRemoveFromCommunityHint(String name) {
+    return '$name also leaves their groups in the community';
+  }
+
+  @override
+  String get comMemberMenuNote =>
+      'Only admins see this menu. The removed person sees “You’re no longer part of this community”.';
+
+  @override
+  String get comCreator => 'Creator';
+
+  @override
+  String get comAdmin => 'Admin';
+
+  @override
+  String get comAdmins => 'Admins';
+
+  @override
+  String get comSearchMember => 'Search for a member';
+
+  @override
+  String get comNumbersVisibleNote =>
+      'You see numbers because you’re an admin. A member only sees them in their own groups.';
+
+  @override
+  String get comDeactivated => 'Community deactivated.';
+
+  @override
+  String comDeactivateTitle(String name) {
+    return 'Deactivate $name?';
+  }
+
+  @override
+  String get comDeactivateBody =>
+      'The groups don’t disappear: only the community linking them stops.';
+
+  @override
+  String get comWhatChanges => 'What changes';
+
+  @override
+  String comDeactivateGroupsStay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count groups stay',
+      one: 'The group stays',
+      zero: 'The groups stay',
+    );
+    return '$_temp0, with their members and messages: they become independent groups again.';
+  }
+
+  @override
+  String get comDeactivateReadOnly =>
+      'Announcements becomes read-only: everyone keeps the history.';
+
+  @override
+  String get comDeactivateLinkStops =>
+      'The invite link and QR code stop working.';
+
+  @override
+  String comDeactivateMembersWarned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count members are notified.',
+      one: 'The member is notified.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comDefinitive => 'I understand this is permanent.';
+
+  @override
+  String comCreatedByOn(String name, String date) {
+    return 'created by $name on $date';
+  }
+
+  @override
+  String comCreatedBy(String name) {
+    return 'created by $name';
+  }
+
+  @override
+  String get comAnnouncementNotifications => 'Announcement notifications';
+
+  @override
+  String get comNumberPrivacy =>
+      'Your number is visible to admins and members of your groups. Elsewhere in the community, people see your profile name.';
+
+  @override
+  String comLeaveBody(String name, String groups) {
+    return 'You’re leaving $name and the groups you’re in: $groups.';
+  }
+
+  @override
+  String get comLeaveNote =>
+      'Only admins are notified. You keep your chat history.';
+
+  @override
+  String get comStay => 'Stay';
+
+  @override
+  String get comReport => 'Report the community';
+
+  @override
+  String get comReportBody =>
+      'The Pokou team will review this community. Admins won’t know who reported it.';
+
+  @override
+  String get comReportConfirm => 'Report';
+
+  @override
+  String get comReported => 'Thanks, the community has been reported.';
+
+  @override
+  String get comJoinCommunity => 'Join the community';
+
+  @override
+  String get comJoinRequestSent =>
+      'Request sent: an admin needs to approve your entry.';
+
+  @override
+  String get comOnRequest => 'on request';
+
+  @override
+  String get comInviteNumberNote =>
+      'Your number is only shown to admins and members of the groups you join.';
 }
