@@ -4677,5 +4677,18 @@
   "comInviteNumberNote": "لا يظهر رقمك إلا للمشرفين وأعضاء المجموعات التي ستنضم إليها.",
   "comAnnouncementsAdminsOnly": "المشرفون وحدهم يرسلون الإعلانات.",
   "comAnnouncementsLongPress": "اضغط مطولًا على إعلان للتفاعل أو الرد على كاتبه بشكل خاص.",
-  "forwardContactNotToGroup": "لا يمكن إعادة توجيه بطاقة جهة اتصال إلى مجموعة: سيرى جميع الأعضاء الرقم."
+  "forwardContactNotToGroup": "لا يمكن إعادة توجيه بطاقة جهة اتصال إلى مجموعة: سيرى جميع الأعضاء الرقم.",
+  "proofLowerTierTitle": "القرار بيد {name}",
+  "proofLowerTierBody": "لدى {name} اشتراك Pokou certifié أعلى من اشتراكك: في محادثتكما، هذا الاشتراك هو الذي يقرر وضع الإثبات. انتقل إلى الاشتراك نفسه لتتحكم فيه.",
+  "proofUpgradeDifference": "{plan}: الفرق فقط، {amount} شامل الضريبة",
+  "proofUpgradeAction": "الانتقال إلى الاشتراك الأعلى",
+  "proofUpgradeDecline": "ترك القرار له",
+  "proofLeaveHand": "حسنًا: يبقى {name} متحكمًا في وضع الإثبات.",
+  "proofProForcedTitle": "وضع الإثبات التلقائي",
+  "proofProForcedBody": "محادثة مع Pokou certifié Pro: وضع الإثبات مفعّل تلقائيًا ولا يمكن إيقافه ما دام أحدكما Pro.",
+  "proofProForcedNotice": "تم تفعيل وضع الإثبات تلقائيًا: محادثة مع Pokou certifié Pro",
+  "dmDisappearingTitle": "الرسائل المؤقتة",
+  "dmDisappearingHint": "ستختفي رسائلك الجديدة في هذه المحادثة بعد المدة المختارة.",
+  "dmDisappearingCertifiedWarning": "{name} موثّق في Pokou: سيظل {name} يرى هذه الرسائل بعد اختفائها لديك.",
+  "dmDisappearingFailed": "تعذر تعديل الرسائل المؤقتة."
 }

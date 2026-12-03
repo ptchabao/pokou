@@ -359,7 +359,13 @@ class MessagingRepository {
   /// détruisait le seul clair qu'on en avait. `count` : le nombre brut
   /// d'éléments, pour que la pagination ne saute ni ne répète rien.
   Future<
-    ({List<DirectMessage> items, int total, Set<String> serverIds, int count})
+    ({
+      List<DirectMessage> items,
+      int total,
+      Set<String> serverIds,
+      int count,
+      bool keepsExpired,
+    })
   >
   getConversationPage(
     int contactUserId, {
@@ -375,6 +381,8 @@ class MessagingRepository {
       total: response['total'] as int? ?? items.length,
       serverIds: historyItemIds(items),
       count: items.length,
+      // Certifié : les éphémères échus restent (voir messages.py::_not_expired).
+      keepsExpired: response['keeps_expired'] as bool? ?? false,
     );
   }
 
@@ -713,6 +721,25 @@ class MessagingRepository {
             )
             as Map<String, dynamic>,
       );
+
+  // ── Messages éphémères à deux ───────────────────────────────────────────
+
+  Future<DirectDisappearing> disappearing(int contactUserId) async =>
+      DirectDisappearing.fromJson(
+        await _api.get('/messages/$contactUserId/disappearing')
+            as Map<String, dynamic>,
+      );
+
+  Future<DirectDisappearing> setDisappearing(
+    int contactUserId,
+    int? seconds,
+  ) async => DirectDisappearing.fromJson(
+    await _api.put(
+          '/messages/$contactUserId/disappearing',
+          body: {'seconds': seconds},
+        )
+        as Map<String, dynamic>,
+  );
 
   /// Pose OU remplace sa réaction (une seule par personne et par message,
   /// voir api/app/routes/messages.py::set_reaction) — le sélecteur rapide

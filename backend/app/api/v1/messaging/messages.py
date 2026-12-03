@@ -376,10 +376,24 @@ def _require_reachable(
     raise HTTPException(status_code=403, detail="Vous ne pouvez pas écrire à cette personne")
 
 
-def _not_expired():
+def _reader_keeps_expired(db: Session, viewer_id: int) -> bool:
+    from app.api.v1.certified.certified import is_certified
+
+    return is_certified(db, viewer_id)
+
+
+def _not_expired(db: Session, viewer_id: int):
     """Un message éphémère échu sort de l'historique à la LECTURE, sans
     tâche de fond ni purge : la date de disparition est déjà en base, la
-    filtrer au moment du SELECT suffit et reste exact à la seconde."""
+    filtrer au moment du SELECT suffit et reste exact à la seconde.
+
+    Le filtre dépend du LECTEUR : un certifié (essai compris) continue de
+    voir les messages éphémères échus, un non-certifié les voit disparaître.
+    D'où l'absence de purge : effacer la ligne l'enlèverait aussi au
+    certifié. L'appli prévient le non-certifié qui active l'éphémère face à
+    un certifié (voir get_disappearing)."""
+    if _reader_keeps_expired(db, viewer_id):
+        return true()
     return or_(DirectMessage.expires_at.is_(None), DirectMessage.expires_at > datetime.utcnow())
 
 
@@ -733,6 +747,10 @@ async def send_message(
         if not quoted:
             raise HTTPException(status_code=404, detail="Message cité introuvable dans cette conversation")
 
+    # Avec un Pro, le mode preuve s'allume AVANT le premier message : aucun
+    # envoi ne doit partir hors preuve dans une telle discussion.
+    await ensure_forced_proof_mode(db, sender_id, payload.recipient_id)
+
     # Date de disparition figée ICI d'après le réglage de la conversation, et
     # jamais recalculée à la lecture : changer le réglage ne doit pas
     # réécrire le sort des messages déjà envoyés.
@@ -915,7 +933,7 @@ async def search_messages(
             if contact_user_id is not None
             else or_(DirectMessage.sender_id == user_id, DirectMessage.recipient_id == user_id),
             DirectMessage.content.ilike(f"%{escaped}%", escape="\\"),
-            _not_expired(),
+            _not_expired(db, user_id),
             _after_clear(db, user_id, contact_user_id) if contact_user_id is not None else true(),
         )
         .order_by(DirectMessage.created_at.desc())
@@ -955,7 +973,7 @@ async def get_message_by_id(
         .filter(
             DirectMessage.id == message_id,
             or_(DirectMessage.sender_id == user_id, DirectMessage.recipient_id == user_id),
-            _not_expired(),
+            _not_expired(db, user_id),
         )
         .first()
     )
@@ -975,7 +993,7 @@ async def get_conversation(
     user_id = current_user["user_id"]
     query = db.query(DirectMessage).filter(
         _conversation_pair(user_id, contact_user_id),
-        _not_expired(),
+        _not_expired(db, user_id),
         # Effacée pour moi : l'historique repart de là, chez moi seulement.
         _after_clear(db, user_id, contact_user_id),
     )
@@ -1001,6 +1019,9 @@ async def get_conversation(
         # s'affiche à l'ouverture, les pages plus anciennes n'en ont pas
         # besoin.
         "pins": _pins_payload(db, user_id, contact_user_id) if skip == 0 else None,
+        # Un certifié garde les éphémères échus (voir _not_expired) : l'appli
+        # ne les efface alors pas de son cache.
+        "keeps_expired": _reader_keeps_expired(db, user_id),
     }
 
 
@@ -1177,7 +1198,25 @@ async def get_disappearing(
     current_user: dict = Depends(get_current_user),
 ):
     contact = _require_contact(db, current_user["user_id"], contact_user_id)
-    return {"contact_user_id": contact_user_id, "disappearing_seconds": contact.disappearing_seconds}
+    return _disappearing_json(db, current_user["user_id"], contact_user_id, contact)
+
+
+def _disappearing_json(db: Session, me: int, contact_user_id: int, contact: Contact) -> dict:
+    """Le réglage, et ce qu'il faut dire AVANT de l'activer : un certifié
+    continue de voir les messages éphémères échus (voir _not_expired). Le
+    non-certifié qui active l'éphémère face à lui doit le savoir."""
+    from app.api.v1.certified.certified import is_certified
+
+    me_certified = is_certified(db, me)
+    contact_certified = is_certified(db, contact_user_id)
+    return {
+        "contact_user_id": contact_user_id,
+        "disappearing_seconds": contact.disappearing_seconds,
+        "choices": list(DISAPPEARING_CHOICES),
+        "me_certified": me_certified,
+        "contact_certified": contact_certified,
+        "contact_keeps_expired": contact_certified and not me_certified,
+    }
 
 
 @router.put("/{contact_user_id}/disappearing")
@@ -1198,7 +1237,7 @@ async def set_disappearing(
     contact = _require_contact(db, current_user["user_id"], contact_user_id)
     contact.disappearing_seconds = payload.seconds
     db.commit()
-    return {"contact_user_id": contact_user_id, "disappearing_seconds": contact.disappearing_seconds}
+    return _disappearing_json(db, current_user["user_id"], contact_user_id, contact)
 
 
 def proof_mode_row(db: Session, user_a: int, user_b: int) -> Optional[DirectProofMode]:
@@ -1208,15 +1247,116 @@ def proof_mode_row(db: Session, user_a: int, user_b: int) -> Optional[DirectProo
     ).first()
 
 
-def _proof_mode_json(row: Optional[DirectProofMode], viewer_id: int, contact_user_id: int) -> dict:
+def _proof_rights(db: Session, me: int, other: int) -> dict:
+    """Qui a la main sur le mode preuve d'une discussion à deux.
+
+    - Sans certification < mensuel (essai compris) < annuel.
+    - Seul un certifié peut activer ou couper. Même offre des deux côtés :
+      mêmes droits. Offres différentes : l'offre supérieure a la main.
+    - Un Pro face à un non-certifié ou à un particulier : le mode est
+      IMPOSÉ, et personne ne peut le couper tant que l'un reste Pro — le
+      client d'un professionnel garde la trace de ce qu'on lui a promis.
+
+    Le serveur fait foi : l'appli lit ce dictionnaire pour n'offrir que les
+    gestes possibles, et PUT le revérifie.
+    """
+    from app.api.v1.certified.certified import (
+        TIER_NONE, TIER_PRO, TIER_RANK, certified_tier, upgrade_offer,
+    )
+
+    my_tier = certified_tier(db, me)
+    other_tier = certified_tier(db, other)
+    forced = (my_tier == TIER_PRO) != (other_tier == TIER_PRO)
+    if forced:
+        reason = "PRO_FORCED"
+    elif my_tier == TIER_NONE:
+        reason = "NOT_CERTIFIED"
+    elif TIER_RANK[my_tier] < TIER_RANK[other_tier]:
+        reason = "LOWER_TIER"
+    else:
+        reason = None
+    upgrade = None
+    if reason in ("NOT_CERTIFIED", "LOWER_TIER") and other_tier != TIER_NONE:
+        # L'invitation vise l'offre de l'autre : c'est elle qui rend la main.
+        upgrade = upgrade_offer(db, me, other_tier)
+    return {
+        "my_tier": my_tier,
+        "other_tier": other_tier,
+        "forced": forced,
+        "can_change": reason is None,
+        "blocked_reason": reason,
+        "upgrade": upgrade,
+    }
+
+
+def _proof_mode_json(
+    row: Optional[DirectProofMode], viewer_id: int, contact_user_id: int, rights: dict
+) -> dict:
+    enabled = row is not None
     return {
         "contact_user_id": contact_user_id,
-        "enabled": row is not None,
+        "enabled": enabled,
         "since": row.since.isoformat() if row else None,
         "enabled_by_me": bool(row and row.enabled_by == viewer_id),
-        # À deux, seule la personne qui l'a activé peut le couper (maquette 10).
-        "can_disable": bool(row and row.enabled_by == viewer_id),
+        "can_enable": not enabled and rights["can_change"],
+        "can_disable": enabled and rights["can_change"],
+        **rights,
     }
+
+
+PROOF_LOWER_TIER_DETAIL = (
+    "L'autre personne a une offre Pokou certifié supérieure : c'est elle qui "
+    "décide du mode preuve. Passe à son offre pour avoir la main."
+)
+PROOF_FORCED_DETAIL = (
+    "Le mode preuve est automatique avec un Pokou certifié Pro : il ne peut "
+    "pas être désactivé tant que l'un de vous est Pro."
+)
+
+
+async def _add_proof_notice(db: Session, sender_id: int, recipient_id: int, enabled: bool, auto: bool = False) -> DirectMessage:
+    if auto:
+        content = "Mode preuve activé automatiquement : discussion avec un Pokou certifié Pro"
+    else:
+        content = "a activé le mode preuve" if enabled else "a désactivé le mode preuve"
+    payload = {"kind": "proof_mode", "enabled": enabled}
+    if auto:
+        payload["auto"] = "pro"
+    notice = DirectMessage(
+        sender_id=sender_id,
+        recipient_id=recipient_id,
+        message_type=MessageType.TEXT,
+        content=content,
+        payload=payload,
+        proof_mode=enabled,
+    )
+    db.add(notice)
+    sync_event_ids = _append_message_created_events(db, notice)
+    db.commit()
+    db.refresh(notice)
+    await _deliver(db, notice, sync_event_ids=sync_event_ids)
+    return notice
+
+
+async def ensure_forced_proof_mode(db: Session, user_a: int, user_b: int) -> Optional[DirectProofMode]:
+    """Allume le mode preuve d'une discussion avec un Pro s'il ne l'est pas
+    encore — à la lecture de l'état et avant chaque envoi, pour qu'aucun
+    message ne parte hors preuve. Annoncé en clair dans le fil, une fois."""
+    from app.api.v1.certified.certified import TIER_PRO, certified_tier
+
+    row = proof_mode_row(db, user_a, user_b)
+    if row is not None:
+        return row
+    tier_a, tier_b = certified_tier(db, user_a), certified_tier(db, user_b)
+    if (tier_a == TIER_PRO) == (tier_b == TIER_PRO):
+        return None
+    pro, other = (user_a, user_b) if tier_a == TIER_PRO else (user_b, user_a)
+    low, high = sorted((user_a, user_b))
+    row = DirectProofMode(user_low_id=low, user_high_id=high, enabled_by=pro)
+    db.add(row)
+    db.flush()
+    await _add_proof_notice(db, pro, other, True, auto=True)
+    return row
 
 
 class ProofModeUpdate(BaseModel):
@@ -1230,7 +1370,10 @@ async def get_proof_mode(
     current_user: dict = Depends(get_current_user),
 ):
     me = current_user["user_id"]
-    return _proof_mode_json(proof_mode_row(db, me, contact_user_id), me, contact_user_id)
+    row = proof_mode_row(db, me, contact_user_id)
+    if row is None and contact_user_id != me:
+        row = await ensure_forced_proof_mode(db, me, contact_user_id)
+    return _proof_mode_json(row, me, contact_user_id, _proof_rights(db, me, contact_user_id))
 
 
 @router.put("/{contact_user_id}/proof-mode")
@@ -1242,47 +1385,38 @@ async def set_proof_mode(
 ):
     """Le mode preuve d'une discussion à deux (maquettes 4b, 5b et 10).
 
-    Activer : tout titulaire du badge, essai compris. Couper : seule la
-    personne qui l'a activé. Jamais caché : un message système l'annonce
-    dans le fil, en clair — il ne dit rien d'autre que le changement.
+    Les droits sont ceux de `_proof_rights` : certifié seulement, l'offre
+    supérieure a la main, le Pro l'impose. Jamais caché : un message
+    système l'annonce dans le fil, en clair — il ne dit rien d'autre que le
+    changement.
     """
-    from app.api.v1.certified.certified import proof_mode_allowed
-
     me = current_user["user_id"]
     if contact_user_id == me:
         raise HTTPException(status_code=400, detail="Discussion invalide")
     _require_reachable(db, me, contact_user_id)
-    row = proof_mode_row(db, me, contact_user_id)
+    row = proof_mode_row(db, me, contact_user_id) or await ensure_forced_proof_mode(db, me, contact_user_id)
+    rights = _proof_rights(db, me, contact_user_id)
     if body.enabled == (row is not None):
-        return _proof_mode_json(row, me, contact_user_id)
+        return _proof_mode_json(row, me, contact_user_id, rights)
+    reason = rights["blocked_reason"]
+    if reason == "PRO_FORCED":
+        raise HTTPException(status_code=403, detail={"code": "proof_pro_forced", "message": PROOF_FORCED_DETAIL})
+    if reason == "NOT_CERTIFIED":
+        raise HTTPException(status_code=403, detail="Le mode preuve demande Pokou certifié")
+    if reason == "LOWER_TIER":
+        raise HTTPException(
+            status_code=403,
+            detail={"code": "proof_upgrade_required", "message": PROOF_LOWER_TIER_DETAIL},
+        )
     if body.enabled:
-        if not proof_mode_allowed(db, me):
-            raise HTTPException(status_code=403, detail="Le mode preuve demande Pokou certifié")
         low, high = sorted((me, contact_user_id))
         row = DirectProofMode(user_low_id=low, user_high_id=high, enabled_by=me)
         db.add(row)
     else:
-        if row.enabled_by != me:
-            raise HTTPException(
-                status_code=403,
-                detail="Seule la personne qui l'a activé peut désactiver le mode preuve",
-            )
         db.delete(row)
         row = None
-    notice = DirectMessage(
-        sender_id=me,
-        recipient_id=contact_user_id,
-        message_type=MessageType.TEXT,
-        content="a activé le mode preuve" if body.enabled else "a désactivé le mode preuve",
-        payload={"kind": "proof_mode", "enabled": body.enabled},
-        proof_mode=body.enabled,
-    )
-    db.add(notice)
-    sync_event_ids = _append_message_created_events(db, notice)
-    db.commit()
-    db.refresh(notice)
-    await _deliver(db, notice, sync_event_ids=sync_event_ids)
-    return {**_proof_mode_json(row, me, contact_user_id), "notice": _serialize(notice, me)}
+    notice = await _add_proof_notice(db, me, contact_user_id, body.enabled)
+    return {**_proof_mode_json(row, me, contact_user_id, rights), "notice": _serialize(notice, me)}
 
 
 @router.patch("/{message_id}")

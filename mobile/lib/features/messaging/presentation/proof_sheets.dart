@@ -378,3 +378,117 @@ void showProofLearnMoreSheet(BuildContext context) {
     ),
   );
 }
+
+/// « L'autre a la main » : l'offre inférieure a voulu changer le mode
+/// preuve. On l'informe, et on l'invite à passer à l'offre de l'autre en
+/// ne payant que la différence (calculée par le serveur, voir
+/// certified.py::upgrade_offer). Sur iPhone, les achats sont masqués
+/// (StorePolicy) : l'explication seule, sans prix ni bouton.
+enum ProofUpgradeChoice { upgrade, leave }
+
+Future<ProofUpgradeChoice> showProofUpgradeSheet(
+  BuildContext context, {
+  required String otherName,
+  required Map<String, dynamic>? upgrade,
+  required bool purchasesHidden,
+}) async {
+  final l = L.of(context);
+  final offer = purchasesHidden ? null : upgrade;
+  final choice = await showPokouSheet<ProofUpgradeChoice>(
+    context: context,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
+    isScrollControlled: true,
+    builder: (sheetContext) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.lock_outline, color: AppColors.accentPrimaryDark),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l.proofLowerTierTitle(otherName),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 17,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(l.proofLowerTierBody(otherName)),
+            if (offer != null) ...[
+              const SizedBox(height: 12),
+              ModuleCard(
+                child: Text(
+                  l.proofUpgradeDifference(
+                    offer['label'] as String? ?? '',
+                    formatFcfa(offer['price_ttc'] as int? ?? 0),
+                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+              const SizedBox(height: 16),
+              ModuleActionButton(
+                label: l.proofUpgradeAction,
+                onPressed: () =>
+                    Navigator.pop(sheetContext, ProofUpgradeChoice.upgrade),
+              ),
+            ] else
+              const SizedBox(height: 16),
+            const SizedBox(height: 6),
+            Center(
+              child: TextButton(
+                onPressed: () =>
+                    Navigator.pop(sheetContext, ProofUpgradeChoice.leave),
+                child: Text(
+                  offer != null ? l.proofUpgradeDecline : l.actionClose,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  return choice ?? ProofUpgradeChoice.leave;
+}
+
+/// « Mode preuve automatique » : discussion avec un Pro, rien à régler.
+void showProofProForcedSheet(BuildContext context) {
+  final l = L.of(context);
+  showPokouSheet<void>(
+    context: context,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
+    isScrollControlled: true,
+    builder: (sheetContext) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.proofProForcedTitle,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
+            ),
+            const SizedBox(height: 10),
+            Text(l.proofProForcedBody),
+            const SizedBox(height: 16),
+            ModuleActionButton(
+              label: l.actionDone,
+              onPressed: () => Navigator.pop(sheetContext),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

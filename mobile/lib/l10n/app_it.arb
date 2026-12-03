@@ -4677,5 +4677,18 @@
   "comInviteNumberNote": "Il tuo numero è mostrato solo agli amministratori e ai membri dei gruppi in cui entrerai.",
   "comAnnouncementsAdminsOnly": "Solo gli amministratori inviano annunci.",
   "comAnnouncementsLongPress": "Tieni premuto un annuncio per reagire o rispondere in privato all’autore.",
-  "forwardContactNotToGroup": "Una scheda contatto non si inoltra in un gruppo: tutti i membri vedrebbero il numero."
+  "forwardContactNotToGroup": "Una scheda contatto non si inoltra in un gruppo: tutti i membri vedrebbero il numero.",
+  "proofLowerTierTitle": "{name} ha il controllo",
+  "proofLowerTierBody": "{name} ha un'offerta Pokou certificato superiore alla tua: nella vostra chat è quell'offerta a decidere la modalità prova. Passa alla stessa offerta per avere il controllo.",
+  "proofUpgradeDifference": "{plan}: solo la differenza, {amount} IVA incl.",
+  "proofUpgradeAction": "Passa all'offerta superiore",
+  "proofUpgradeDecline": "Lascia il controllo",
+  "proofLeaveHand": "D'accordo: {name} mantiene il controllo della modalità prova.",
+  "proofProForcedTitle": "Modalità prova automatica",
+  "proofProForcedBody": "Chat con un Pokou certificato Pro: la modalità prova è attiva d'ufficio e non può essere disattivata finché uno di voi è Pro.",
+  "proofProForcedNotice": "Modalità prova attivata automaticamente: chat con un Pokou certificato Pro",
+  "dmDisappearingTitle": "Messaggi effimeri",
+  "dmDisappearingHint": "I tuoi nuovi messaggi in questa chat scompariranno dopo la durata scelta.",
+  "dmDisappearingCertifiedWarning": "{name} è Pokou certificato: {name} continuerà a vedere questi messaggi dopo che saranno scomparsi per te.",
+  "dmDisappearingFailed": "Impossibile modificare i messaggi effimeri."
 }

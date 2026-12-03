@@ -101,8 +101,10 @@ import 'pending_media_bubble.dart';
 import 'proof_export.dart';
 import 'proof_export_screens.dart';
 import 'proof_sheets.dart';
+import 'disappearing_sheet.dart';
 import 'proof_widgets.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../home/presentation/certified_pay_screen.dart';
 import '../../home/presentation/certified_screen.dart';
 import 'poll_bubble.dart';
 import 'view_once.dart';
@@ -1415,6 +1417,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           contactName: widget.contactName,
           fromConversation: true,
           proofOn: on,
+          proofForced: _proof.forced,
           canExportProof: list.isNotEmpty,
         ),
       ),
@@ -1428,6 +1431,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         await _runConversationAction('starred', on, list);
       case 'proof':
         await _runConversationAction('toggle', on, list);
+      case 'disappearing':
+        await _runConversationAction('disappearing', on, list);
       case 'export':
         await _runConversationAction('export', on, list);
     }
@@ -1627,6 +1632,17 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       HapticFeedback.lightImpact();
     } on ApiException catch (error) {
       if (!mounted) return;
+      // Le serveur fait foi : un refus structuré dit pourquoi.
+      if (error.code == 'proof_pro_forced') {
+        showProofProForcedSheet(context);
+        unawaited(_reloadProof());
+        return;
+      }
+      if (error.code == 'proof_upgrade_required') {
+        await _reloadProof();
+        if (mounted) await _offerUpgrade();
+        return;
+      }
       if (error.statusCode == 403 && proofOn) {
         ScaffoldMessenger.of(
           context,
@@ -1669,6 +1685,30 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
     }
+  }
+
+  /// L'offre inférieure a voulu changer le mode : l'informer, l'inviter à
+  /// passer à l'offre de l'autre moyennant la différence (parcours de
+  /// paiement certifié existant), ou lui dire qu'il laisse la main.
+  Future<void> _offerUpgrade() async {
+    final choice = await showProofUpgradeSheet(
+      context,
+      otherName: widget.contactName,
+      upgrade: _proof.upgrade,
+      purchasesHidden: StorePolicy.hidesPaidFeatures,
+    );
+    if (!mounted) return;
+    final offer = _proof.upgrade;
+    if (choice == ProofUpgradeChoice.upgrade && offer != null) {
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => CertifiedPayScreen(plan: offer)),
+      );
+      if (mounted) await _reloadProof();
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(_l.proofLeaveHand(widget.contactName))),
+    );
   }
 
   /// « 8. Exporter la discussion » : la période et le choix des médias,
@@ -1785,7 +1825,27 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     }
     if (action == 'block') await _confirmBlockFromMenu();
     if (action == 'report') await _reportUnknownSender();
+    if (action == 'disappearing' && mounted) {
+      await showDirectDisappearingSheet(
+        context,
+        ref,
+        contactUserId: widget.contactUserId,
+        contactName: widget.contactName,
+      );
+    }
     if (action == 'toggle') {
+      // L'état à jour d'abord : les droits dépendent des deux formules, qui
+      // ont pu changer depuis l'ouverture de la discussion.
+      await _reloadProof();
+      if (!mounted) return;
+      if (_proof.forced) {
+        showProofProForcedSheet(context);
+        return;
+      }
+      if (_proof.lowerTier) {
+        await _offerUpgrade();
+        return;
+      }
       // Maquettes 4b et 10 : la feuille de confirmation vient AVANT l'appel
       // réseau, jamais après.
       final confirmed = proofOn
@@ -2174,9 +2234,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                           ),
                         if (proofOn)
                           ProofModeBanner(
-                            // À deux, qui peut couper est qui l'a activé.
+                            forced: _proof.forced,
                             activatedBy: _proof.enabled
-                                ? (_proof.canDisable
+                                ? (_proof.enabledByMe
                                       ? (ref
                                                 .read(authControllerProvider)
                                                 .user
@@ -2277,8 +2337,11 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                             'proof_mode')
                                           ProofModeNotice(
                                             text:
-                                                message.payload?['enabled'] ==
-                                                    true
+                                                message.payload?['auto'] ==
+                                                    'pro'
+                                                ? _l.proofProForcedNotice
+                                                : message.payload?['enabled'] ==
+                                                      true
                                                 ? _l.proofModeOn(
                                                     _proofAuthor(message),
                                                   )

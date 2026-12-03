@@ -17288,4 +17288,57 @@ class LIt extends L {
   @override
   String get forwardContactNotToGroup =>
       'Una scheda contatto non si inoltra in un gruppo: tutti i membri vedrebbero il numero.';
+
+  @override
+  String proofLowerTierTitle(String name) {
+    return '$name ha il controllo';
+  }
+
+  @override
+  String proofLowerTierBody(String name) {
+    return '$name ha un\'offerta Pokou certificato superiore alla tua: nella vostra chat è quell\'offerta a decidere la modalità prova. Passa alla stessa offerta per avere il controllo.';
+  }
+
+  @override
+  String proofUpgradeDifference(String plan, String amount) {
+    return '$plan: solo la differenza, $amount IVA incl.';
+  }
+
+  @override
+  String get proofUpgradeAction => 'Passa all\'offerta superiore';
+
+  @override
+  String get proofUpgradeDecline => 'Lascia il controllo';
+
+  @override
+  String proofLeaveHand(String name) {
+    return 'D\'accordo: $name mantiene il controllo della modalità prova.';
+  }
+
+  @override
+  String get proofProForcedTitle => 'Modalità prova automatica';
+
+  @override
+  String get proofProForcedBody =>
+      'Chat con un Pokou certificato Pro: la modalità prova è attiva d\'ufficio e non può essere disattivata finché uno di voi è Pro.';
+
+  @override
+  String get proofProForcedNotice =>
+      'Modalità prova attivata automaticamente: chat con un Pokou certificato Pro';
+
+  @override
+  String get dmDisappearingTitle => 'Messaggi effimeri';
+
+  @override
+  String get dmDisappearingHint =>
+      'I tuoi nuovi messaggi in questa chat scompariranno dopo la durata scelta.';
+
+  @override
+  String dmDisappearingCertifiedWarning(String name) {
+    return '$name è Pokou certificato: $name continuerà a vedere questi messaggi dopo che saranno scomparsi per te.';
+  }
+
+  @override
+  String get dmDisappearingFailed =>
+      'Impossibile modificare i messaggi effimeri.';
 }

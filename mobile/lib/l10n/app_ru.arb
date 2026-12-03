@@ -4677,5 +4677,18 @@
   "comInviteNumberNote": "Твой номер видят только администраторы и участники групп, в которые ты вступишь.",
   "comAnnouncementsAdminsOnly": "Объявления отправляют только администраторы.",
   "comAnnouncementsLongPress": "Нажми и удерживай объявление, чтобы отреагировать или ответить автору лично.",
-  "forwardContactNotToGroup": "Карточку контакта нельзя переслать в группу: номер увидят все участники."
+  "forwardContactNotToGroup": "Карточку контакта нельзя переслать в группу: номер увидят все участники.",
+  "proofLowerTierTitle": "Решает {name}",
+  "proofLowerTierBody": "У {name} тариф Pokou certifié выше вашего: в вашем чате режимом доказательства управляет этот тариф. Перейдите на тот же тариф, чтобы управлять им.",
+  "proofUpgradeDifference": "{plan}: только разница, {amount} с НДС",
+  "proofUpgradeAction": "Перейти на тариф выше",
+  "proofUpgradeDecline": "Оставить решение за ним",
+  "proofLeaveHand": "Хорошо: режимом доказательства по-прежнему управляет {name}.",
+  "proofProForcedTitle": "Автоматический режим доказательства",
+  "proofProForcedBody": "Чат с Pokou certifié Pro: режим доказательства включён автоматически и не может быть отключён, пока один из вас — Pro.",
+  "proofProForcedNotice": "Режим доказательства включён автоматически: чат с Pokou certifié Pro",
+  "dmDisappearingTitle": "Исчезающие сообщения",
+  "dmDisappearingHint": "Ваши новые сообщения в этом чате исчезнут через выбранное время.",
+  "dmDisappearingCertifiedWarning": "{name} — Pokou certifié: {name} продолжит видеть эти сообщения после того, как они исчезнут у вас.",
+  "dmDisappearingFailed": "Не удалось изменить исчезающие сообщения."
 }

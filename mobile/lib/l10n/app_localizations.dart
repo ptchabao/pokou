@@ -28186,6 +28186,84 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres.'**
   String get forwardContactNotToGroup;
+
+  /// No description provided for @proofLowerTierTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a la main'**
+  String proofLowerTierTitle(String name);
+
+  /// No description provided for @proofLowerTierBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a une offre Pokou certifié supérieure à la tienne : dans votre discussion, c\'est cette offre qui décide du mode preuve. Passe à la même offre pour avoir la main.'**
+  String proofLowerTierBody(String name);
+
+  /// No description provided for @proofUpgradeDifference.
+  ///
+  /// In fr, this message translates to:
+  /// **'{plan} : seulement la différence, {amount} TTC'**
+  String proofUpgradeDifference(String plan, String amount);
+
+  /// No description provided for @proofUpgradeAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer à l\'offre supérieure'**
+  String get proofUpgradeAction;
+
+  /// No description provided for @proofUpgradeDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisser la main'**
+  String get proofUpgradeDecline;
+
+  /// No description provided for @proofLeaveHand.
+  ///
+  /// In fr, this message translates to:
+  /// **'D\'accord : {name} garde la main sur le mode preuve.'**
+  String proofLeaveHand(String name);
+
+  /// No description provided for @proofProForcedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode preuve automatique'**
+  String get proofProForcedTitle;
+
+  /// No description provided for @proofProForcedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussion avec un Pokou certifié Pro : le mode preuve est activé d\'office et ne peut pas être désactivé tant que l\'un de vous est Pro.'**
+  String get proofProForcedBody;
+
+  /// No description provided for @proofProForcedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode preuve activé automatiquement : discussion avec un Pokou certifié Pro'**
+  String get proofProForcedNotice;
+
+  /// No description provided for @dmDisappearingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages éphémères'**
+  String get dmDisappearingTitle;
+
+  /// No description provided for @dmDisappearingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes nouveaux messages dans cette discussion disparaîtront après la durée choisie.'**
+  String get dmDisappearingHint;
+
+  /// No description provided for @dmDisappearingCertifiedWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est Pokou certifié : {name} continuera de voir ces messages après leur disparition chez toi.'**
+  String dmDisappearingCertifiedWarning(String name);
+
+  /// No description provided for @dmDisappearingFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de modifier les messages éphémères.'**
+  String get dmDisappearingFailed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

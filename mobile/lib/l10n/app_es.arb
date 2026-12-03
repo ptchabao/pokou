@@ -4677,5 +4677,18 @@
   "comInviteNumberNote": "Tu número solo se muestra a los administradores y a los miembros de los grupos a los que te unas.",
   "comAnnouncementsAdminsOnly": "Solo los administradores envían anuncios.",
   "comAnnouncementsLongPress": "Mantén pulsado un anuncio para reaccionar o responder en privado a su autor.",
-  "forwardContactNotToGroup": "Una ficha de contacto no se reenvía a un grupo: todos los miembros verían el número."
+  "forwardContactNotToGroup": "Una ficha de contacto no se reenvía a un grupo: todos los miembros verían el número.",
+  "proofLowerTierTitle": "{name} tiene el control",
+  "proofLowerTierBody": "{name} tiene un plan Pokou certificado superior al tuyo: en vuestra conversación, ese plan decide el modo prueba. Pásate al mismo plan para tener el control.",
+  "proofUpgradeDifference": "{plan}: solo la diferencia, {amount} IVA incl.",
+  "proofUpgradeAction": "Pasar al plan superior",
+  "proofUpgradeDecline": "Dejarle el control",
+  "proofLeaveHand": "De acuerdo: {name} mantiene el control del modo prueba.",
+  "proofProForcedTitle": "Modo prueba automático",
+  "proofProForcedBody": "Conversación con un Pokou certificado Pro: el modo prueba se activa automáticamente y no puede desactivarse mientras uno de vosotros sea Pro.",
+  "proofProForcedNotice": "Modo prueba activado automáticamente: conversación con un Pokou certificado Pro",
+  "dmDisappearingTitle": "Mensajes temporales",
+  "dmDisappearingHint": "Tus nuevos mensajes en esta conversación desaparecerán tras el tiempo elegido.",
+  "dmDisappearingCertifiedWarning": "{name} es Pokou certificado: {name} seguirá viendo estos mensajes después de que desaparezcan para ti.",
+  "dmDisappearingFailed": "No se pudieron cambiar los mensajes temporales."
 }

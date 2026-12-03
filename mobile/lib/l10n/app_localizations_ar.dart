@@ -17146,4 +17146,56 @@ class LAr extends L {
   @override
   String get forwardContactNotToGroup =>
       'لا يمكن إعادة توجيه بطاقة جهة اتصال إلى مجموعة: سيرى جميع الأعضاء الرقم.';
+
+  @override
+  String proofLowerTierTitle(String name) {
+    return 'القرار بيد $name';
+  }
+
+  @override
+  String proofLowerTierBody(String name) {
+    return 'لدى $name اشتراك Pokou certifié أعلى من اشتراكك: في محادثتكما، هذا الاشتراك هو الذي يقرر وضع الإثبات. انتقل إلى الاشتراك نفسه لتتحكم فيه.';
+  }
+
+  @override
+  String proofUpgradeDifference(String plan, String amount) {
+    return '$plan: الفرق فقط، $amount شامل الضريبة';
+  }
+
+  @override
+  String get proofUpgradeAction => 'الانتقال إلى الاشتراك الأعلى';
+
+  @override
+  String get proofUpgradeDecline => 'ترك القرار له';
+
+  @override
+  String proofLeaveHand(String name) {
+    return 'حسنًا: يبقى $name متحكمًا في وضع الإثبات.';
+  }
+
+  @override
+  String get proofProForcedTitle => 'وضع الإثبات التلقائي';
+
+  @override
+  String get proofProForcedBody =>
+      'محادثة مع Pokou certifié Pro: وضع الإثبات مفعّل تلقائيًا ولا يمكن إيقافه ما دام أحدكما Pro.';
+
+  @override
+  String get proofProForcedNotice =>
+      'تم تفعيل وضع الإثبات تلقائيًا: محادثة مع Pokou certifié Pro';
+
+  @override
+  String get dmDisappearingTitle => 'الرسائل المؤقتة';
+
+  @override
+  String get dmDisappearingHint =>
+      'ستختفي رسائلك الجديدة في هذه المحادثة بعد المدة المختارة.';
+
+  @override
+  String dmDisappearingCertifiedWarning(String name) {
+    return '$name موثّق في Pokou: سيظل $name يرى هذه الرسائل بعد اختفائها لديك.';
+  }
+
+  @override
+  String get dmDisappearingFailed => 'تعذر تعديل الرسائل المؤقتة.';
 }

@@ -598,18 +598,41 @@ class DirectMessage {
 }
 
 /// Le mode preuve d'une discussion à deux : le même pour les deux côtés.
+///
+/// Les droits viennent du serveur (messages.py::_proof_rights) : seul un
+/// certifié a la main, l'offre supérieure l'emporte, et le Pro l'impose.
+/// L'appli n'offre que les gestes qu'il autorise.
 class DirectProofMode {
   const DirectProofMode({
     required this.enabled,
     this.since,
+    this.enabledByMe = false,
+    this.canEnable = false,
     this.canDisable = false,
+    this.forced = false,
+    this.blockedReason,
+    this.upgrade,
   });
 
   final bool enabled;
   final DateTime? since;
-
-  /// Seule la personne qui l'a activé peut le couper (maquette 10).
+  final bool enabledByMe;
+  final bool canEnable;
   final bool canDisable;
+
+  /// Discussion avec un Pokou certifié Pro : activé d'office, et personne
+  /// ne peut le couper tant que l'un des deux reste Pro.
+  final bool forced;
+
+  /// `NOT_CERTIFIED`, `LOWER_TIER` (l'autre a une offre supérieure) ou
+  /// `PRO_FORCED` ; `null` quand on a la main.
+  final String? blockedReason;
+
+  /// L'offre de l'autre, à la différence près (code, label, prix HT/TTC) :
+  /// le parcours de paiement certifié la prend telle quelle.
+  final Map<String, dynamic>? upgrade;
+
+  bool get lowerTier => blockedReason == 'LOWER_TIER';
 
   static const off = DirectProofMode(enabled: false);
 
@@ -619,6 +642,35 @@ class DirectProofMode {
         since: json['since'] != null
             ? parseServerTime(json['since'] as String)
             : null,
+        enabledByMe: json['enabled_by_me'] as bool? ?? false,
+        canEnable: json['can_enable'] as bool? ?? false,
         canDisable: json['can_disable'] as bool? ?? false,
+        forced: json['forced'] as bool? ?? false,
+        blockedReason: json['blocked_reason'] as String?,
+        upgrade: (json['upgrade'] as Map?)?.cast<String, dynamic>(),
+      );
+}
+
+/// Les messages éphémères d'une discussion à deux, réglés par chacun pour
+/// SES envois (le réglage vit sur son carnet d'adresses).
+class DirectDisappearing {
+  const DirectDisappearing({
+    this.seconds,
+    this.contactKeepsExpired = false,
+    this.meCertified = false,
+  });
+
+  final int? seconds;
+
+  /// Je ne suis pas certifié, l'autre l'est : il continuera de voir les
+  /// messages après leur échéance. À dire avant d'activer.
+  final bool contactKeepsExpired;
+  final bool meCertified;
+
+  factory DirectDisappearing.fromJson(Map<String, dynamic> json) =>
+      DirectDisappearing(
+        seconds: json['disappearing_seconds'] as int?,
+        contactKeepsExpired: json['contact_keeps_expired'] as bool? ?? false,
+        meCertified: json['me_certified'] as bool? ?? false,
       );
 }

@@ -204,6 +204,8 @@ def _status_json(db: Session, user: User, sub: Optional[CertifiedSubscription]) 
         "grace_days": GRACE_DAYS,
         "badge_visible": bool(user.is_verified),
         "proof_mode_allowed": bool(sub and sub.status in ("TRIAL", "ACTIVE", "NAME_MISMATCH")),
+        # Le rang de la formule : NONE < MONTHLY (essai compris) < YEARLY ; PRO à part.
+        "tier": certified_tier(db, user.id),
         "profile_name": user.full_name,
         "name_mismatch": bool(sub and sub.status == "NAME_MISMATCH"),
         # « Badge payant » : seul un paiement donne le droit de couper le
@@ -308,8 +310,15 @@ def subscribe(body: SubscribeBody, current_user: dict = Depends(get_current_user
         application = _pro_application(db, user.id)
         if application is None or application.status != "APPROVED":
             raise HTTPException(status_code=409, detail="La formule Pro se paie après la validation du justificatif")
-    _, ttc = _ttc(db, user, plan["price_ht"])
-    metadata = {"plan": body.plan, "price_ht": plan["price_ht"]}
+    # Passer du mensuel payé à l'annuel ne coûte que la différence (mode
+    # preuve : « passer à l'offre supérieure moyennant la différence »).
+    current = _paid_running_plan(_subscription(db, user.id))
+    upgrade = _is_upgrade(current, body.plan)
+    price_ht = upgrade_price_ht(db, user.id, body.plan)
+    _, ttc = _ttc(db, user, price_ht)
+    metadata = {"plan": body.plan, "price_ht": price_ht}
+    if upgrade:
+        metadata["upgrade_from"] = current
     if body.full_name and body.full_name.strip():
         metadata["declared_name"] = body.full_name.strip()
     wallet_phone = None
@@ -349,6 +358,89 @@ def has_paid_badge(db: Session, user_id: int) -> bool:
     return bool(sub and sub.first_paid_at and refresh_status(sub) in ("ACTIVE", "NAME_MISMATCH"))
 
 
+# ── Rang des formules (mode preuve et éphémères à deux) ────────────────
+#
+# Sans certification < certifié mensuel < certifié annuel. L'essai compte
+# comme un mensuel : il ouvre le mode preuve, il ne vaut pas plus. Le Pro
+# est à part — il ne « gagne » pas une discussion, il l'impose en mode
+# preuve (voir messages.py::proof_mode_forced).
+TIER_NONE, TIER_MONTHLY, TIER_YEARLY, TIER_PRO = "NONE", "MONTHLY", "YEARLY", "PRO"
+TIER_RANK = {TIER_NONE: 0, TIER_MONTHLY: 1, TIER_YEARLY: 2, TIER_PRO: 3}
+#: La formule à prendre pour atteindre un rang (l'invitation à passer à
+#: l'offre supérieure). Le Pro n'y figure pas : il passe par un dossier.
+TIER_PLAN = {TIER_MONTHLY: "PARTICULIER_MONTHLY", TIER_YEARLY: "PARTICULIER_YEARLY"}
+
+
+def certified_tier(db: Session, user_id: int) -> str:
+    """Le rang de la formule EN COURS : un abonnement échu ou en pause ne
+    compte plus, l'officine HONAM abonnée vaut un Pro."""
+    if pharmacy_pro(db, user_id) is not None:
+        return TIER_PRO
+    sub = _subscription(db, user_id)
+    if sub is None:
+        return TIER_NONE
+    status = refresh_status(sub)
+    if status == "TRIAL":
+        return TIER_MONTHLY
+    if status not in ("ACTIVE", "NAME_MISMATCH"):
+        return TIER_NONE
+    if sub.plan in PRO_PLANS:
+        return TIER_PRO
+    if sub.plan == "PARTICULIER_YEARLY":
+        return TIER_YEARLY
+    return TIER_MONTHLY
+
+
+def is_certified(db: Session, user_id: int) -> bool:
+    return certified_tier(db, user_id) != TIER_NONE
+
+
+def _paid_running_plan(sub: Optional[CertifiedSubscription]) -> Optional[str]:
+    """La formule PAYÉE dont la période court encore : la seule dont le prix
+    se déduit d'un passage à l'offre supérieure. L'essai n'a rien coûté."""
+    if (
+        sub is None or sub.first_paid_at is None or sub.plan not in PLANS
+        or sub.status not in ("ACTIVE", "NAME_MISMATCH")
+        or sub.current_period_end is None or sub.current_period_end <= datetime.utcnow()
+    ):
+        return None
+    return sub.plan
+
+
+def _is_upgrade(current: Optional[str], target: str) -> bool:
+    """Mensuel payé → annuel : la seule montée où l'on déduit ce qui est payé
+    (le Pro passe par un dossier, et le même plan est un renouvellement)."""
+    return current == "PARTICULIER_MONTHLY" and target == "PARTICULIER_YEARLY"
+
+
+def upgrade_price_ht(db: Session, user_id: int, target_plan: str) -> int:
+    """« Moyennant la différence » : le prix de la formule visée moins celui
+    de la formule payée en cours. Calculé ici, aux prix du serveur, jamais
+    repris du client."""
+    current = _paid_running_plan(_subscription(db, user_id))
+    already = PLANS[current]["price_ht"] if _is_upgrade(current, target_plan) else 0
+    return max(PLANS[target_plan]["price_ht"] - already, 0)
+
+
+def upgrade_offer(db: Session, user_id: int, target_tier: str) -> Optional[dict]:
+    """L'offre à proposer pour atteindre `target_tier`, au format de
+    `/certified/offer` (le parcours de paiement existant la prend telle
+    quelle), avec la différence TTC selon la TVA du pays."""
+    code = TIER_PLAN.get(target_tier)
+    user = db.query(User).filter(User.id == user_id).first()
+    if code is None or user is None:
+        return None
+    plan = PLANS[code]
+    price_ht = upgrade_price_ht(db, user_id, code)
+    rate, ttc = _ttc(db, user, price_ht)
+    return {
+        "code": code, "label": plan["label"], "days": plan["days"],
+        "price_ht": price_ht, "vat_rate": rate, "price_ttc": ttc,
+        "full_price_ht": plan["price_ht"],
+        "currency": country_config(db, country_of_phone(user.phone)).get("currency") or "XOF",
+    }
+
+
 def apply_confirmed_payment(db: Session, payment) -> dict | None:
     """Appelé par `confirm_payment`, à la confirmation signée du webhook."""
     metadata = payment.metadata_json or {}
@@ -361,9 +453,19 @@ def apply_confirmed_payment(db: Session, payment) -> dict | None:
     if sub is None:
         sub = CertifiedSubscription(user_id=payment.user_id)
         db.add(sub)
-    # Renouveler d'avance prolonge, ne fait pas perdre les jours restants.
-    start = sub.current_period_end if sub.current_period_end and sub.current_period_end > now else now
-    sub.current_period_end = start + timedelta(days=plan["days"])
+    upgrade_from = metadata.get("upgrade_from")
+    if (
+        upgrade_from in PLANS and sub.plan == upgrade_from
+        and sub.current_period_end and sub.current_period_end > now
+    ):
+        # Montée payée à la différence : l'annuel REMPLACE le mensuel en
+        # cours depuis son début — le mois déjà payé n'est pas compté deux fois.
+        started = sub.current_period_end - timedelta(days=PLANS[upgrade_from]["days"])
+        sub.current_period_end = started + timedelta(days=plan["days"])
+    else:
+        # Renouveler d'avance prolonge, ne fait pas perdre les jours restants.
+        start = sub.current_period_end if sub.current_period_end and sub.current_period_end > now else now
+        sub.current_period_end = start + timedelta(days=plan["days"])
     sub.plan = metadata["plan"]
     sub.first_paid_at = sub.first_paid_at or now
     wallet_name = metadata.get("payer_name")

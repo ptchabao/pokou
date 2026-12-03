@@ -17302,4 +17302,57 @@ class LRu extends L {
   @override
   String get forwardContactNotToGroup =>
       'Карточку контакта нельзя переслать в группу: номер увидят все участники.';
+
+  @override
+  String proofLowerTierTitle(String name) {
+    return 'Решает $name';
+  }
+
+  @override
+  String proofLowerTierBody(String name) {
+    return 'У $name тариф Pokou certifié выше вашего: в вашем чате режимом доказательства управляет этот тариф. Перейдите на тот же тариф, чтобы управлять им.';
+  }
+
+  @override
+  String proofUpgradeDifference(String plan, String amount) {
+    return '$plan: только разница, $amount с НДС';
+  }
+
+  @override
+  String get proofUpgradeAction => 'Перейти на тариф выше';
+
+  @override
+  String get proofUpgradeDecline => 'Оставить решение за ним';
+
+  @override
+  String proofLeaveHand(String name) {
+    return 'Хорошо: режимом доказательства по-прежнему управляет $name.';
+  }
+
+  @override
+  String get proofProForcedTitle => 'Автоматический режим доказательства';
+
+  @override
+  String get proofProForcedBody =>
+      'Чат с Pokou certifié Pro: режим доказательства включён автоматически и не может быть отключён, пока один из вас — Pro.';
+
+  @override
+  String get proofProForcedNotice =>
+      'Режим доказательства включён автоматически: чат с Pokou certifié Pro';
+
+  @override
+  String get dmDisappearingTitle => 'Исчезающие сообщения';
+
+  @override
+  String get dmDisappearingHint =>
+      'Ваши новые сообщения в этом чате исчезнут через выбранное время.';
+
+  @override
+  String dmDisappearingCertifiedWarning(String name) {
+    return '$name — Pokou certifié: $name продолжит видеть эти сообщения после того, как они исчезнут у вас.';
+  }
+
+  @override
+  String get dmDisappearingFailed =>
+      'Не удалось изменить исчезающие сообщения.';
 }

@@ -4733,5 +4733,18 @@
   "comInviteNumberNote": "Your number is only shown to admins and members of the groups you join.",
   "comAnnouncementsAdminsOnly": "Only admins send announcements.",
   "comAnnouncementsLongPress": "Long-press an announcement to react or reply privately to its author.",
-  "forwardContactNotToGroup": "A contact card can't be forwarded to a group: every member would see the number."
+  "forwardContactNotToGroup": "A contact card can't be forwarded to a group: every member would see the number.",
+  "proofLowerTierTitle": "{name} is in control",
+  "proofLowerTierBody": "{name} has a higher Pokou certified plan than yours: in your chat, that plan decides proof mode. Switch to the same plan to be in control.",
+  "proofUpgradeDifference": "{plan}: only the difference, {amount} incl. tax",
+  "proofUpgradeAction": "Upgrade my plan",
+  "proofUpgradeDecline": "Leave it to them",
+  "proofLeaveHand": "OK: {name} stays in control of proof mode.",
+  "proofProForcedTitle": "Automatic proof mode",
+  "proofProForcedBody": "Chat with a Pokou certified Pro: proof mode is on automatically and can't be turned off while one of you is Pro.",
+  "proofProForcedNotice": "Proof mode turned on automatically: chat with a Pokou certified Pro",
+  "dmDisappearingTitle": "Disappearing messages",
+  "dmDisappearingHint": "Your new messages in this chat will disappear after the chosen time.",
+  "dmDisappearingCertifiedWarning": "{name} is Pokou certified: {name} will still see these messages after they disappear for you.",
+  "dmDisappearingFailed": "Couldn't change disappearing messages."
 }
