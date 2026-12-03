@@ -13456,6 +13456,10 @@ class LEs extends L {
   String get forwardGroup => 'Groupe';
 
   @override
+  String get forwardContactNotToGroup =>
+      'Una ficha de contacto no se reenvía a un grupo: todos los miembros verían el número.';
+
+  @override
   String get forwardNote =>
       'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
 

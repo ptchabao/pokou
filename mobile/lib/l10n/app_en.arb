@@ -3732,6 +3732,7 @@
   "forwardRecent": "Recent",
   "forwardContacts": "Contacts",
   "forwardGroup": "Group",
+  "forwardContactNotToGroup": "A contact card can't be forwarded to a group: every member would see the number.",
   "forwardNote": "The message is labelled “Forwarded”. Sent on more than 5 times, it becomes “Forwarded many times”.",
   "forwardSendTo": "{count, plural, =0{Choose up to 5 chats} =1{Send to 1 chat} other{Send to {count} chats}}",
   "forwardMaxReached": "5 chats at most.",

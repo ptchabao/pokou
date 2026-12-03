@@ -8249,6 +8249,7 @@
   "forwardRecent": "Récentes",
   "forwardContacts": "Contacts",
   "forwardGroup": "Groupe",
+  "forwardContactNotToGroup": "Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres.",
   "forwardNote": "Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».",
   "forwardSendTo": "{count, plural, =0{Choisis jusqu'à 5 discussions} =1{Envoyer à 1 discussion} other{Envoyer à {count} discussions}}",
   "@forwardSendTo": {

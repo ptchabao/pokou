@@ -13476,6 +13476,10 @@ class LIt extends L {
   String get forwardGroup => 'Groupe';
 
   @override
+  String get forwardContactNotToGroup =>
+      'Una scheda contatto non si inoltra in un gruppo: tutti i membri vedrebbero il numero.';
+
+  @override
   String get forwardNote =>
       'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
 

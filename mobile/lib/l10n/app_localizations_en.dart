@@ -13403,6 +13403,10 @@ class LEn extends L {
   String get forwardGroup => 'Group';
 
   @override
+  String get forwardContactNotToGroup =>
+      'A contact card can\'t be forwarded to a group: every member would see the number.';
+
+  @override
   String get forwardNote =>
       'The message is labelled “Forwarded”. Sent on more than 5 times, it becomes “Forwarded many times”.';
 

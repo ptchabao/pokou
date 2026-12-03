@@ -13390,6 +13390,10 @@ class LAr extends L {
   String get forwardGroup => 'Groupe';
 
   @override
+  String get forwardContactNotToGroup =>
+      'لا يمكن إعادة توجيه بطاقة جهة اتصال إلى مجموعة: سيرى جميع الأعضاء الرقم.';
+
+  @override
   String get forwardNote =>
       'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
 

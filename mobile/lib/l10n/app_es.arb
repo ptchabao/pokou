@@ -3676,6 +3676,7 @@
   "forwardRecent": "Récentes",
   "forwardContacts": "Contacts",
   "forwardGroup": "Groupe",
+  "forwardContactNotToGroup": "Una ficha de contacto no se reenvía a un grupo: todos los miembros verían el número.",
   "forwardNote": "Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».",
   "forwardSendTo": "{count, plural, =0{Choisis jusqu'à 5 discussions} =1{Envoyer à 1 discussion} other{Envoyer à {count} discussions}}",
   "forwardMaxReached": "5 discussions au maximum.",

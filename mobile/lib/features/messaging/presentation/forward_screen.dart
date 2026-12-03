@@ -72,6 +72,12 @@ class ForwardPayload {
   final int forwardScore;
   final String? serverMessageId;
 
+  /// Une fiche contact ne part jamais dans un groupe : ses membres ne se
+  /// connaissent pas forcément, et la fiche y livrerait le numéro d'un
+  /// tiers à tous (la règle « jamais le numéro d'un membre » des groupes).
+  /// Le transfert y envoyait même un simple TEXTE avec les noms.
+  bool get canGoToGroup => messageType != 'CONTACT';
+
   /// L'aperçu de la citation, en tête de l'écran.
   String previewOf(L l) {
     final value = text?.trim() ?? '';
@@ -156,7 +162,14 @@ class _ForwardScreenState extends ConsumerState<ForwardScreen> {
     super.dispose();
   }
 
+  /// Pourquoi cette destination est grisée, ou `null` si elle est permise.
+  String? _blockedReason(ForwardTarget target, L l) =>
+      target.isGroup && !widget.payload.canGoToGroup
+      ? l.forwardContactNotToGroup
+      : null;
+
   void _toggle(ForwardTarget target) {
+    if (_blockedReason(target, L.of(context)) != null) return;
     setState(() {
       if (_chosen.remove(target.key) != null) return;
       if (_chosen.length >= kMaxForwardTargets) {
@@ -321,6 +334,7 @@ class _ForwardScreenState extends ConsumerState<ForwardScreen> {
                       targets: shownRecents,
                       chosen: _chosen,
                       onToggle: _toggle,
+                      blockedReason: (t) => _blockedReason(t, l),
                     ),
                   ],
                   if (shownContacts.isNotEmpty) ...[
@@ -329,6 +343,7 @@ class _ForwardScreenState extends ConsumerState<ForwardScreen> {
                       targets: shownContacts,
                       chosen: _chosen,
                       onToggle: _toggle,
+                      blockedReason: (t) => _blockedReason(t, l),
                     ),
                   ],
                   const SizedBox(height: 12),
@@ -403,11 +418,16 @@ class _TargetCard extends StatelessWidget {
     required this.targets,
     required this.chosen,
     required this.onToggle,
+    required this.blockedReason,
   });
 
   final List<ForwardTarget> targets;
   final Map<String, ForwardTarget> chosen;
   final ValueChanged<ForwardTarget> onToggle;
+
+  /// Destination grisée, avec la raison en sous-titre (voir
+  /// [ForwardPayload.canGoToGroup]) — plutôt que retirée sans explication.
+  final String? Function(ForwardTarget) blockedReason;
 
   @override
   Widget build(BuildContext context) {
@@ -421,6 +441,29 @@ class _TargetCard extends StatelessWidget {
       child: Column(
         children: [
           for (final target in targets)
+            if (blockedReason(target) case final reason?)
+              CheckboxListTile(
+                value: false,
+                enabled: false,
+                onChanged: null,
+                secondary: IdentityAvatar(
+                  userId: null,
+                  avatar: target.avatar,
+                  displayName: target.name,
+                  size: 40,
+                  showPresence: false,
+                  showStatusRing: false,
+                  fallbackIcon: Icons.group,
+                ),
+                title: Text(
+                  target.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text(reason, maxLines: 2),
+              )
+            else
             CheckboxListTile(
               value: chosen.containsKey(target.key),
               onChanged: (_) => onToggle(target),
@@ -538,6 +581,8 @@ class MessageForwarder {
   }
 
   Future<bool> _toGroup(ForwardPayload payload, int groupId) async {
+    // Garde-fou : l'écran grise déjà les groupes pour une fiche contact.
+    if (!payload.canGoToGroup) return false;
     final groups = _ref.read(groupRepositoryProvider);
     final store = _ref.read(pokouMessageStoreProvider);
     final score = payload.forwardScore + 1;

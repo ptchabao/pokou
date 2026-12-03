@@ -13480,6 +13480,10 @@ class LFr extends L {
   String get forwardGroup => 'Groupe';
 
   @override
+  String get forwardContactNotToGroup =>
+      'Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres.';
+
+  @override
   String get forwardNote =>
       'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
 

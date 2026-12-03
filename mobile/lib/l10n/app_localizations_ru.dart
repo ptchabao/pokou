@@ -13507,6 +13507,10 @@ class LRu extends L {
   String get forwardGroup => 'Groupe';
 
   @override
+  String get forwardContactNotToGroup =>
+      'Карточку контакта нельзя переслать в группу: номер увидят все участники.';
+
+  @override
   String get forwardNote =>
       'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
 

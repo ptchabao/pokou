@@ -22171,6 +22171,12 @@ abstract class L {
   /// **'Groupe'**
   String get forwardGroup;
 
+  /// No description provided for @forwardContactNotToGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fiche contact ne se transfère pas dans un groupe : son numéro y serait vu de tous les membres.'**
+  String get forwardContactNotToGroup;
+
   /// No description provided for @forwardNote.
   ///
   /// In fr, this message translates to:
