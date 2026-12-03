@@ -10040,5 +10040,112 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "attachEvent": "Évènement",
+  "mediaEvent": "📅 Évènement",
+  "eventComposerTitle": "Nouvel évènement",
+  "eventTitleLabel": "Titre",
+  "eventTitleHint": "Anniversaire d'Awa",
+  "eventTitleRequired": "Donne un titre à l'évènement.",
+  "eventStartsLabel": "Début",
+  "eventEndsLabel": "Fin",
+  "eventAddEnd": "Ajouter une heure de fin",
+  "eventRemoveEnd": "Retirer l'heure de fin",
+  "eventEndBeforeStart": "La fin doit venir après le début.",
+  "eventOnline": "En ligne",
+  "eventPlaceLabel": "Lieu",
+  "eventPlaceHint": "Maquis Le Baobab, Lomé",
+  "eventDescriptionLabel": "Description (facultatif)",
+  "eventSend": "Envoyer l'évènement",
+  "eventRsvpYes": "Je viens",
+  "eventRsvpMaybe": "Peut-être",
+  "eventRsvpNo": "Non",
+  "eventRsvpFailed": "Réponse non envoyée. Réessaie.",
+  "eventAddToCalendar": "Ajouter à mon agenda",
+  "eventRemindMe": "Me le rappeler",
+  "eventReminderOn": "Rappel prévu",
+  "eventReminderSet": "Rappel prévu une heure avant.",
+  "eventReminderCancelled": "Rappel annulé.",
+  "eventReminderFailed": "Impossible de programmer le rappel.",
+  "eventReminderChannel": "Rappels d'évènements",
+  "eventReminderTitle": "Bientôt : {title}",
+  "@eventReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPast": "Évènement passé",
+  "eventCalendarFailed": "Impossible d'ouvrir l'agenda.",
+  "eventNeedsEncryption": "Un évènement ne part que chiffré : ce contact doit mettre Pokou à jour.",
+  "channelToolsMenu": "Outils de la chaîne",
+  "channelStatsTitle": "Statistiques",
+  "channelStatsFollowers": "Abonnés",
+  "channelStats7d": "7 derniers jours",
+  "channelStats30d": "30 derniers jours",
+  "channelStatsChange": "+{gained} arrivées · −{lost} départs",
+  "@channelStatsChange": {
+    "placeholders": {
+      "gained": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "channelStatsViews": "Vues",
+  "channelStatsAverageViews": "Vues par publication",
+  "channelStatsReactions": "Réactions",
+  "channelStatsPosts": "Publications",
+  "channelStatsTopPosts": "Publications les plus vues",
+  "channelStatsRecentPosts": "Vues par publication récente",
+  "channelStatsNoPosts": "Aucune publication pour l'instant.",
+  "channelStatsAttachment": "Pièce jointe",
+  "channelStatsLoadFailed": "Statistiques indisponibles.",
+  "channelFollowersTitle": "Abonnés et admins",
+  "channelFollowersSearch": "Rechercher un abonné",
+  "channelFollowersEmpty": "Personne ne suit encore la chaîne.",
+  "channelRoleAdmin": "Admin",
+  "channelMakeAdmin": "Nommer admin",
+  "channelRemoveAdmin": "Retirer des admins",
+  "channelInviteAdmin": "Inviter un contact comme admin",
+  "channelInviteAdminSent": "Invitation envoyée.",
+  "channelActionFailed": "L'action n'a pas abouti. Réessaie.",
+  "channelTransfer": "Céder la chaîne",
+  "channelTransferHint": "Choisis un admin. Pour céder à quelqu'un d'autre, nomme-le admin d'abord.",
+  "channelTransferNoAdmin": "Aucun admin pour l'instant : nomme d'abord un abonné admin.",
+  "channelTransferTitle": "Céder la chaîne à {name} ?",
+  "@channelTransferTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelTransferBody": "{name} deviendra le créateur. Tu resteras admin, mais tu ne pourras plus gérer les admins ni céder la chaîne.",
+  "@channelTransferBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelTransferConfirm": "Céder",
+  "channelTransferDone": "La chaîne a été cédée.",
+  "channelAdminInvitationsTitle": "Invitations à administrer",
+  "channelAdminInvitationBody": "Tu es invité à administrer « {channel} ».",
+  "@channelAdminInvitationBody": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "channelAdminAccept": "Accepter",
+  "channelAdminDecline": "Refuser",
+  "channelTranslate": "Traduire",
+  "channelShowOriginal": "Voir l'original",
+  "channelTranslateFailed": "Traduction indisponible pour l'instant."
 }

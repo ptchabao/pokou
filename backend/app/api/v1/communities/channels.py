@@ -13,7 +13,7 @@ from app.core.rbac import require_admin_role
 from app.core.database import get_db
 from app.api.v1.messaging.ws import manager
 from app.utils.editing import MESSAGE_EDIT_WINDOW
-from app.models import Channel, ChannelCertificationApplication, ChannelMember, ChannelPost, ChannelPostReaction, ChannelPostView, MarketplacePayment, MediaAsset, Poll, PollOption, User, UserRole
+from app.models import Channel, ChannelAdminInvitation, ChannelCertificationApplication, ChannelMember, ChannelPost, ChannelPostReaction, ChannelPostTranslation, ChannelPostView, ChannelUnfollow, Contact, MarketplacePayment, MediaAsset, Poll, PollOption, User, UserRole
 # Sondages : la table `polls` et sa route de vote servent aussi aux chaînes.
 # `_clean_options` (bornes 2..12, options vides retirées) et `_serialize_poll`
 # sont importés plutôt que recopiés — deux validations divergentes du même
@@ -23,6 +23,8 @@ from app.api.v1.messaging.polls import _clean_options, _serialize_poll
 from app.api.v1.marketplace.marketplace import _payment_json
 from app.services.marketplace.marketplace_monetization_service import channel_certification_terms, create_payment
 from app.core.security import get_current_user
+from app.services.ai import translation_service
+from app.utils.identity import nom_affiche, nom_sans_numero
 
 logger = logging.getLogger(__name__)
 
@@ -676,6 +678,9 @@ async def unfollow_channel(
     ).first()
     if membership is not None:
         db.delete(membership)
+        # Le départ est daté : sans lui, le tableau de bord ne verrait que
+        # les arrivées (voir ChannelUnfollow).
+        db.add(ChannelUnfollow(channel_id=channel_id, user_id=user_id))
         db.commit()
         db.refresh(channel)
     # Le créateur reste admin même désabonné (voir _is_admin) : il ne doit
@@ -862,6 +867,10 @@ async def edit_post(
         )
     post.text_content = payload.text_content.strip()
     post.edited_at = datetime.utcnow()
+    # Les traductions en cache traduisaient l'ancien texte.
+    db.query(ChannelPostTranslation).filter(ChannelPostTranslation.post_id == post.id).delete(
+        synchronize_session=False
+    )
     db.commit()
     db.refresh(post)
     return _serialize_post(post, user_id)
@@ -888,6 +897,9 @@ async def delete_post(
     # ligne `polls`, ses options et ses votes resteraient en base sans que
     # rien ne puisse plus les afficher.
     orphan_poll = post.poll
+    db.query(ChannelPostTranslation).filter(ChannelPostTranslation.post_id == post.id).delete(
+        synchronize_session=False
+    )
     db.delete(post)
     if orphan_poll is not None:
         db.delete(orphan_poll)
@@ -971,3 +983,407 @@ async def remove_reaction(
         ChannelPost.id == post_id
     ).first()
     return _serialize_post(post, user_id) if post else {"deleted": True}
+
+
+# ─── Outils du créateur et des admins ─────────────────────────────────────────
+
+_TOP_POSTS = 5
+_RECENT_POSTS = 10
+
+
+def _excerpt(post: ChannelPost) -> Optional[str]:
+    text = (post.text_content or "").strip()
+    if text:
+        return text[:120]
+    if post.poll is not None:
+        return post.poll.question[:120]
+    return None
+
+
+def _post_stats(post: ChannelPost) -> dict:
+    return {
+        "id": post.id,
+        "excerpt": _excerpt(post),
+        "has_media": post.media_asset_id is not None,
+        "has_poll": post.poll_id is not None,
+        "created_at": post.created_at.isoformat(),
+        "view_count": len(post.views),
+        "reaction_count": len(post.reactions),
+    }
+
+
+def _follower_change(db: Session, channel: Channel, since: datetime) -> dict:
+    """Arrivées (abonnements encore en place, datés par `joined_at`) et
+    départs (ChannelUnfollow) depuis `since`. Le créateur n'est pas son
+    propre public : il ne compte pas, comme dans `follower_count`."""
+    gained = (
+        db.query(func.count(ChannelMember.id))
+        .filter(
+            ChannelMember.channel_id == channel.id,
+            ChannelMember.user_id != channel.created_by,
+            ChannelMember.joined_at >= since,
+        )
+        .scalar()
+        or 0
+    )
+    lost = (
+        db.query(func.count(ChannelUnfollow.id))
+        .filter(
+            ChannelUnfollow.channel_id == channel.id,
+            ChannelUnfollow.user_id != channel.created_by,
+            ChannelUnfollow.left_at >= since,
+        )
+        .scalar()
+        or 0
+    )
+    return {"gained": gained, "lost": lost, "net": gained - lost}
+
+
+@router.get("/{channel_id}/stats")
+async def channel_stats(
+    channel_id: int,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Tableau de bord : abonnés et leur évolution, vues et réactions.
+
+    Réservé au créateur et aux admins — 403 pour un abonné : combien de
+    personnes lisent une chaîne, et lesquelles de ses publications marchent,
+    regardent ceux qui la font, pas ceux qui la lisent."""
+    channel = _get(db, channel_id)
+    if not _is_admin(channel, current_user["user_id"]):
+        raise HTTPException(status_code=403, detail="Réservé au créateur et aux admins")
+    posts = (
+        db.query(ChannelPost)
+        .options(
+            selectinload(ChannelPost.views),
+            selectinload(ChannelPost.reactions),
+            joinedload(ChannelPost.poll),
+        )
+        .filter(ChannelPost.channel_id == channel_id)
+        .order_by(ChannelPost.created_at.desc())
+        .all()
+    )
+    now = datetime.utcnow()
+    total_views = sum(len(post.views) for post in posts)
+    reactions: dict[str, int] = {}
+    for post in posts:
+        for reaction in post.reactions:
+            reactions[reaction.emoji] = reactions.get(reaction.emoji, 0) + 1
+    top = sorted(posts, key=lambda post: (len(post.views), post.created_at), reverse=True)[:_TOP_POSTS]
+    return {
+        "channel_id": channel.id,
+        "follower_count": sum(1 for m in channel.members if m.user_id != channel.created_by),
+        "admin_count": sum(
+            1 for m in channel.members if m.role == _ADMIN_ROLE and m.user_id != channel.created_by
+        ),
+        "followers_7d": _follower_change(db, channel, now - timedelta(days=7)),
+        "followers_30d": _follower_change(db, channel, now - timedelta(days=30)),
+        "post_count": len(posts),
+        "total_views": total_views,
+        "average_views": round(total_views / len(posts), 1) if posts else 0,
+        "total_reactions": sum(reactions.values()),
+        "reactions_by_emoji": [
+            {"emoji": emoji, "count": count}
+            for emoji, count in sorted(reactions.items(), key=lambda item: item[1], reverse=True)
+        ],
+        "top_posts": [_post_stats(post) for post in top],
+        "recent_posts": [_post_stats(post) for post in posts[:_RECENT_POSTS]],
+    }
+
+
+@router.get("/{channel_id}/followers")
+async def list_followers(
+    channel_id: int,
+    q: Optional[str] = Query(None, max_length=80),
+    limit: int = Query(200, ge=1, le=500),
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Les abonnés, admins d'abord — de quoi nommer ou retirer un admin.
+
+    Réservé au créateur et aux admins. Jamais de numéro : les abonnés d'une
+    chaîne ne se connaissent pas, et l'admin non plus — même règle que dans
+    un groupe (nom_sans_numero), sauf pour ceux qu'il a dans son carnet, qui
+    apparaissent sous le nom qu'il leur a donné."""
+    viewer_id = current_user["user_id"]
+    channel = _get(db, channel_id)
+    if not _is_admin(channel, viewer_id):
+        raise HTTPException(status_code=403, detail="Réservé au créateur et aux admins")
+    members = (
+        db.query(ChannelMember)
+        .options(joinedload(ChannelMember.user))
+        .filter(ChannelMember.channel_id == channel_id, ChannelMember.user_id != channel.created_by)
+        .all()
+    )
+    carnet = {
+        row.contact_user_id: row.display_name
+        for row in db.query(Contact).filter(
+            Contact.owner_user_id == viewer_id, Contact.contact_user_id.isnot(None)
+        )
+    }
+    items = []
+    for member in members:
+        name = (
+            nom_affiche(member.user, carnet[member.user_id])
+            if member.user_id in carnet
+            else nom_sans_numero(member.user)
+        )
+        items.append(
+            {
+                "user_id": member.user_id,
+                "name": name,
+                "role": member.role,
+                "is_admin": member.role == _ADMIN_ROLE,
+                "joined_at": member.joined_at.isoformat(),
+            }
+        )
+    if q and q.strip():
+        needle = q.strip().lower()
+        items = [item for item in items if needle in item["name"].lower()]
+    items.sort(key=lambda item: (not item["is_admin"], item["name"].lower()))
+    return {"items": items[:limit], "total": len(items)}
+
+
+class ChannelTransfer(BaseModel):
+    user_id: int
+    #: Confirmation explicite : le geste est irréversible pour qui le fait
+    #: (seul le NOUVEAU créateur pourrait rendre la chaîne).
+    confirm: bool = False
+
+
+@router.post("/{channel_id}/transfer")
+async def transfer_ownership(
+    channel_id: int,
+    payload: ChannelTransfer,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Céder la chaîne à l'un de ses admins.
+
+    Réservé au CRÉATEUR, et seulement vers un admin existant : quelqu'un qui
+    publie déjà et a accepté de le faire — jamais vers un inconnu qui se
+    retrouverait propriétaire d'une chaîne qu'il n'a pas demandée. L'ancien
+    créateur reste admin : il ne perd pas l'accès à ce qu'il a construit,
+    mais le nouveau peut le retirer."""
+    owner_id = current_user["user_id"]
+    channel = _get(db, channel_id)
+    if channel.created_by != owner_id:
+        raise HTTPException(status_code=403, detail="Seul le créateur peut céder la chaîne")
+    if not payload.confirm:
+        raise HTTPException(status_code=400, detail="Confirmation requise")
+    if payload.user_id == owner_id:
+        raise HTTPException(status_code=400, detail="Vous êtes déjà le créateur")
+    target = db.query(ChannelMember).filter(
+        ChannelMember.channel_id == channel_id, ChannelMember.user_id == payload.user_id
+    ).first()
+    if target is None or target.role != _ADMIN_ROLE:
+        raise HTTPException(status_code=400, detail="La chaîne ne se cède qu'à l'un de ses admins")
+    previous = db.query(ChannelMember).filter(
+        ChannelMember.channel_id == channel_id, ChannelMember.user_id == owner_id
+    ).first()
+    if previous is None:
+        db.add(ChannelMember(channel_id=channel_id, user_id=owner_id, role=_ADMIN_ROLE))
+    else:
+        previous.role = _ADMIN_ROLE
+    channel.created_by = payload.user_id
+    # Le lien d'invitation est un secret du créateur (voir _serialize) :
+    # l'ancien n'a plus à le détenir.
+    if channel.invite_code:
+        channel.invite_code = _new_code()
+    db.commit()
+    db.refresh(channel)
+    try:
+        await manager.send_to_user(
+            payload.user_id,
+            {"type": "channel:owner", "channel_id": channel.id, "channel_name": channel.name},
+        )
+    except Exception:  # noqa: BLE001 — best-effort, la base fait foi
+        logger.warning("Pokou: annonce de transfert impossible (%s)", channel.id, exc_info=True)
+    return _serialize(channel, owner_id)
+
+
+# ─── Inviter un contact comme admin ───────────────────────────────────────────
+
+class ChannelAdminInvite(BaseModel):
+    user_id: int
+
+
+def _serialize_admin_invitation(invitation: ChannelAdminInvitation, viewer_id: int) -> dict:
+    return {
+        "id": invitation.id,
+        "channel": _serialize(invitation.channel, viewer_id),
+        "invited_by": invitation.invited_by,
+        "created_at": invitation.created_at.isoformat(),
+    }
+
+
+@router.post("/{channel_id}/admin-invitations")
+async def invite_admin(
+    channel_id: int,
+    payload: ChannelAdminInvite,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Inviter un de SES contacts à administrer la chaîne.
+
+    Créateur seulement (comme la route de rôle). Un abonné se nomme
+    directement par la route de rôle ; ici la personne ne suit pas forcément
+    la chaîne, d'où une invitation qu'elle accepte ou non. Le contact doit
+    être dans le carnet du créateur : on n'invite pas un identifiant deviné."""
+    owner_id = current_user["user_id"]
+    channel = _get(db, channel_id)
+    if channel.created_by != owner_id:
+        raise HTTPException(status_code=403, detail="Seul le créateur gère les admins")
+    if payload.user_id == owner_id:
+        raise HTTPException(status_code=400, detail="Le créateur est admin par nature")
+    in_contacts = db.query(Contact.id).filter(
+        Contact.owner_user_id == owner_id, Contact.contact_user_id == payload.user_id
+    ).first()
+    if in_contacts is None:
+        raise HTTPException(status_code=404, detail="Contact introuvable")
+    membership = db.query(ChannelMember).filter(
+        ChannelMember.channel_id == channel_id, ChannelMember.user_id == payload.user_id
+    ).first()
+    if membership is not None and membership.role == _ADMIN_ROLE:
+        raise HTTPException(status_code=409, detail="Cette personne est déjà admin")
+    invitation = db.query(ChannelAdminInvitation).filter(
+        ChannelAdminInvitation.channel_id == channel_id,
+        ChannelAdminInvitation.user_id == payload.user_id,
+    ).first()
+    if invitation is None:
+        invitation = ChannelAdminInvitation(
+            channel_id=channel_id, user_id=payload.user_id, invited_by=owner_id
+        )
+        db.add(invitation)
+        db.commit()
+        db.refresh(invitation)
+        try:
+            await manager.send_to_user(
+                payload.user_id,
+                {"type": "channel:admin_invitation", "channel_id": channel.id, "channel_name": channel.name},
+            )
+        except Exception:  # noqa: BLE001 — best-effort
+            logger.warning("Pokou: annonce d'invitation impossible (%s)", channel.id, exc_info=True)
+    return {"invited": True, "invitation_id": invitation.id}
+
+
+@router.get("/admin-invitations")
+async def my_admin_invitations(
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Les chaînes qui m'invitent à les administrer."""
+    user_id = current_user["user_id"]
+    invitations = (
+        db.query(ChannelAdminInvitation)
+        .filter(ChannelAdminInvitation.user_id == user_id)
+        .order_by(ChannelAdminInvitation.created_at.desc())
+        .all()
+    )
+    return {"items": [_serialize_admin_invitation(invitation, user_id) for invitation in invitations]}
+
+
+def _my_invitation(db: Session, invitation_id: int, user_id: int) -> ChannelAdminInvitation:
+    invitation = db.query(ChannelAdminInvitation).filter(
+        ChannelAdminInvitation.id == invitation_id, ChannelAdminInvitation.user_id == user_id
+    ).first()
+    if invitation is None:
+        raise HTTPException(status_code=404, detail="Invitation introuvable")
+    return invitation
+
+
+@router.post("/admin-invitations/{invitation_id}/accept")
+async def accept_admin_invitation(
+    invitation_id: int,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Accepter : s'abonner ET devenir admin d'un seul geste."""
+    user_id = current_user["user_id"]
+    invitation = _my_invitation(db, invitation_id, user_id)
+    channel = invitation.channel
+    membership = db.query(ChannelMember).filter(
+        ChannelMember.channel_id == channel.id, ChannelMember.user_id == user_id
+    ).first()
+    if membership is None:
+        db.add(ChannelMember(channel_id=channel.id, user_id=user_id, role=_ADMIN_ROLE))
+    else:
+        membership.role = _ADMIN_ROLE
+    db.delete(invitation)
+    db.commit()
+    db.refresh(channel)
+    return _serialize(channel, user_id)
+
+
+@router.delete("/admin-invitations/{invitation_id}")
+async def decline_admin_invitation(
+    invitation_id: int,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    invitation = _my_invitation(db, invitation_id, current_user["user_id"])
+    db.delete(invitation)
+    db.commit()
+    return {"declined": True}
+
+
+# ─── Traduction ───────────────────────────────────────────────────────────────
+
+class ChannelTranslate(BaseModel):
+    language: str = Field(..., min_length=2, max_length=16)
+
+
+@router.get("/translation/capability")
+async def translation_capability(current_user: dict = Depends(get_current_user)):
+    """L'appli n'affiche « Traduire » que si un fournisseur est configuré :
+    un bouton qui échoue à chaque appui apprend à ne plus le toucher."""
+    return {
+        "available": translation_service.available(),
+        "languages": sorted(translation_service.LANGUAGES),
+    }
+
+
+@router.post("/{channel_id}/posts/{post_id}/translate")
+async def translate_post(
+    channel_id: int,
+    post_id: str,
+    payload: ChannelTranslate,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Traduit une publication dans la langue de l'appli.
+
+    Mêmes droits que la lecture du fil (une chaîne privée ne se traduit pas
+    de l'extérieur). Le résultat est gardé par (publication, langue) : le
+    deuxième lecteur qui demande la même traduction ne coûte rien."""
+    channel = _get(db, channel_id)
+    _exiger_acces(db, channel, current_user["user_id"])
+    language = payload.language.lower().replace("_", "-").split("-")[0]
+    if language not in translation_service.LANGUAGES:
+        raise HTTPException(status_code=400, detail="Langue non prise en charge")
+    post = db.query(ChannelPost).filter(
+        ChannelPost.id == post_id, ChannelPost.channel_id == channel_id
+    ).first()
+    if not post:
+        raise HTTPException(status_code=404, detail="Publication introuvable")
+    text = (post.text_content or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Cette publication n'a pas de texte")
+    cached = db.query(ChannelPostTranslation).filter(
+        ChannelPostTranslation.post_id == post.id, ChannelPostTranslation.language == language
+    ).first()
+    if cached is not None:
+        return {"post_id": post.id, "language": language, "text": cached.text, "cached": True}
+    if not translation_service.available():
+        raise HTTPException(status_code=503, detail="Traduction indisponible")
+    try:
+        translated, provider = await translation_service.translate(text, language)
+    except translation_service.TranslationUnavailable:
+        raise HTTPException(status_code=503, detail="Traduction indisponible")
+    db.add(ChannelPostTranslation(post_id=post.id, language=language, text=translated, provider=provider))
+    try:
+        db.commit()
+    except Exception:  # noqa: BLE001 — deux lecteurs en même temps : l'autre a gagné
+        db.rollback()
+    return {"post_id": post.id, "language": language, "text": translated, "cached": False}

@@ -51,6 +51,10 @@ import '../../pokoumoji/data/pokoumoji_runtime.dart';
 import '../../pokoumoji/domain/pokoumoji.dart';
 import '../../pokoumoji/presentation/pokoumoji_text_controller.dart';
 import '../../pokoumoji/presentation/pokoumoji_widgets.dart';
+import '../../messaging/data/event_content.dart';
+import '../../messaging/data/event_rsvp_repository.dart';
+import '../../messaging/presentation/event_bubble.dart';
+import '../../messaging/presentation/event_composer.dart';
 import '../../messaging/presentation/contact_card_bubble.dart'
     show ContactCardBubble;
 import '../../messaging/presentation/location_bubble.dart';
@@ -1217,6 +1221,8 @@ class _GroupConversationScreenState
         await _createPoll();
       case AttachChoice.location:
         await _shareLocation();
+      case AttachChoice.event:
+        await _shareEvent();
       // Jamais proposé dans un groupe (offerContact reste faux).
       case AttachChoice.contact:
       case null:
@@ -1238,6 +1244,26 @@ class _GroupConversationScreenState
         ),
       ),
     );
+  }
+
+  /// Un évènement dans le groupe, chiffré comme une position.
+  Future<void> _shareEvent() async {
+    final event = await composeEvent(context);
+    if (event == null || !mounted) return;
+    try {
+      await ref
+          .read(groupChatControllerProvider(widget.groupId).notifier)
+          .shareEvent(event);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is ApiException ? error.message : _l.convAttachmentFailed,
+          ),
+        ),
+      );
+    }
   }
 
   /// Ma position actuelle dans le groupe, chiffrée comme un texte.
@@ -2778,6 +2804,16 @@ class _GroupBubbleState extends State<_GroupBubble> {
         if (payload == null)
           return Text(message.content ?? l.mediaContact, style: textStyle);
         return ContactCardBubble(payload: payload);
+      case 'EVENT':
+        final event = EventDefinition.fromPayload(message.payload);
+        if (event == null) {
+          return Text(message.content ?? l.mediaEvent, style: textStyle);
+        }
+        return EventBubble(
+          messageId: message.id,
+          event: event,
+          scope: EventScope.group(message.groupId),
+        );
       default:
         return null;
     }

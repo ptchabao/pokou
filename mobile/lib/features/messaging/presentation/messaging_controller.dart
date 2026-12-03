@@ -841,6 +841,8 @@ class MessagingController extends StateNotifier<MessagingState> {
       return null;
     } on EncryptionUnavailableException {
       return _l.convAttachmentFailed;
+    } on EventNeedsEncryptionException {
+      return _l.eventNeedsEncryption;
     } on NetworkException {
       return _l.convOfflineAttachment;
     } on ApiException catch (exc) {

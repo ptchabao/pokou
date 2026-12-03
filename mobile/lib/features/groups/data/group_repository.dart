@@ -11,6 +11,7 @@ import '../../../core/crypto/media_cipher.dart';
 import '../../../core/storage/pokou_message_store.dart';
 import '../../messaging/data/direct_message_model.dart'
     show MessageReactionSummary, PollData, MessageReplyPreview;
+import '../../messaging/data/event_content.dart';
 import '../../messaging/data/sealed_rich_content.dart';
 import 'group_invitation_model.dart';
 import 'group_poll.dart';
@@ -751,6 +752,22 @@ class GroupRepository {
         'content': SealedRichContent.captionOf('LOCATION', payload) ?? '',
         'payload': payload,
       },
+    );
+  }
+
+  /// Un évènement dans le groupe : un message EVENT chiffré comme les
+  /// autres — titre, dates, lieu et clé des réponses dans le corps (voir
+  /// messaging/data/event_content.dart). Le serveur n'en voit que le type.
+  Future<GroupMessage> shareEvent({
+    required Group group,
+    required int senderId,
+    required EventDefinition event,
+  }) {
+    return _sendEncrypted(
+      group: group,
+      senderId: senderId,
+      messageType: 'EVENT',
+      body: {'content': event.caption, 'payload': event.toPayload()},
     );
   }
 

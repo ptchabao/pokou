@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'event_content.dart';
+
 /// Position et fiche contact, CHIFFRÉES de bout en bout.
 ///
 /// ── Pourquoi pas les routes `/polls/location` et `/polls/contact-card` ──
@@ -22,7 +24,8 @@ class SealedRichContent {
   static const format = 'pokou-rich-v1';
 
   /// Les types dont tout le contenu est dans le chiffré.
-  static const types = {'LOCATION', 'CONTACT'};
+  /// L'évènement (EVENT, voir event_content.dart) aussi.
+  static const types = {'LOCATION', 'CONTACT', 'EVENT'};
 
   /// Au plus cinq fiches par message, comme le serveur (`_MAX_CONTACT_CARDS`).
   static const maxContacts = 5;
@@ -78,6 +81,11 @@ class SealedRichContent {
   /// et une recherche. Le nom du lieu, ou les noms des fiches.
   static String? captionOf(String messageType, Map<String, dynamic> payload) {
     if (messageType == 'LOCATION') return payload['label'] as String?;
+    // Évènement : « 📅 {titre} » — ce que montrent la liste des
+    // discussions, les notifications et une citation.
+    if (messageType == 'EVENT') {
+      return EventDefinition.fromPayload(payload)?.caption;
+    }
     final cards = payload['contacts'];
     if (cards is! List) return null;
     final names = [

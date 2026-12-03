@@ -44,6 +44,7 @@ from app.models.messaging import (  # noqa: F401
     DirectProofMode,
     DirectMessagePin,
     DirectConversationClear,
+    EventRsvp,
 )
 from app.models.groups import (  # noqa: F401
     Group,
@@ -72,6 +73,9 @@ from app.models.communities import (  # noqa: F401
     ChannelPostReaction,
     ChannelPostView,
     ChannelCertificationApplication,
+    ChannelUnfollow,
+    ChannelAdminInvitation,
+    ChannelPostTranslation,
 )
 from app.models.status import (  # noqa: F401
     StatusContentType,

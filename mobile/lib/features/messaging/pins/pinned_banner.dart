@@ -27,6 +27,7 @@ String messageExcerpt(
     'POLL' => l.mediaPoll,
     'LOCATION' => l.mediaLocation,
     'CONTACT' => l.mediaContact,
+    'EVENT' => l.mediaEvent,
     'STICKER' => l.stickerLabel,
     _ => l.mediaMessage,
   };

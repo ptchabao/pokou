@@ -16104,4 +16104,224 @@ class LRu extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Долгое нажатие: другие варианты';
+
+  @override
+  String get attachEvent => 'Событие';
+
+  @override
+  String get mediaEvent => '📅 Событие';
+
+  @override
+  String get eventComposerTitle => 'Новое событие';
+
+  @override
+  String get eventTitleLabel => 'Название';
+
+  @override
+  String get eventTitleHint => 'День рождения Авы';
+
+  @override
+  String get eventTitleRequired => 'Укажите название события.';
+
+  @override
+  String get eventStartsLabel => 'Начало';
+
+  @override
+  String get eventEndsLabel => 'Окончание';
+
+  @override
+  String get eventAddEnd => 'Добавить время окончания';
+
+  @override
+  String get eventRemoveEnd => 'Убрать время окончания';
+
+  @override
+  String get eventEndBeforeStart => 'Окончание должно быть позже начала.';
+
+  @override
+  String get eventOnline => 'Онлайн';
+
+  @override
+  String get eventPlaceLabel => 'Место';
+
+  @override
+  String get eventPlaceHint => 'Le Baobab, Ломе';
+
+  @override
+  String get eventDescriptionLabel => 'Описание (необязательно)';
+
+  @override
+  String get eventSend => 'Отправить событие';
+
+  @override
+  String get eventRsvpYes => 'Приду';
+
+  @override
+  String get eventRsvpMaybe => 'Возможно';
+
+  @override
+  String get eventRsvpNo => 'Нет';
+
+  @override
+  String get eventRsvpFailed => 'Ответ не отправлен. Повторите попытку.';
+
+  @override
+  String get eventAddToCalendar => 'Добавить в календарь';
+
+  @override
+  String get eventRemindMe => 'Напомнить';
+
+  @override
+  String get eventReminderOn => 'Напоминание установлено';
+
+  @override
+  String get eventReminderSet => 'Напоминание за час до начала.';
+
+  @override
+  String get eventReminderCancelled => 'Напоминание отменено.';
+
+  @override
+  String get eventReminderFailed => 'Не удалось установить напоминание.';
+
+  @override
+  String get eventReminderChannel => 'Напоминания о событиях';
+
+  @override
+  String eventReminderTitle(String title) {
+    return 'Скоро: $title';
+  }
+
+  @override
+  String get eventPast => 'Событие прошло';
+
+  @override
+  String get eventCalendarFailed => 'Не удалось открыть календарь.';
+
+  @override
+  String get eventNeedsEncryption =>
+      'События отправляются только в зашифрованном виде: контакту нужно обновить Pokou.';
+
+  @override
+  String get channelToolsMenu => 'Инструменты канала';
+
+  @override
+  String get channelStatsTitle => 'Статистика';
+
+  @override
+  String get channelStatsFollowers => 'Подписчики';
+
+  @override
+  String get channelStats7d => 'Последние 7 дней';
+
+  @override
+  String get channelStats30d => 'Последние 30 дней';
+
+  @override
+  String channelStatsChange(int gained, int lost) {
+    return '+$gained пришли · −$lost ушли';
+  }
+
+  @override
+  String get channelStatsViews => 'Просмотры';
+
+  @override
+  String get channelStatsAverageViews => 'Просмотров на публикацию';
+
+  @override
+  String get channelStatsReactions => 'Реакции';
+
+  @override
+  String get channelStatsPosts => 'Публикации';
+
+  @override
+  String get channelStatsTopPosts => 'Самые просматриваемые';
+
+  @override
+  String get channelStatsRecentPosts => 'Просмотры последних публикаций';
+
+  @override
+  String get channelStatsNoPosts => 'Публикаций пока нет.';
+
+  @override
+  String get channelStatsAttachment => 'Вложение';
+
+  @override
+  String get channelStatsLoadFailed => 'Статистика недоступна.';
+
+  @override
+  String get channelFollowersTitle => 'Подписчики и админы';
+
+  @override
+  String get channelFollowersSearch => 'Поиск подписчика';
+
+  @override
+  String get channelFollowersEmpty => 'На канал пока никто не подписан.';
+
+  @override
+  String get channelRoleAdmin => 'Админ';
+
+  @override
+  String get channelMakeAdmin => 'Сделать админом';
+
+  @override
+  String get channelRemoveAdmin => 'Снять с админов';
+
+  @override
+  String get channelInviteAdmin => 'Пригласить контакт в админы';
+
+  @override
+  String get channelInviteAdminSent => 'Приглашение отправлено.';
+
+  @override
+  String get channelActionFailed => 'Не получилось. Повторите попытку.';
+
+  @override
+  String get channelTransfer => 'Передать канал';
+
+  @override
+  String get channelTransferHint =>
+      'Выберите админа. Чтобы передать другому, сначала сделайте его админом.';
+
+  @override
+  String get channelTransferNoAdmin =>
+      'Админов пока нет: сначала назначьте подписчика.';
+
+  @override
+  String channelTransferTitle(String name) {
+    return 'Передать канал: $name?';
+  }
+
+  @override
+  String channelTransferBody(String name) {
+    return '$name станет владельцем. Вы останетесь админом, но не сможете управлять админами или передать канал.';
+  }
+
+  @override
+  String get channelTransferConfirm => 'Передать';
+
+  @override
+  String get channelTransferDone => 'Канал передан.';
+
+  @override
+  String get channelAdminInvitationsTitle => 'Приглашения в админы';
+
+  @override
+  String channelAdminInvitationBody(String channel) {
+    return 'Вас приглашают администрировать «$channel».';
+  }
+
+  @override
+  String get channelAdminAccept => 'Принять';
+
+  @override
+  String get channelAdminDecline => 'Отклонить';
+
+  @override
+  String get channelTranslate => 'Перевести';
+
+  @override
+  String get channelShowOriginal => 'Показать оригинал';
+
+  @override
+  String get channelTranslateFailed => 'Перевод сейчас недоступен.';
 }

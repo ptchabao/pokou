@@ -94,6 +94,7 @@ class ConversationPreview {
       'LOCATION' => l.mediaLocation,
       'CONTACT' => l.mediaSharedContact,
       'POLL' => l.mediaPoll,
+      'EVENT' => l.mediaEvent,
       // Un appel terminé est désormais un message du fil : sans cette
       // ligne, la dernière activité d'une conversation où l'on vient de se
       // parler s'afficherait VIDE dans la liste d'accueil.

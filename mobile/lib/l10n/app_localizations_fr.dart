@@ -16062,4 +16062,225 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
+
+  @override
+  String get attachEvent => 'Évènement';
+
+  @override
+  String get mediaEvent => '📅 Évènement';
+
+  @override
+  String get eventComposerTitle => 'Nouvel évènement';
+
+  @override
+  String get eventTitleLabel => 'Titre';
+
+  @override
+  String get eventTitleHint => 'Anniversaire d\'Awa';
+
+  @override
+  String get eventTitleRequired => 'Donne un titre à l\'évènement.';
+
+  @override
+  String get eventStartsLabel => 'Début';
+
+  @override
+  String get eventEndsLabel => 'Fin';
+
+  @override
+  String get eventAddEnd => 'Ajouter une heure de fin';
+
+  @override
+  String get eventRemoveEnd => 'Retirer l\'heure de fin';
+
+  @override
+  String get eventEndBeforeStart => 'La fin doit venir après le début.';
+
+  @override
+  String get eventOnline => 'En ligne';
+
+  @override
+  String get eventPlaceLabel => 'Lieu';
+
+  @override
+  String get eventPlaceHint => 'Maquis Le Baobab, Lomé';
+
+  @override
+  String get eventDescriptionLabel => 'Description (facultatif)';
+
+  @override
+  String get eventSend => 'Envoyer l\'évènement';
+
+  @override
+  String get eventRsvpYes => 'Je viens';
+
+  @override
+  String get eventRsvpMaybe => 'Peut-être';
+
+  @override
+  String get eventRsvpNo => 'Non';
+
+  @override
+  String get eventRsvpFailed => 'Réponse non envoyée. Réessaie.';
+
+  @override
+  String get eventAddToCalendar => 'Ajouter à mon agenda';
+
+  @override
+  String get eventRemindMe => 'Me le rappeler';
+
+  @override
+  String get eventReminderOn => 'Rappel prévu';
+
+  @override
+  String get eventReminderSet => 'Rappel prévu une heure avant.';
+
+  @override
+  String get eventReminderCancelled => 'Rappel annulé.';
+
+  @override
+  String get eventReminderFailed => 'Impossible de programmer le rappel.';
+
+  @override
+  String get eventReminderChannel => 'Rappels d\'évènements';
+
+  @override
+  String eventReminderTitle(String title) {
+    return 'Bientôt : $title';
+  }
+
+  @override
+  String get eventPast => 'Évènement passé';
+
+  @override
+  String get eventCalendarFailed => 'Impossible d\'ouvrir l\'agenda.';
+
+  @override
+  String get eventNeedsEncryption =>
+      'Un évènement ne part que chiffré : ce contact doit mettre Pokou à jour.';
+
+  @override
+  String get channelToolsMenu => 'Outils de la chaîne';
+
+  @override
+  String get channelStatsTitle => 'Statistiques';
+
+  @override
+  String get channelStatsFollowers => 'Abonnés';
+
+  @override
+  String get channelStats7d => '7 derniers jours';
+
+  @override
+  String get channelStats30d => '30 derniers jours';
+
+  @override
+  String channelStatsChange(int gained, int lost) {
+    return '+$gained arrivées · −$lost départs';
+  }
+
+  @override
+  String get channelStatsViews => 'Vues';
+
+  @override
+  String get channelStatsAverageViews => 'Vues par publication';
+
+  @override
+  String get channelStatsReactions => 'Réactions';
+
+  @override
+  String get channelStatsPosts => 'Publications';
+
+  @override
+  String get channelStatsTopPosts => 'Publications les plus vues';
+
+  @override
+  String get channelStatsRecentPosts => 'Vues par publication récente';
+
+  @override
+  String get channelStatsNoPosts => 'Aucune publication pour l\'instant.';
+
+  @override
+  String get channelStatsAttachment => 'Pièce jointe';
+
+  @override
+  String get channelStatsLoadFailed => 'Statistiques indisponibles.';
+
+  @override
+  String get channelFollowersTitle => 'Abonnés et admins';
+
+  @override
+  String get channelFollowersSearch => 'Rechercher un abonné';
+
+  @override
+  String get channelFollowersEmpty => 'Personne ne suit encore la chaîne.';
+
+  @override
+  String get channelRoleAdmin => 'Admin';
+
+  @override
+  String get channelMakeAdmin => 'Nommer admin';
+
+  @override
+  String get channelRemoveAdmin => 'Retirer des admins';
+
+  @override
+  String get channelInviteAdmin => 'Inviter un contact comme admin';
+
+  @override
+  String get channelInviteAdminSent => 'Invitation envoyée.';
+
+  @override
+  String get channelActionFailed => 'L\'action n\'a pas abouti. Réessaie.';
+
+  @override
+  String get channelTransfer => 'Céder la chaîne';
+
+  @override
+  String get channelTransferHint =>
+      'Choisis un admin. Pour céder à quelqu\'un d\'autre, nomme-le admin d\'abord.';
+
+  @override
+  String get channelTransferNoAdmin =>
+      'Aucun admin pour l\'instant : nomme d\'abord un abonné admin.';
+
+  @override
+  String channelTransferTitle(String name) {
+    return 'Céder la chaîne à $name ?';
+  }
+
+  @override
+  String channelTransferBody(String name) {
+    return '$name deviendra le créateur. Tu resteras admin, mais tu ne pourras plus gérer les admins ni céder la chaîne.';
+  }
+
+  @override
+  String get channelTransferConfirm => 'Céder';
+
+  @override
+  String get channelTransferDone => 'La chaîne a été cédée.';
+
+  @override
+  String get channelAdminInvitationsTitle => 'Invitations à administrer';
+
+  @override
+  String channelAdminInvitationBody(String channel) {
+    return 'Tu es invité à administrer « $channel ».';
+  }
+
+  @override
+  String get channelAdminAccept => 'Accepter';
+
+  @override
+  String get channelAdminDecline => 'Refuser';
+
+  @override
+  String get channelTranslate => 'Traduire';
+
+  @override
+  String get channelShowOriginal => 'Voir l\'original';
+
+  @override
+  String get channelTranslateFailed =>
+      'Traduction indisponible pour l\'instant.';
 }

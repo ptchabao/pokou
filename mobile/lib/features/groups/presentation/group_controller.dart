@@ -20,6 +20,7 @@ import '../../../core/crypto/media_cipher.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../messaging/data/direct_message_model.dart'
     show MessageReplyPreview, PendingMedia;
+import '../../messaging/data/event_content.dart';
 import '../data/group_model.dart';
 import '../data/group_repository.dart';
 
@@ -633,6 +634,31 @@ class GroupChatController extends StateNotifier<GroupChatState> {
         latitude: latitude,
         longitude: longitude,
         label: label,
+      );
+      await _store.saveGroup([message]);
+      if (!mounted) return;
+      state = state.copyWith(
+        messages: [...state.messages, message],
+        sending: false,
+      );
+    } catch (_) {
+      if (mounted) state = state.copyWith(sending: false);
+      rethrow;
+    }
+  }
+
+  /// Un évènement chiffré (voir GroupRepository.shareEvent). Même
+  /// déroulé que la position.
+  Future<void> shareEvent(EventDefinition event) async {
+    final group = state.group;
+    final myUserId = _myUserId;
+    if (state.sending || group == null || myUserId == null) return;
+    state = state.copyWith(sending: true, error: null);
+    try {
+      final message = await _repository.shareEvent(
+        group: group,
+        senderId: myUserId,
+        event: event,
       );
       await _store.saveGroup([message]);
       if (!mounted) return;

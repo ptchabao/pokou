@@ -26254,6 +26254,420 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Appui long : autres variantes'**
   String get pokoumojiVariantsHint;
+
+  /// No description provided for @attachEvent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évènement'**
+  String get attachEvent;
+
+  /// No description provided for @mediaEvent.
+  ///
+  /// In fr, this message translates to:
+  /// **'📅 Évènement'**
+  String get mediaEvent;
+
+  /// No description provided for @eventComposerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel évènement'**
+  String get eventComposerTitle;
+
+  /// No description provided for @eventTitleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get eventTitleLabel;
+
+  /// No description provided for @eventTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Anniversaire d\'Awa'**
+  String get eventTitleHint;
+
+  /// No description provided for @eventTitleRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donne un titre à l\'évènement.'**
+  String get eventTitleRequired;
+
+  /// No description provided for @eventStartsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début'**
+  String get eventStartsLabel;
+
+  /// No description provided for @eventEndsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get eventEndsLabel;
+
+  /// No description provided for @eventAddEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une heure de fin'**
+  String get eventAddEnd;
+
+  /// No description provided for @eventRemoveEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'heure de fin'**
+  String get eventRemoveEnd;
+
+  /// No description provided for @eventEndBeforeStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fin doit venir après le début.'**
+  String get eventEndBeforeStart;
+
+  /// No description provided for @eventOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get eventOnline;
+
+  /// No description provided for @eventPlaceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get eventPlaceLabel;
+
+  /// No description provided for @eventPlaceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maquis Le Baobab, Lomé'**
+  String get eventPlaceHint;
+
+  /// No description provided for @eventDescriptionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description (facultatif)'**
+  String get eventDescriptionLabel;
+
+  /// No description provided for @eventSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer l\'évènement'**
+  String get eventSend;
+
+  /// No description provided for @eventRsvpYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je viens'**
+  String get eventRsvpYes;
+
+  /// No description provided for @eventRsvpMaybe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Peut-être'**
+  String get eventRsvpMaybe;
+
+  /// No description provided for @eventRsvpNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get eventRsvpNo;
+
+  /// No description provided for @eventRsvpFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse non envoyée. Réessaie.'**
+  String get eventRsvpFailed;
+
+  /// No description provided for @eventAddToCalendar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à mon agenda'**
+  String get eventAddToCalendar;
+
+  /// No description provided for @eventRemindMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me le rappeler'**
+  String get eventRemindMe;
+
+  /// No description provided for @eventReminderOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel prévu'**
+  String get eventReminderOn;
+
+  /// No description provided for @eventReminderSet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel prévu une heure avant.'**
+  String get eventReminderSet;
+
+  /// No description provided for @eventReminderCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel annulé.'**
+  String get eventReminderCancelled;
+
+  /// No description provided for @eventReminderFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de programmer le rappel.'**
+  String get eventReminderFailed;
+
+  /// No description provided for @eventReminderChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels d\'évènements'**
+  String get eventReminderChannel;
+
+  /// No description provided for @eventReminderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt : {title}'**
+  String eventReminderTitle(String title);
+
+  /// No description provided for @eventPast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évènement passé'**
+  String get eventPast;
+
+  /// No description provided for @eventCalendarFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir l\'agenda.'**
+  String get eventCalendarFailed;
+
+  /// No description provided for @eventNeedsEncryption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un évènement ne part que chiffré : ce contact doit mettre Pokou à jour.'**
+  String get eventNeedsEncryption;
+
+  /// No description provided for @channelToolsMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Outils de la chaîne'**
+  String get channelToolsMenu;
+
+  /// No description provided for @channelStatsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get channelStatsTitle;
+
+  /// No description provided for @channelStatsFollowers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnés'**
+  String get channelStatsFollowers;
+
+  /// No description provided for @channelStats7d.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 derniers jours'**
+  String get channelStats7d;
+
+  /// No description provided for @channelStats30d.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 derniers jours'**
+  String get channelStats30d;
+
+  /// No description provided for @channelStatsChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'+{gained} arrivées · −{lost} départs'**
+  String channelStatsChange(int gained, int lost);
+
+  /// No description provided for @channelStatsViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues'**
+  String get channelStatsViews;
+
+  /// No description provided for @channelStatsAverageViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues par publication'**
+  String get channelStatsAverageViews;
+
+  /// No description provided for @channelStatsReactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactions'**
+  String get channelStatsReactions;
+
+  /// No description provided for @channelStatsPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications'**
+  String get channelStatsPosts;
+
+  /// No description provided for @channelStatsTopPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications les plus vues'**
+  String get channelStatsTopPosts;
+
+  /// No description provided for @channelStatsRecentPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues par publication récente'**
+  String get channelStatsRecentPosts;
+
+  /// No description provided for @channelStatsNoPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune publication pour l\'instant.'**
+  String get channelStatsNoPosts;
+
+  /// No description provided for @channelStatsAttachment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce jointe'**
+  String get channelStatsAttachment;
+
+  /// No description provided for @channelStatsLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques indisponibles.'**
+  String get channelStatsLoadFailed;
+
+  /// No description provided for @channelFollowersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnés et admins'**
+  String get channelFollowersTitle;
+
+  /// No description provided for @channelFollowersSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un abonné'**
+  String get channelFollowersSearch;
+
+  /// No description provided for @channelFollowersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne ne suit encore la chaîne.'**
+  String get channelFollowersEmpty;
+
+  /// No description provided for @channelRoleAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admin'**
+  String get channelRoleAdmin;
+
+  /// No description provided for @channelMakeAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nommer admin'**
+  String get channelMakeAdmin;
+
+  /// No description provided for @channelRemoveAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des admins'**
+  String get channelRemoveAdmin;
+
+  /// No description provided for @channelInviteAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter un contact comme admin'**
+  String get channelInviteAdmin;
+
+  /// No description provided for @channelInviteAdminSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée.'**
+  String get channelInviteAdminSent;
+
+  /// No description provided for @channelActionFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'action n\'a pas abouti. Réessaie.'**
+  String get channelActionFailed;
+
+  /// No description provided for @channelTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Céder la chaîne'**
+  String get channelTransfer;
+
+  /// No description provided for @channelTransferHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un admin. Pour céder à quelqu\'un d\'autre, nomme-le admin d\'abord.'**
+  String get channelTransferHint;
+
+  /// No description provided for @channelTransferNoAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun admin pour l\'instant : nomme d\'abord un abonné admin.'**
+  String get channelTransferNoAdmin;
+
+  /// No description provided for @channelTransferTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Céder la chaîne à {name} ?'**
+  String channelTransferTitle(String name);
+
+  /// No description provided for @channelTransferBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} deviendra le créateur. Tu resteras admin, mais tu ne pourras plus gérer les admins ni céder la chaîne.'**
+  String channelTransferBody(String name);
+
+  /// No description provided for @channelTransferConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Céder'**
+  String get channelTransferConfirm;
+
+  /// No description provided for @channelTransferDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'La chaîne a été cédée.'**
+  String get channelTransferDone;
+
+  /// No description provided for @channelAdminInvitationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitations à administrer'**
+  String get channelAdminInvitationsTitle;
+
+  /// No description provided for @channelAdminInvitationBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es invité à administrer « {channel} ».'**
+  String channelAdminInvitationBody(String channel);
+
+  /// No description provided for @channelAdminAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get channelAdminAccept;
+
+  /// No description provided for @channelAdminDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get channelAdminDecline;
+
+  /// No description provided for @channelTranslate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduire'**
+  String get channelTranslate;
+
+  /// No description provided for @channelShowOriginal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir l\'original'**
+  String get channelShowOriginal;
+
+  /// No description provided for @channelTranslateFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduction indisponible pour l\'instant.'**
+  String get channelTranslateFailed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

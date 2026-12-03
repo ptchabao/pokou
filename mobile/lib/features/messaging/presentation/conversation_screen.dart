@@ -69,6 +69,10 @@ import '../../pokoumoji/domain/pokoumoji.dart';
 import '../../pokoumoji/presentation/pokoumoji_text_controller.dart';
 import '../../pokoumoji/presentation/pokoumoji_widgets.dart';
 import 'contact_card_bubble.dart';
+import '../data/event_content.dart';
+import '../data/event_rsvp_repository.dart';
+import 'event_bubble.dart';
+import 'event_composer.dart';
 import 'forward_screen.dart';
 import 'poll_composer.dart';
 import 'report_sheet.dart';
@@ -1211,6 +1215,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         await _shareContact();
       case AttachChoice.poll:
         await _createPoll();
+      case AttachChoice.event:
+        await _shareEvent();
       case AttachChoice.kory:
       case null:
         break;
@@ -1268,6 +1274,13 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         label: place.label,
       ),
     );
+  }
+
+  /// Un évènement, chiffré comme une position (voir event_content.dart).
+  Future<void> _shareEvent() async {
+    final event = await composeEvent(context);
+    if (event == null || !mounted) return;
+    await _sendRich('EVENT', event.toPayload());
   }
 
   /// Partager un contact : choisir la fiche, PUIS confirmer — le numéro
@@ -3579,6 +3592,16 @@ class _BubbleState extends State<_Bubble> {
         if (payload == null)
           return Text(message.content ?? l.mediaContact, style: textStyle);
         return ContactCardBubble(payload: payload);
+      case 'EVENT':
+        final event = EventDefinition.fromPayload(message.payload);
+        if (event == null) {
+          return Text(message.content ?? l.mediaEvent, style: textStyle);
+        }
+        return EventBubble(
+          messageId: message.id,
+          event: event,
+          scope: const EventScope.direct(),
+        );
       default:
         return null;
     }

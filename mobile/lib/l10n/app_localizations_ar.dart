@@ -15961,4 +15961,224 @@ class LAr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
+
+  @override
+  String get attachEvent => 'حدث';
+
+  @override
+  String get mediaEvent => '📅 حدث';
+
+  @override
+  String get eventComposerTitle => 'حدث جديد';
+
+  @override
+  String get eventTitleLabel => 'العنوان';
+
+  @override
+  String get eventTitleHint => 'عيد ميلاد عوى';
+
+  @override
+  String get eventTitleRequired => 'أعطِ الحدث عنوانًا.';
+
+  @override
+  String get eventStartsLabel => 'البداية';
+
+  @override
+  String get eventEndsLabel => 'النهاية';
+
+  @override
+  String get eventAddEnd => 'إضافة وقت النهاية';
+
+  @override
+  String get eventRemoveEnd => 'إزالة وقت النهاية';
+
+  @override
+  String get eventEndBeforeStart => 'يجب أن تكون النهاية بعد البداية.';
+
+  @override
+  String get eventOnline => 'عبر الإنترنت';
+
+  @override
+  String get eventPlaceLabel => 'المكان';
+
+  @override
+  String get eventPlaceHint => 'لو باوباب، لومي';
+
+  @override
+  String get eventDescriptionLabel => 'الوصف (اختياري)';
+
+  @override
+  String get eventSend => 'إرسال الحدث';
+
+  @override
+  String get eventRsvpYes => 'سأحضر';
+
+  @override
+  String get eventRsvpMaybe => 'ربما';
+
+  @override
+  String get eventRsvpNo => 'لا';
+
+  @override
+  String get eventRsvpFailed => 'لم يُرسل الرد. حاول مجددًا.';
+
+  @override
+  String get eventAddToCalendar => 'أضف إلى تقويمي';
+
+  @override
+  String get eventRemindMe => 'ذكّرني';
+
+  @override
+  String get eventReminderOn => 'التذكير مفعّل';
+
+  @override
+  String get eventReminderSet => 'سيصلك تذكير قبل ساعة.';
+
+  @override
+  String get eventReminderCancelled => 'أُلغي التذكير.';
+
+  @override
+  String get eventReminderFailed => 'تعذّر ضبط التذكير.';
+
+  @override
+  String get eventReminderChannel => 'تذكيرات الأحداث';
+
+  @override
+  String eventReminderTitle(String title) {
+    return 'قريبًا: $title';
+  }
+
+  @override
+  String get eventPast => 'حدث سابق';
+
+  @override
+  String get eventCalendarFailed => 'تعذّر فتح التقويم.';
+
+  @override
+  String get eventNeedsEncryption =>
+      'لا تُرسل الأحداث إلا مشفّرة: على جهة الاتصال تحديث Pokou.';
+
+  @override
+  String get channelToolsMenu => 'أدوات القناة';
+
+  @override
+  String get channelStatsTitle => 'الإحصاءات';
+
+  @override
+  String get channelStatsFollowers => 'المتابعون';
+
+  @override
+  String get channelStats7d => 'آخر 7 أيام';
+
+  @override
+  String get channelStats30d => 'آخر 30 يومًا';
+
+  @override
+  String channelStatsChange(int gained, int lost) {
+    return '+$gained انضموا · −$lost غادروا';
+  }
+
+  @override
+  String get channelStatsViews => 'المشاهدات';
+
+  @override
+  String get channelStatsAverageViews => 'مشاهدات لكل منشور';
+
+  @override
+  String get channelStatsReactions => 'التفاعلات';
+
+  @override
+  String get channelStatsPosts => 'المنشورات';
+
+  @override
+  String get channelStatsTopPosts => 'المنشورات الأكثر مشاهدة';
+
+  @override
+  String get channelStatsRecentPosts => 'مشاهدات المنشورات الأخيرة';
+
+  @override
+  String get channelStatsNoPosts => 'لا توجد منشورات بعد.';
+
+  @override
+  String get channelStatsAttachment => 'مرفق';
+
+  @override
+  String get channelStatsLoadFailed => 'الإحصاءات غير متاحة.';
+
+  @override
+  String get channelFollowersTitle => 'المتابعون والمشرفون';
+
+  @override
+  String get channelFollowersSearch => 'ابحث عن متابع';
+
+  @override
+  String get channelFollowersEmpty => 'لا أحد يتابع القناة بعد.';
+
+  @override
+  String get channelRoleAdmin => 'مشرف';
+
+  @override
+  String get channelMakeAdmin => 'تعيين مشرفًا';
+
+  @override
+  String get channelRemoveAdmin => 'إزالة من المشرفين';
+
+  @override
+  String get channelInviteAdmin => 'دعوة جهة اتصال كمشرف';
+
+  @override
+  String get channelInviteAdminSent => 'أُرسلت الدعوة.';
+
+  @override
+  String get channelActionFailed => 'لم ينجح الإجراء. حاول مجددًا.';
+
+  @override
+  String get channelTransfer => 'نقل ملكية القناة';
+
+  @override
+  String get channelTransferHint =>
+      'اختر مشرفًا. لنقلها إلى شخص آخر، عيّنه مشرفًا أولًا.';
+
+  @override
+  String get channelTransferNoAdmin =>
+      'لا مشرفين بعد: عيّن متابعًا مشرفًا أولًا.';
+
+  @override
+  String channelTransferTitle(String name) {
+    return 'نقل القناة إلى $name؟';
+  }
+
+  @override
+  String channelTransferBody(String name) {
+    return 'سيصبح $name المالك. ستبقى مشرفًا، لكن لن تتمكن من إدارة المشرفين أو نقل القناة.';
+  }
+
+  @override
+  String get channelTransferConfirm => 'نقل';
+
+  @override
+  String get channelTransferDone => 'نُقلت ملكية القناة.';
+
+  @override
+  String get channelAdminInvitationsTitle => 'دعوات الإشراف';
+
+  @override
+  String channelAdminInvitationBody(String channel) {
+    return 'أنت مدعو للإشراف على «$channel».';
+  }
+
+  @override
+  String get channelAdminAccept => 'قبول';
+
+  @override
+  String get channelAdminDecline => 'رفض';
+
+  @override
+  String get channelTranslate => 'ترجمة';
+
+  @override
+  String get channelShowOriginal => 'عرض الأصل';
+
+  @override
+  String get channelTranslateFailed => 'الترجمة غير متاحة حاليًا.';
 }

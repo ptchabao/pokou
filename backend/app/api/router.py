@@ -26,7 +26,7 @@ from app.api.v1.marketplace import assime, handover as assime_handover, marketpl
 from app.api.v1.media import media, stickers, status
 from app.api.v1.honam import honam
 from app.api.v1.kory import kory
-from app.api.v1.messaging import broadcasts, conversations, groups, link_preview, messages, polls, presence, sync, ws
+from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
 from app.api.v1.modules import heart_league, hype_train, modules, social_tax, streak_lock, truth_market, vip_room
 from app.api.v1.safety import shield
@@ -51,6 +51,8 @@ for router in (
     conversations.router,
     presence.router,
     polls.router,
+    # Réponses chiffrées aux évènements (discussions à deux et groupes).
+    events.router,
     # Pokou Business : portail des entreprises et API des bots
     business.router,
     bot_api.router,

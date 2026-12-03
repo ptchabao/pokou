@@ -14,6 +14,7 @@ import 'channel_search_screen.dart';
 import 'channel_certification_screen.dart';
 import 'channel_avatar.dart';
 import 'channel_skeletons.dart';
+import 'channel_tools_screens.dart';
 
 class ChannelsSection extends ConsumerWidget {
   const ChannelsSection({super.key});
@@ -90,6 +91,8 @@ class ChannelsSection extends ConsumerWidget {
             ),
           ],
         ),
+        // Invitations à administrer une chaîne : invisibles s'il n'y en a pas.
+        const ChannelAdminInvitationsCard(),
         // Les chaînes suivies, PUIS les suggestions — et non l'une OU
         // l'autre.
         //
