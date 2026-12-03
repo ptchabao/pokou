@@ -16264,4 +16264,7 @@ class LFr extends L {
   @override
   String get koryWeroInvalid =>
       'Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail.';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Paiement confirmé.';
 }

@@ -4414,5 +4414,6 @@
   "koryWeroRemove": "Удалить",
   "koryWeroSave": "Сохранить",
   "koryWeroSaved": "Способ получения сохранён",
-  "koryWeroInvalid": "Неверный идентификатор Wero: номер (+33…) или адрес e-mail."
+  "koryWeroInvalid": "Неверный идентификатор Wero: номер (+33…) или адрес e-mail.",
+  "paymentConfirmedOnReturn": "Платёж подтверждён."
 }

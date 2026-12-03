@@ -16237,4 +16237,7 @@ class LEs extends L {
   @override
   String get koryWeroInvalid =>
       'Identificador Wero no válido: un número (+33…) o un correo.';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Pago confirmado.';
 }

@@ -16302,4 +16302,7 @@ class LRu extends L {
   @override
   String get koryWeroInvalid =>
       'Неверный идентификатор Wero: номер (+33…) или адрес e-mail.';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Платёж подтверждён.';
 }

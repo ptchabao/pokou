@@ -10123,5 +10123,9 @@
   "koryWeroRemove": "Retirer",
   "koryWeroSave": "Enregistrer",
   "koryWeroSaved": "Moyen de réception enregistré",
-  "koryWeroInvalid": "Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail."
+  "koryWeroInvalid": "Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail.",
+  "paymentConfirmedOnReturn": "Paiement confirmé.",
+  "@paymentConfirmedOnReturn": {
+    "description": "Retour dans l'appli après la page de paiement du site : le serveur a confirmé le paiement."
+  }
 }

@@ -4414,5 +4414,6 @@
   "koryWeroRemove": "Rimuovi",
   "koryWeroSave": "Salva",
   "koryWeroSaved": "Metodo di ricezione salvato",
-  "koryWeroInvalid": "Identificativo Wero non valido: un numero (+33…) o un indirizzo e-mail."
+  "koryWeroInvalid": "Identificativo Wero non valido: un numero (+33…) o un indirizzo e-mail.",
+  "paymentConfirmedOnReturn": "Pagamento confermato."
 }

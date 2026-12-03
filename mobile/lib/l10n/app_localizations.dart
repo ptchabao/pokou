@@ -26608,6 +26608,12 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail.'**
   String get koryWeroInvalid;
+
+  /// Retour dans l'appli après la page de paiement du site : le serveur a confirmé le paiement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement confirmé.'**
+  String get paymentConfirmedOnReturn;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

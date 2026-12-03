@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/payments/payment_return.dart';
+import '../../../core/providers.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -59,10 +62,34 @@ Future<bool> openPaymentResponse(
     ).showSnackBar(SnackBar(content: Text(L.of(context).hnxTestPaymentDone)));
     return true;
   }
-  await openPaymentGateway(
+  final opened = await openPaymentGateway(
     context,
     payment['payment_url'] as String?,
     pendingMessage: pendingMessage,
   );
-  return false;
+  if (!opened || !context.mounted) return false;
+  return confirmOnReturn(context, payment);
+}
+
+/// Après l'ouverture de la page de paiement (pokou.app/paiement, dans le
+/// navigateur) : attend le retour dans l'appli, relit l'état auprès du
+/// serveur, et le dit. Renvoie `true` si le paiement est CONFIRMÉ — l'écran
+/// peut alors se rafraîchir, comme pour un paiement simulé.
+Future<bool> confirmOnReturn(BuildContext context, Object? payment) async {
+  final id = payment is Map ? payment['payment_id'] : null;
+  if (id is! int) return false;
+  // Lus AVANT l'attente : au retour, ce contexte peut ne plus être monté.
+  final api = ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(apiClientProvider);
+  final messenger = ScaffoldMessenger.of(context);
+  final confirmed = L.of(context).paymentConfirmedOnReturn;
+  final status = await awaitPaymentReturn(() async {
+    final response = await api.get('/marketplace/payments/$id');
+    return (response as Map)['status'] as String?;
+  });
+  if (status != 'confirmed') return false;
+  messenger.showSnackBar(SnackBar(content: Text(confirmed)));
+  return true;
 }

@@ -16260,4 +16260,7 @@ class LIt extends L {
   @override
   String get koryWeroInvalid =>
       'Identificativo Wero non valido: un numero (+33…) o un indirizzo e-mail.';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Pagamento confermato.';
 }

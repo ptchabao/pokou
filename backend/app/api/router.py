@@ -7,7 +7,7 @@ d'atterrissage des liens d'invitation, destinées à un navigateur.
 """
 from fastapi import APIRouter
 
-from app.api.public import console, deeplinks, legal, officine, pokoumoji, site, suppression, wellknown
+from app.api.public import console, deeplinks, legal, officine, pokoumoji, site, site_payment, suppression, wellknown
 from app.api.v1.account import account_privacy, contacts, phone_change, profile
 from app.api.v1.baba import baba
 from app.api.v1.e2ee_retry import e2ee_retry
@@ -28,6 +28,7 @@ from app.api.v1.honam import honam
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, groups, link_preview, messages, polls, presence, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
+from app.api.v1.payments import connect as payment_connect
 from app.api.v1.modules import heart_league, hype_train, modules, social_tax, streak_lock, truth_market, vip_room
 from app.api.v1.safety import shield
 from app.api.v1.spark import spark, spark_admin, spark_dates
@@ -90,6 +91,7 @@ for router in (
     e2ee.router,
     stickers.router,
     payment_webhooks.router,
+    payment_connect.router,
     country.router,
     banners.router,
     geo.router,
@@ -116,6 +118,8 @@ public_router.include_router(deeplinks.router)
 public_router.include_router(officine.router)
 public_router.include_router(console.router)
 public_router.include_router(suppression.router)
+# La page de paiement du site (pokou.app/paiement) : servie sous chaque nom.
+public_router.include_router(site_payment.router)
 public_router.include_router(pokoumoji.router)
 # Aussi sous /api/v1, pour que l'application les lise avec son client habituel.
 public_router.include_router(legal.router)

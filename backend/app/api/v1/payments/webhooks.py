@@ -1,4 +1,4 @@
-"""Rappels des prestataires de paiement (Semoa Mobile Money).
+"""Rappels des prestataires de paiement (Semoa, PayDunya, Stripe).
 
 Une commande Semoa porte son URL de rappel (voir
 services/payments/semoa_client.py::build_callback_url) : c'est ici qu'elle
@@ -59,3 +59,72 @@ async def semoa_marketplace_payment_webhook(request: Request, db: Session = Depe
         return marketplace_monetization_service.confirm_payment(db, reference)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
+
+
+# ── Stripe et PayDunya (voir services/payments/ et docs/paiements.md) ────
+#
+# Même règle que Semoa : un webhook n'a d'effet qu'après vérification de sa
+# signature, et c'est `confirm_payment` qui pose l'effet. Idempotence par
+# identifiant d'évènement (table payment_webhook_events).
+
+
+def _apply(db: Session, event) -> dict:
+    from app.services.payments import checkout
+    from app.services.payments.base import PaymentProviderError
+
+    try:
+        return checkout.apply_event(db, event)
+    except PaymentProviderError as exc:
+        # Le fournisseur n'a pas pu confirmer (relecture PayDunya en échec) :
+        # 503 pour qu'il rappelle plus tard. L'évènement n'est pas retenu.
+        db.rollback()
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.post("/stripe")
+async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
+    """checkout.session.completed, invoice.paid, invoice.payment_failed,
+    customer.subscription.updated/deleted — signés (Stripe-Signature)."""
+    from app.services.payments import stripe_client
+    from app.services.payments.base import WebhookVerificationError
+
+    body = await request.body()
+    try:
+        event = stripe_client.provider.parse_webhook(body, request.headers)
+    except WebhookVerificationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return _apply(db, event)
+
+
+@router.post("/stripe-connect")
+async def stripe_connect_webhook(request: Request, db: Session = Depends(get_db)):
+    """Évènements des comptes connectés (account.updated) — Stripe les envoie
+    à un point de terminaison « Connect » distinct, avec son propre secret.
+    Refusé tant que Connect est fermé."""
+    from app.core.config import get_settings
+    from app.services.payments import connect, stripe_client
+    from app.services.payments.base import WebhookVerificationError
+
+    if not connect.enabled():
+        raise HTTPException(status_code=404, detail="Stripe Connect fermé")
+    body = await request.body()
+    try:
+        raw = stripe_client.provider.verify(body, request.headers, get_settings().stripe_connect_webhook_secret)
+    except WebhookVerificationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return _apply(db, stripe_client.provider.to_event(raw))
+
+
+@router.post("/paydunya")
+async def paydunya_webhook(request: Request, db: Session = Depends(get_db)):
+    """IPN PayDunya (formulaire `data[...]`, hash SHA-512 de la clé
+    principale) ; l'état est relu chez PayDunya avant toute confirmation."""
+    from app.services.payments import paydunya_client
+    from app.services.payments.base import WebhookVerificationError
+
+    body = await request.body()
+    try:
+        event = paydunya_client.provider.parse_webhook(body, request.headers)
+    except WebhookVerificationError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    return _apply(db, event)

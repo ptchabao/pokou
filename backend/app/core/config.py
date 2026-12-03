@@ -152,6 +152,30 @@ class Settings(BaseSettings):
     # construire les URL de rappel des paiements (voir semoa_client).
     public_api_url: str = "https://api.pokou.app"
 
+    # ── Paiements (voir docs/paiements.md) ───────────────────────────────
+    # « web » : l'appli reçoit l'adresse de la page de paiement du site
+    # (pokou.app/paiement/{jeton}), où l'on choisit mobile money ou carte —
+    # les achats numériques se règlent sur le site, pas dans l'appli.
+    # « direct » : l'ancien parcours, une commande mobile money ouverte tout
+    # de suite (PayDunya, ou Semoa en repli).
+    payment_checkout_mode: str = "web"
+    # Stripe (carte bancaire). Vide : la carte n'est pas proposée.
+    stripe_secret_key: str = ""
+    stripe_publishable_key: str = ""
+    stripe_webhook_secret: str = ""
+    # Stripe Connect — préparé, FERMÉ : l'ouvrir est une décision de la
+    # cliente (engagement « Pokou ne conserve aucun fonds »).
+    stripe_connect_enabled: bool = False
+    stripe_connect_webhook_secret: str = ""
+    # Frais prélevés par Pokou sur une commande payée par Connect, en
+    # pourcentage du montant (0 : aucun).
+    stripe_connect_fee_percent: float = 0.0
+    # PayDunya (mobile money UEMOA). Vides : Semoa reprend le mobile money.
+    paydunya_master_key: str = ""
+    paydunya_private_key: str = ""
+    paydunya_token: str = ""
+    paydunya_mode: str = "test"
+
     # Domaine public des invitations et liens profonds, servi par l'API.
     public_link_base_url: str = "https://deep.pokou.app"
 

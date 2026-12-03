@@ -16153,4 +16153,7 @@ class LAr extends L {
   @override
   String get koryWeroInvalid =>
       'معرّف Wero غير صالح: رقم (‎+33…) أو عنوان بريد إلكتروني.';
+
+  @override
+  String get paymentConfirmedOnReturn => 'تم تأكيد الدفع.';
 }

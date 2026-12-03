@@ -16170,4 +16170,7 @@ class LEn extends L {
   @override
   String get koryWeroInvalid =>
       'Invalid Wero ID: a number (+33…) or an email address.';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Payment confirmed.';
 }

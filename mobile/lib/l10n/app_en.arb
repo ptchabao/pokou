@@ -4470,5 +4470,6 @@
   "koryWeroRemove": "Remove",
   "koryWeroSave": "Save",
   "koryWeroSaved": "Receiving method saved",
-  "koryWeroInvalid": "Invalid Wero ID: a number (+33…) or an email address."
+  "koryWeroInvalid": "Invalid Wero ID: a number (+33…) or an email address.",
+  "paymentConfirmedOnReturn": "Payment confirmed."
 }
