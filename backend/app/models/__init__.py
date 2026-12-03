@@ -105,6 +105,8 @@ from app.models.marketplace import (  # noqa: F401
     MarketplaceReport,
     MarketplaceHidden,
     MarketplaceHandover,
+    AssimeThread,
+    AssimeMessage,
 )
 from app.models.modules import (  # noqa: F401
     AppModule,

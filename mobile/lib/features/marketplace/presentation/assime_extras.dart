@@ -9,11 +9,9 @@ import '../../../core/widgets/pokou_icon.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/status_halo.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../../messaging/presentation/conversation_screen.dart';
+import 'assime_threads.dart';
 import '../../modules/shared/module_ui.dart';
 import '../data/marketplace_repository.dart';
-import '../data/product_model.dart';
 import 'assime_sheets.dart';
 import 'marketplace_controller.dart';
 import 'product_detail_screen.dart';
@@ -874,32 +872,12 @@ class _SponsoredStatusViewerState extends ConsumerState<SponsoredStatusViewer>
 
   Future<void> _write() async {
     _progress.stop();
-    final product = widget.sponsored.product;
-    final myUserId = ref.read(authControllerProvider).user?.id;
     ref
         .read(marketplaceRepositoryProvider)
         .countSponsoredContact(widget.sponsored.boostId)
         .ignore();
-    if (myUserId == null) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ConversationScreen(
-          myUserId: myUserId,
-          contactUserId: product.sellerId,
-          contactName: product.sellerName,
-          product: MarketplaceProduct(
-            id: product.id,
-            sellerId: product.sellerId,
-            sellerName: product.sellerName,
-            name: product.name,
-            description: null,
-            price: product.price,
-            currency: product.currency,
-            location: product.location,
-          ),
-        ),
-      ),
-    );
+    // Le fil Assimé de l'annonce, comme depuis sa fiche.
+    await openAssimeThreadForProduct(context, ref, widget.sponsored.product.id);
   }
 
   @override

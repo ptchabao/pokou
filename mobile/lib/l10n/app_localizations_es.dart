@@ -16240,4 +16240,48 @@ class LEs extends L {
 
   @override
   String get paymentConfirmedOnReturn => 'Pago confirmado.';
+
+  @override
+  String get assimeThreadsTitle => 'Mis conversaciones Assimé';
+
+  @override
+  String get assimeThreadsEmpty =>
+      'Aún no hay conversaciones. Contacta a un vendedor desde un anuncio: vuestros mensajes sobre ese anuncio aparecerán aquí.';
+
+  @override
+  String get assimeThreadYouSell => 'Vendes';
+
+  @override
+  String get assimeThreadYouBuy => 'Compras';
+
+  @override
+  String get assimeThreadSoldBadge => 'Vendido';
+
+  @override
+  String get assimeThreadUnavailable => 'Anuncio retirado';
+
+  @override
+  String get assimeThreadCodeUsed => 'Código usado: la venta está cerrada.';
+
+  @override
+  String get assimeThreadSaleClosed => 'Venta cerrada';
+
+  @override
+  String assimeThreadSoldSeller(String buyer, String price) {
+    return 'Venta cerrada con $buyer por $price. $buyer está invitado a valorarte.';
+  }
+
+  @override
+  String get assimeThreadSoldElsewhere => 'Este anuncio se ha vendido.';
+
+  @override
+  String get assimeThreadPickListing => '¿Sobre qué anuncio?';
+
+  @override
+  String get assimeThreadNoListing =>
+      'Este vendedor no tiene ningún anuncio publicado por ahora.';
+
+  @override
+  String get assimeThreadOpenFailed =>
+      'No se pudo abrir la conversación por ahora.';
 }

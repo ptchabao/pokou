@@ -16263,4 +16263,48 @@ class LIt extends L {
 
   @override
   String get paymentConfirmedOnReturn => 'Pagamento confermato.';
+
+  @override
+  String get assimeThreadsTitle => 'Le mie conversazioni Assimé';
+
+  @override
+  String get assimeThreadsEmpty =>
+      'Ancora nessuna conversazione. Contatta un venditore da un annuncio: i vostri messaggi su quell’annuncio appariranno qui.';
+
+  @override
+  String get assimeThreadYouSell => 'Vendi';
+
+  @override
+  String get assimeThreadYouBuy => 'Compri';
+
+  @override
+  String get assimeThreadSoldBadge => 'Venduto';
+
+  @override
+  String get assimeThreadUnavailable => 'Annuncio rimosso';
+
+  @override
+  String get assimeThreadCodeUsed => 'Codice usato: la vendita è chiusa.';
+
+  @override
+  String get assimeThreadSaleClosed => 'Vendita chiusa';
+
+  @override
+  String assimeThreadSoldSeller(String buyer, String price) {
+    return 'Vendita chiusa con $buyer per $price. $buyer è invitato a valutarti.';
+  }
+
+  @override
+  String get assimeThreadSoldElsewhere => 'Questo annuncio è stato venduto.';
+
+  @override
+  String get assimeThreadPickListing => 'A proposito di quale annuncio?';
+
+  @override
+  String get assimeThreadNoListing =>
+      'Questo venditore non ha annunci online per ora.';
+
+  @override
+  String get assimeThreadOpenFailed =>
+      'Impossibile aprire la conversazione per ora.';
 }

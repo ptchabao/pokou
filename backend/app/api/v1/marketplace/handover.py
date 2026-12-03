@@ -140,15 +140,24 @@ def start_handover(
     )
     db.add(handover)
     db.flush()
+    from app.api.v1.marketplace.threads import post_sale_step, thread_between
     from app.services.notifications.inbox import notify
 
+    # Dans le fil Assimé de cet acheteur, s'il existe : le code y apparaît,
+    # pour lui seul (relu dans cette table, jamais copié dans le message).
+    thread = thread_between(db, product.id, payload.buyer_id)
+    if thread is not None:
+        post_sale_step(
+            db, thread, sender_id=me, kind="handover", body="Commande validée et livrée",
+            payload={"handover_id": handover.id}, now=now,
+        )
     # Le code n'est PAS dans la notification : elle peut s'afficher sur un
     # écran verrouillé. L'acheteur l'ouvre dans l'app.
     notify(
         db, [payload.buyer_id], service="assime", title=product.name,
         body=f"{_name(db, me, 'Le vendeur')} a validé la remise de l'article. "
              "Ouvre Pokou pour voir ton code et le lui donner.",
-        route=f"assime/handover/{product.id}",
+        route=f"assime/thread/{thread.id}" if thread is not None else f"assime/handover/{product.id}",
     )
     db.commit()
     return _json(db, handover, product, me)
@@ -224,9 +233,17 @@ def confirm_handover(
     product.sold_at = now
     product.buyer_id = handover.buyer_id
     product.final_price = handover.final_price
+    from app.api.v1.marketplace.threads import post_sale_step, thread_between
     from app.services.notifications.inbox import notify
 
     price = handover.final_price if handover.final_price is not None else int(product.price or 0)
+    # Assimé 19 : dans le fil, l'acheteur est invité à noter le vendeur.
+    thread = thread_between(db, product.id, handover.buyer_id)
+    if thread is not None:
+        post_sale_step(
+            db, thread, sender_id=me, kind="sold", body="Vente clôturée",
+            payload={"final_price": price}, now=now,
+        )
     notify(
         db, [handover.buyer_id], service="assime", title=product.name,
         body=(

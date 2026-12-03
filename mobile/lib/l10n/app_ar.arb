@@ -4415,5 +4415,18 @@
   "koryWeroSave": "حفظ",
   "koryWeroSaved": "تم حفظ وسيلة الاستلام",
   "koryWeroInvalid": "معرّف Wero غير صالح: رقم (‎+33…) أو عنوان بريد إلكتروني.",
-  "paymentConfirmedOnReturn": "تم تأكيد الدفع."
+  "paymentConfirmedOnReturn": "تم تأكيد الدفع.",
+  "assimeThreadsTitle": "محادثاتي في Assimé",
+  "assimeThreadsEmpty": "لا توجد محادثات بعد. تواصل مع بائع من إعلان: ستظهر رسائلكما حول هذا الإعلان هنا.",
+  "assimeThreadYouSell": "أنت تبيع",
+  "assimeThreadYouBuy": "أنت تشتري",
+  "assimeThreadSoldBadge": "مُباع",
+  "assimeThreadUnavailable": "إعلان محذوف",
+  "assimeThreadCodeUsed": "تم استخدام الرمز: أُغلقت عملية البيع.",
+  "assimeThreadSaleClosed": "أُغلقت عملية البيع",
+  "assimeThreadSoldSeller": "أُغلقت عملية البيع مع {buyer} مقابل {price}. يُدعى {buyer} إلى تقييمك.",
+  "assimeThreadSoldElsewhere": "تم بيع هذا الإعلان.",
+  "assimeThreadPickListing": "بخصوص أي إعلان؟",
+  "assimeThreadNoListing": "ليس لدى هذا البائع أي إعلان منشور حاليًا.",
+  "assimeThreadOpenFailed": "تعذّر فتح المحادثة حاليًا."
 }

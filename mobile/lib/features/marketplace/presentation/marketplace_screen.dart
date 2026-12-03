@@ -1,5 +1,6 @@
 import 'assime_extras.dart';
 import 'assime_sheets.dart';
+import 'assime_threads.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -145,6 +146,9 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
       // d'ajout — seule sa peau change.
       appBar: _MarketAppBar(
         actions: [
+          // « Mes discussions Assimé » : les fils par annonce, à part des
+          // discussions Pokou, avec leurs non-lus.
+          const _AssimeThreadsButton(),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             onSelected: (value) {
@@ -973,6 +977,30 @@ class _NoResultState extends ConsumerState<_NoResult> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AssimeThreadsButton extends ConsumerWidget {
+  const _AssimeThreadsButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(assimeThreadsUnreadProvider).valueOrNull ?? 0;
+    return IconButton(
+      key: const ValueKey('assime-threads-button'),
+      tooltip: L.of(context).assimeThreadsTitle,
+      icon: Badge(
+        isLabelVisible: unread > 0,
+        label: Text('$unread'),
+        child: const Icon(Icons.forum_outlined),
+      ),
+      onPressed: () async {
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const AssimeThreadsScreen()));
+        ref.invalidate(assimeThreadsUnreadProvider);
+      },
     );
   }
 }

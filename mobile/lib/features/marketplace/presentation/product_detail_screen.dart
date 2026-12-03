@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/presentation/auth_controller.dart';
-import '../../messaging/presentation/conversation_screen.dart';
+import 'assime_threads.dart';
 import '../data/product_model.dart';
 import 'marketplace_controller.dart';
 import '../../../core/widgets/image_viewer.dart';
@@ -136,32 +136,14 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     }
   }
 
-  /// Épingle la fiche dans la conversation avec le vendeur, puis l'ouvre —
-  /// c'est le geste central de la mise en relation.
+  /// Ouvre le fil Assimé de cette annonce (« Mes discussions Assimé »),
+  /// séparé des discussions Pokou — c'est le geste central de la mise en
+  /// relation. Assimé 4 : rien ne part d'office ; le fil s'ouvre sur
+  /// l'annonce, « Avant d'acheter » et des réponses rapides.
   Future<void> _writeToSeller() async {
     setState(() => _contacting = true);
     try {
-      // Assimé 4 : rien ne part d'office. La discussion s'ouvre sur la
-      // fiche épinglée et des réponses rapides ; la fiche est envoyée au
-      // vendeur avec le premier message de l'acheteur.
-      final myUserId = ref.read(authControllerProvider).user?.id;
-      if (!mounted || myUserId == null) return;
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => ConversationScreen(
-            myUserId: myUserId,
-            contactUserId: _product.sellerId,
-            contactName: _seller?.sellerName ?? _product.sellerName,
-            product: _product,
-          ),
-        ),
-      );
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).productWriteFailed)),
-        );
-      }
+      await openAssimeThreadForProduct(context, ref, _product.id);
     } finally {
       if (mounted) setState(() => _contacting = false);
     }

@@ -1265,13 +1265,32 @@ async def buyer_candidates(
         .limit(10)
         .all()
     )
+    from app.models import AssimeMessage, AssimeThread
+
+    # D'abord les acheteurs qui ont écrit dans le fil Assimé de CETTE
+    # annonce : ce sont eux, désormais, qui la demandent. Les discussions
+    # Pokou d'avant restent proposées ensuite.
+    thread_rows = (
+        db.query(AssimeThread.buyer_id, AssimeThread.last_message_at)
+        .filter(
+            AssimeThread.product_id == product.id,
+            db.query(AssimeMessage.id).filter(AssimeMessage.thread_id == AssimeThread.id).exists(),
+        )
+        .order_by(AssimeThread.last_message_at.desc())
+        .limit(10)
+        .all()
+    )
     items = []
-    for user_id, last_at in rows:
+    seen = set()
+    for user_id, last_at in list(thread_rows) + list(rows):
+        if user_id in seen:
+            continue
+        seen.add(user_id)
         user = db.query(User).filter(User.id == user_id).first()
         if user is None or user.id == me:
             continue
         items.append({"user_id": user.id, "name": user.full_name or "Pokou", "last_message_at": last_at.isoformat()})
-    return {"items": items}
+    return {"items": items[:10]}
 
 
 @router.post("/{product_id}/sold")

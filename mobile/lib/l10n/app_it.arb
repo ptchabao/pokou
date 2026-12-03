@@ -4415,5 +4415,18 @@
   "koryWeroSave": "Salva",
   "koryWeroSaved": "Metodo di ricezione salvato",
   "koryWeroInvalid": "Identificativo Wero non valido: un numero (+33…) o un indirizzo e-mail.",
-  "paymentConfirmedOnReturn": "Pagamento confermato."
+  "paymentConfirmedOnReturn": "Pagamento confermato.",
+  "assimeThreadsTitle": "Le mie conversazioni Assimé",
+  "assimeThreadsEmpty": "Ancora nessuna conversazione. Contatta un venditore da un annuncio: i vostri messaggi su quell’annuncio appariranno qui.",
+  "assimeThreadYouSell": "Vendi",
+  "assimeThreadYouBuy": "Compri",
+  "assimeThreadSoldBadge": "Venduto",
+  "assimeThreadUnavailable": "Annuncio rimosso",
+  "assimeThreadCodeUsed": "Codice usato: la vendita è chiusa.",
+  "assimeThreadSaleClosed": "Vendita chiusa",
+  "assimeThreadSoldSeller": "Vendita chiusa con {buyer} per {price}. {buyer} è invitato a valutarti.",
+  "assimeThreadSoldElsewhere": "Questo annuncio è stato venduto.",
+  "assimeThreadPickListing": "A proposito di quale annuncio?",
+  "assimeThreadNoListing": "Questo venditore non ha annunci online per ora.",
+  "assimeThreadOpenFailed": "Impossibile aprire la conversazione per ora."
 }

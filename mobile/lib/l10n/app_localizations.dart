@@ -26614,6 +26614,84 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Paiement confirmé.'**
   String get paymentConfirmedOnReturn;
+
+  /// No description provided for @assimeThreadsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes discussions Assimé'**
+  String get assimeThreadsTitle;
+
+  /// No description provided for @assimeThreadsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune discussion pour l’instant. Contacte un vendeur depuis une annonce : vos échanges sur cette annonce se retrouvent ici.'**
+  String get assimeThreadsEmpty;
+
+  /// No description provided for @assimeThreadYouSell.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vends'**
+  String get assimeThreadYouSell;
+
+  /// No description provided for @assimeThreadYouBuy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu achètes'**
+  String get assimeThreadYouBuy;
+
+  /// No description provided for @assimeThreadSoldBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendue'**
+  String get assimeThreadSoldBadge;
+
+  /// No description provided for @assimeThreadUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonce retirée'**
+  String get assimeThreadUnavailable;
+
+  /// No description provided for @assimeThreadCodeUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code utilisé : la vente est clôturée.'**
+  String get assimeThreadCodeUsed;
+
+  /// No description provided for @assimeThreadSaleClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vente clôturée'**
+  String get assimeThreadSaleClosed;
+
+  /// No description provided for @assimeThreadSoldSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vente clôturée avec {buyer} pour {price}. {buyer} est invité à te noter.'**
+  String assimeThreadSoldSeller(String buyer, String price);
+
+  /// No description provided for @assimeThreadSoldElsewhere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette annonce a été vendue.'**
+  String get assimeThreadSoldElsewhere;
+
+  /// No description provided for @assimeThreadPickListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos de quelle annonce ?'**
+  String get assimeThreadPickListing;
+
+  /// No description provided for @assimeThreadNoListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce vendeur n’a aucune annonce en ligne pour l’instant.'**
+  String get assimeThreadNoListing;
+
+  /// No description provided for @assimeThreadOpenFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d’ouvrir la discussion pour l’instant.'**
+  String get assimeThreadOpenFailed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

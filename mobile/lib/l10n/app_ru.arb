@@ -4415,5 +4415,18 @@
   "koryWeroSave": "Сохранить",
   "koryWeroSaved": "Способ получения сохранён",
   "koryWeroInvalid": "Неверный идентификатор Wero: номер (+33…) или адрес e-mail.",
-  "paymentConfirmedOnReturn": "Платёж подтверждён."
+  "paymentConfirmedOnReturn": "Платёж подтверждён.",
+  "assimeThreadsTitle": "Мои чаты Assimé",
+  "assimeThreadsEmpty": "Пока нет чатов. Напишите продавцу из объявления: ваша переписка по этому объявлению появится здесь.",
+  "assimeThreadYouSell": "Вы продаёте",
+  "assimeThreadYouBuy": "Вы покупаете",
+  "assimeThreadSoldBadge": "Продано",
+  "assimeThreadUnavailable": "Объявление снято",
+  "assimeThreadCodeUsed": "Код использован: продажа завершена.",
+  "assimeThreadSaleClosed": "Продажа завершена",
+  "assimeThreadSoldSeller": "Продажа {buyer} за {price} завершена. {buyer} может оценить вас.",
+  "assimeThreadSoldElsewhere": "Это объявление продано.",
+  "assimeThreadPickListing": "По какому объявлению?",
+  "assimeThreadNoListing": "У этого продавца сейчас нет объявлений.",
+  "assimeThreadOpenFailed": "Не удалось открыть чат."
 }
