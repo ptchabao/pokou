@@ -16039,4 +16039,34 @@ class LEn extends L {
 
   @override
   String get statusOriginalColor => 'Original';
+
+  @override
+  String get babaSemanticLabel => 'BABA, Pokou\'s AI';
+
+  @override
+  String get babaStateAsleep => 'resting';
+
+  @override
+  String get babaStateWaking => 'waking up';
+
+  @override
+  String get babaStateListening => 'listening';
+
+  @override
+  String get babaStateThinking => 'thinking';
+
+  @override
+  String get babaStateFallingAsleep => 'falling asleep';
+
+  @override
+  String get searchScopeAds => 'Ads';
+
+  @override
+  String get searchScopePots => 'Money pools';
+
+  @override
+  String get searchScopePharmacies => 'Pharmacies';
+
+  @override
+  String get searchScopeChannels => 'Channels';
 }

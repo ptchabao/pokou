@@ -4355,5 +4355,15 @@
   "pokoumojiRecentsEmpty": "Tus Pokoumoji recientes aparecerán aquí.",
   "pokoumojiSkinTone": "Tono de piel {tone}",
   "pokoumojiBubbles": "Burbujas",
-  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes"
+  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes",
+  "babaSemanticLabel": "BABA, la IA de Pokou",
+  "babaStateAsleep": "en reposo",
+  "babaStateWaking": "se despierta",
+  "babaStateListening": "escuchando",
+  "babaStateThinking": "pensando",
+  "babaStateFallingAsleep": "se duerme",
+  "searchScopeAds": "Anuncios",
+  "searchScopePots": "Botes",
+  "searchScopePharmacies": "Farmacias",
+  "searchScopeChannels": "Canales"
 }

@@ -16024,4 +16024,34 @@ class LAr extends L {
 
   @override
   String get statusOriginalColor => 'Original';
+
+  @override
+  String get babaSemanticLabel => 'بابا، الذكاء الاصطناعي في Pokou';
+
+  @override
+  String get babaStateAsleep => 'في راحة';
+
+  @override
+  String get babaStateWaking => 'يستيقظ';
+
+  @override
+  String get babaStateListening => 'يستمع';
+
+  @override
+  String get babaStateThinking => 'يفكّر';
+
+  @override
+  String get babaStateFallingAsleep => 'ينام';
+
+  @override
+  String get searchScopeAds => 'الإعلانات';
+
+  @override
+  String get searchScopePots => 'الصناديق';
+
+  @override
+  String get searchScopePharmacies => 'الصيدليات';
+
+  @override
+  String get searchScopeChannels => 'القنوات';
 }

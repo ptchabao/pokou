@@ -16124,4 +16124,34 @@ class LIt extends L {
 
   @override
   String get statusOriginalColor => 'Original';
+
+  @override
+  String get babaSemanticLabel => 'BABA, l\'IA di Pokou';
+
+  @override
+  String get babaStateAsleep => 'a riposo';
+
+  @override
+  String get babaStateWaking => 'si sveglia';
+
+  @override
+  String get babaStateListening => 'in ascolto';
+
+  @override
+  String get babaStateThinking => 'sta pensando';
+
+  @override
+  String get babaStateFallingAsleep => 'si addormenta';
+
+  @override
+  String get searchScopeAds => 'Annunci';
+
+  @override
+  String get searchScopePots => 'Collette';
+
+  @override
+  String get searchScopePharmacies => 'Farmacie';
+
+  @override
+  String get searchScopeChannels => 'Canali';
 }

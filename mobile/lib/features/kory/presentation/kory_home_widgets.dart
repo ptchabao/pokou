@@ -144,8 +144,10 @@ enum KoryHomeFilter {
     KoryHomeFilter.cagnottes => !pot.isTontine && !pot.isCotisation,
     KoryHomeFilter.cotisations => pot.isCotisation,
     KoryHomeFilter.tontines => pot.isTontine,
-    KoryHomeFilter.open => pot.isOpen,
-    KoryHomeFilter.closed => !pot.isOpen,
+    // « En cours » : ouvertes, en attente des membres (tontine PENDING) ou
+    // gelées le temps d'une vérification — tout ce qui n'est pas clôturé.
+    KoryHomeFilter.open => !pot.isClosed,
+    KoryHomeFilter.closed => pot.isClosed,
   };
 
   String label(L l) => switch (this) {

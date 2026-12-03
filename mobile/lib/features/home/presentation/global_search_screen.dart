@@ -35,8 +35,19 @@ import '../../messaging/presentation/conversation_screen.dart';
 import '../../../core/widgets/pokou_icon.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 
-/// Les puces de la recherche (Discussions · 22).
-enum SearchScope { all, chats, messages, photos, links }
+/// Les puces de la recherche (Discussions · 22), puis celles des services :
+/// leurs résultats n'apparaissaient que sous « Tout », mêlés aux messages.
+enum SearchScope {
+  all,
+  chats,
+  messages,
+  photos,
+  links,
+  ads,
+  pots,
+  pharmacies,
+  channels,
+}
 
 /// Un message trouvé — à deux ou en groupe, ramené à ce qu'une ligne montre.
 class _Hit {
@@ -329,6 +340,22 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
       onTap: () => openDiscussion(context, ref, d),
     );
 
+    // Une puce de service n'apparaît que là où le service est ouvert (et
+    // pas masqué sur iPhone : HONAM, voir StorePolicy via `modules`).
+    final config = ref.watch(currentCountryConfigProvider);
+    final scopes = [
+      (SearchScope.all, l.searchScopeAll),
+      (SearchScope.chats, l.searchScopeChats),
+      (SearchScope.messages, l.searchScopeMessages),
+      (SearchScope.photos, l.searchScopePhotos),
+      (SearchScope.links, l.searchScopeLinks),
+      if (config.has('assime')) (SearchScope.ads, l.searchScopeAds),
+      if (config.has('kory')) (SearchScope.pots, l.searchScopePots),
+      if (config.has('honam'))
+        (SearchScope.pharmacies, l.searchScopePharmacies),
+      (SearchScope.channels, l.searchScopeChannels),
+    ];
+
     final sections = <Widget>[
       if (show(SearchScope.chats) && contacts.isNotEmpty) ...[
         _section(l.homeXSearchContacts),
@@ -430,7 +457,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
               onTap: () => _openHit(hit),
             ),
         ],
-      if (_scope == SearchScope.all && _channels.isNotEmpty) ...[
+      if (show(SearchScope.channels) && _channels.isNotEmpty) ...[
         _section(l.navBroadcasts),
         for (final item in _channels)
           Builder(
@@ -449,7 +476,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
             },
           ),
       ],
-      if (_scope == SearchScope.all && _pots.isNotEmpty) ...[
+      if (show(SearchScope.pots) && _pots.isNotEmpty) ...[
         _section(l.homeXSearchKory),
         for (final pot in _pots)
           ListTile(
@@ -461,7 +488,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
             ),
           ),
       ],
-      if (_scope == SearchScope.all && _pharmacies.isNotEmpty) ...[
+      if (show(SearchScope.pharmacies) && _pharmacies.isNotEmpty) ...[
         _section(l.homeXSearchPharmacies),
         for (final pharmacy in _pharmacies)
           ListTile(
@@ -480,7 +507,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
             ).push(MaterialPageRoute(builder: (_) => const HonamSendScreen())),
           ),
       ],
-      if (_scope == SearchScope.all && _products.isNotEmpty) ...[
+      if (show(SearchScope.ads) && _products.isNotEmpty) ...[
         _section(l.homeXSearchAds),
         for (final item in _products)
           Builder(
@@ -533,23 +560,21 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
       ),
       body: Column(
         children: [
-          Padding(
+          // Une seule ligne qui défile : avec les services, neuf puces en
+          // Wrap mangeaient trois lignes au-dessus des résultats.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 6,
+            child: Row(
               children: [
-                for (final (scope, label) in [
-                  (SearchScope.all, l.searchScopeAll),
-                  (SearchScope.chats, l.searchScopeChats),
-                  (SearchScope.messages, l.searchScopeMessages),
-                  (SearchScope.photos, l.searchScopePhotos),
-                  (SearchScope.links, l.searchScopeLinks),
-                ])
-                  ChoiceChip(
-                    label: Text(label),
-                    selected: _scope == scope,
-                    onSelected: (_) => setState(() => _scope = scope),
+                for (final (i, (scope, label)) in scopes.indexed)
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : 8),
+                    child: ChoiceChip(
+                      label: Text(label),
+                      selected: _scope == scope,
+                      onSelected: (_) => setState(() => _scope = scope),
+                    ),
                   ),
               ],
             ),

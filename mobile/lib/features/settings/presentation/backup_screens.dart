@@ -7,7 +7,7 @@ import 'package:intl/intl.dart';
 import '../../../core/backup/backup_service.dart';
 import '../../../core/country/country_config.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/assistant_orb.dart';
+import '../../../core/widgets/baba_avatar.dart';
 import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/widgets/pokou_tab_page.dart';
 import '../../../l10n/app_localizations.dart';
@@ -463,7 +463,7 @@ class _WelcomeBackScreenState extends ConsumerState<WelcomeBackScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AssistantOrb(size: 32),
+                const BabaAvatar(size: 32, interactive: false),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

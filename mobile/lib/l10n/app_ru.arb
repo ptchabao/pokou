@@ -4355,5 +4355,15 @@
   "pokoumojiRecentsEmpty": "Здесь появятся ваши недавние Pokoumoji.",
   "pokoumojiSkinTone": "Оттенок кожи {tone}",
   "pokoumojiBubbles": "Пузыри",
-  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты"
+  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты",
+  "babaSemanticLabel": "БАБА, ИИ Pokou",
+  "babaStateAsleep": "отдыхает",
+  "babaStateWaking": "просыпается",
+  "babaStateListening": "слушает",
+  "babaStateThinking": "думает",
+  "babaStateFallingAsleep": "засыпает",
+  "searchScopeAds": "Объявления",
+  "searchScopePots": "Сборы",
+  "searchScopePharmacies": "Аптеки",
+  "searchScopeChannels": "Каналы"
 }

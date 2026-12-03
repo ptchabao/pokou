@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/widgets/assistant_orb.dart';
+import '../../../core/widgets/baba_avatar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -79,7 +79,8 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
           const SizedBox(height: 12),
           _Card(
             child: ListTile(
-              leading: const AssistantOrb(size: 36),
+              // Posé dans une tuile touchable : la tuile garde le toucher.
+              leading: const BabaAvatar(size: 36, interactive: false),
               title: Text(l.helpAskBaba),
               subtitle: Text(l.helpAskBabaSub),
               trailing: const Icon(Icons.chevron_right),

@@ -16130,4 +16130,34 @@ class LFr extends L {
 
   @override
   String get statusOriginalColor => 'Original';
+
+  @override
+  String get babaSemanticLabel => 'BABA, l\'IA de Pokou';
+
+  @override
+  String get babaStateAsleep => 'au repos';
+
+  @override
+  String get babaStateWaking => 'se réveille';
+
+  @override
+  String get babaStateListening => 'à l\'écoute';
+
+  @override
+  String get babaStateThinking => 'réfléchit';
+
+  @override
+  String get babaStateFallingAsleep => 's\'endort';
+
+  @override
+  String get searchScopeAds => 'Annonces';
+
+  @override
+  String get searchScopePots => 'Cagnottes';
+
+  @override
+  String get searchScopePharmacies => 'Pharmacies';
+
+  @override
+  String get searchScopeChannels => 'Chaînes';
 }

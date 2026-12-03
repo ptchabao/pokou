@@ -20,7 +20,7 @@ import '../../contacts/presentation/new_chat_screen.dart';
 import '../../messaging/presentation/conversation_screen.dart';
 import '../../modules/shared/module_ui.dart';
 import '../../profile/presentation/profile_screen.dart';
-import '../../../core/widgets/assistant_orb.dart';
+import '../../../core/widgets/baba_avatar.dart';
 import '../../contacts/presentation/contacts_controller.dart';
 import 'auth_controller.dart';
 import 'auth_progress_bar.dart';
@@ -323,7 +323,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: Row(
             children: [
-              const AssistantOrb(size: 36),
+              // La discussion de Baba : il a les yeux ouverts dès l'arrivée et
+              // ne les referme pas tant qu'on y est (guide BABA, § 7).
+              const BabaAvatar(
+                size: 36,
+                autoWake: true,
+                idleTimeout: Duration.zero,
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -699,7 +705,12 @@ class _BabaBubble extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        const AssistantOrb(size: 32),
+        const BabaAvatar(
+          size: 32,
+          interactive: false,
+          autoWake: true,
+          idleTimeout: Duration.zero,
+        ),
         const SizedBox(width: 8),
         Expanded(child: bubble),
       ],

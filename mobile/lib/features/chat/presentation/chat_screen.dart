@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/mahizu/mahizu_connect_panel.dart';
 import '../../../core/mahizu/mahizu_session.dart';
-import '../../../core/widgets/assistant_orb.dart';
+import '../../../core/widgets/baba_avatar.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../../l10n/app_localizations.dart';
@@ -335,7 +335,13 @@ class _Welcome extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const AssistantOrb(size: 116),
+          // Écran de discussion : BABA ouvre les yeux à l'arrivée et ne les
+          // referme pas tant qu'on y est (idleTimeout 0, guide § 7).
+          const BabaAvatar(
+            size: 116,
+            autoWake: true,
+            idleTimeout: Duration.zero,
+          ),
           const SizedBox(height: 24),
           // Toujours BABA, avec son badge : c'est lui qui parle, quel que
           // soit le moniteur ouvert. Le nom du moniteur arrivait ici à sa
@@ -747,9 +753,11 @@ class _CodeBlock extends StatelessWidget {
   }
 }
 
-// L'Orb en lui-même communique "je réfléchis" (assombri, pulsation rapide,
-// voir assistant_orb.dart) — pas de "…" ni de spinner texte à côté. Le
-// Semantics garde l'information pour les lecteurs d'écran.
+// BABA pensif, avec sa bulle « … » animée, dit à lui seul « je réfléchis »
+// (voir baba_avatar.dart) : pas de spinner ni de texte à côté. Il n'existe
+// que pendant l'appel à l'IA (state.sending) : il naît en réflexion et
+// disparaît avec la réponse. Le libellé garde l'information pour les
+// lecteurs d'écran.
 class _ThinkingIndicator extends StatelessWidget {
   const _ThinkingIndicator();
 
@@ -759,9 +767,12 @@ class _ThinkingIndicator extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Semantics(
-            label: L.of(context).aiThinking,
-            child: const AssistantOrb(size: 30, thinking: true),
+          BabaAvatar(
+            size: 32,
+            thinking: true,
+            interactive: false,
+            idleTimeout: Duration.zero,
+            semanticLabel: L.of(context).aiThinking,
           ),
         ],
       ),
