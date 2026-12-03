@@ -112,8 +112,10 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
   Future<void> _verify() async {
     if (_codeController.text.trim().length != _codeLength) return;
     if (_verifying) return;
-    _verifying = true;
-    setState(() => _error = null);
+    setState(() {
+      _verifying = true;
+      _error = null;
+    });
     try {
       await ref
           .read(authControllerProvider.notifier)
@@ -125,7 +127,10 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
             // acquise, et s'enregistre une fois le numéro prouvé (AUTH-09).
             acceptTerms: true,
             ageConfirmed: true,
-          );
+          )
+          // Jamais d'attente sans fin derrière un bouton grisé : passé ce
+          // délai, une erreur s'affiche et on peut réessayer.
+          .timeout(const Duration(seconds: 30));
       // Le numéro vient d'être confirmé par SMS : son pays est le seul que
       // l'application connaisse avec certitude. On le retient pour le
       // proposer par défaut à la prochaine connexion sur cet appareil,
@@ -157,6 +162,7 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
       _fail(_l.errorNetwork);
     } finally {
       _verifying = false;
+      if (mounted) setState(() {});
     }
   }
 
@@ -406,7 +412,13 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
         FilledButton(
           onPressed: canVerify ? _verify : null,
           style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-          child: Text(l.authVerifyButton),
+          child: _verifying
+              ? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2.4),
+                )
+              : Text(l.authVerifyButton),
         ),
         const SizedBox(height: 20),
         Center(child: _buildResendArea()),

@@ -319,7 +319,20 @@ class AuthController extends StateNotifier<AuthState> {
     );
     _setState(AuthState.authenticated(user));
     _push.drainPendingAcceptedCall();
-    await _push.registerCurrentToken();
+    // Jamais attendu : sur iPhone et iPad, `getToken()` attend le jeton APNs
+    // et l'initialisation les dialogues de permission — sans réseau Apple ou
+    // sans réponse, cela ne rend jamais la main. La personne restait alors
+    // sur l'écran du code, bouton « Vérifier » grisé (refus App Review 2.1a).
+    unawaited(
+      _push
+          .registerCurrentToken()
+          .timeout(
+            const Duration(seconds: 20),
+            onTimeout: () =>
+                debugPrint('[Pokou/auth] jeton push : délai dépassé'),
+          )
+          .catchError((Object e) => debugPrint('[Pokou/auth] jeton push : $e')),
+    );
   }
 
   Future<void> logout() async {
