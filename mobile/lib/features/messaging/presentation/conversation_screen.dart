@@ -53,6 +53,8 @@ import '../../honam/presentation/courier_invite_card.dart';
 import '../../marketplace/data/product_model.dart';
 import '../../marketplace/presentation/assime_contact_panel.dart';
 import '../../marketplace/presentation/assime_rate_invitation.dart';
+import '../../marketplace/presentation/assime_threads.dart'
+    show openAssimeThreadForProduct;
 import '../../marketplace/presentation/marketplace_controller.dart'
     show marketplaceRepositoryProvider;
 import '../../profile/presentation/contact_profile_screen.dart';
@@ -181,44 +183,10 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   /// Les commandes envoyées avant la route dédiée portent encore ce
   /// marqueur dans leur texte. Ne plus savoir les lire transformerait
   /// l'historique de ces conversations en suite de lignes techniques.
-  /// Plus rien ne l'ÉCRIT — voir `_sendOrderUpdate`.
+  /// Plus rien ne l'ÉCRIT : les étapes « Valider / Expédier / Livrer » du
+  /// chat ont laissé place au parcours de vente du fil Assimé (code de
+  /// remise, voir assime_threads.dart). Les anciennes restent lisibles.
   static const _legacyOrderPrefix = '[POKOU_ORDER]';
-
-  Future<void> _sendOrderUpdate(String status) async {
-    final product =
-        widget.product ??
-        _productFromMessages(
-          ref.read(messagingControllerProvider(_key)).messages,
-        );
-    if (product == null) return;
-
-    final failure = await ref
-        .read(messagingControllerProvider(_key).notifier)
-        .sendOrderUpdate(productId: product.id, status: status);
-    if (failure != null && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(failure)));
-      return;
-    }
-    _scrollToBottom();
-  }
-
-  /// Où en est la commande, d'après les messages ?
-  ///
-  /// Déduit de l'historique et non d'un booléen local : l'ancien
-  /// `_showOrderActions` repartait à `true` à chaque ouverture de l'écran,
-  /// si bien qu'une commande déjà livrée réaffichait « Valider la commande ».
-  /// Les trois boutons étaient d'ailleurs toujours les mêmes, quel que soit
-  /// l'état — on pouvait valider une commande après l'avoir livrée.
-  String? _orderStatusFrom(List<DirectMessage> messages) {
-    String? status;
-    for (final message in messages) {
-      final order = _orderOf(message);
-      if (order != null) status = order['status'] as String?;
-    }
-    return status;
-  }
 
   /// L'état porté par un message, quel que soit son format.
   ///
@@ -2082,16 +2050,23 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                   child: Column(
                     children: [
                       if (product != null) ...[
-                        _PinnedProductCard(product: product),
-                        // Assimé 19 : l'acheteur d'une vente confirmée est
-                        // invité à la noter, ici et nulle part ailleurs.
+                        // Ancienne discussion d'annonce : toujours lisible.
+                        // L'acheteur la poursuit dans le fil Assimé de
+                        // l'annonce, où se conclut désormais la vente.
+                        _PinnedProductCard(
+                          product: product,
+                          onTap: isSeller
+                              ? null
+                              : () => openAssimeThreadForProduct(
+                                  context,
+                                  ref,
+                                  product.id,
+                                ),
+                        ),
+                        // Assimé 19 : l'acheteur d'une vente confirmée avant
+                        // les fils Assimé est invité à la noter.
                         if (!isSeller)
                           AssimeRateInvitationCard(productId: product.id),
-                        if (isSeller)
-                          _OrderActions(
-                            currentStatus: _orderStatusFrom(state.messages),
-                            onAction: _sendOrderUpdate,
-                          ),
                       ],
                       // Au-dessus du fil, et non dans un menu : une
                       // alerte de sécurité qu'il faut aller chercher n'est
@@ -2949,9 +2924,12 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 }
 
 class _PinnedProductCard extends ConsumerWidget {
-  const _PinnedProductCard({required this.product});
+  const _PinnedProductCard({required this.product, this.onTap});
 
   final MarketplaceProduct product;
+
+  /// L'acheteur : poursuivre dans le fil Assimé de l'annonce.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -3011,99 +2989,14 @@ class _PinnedProductCard extends ConsumerWidget {
               ],
             ),
           ),
-          Icon(Icons.push_pin_outlined, size: 18, color: AppColors.textMuted),
-        ],
-      ),
-    );
-  }
-}
-
-/// Les actions du vendeur sur une commande en cours.
-///
-/// Deux corrections, et la seconde n'était pas cosmétique :
-///
-/// - **une seule étape à la fois.** Les trois boutons s'affichaient
-///   toujours, quel que soit l'avancement : on pouvait « valider » une
-///   commande déjà livrée, ou l'expédier deux fois. Une commande suit un
-///   ordre, et proposer les trois revient à demander au vendeur de se
-///   souvenir lui-même de où il en est — alors que la conversation le dit.
-/// - **un fond opaque.** La barre n'avait aucun conteneur : les boutons
-///   flottaient directement sur le papier peint griffonné de la
-///   conversation, contours pâles sur motif chargé. C'est exactement la
-///   panne qu'avait la barre d'enregistrement vocal, et pour la même
-///   raison : un élément d'interface posé sans surface.
-class _OrderActions extends StatelessWidget {
-  const _OrderActions({required this.currentStatus, required this.onAction});
-
-  /// `null` tant qu'aucune étape n'a été franchie.
-  final String? currentStatus;
-  final Future<void> Function(String status) onAction;
-
-  /// L'étape qui SUIT celle où l'on est. `null` quand c'est terminé.
-  static ({String status, String label, IconData icon})? _next(
-    L l,
-    String? current,
-  ) {
-    switch (current) {
-      case null:
-        return (
-          status: 'VALIDATED',
-          label: l.orderValidate,
-          icon: Icons.check_circle_outline,
-        );
-      case 'VALIDATED':
-        return (
-          status: 'SHIPPED',
-          label: l.orderMarkShipped,
-          icon: Icons.local_shipping_outlined,
-        );
-      case 'SHIPPED':
-        return (
-          status: 'DELIVERED',
-          label: l.orderMarkDelivered,
-          icon: Icons.flag_outlined,
-        );
-      default:
-        // Livrée — ou un état inconnu venu d'une version plus récente. Dans
-        // les deux cas, il n'y a rien à proposer.
-        return null;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final step = _next(L.of(context), currentStatus);
-    if (step == null) return const SizedBox.shrink();
-
-    return Container(
-      width: double.infinity,
-      color: AppColors.surface,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              currentStatus == null
-                  ? L.of(context).orderBuyerWaiting
-                  : L.of(context).orderNextStep,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
-            ),
-          ),
-          const SizedBox(width: 8),
-          FilledButton.icon(
-            onPressed: () => onAction(step.status),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.accentPrimaryDark,
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              textStyle: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            icon: Icon(step.icon, size: 16),
-            label: Text(step.label),
-          ),
+          if (onTap != null)
+            IconButton(
+              tooltip: L.of(context).assimeThreadsTitle,
+              onPressed: onTap,
+              icon: Icon(Icons.forum_outlined, color: AppColors.accentPrimary),
+            )
+          else
+            Icon(Icons.push_pin_outlined, size: 18, color: AppColors.textMuted),
         ],
       ),
     );
