@@ -10484,5 +10484,7 @@
   "comJoinCommunity": "Rejoindre la communauté",
   "comJoinRequestSent": "Demande envoyée : un administrateur doit valider ton entrée.",
   "comOnRequest": "sur demande",
-  "comInviteNumberNote": "Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras."
+  "comInviteNumberNote": "Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras.",
+  "comAnnouncementsAdminsOnly": "Seuls les administrateurs envoient des annonces.",
+  "comAnnouncementsLongPress": "Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur."
 }

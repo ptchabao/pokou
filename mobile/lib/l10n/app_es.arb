@@ -4532,5 +4532,7 @@
   "comJoinCommunity": "Unirse a la comunidad",
   "comJoinRequestSent": "Solicitud enviada: un administrador debe validar tu entrada.",
   "comOnRequest": "bajo solicitud",
-  "comInviteNumberNote": "Tu número solo se muestra a los administradores y a los miembros de los grupos a los que te unas."
+  "comInviteNumberNote": "Tu número solo se muestra a los administradores y a los miembros de los grupos a los que te unas.",
+  "comAnnouncementsAdminsOnly": "Solo los administradores envían anuncios.",
+  "comAnnouncementsLongPress": "Mantén pulsado un anuncio para reaccionar o responder en privado a su autor."
 }

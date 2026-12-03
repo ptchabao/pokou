@@ -4532,5 +4532,7 @@
   "comJoinCommunity": "Entra nella comunità",
   "comJoinRequestSent": "Richiesta inviata: un amministratore deve approvare il tuo ingresso.",
   "comOnRequest": "su richiesta",
-  "comInviteNumberNote": "Il tuo numero è mostrato solo agli amministratori e ai membri dei gruppi in cui entrerai."
+  "comInviteNumberNote": "Il tuo numero è mostrato solo agli amministratori e ai membri dei gruppi in cui entrerai.",
+  "comAnnouncementsAdminsOnly": "Solo gli amministratori inviano annunci.",
+  "comAnnouncementsLongPress": "Tieni premuto un annuncio per reagire o rispondere in privato all’autore."
 }

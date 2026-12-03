@@ -4532,5 +4532,7 @@
   "comJoinCommunity": "الانضمام إلى المجتمع",
   "comJoinRequestSent": "تم إرسال الطلب: يجب أن يوافق مشرف على انضمامك.",
   "comOnRequest": "عند الطلب",
-  "comInviteNumberNote": "لا يظهر رقمك إلا للمشرفين وأعضاء المجموعات التي ستنضم إليها."
+  "comInviteNumberNote": "لا يظهر رقمك إلا للمشرفين وأعضاء المجموعات التي ستنضم إليها.",
+  "comAnnouncementsAdminsOnly": "المشرفون وحدهم يرسلون الإعلانات.",
+  "comAnnouncementsLongPress": "اضغط مطولًا على إعلان للتفاعل أو الرد على كاتبه بشكل خاص."
 }

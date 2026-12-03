@@ -16787,4 +16787,12 @@ class LEs extends L {
   @override
   String get comInviteNumberNote =>
       'Tu número solo se muestra a los administradores y a los miembros de los grupos a los que te unas.';
+
+  @override
+  String get comAnnouncementsAdminsOnly =>
+      'Solo los administradores envían anuncios.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'Mantén pulsado un anuncio para reaccionar o responder en privado a su autor.';
 }

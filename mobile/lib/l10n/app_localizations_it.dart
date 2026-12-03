@@ -16810,4 +16810,12 @@ class LIt extends L {
   @override
   String get comInviteNumberNote =>
       'Il tuo numero è mostrato solo agli amministratori e ai membri dei gruppi in cui entrerai.';
+
+  @override
+  String get comAnnouncementsAdminsOnly =>
+      'Solo gli amministratori inviano annunci.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'Tieni premuto un annuncio per reagire o rispondere in privato all’autore.';
 }

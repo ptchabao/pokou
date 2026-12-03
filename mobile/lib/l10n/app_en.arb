@@ -4588,5 +4588,7 @@
   "comJoinCommunity": "Join the community",
   "comJoinRequestSent": "Request sent: an admin needs to approve your entry.",
   "comOnRequest": "on request",
-  "comInviteNumberNote": "Your number is only shown to admins and members of the groups you join."
+  "comInviteNumberNote": "Your number is only shown to admins and members of the groups you join.",
+  "comAnnouncementsAdminsOnly": "Only admins send announcements.",
+  "comAnnouncementsLongPress": "Long-press an announcement to react or reply privately to its author."
 }

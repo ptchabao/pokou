@@ -16827,4 +16827,12 @@ class LRu extends L {
   @override
   String get comInviteNumberNote =>
       'Твой номер видят только администраторы и участники групп, в которые ты вступишь.';
+
+  @override
+  String get comAnnouncementsAdminsOnly =>
+      'Объявления отправляют только администраторы.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'Нажми и удерживай объявление, чтобы отреагировать или ответить автору лично.';
 }

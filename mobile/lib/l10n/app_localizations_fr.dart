@@ -16813,4 +16813,12 @@ class LFr extends L {
   @override
   String get comInviteNumberNote =>
       'Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras.';
+
+  @override
+  String get comAnnouncementsAdminsOnly =>
+      'Seuls les administrateurs envoient des annonces.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur.';
 }

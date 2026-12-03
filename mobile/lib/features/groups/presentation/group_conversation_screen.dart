@@ -2366,7 +2366,11 @@ class _GroupConversationScreenState
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                _l.groupAdminsOnly,
+                // COM-20 : dans Annonces, dire aussi ce que le membre PEUT
+                // faire — réagir, ou répondre en privé à l'auteur.
+                group.isAnnouncement
+                    ? '${_l.comAnnouncementsAdminsOnly}\n${_l.comAnnouncementsLongPress}'
+                    : _l.groupAdminsOnly,
                 style: TextStyle(
                   fontSize: 12,
                   color: AppColors.chatIconMuted,

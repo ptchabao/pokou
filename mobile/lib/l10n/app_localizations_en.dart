@@ -16720,4 +16720,11 @@ class LEn extends L {
   @override
   String get comInviteNumberNote =>
       'Your number is only shown to admins and members of the groups you join.';
+
+  @override
+  String get comAnnouncementsAdminsOnly => 'Only admins send announcements.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'Long-press an announcement to react or reply privately to its author.';
 }

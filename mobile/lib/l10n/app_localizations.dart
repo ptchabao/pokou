@@ -27316,6 +27316,18 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Ton numéro n’est montré qu’aux administrateurs et aux membres des groupes que tu rejoindras.'**
   String get comInviteNumberNote;
+
+  /// No description provided for @comAnnouncementsAdminsOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les administrateurs envoient des annonces.'**
+  String get comAnnouncementsAdminsOnly;
+
+  /// No description provided for @comAnnouncementsLongPress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuie longuement sur une annonce pour réagir ou répondre en privé à son auteur.'**
+  String get comAnnouncementsLongPress;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

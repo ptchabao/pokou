@@ -16677,4 +16677,11 @@ class LAr extends L {
   @override
   String get comInviteNumberNote =>
       'لا يظهر رقمك إلا للمشرفين وأعضاء المجموعات التي ستنضم إليها.';
+
+  @override
+  String get comAnnouncementsAdminsOnly => 'المشرفون وحدهم يرسلون الإعلانات.';
+
+  @override
+  String get comAnnouncementsLongPress =>
+      'اضغط مطولًا على إعلان للتفاعل أو الرد على كاتبه بشكل خاص.';
 }
