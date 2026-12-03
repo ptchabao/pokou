@@ -10040,5 +10040,9 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "paymentConfirmedOnReturn": "Paiement confirmé.",
+  "@paymentConfirmedOnReturn": {
+    "description": "Retour dans l'appli après la page de paiement du site : le serveur a confirmé le paiement."
+  }
 }

@@ -4411,5 +4411,6 @@
   "pokoumojiRecentsEmpty": "Your recent Pokoumoji will appear here.",
   "pokoumojiSkinTone": "Skin tone {tone}",
   "pokoumojiBubbles": "Bubbles",
-  "pokoumojiVariantsHint": "Long press: other variants"
+  "pokoumojiVariantsHint": "Long press: other variants",
+  "paymentConfirmedOnReturn": "Payment confirmed."
 }

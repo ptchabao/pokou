@@ -16062,4 +16062,7 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Paiement confirmé.';
 }

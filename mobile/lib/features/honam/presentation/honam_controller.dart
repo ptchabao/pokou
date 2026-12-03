@@ -5,7 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/providers.dart';
 import '../../../core/sync/pokou_sync_engine.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../modules/shared/module_payment.dart' show isTestPayment;
+import '../../modules/shared/module_payment.dart'
+    show confirmOnReturn, isTestPayment;
 import '../data/honam_models.dart';
 import '../data/honam_repository.dart';
 
@@ -65,10 +66,10 @@ String honamStatusLabel(L l, String status) => switch (status) {
   _ => l.honamStCancelled,
 };
 
-/// Ouvre la page de paiement CashPay dans le navigateur.
-/// [payment] : l'adresse de la passerelle, ou la réponse entière du serveur
-/// (`payment_url`, `test_mode`…). Renvoie `true` quand le paiement a été
-/// SIMULÉ (pays de test) : son effet est déjà acquis.
+/// Ouvre la page de paiement (pokou.app/paiement) dans le navigateur.
+/// [payment] : l'adresse de la page, ou la réponse entière du serveur
+/// (`payment_url`, `test_mode`…). Renvoie `true` quand l'effet est acquis :
+/// paiement SIMULÉ (pays de test), ou confirmé au retour dans l'appli.
 Future<bool> openPayment(BuildContext context, Future<Object?> payment) async {
   final l = L.of(context);
   final messenger = ScaffoldMessenger.of(context);
@@ -83,7 +84,15 @@ Future<bool> openPayment(BuildContext context, Future<Object?> payment) async {
         : result as String?;
     if (url == null) throw Exception();
     messenger.showSnackBar(SnackBar(content: Text(l.honamPaymentLinkOpened)));
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    // Au retour du navigateur, l'état est relu : `true` si le serveur a
+    // confirmé — l'appelant rafraîchit alors comme après un paiement simulé.
+    if (opened && context.mounted) {
+      return await confirmOnReturn(context, result);
+    }
   } catch (_) {
     messenger.showSnackBar(SnackBar(content: Text(l.honamFailed)));
   }

@@ -4355,5 +4355,6 @@
   "pokoumojiRecentsEmpty": "Здесь появятся ваши недавние Pokoumoji.",
   "pokoumojiSkinTone": "Оттенок кожи {tone}",
   "pokoumojiBubbles": "Пузыри",
-  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты"
+  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты",
+  "paymentConfirmedOnReturn": "Платёж подтверждён."
 }

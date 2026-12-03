@@ -16104,4 +16104,7 @@ class LRu extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Долгое нажатие: другие варианты';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Платёж подтверждён.';
 }

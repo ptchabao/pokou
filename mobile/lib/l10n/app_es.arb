@@ -4355,5 +4355,6 @@
   "pokoumojiRecentsEmpty": "Tus Pokoumoji recientes aparecerán aquí.",
   "pokoumojiSkinTone": "Tono de piel {tone}",
   "pokoumojiBubbles": "Burbujas",
-  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes"
+  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes",
+  "paymentConfirmedOnReturn": "Pago confirmado."
 }

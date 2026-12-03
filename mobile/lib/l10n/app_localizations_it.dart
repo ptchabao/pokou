@@ -16061,4 +16061,7 @@ class LIt extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Pressione lunga: altre varianti';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Pagamento confermato.';
 }

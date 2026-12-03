@@ -15974,4 +15974,7 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Payment confirmed.';
 }

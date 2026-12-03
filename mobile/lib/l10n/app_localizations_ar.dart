@@ -15961,4 +15961,7 @@ class LAr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
+
+  @override
+  String get paymentConfirmedOnReturn => 'تم تأكيد الدفع.';
 }

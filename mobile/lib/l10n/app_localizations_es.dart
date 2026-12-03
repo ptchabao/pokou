@@ -16038,4 +16038,7 @@ class LEs extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Mantén pulsado: otras variantes';
+
+  @override
+  String get paymentConfirmedOnReturn => 'Pago confirmado.';
 }
