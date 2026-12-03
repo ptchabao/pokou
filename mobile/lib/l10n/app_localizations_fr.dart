@@ -9702,7 +9702,7 @@ class LFr extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht HT ($ttc TTC) par membre, une fois, par CashPay.';
+    return '$ht HT ($ttc TTC) par membre, une fois, par mobile money ou carte.';
   }
 
   @override
@@ -10485,7 +10485,7 @@ class LFr extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount HT, une fois, par mobile money ou carte';
   }
 
   @override
@@ -10501,7 +10501,7 @@ class LFr extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'Payer $amount TTC';
   }
 
   @override

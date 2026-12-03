@@ -9613,7 +9613,7 @@ class LAr extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht دون ضريبة ($ttc مع الضريبة) لكل عضو، مرة واحدة، عبر CashPay.';
+    return '$ht دون ضريبة ($ttc مع الضريبة) لكل عضو، مرة واحدة، عبر المحفظة الإلكترونية أو البطاقة.';
   }
 
   @override
@@ -10395,7 +10395,7 @@ class LAr extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount دون ضريبة، مرة واحدة، عبر المحفظة الإلكترونية أو البطاقة';
   }
 
   @override
@@ -10411,7 +10411,7 @@ class LAr extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'ادفع $amount شاملة الضريبة';
   }
 
   @override

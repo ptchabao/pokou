@@ -9640,7 +9640,7 @@ class LEn extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht excl. VAT ($ttc incl. VAT) per member, once, by CashPay.';
+    return '$ht excl. VAT ($ttc incl. VAT) per member, once, by mobile money or card.';
   }
 
   @override
@@ -10419,7 +10419,7 @@ class LEn extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount excl. VAT, once, by CashPay';
+    return '$amount excl. VAT, once, by mobile money or card';
   }
 
   @override
@@ -10435,7 +10435,7 @@ class LEn extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Pay $amount incl. VAT by CashPay';
+    return 'Pay $amount incl. VAT';
   }
 
   @override

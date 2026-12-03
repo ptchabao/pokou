@@ -5085,7 +5085,7 @@
   "koryXYourMonth": "Ton mois",
   "koryXUpToDate": "À jour",
   "koryXPlusFeeTitle": "Frais d’ouverture Kory Plus",
-  "koryXPlusFeeBody": "{ht} HT ({ttc} TTC) par membre, une fois, par CashPay.",
+  "koryXPlusFeeBody": "{ht} HT ({ttc} TTC) par membre, une fois, par mobile money ou carte.",
   "@koryXPlusFeeBody": {
     "placeholders": {
       "ht": {
@@ -5534,7 +5534,7 @@
       }
     }
   },
-  "koryMqFeeHtOnce": "{amount} HT, une fois, par CashPay",
+  "koryMqFeeHtOnce": "{amount} HT, une fois, par mobile money ou carte",
   "@koryMqFeeHtOnce": {
     "placeholders": {
       "amount": {
@@ -5553,7 +5553,7 @@
       }
     }
   },
-  "koryMqPayTtcByCashPay": "Payer {amount} TTC par CashPay",
+  "koryMqPayTtcByCashPay": "Payer {amount} TTC",
   "@koryMqPayTtcByCashPay": {
     "placeholders": {
       "amount": {

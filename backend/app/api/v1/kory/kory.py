@@ -1672,9 +1672,15 @@ def pay_plus_fee(
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """KOR-8 / 25 : régler ses frais Kory Plus par CashPay (Mobile Money ou
-    carte). Le paiement confirmé vaut acceptation de l'invitation ; le
-    dernier démarre la tontine.
+    """KOR-8 / 25 : régler ses frais Kory Plus (mobile money ou carte). Le
+    paiement confirmé vaut acceptation de l'invitation ; le dernier démarre
+    la tontine.
+
+    Le fournisseur n'est PAS choisi ici : Kory passe par `open_payment` →
+    `marketplace_monetization_service.create_payment`, le point unique de
+    création d'un paiement (PayDunya pour le mobile money, Stripe pour la
+    carte de la diaspora, à venir). Changer de fournisseur se fait là, une
+    seule fois, pas dans Kory. Compte ou pays de test : paiement simulé.
 
     Avec `for_others`, l'administrateur paie en une fois pour tous ceux qui
     n'ont pas encore réglé (lui compris s'il ne l'a pas fait). Leurs frais

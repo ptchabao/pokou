@@ -9697,7 +9697,7 @@ class LIt extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht IVA esclusa ($ttc IVA inclusa) per membro, una sola volta, tramite CashPay.';
+    return '$ht IVA esclusa ($ttc IVA inclusa) per membro, una sola volta, tramite mobile money o carta.';
   }
 
   @override
@@ -10481,7 +10481,7 @@ class LIt extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount IVA esclusa, una sola volta, tramite mobile money o carta';
   }
 
   @override
@@ -10497,7 +10497,7 @@ class LIt extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'Paga $amount IVA inclusa';
   }
 
   @override

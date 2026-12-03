@@ -9677,7 +9677,7 @@ class LEs extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht sin IVA ($ttc con IVA) por miembro, una sola vez, por CashPay.';
+    return '$ht sin IVA ($ttc con IVA) por miembro, una sola vez, por dinero móvil o tarjeta.';
   }
 
   @override
@@ -10461,7 +10461,7 @@ class LEs extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount sin IVA, una sola vez, por dinero móvil o tarjeta';
   }
 
   @override
@@ -10477,7 +10477,7 @@ class LEs extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'Pagar $amount con IVA';
   }
 
   @override

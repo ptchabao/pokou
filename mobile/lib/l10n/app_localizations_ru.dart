@@ -9729,7 +9729,7 @@ class LRu extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht без НДС ($ttc с НДС) с участника, один раз, через CashPay.';
+    return '$ht без НДС ($ttc с НДС) с участника, один раз, мобильными деньгами или картой.';
   }
 
   @override
@@ -10512,7 +10512,7 @@ class LRu extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount без НДС, один раз, мобильными деньгами или картой';
   }
 
   @override
@@ -10528,7 +10528,7 @@ class LRu extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'Оплатить $amount с НДС';
   }
 
   @override

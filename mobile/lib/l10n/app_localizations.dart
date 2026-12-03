@@ -16193,7 +16193,7 @@ abstract class L {
   /// No description provided for @koryXPlusFeeBody.
   ///
   /// In fr, this message translates to:
-  /// **'{ht} HT ({ttc} TTC) par membre, une fois, par CashPay.'**
+  /// **'{ht} HT ({ttc} TTC) par membre, une fois, par mobile money ou carte.'**
   String koryXPlusFeeBody(String ht, String ttc);
 
   /// No description provided for @koryXPlusFeePaidOf.
@@ -17429,7 +17429,7 @@ abstract class L {
   /// No description provided for @koryMqFeeHtOnce.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} HT, une fois, par CashPay'**
+  /// **'{amount} HT, une fois, par mobile money ou carte'**
   String koryMqFeeHtOnce(String amount);
 
   /// No description provided for @koryMqPayForRemaining.
@@ -17441,7 +17441,7 @@ abstract class L {
   /// No description provided for @koryMqPayTtcByCashPay.
   ///
   /// In fr, this message translates to:
-  /// **'Payer {amount} TTC par CashPay'**
+  /// **'Payer {amount} TTC'**
   String koryMqPayTtcByCashPay(String amount);
 
   /// No description provided for @koryMqStartsWhenAllPaid.
