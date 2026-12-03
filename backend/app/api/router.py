@@ -28,6 +28,7 @@ from app.api.v1.honam import honam
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, groups, link_preview, messages, polls, presence, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
+from app.api.v1.payments import connect as payment_connect
 from app.api.v1.modules import heart_league, hype_train, modules, social_tax, streak_lock, truth_market, vip_room
 from app.api.v1.safety import shield
 from app.api.v1.spark import spark, spark_admin, spark_dates
@@ -90,6 +91,7 @@ for router in (
     e2ee.router,
     stickers.router,
     payment_webhooks.router,
+    payment_connect.router,
     country.router,
     banners.router,
     geo.router,
