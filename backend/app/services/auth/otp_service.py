@@ -314,6 +314,8 @@ def get_or_create_user_by_phone(db: Session, phone: str) -> User:
         is_active=True,
         full_name=full_name,
         is_store_review_account=is_review,
+        # Le relecteur des stores paie sans être débité (paiement de test).
+        is_test_account=is_review,
     )
     db.add(user)
     db.commit()

@@ -18,6 +18,7 @@ import 'kory_pot_screen.dart';
 import 'kory_review_screen.dart';
 import 'kory_screen.dart';
 import 'kory_ui.dart';
+import 'kory_wero.dart';
 import 'kory_wallet.dart';
 
 String koryPeriodLabel(L l, String? period) => switch (period) {
@@ -328,6 +329,8 @@ class _OrganizerViewState extends ConsumerState<_OrganizerView> {
                 ),
               ),
             ],
+            // Le collecteur en France peut recevoir aussi via Wero.
+            if (pot.isOpen && pot.isCollector) const KoryWeroSetupRow(),
           ],
         ),
       ),

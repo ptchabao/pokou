@@ -521,7 +521,7 @@ def test_tontine_en_rotation(client):
     # Levée : mise × nombre de membres, le bénéficiaire mise aussi (règle
     # des tontines créées depuis le 15 nov. 2026).
     assert pot["rounds"][0]["expected_total"] == 15000
-    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 5000}, headers=c).json()
+    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=c).json()
     assert entry["round_number"] == 1
 
     after = client.post(f"/api/v1/kory/pots/{pot['id']}/next-round", headers=a).json()

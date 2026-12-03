@@ -82,6 +82,21 @@ class KoryRepository {
     return KoryPot.fromJson(response as Map<String, dynamic>);
   }
 
+  /// Wero : où je reçois quand je collecte (en plus du mobile money).
+  Future<KoryReceiveMethod> receiveMethod() async {
+    final response = await _api.get('/kory/me/receive');
+    return KoryReceiveMethod.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// [weroId] vide : retirer Wero.
+  Future<KoryReceiveMethod> setWeroId(String weroId) async {
+    final response = await _api.put(
+      '/kory/me/receive',
+      body: {'wero_id': weroId},
+    );
+    return KoryReceiveMethod.fromJson(response as Map<String, dynamic>);
+  }
+
   Future<KoryPot> join(String code) async {
     final response = await _api.post('/kory/join', body: {'code': code});
     return KoryPot.fromJson(response as Map<String, dynamic>);
@@ -133,18 +148,22 @@ class KoryRepository {
   Future<KoryPot> acceptTontine(int potId) => _action(potId, 'accept');
   Future<KoryPot> declineTontine(int potId) => _action(potId, 'decline');
 
-  /// Kory Plus : ouvre le paiement Mobile Money des frais d'ouverture.
-  /// Renvoie l'adresse de la passerelle ; la confirmation du paiement, côté
-  /// serveur, vaut acceptation de l'invitation.
+  /// Kory Plus : ouvre le paiement des frais d'ouverture. Renvoie la
+  /// réponse du serveur (`payment_url`, ou `test_mode` quand le paiement a
+  /// été simulé) ; la confirmation du paiement, côté serveur, vaut
+  /// acceptation de l'invitation.
   ///
   /// [forOthers] : l'administrateur règle d'un coup les frais de tous ceux
   /// qui n'ont pas encore payé (KOR-8 « Payer pour les N restants »).
-  Future<String?> payPlusFee(int potId, {bool forOthers = false}) async {
+  Future<Map<String, dynamic>> payPlusFee(
+    int potId, {
+    bool forOthers = false,
+  }) async {
     final response = await _api.post(
       '/kory/pots/$potId/fee',
       body: forOthers ? const {'for_others': true} : const {},
     );
-    return (response as Map<String, dynamic>)['payment_url'] as String?;
+    return response as Map<String, dynamic>;
   }
 
   /// KOR-21 : couper ou remettre les rappels J−2, jour J et J+1 d'une

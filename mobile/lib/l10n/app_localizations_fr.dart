@@ -9755,7 +9755,7 @@ class LFr extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht HT ($ttc TTC) par membre, une fois, par CashPay.';
+    return '$ht HT ($ttc TTC) par membre, une fois, par mobile money ou carte.';
   }
 
   @override
@@ -10538,7 +10538,7 @@ class LFr extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount HT, une fois, par mobile money ou carte';
   }
 
   @override
@@ -10554,7 +10554,7 @@ class LFr extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'Payer $amount TTC';
   }
 
   @override
@@ -16213,4 +16213,55 @@ class LFr extends L {
 
   @override
   String get searchScopeChannels => 'Chaînes';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Paiement de test : aucun débit, l’effet est immédiat.';
+
+  @override
+  String get koryXTransactionRefRequired =>
+      'Référence de transaction (obligatoire)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Saisis la référence de la transaction ($min à $max caractères) : le collecteur la vérifie avant de confirmer.';
+  }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'Envoie ta participation via Wero à $id';
+  }
+
+  @override
+  String get koryWeroHint =>
+      'Depuis l’appli de ta banque. Kory ne fait pas transiter l’argent.';
+
+  @override
+  String get koryWeroCopy => 'Copier l’identifiant Wero';
+
+  @override
+  String get koryWeroSetupTitle => 'Recevoir aussi via Wero';
+
+  @override
+  String get koryWeroSetupNone => 'Non indiqué : mobile money seulement';
+
+  @override
+  String get koryWeroIdLabel => 'Numéro de mobile ou e-mail Wero';
+
+  @override
+  String get koryWeroIdHelp =>
+      'Celui de ton compte Wero (+33… ou adresse e-mail). Les participants le verront pour t’envoyer leur participation.';
+
+  @override
+  String get koryWeroRemove => 'Retirer';
+
+  @override
+  String get koryWeroSave => 'Enregistrer';
+
+  @override
+  String get koryWeroSaved => 'Moyen de réception enregistré';
+
+  @override
+  String get koryWeroInvalid =>
+      'Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail.';
 }

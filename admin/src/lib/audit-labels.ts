@@ -16,6 +16,8 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   console_password_reset: "Mot de passe réinitialisé",
   suspend: "Suspension de compte",
   reactivate: "Réactivation de compte",
+  test_account_on: "Compte de test activé (paiements simulés)",
+  test_account_off: "Compte de test désactivé",
   role_change: "Changement de rôle",
   team_add: "Ajout à l'équipe",
   report_dismiss: "Signalement classé",

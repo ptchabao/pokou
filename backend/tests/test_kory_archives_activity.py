@@ -143,6 +143,20 @@ def test_une_cagnotte_expiree_s_archive_et_revient_si_on_la_prolonge(client):
     assert _ids(client, organizer, archived="true") == []
 
 
+def test_une_cagnotte_cloturee_a_la_main_avant_sa_date_de_fin_s_archive(client):
+    """Clôturée par le collecteur alors que sa date de fin n'est pas
+    passée : elle est finie, donc archivable — pas seulement l'expirée."""
+    organizer, _ = _signup(client)
+    later = (datetime.utcnow() + timedelta(days=30)).isoformat()
+    pot = _cagnotte(client, organizer, due_at=later)
+    url = f"/api/v1/kory/pots/{pot['id']}"
+    assert client.put(f"{url}/archive", json={"archived": True}, headers=organizer).status_code == 409
+    closed = client.post(f"{url}/close", headers=organizer).json()
+    assert closed["status"] == "CLOSED" and closed["archivable"] is True
+    assert client.put(f"{url}/archive", json={"archived": True}, headers=organizer).json()["archived"] is True
+    assert _ids(client, organizer, archived="true") == [pot["id"]]
+
+
 def test_la_vue_du_groupe_ignore_mes_archives(client):
     (organizer, me), (friend, other) = _signup(client), _signup(client)
     group_id = _group([me, other])
@@ -200,7 +214,7 @@ def test_montants_masques_le_fil_dit_qui_pas_combien(client):
     group_id = _group([me, friend_id])
     pot = _cagnotte(client, organizer, group_id=group_id, amounts_visible=False)
     url = f"/api/v1/kory/pots/{pot['id']}"
-    entry = client.post(f"{url}/entries", json={"amount": 7000}, headers=friend).json()
+    entry = client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 7000}, headers=friend).json()
     client.post(f"{url}/entries/{entry['id']}/review", json={"decision": "CONFIRM"}, headers=organizer)
     contribution = [a for a in _activity(client, organizer, group_id) if a["event"] == "contribution"][0]
     assert "amount" not in contribution and contribution["amounts_visible"] is False

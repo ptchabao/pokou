@@ -5100,7 +5100,7 @@
   "koryXYourMonth": "Ton mois",
   "koryXUpToDate": "À jour",
   "koryXPlusFeeTitle": "Frais d’ouverture Kory Plus",
-  "koryXPlusFeeBody": "{ht} HT ({ttc} TTC) par membre, une fois, par CashPay.",
+  "koryXPlusFeeBody": "{ht} HT ({ttc} TTC) par membre, une fois, par mobile money ou carte.",
   "@koryXPlusFeeBody": {
     "placeholders": {
       "ht": {
@@ -5549,7 +5549,7 @@
       }
     }
   },
-  "koryMqFeeHtOnce": "{amount} HT, une fois, par CashPay",
+  "koryMqFeeHtOnce": "{amount} HT, une fois, par mobile money ou carte",
   "@koryMqFeeHtOnce": {
     "placeholders": {
       "amount": {
@@ -5568,7 +5568,7 @@
       }
     }
   },
-  "koryMqPayTtcByCashPay": "Payer {amount} TTC par CashPay",
+  "koryMqPayTtcByCashPay": "Payer {amount} TTC",
   "@koryMqPayTtcByCashPay": {
     "placeholders": {
       "amount": {
@@ -8605,7 +8605,7 @@
     }
   },
   "statusReplyCardMine": "Ton statut",
-  "statusReplyUnavailable": "Ce statut n'est plus disponible",
+  "statusReplyUnavailable": "Ce statut a expiré ou a été supprimé.",
   "statusReplyNotice": "Ta réponse au statut de {name} est arrivée ici, en privé. Les autres contacts ne la voient pas.",
   "@statusReplyNotice": {
     "placeholders": {
@@ -10080,7 +10080,6 @@
   "statusMusicClipNote": "30 secondes au plus sont lues pendant le statut.",
   "statusMusicTooLarge": "Ce fichier audio est trop lourd (15 Mo au plus).",
   "statusMusicUnreadable": "Ce fichier audio ne peut pas être lu.",
-  "statusReplyUnavailable": "Ce statut a expiré ou a été supprimé.",
   "statusOverlayTextHint": "Écrire sur le média…",
   "statusColorFilter": "Couleur",
   "statusOriginalColor": "Original",
@@ -10093,5 +10092,36 @@
   "searchScopeAds": "Annonces",
   "searchScopePots": "Cagnottes",
   "searchScopePharmacies": "Pharmacies",
-  "searchScopeChannels": "Chaînes"
+  "searchScopeChannels": "Chaînes",
+  "koryTestPaymentNotice": "Paiement de test : aucun débit, l’effet est immédiat.",
+  "koryXTransactionRefRequired": "Référence de transaction (obligatoire)",
+  "koryXTransactionRefError": "Saisis la référence de la transaction ({min} à {max} caractères) : le collecteur la vérifie avant de confirmer.",
+  "@koryXTransactionRefError": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "koryWeroSendVia": "Envoie ta participation via Wero à {id}",
+  "@koryWeroSendVia": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "koryWeroHint": "Depuis l’appli de ta banque. Kory ne fait pas transiter l’argent.",
+  "koryWeroCopy": "Copier l’identifiant Wero",
+  "koryWeroSetupTitle": "Recevoir aussi via Wero",
+  "koryWeroSetupNone": "Non indiqué : mobile money seulement",
+  "koryWeroIdLabel": "Numéro de mobile ou e-mail Wero",
+  "koryWeroIdHelp": "Celui de ton compte Wero (+33… ou adresse e-mail). Les participants le verront pour t’envoyer leur participation.",
+  "koryWeroRemove": "Retirer",
+  "koryWeroSave": "Enregistrer",
+  "koryWeroSaved": "Moyen de réception enregistré",
+  "koryWeroInvalid": "Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail."
 }

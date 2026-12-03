@@ -16283,7 +16283,7 @@ abstract class L {
   /// No description provided for @koryXPlusFeeBody.
   ///
   /// In fr, this message translates to:
-  /// **'{ht} HT ({ttc} TTC) par membre, une fois, par CashPay.'**
+  /// **'{ht} HT ({ttc} TTC) par membre, une fois, par mobile money ou carte.'**
   String koryXPlusFeeBody(String ht, String ttc);
 
   /// No description provided for @koryXPlusFeePaidOf.
@@ -17519,7 +17519,7 @@ abstract class L {
   /// No description provided for @koryMqFeeHtOnce.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} HT, une fois, par CashPay'**
+  /// **'{amount} HT, une fois, par mobile money ou carte'**
   String koryMqFeeHtOnce(String amount);
 
   /// No description provided for @koryMqPayForRemaining.
@@ -17531,7 +17531,7 @@ abstract class L {
   /// No description provided for @koryMqPayTtcByCashPay.
   ///
   /// In fr, this message translates to:
-  /// **'Payer {amount} TTC par CashPay'**
+  /// **'Payer {amount} TTC'**
   String koryMqPayTtcByCashPay(String amount);
 
   /// No description provided for @koryMqStartsWhenAllPaid.
@@ -26524,6 +26524,90 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Chaînes'**
   String get searchScopeChannels;
+
+  /// No description provided for @koryTestPaymentNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement de test : aucun débit, l’effet est immédiat.'**
+  String get koryTestPaymentNotice;
+
+  /// No description provided for @koryXTransactionRefRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence de transaction (obligatoire)'**
+  String get koryXTransactionRefRequired;
+
+  /// No description provided for @koryXTransactionRefError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisis la référence de la transaction ({min} à {max} caractères) : le collecteur la vérifie avant de confirmer.'**
+  String koryXTransactionRefError(int min, int max);
+
+  /// No description provided for @koryWeroSendVia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoie ta participation via Wero à {id}'**
+  String koryWeroSendVia(String id);
+
+  /// No description provided for @koryWeroHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis l’appli de ta banque. Kory ne fait pas transiter l’argent.'**
+  String get koryWeroHint;
+
+  /// No description provided for @koryWeroCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier l’identifiant Wero'**
+  String get koryWeroCopy;
+
+  /// No description provided for @koryWeroSetupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir aussi via Wero'**
+  String get koryWeroSetupTitle;
+
+  /// No description provided for @koryWeroSetupNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non indiqué : mobile money seulement'**
+  String get koryWeroSetupNone;
+
+  /// No description provided for @koryWeroIdLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de mobile ou e-mail Wero'**
+  String get koryWeroIdLabel;
+
+  /// No description provided for @koryWeroIdHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Celui de ton compte Wero (+33… ou adresse e-mail). Les participants le verront pour t’envoyer leur participation.'**
+  String get koryWeroIdHelp;
+
+  /// No description provided for @koryWeroRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get koryWeroRemove;
+
+  /// No description provided for @koryWeroSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get koryWeroSave;
+
+  /// No description provided for @koryWeroSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen de réception enregistré'**
+  String get koryWeroSaved;
+
+  /// No description provided for @koryWeroInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant Wero invalide : un numéro (+33…) ou une adresse e-mail.'**
+  String get koryWeroInvalid;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

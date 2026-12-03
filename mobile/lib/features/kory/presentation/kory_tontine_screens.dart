@@ -22,6 +22,7 @@ import 'kory_pot_screen.dart';
 import 'kory_review_screen.dart';
 import 'kory_screen.dart';
 import 'kory_ui.dart';
+import 'kory_wero.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
 /// Mon identifiant, pour savoir quel tour est le mien.
@@ -67,7 +68,7 @@ Future<void> _run(
   }
 }
 
-/// Kory Plus : ouvrir le paiement des frais d'ouverture, par CashPay. Rien
+/// Kory Plus : ouvrir le paiement des frais d'ouverture. Rien
 /// n'est accordé ici — c'est la confirmation reçue par le serveur qui fait
 /// entrer dans la tontine, et la page se met à jour d'elle-même
 /// (kory:updated). [forOthers] : l'administrateur règle aussi ceux qui
@@ -80,13 +81,15 @@ Future<void> _payPlusFee(
 }) async {
   final l = L.of(context);
   try {
-    final url = await ref
+    final payment = await ref
         .read(koryRepositoryProvider)
         .payPlusFee(pot.id, forOthers: forOthers);
     if (!context.mounted) return;
-    await openPaymentGateway(
+    // Compte ou pays de test : déjà confirmé, sans passerelle, et le
+    // message dit que c'était un paiement de test.
+    await openPaymentResponse(
       context,
-      url,
+      payment,
       pendingMessage: l.koryXFeePaymentPending,
     );
     refreshKory(ref, potId: pot.id);
@@ -162,6 +165,31 @@ class _PlusFeeCard extends StatelessWidget {
             Text(
               l.koryXPlusFeePaidOf('$paid', '${invited.length}'),
               style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+            ),
+          ],
+          // Compte ou pays de test : dit AVANT le paiement qu'aucun débit
+          // n'aura lieu, pour que le testeur ne s'inquiète pas.
+          if (fee.testMode) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Icon(
+                  Icons.science_outlined,
+                  size: 16,
+                  color: AppColors.accentPrimary,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l.koryTestPaymentNotice,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.accentPrimary,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ],
@@ -1239,6 +1267,9 @@ class _TontineView extends ConsumerWidget {
                 ],
               ),
             ],
+            // Chacun bénéficie d'un tour : en France, il peut y recevoir
+            // aussi via Wero.
+            if (pot.isOpen) const KoryWeroSetupRow(),
             KoryJournalPreview(pot: pot),
           ],
         ),

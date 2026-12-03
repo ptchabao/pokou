@@ -497,7 +497,7 @@ def test_suspendre_une_collecte_le_temps_d_une_verification(client):
         seen = client.get(f"/api/v1/kory/pots/{pot_id}", headers=member_headers)
         assert seen.status_code == 200
         assert seen.json()["frozen"] is True and seen.json()["frozen_reason"] == "Vérification d'identité"
-        blocked = client.post(f"/api/v1/kory/pots/{pot_id}/entries", json={"amount": 1000}, headers=member_headers)
+        blocked = client.post(f"/api/v1/kory/pots/{pot_id}/entries", json={"wallet_reference": "MP2412.0001", "amount": 1000}, headers=member_headers)
         assert blocked.status_code == 423
 
     assert client.get(f"{API}/kory/pots/search?status=FROZEN", headers=admin).json()["total"] == 1
@@ -505,5 +505,5 @@ def test_suspendre_une_collecte_le_temps_d_une_verification(client):
     assert lifted.status_code == 200 and lifted.json()["status"] == "OPEN"
     assert {a.action for a in _audits("kory_freeze") + _audits("kory_unfreeze")} == {"kory_freeze", "kory_unfreeze"}
     with patch("app.api.v1.kory.kory.module_open", return_value=True):
-        ok = client.post(f"/api/v1/kory/pots/{pot_id}/entries", json={"amount": 1000}, headers=member_headers)
+        ok = client.post(f"/api/v1/kory/pots/{pot_id}/entries", json={"wallet_reference": "MP2412.0001", "amount": 1000}, headers=member_headers)
         assert ok.status_code == 201, ok.text

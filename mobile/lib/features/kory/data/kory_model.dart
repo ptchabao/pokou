@@ -21,6 +21,7 @@ class KoryPot {
     this.organizerName,
     this.collectorName,
     this.collectorPhone,
+    this.collectorWeroId,
     this.goalAmount,
     this.amountPerMember,
     this.period,
@@ -162,6 +163,10 @@ class KoryPot {
   final String? organizerName;
   final String? collectorName;
   final String? collectorPhone;
+
+  /// Wero (diaspora en France) : l'identifiant — numéro ou e-mail — où le
+  /// collecteur reçoit aussi. Une instruction de virement, rien ne transite.
+  final String? collectorWeroId;
   final int? goalAmount;
   final int? amountPerMember;
   final String? period; // WEEKLY | MONTHLY
@@ -205,6 +210,7 @@ class KoryPot {
     organizerName: json['organizer_name'] as String?,
     collectorName: json['collector_name'] as String?,
     collectorPhone: json['collector_phone'] as String?,
+    collectorWeroId: json['collector_wero_id'] as String?,
     goalAmount: json['goal_amount'] as int?,
     amountPerMember: json['amount_per_member'] as int?,
     period: json['period'] as String?,
@@ -507,6 +513,7 @@ class KoryPlusFee {
     this.paidCount = 0,
     this.memberCount = 0,
     this.iPaid = false,
+    this.testMode = false,
   });
 
   final int amountHt;
@@ -514,6 +521,9 @@ class KoryPlusFee {
   final int paidCount;
   final int memberCount;
   final bool iPaid;
+
+  /// Compte ou pays de test : le paiement sera simulé, sans débit.
+  final bool testMode;
 
   bool get isDue => amountHt > 0;
 
@@ -525,6 +535,7 @@ class KoryPlusFee {
       paidCount: json['paid_count'] as int? ?? 0,
       memberCount: json['member_count'] as int? ?? 0,
       iPaid: json['i_paid'] as bool? ?? false,
+      testMode: json['test_mode'] as bool? ?? false,
     );
   }
 }
@@ -928,4 +939,18 @@ class KorySummary {
     monthConfirmedTotal: json['month_confirmed_total'] as int? ?? 0,
     toReviewCount: json['to_review_count'] as int? ?? 0,
   );
+}
+
+/// Mon moyen de réception (Kory) : Wero, proposé aux comptes en France.
+class KoryReceiveMethod {
+  const KoryReceiveMethod({required this.weroAvailable, this.weroId});
+
+  final bool weroAvailable;
+  final String? weroId;
+
+  factory KoryReceiveMethod.fromJson(Map<String, dynamic> json) =>
+      KoryReceiveMethod(
+        weroAvailable: json['wero_available'] as bool? ?? false,
+        weroId: json['wero_id'] as String?,
+      );
 }

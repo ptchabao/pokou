@@ -18,6 +18,7 @@ import 'kory_review_screen.dart';
 import 'kory_screen.dart';
 import 'kory_tontine_screens.dart';
 import 'kory_ui.dart';
+import 'kory_wero.dart';
 import 'kory_wallet.dart';
 
 /// Une collecte, quelle que soit sa nature : l'écran se choisit selon ce que
@@ -252,6 +253,8 @@ class _CagnotteView extends ConsumerWidget {
                   style: TextStyle(color: AppColors.textPrimary),
                 ),
               ),
+            // Le collecteur en France peut recevoir aussi via Wero.
+            if (pot.isCollector && pot.isOpen) const KoryWeroSetupRow(),
             if (pot.isCollector && pending > 0) ...[
               const SizedBox(height: 10),
               KoryActionRow(

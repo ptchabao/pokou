@@ -10,6 +10,9 @@ export type AdminUser = {
   created_at: string | null
   last_seen_at: string | null
   console_access?: boolean
+  /** Compte de test : ses paiements sont simulés, quel que soit son pays. */
+  is_test_account?: boolean
+  is_store_review_account?: boolean
 }
 export type Paged<T> = { items: T[]; total: number; page?: number; size?: number }
 

@@ -10,6 +10,7 @@ rattaché et ceux qui l'ont rejointe par son code. Les autres reçoivent 404,
 pour ne pas révéler qu'elle existe.
 """
 import hashlib
+import re
 import secrets
 from datetime import datetime, timedelta
 from typing import List, Optional
@@ -25,7 +26,7 @@ from app.core.security import get_current_user
 from sqlalchemy.orm.attributes import flag_modified
 
 from app.models import Group, GroupMember, KoryArchive, KoryEntry, KoryInvite, KoryMember, KoryPot, KoryRound, User
-from app.models.kory import KorySwap
+from app.models.kory import KoryReceiveMethod, KorySwap
 from app.services.kory import activity as kory_activity
 from app.services.kory import cotisation as cotisation_service
 from app.services.events.outbox import record_event
@@ -107,6 +108,26 @@ class EntryCreate(BaseModel):
     note: Optional[str] = Field(None, max_length=280)
     #: KOR-3 : la capture du SMS de l'opérateur, jointe dès la déclaration.
     proof_media_id: Optional[int] = None
+
+
+#: Référence de la transaction mobile money (ou Wero) : format libre, car
+#: chaque opérateur a le sien (« CI230915.1234.A12345 », « 8H2K3L9P »…),
+#: mais assez longue pour être vérifiable et assez courte pour rester une
+#: référence, pas un message.
+REFERENCE_MIN, REFERENCE_MAX = 4, 40
+
+
+def _clean_reference(value: Optional[str]) -> str:
+    """La référence d'un envoi, contrôlée ICI et pas seulement par l'app :
+    c'est elle que le collecteur cherche dans ses SMS avant de confirmer.
+    Une déclaration sans référence ne se vérifie pas — elle se croit."""
+    reference = " ".join((value or "").split())
+    if not REFERENCE_MIN <= len(reference) <= REFERENCE_MAX or not reference.isprintable():
+        raise HTTPException(
+            status_code=422,
+            detail=f"Indique la référence de la transaction ({REFERENCE_MIN} à {REFERENCE_MAX} caractères)",
+        )
+    return reference
 
 
 class SwapCreate(BaseModel):
@@ -574,6 +595,10 @@ def _pot_json(db: Session, pot: KoryPot, viewer_id: int, *, with_entries: bool =
     # des seuls participants, ce que `_get_visible_pot` a déjà vérifié.
     collector = db.query(User).filter(User.id == pot.collector_id).first()
     data["collector_phone"] = collector.phone if collector else None
+    # Wero (diaspora en France) : l'identifiant du collecteur — ou du
+    # bénéficiaire du tour — s'il en a indiqué un. Même visibilité que le
+    # numéro : les seuls participants.
+    data["collector_wero_id"] = _wero_id_of(db, collector)
     if pot.kind == "TONTINE":
         data["rounds"] = _rounds_json(db, pot)
         current = next((r for r in data["rounds"] if r["status"] == "CURRENT"), None)
@@ -591,6 +616,9 @@ def _pot_json(db: Session, pot: KoryPot, viewer_id: int, *, with_entries: bool =
             "paid_count": sum(1 for m in data["members"] if m.get("fee_paid")),
             "member_count": sum(1 for m in data["members"] if not m.get("declined")),
             "i_paid": bool(mine and mine.fee_paid_at),
+            # Compte ou pays de test : le paiement sera simulé (aucun
+            # débit), et l'app le dit AVANT qu'on appuie sur « Payer ».
+            "test_mode": _fee_is_test(db, viewer_id),
         }
         data["swaps"] = _swaps_json(db, pot, viewer_id)
     if pot.kind == "COTISATION" and pot.due_at is not None and pot.period:
@@ -1004,6 +1032,85 @@ def set_archive(
     return _pot_json(db, pot, me)
 
 
+# ── Moyen de réception : Wero, pour la diaspora en France ───────────────
+#
+# Kory ne fait transiter aucun argent (BM-01) : le collecteur dit OÙ il
+# reçoit, chacun envoie de son côté. Au mobile money du numéro s'ajoute
+# Wero, le virement instantané de personne à personne des banques
+# européennes. Pas d'API Wero : c'est une instruction, comme le wallet.
+
+#: Les pays où Wero sert aux particuliers ; Kory ne l'offre qu'aux comptes
+#: dont le numéro en relève (la France d'abord, pour la diaspora).
+WERO_COUNTRIES = frozenset({"FR", "BE", "DE"})
+_EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
+
+
+def _wero_available(user: Optional[User]) -> bool:
+    return user is not None and country_of_phone(user.phone) in WERO_COUNTRIES
+
+
+def _wero_id_of(db: Session, user: Optional[User]) -> Optional[str]:
+    if not _wero_available(user):
+        return None
+    row = db.get(KoryReceiveMethod, user.id)
+    return row.wero_id if row is not None else None
+
+
+def _clean_wero_id(value: str) -> str:
+    """Wero s'adresse à un numéro de mobile ou à une adresse e-mail."""
+    from app.services.auth.otp_service import OTPInvalidError, normalize_phone
+
+    raw = value.strip()
+    if "@" in raw:
+        if len(raw) > 254 or not _EMAIL_RE.match(raw):
+            raise HTTPException(status_code=422, detail="Adresse e-mail Wero invalide")
+        return raw.lower()
+    try:
+        return normalize_phone(raw)
+    except OTPInvalidError:
+        raise HTTPException(
+            status_code=422, detail="Indique le numéro (+33…) ou l'e-mail de ton compte Wero"
+        ) from None
+
+
+class ReceiveMethodBody(BaseModel):
+    #: Vide ou absent : retirer Wero, ne recevoir qu'en mobile money.
+    wero_id: Optional[str] = Field(None, max_length=254)
+
+
+def _receive_json(db: Session, user: User) -> dict:
+    return {
+        "wero_available": _wero_available(user),
+        "wero_id": _wero_id_of(db, user),
+    }
+
+
+@router.get("/me/receive")
+def my_receive_method(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    user = _require_kory_open(db, _me(current_user))
+    return _receive_json(db, user)
+
+
+@router.put("/me/receive")
+def set_receive_method(
+    body: ReceiveMethodBody,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    user = _require_kory_open(db, _me(current_user))
+    if not _wero_available(user):
+        raise HTTPException(status_code=403, detail="Wero n'est proposé qu'aux comptes en France")
+    row = db.get(KoryReceiveMethod, user.id)
+    wero_id = _clean_wero_id(body.wero_id) if (body.wero_id or "").strip() else None
+    if row is None:
+        row = KoryReceiveMethod(user_id=user.id)
+        db.add(row)
+    row.wero_id = wero_id
+    row.updated_at = datetime.utcnow()
+    db.commit()
+    return _receive_json(db, user)
+
+
 @router.get("/summary")
 def summary(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Le total de MES contributions confirmées du mois (écran APP-3).
@@ -1087,7 +1194,7 @@ def declare_entry(
         pot_id=pot.id,
         contributor_id=me,
         amount=body.amount,
-        wallet_reference=(body.wallet_reference or "").strip() or None,
+        wallet_reference=" ".join((body.wallet_reference or "").split()) or None,
         period_label=period_label,
         note=(body.note or "").strip() or None,
         proof_media_id=proof_id,
@@ -1099,6 +1206,10 @@ def declare_entry(
     if me == pot.collector_id or (round_number is not None and me == _entry_reviewer(db, pot, entry)):
         entry.status = "CONFIRMED"
         entry.reviewed_at = datetime.utcnow()
+    else:
+        # Quelqu'un d'autre va confirmer : il lui faut la référence de
+        # l'envoi pour le retrouver dans ses SMS. Obligatoire.
+        entry.wallet_reference = _clean_reference(body.wallet_reference)
     db.add(entry)
     db.flush()
     _emit(
@@ -1345,7 +1456,10 @@ def resubmit_entry(
     if pot.status != "OPEN":
         raise HTTPException(status_code=409, detail="Cette cagnotte est clôturée")
     if body.wallet_reference is not None:
-        entry.wallet_reference = body.wallet_reference.strip() or None
+        # Corriger, oui ; effacer, non : la référence reste obligatoire.
+        # (Une déclaration d'avant la règle peut rester sans référence et se
+        # justifier par la capture du SMS.)
+        entry.wallet_reference = _clean_reference(body.wallet_reference)
     if body.note is not None:
         entry.note = body.note.strip() or None
     if body.proof_media_id is not None:
@@ -1530,6 +1644,13 @@ def _plus_fee(db: Session, pot: KoryPot) -> dict:
     return {"amount_ht": amount_ht, "amount_ttc": int(round(amount_ht * (1 + vat))), "currency": "XOF"}
 
 
+def _fee_is_test(db: Session, user_id: Optional[int]) -> bool:
+    from app.services.marketplace.marketplace_monetization_service import is_test_payment
+
+    user = db.get(User, user_id) if user_id else None
+    return bool(user is not None and is_test_payment(db, user, "KORY_PLUS_FEE"))
+
+
 def _maybe_start(db: Session, pot: KoryPot) -> None:
     nobody_declined = db.query(KoryMember.id).filter(
         KoryMember.pot_id == pot.id, KoryMember.declined_at.isnot(None)
@@ -1551,9 +1672,15 @@ def pay_plus_fee(
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """KOR-8 / 25 : régler ses frais Kory Plus par CashPay (Mobile Money ou
-    carte). Le paiement confirmé vaut acceptation de l'invitation ; le
-    dernier démarre la tontine.
+    """KOR-8 / 25 : régler ses frais Kory Plus (mobile money ou carte). Le
+    paiement confirmé vaut acceptation de l'invitation ; le dernier démarre
+    la tontine.
+
+    Le fournisseur n'est PAS choisi ici : Kory passe par `open_payment` →
+    `marketplace_monetization_service.create_payment`, le point unique de
+    création d'un paiement (PayDunya pour le mobile money, Stripe pour la
+    carte de la diaspora, à venir). Changer de fournisseur se fait là, une
+    seule fois, pas dans Kory. Compte ou pays de test : paiement simulé.
 
     Avec `for_others`, l'administrateur paie en une fois pour tous ceux qui
     n'ont pas encore réglé (lui compris s'il ne l'a pas fait). Leurs frais

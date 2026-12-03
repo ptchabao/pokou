@@ -9661,7 +9661,7 @@ class LAr extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht دون ضريبة ($ttc مع الضريبة) لكل عضو، مرة واحدة، عبر CashPay.';
+    return '$ht دون ضريبة ($ttc مع الضريبة) لكل عضو، مرة واحدة، عبر المحفظة الإلكترونية أو البطاقة.';
   }
 
   @override
@@ -10443,7 +10443,7 @@ class LAr extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount HT, une fois, par CashPay';
+    return '$amount دون ضريبة، مرة واحدة، عبر المحفظة الإلكترونية أو البطاقة';
   }
 
   @override
@@ -10459,7 +10459,7 @@ class LAr extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Payer $amount TTC par CashPay';
+    return 'ادفع $amount شاملة الضريبة';
   }
 
   @override
@@ -16105,4 +16105,52 @@ class LAr extends L {
 
   @override
   String get searchScopeChannels => 'القنوات';
+
+  @override
+  String get koryTestPaymentNotice => 'دفع تجريبي: دون أي خصم، والمفعول فوري.';
+
+  @override
+  String get koryXTransactionRefRequired => 'مرجع المعاملة (إلزامي)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'أدخل مرجع المعاملة (من $min إلى $max حرفًا): يتحقق منه المُحصِّل قبل التأكيد.';
+  }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'أرسل مساهمتك عبر Wero إلى $id';
+  }
+
+  @override
+  String get koryWeroHint => 'من تطبيق مصرفك. لا يمرّ المال عبر Kory.';
+
+  @override
+  String get koryWeroCopy => 'نسخ معرّف Wero';
+
+  @override
+  String get koryWeroSetupTitle => 'الاستلام أيضًا عبر Wero';
+
+  @override
+  String get koryWeroSetupNone => 'غير محدد: المحفظة الإلكترونية فقط';
+
+  @override
+  String get koryWeroIdLabel => 'رقم الجوال أو البريد الإلكتروني في Wero';
+
+  @override
+  String get koryWeroIdHelp =>
+      'المرتبط بحسابك في Wero (‎+33… أو البريد الإلكتروني). سيراه المشاركون لإرسال مساهماتهم إليك.';
+
+  @override
+  String get koryWeroRemove => 'إزالة';
+
+  @override
+  String get koryWeroSave => 'حفظ';
+
+  @override
+  String get koryWeroSaved => 'تم حفظ وسيلة الاستلام';
+
+  @override
+  String get koryWeroInvalid =>
+      'معرّف Wero غير صالح: رقم (‎+33…) أو عنوان بريد إلكتروني.';
 }

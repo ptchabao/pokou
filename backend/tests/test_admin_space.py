@@ -224,3 +224,21 @@ def test_ajouter_un_membre_par_e_mail(client, monkeypatch):
     reset = client.post(f"/api/v1/admin/team/{added.json()['id']}/reset-password", headers=h).json()["temporary_password"]
     assert reset != temp
     assert client.post("/api/v1/admin/auth/login", json={"email": "ama@pokou.test", "password": temp}).status_code == 401
+
+
+def test_compte_de_test_active_depuis_la_console_et_journalise(client):
+    viewer, _ = _signup(client, "+22890500091", UserRole.VIEWER)
+    support, _ = _signup(client, "+22890500092", UserRole.SUPPORT)
+    _, target = _signup(client, "+22890500093")
+    url = f"/api/v1/admin/users/{target}/test-account"
+    assert client.post(url, json={"enabled": True, "reason": "testeur"}, headers=viewer).status_code == 403
+    assert client.post(url, json={"enabled": True}, headers=support).status_code == 422  # raison exigée
+    done = client.post(url, json={"enabled": True, "reason": "testeur Lomé"}, headers=support)
+    assert done.status_code == 200 and done.json()["is_test_account"] is True
+    assert client.get(f"/api/v1/admin/users/{target}", headers=support).json()["is_test_account"] is True
+    client.post(url, json={"enabled": False, "reason": "fin des tests"}, headers=support)
+    with TestingSessionLocal() as db:
+        logs = db.query(AuditLog).filter(AuditLog.entity_id == target, AuditLog.entity_type == "user").order_by(AuditLog.id).all()
+        assert [a.action for a in logs][-2:] == ["test_account_on", "test_account_off"]
+        assert logs[-1].changes == {"reason": "fin des tests"}
+        assert db.get(User, target).is_test_account is False

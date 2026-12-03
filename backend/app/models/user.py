@@ -64,6 +64,11 @@ class User(Base):
     )
     is_active = Column(Boolean, default=True)
     is_store_review_account = Column(Boolean, default=False, server_default="false", nullable=False)
+    #: Compte de test, ouvert depuis la console : TOUS ses paiements
+    #: numériques sont simulés (aucun débit), quel que soit son pays — pour
+    #: qu'un testeur au Togo mène un parcours payant jusqu'au bout sans
+    #: payer. Le compte de démonstration des stores l'est d'office.
+    is_test_account = Column(Boolean, default=False, server_default="false", nullable=False)
     role = Column(SQLEnum(UserRole, name="userrole"), default=UserRole.USER, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     # back_populates des deux côtés : sans lui, SQLAlchemy avertit que cette

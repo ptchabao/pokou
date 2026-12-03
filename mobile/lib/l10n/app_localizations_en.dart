@@ -9692,7 +9692,7 @@ class LEn extends L {
 
   @override
   String koryXPlusFeeBody(String ht, String ttc) {
-    return '$ht excl. VAT ($ttc incl. VAT) per member, once, by CashPay.';
+    return '$ht excl. VAT ($ttc incl. VAT) per member, once, by mobile money or card.';
   }
 
   @override
@@ -10471,7 +10471,7 @@ class LEn extends L {
 
   @override
   String koryMqFeeHtOnce(String amount) {
-    return '$amount excl. VAT, once, by CashPay';
+    return '$amount excl. VAT, once, by mobile money or card';
   }
 
   @override
@@ -10487,7 +10487,7 @@ class LEn extends L {
 
   @override
   String koryMqPayTtcByCashPay(String amount) {
-    return 'Pay $amount incl. VAT by CashPay';
+    return 'Pay $amount incl. VAT';
   }
 
   @override
@@ -16120,4 +16120,54 @@ class LEn extends L {
 
   @override
   String get searchScopeChannels => 'Channels';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Test payment: no charge, takes effect immediately.';
+
+  @override
+  String get koryXTransactionRefRequired => 'Transaction reference (required)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Enter the transaction reference ($min to $max characters): the collector checks it before confirming.';
+  }
+
+  @override
+  String koryWeroSendVia(String id) {
+    return 'Send your contribution via Wero to $id';
+  }
+
+  @override
+  String get koryWeroHint =>
+      'From your banking app. Kory never handles the money.';
+
+  @override
+  String get koryWeroCopy => 'Copy Wero ID';
+
+  @override
+  String get koryWeroSetupTitle => 'Also receive via Wero';
+
+  @override
+  String get koryWeroSetupNone => 'Not set: mobile money only';
+
+  @override
+  String get koryWeroIdLabel => 'Wero mobile number or email';
+
+  @override
+  String get koryWeroIdHelp =>
+      'The one on your Wero account (+33… or email). Participants will see it to send you their contribution.';
+
+  @override
+  String get koryWeroRemove => 'Remove';
+
+  @override
+  String get koryWeroSave => 'Save';
+
+  @override
+  String get koryWeroSaved => 'Receiving method saved';
+
+  @override
+  String get koryWeroInvalid =>
+      'Invalid Wero ID: a number (+33…) or an email address.';
 }
