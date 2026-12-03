@@ -497,6 +497,11 @@ class MessagingRepository {
         clearCiphertext: true,
       );
     }
+    // Un évènement n'a pas de route en clair : il porte la clé de ses
+    // réponses, qui n'a de sens que chiffrée. Rien ne part.
+    if (messageType == 'EVENT') {
+      throw const EventNeedsEncryptionException();
+    }
     final response = messageType == 'LOCATION'
         ? await _api.post(
             '/polls/location',
@@ -820,4 +825,10 @@ class PhoneLookupResult {
         userId: json['user_id'] as int?,
         displayName: json['display_name'] as String?,
       );
+}
+
+/// Le correspondant n'a pas de trousseau : un évènement ne part pas en
+/// clair (voir [MessagingRepository.sendRich]).
+class EventNeedsEncryptionException implements Exception {
+  const EventNeedsEncryptionException();
 }

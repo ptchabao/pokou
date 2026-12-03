@@ -6,7 +6,16 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
 /// Ce qu'on peut joindre (Discussions · 2).
-enum AttachChoice { gallery, camera, document, location, contact, poll, kory }
+enum AttachChoice {
+  gallery,
+  camera,
+  document,
+  location,
+  contact,
+  poll,
+  event,
+  kory,
+}
 
 /// Discussions · 2 — « Joindre à {nom} » : quatre pastilles en ligne et la
 /// note sur la compression.
@@ -26,6 +35,8 @@ enum AttachChoice { gallery, camera, document, location, contact, poll, kory }
 ///   gens qu'il ne connaît pas (le serveur le refuse aussi).
 ///
 /// La position, elle, est proposée partout : discussion à deux et groupe.
+/// L'évènement aussi : il voyage chiffré comme une position (voir
+/// messaging/data/event_content.dart).
 ///
 /// La galerie propose photos ET vidéos : la maquette n'a qu'une pastille
 /// « Galerie », et la distinction se fait sur le fichier choisi.
@@ -82,6 +93,12 @@ Future<AttachChoice?> showAttachSheet(
             l.attachPoll,
             const Color(0xFFB8860B),
           ),
+        (
+          AttachChoice.event,
+          Icons.event_outlined,
+          l.attachEvent,
+          const Color(0xFFC0504D),
+        ),
         if (offerKory)
           (
             AttachChoice.kory,

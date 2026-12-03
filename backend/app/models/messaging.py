@@ -46,6 +46,11 @@ class MessageType(str, enum.Enum):
     # produit — la bulle doit rester lisible même si le vendeur retire
     # ensuite l'article de son catalogue.
     PRODUCT = "PRODUCT"
+    # Évènement (titre, date, lieu, description) : comme la position et la
+    # fiche contact, TOUT est dans le chiffré — le serveur n'en voit que le
+    # type. Les réponses « Je viens / Peut-être / Non » sont des lignes
+    # chiffrées à part (voir EventRsvp), pas des messages du fil.
+    EVENT = "EVENT"
 
     def __str__(self):
         return self.value
@@ -303,3 +308,32 @@ class DirectConversationClear(Base):
     cleared_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     __table_args__ = (UniqueConstraint("user_id", "other_user_id", name="uq_direct_conversation_clear"),)
+
+
+class EventRsvp(Base):
+    """La réponse d'une personne à un évènement (« Je viens / Peut-être /
+    Non »), CHIFFRÉE — en discussion à deux comme en groupe.
+
+    Même raisonnement que les votes d'un sondage de groupe (GroupPollVote) :
+    l'évènement voyage chiffré dans un message EVENT avec une clé qui lui est
+    propre, et chaque réponse est chiffrée avec cette clé. Le serveur sait
+    QUI a répondu (une réponse par personne, prévenir l'autre côté) mais pas
+    QUOI : le décompte se fait sur les téléphones.
+
+    Une seule table pour les deux portées (`scope` = "direct" ou "group") :
+    les identifiants de message sont des UUID tirés du même espace, et la
+    règle — une ligne par (message, personne), remplacée et jamais empilée —
+    est la même. Pas de clé étrangère vers le message pour cette raison ;
+    la suppression de compte retire les réponses par `user_id`."""
+    __tablename__ = "event_rsvps"
+
+    id = Column(Integer, primary_key=True, index=True)
+    scope = Column(String(8), nullable=False)
+    message_id = Column(String(36), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    encryption = Column(String(24), nullable=False)
+    ciphertext = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    __table_args__ = (UniqueConstraint("message_id", "user_id", name="uq_event_rsvp"),)

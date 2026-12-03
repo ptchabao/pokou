@@ -197,6 +197,61 @@ class ChannelPostView(Base):
     __table_args__ = (UniqueConstraint("post_id", "viewer_id", name="uq_channel_post_view"),)
 
 
+class ChannelUnfollow(Base):
+    """Un désabonnement, daté.
+
+    L'abonnement se lit dans `channel_members.joined_at`, mais se désabonner
+    SUPPRIME la ligne : sans trace des départs, le tableau de bord ne
+    pourrait annoncer que des arrivées, et une chaîne qui perd plus
+    d'abonnés qu'elle n'en gagne afficherait une « évolution » positive.
+    Une ligne par départ (on peut partir, revenir et repartir)."""
+    __tablename__ = "channel_unfollows"
+
+    id = Column(Integer, primary_key=True, index=True)
+    channel_id = Column(Integer, ForeignKey("channels.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    left_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
+
+
+class ChannelAdminInvitation(Base):
+    """Le créateur invite un de ses contacts à administrer sa chaîne.
+
+    Une invitation et non une nomination directe : la route de rôle ne
+    promeut qu'un ABONNÉ, et abonner quelqu'un d'office pour le nommer
+    l'inscrirait à une chaîne qu'il n'a pas choisie. Accepter abonne ET
+    nomme admin d'un seul geste ; refuser efface l'invitation."""
+    __tablename__ = "channel_admin_invitations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    channel_id = Column(Integer, ForeignKey("channels.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    invited_by = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    channel = relationship("Channel")
+
+    __table_args__ = (UniqueConstraint("channel_id", "user_id", name="uq_channel_admin_invitation"),)
+
+
+class ChannelPostTranslation(Base):
+    """Traduction d'une publication, mise en cache par (publication, langue).
+
+    Une publication est lue par des centaines d'abonnés qui parlent souvent
+    la même langue : la traduire à chaque appui coûterait un appel au modèle
+    par lecteur pour un résultat identique. La modification d'une
+    publication efface ses traductions (voir channels.py::edit_post)."""
+    __tablename__ = "channel_post_translations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    post_id = Column(String(36), ForeignKey("channel_posts.id", ondelete="CASCADE"), nullable=False, index=True)
+    language = Column(String(8), nullable=False)
+    text = Column(Text, nullable=False)
+    provider = Column(String(16), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    __table_args__ = (UniqueConstraint("post_id", "language", name="uq_channel_post_translation"),)
+
+
 class ChannelCertificationApplication(Base):
     """Demande de certification d'une chaîne, examinée par l'équipe Pokou.
 

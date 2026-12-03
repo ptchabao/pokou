@@ -48,7 +48,9 @@ REPLY_PREVIEW_LENGTH = 120
 VIEW_ONCE_TYPES = (MessageType.IMAGE, MessageType.VIDEO)
 
 #: Types sans pièce jointe dont tout le contenu est dans le chiffré.
-SEALED_RICH_TYPES = (MessageType.LOCATION, MessageType.CONTACT)
+#: L'évènement (EVENT) en fait partie : titre, date, lieu et description
+#: n'ont pas plus à être lus par le serveur qu'une position.
+SEALED_RICH_TYPES = (MessageType.LOCATION, MessageType.CONTACT, MessageType.EVENT)
 
 
 class MessageCreate(BaseModel):
@@ -686,7 +688,7 @@ async def send_message(
         if not encrypted:
             raise HTTPException(
                 status_code=400,
-                detail="Une position ou une fiche contact doit être chiffrée",
+                detail="Une position, une fiche contact ou un évènement doit être chiffré",
             )
         if payload.media_asset_id or payload.view_once:
             raise HTTPException(status_code=400, detail="Ce type de message ne porte pas de pièce jointe")

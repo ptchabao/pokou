@@ -1532,9 +1532,10 @@ async def send_group_message(
             status_code=400,
             detail="Le partage de contact n'est possible que dans une discussion à deux",
         )
-    if message_type in (MessageType.TEXT, MessageType.POLL, MessageType.LOCATION):
+    if message_type in (MessageType.TEXT, MessageType.POLL, MessageType.LOCATION, MessageType.EVENT):
         # Une position de groupe, comme un sondage, est tout entière dans le
-        # chiffré : coordonnées et nom du lieu.
+        # chiffré : coordonnées et nom du lieu. Un évènement aussi : titre,
+        # date, lieu et la clé de ses réponses (voir events.py).
         pass
     else:
         if not payload.media_asset_id:

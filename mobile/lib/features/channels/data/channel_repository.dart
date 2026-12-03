@@ -1,6 +1,7 @@
 import '../../../core/api/api_client.dart';
 import '../../../core/sync/queued_mutation.dart';
 import 'channel_model.dart';
+import 'channel_tools_model.dart';
 
 class ChannelRepository {
   ChannelRepository({required ApiClient apiClient, MutationQueue? mutations})
@@ -258,5 +259,101 @@ class ChannelRepository {
       },
     );
     return PokouChannel.fromJson(response as Map<String, dynamic>);
+  }
+
+  // ─── Outils du créateur et des admins ───────────────────────────────────
+
+  /// Tableau de bord (créateur et admins seulement — 403 sinon).
+  Future<ChannelStats> stats(int channelId) async {
+    final response = await _api.get('/channels/$channelId/stats');
+    return ChannelStats.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// Les abonnés, admins d'abord. Jamais de numéro (voir api).
+  Future<List<ChannelFollower>> followers(
+    int channelId, {
+    String? query,
+  }) async {
+    final q = query == null || query.trim().isEmpty
+        ? ''
+        : '?q=${Uri.encodeQueryComponent(query.trim())}';
+    final response = await _api.get('/channels/$channelId/followers$q');
+    return (response['items'] as List)
+        .cast<Map<String, dynamic>>()
+        .map(ChannelFollower.fromJson)
+        .toList();
+  }
+
+  /// Nommer admin ou retirer des admins (créateur seulement).
+  Future<PokouChannel> setAdmin({
+    required int channelId,
+    required int userId,
+    required bool admin,
+  }) async {
+    final response = await _api.put(
+      '/channels/$channelId/members/$userId/role',
+      body: {'role': admin ? 'ADMIN' : 'FOLLOWER'},
+    );
+    return PokouChannel.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// Inviter un contact (qui ne suit pas forcément la chaîne) comme admin.
+  Future<void> inviteAdmin({required int channelId, required int userId}) =>
+      _api.post(
+        '/channels/$channelId/admin-invitations',
+        body: {'user_id': userId},
+      );
+
+  Future<List<ChannelAdminInvitation>> adminInvitations() async {
+    final response = await _api.get('/channels/admin-invitations');
+    return (response['items'] as List)
+        .cast<Map<String, dynamic>>()
+        .map(ChannelAdminInvitation.fromJson)
+        .toList();
+  }
+
+  Future<PokouChannel> acceptAdminInvitation(int invitationId) async {
+    final response = await _api.post(
+      '/channels/admin-invitations/$invitationId/accept',
+      body: const {},
+    );
+    return PokouChannel.fromJson(response as Map<String, dynamic>);
+  }
+
+  Future<void> declineAdminInvitation(int invitationId) =>
+      _api.delete('/channels/admin-invitations/$invitationId');
+
+  /// Céder la chaîne à un admin. Le serveur exige la confirmation, que
+  /// l'écran a demandée avant d'appeler.
+  Future<PokouChannel> transferOwnership({
+    required int channelId,
+    required int userId,
+  }) async {
+    final response = await _api.post(
+      '/channels/$channelId/transfer',
+      body: {'user_id': userId, 'confirm': true},
+    );
+    return PokouChannel.fromJson(response as Map<String, dynamic>);
+  }
+
+  // ─── Traduction ─────────────────────────────────────────────────────────
+
+  /// Un fournisseur d'IA est-il configuré côté serveur ? Sinon, pas de
+  /// bouton « Traduire ».
+  Future<bool> translationAvailable() async {
+    final response = await _api.get('/channels/translation/capability');
+    return (response as Map<String, dynamic>)['available'] == true;
+  }
+
+  Future<String> translatePost({
+    required int channelId,
+    required String postId,
+    required String language,
+  }) async {
+    final response = await _api.post(
+      '/channels/$channelId/posts/$postId/translate',
+      body: {'language': language},
+    );
+    return (response as Map<String, dynamic>)['text'] as String;
   }
 }

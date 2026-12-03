@@ -26,6 +26,7 @@ import '../../../core/widgets/skeleton.dart';
 import 'channel_avatar.dart';
 import 'channel_controller.dart';
 import 'channel_editor_screen.dart';
+import 'channel_tools_screens.dart';
 import '../../../core/widgets/media_image.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../core/widgets/pokou_sheet.dart';
@@ -382,6 +383,43 @@ class _ChannelScreenState extends ConsumerState<ChannelScreen> {
     }
   }
 
+  Future<void> _openTool(_ChannelTool tool) async {
+    switch (tool) {
+      case _ChannelTool.stats:
+        await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => ChannelStatsScreen(channel: _channel),
+          ),
+        );
+      case _ChannelTool.followers:
+        // Au retour d'un transfert de propriété, la chaîne n'est plus la
+        // mienne : l'écran l'apprend par la réponse du serveur.
+        final updated = await Navigator.of(context).push<PokouChannel>(
+          MaterialPageRoute(
+            builder: (_) => ChannelFollowersScreen(channel: _channel),
+          ),
+        );
+        if (updated != null && mounted) setState(() => _channel = updated);
+    }
+  }
+
+  /// « Traduire » : seulement si un fournisseur est branché côté serveur,
+  /// et vers la langue de l'appli.
+  Future<String> Function()? _translatorFor(ChannelPost post) {
+    final available =
+        ref.watch(channelTranslationAvailableProvider).value ?? false;
+    final text = post.textContent?.trim() ?? '';
+    if (!available || text.isEmpty) return null;
+    final language = L.of(context).localeName.split('_').first;
+    return () => ref
+        .read(channelRepositoryProvider)
+        .translatePost(
+          channelId: _channel.id,
+          postId: post.id,
+          language: language,
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final posts = _posts;
@@ -425,6 +463,23 @@ class _ChannelScreenState extends ConsumerState<ChannelScreen> {
             icon: const Icon(Icons.share_outlined),
             tooltip: L.of(context).actionShare,
           ),
+          // Outils réservés au créateur et aux admins (le serveur refuse
+          // les autres de toute façon) : statistiques, abonnés et admins.
+          if (_channel.isAdmin)
+            PopupMenuButton<_ChannelTool>(
+              tooltip: L.of(context).channelToolsMenu,
+              onSelected: _openTool,
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: _ChannelTool.stats,
+                  child: Text(L.of(context).channelStatsTitle),
+                ),
+                PopupMenuItem(
+                  value: _ChannelTool.followers,
+                  child: Text(L.of(context).channelFollowersTitle),
+                ),
+              ],
+            ),
         ],
       ),
       floatingActionButton: _channel.isAdmin
@@ -487,6 +542,7 @@ class _ChannelScreenState extends ConsumerState<ChannelScreen> {
                   onPollVoted: (updated) => _applyVote(posts[index], updated),
                   onEdit: () => _editPost(posts[index]),
                   onDelete: () => _deletePost(posts[index]),
+                  onTranslate: _translatorFor(posts[index]),
                 ),
               ],
           ],
@@ -599,6 +655,8 @@ class _ChannelHeader extends ConsumerWidget {
   }
 }
 
+enum _ChannelTool { stats, followers }
+
 /// Réactions proposées — les mêmes que sur les messages, pour que le geste
 /// soit le même partout dans l'app.
 const _quickReactions = ['👍', '❤️', '🔥', '😂', '😮', '🙏'];
@@ -614,6 +672,7 @@ class _PostCard extends StatefulWidget {
     required this.onPollVoted,
     required this.onEdit,
     required this.onDelete,
+    this.onTranslate,
   });
 
   final ChannelPost post;
@@ -626,11 +685,56 @@ class _PostCard extends StatefulWidget {
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
+  /// `null` : pas de bouton « Traduire » (aucun fournisseur, pas de texte).
+  final Future<String> Function()? onTranslate;
+
   @override
   State<_PostCard> createState() => _PostCardState();
 }
 
 class _PostCardState extends State<_PostCard> {
+  /// La traduction reçue, gardée pour basculer sans nouvel appel.
+  String? _translation;
+  bool _showTranslation = false;
+  bool _translating = false;
+
+  @override
+  void didUpdateWidget(covariant _PostCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Publication modifiée : l'ancienne traduction ne la traduit plus.
+    if (oldWidget.post.textContent != widget.post.textContent) {
+      _translation = null;
+      _showTranslation = false;
+    }
+  }
+
+  Future<void> _toggleTranslation() async {
+    if (_translation != null) {
+      setState(() => _showTranslation = !_showTranslation);
+      return;
+    }
+    final translate = widget.onTranslate;
+    if (translate == null || _translating) return;
+    setState(() => _translating = true);
+    try {
+      final text = await translate();
+      if (mounted) {
+        setState(() {
+          _translation = text;
+          _showTranslation = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(L.of(context).channelTranslateFailed)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _translating = false);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -698,13 +802,38 @@ class _PostCardState extends State<_PostCard> {
             // chaîne est du texte lu par des humains, il n'y a pas de raison
             // qu'il se comporte autrement ici que dans une conversation.
             LinkifiedText(
-              text: post.textContent!,
+              text: _showTranslation && _translation != null
+                  ? _translation!
+                  : post.textContent!,
               style: TextStyle(
                 fontSize: 14,
                 height: 1.45,
                 color: AppColors.chatTextReceived,
               ),
             ),
+            if (widget.onTranslate != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: _translating ? null : _toggleTranslation,
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  icon: _translating
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.translate, size: 16),
+                  label: Text(
+                    _showTranslation
+                        ? L.of(context).channelShowOriginal
+                        : L.of(context).channelTranslate,
+                  ),
+                ),
+              ),
             // Aperçu du premier lien cité, comme dans une conversation. Pas
             // d'aperçu quand la publication porte déjà une image : c'est elle
             // le contenu visuel, une carte en plus ferait doublon (même règle

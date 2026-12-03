@@ -261,6 +261,8 @@ String messagePreviewLabel(L l, String messageType, String? text) {
     'LOCATION' => l.notifLocation,
     'CONTACT' => l.notifContact,
     'POLL' => l.notifPoll,
+    // Le titre déchiffré (« 📅 {titre} ») quand on l'a, sinon le type.
+    'EVENT' => trimmed.isEmpty ? l.mediaEvent : trimmed,
     _ =>
       trimmed.isEmpty
           ? l.notifNewMessage
