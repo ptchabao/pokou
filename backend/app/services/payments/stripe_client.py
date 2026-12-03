@@ -115,7 +115,9 @@ class StripeProvider:
             "client_reference_id": str(request.payment_id),
             "metadata": metadata,
             "locale": "fr",
-            "payment_method_types": ["card"],
+            # Carte seulement : le mobile money passe par PayDunya. Depuis
+            # l'API 2026-09-30, `payment_method_types` est refusé par Checkout.
+            "allowed_payment_method_types": ["card"],
         }
         if request.customer_email:
             params["customer_email"] = request.customer_email
