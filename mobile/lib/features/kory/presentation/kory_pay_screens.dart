@@ -283,7 +283,30 @@ class _KoryDeclareScreenState extends ConsumerState<KoryDeclareScreen> {
     if (mounted) setState(() => _capture = bytes);
   }
 
+  /// Même règle que le serveur (`_clean_reference`) : 4 à 40 caractères,
+  /// format libre — chaque opérateur a le sien.
+  static const _refMin = 4;
+  static const _refMax = 40;
+  bool _showRefError = false;
+
+  String get _cleanReference =>
+      _reference.text.trim().split(RegExp(r'\s+')).join(' ');
+
+  /// La référence est obligatoire quand quelqu'un d'autre confirme : c'est
+  /// elle qu'il cherche dans ses SMS avant de valider.
+  bool get _needsReference =>
+      !(widget.pot.isCollector && !widget.pot.isTontine);
+
+  bool get _referenceOk {
+    final length = _cleanReference.length;
+    return length >= _refMin && length <= _refMax;
+  }
+
   Future<void> _submit() async {
+    if (_needsReference && !_referenceOk) {
+      setState(() => _showRefError = true);
+      return;
+    }
     setState(() => _busy = true);
     try {
       int? proof;
@@ -304,7 +327,7 @@ class _KoryDeclareScreenState extends ConsumerState<KoryDeclareScreen> {
           .declare(
             widget.pot.id,
             amount: widget.amount,
-            walletReference: _reference.text.trim(),
+            walletReference: _cleanReference,
             periodLabel: widget.pot.cotisation?.myNext?.label,
             note: _note.text.trim(),
             proofMediaId: proof,
@@ -348,12 +371,21 @@ class _KoryDeclareScreenState extends ConsumerState<KoryDeclareScreen> {
             TextField(
               contextMenuBuilder: pokouContextMenuBuilder,
               controller: _reference,
-              maxLength: 64,
+              maxLength: _refMax,
               textCapitalization: TextCapitalization.characters,
+              onChanged: (_) {
+                if (_showRefError) setState(() {});
+              },
               decoration: InputDecoration(
-                labelText: l.koryXTransactionRef,
+                labelText: _needsReference
+                    ? l.koryXTransactionRefRequired
+                    : l.koryXTransactionRef,
                 helperText: l.koryXTransactionRefHelp,
                 helperMaxLines: 2,
+                errorText: _showRefError && _needsReference && !_referenceOk
+                    ? l.koryXTransactionRefError(_refMin, _refMax)
+                    : null,
+                errorMaxLines: 2,
               ),
             ),
             const SizedBox(height: 8),

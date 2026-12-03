@@ -4411,5 +4411,8 @@
   "pokoumojiRecentsEmpty": "Your recent Pokoumoji will appear here.",
   "pokoumojiSkinTone": "Skin tone {tone}",
   "pokoumojiBubbles": "Bubbles",
-  "pokoumojiVariantsHint": "Long press: other variants"
+  "pokoumojiVariantsHint": "Long press: other variants",
+  "koryTestPaymentNotice": "Test payment: no charge, takes effect immediately.",
+  "koryXTransactionRefRequired": "Transaction reference (required)",
+  "koryXTransactionRefError": "Enter the transaction reference ({min} to {max} characters): the collector checks it before confirming."
 }

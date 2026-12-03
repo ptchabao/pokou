@@ -10040,5 +10040,9 @@
     }
   },
   "pokoumojiBubbles": "Bulles",
-  "pokoumojiVariantsHint": "Appui long : autres variantes"
+  "pokoumojiVariantsHint": "Appui long : autres variantes",
+  "koryTestPaymentNotice": "Paiement de test : aucun débit, l’effet est immédiat.",
+  "koryXTransactionRefRequired": "Référence de transaction (obligatoire)",
+  "koryXTransactionRefError": "Saisis la référence de la transaction ({min} à {max} caractères) : le collecteur la vérifie avant de confirmer.",
+  "@koryXTransactionRefError": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}}
 }

@@ -200,7 +200,7 @@ def test_montants_masques_le_fil_dit_qui_pas_combien(client):
     group_id = _group([me, friend_id])
     pot = _cagnotte(client, organizer, group_id=group_id, amounts_visible=False)
     url = f"/api/v1/kory/pots/{pot['id']}"
-    entry = client.post(f"{url}/entries", json={"amount": 7000}, headers=friend).json()
+    entry = client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 7000}, headers=friend).json()
     client.post(f"{url}/entries/{entry['id']}/review", json={"decision": "CONFIRM"}, headers=organizer)
     contribution = [a for a in _activity(client, organizer, group_id) if a["event"] == "contribution"][0]
     assert "amount" not in contribution and contribution["amounts_visible"] is False

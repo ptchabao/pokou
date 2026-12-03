@@ -672,6 +672,7 @@ class _KoryContestedScreenState extends ConsumerState<KoryContestedScreen> {
           contextMenuBuilder: pokouContextMenuBuilder,
           controller: controller,
           autofocus: true,
+          maxLength: 40,
           decoration: InputDecoration(
             labelText: l.koryWalletRef,
             helperText: l.koryWalletRefHelp,
@@ -692,7 +693,15 @@ class _KoryContestedScreenState extends ConsumerState<KoryContestedScreen> {
     );
     controller.dispose();
     if (value == null || !mounted) return;
-    await _resubmit(reference: value.trim());
+    final reference = value.trim().split(RegExp(r'\s+')).join(' ');
+    // Même règle que le serveur : 4 à 40 caractères.
+    if (reference.length < 4 || reference.length > 40) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l.koryXTransactionRefError(4, 40))),
+      );
+      return;
+    }
+    await _resubmit(reference: reference);
   }
 
   Future<void> _addCapture() async {

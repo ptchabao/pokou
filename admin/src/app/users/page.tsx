@@ -52,6 +52,7 @@ export default function UsersPage() {
   const [selected, setSelected] = React.useState<number | null>(null)
   const detail = useApi<Detail>(selected ? `/admin/users/${selected}` : null)
   const [suspending, setSuspending] = React.useState(false)
+  const [testToggling, setTestToggling] = React.useState(false)
   const [removingAvatar, setRemovingAvatar] = React.useState(false)
   const [loggingOut, setLoggingOut] = React.useState(false)
   const [renaming, setRenaming] = React.useState(false)
@@ -132,7 +133,12 @@ export default function UsersPage() {
           { header: "Numéro", cell: (u) => u.phone ?? "—" },
           { header: "Rôle", cell: (u) => u.role === "USER" ? <span className="text-muted-foreground">Utilisateur</span> : u.role_label },
           { header: "E-mail", cell: (u) => u.email ?? "—" },
-          { header: "Statut", cell: (u) => isDeleted(u) ? <Badge variant="outline">Supprimé</Badge> : <ActiveBadge active={u.is_active} /> },
+          { header: "Statut", cell: (u) => isDeleted(u) ? <Badge variant="outline">Supprimé</Badge> : (
+            <span className="flex items-center gap-1">
+              <ActiveBadge active={u.is_active} />
+              {u.is_test_account && <Badge variant="outline">Test</Badge>}
+            </span>
+          ) },
           { header: "Inscrit le", cell: (u) => when(u.created_at) },
           { header: "Vu le", cell: (u) => when(u.last_seen_at) },
         ]}
@@ -190,6 +196,26 @@ export default function UsersPage() {
               <p className="text-xs text-muted-foreground">
                 Les messages sont chiffrés de bout en bout : la console n&apos;y a pas accès.
               </p>
+              <Separator />
+              {/* Compte de test : réglage nominatif, à part des « Actions » pour
+                  rester disponible sur son propre compte (un membre de l'équipe
+                  qui teste les parcours payants). */}
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium">Compte de test</span>
+                  <Badge variant={d.is_test_account ? "default" : "outline"}>{d.is_test_account ? "Activé" : "Non"}</Badge>
+                </div>
+                <span className="text-muted-foreground">
+                  Tous ses paiements (frais Kory Plus, Pokou certifié, modules payants…) sont simulés :
+                  aucun débit, effet immédiat, quel que soit son pays. L&apos;appli affiche « paiement de test ».
+                  {d.is_store_review_account && " Compte de démonstration des stores : activé d'office."}
+                </span>
+                {can("users.manage") && !isDeleted(d) && (
+                  <Button variant="outline" className="self-start" onClick={() => setTestToggling(true)}>
+                    {d.is_test_account ? "Désactiver le compte de test" : "Activer le compte de test"}
+                  </Button>
+                )}
+              </div>
               {canAct && (
                 <div className="flex flex-col gap-2">
                   <Separator />
@@ -235,6 +261,17 @@ export default function UsersPage() {
             toast.success("Compte suspendu")
             detail.reload(); list.reload()
           } catch (e) { toast.error((e as Error).message); throw e }
+        }} />
+      <ReasonDialog open={testToggling} onOpenChange={setTestToggling} destructive={!d?.is_test_account}
+        title={d?.is_test_account ? "Désactiver le compte de test ?" : "Activer le compte de test ?"}
+        description={d?.is_test_account
+          ? "Ses prochains paiements seront de vrais paiements."
+          : "Tous ses paiements seront simulés, sans débit : un accès gratuit à tout ce qui se paie. L'action est journalisée."}
+        confirm={d?.is_test_account ? "Désactiver" : "Activer"}
+        onConfirm={async (reason) => {
+          const enabled = !d?.is_test_account
+          if (!(await act(() => api(`/admin/users/${selected}/test-account`, { body: { enabled, reason } }),
+            enabled ? "Compte de test activé" : "Compte de test désactivé"))) throw new Error()
         }} />
       <ReasonDialog open={removingAvatar} onOpenChange={setRemovingAvatar} destructive
         title="Retirer la photo de profil ?"

@@ -144,7 +144,7 @@ def test_refus_reste_au_journal(client):
     member, _ = _signup(client)
     client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=member)
     entry = client.post(
-        f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 2000}, headers=member
+        f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 2000}, headers=member
     ).json()
     client.post(
         f"/api/v1/kory/pots/{pot['id']}/entries/{entry['id']}/review",
@@ -203,7 +203,7 @@ def test_cloture_par_l_organisateur_seulement(client):
     client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=member)
     assert client.post(f"/api/v1/kory/pots/{pot['id']}/close", headers=member).status_code == 403
     assert client.post(f"/api/v1/kory/pots/{pot['id']}/close", headers=organizer).json()["status"] == "CLOSED"
-    late = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 500}, headers=member)
+    late = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 500}, headers=member)
     assert late.status_code == 409
 
 
@@ -220,7 +220,7 @@ def test_une_contribution_previent_le_collecteur_en_temps_reel(client):
     with patch.object(manager, "send_to_user", new=AsyncMock(return_value=True)) as envoi:
         client.post(
             f"/api/v1/kory/pots/{pot['id']}/entries",
-            json={"amount": 1500, "wallet_reference": "MP1"},
+            json={"amount": 1500, "wallet_reference": "MP12"},
             headers=member,
         )
         # La poussée part APRÈS le commit, dans une tâche : une requête de
@@ -311,7 +311,7 @@ def test_le_collecteur_prolonge_la_collecte(client):
 
 def test_le_centre_de_notifications_recoit_les_evenements_kory(client):
     organizer, member, _, pot = _pot_with_member(client)
-    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 10000}, headers=member).json()
+    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 10000}, headers=member).json()
     inbox = client.get("/api/v1/notifications", headers=organizer).json()
     assert inbox["unread"] == 1
     assert inbox["items"][0]["service"] == "kory" and "a déclaré 10 000 FCFA. À confirmer." in inbox["items"][0]["body"]
@@ -333,10 +333,10 @@ def test_apres_la_cloture_on_verse_encore_le_reste_de_son_engagement(client):
     client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=other)
     client.put(f"/api/v1/kory/pots/{pot['id']}/pledge", json={"base": 8000}, headers=member)
     client.post(f"/api/v1/kory/pots/{pot['id']}/close", headers=organizer)
-    ok = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 8000}, headers=member)
+    ok = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 8000}, headers=member)
     assert ok.status_code == 201
     # Sans engagement, plus rien à déclarer après la clôture.
-    late = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 500}, headers=other)
+    late = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 500}, headers=other)
     assert late.status_code == 409
 
 
@@ -344,7 +344,7 @@ def test_une_capture_doit_venir_de_son_auteur(client):
     from app.models import MediaAsset
 
     organizer, member, _, pot = _pot_with_member(client)
-    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 5000}, headers=member).json()
+    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=member).json()
     client.post(
         f"/api/v1/kory/pots/{pot['id']}/entries/{entry['id']}/review",
         json={"decision": "REJECT"}, headers=organizer,
@@ -393,7 +393,7 @@ def test_l_initiateur_participe_a_sa_propre_cagnotte(client):
         "/api/v1/kory/pots", json={"title": "Anniversaire de Papa", "goal_amount": 50000}, headers=organizer
     ).json()
 
-    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 10000}, headers=organizer)
+    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 10000}, headers=organizer)
     assert entry.status_code == 201, entry.text
     assert entry.json()["status"] == "CONFIRMED"
     assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=organizer).json()["confirmed_total"] == 10000

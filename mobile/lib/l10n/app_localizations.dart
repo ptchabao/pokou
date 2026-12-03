@@ -26254,6 +26254,24 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Appui long : autres variantes'**
   String get pokoumojiVariantsHint;
+
+  /// No description provided for @koryTestPaymentNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement de test : aucun débit, l’effet est immédiat.'**
+  String get koryTestPaymentNotice;
+
+  /// No description provided for @koryXTransactionRefRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence de transaction (obligatoire)'**
+  String get koryXTransactionRefRequired;
+
+  /// No description provided for @koryXTransactionRefError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisis la référence de la transaction ({min} à {max} caractères) : le collecteur la vérifie avant de confirmer.'**
+  String koryXTransactionRefError(int min, int max);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

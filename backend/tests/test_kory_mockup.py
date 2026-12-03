@@ -103,7 +103,7 @@ def test_apercu_avant_de_rejoindre_puis_montants_masques(client):
 
     for headers in (guest, third):
         client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=headers)
-    client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 7000}, headers=guest)
+    client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 7000}, headers=guest)
     seen_by_third = client.get(f"/api/v1/kory/pots/{pot['id']}", headers=third).json()
     assert seen_by_third["entries"][0]["amount"] is None and seen_by_third["entries"][0]["amount_hidden"]
     assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=guest).json()["entries"][0]["amount"] == 7000
@@ -132,7 +132,7 @@ def test_capture_jointe_a_la_declaration_vue_du_seul_collecteur(client):
     assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=other).json()["entries"][0]["proof_media_id"] is None
     # La capture d'un autre est refusée.
     stolen = client.post(
-        f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 500, "proof_media_id": asset_id}, headers=other,
+        f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 500, "proof_media_id": asset_id}, headers=other,
     )
     assert stolen.status_code == 403
 
@@ -170,7 +170,7 @@ def test_cotisation_de_membres_choisis_avec_co_organisatrice(client):
     assert len(block["schedule"]) >= 3
 
     # Edem déclare sans préciser l'échéance : elle va à l'échéance en cours.
-    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 2000}, headers=edem).json()
+    entry = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 2000}, headers=edem).json()
     assert entry["period_label"] == block["current"]["label"]
     # La co-organisatrice confirme ; quelqu'un d'autre, non.
     url = f"/api/v1/kory/pots/{pot['id']}/entries/{entry['id']}/review"
@@ -242,7 +242,7 @@ def test_tontine_demarre_quand_tous_ont_accepte_avec_tirage_scelle(client):
     assert pot["status"] == "PENDING" and pot["rounds"] == []
     assert sum(1 for m in pot["members"] if m["accepted"]) == 1
     # Pas de contribution tant qu'elle n'a pas démarré.
-    early = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 5000}, headers=people[1][0])
+    early = client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=people[1][0])
     assert early.status_code == 409
     reminded = client.post(f"/api/v1/kory/pots/{pot['id']}/remind", headers=people[0][0]).json()
     assert reminded["reminded"] == 3
@@ -281,9 +281,9 @@ def test_etat_du_tour_et_rapport(client):
     people, pot = _started(client, size=4)
     url = f"/api/v1/kory/pots/{pot['id']}"
     # Tour 1 : le bénéficiaire est people[0] ; people[1] déclare, il confirme.
-    entry = client.post(f"{url}/entries", json={"amount": 5000}, headers=people[1][0]).json()
+    entry = client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=people[1][0]).json()
     client.post(f"{url}/entries/{entry['id']}/review", json={"decision": "CONFIRM"}, headers=people[0][0])
-    client.post(f"{url}/entries", json={"amount": 5000}, headers=people[2][0])
+    client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=people[2][0])
     current = client.get(url, headers=people[3][0]).json()["rounds"][0]
     # Le bénéficiaire mise aussi (règle de levée du 15 nov. 2026) : 4 mises.
     assert current["expected_count"] == 4 and current["confirmed_count"] == 1 and current["declared_count"] == 1
@@ -302,7 +302,7 @@ def test_levee_mise_fois_membres_le_beneficiaire_mise_aussi(client):
     current = pot["rounds"][0]
     assert current["expected_total"] == 4 * 5000 and current["expected_count"] == 4
     # people[0] reçoit le tour 1 et mise quand même.
-    own = client.post(f"{url}/entries", json={"amount": 5000}, headers=people[0][0])
+    own = client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=people[0][0])
     assert own.status_code == 201 and own.json()["status"] == "CONFIRMED"
     seen = client.get(url, headers=people[0][0]).json()["rounds"][0]
     assert seen["confirmed_count"] == 1 and seen["confirmed_total"] == 5000
@@ -320,7 +320,7 @@ def test_une_tontine_d_avant_la_regle_garde_l_ancienne_levee(client):
     seen = client.get(url, headers=people[0][0]).json()
     assert seen["beneficiary_pays"] is False
     assert seen["rounds"][0]["expected_total"] == 3 * 5000 and seen["rounds"][0]["expected_count"] == 3
-    refused = client.post(f"{url}/entries", json={"amount": 5000}, headers=people[0][0])
+    refused = client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=people[0][0])
     assert refused.status_code == 409
 
 
@@ -354,7 +354,7 @@ def test_dissolution_avec_motif(client):
                        headers=people[0][0]).json()
     assert done["status"] == "CLOSED" and done["dissolve_reason"].startswith("Trois membres")
     assert [r["status"] for r in done["rounds"]] == ["DONE", "CANCELLED", "CANCELLED"]
-    assert client.post(f"{url}/entries", json={"amount": 5000}, headers=people[1][0]).status_code == 409
+    assert client.post(f"{url}/entries", json={"wallet_reference": "MP2412.0001", "amount": 5000}, headers=people[1][0]).status_code == 409
     inbox = client.get("/api/v1/notifications", headers=people[1][0]).json()
     assert any("Trois membres" in item["body"] for item in inbox["items"])
 

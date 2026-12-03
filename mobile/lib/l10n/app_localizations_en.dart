@@ -15974,4 +15974,16 @@ class LEn extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Long press: other variants';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Test payment: no charge, takes effect immediately.';
+
+  @override
+  String get koryXTransactionRefRequired => 'Transaction reference (required)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Enter the transaction reference ($min to $max characters): the collector checks it before confirming.';
+  }
 }

@@ -16104,4 +16104,16 @@ class LRu extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Долгое нажатие: другие варианты';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Тестовый платёж: без списания, действует сразу.';
+
+  @override
+  String get koryXTransactionRefRequired => 'Номер транзакции (обязательно)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Укажите номер транзакции (от $min до $max символов): сборщик проверит его перед подтверждением.';
+  }
 }

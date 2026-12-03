@@ -499,6 +499,7 @@ class KoryPlusFee {
     this.paidCount = 0,
     this.memberCount = 0,
     this.iPaid = false,
+    this.testMode = false,
   });
 
   final int amountHt;
@@ -506,6 +507,9 @@ class KoryPlusFee {
   final int paidCount;
   final int memberCount;
   final bool iPaid;
+
+  /// Compte ou pays de test : le paiement sera simulé, sans débit.
+  final bool testMode;
 
   bool get isDue => amountHt > 0;
 
@@ -517,6 +521,7 @@ class KoryPlusFee {
       paidCount: json['paid_count'] as int? ?? 0,
       memberCount: json['member_count'] as int? ?? 0,
       iPaid: json['i_paid'] as bool? ?? false,
+      testMode: json['test_mode'] as bool? ?? false,
     );
   }
 }

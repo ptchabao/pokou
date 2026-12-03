@@ -4355,5 +4355,8 @@
   "pokoumojiRecentsEmpty": "Tus Pokoumoji recientes aparecerán aquí.",
   "pokoumojiSkinTone": "Tono de piel {tone}",
   "pokoumojiBubbles": "Burbujas",
-  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes"
+  "pokoumojiVariantsHint": "Mantén pulsado: otras variantes",
+  "koryTestPaymentNotice": "Pago de prueba: sin cargo, el efecto es inmediato.",
+  "koryXTransactionRefRequired": "Referencia de la transacción (obligatoria)",
+  "koryXTransactionRefError": "Introduce la referencia de la transacción ({min} a {max} caracteres): el recaudador la verifica antes de confirmar."
 }

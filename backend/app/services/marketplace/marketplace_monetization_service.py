@@ -106,13 +106,13 @@ def create_payment(
     db.add(payment)
     db.flush()
     if test_mode:
-        # PAYS DE TEST : aucun appel à Semoa, aucun débit. Le paiement est
+        # COMPTE OU PAYS DE TEST : aucun appel à Semoa, aucun débit. Le paiement est
         # confirmé ici, par le même chemin que le webhook signé — l'effet
         # (abonnement, crédit, badge) est donc exactement celui d'un vrai
         # paiement. `test_mode` le signale à l'app, qui l'affiche.
         payment.provider_reference = f"test-payment-{payment.id}"
         db.flush()
-        logger.warning("Paiement SIMULÉ (pays de test) %s : %s, %s FCFA", payment.id, kind, amount)
+        logger.warning("Paiement SIMULÉ (compte ou pays de test) %s : %s, %s FCFA", payment.id, kind, amount)
         confirm_payment(db, payment.provider_reference)
         db.refresh(payment)
         return payment
@@ -147,14 +147,25 @@ TEST_MODE_KINDS = frozenset({
     "HONAM_COURIER_MEMBERSHIP",
     "HONAM_COURIER_PACK",
     "CERTIFIED_SUBSCRIPTION",
+    # Kory Plus : les frais d'ouverture d'une tontine.
+    "KORY_PLUS_FEE",
 })
 
 
 def is_test_payment(db: Session, user: User, kind: str) -> bool:
-    """Vrai seulement dans un pays de test aux paiements simulés — jamais
-    au Togo ni en Côte d'Ivoire (voir `simulated_payments_enabled`)."""
+    """Deux cas, et deux seulement :
+
+    - un COMPTE DE TEST (réglage par utilisateur, posé depuis la console et
+      journalisé) : tous ses paiements sont simulés, quel que soit son pays —
+      c'est un choix nominatif de l'équipe, pas une règle géographique ;
+    - un pays de test aux paiements simulés, pour les parcours de
+      `TEST_MODE_KINDS` — jamais au Togo ni en Côte d'Ivoire (voir
+      `simulated_payments_enabled`).
+    """
     from app.core.countries import country_of_phone, simulated_payments_enabled
 
+    if getattr(user, "is_test_account", False):
+        return True
     return kind in TEST_MODE_KINDS and simulated_payments_enabled(db, country_of_phone(user.phone))
 
 

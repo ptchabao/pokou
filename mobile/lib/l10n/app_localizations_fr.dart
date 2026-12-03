@@ -16062,4 +16062,17 @@ class LFr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Appui long : autres variantes';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Paiement de test : aucun débit, l’effet est immédiat.';
+
+  @override
+  String get koryXTransactionRefRequired =>
+      'Référence de transaction (obligatoire)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Saisis la référence de la transaction ($min à $max caractères) : le collecteur la vérifie avant de confirmer.';
+  }
 }

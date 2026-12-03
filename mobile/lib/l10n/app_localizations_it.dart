@@ -16061,4 +16061,17 @@ class LIt extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Pressione lunga: altre varianti';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Pagamento di prova: nessun addebito, effetto immediato.';
+
+  @override
+  String get koryXTransactionRefRequired =>
+      'Riferimento della transazione (obbligatorio)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Inserisci il riferimento della transazione (da $min a $max caratteri): il collettore lo verifica prima di confermare.';
+  }
 }

@@ -4355,5 +4355,8 @@
   "pokoumojiRecentsEmpty": "I tuoi Pokoumoji recenti appariranno qui.",
   "pokoumojiSkinTone": "Tonalità della pelle {tone}",
   "pokoumojiBubbles": "Fumetti",
-  "pokoumojiVariantsHint": "Pressione lunga: altre varianti"
+  "pokoumojiVariantsHint": "Pressione lunga: altre varianti",
+  "koryTestPaymentNotice": "Pagamento di prova: nessun addebito, effetto immediato.",
+  "koryXTransactionRefRequired": "Riferimento della transazione (obbligatorio)",
+  "koryXTransactionRefError": "Inserisci il riferimento della transazione (da {min} a {max} caratteri): il collettore lo verifica prima di confermare."
 }

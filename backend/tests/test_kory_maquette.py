@@ -127,7 +127,7 @@ def test_rappels_j_moins_2_une_seule_fois_et_coupables_par_membre(client):
     assert not any("2 jours" in body for body in _inbox(edem_id))
 
     # Le jour J, Ama a déclaré : seul l'organisateur est rappelé.
-    client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"amount": 2000}, headers=ama)
+    client.post(f"/api/v1/kory/pots/{pot['id']}/entries", json={"wallet_reference": "MP2412.0001", "amount": 2000}, headers=ama)
     with TestingSessionLocal() as db:
         assert cotisation_service.send_due_reminders(db, datetime(2026, 12, 5, 8)) == 1
 
@@ -215,3 +215,26 @@ def test_seul_l_administrateur_paie_pour_les_autres(client, cashpay):
     people, pot = _paid_tontine(client, size=3)
     response = client.post(f"/api/v1/kory/pots/{pot['id']}/fee", json={"for_others": True}, headers=people[1][0])
     assert response.status_code == 403
+
+
+# ── Compte de test : les frais Kory Plus sont simulés, même au Togo ──────
+
+def test_un_compte_de_test_paie_ses_frais_sans_passerelle_meme_au_togo(client, cashpay):
+    from app.models import User
+
+    people, pot = _paid_tontine(client, size=2)
+    url = f"/api/v1/kory/pots/{pot['id']}"
+    assert client.get(url, headers=people[1][0]).json()["plus_fee"]["test_mode"] is False
+    with TestingSessionLocal() as db:
+        db.get(User, people[1][1]).is_test_account = True
+        db.commit()
+    # L'app le sait AVANT le paiement, pour afficher « paiement de test ».
+    assert client.get(url, headers=people[1][0]).json()["plus_fee"]["test_mode"] is True
+    paid = client.post(f"{url}/fee", headers=people[1][0]).json()
+    assert paid["test_mode"] is True and paid["status"] == "confirmed" and paid["payment_url"] is None
+    cashpay.create_order.assert_not_called()
+    me = next(m for m in client.get(url, headers=people[1][0]).json()["members"] if m["user_id"] == people[1][1])
+    assert me["fee_paid"] and me["accepted"]
+    # Un compte ordinaire, lui, passe toujours par la passerelle.
+    real = client.post(f"{url}/fee", headers=people[0][0]).json()
+    assert real["test_mode"] is False and real["payment_url"]

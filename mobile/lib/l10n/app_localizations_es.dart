@@ -16038,4 +16038,17 @@ class LEs extends L {
 
   @override
   String get pokoumojiVariantsHint => 'Mantén pulsado: otras variantes';
+
+  @override
+  String get koryTestPaymentNotice =>
+      'Pago de prueba: sin cargo, el efecto es inmediato.';
+
+  @override
+  String get koryXTransactionRefRequired =>
+      'Referencia de la transacción (obligatoria)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'Introduce la referencia de la transacción ($min a $max caracteres): el recaudador la verifica antes de confirmar.';
+  }
 }

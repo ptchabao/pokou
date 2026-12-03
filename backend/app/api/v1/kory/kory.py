@@ -109,6 +109,26 @@ class EntryCreate(BaseModel):
     proof_media_id: Optional[int] = None
 
 
+#: Référence de la transaction mobile money (ou Wero) : format libre, car
+#: chaque opérateur a le sien (« CI230915.1234.A12345 », « 8H2K3L9P »…),
+#: mais assez longue pour être vérifiable et assez courte pour rester une
+#: référence, pas un message.
+REFERENCE_MIN, REFERENCE_MAX = 4, 40
+
+
+def _clean_reference(value: Optional[str]) -> str:
+    """La référence d'un envoi, contrôlée ICI et pas seulement par l'app :
+    c'est elle que le collecteur cherche dans ses SMS avant de confirmer.
+    Une déclaration sans référence ne se vérifie pas — elle se croit."""
+    reference = " ".join((value or "").split())
+    if not REFERENCE_MIN <= len(reference) <= REFERENCE_MAX or not reference.isprintable():
+        raise HTTPException(
+            status_code=422,
+            detail=f"Indique la référence de la transaction ({REFERENCE_MIN} à {REFERENCE_MAX} caractères)",
+        )
+    return reference
+
+
 class SwapCreate(BaseModel):
     with_user_id: int
     message: Optional[str] = Field(None, max_length=280)
@@ -591,6 +611,9 @@ def _pot_json(db: Session, pot: KoryPot, viewer_id: int, *, with_entries: bool =
             "paid_count": sum(1 for m in data["members"] if m.get("fee_paid")),
             "member_count": sum(1 for m in data["members"] if not m.get("declined")),
             "i_paid": bool(mine and mine.fee_paid_at),
+            # Compte ou pays de test : le paiement sera simulé (aucun
+            # débit), et l'app le dit AVANT qu'on appuie sur « Payer ».
+            "test_mode": _fee_is_test(db, viewer_id),
         }
         data["swaps"] = _swaps_json(db, pot, viewer_id)
     if pot.kind == "COTISATION" and pot.due_at is not None and pot.period:
@@ -1087,7 +1110,7 @@ def declare_entry(
         pot_id=pot.id,
         contributor_id=me,
         amount=body.amount,
-        wallet_reference=(body.wallet_reference or "").strip() or None,
+        wallet_reference=" ".join((body.wallet_reference or "").split()) or None,
         period_label=period_label,
         note=(body.note or "").strip() or None,
         proof_media_id=proof_id,
@@ -1099,6 +1122,10 @@ def declare_entry(
     if me == pot.collector_id or (round_number is not None and me == _entry_reviewer(db, pot, entry)):
         entry.status = "CONFIRMED"
         entry.reviewed_at = datetime.utcnow()
+    else:
+        # Quelqu'un d'autre va confirmer : il lui faut la référence de
+        # l'envoi pour le retrouver dans ses SMS. Obligatoire.
+        entry.wallet_reference = _clean_reference(body.wallet_reference)
     db.add(entry)
     db.flush()
     _emit(
@@ -1345,7 +1372,10 @@ def resubmit_entry(
     if pot.status != "OPEN":
         raise HTTPException(status_code=409, detail="Cette cagnotte est clôturée")
     if body.wallet_reference is not None:
-        entry.wallet_reference = body.wallet_reference.strip() or None
+        # Corriger, oui ; effacer, non : la référence reste obligatoire.
+        # (Une déclaration d'avant la règle peut rester sans référence et se
+        # justifier par la capture du SMS.)
+        entry.wallet_reference = _clean_reference(body.wallet_reference)
     if body.note is not None:
         entry.note = body.note.strip() or None
     if body.proof_media_id is not None:
@@ -1528,6 +1558,13 @@ def _plus_fee(db: Session, pot: KoryPot) -> dict:
     amount_ht = int(config.get("kory_plus_fee_ht") or 0)
     vat = float(config.get("vat_rate") or 0)
     return {"amount_ht": amount_ht, "amount_ttc": int(round(amount_ht * (1 + vat))), "currency": "XOF"}
+
+
+def _fee_is_test(db: Session, user_id: Optional[int]) -> bool:
+    from app.services.marketplace.marketplace_monetization_service import is_test_payment
+
+    user = db.get(User, user_id) if user_id else None
+    return bool(user is not None and is_test_payment(db, user, "KORY_PLUS_FEE"))
 
 
 def _maybe_start(db: Session, pot: KoryPot) -> None:

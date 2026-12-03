@@ -4355,5 +4355,8 @@
   "pokoumojiRecentsEmpty": "Здесь появятся ваши недавние Pokoumoji.",
   "pokoumojiSkinTone": "Оттенок кожи {tone}",
   "pokoumojiBubbles": "Пузыри",
-  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты"
+  "pokoumojiVariantsHint": "Долгое нажатие: другие варианты",
+  "koryTestPaymentNotice": "Тестовый платёж: без списания, действует сразу.",
+  "koryXTransactionRefRequired": "Номер транзакции (обязательно)",
+  "koryXTransactionRefError": "Укажите номер транзакции (от {min} до {max} символов): сборщик проверит его перед подтверждением."
 }

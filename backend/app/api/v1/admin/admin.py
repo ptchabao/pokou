@@ -60,6 +60,8 @@ def _user_json(u: User) -> dict:
         "created_at": u.created_at.isoformat() if u.created_at else None,
         "last_seen_at": u.last_seen_at.isoformat() if u.last_seen_at else None,
         "console_access": bool(u.console_password_hash),
+        "is_test_account": bool(getattr(u, "is_test_account", False)),
+        "is_store_review_account": bool(getattr(u, "is_store_review_account", False)),
     }
 
 
@@ -486,6 +488,31 @@ def reactivate_user(
     target.is_active = True
     _audit(db, user, "reactivate", "user", target.id, None, request)
     db.commit()
+    return _user_json(target)
+
+
+class TestAccountBody(BaseModel):
+    enabled: bool
+    reason: str = Field(..., min_length=3, max_length=280)
+
+
+@router.post("/users/{user_id}/test-account")
+def set_test_account(
+    user_id: int, body: TestAccountBody, request: Request,
+    user: User = Depends(require_permission("users.manage")),
+    db: Session = Depends(get_db),
+):
+    """Compte de test : tous ses paiements numériques deviennent simulés
+    (aucun débit, effet immédiat), quel que soit son pays. Un accès gratuit
+    à tout ce qui se paie : la raison est exigée et l'action journalisée."""
+    target = db.get(User, user_id)
+    if target is None:
+        raise HTTPException(status_code=404, detail="Utilisateur introuvable")
+    if target.is_test_account != body.enabled:
+        target.is_test_account = body.enabled
+        _audit(db, user, "test_account_on" if body.enabled else "test_account_off", "user", target.id,
+               {"reason": body.reason}, request)
+        db.commit()
     return _user_json(target)
 
 

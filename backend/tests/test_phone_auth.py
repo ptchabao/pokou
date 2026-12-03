@@ -292,6 +292,8 @@ def test_the_review_account_logs_in_with_a_fixed_code_and_no_sms(client):
     try:
         user = db.query(User).filter(User.phone == _REVIEW_PHONE).one()
         assert user.is_store_review_account is True
+        # Le relecteur des stores paie sans débit : compte de test d'office.
+        assert user.is_test_account is True
     finally:
         db.close()
 

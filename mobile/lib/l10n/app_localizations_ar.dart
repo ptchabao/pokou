@@ -15961,4 +15961,15 @@ class LAr extends L {
 
   @override
   String get pokoumojiVariantsHint => 'ضغطة مطولة: أشكال أخرى';
+
+  @override
+  String get koryTestPaymentNotice => 'دفع تجريبي: دون أي خصم، والمفعول فوري.';
+
+  @override
+  String get koryXTransactionRefRequired => 'مرجع المعاملة (إلزامي)';
+
+  @override
+  String koryXTransactionRefError(int min, int max) {
+    return 'أدخل مرجع المعاملة (من $min إلى $max حرفًا): يتحقق منه المُحصِّل قبل التأكيد.';
+  }
 }
