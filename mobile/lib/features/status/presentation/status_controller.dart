@@ -94,6 +94,14 @@ final statusPrivacyProvider = FutureProvider.autoDispose<StatusPrivacy>(
 /// être juste dès l'ouverture de l'application, pas seulement après un
 /// passage par l'onglet Actus.
 final statusRingSyncProvider = Provider<void>((ref) {
+  // Pas de fil sans compte : avant la connexion, la lecture du fil tombait
+  // sur un 401 dès le lancement (et sur l'écran du code de vérification).
+  final signedIn = ref.watch(
+    authControllerProvider.select(
+      (state) => state.status == AuthStatus.authenticated,
+    ),
+  );
+  if (!signedIn) return;
   ref.listen<AsyncValue<List<StatusFeedItem>>>(statusFeedProvider, (_, next) {
     final items = next.valueOrNull;
     if (items == null) return;
