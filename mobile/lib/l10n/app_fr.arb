@@ -2366,7 +2366,7 @@
     }
   },
   "onbProfileTitle": "Ton profil",
-  "onbProfileBody": "Ton prénom ou un surnom. Tu pourras ajouter une photo plus tard, depuis ton profil.",
+  "onbProfileBody": "Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).",
   "onbDisplayName": "Nom affiché",
   "onbNameRequired": "Indique un nom (2 caractères au moins).",
   "onbPhotoLater": "Tu pourras ajouter une photo plus tard, depuis ton profil.",
@@ -3373,14 +3373,29 @@
   "helpNoResult": "Aucune question ne correspond. Demande à Baba.",
   "aboutTitle": "À propos de Pokou",
   "aboutVersion": "Version {version}",
+  "aboutTagline": "La super app panafricaine",
+  "aboutIntro": "Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s'adresse à tous les peuples du monde. Elle est faite pour tout le monde.",
   "aboutNamesTitle": "Le sens de nos noms",
-  "aboutPokou": "un nom baoulé",
-  "aboutKory": "le cauris",
-  "aboutHonam": "« aide-moi », en éwé",
-  "aboutAssime": "« au marché », en éwé",
+  "aboutPokou": "le Nom de la reine Abla Pokou, reine Akan, fille du Roi Oseï Tutu du Ghana, et devenue la figure fondatrice du peuple Baoulé.",
+  "aboutKory": "le cauris, symbole ancestral d'échange et de partage. C'est le service de cagnottes et de tontines.",
+  "aboutHonam": "« aide-moi » en éwé. C'est le service d'accès aux pharmacies et de livraison de médicaments.",
+  "aboutAssime": "« au marché » en éwé. C'est le service de petites annonces.",
+  "aboutAblavi": "“Abla” désigne en éwé les natives du mardi.",
+  "aboutKimia": "“la paix” en lingala",
+  "aboutKomi": "désigne les natifs du “Samedi” en éwé.",
+  "aboutNanaOhene": "prononcé “Nana Ohini” en Akan (Ghana) signifie “le grand père, le sage”",
+  "aboutNanaOhemaa": "signifie “la Reine mère, grand mère, l'ancêtre, ou encore Queen mother”",
+  "aboutNana": "est un titre royal qui signifie “votre altesse”.",
   "aboutWetri": "« mois », en éwé",
   "aboutEpe": "« année », en éwé",
-  "aboutNextNames": "Nos prochains services porteront eux aussi des noms venus de langues africaines.",
+  "aboutNextNames": "Ce n'est qu'un début : chaque nouveau service portera lui aussi un nom venu d'une langue africaine.",
+  "aboutCommitmentTitle": "Notre engagement",
+  "aboutCommitmentBody": "Pokou est un écosystème de services numériques exploité par P & ASSOCIÉS.\n\nPokou n'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve aucun fonds. Tes paiements partent directement de ton compte Mobile Money et passent par des prestataires de services de paiement habilités.\n\nHONAM ne vend pas de médicaments. Il facilite l'envoi de tes ordonnances et l'organisation de la livraison, sous la responsabilité de ton pharmacien.",
+  "aboutContactTitle": "Nous contacter",
+  "aboutContactSupport": "Service client",
+  "aboutContactGeneral": "Contact",
+  "aboutContactPrivacy": "Protection des données",
+  "aboutContactPhone": "Téléphone et Pokou",
   "aboutLicenses": "Licences des logiciels libres",
   "legalEssentials": "L’essentiel",
   "legalFullText": "Texte complet",
@@ -5690,7 +5705,7 @@
   },
   "koryMqRemindersNotice": "Rappels à J−2 et le jour J, relance à J+1 si rien n’est déclaré ; chacun peut les couper pour lui.",
   "koryMqChangeCollectorSub": "Nouveau numéro vérifié par code ; tous prévenus",
-  "offiEntryTitle": "Espace officine",
+  "offiEntryTitle": "Espace pharmacie",
   "offiEntryToDo": "{pharmacy} · {count} à traiter",
   "@offiEntryToDo": {
     "placeholders": {
@@ -5702,16 +5717,16 @@
       }
     }
   },
-  "offiNotStaffTitle": "Aucune officine sur ce compte",
-  "offiNotStaffBody": "Ce numéro n’est rattaché à l’équipe d’aucune officine Honam.",
+  "offiNotStaffTitle": "Aucune pharmacie sur ce compte",
+  "offiNotStaffBody": "Ce numéro n’est rattaché à l’équipe d’aucune pharmacie Honam.",
   "offiTabOrders": "Commandes",
   "offiTabHistory": "Historique",
   "offiTabSubscription": "Abonnement",
   "offiTabAccount": "Compte",
-  "offiLeave": "Quitter l’espace officine",
+  "offiLeave": "Quitter l’espace pharmacie",
   "offiOpen": "Ouverte",
   "offiHidden": "Non visible",
-  "offiSuspended": "Officine suspendue : {reason}",
+  "offiSuspended": "Pharmacie suspendue : {reason}",
   "@offiSuspended": {
     "placeholders": {
       "reason": {
@@ -5858,7 +5873,7 @@
   },
   "offiZoom": "Agrandir",
   "offiOriginalToCollect": "Ordonnance originale à récupérer",
-  "offiOriginalNotice": "{patient} sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à l’officine.",
+  "offiOriginalNotice": "{patient} sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à la pharmacie.",
   "@offiOriginalNotice": {
     "placeholders": {
       "patient": {
@@ -5936,7 +5951,7 @@
   },
   "offiReason": "Motif",
   "offiReasonUnavailable": "Produits indisponibles",
-  "offiReasonUnavailableHint": "{patient} verra d’autres officines proches",
+  "offiReasonUnavailableHint": "{patient} verra d’autres pharmacies proches",
   "@offiReasonUnavailableHint": {
     "placeholders": {
       "patient": {
@@ -5947,7 +5962,7 @@
   "offiReasonIllegible": "Ordonnance illisible ou incomplète",
   "offiReasonIllegibleHint": "Une nouvelle photo suffit souvent",
   "offiReasonInPerson": "Délivrance en personne obligatoire",
-  "offiReasonInPersonHint": "{patient} pourra la retirer à l’officine",
+  "offiReasonInPersonHint": "{patient} pourra la retirer à la pharmacie",
   "@offiReasonInPersonHint": {
     "placeholders": {
       "patient": {
@@ -5958,7 +5973,7 @@
   "offiReasonExpired": "Ordonnance périmée ou douteuse",
   "offiReasonExpiredHint": "À présenter en personne à un pharmacien",
   "offiReasonOutOfZone": "Hors de votre zone de livraison",
-  "offiReasonOutOfZoneHint": "{patient} verra des officines plus proches",
+  "offiReasonOutOfZoneHint": "{patient} verra des pharmacies plus proches",
   "@offiReasonOutOfZoneHint": {
     "placeholders": {
       "patient": {
@@ -5976,7 +5991,7 @@
       }
     }
   },
-  "offiRejectMsgUnavailable": "Bonjour {patient}, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des officines proches qui peuvent vous servir.",
+  "offiRejectMsgUnavailable": "Bonjour {patient}, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des pharmacies proches qui peuvent vous servir.",
   "@offiRejectMsgUnavailable": {
     "placeholders": {
       "patient": {
@@ -5992,7 +6007,7 @@
       }
     }
   },
-  "offiRejectMsgInPerson": "Bonjour {patient}, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à l’officine.",
+  "offiRejectMsgInPerson": "Bonjour {patient}, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à la pharmacie.",
   "@offiRejectMsgInPerson": {
     "placeholders": {
       "patient": {
@@ -6008,7 +6023,7 @@
       }
     }
   },
-  "offiRejectMsgOutOfZone": "Bonjour {patient}, votre adresse est hors de notre zone de livraison. Honam vous propose des officines plus proches.",
+  "offiRejectMsgOutOfZone": "Bonjour {patient}, votre adresse est hors de notre zone de livraison. Honam vous propose des pharmacies plus proches.",
   "@offiRejectMsgOutOfZone": {
     "placeholders": {
       "patient": {
@@ -6088,7 +6103,7 @@
       }
     }
   },
-  "offiNext2": "Honam lui propose les officines ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.",
+  "offiNext2": "Honam lui propose les pharmacies ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.",
   "offiNext3": "La commande passe dans votre historique, avec son motif.",
   "offiPaymentTitle": "Paiement de {patient}",
   "@offiPaymentTitle": {
@@ -6168,7 +6183,7 @@
   "offiCancelOrderTitle": "Annuler la commande ?",
   "offiCancelOrderYes": "Annuler la commande",
   "offiCancelUnpaidBody": "Rien n’a été reçu : la commande est close sans remboursement, et la patiente est prévenue.",
-  "offiCancelUnpaidReason": "Paiement non reçu par l’officine",
+  "offiCancelUnpaidReason": "Paiement non reçu par la pharmacie",
   "offiPaymentMissingTitle": "Paiement non reçu",
   "offiPatientAwaits": "{patient} · {amount} attendus",
   "@offiPatientAwaits": {
@@ -6221,7 +6236,7 @@
     }
   },
   "offiWaitMore": "Attendre encore",
-  "offiNotReceivedMessage": "Bonjour {patient}, l’officine n’a pas reçu vos {amount} sur {wallet}. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.",
+  "offiNotReceivedMessage": "Bonjour {patient}, la pharmacie n’a pas reçu vos {amount} sur {wallet}. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.",
   "@offiNotReceivedMessage": {
     "placeholders": {
       "patient": {
@@ -6235,7 +6250,7 @@
       }
     }
   },
-  "offiDifferentAmountMessage": "Bonjour {patient}, l’officine a reçu {received} au lieu de {expected}. Il reste {rest} à payer pour que nous préparions votre commande.",
+  "offiDifferentAmountMessage": "Bonjour {patient}, la pharmacie a reçu {received} au lieu de {expected}. Il reste {rest} à payer pour que nous préparions votre commande.",
   "@offiDifferentAmountMessage": {
     "placeholders": {
       "patient": {
@@ -6326,7 +6341,7 @@
       }
     }
   },
-  "offiCancelPaidReason": "Commande annulée par l’officine ; remboursement complet",
+  "offiCancelPaidReason": "Commande annulée par la pharmacie ; remboursement complet",
   "offiRefundTitle": "Rembourser {patient}",
   "@offiRefundTitle": {
     "placeholders": {
@@ -6486,7 +6501,7 @@
     }
   },
   "offiCourseNoCourier": "Course, aucun coursier appelé",
-  "offiLeftForPharmacy": "Reste pour l’officine",
+  "offiLeftForPharmacy": "Reste pour la pharmacie",
   "offiWhatHonamKeeps": "Ce que retient Honam",
   "offiKeptInHistory": "La commande reste dans votre historique avec son motif : {reason}",
   "@offiKeptInHistory": {
@@ -6534,7 +6549,7 @@
   "offiCourierAcceptsHint": "Vous voyez son nom, et l’écran passe à la livraison",
   "offiCoursePaidToCourier": "Course payée au coursier",
   "offiBy": "Par",
-  "offiByYourWallet": "Votre officine, sur son wallet",
+  "offiByYourWallet": "Votre pharmacie, sur son wallet",
   "offiSealedNote": "Le colis reste fermé, au nom de {patient}. Le coursier ne voit ni l’ordonnance ni les produits.",
   "@offiSealedNote": {
     "placeholders": {
@@ -6553,7 +6568,7 @@
     }
   },
   "offiRetrySearch": "Actualiser la recherche",
-  "offiProposePickupTitle": "Proposer le retrait à l’officine",
+  "offiProposePickupTitle": "Proposer le retrait à la pharmacie",
   "offiProposePickupBody": "{patient} est prévenue. Si elle accepte de venir, vous lui remboursez la course de {amount}.",
   "@offiProposePickupBody": {
     "placeholders": {
@@ -6566,7 +6581,7 @@
     }
   },
   "offiProposePickup": "Proposer le retrait",
-  "offiPickupMessage": "Bonjour {patient}, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à l’officine : nous vous rembourserons alors la course de {amount}.",
+  "offiPickupMessage": "Bonjour {patient}, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à la pharmacie : nous vous rembourserons alors la course de {amount}.",
   "@offiPickupMessage": {
     "placeholders": {
       "patient": {
@@ -6724,7 +6739,7 @@
       }
     }
   },
-  "offiOriginalReturnedAt": "Rapportée à l’officine le {date}.",
+  "offiOriginalReturnedAt": "Rapportée à la pharmacie le {date}.",
   "@offiOriginalReturnedAt": {
     "placeholders": {
       "date": {
@@ -6763,7 +6778,7 @@
   "offiReportDeliveryDefault": "Signaler un défaut de livraison",
   "offiCouriersTitle": "Vos coursiers",
   "offiInviteYourCouriers": "Invitez vos livreurs habituels",
-  "offiInviteYourCouriersBody": "Vos courses leur sont proposées en premier, pendant {minutes} min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres officines. Ils doivent être coursiers Pokou validés.",
+  "offiInviteYourCouriersBody": "Vos courses leur sont proposées en premier, pendant {minutes} min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres pharmacies. Ils doivent être coursiers Pokou validés.",
   "@offiInviteYourCouriersBody": {
     "placeholders": {
       "minutes": {
@@ -6832,7 +6847,7 @@
       }
     }
   },
-  "offiChatNotice": "Discussion entre l’officine et le coursier, liée à la course de {patient}. La patiente ne la voit pas. Les numéros restent masqués.",
+  "offiChatNotice": "Discussion entre la pharmacie et le coursier, liée à la course de {patient}. La patiente ne la voit pas. Les numéros restent masqués.",
   "@offiChatNotice": {
     "placeholders": {
       "patient": {
@@ -7015,7 +7030,7 @@
       }
     }
   },
-  "offiOnDuty": "Officine de garde",
+  "offiOnDuty": "Pharmacie de garde",
   "offiOnDutyHint": "Les patients voient la mention « De garde » dans l’annuaire.",
   "offiTeamNote": "Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.",
   "courierTransportMoto": "moto",
@@ -7382,7 +7397,7 @@
   "courierAccept": "Accepter",
   "courierAcceptConditions": "J’accepte les conditions coursier",
   "courierAccident": "Accident ou panne",
-  "courierAccidentBody": "L’officine est prévenue et la course est réattribuée",
+  "courierAccidentBody": "La pharmacie est prévenue et la course est réattribuée",
   "courierAddZone": "Ajouter un quartier",
   "courierAddressNotFound": "Adresse introuvable",
   "courierAddressNotFoundBody": "{name} est prévenu(e) et peut te guider par message",
@@ -7426,7 +7441,7 @@
   },
   "courierAvailable": "Disponible",
   "courierAvailableBody": "Les courses t’arrivent, même quand tu discutes",
-  "courierAwaitingPayment": "Livrée · paiement de l’officine en attente",
+  "courierAwaitingPayment": "Livrée · paiement de la pharmacie en attente",
   "courierBack": "le verso",
   "courierBackToPokou": "Retour à Pokou",
   "courierBackWhereYouWere": "Tu étais dans une autre section : tu y reviens après ta réponse.",
@@ -7540,7 +7555,7 @@
       }
     }
   },
-  "courierEarningsNote": "Chaque officine te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.",
+  "courierEarningsNote": "Chaque pharmacie te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.",
   "@courierEarningsNote": {
     "placeholders": {
       "wallet": {
@@ -7742,7 +7757,7 @@
   "courierNoReferrals": "Personne encore : partage ton lien.",
   "courierNoon": "Midi",
   "courierNotNow": "Pas maintenant",
-  "courierNotYetBody": "Aucune officine de {city} n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.",
+  "courierNotYetBody": "Aucune pharmacie de {city} n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.",
   "@courierNotYetBody": {
     "placeholders": {
       "city": {
@@ -7835,9 +7850,9 @@
     }
   },
   "courierPaid": "Payée",
-  "courierPaidByPharmacy": "versés par l’officine sur ton wallet, quand tu veux, près de chez toi",
-  "courierPaidByPharmacyShort": "payés par l’officine sur ton wallet",
-  "courierPaidOnYourWallet": "Payée par l’officine sur ton wallet.",
+  "courierPaidByPharmacy": "versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi",
+  "courierPaidByPharmacyShort": "payés par la pharmacie sur ton wallet",
+  "courierPaidOnYourWallet": "Payée par la pharmacie sur ton wallet.",
   "courierPaidRides": "{count, plural, =0{aucune course payée} =1{1 course payée} other{{count} courses payées}}",
   "@courierPaidRides": {
     "placeholders": {
@@ -7871,7 +7886,7 @@
       }
     }
   },
-  "courierPharmacyWrote": "Ce qu’a écrit l’officine",
+  "courierPharmacyWrote": "Ce qu’a écrit la pharmacie",
   "courierPickedUpAt": "Colis retiré {when}",
   "@courierPickedUpAt": {
     "placeholders": {
@@ -7896,7 +7911,7 @@
       }
     }
   },
-  "courierPositionShared": "Ta position est partagée avec {name} et l’officine jusqu’à la remise.",
+  "courierPositionShared": "Ta position est partagée avec {name} et la pharmacie jusqu’à la remise.",
   "@courierPositionShared": {
     "placeholders": {
       "name": {
@@ -7928,7 +7943,7 @@
     }
   },
   "courierQuiz1": "Le patient veut te payer la course en espèces. Que fais-tu ?",
-  "courierQuiz1Right": "Je refuse : l’officine me paie",
+  "courierQuiz1Right": "Je refuse : la pharmacie me paie",
   "courierQuiz1Wrong": "J’accepte, c’est plus simple",
   "courierQuiz2": "Le patient te demande d’ouvrir le colis. Que fais-tu ?",
   "courierQuiz2Right": "Le colis reste fermé : il l’ouvre après la remise",
@@ -7950,7 +7965,7 @@
       }
     }
   },
-  "courierReturnParcel": "Rapporter le colis à l’officine",
+  "courierReturnParcel": "Rapporter le colis à la pharmacie",
   "courierReviewNotice": "Tu peux demander un réexamen au support. Pendant ce temps, tes discussions, Kory et tes commandes Honam restent accessibles.",
   "courierReviewRequested": "Réexamen demandé",
   "courierRides": "Courses",
@@ -7987,7 +8002,7 @@
   "courierRule1": "Le colis reste fermé",
   "courierRule1Body": "Tu ne vois ni l’ordonnance ni les produits.",
   "courierRule2": "Tu n’encaisses rien du patient",
-  "courierRule2Body": "L’officine te paie la course sur ton wallet.",
+  "courierRule2Body": "La pharmacie te paie la course sur ton wallet.",
   "courierRule3": "Le code vient du patient",
   "courierRule3Body": "Il s’affiche dans son application, à la remise.",
   "courierRule4": "3 défauts, compte suspendu",
@@ -8167,7 +8182,7 @@
       }
     }
   },
-  "courierWalletNotice": "Les officines te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.",
+  "courierWalletNotice": "Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.",
   "courierWalletNumber": "Numéro du wallet",
   "courierWalletVerified": "Numéro vérifié par SMS.",
   "courierWed": "Mer.",
@@ -8207,8 +8222,8 @@
   "courierZonesAndSlots": "Zones et créneaux",
   "courierZonesNotice": "Ces choix servent à te proposer des courses. Tu restes libre : seul le bouton « Disponible » compte.",
   "courierZonesTitle": "Quartiers où tu livres",
-  "courierRideReleased": "La course est rendue à l’officine, qui la réattribue. Ce n’est pas un défaut.",
-  "courierParcelReturned": "Colis à rapporter fermé à l’officine. Ce n’est pas un défaut.",
+  "courierRideReleased": "La course est rendue à la pharmacie, qui la réattribue. Ce n’est pas un défaut.",
+  "courierParcelReturned": "Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.",
   "courierBecomeHonam": "Devenir coursier Honam",
   "courierOfferSubtitle": "Payé à chaque course, près de chez toi",
   "courierLaunchShort": "Période de lancement · sans pack",
@@ -8707,7 +8722,7 @@
   },
   "groupLeaveLot1Note": "En quittant le groupe, tes messages restent chez les autres membres. Les administrateurs sont prévenus.",
   "offiChatPatientSubtitle": "Patiente · discussion de la commande",
-  "offiChatPatientNotice": "Discussion entre l’officine et {patient}. Le coursier ne la voit pas. Les numéros restent masqués.",
+  "offiChatPatientNotice": "Discussion entre la pharmacie et {patient}. Le coursier ne la voit pas. Les numéros restent masqués.",
   "@offiChatPatientNotice": {
     "placeholders": {
       "patient": {
@@ -9265,7 +9280,7 @@
       }
     }
   },
-  "officineRegEntryTitle": "Référencer mon officine",
+  "officineRegEntryTitle": "Référencer ma pharmacie",
   "officineRegEntrySubtitle": "Recevez les ordonnances des patients proches",
   "officineRegEntryPending": "Dossier en cours de vérification",
   "officineRegEntryRejected": "Dossier non retenu : corrigez-le et renvoyez-le",
@@ -9277,14 +9292,14 @@
       }
     }
   },
-  "officineRegInfoTitle": "Référencer votre officine",
-  "officineRegName": "Nom de l’officine",
+  "officineRegInfoTitle": "Référencer votre pharmacie",
+  "officineRegName": "Nom de la pharmacie",
   "officineRegAddress": "Adresse",
   "officineRegLicense": "N° d’autorisation d’exercice",
   "officineRegLicenseHint": "Tel qu’il figure sur l’arrêté",
   "officineRegWallet": "Wallet de réception",
   "officineRegWalletHint": "Numéro mobile money",
-  "officineRegWalletHelp": "Les patients vous paient sur ce numéro. Il doit être au nom de l’officine.",
+  "officineRegWalletHelp": "Les patients vous paient sur ce numéro. Il doit être au nom de la pharmacie.",
   "officineRegAuthorization": "Autorisation d’ouverture",
   "officineRegAuthorizationHint": "Photo ou PDF",
   "officineRegAuthorizationAdded": "Ajoutée",
@@ -9330,11 +9345,11 @@
       }
     }
   },
-  "officineRegBenefitVisible": "Votre officine visible des patients proches",
+  "officineRegBenefitVisible": "Votre pharmacie visible des patients proches",
   "officineRegBenefitPrescriptions": "Ordonnances et devis sur téléphone",
   "officineRegBenefitCouriers": "Les coursiers Honam de votre zone",
   "officineRegBenefitInvoices": "Factures CashPay pour votre comptabilité",
-  "officineRegNoPaymentYet": "Aucun paiement avant la vérification de votre officine. Vous payez ensuite par CashPay : mobile money ou carte.",
+  "officineRegNoPaymentYet": "Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite par CashPay : mobile money ou carte.",
   "officineRegSend": "Envoyer pour vérification",
   "officineRegPendingTitle": "Vérification en cours",
   "officineRegPendingText": "Le support de Pokou vérifie votre autorisation et votre wallet sous {hours} h. Vous recevez une notification dès la décision.",
@@ -9464,7 +9479,7 @@
   },
   "officineDispatchCancel": "Annuler la demande",
   "officineDispatchCancelTitle": "Annuler la demande de coursier ?",
-  "officineDispatchCancelBody": "La course ne sera plus proposée aux coursiers. Vous pourrez relancer la recherche ou proposer le retrait à l’officine.",
+  "officineDispatchCancelBody": "La course ne sera plus proposée aux coursiers. Vous pourrez relancer la recherche ou proposer le retrait à la pharmacie.",
   "officineDispatchKeep": "Continuer la recherche",
   "officineDispatchCancelledTitle": "Demande annulée",
   "officineDispatchCancelledBody": "La course n’est plus proposée aux coursiers.",
@@ -9502,7 +9517,7 @@
       }
     }
   },
-  "officineDispatchPickupTitle": "Retrait à l’officine",
+  "officineDispatchPickupTitle": "Retrait à la pharmacie",
   "officineDispatchPickupBody": "{patient} vient retirer sa commande au comptoir. Demandez son code de remise à 6 chiffres.",
   "@officineDispatchPickupBody": {
     "placeholders": {
@@ -9566,21 +9581,21 @@
   "officineAccountRingHint": "Sur ce téléphone",
   "officineAccountClose": "Fermer temporairement",
   "officineAccountCloseHint": "Les patients ne vous voient plus",
-  "officineAccountCloseTitle": "Fermer temporairement l’officine ?",
-  "officineAccountCloseBody": "Votre officine disparaît de l’annuaire et ne reçoit plus d’ordonnances tant que vous ne la rouvrez pas. Les commandes en cours continuent.",
+  "officineAccountCloseTitle": "Fermer temporairement la pharmacie ?",
+  "officineAccountCloseBody": "Votre pharmacie disparaît de l’annuaire et ne reçoit plus d’ordonnances tant que vous ne la rouvrez pas. Les commandes en cours continuent.",
   "officineAccountCloseYes": "Fermer",
   "officineAccountLogout": "Se déconnecter de ce téléphone",
   "officineAccountLogoutTitle": "Se déconnecter de ce téléphone ?",
-  "officineAccountLogoutBody": "Ce téléphone n’aura plus accès à l’espace officine. Le titulaire pourra l’ajouter de nouveau.",
-  "officineAccountInfoTitle": "Informations de l’officine",
+  "officineAccountLogoutBody": "Ce téléphone n’aura plus accès à l’espace pharmacie. Le titulaire pourra l’ajouter de nouveau.",
+  "officineAccountInfoTitle": "Informations de la pharmacie",
   "officineAccountAddress": "Adresse",
-  "officineAccountPhone": "Téléphone de l’officine",
-  "officineAccountNameNote": "Le nom de l’officine se change avec l’équipe Pokou.",
+  "officineAccountPhone": "Téléphone de la pharmacie",
+  "officineAccountNameNote": "Le nom de la pharmacie se change avec l’équipe Pokou.",
   "officineAccountSave": "Enregistrer",
   "officineAccountSaved": "Enregistré",
   "officineAccountHoursHint": "Lun.–sam., 8 h–21 h",
   "officineAccountWalletTitle": "Changer de wallet de réception",
-  "officineAccountWalletBody": "Le nouveau numéro doit être au nom de l’officine. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le wallet actuel.",
+  "officineAccountWalletBody": "Le nouveau numéro doit être au nom de la pharmacie. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le wallet actuel.",
   "officineAccountWalletPending": "Nouveau wallet en vérification : {phone}",
   "@officineAccountWalletPending": {
     "placeholders": {
@@ -9589,7 +9604,7 @@
       }
     }
   },
-  "officineAccountWalletName": "{phone} · au nom de l’officine",
+  "officineAccountWalletName": "{phone} · au nom de la pharmacie",
   "@officineAccountWalletName": {
     "placeholders": {
       "phone": {
@@ -10043,10 +10058,6 @@
   "pokoumojiVariantsHint": "Appui long : autres variantes",
   "statusAudioMute": "Couper le son",
   "statusAudioUnmute": "Remettre le son",
-  "statusAddText": "Ajouter un texte",
-  "statusOverlayHint": "Écris ton texte…",
-  "statusOverlayDragHint": "Fais glisser le texte pour le placer",
-  "statusTextSize": "Taille",
   "statusFilters": "Filtres",
   "statusFilterNone": "Aucun",
   "statusFilterWarm": "Chaud",
@@ -10067,5 +10078,9 @@
   },
   "statusMusicClipNote": "30 secondes au plus sont lues pendant le statut.",
   "statusMusicTooLarge": "Ce fichier audio est trop lourd (15 Mo au plus).",
-  "statusMusicUnreadable": "Ce fichier audio ne peut pas être lu."
+  "statusMusicUnreadable": "Ce fichier audio ne peut pas être lu.",
+  "statusReplyUnavailable": "Ce statut a expiré ou a été supprimé.",
+  "statusOverlayTextHint": "Écrire sur le média…",
+  "statusColorFilter": "Couleur",
+  "statusOriginalColor": "Original"
 }

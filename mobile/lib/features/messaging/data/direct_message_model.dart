@@ -145,7 +145,8 @@ class PollData {
   final int editWindowSeconds;
 
   /// Ma réponse ne peut plus changer.
-  bool isFinalAt(DateTime now) => myLocksAt != null && !now.isBefore(myLocksAt!);
+  bool isFinalAt(DateTime now) =>
+      myLocksAt != null && !now.isBefore(myLocksAt!);
 
   PollData withLocksAt(DateTime? locksAt) => PollData(
     id: id,
@@ -596,10 +597,13 @@ class DirectMessage {
   }
 }
 
-
 /// Le mode preuve d'une discussion à deux : le même pour les deux côtés.
 class DirectProofMode {
-  const DirectProofMode({required this.enabled, this.since, this.canDisable = false});
+  const DirectProofMode({
+    required this.enabled,
+    this.since,
+    this.canDisable = false,
+  });
 
   final bool enabled;
   final DateTime? since;
@@ -609,9 +613,12 @@ class DirectProofMode {
 
   static const off = DirectProofMode(enabled: false);
 
-  factory DirectProofMode.fromJson(Map<String, dynamic> json) => DirectProofMode(
-    enabled: json['enabled'] as bool? ?? false,
-    since: json['since'] != null ? parseServerTime(json['since'] as String) : null,
-    canDisable: json['can_disable'] as bool? ?? false,
-  );
+  factory DirectProofMode.fromJson(Map<String, dynamic> json) =>
+      DirectProofMode(
+        enabled: json['enabled'] as bool? ?? false,
+        since: json['since'] != null
+            ? parseServerTime(json['since'] as String)
+            : null,
+        canDisable: json['can_disable'] as bool? ?? false,
+      );
 }

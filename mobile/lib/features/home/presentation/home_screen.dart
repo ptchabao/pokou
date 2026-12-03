@@ -394,8 +394,8 @@ class _KoryCard extends ConsumerWidget {
   }
 }
 
-/// La carte Honam (maquette p.14) : blanche, « Honam · Pharmacies », « Tout
-/// voir », la commande en cours s'il y en a une, et « Envoyer une
+/// La carte Honam (maquette p.14) : verte (#1E7A46), « Honam · Pharmacies »,
+/// « Tout voir », la commande en cours s'il y en a une, et « Envoyer une
 /// ordonnance ».
 class _HonamCard extends ConsumerWidget {
   const _HonamCard({required this.onSeeAll});
@@ -408,16 +408,20 @@ class _HonamCard extends ConsumerWidget {
     final orders =
         ref.watch(honamOrdersProvider).valueOrNull ?? const <HonamOrder>[];
     final order = orders.where((o) => !o.isFinished).firstOrNull;
+    const ink = Colors.white;
     return _ModuleCard(
-      color: AppColors.surface,
-      border: AppColors.border,
+      color: AppColors.feedbackSuccess,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _CardHeader(
-            leading: const PokouModuleLogo(PokouModule.honam, size: 24),
+            leading: const PokouModuleLogo(
+              PokouModule.honam,
+              size: 24,
+              variant: PokouLogoVariant.symbolInverse,
+            ),
             title: '${l.navHonam} · ${l.homeHonamCardSubtitle}',
-            ink: AppColors.textPrimary,
+            ink: ink,
             onSeeAll: onSeeAll,
           ),
           if (order != null)
@@ -432,8 +436,9 @@ class _HonamCard extends ConsumerWidget {
               icon: const Icon(Icons.photo_camera_outlined, size: 18),
               label: Text(l.honamSend),
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.accentPrimaryDark,
-                side: const BorderSide(color: AppColors.accentPrimary),
+                foregroundColor: ink,
+                backgroundColor: ink.withValues(alpha: 0.12),
+                side: BorderSide(color: ink.withValues(alpha: 0.72)),
                 minimumSize: const Size.fromHeight(44),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -558,9 +563,7 @@ class _HonamInProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return Material(
-      color: AppColors.isDark
-          ? AppColors.warning.withValues(alpha: 0.16)
-          : const Color(0xFFFBF0D3),
+      color: AppColors.isDark ? AppColors.surface : const Color(0xFFFBF0D3),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),

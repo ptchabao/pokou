@@ -93,7 +93,15 @@ class OutboxService {
     // attendre la prochaine coupure pour vider une file héritée du
     // lancement précédent.
     if (_ws.isConnected) flush();
+    // Et à intervalle régulier : un envoi refusé par un 5xx passager reste
+    // en file, et si le socket ne se coupe jamais, la reconnexion seule ne
+    // le relançait pas — le message attendait indéfiniment.
+    _timer = Timer.periodic(const Duration(minutes: 2), (_) {
+      if (_ws.isConnected) flush();
+    });
   }
+
+  Timer? _timer;
 
   /// Renvoie tout ce qui attend, du plus ancien au plus récent. Le drapeau
   /// `_flushing` évite qu'une reconnexion instable (socket qui bat) lance
@@ -217,6 +225,7 @@ class OutboxService {
 
   void dispose() {
     _subscription?.cancel();
+    _timer?.cancel();
     _replayed.close();
   }
 }
@@ -287,7 +296,9 @@ Future<void> _rejouer(Ref ref, PendingAction action) async {
     case 'message:viewed':
       await messaging.markViewOnceViewed(action.targetId);
     case 'group:viewed':
-      final groupId = int.tryParse(action.payload?['group_id']?.toString() ?? '');
+      final groupId = int.tryParse(
+        action.payload?['group_id']?.toString() ?? '',
+      );
       if (groupId != null) {
         await ref
             .read(groupRepositoryProvider)

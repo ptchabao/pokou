@@ -496,7 +496,7 @@ def public_badge(db: Session, user: User) -> dict:
     en premier, puis « Géré par » suivi du nom vérifié (maquette Pro 5)."""
     pharmacy = pharmacy_pro(db, user.id)
     if pharmacy is not None:
-        return {"badge": "PRO", "display_name": pharmacy.name, "managed_by": user.full_name, "activity": "Officine"}
+        return {"badge": "PRO", "display_name": pharmacy.name, "managed_by": user.full_name, "activity": "Pharmacie"}
     sub = _subscription(db, user.id)
     application = _pro_application(db, user.id)
     if (

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import '../../../core/crypto/undecryptable.dart';
 import '../../../core/api/api_client.dart';
 import '../../../core/crypto/e2ee_outcome.dart';
@@ -226,8 +227,21 @@ class MessagingRepository {
       // message à l'instant (une enveloppe ne s'ouvre qu'une fois) et être
       // en train de ranger le clair. On le lui laisse le temps avant de
       // demander une re-livraison à l'expéditeur.
-      final elsewhere = await _openedElsewhere(message);
-      if (elsewhere != null) return elsewhere;
+      //
+      // Seulement pour un message RÉCENT : un vieux message qui ne s'ouvre
+      // pas (nouvel appareil, session réinitialisée) n'est pas en train
+      // d'être rangé ailleurs. L'attendre coûtait ~0,9 s par message, et une
+      // page d'historique pouvait mettre plus d'une minute à s'afficher.
+      final recent =
+          DateTime.now().difference(message.createdAt) <
+          const Duration(minutes: 2);
+      if (recent) {
+        final elsewhere = await _openedElsewhere(message);
+        if (elsewhere != null) return elsewhere;
+      } else {
+        final cached = await _cachedOpen(message);
+        if (cached != null) return cached;
+      }
       // Reçu de nouvel essai : seulement pour un message REÇU — le mien,
       // c'est moi qui en ai le clair.
       if (message.senderId == peerUserId) {
@@ -239,6 +253,20 @@ class MessagingRepository {
       // quelque chose cloche.
       return message;
     }
+  }
+
+  /// Une seule lecture du cache, sans attente : le clair rangé par un autre
+  /// chemin (notification, envoi) s'il existe déjà.
+  Future<DirectMessage?> _cachedOpen(DirectMessage message) async {
+    final store = _store;
+    if (store == null) return null;
+    try {
+      final cached = (await store.decryptedFor([message.id]))[message.id];
+      if (cached != null && cached.editedAt == message.editedAt) {
+        return message.resolvedWith(cached);
+      }
+    } catch (_) {}
+    return null;
   }
 
   /// Voir GroupRepository.openedElsewhereWait.
@@ -323,7 +351,17 @@ class MessagingRepository {
   /// Une page d'historique, la plus récente quand `skip` vaut 0. `total` est
   /// le nombre de messages que le serveur connaît : la différence avec ce
   /// qu'on a déjà chargé dit s'il reste des pages plus anciennes.
-  Future<({List<DirectMessage> items, int total})> getConversationPage(
+  ///
+  /// `serverIds` : TOUS les identifiants de la page, y compris ceux d'un
+  /// élément illisible écarté par [parseHistoryItems]. La réconciliation du
+  /// cache s'en sert : un message que le serveur rend encore n'a pas été
+  /// supprimé, même si cette version ne sait pas le lire — l'effacer
+  /// détruisait le seul clair qu'on en avait. `count` : le nombre brut
+  /// d'éléments, pour que la pagination ne saute ni ne répète rien.
+  Future<
+    ({List<DirectMessage> items, int total, Set<String> serverIds, int count})
+  >
+  getConversationPage(
     int contactUserId, {
     int skip = 0,
     int limit = kHistoryPageSize,
@@ -333,11 +371,10 @@ class MessagingRepository {
     );
     final items = (response['items'] as List).cast<Map<String, dynamic>>();
     return (
-      items: await _resolveEncrypted(
-        parseHistoryItems(items),
-        contactUserId,
-      ),
+      items: await _resolveEncrypted(parseHistoryItems(items), contactUserId),
       total: response['total'] as int? ?? items.length,
+      serverIds: historyItemIds(items),
+      count: items.length,
     );
   }
 
@@ -739,12 +776,26 @@ List<DirectMessage> parseHistoryItems(List<Map<String, dynamic>> items) {
   for (final item in items) {
     try {
       parsed.add(DirectMessage.fromJson(item));
-    } catch (_) {
-      // Écarté, pas bloquant.
+    } catch (error) {
+      // Écarté de l'affichage, pas bloquant — mais PAS oublié : son
+      // identifiant reste dans [historyItemIds], et la réconciliation ne
+      // touche donc pas à sa copie locale déjà ouverte.
+      debugPrint('historique : élément illisible ${item['id']} ($error)');
     }
   }
   return parsed;
 }
+
+/// Les identifiants de TOUS les éléments d'une page, lisibles ou non.
+///
+/// Un élément que [parseHistoryItems] écarte existe toujours sur le serveur :
+/// si la réconciliation ne voyait que les messages lus, elle l'effaçait du
+/// cache — avec son clair, irrécupérable puisque l'enveloppe ne s'ouvre
+/// qu'une fois.
+Set<String> historyItemIds(List<Map<String, dynamic>> items) => {
+  for (final item in items)
+    if (item['id'] != null) item['id'].toString(),
+};
 
 /// Résultat de `GET /contacts/lookup` — ce qu'on sait d'un numéro touché
 /// avant de décider quoi faire (ouvrir la conversation, ou proposer

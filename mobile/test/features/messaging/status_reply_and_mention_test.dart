@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokou/features/groups/presentation/mention_picker.dart';
 import 'package:pokou/features/messaging/presentation/status_reply.dart';
@@ -13,10 +13,32 @@ void main() {
       final sent = encodeStatusReply(
         caption: 'Vue sur le mont\nAgou',
         text: 'Superbe vue !',
+        statusId: 'status-abc-42',
       );
       final decoded = decodeStatusReply(sent, l);
       expect(decoded?.caption, 'Vue sur le mont Agou');
       expect(decoded?.text, 'Superbe vue !');
+      expect(decoded?.statusId, 'status-abc-42');
+    });
+
+    testWidgets('StatusReplyCard déclenche onTap quand il est fourni', (
+      tester,
+    ) async {
+      var tapped = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StatusReplyCard(
+              title: 'Kofi · Statut',
+              caption: 'Photo',
+              isMine: true,
+              onTap: () => tapped = true,
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Kofi · Statut'));
+      expect(tapped, isTrue);
     });
 
     test('l’ancien format reste reconnu, un message ordinaire non', () {

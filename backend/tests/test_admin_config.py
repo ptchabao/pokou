@@ -138,9 +138,10 @@ def test_pays_de_test_video_et_officines_demo(client):
     config = done.json()["config"]
     assert config["test_only"] is False and config["honam_demo_pharmacies"] is False
     assert config["discover_video_url"] == "https://www.youtube.com/watch?v=exemple"
-    # Non renseignés : la valeur par défaut du pays reste ; une vidéo vide est effacée.
+    # Non renseignés : la valeur par défaut du pays reste.
     kept = client.put("/api/v1/admin/countries/FR", json=_country_body(discover_video_url=""), headers=admin).json()
-    assert kept["config"]["test_only"] is True and kept["config"]["discover_video_url"] is None
+    assert kept["config"]["test_only"] is True
+    assert kept["config"]["discover_video_url"] == "https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS"
     # La vidéo arrive dans la configuration lue par l'app.
     client.put("/api/v1/admin/countries/TG", json=_country_body(
         modules=["discussions", "assime"], discover_video_url="https://youtu.be/abc"), headers=admin)

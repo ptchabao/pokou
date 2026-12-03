@@ -30,6 +30,9 @@ class CountryConfig {
   /// la console. `null` : l'entrée ne s'affiche pas.
   final String? discoverVideoUrl;
 
+  static const defaultDiscoverVideoUrl =
+      'https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS';
+
   /// Kory Plus : les frais d'ouverture d'une tontine, HT, par membre
   /// (`null` si le serveur ne les a pas donnés).
   final int? koryPlusFeeHt;
@@ -87,14 +90,23 @@ class CountryConfig {
         },
         vatRate: 0.18,
         deliveryPrice: 1000,
+        discoverVideoUrl: defaultDiscoverVideoUrl,
       );
     }
     if (phone != null && phone.startsWith('+225')) {
       return const CountryConfig(
         country: 'CI',
-        modules: {'discussions', 'kory', 'kory_plus', 'honam', 'assime'},
+        modules: {
+          'discussions',
+          'kory',
+          'kory_plus',
+          'honam',
+          'assime',
+          'certified',
+        },
         vatRate: 0.18,
         deliveryPrice: 1500,
+        discoverVideoUrl: defaultDiscoverVideoUrl,
       );
     }
     // Pays de TEST (backend/app/core/countries.py) : les testeurs en France.
@@ -112,11 +124,13 @@ class CountryConfig {
         vatRate: 0.18,
         deliveryPrice: 1000,
         testOnly: true,
+        discoverVideoUrl: defaultDiscoverVideoUrl,
       );
     }
     return const CountryConfig(
       country: null,
       modules: {'discussions', 'kory', 'kory_plus', 'honam', 'assime'},
+      discoverVideoUrl: defaultDiscoverVideoUrl,
     );
   }
 }

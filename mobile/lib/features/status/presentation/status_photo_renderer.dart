@@ -70,10 +70,7 @@ Future<Uint8List> renderStatusPhoto(
       textAlign: TextAlign.center,
       textDirection: textDirection,
     )..layout(maxWidth: width - padding * 2);
-    final box = Size(
-      painter.width + padding * 2,
-      painter.height + padding * 2,
-    );
+    final box = Size(painter.width + padding * 2, painter.height + padding * 2);
     final origin = statusOverlayOffset(
       overlay,
       Size(width.toDouble(), height.toDouble()),

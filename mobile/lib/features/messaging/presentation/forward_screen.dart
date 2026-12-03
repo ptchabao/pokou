@@ -190,11 +190,13 @@ class _ForwardScreenState extends ConsumerState<ForwardScreen> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final recents =
-        ref.watch(discussionsProvider).valueOrNull ?? const <ConversationSummary>[];
+        ref.watch(discussionsProvider).valueOrNull ??
+        const <ConversationSummary>[];
     final contacts = ref.watch(contactsProvider).valueOrNull ?? const [];
     final aboutByUser = {
       for (final contact in contacts)
-        if (contact.contactUserId != null) contact.contactUserId!: contact.about,
+        if (contact.contactUserId != null)
+          contact.contactUserId!: contact.about,
     };
 
     // Récentes : les discussions de la liste, sans inconnus ni bots — on
@@ -202,7 +204,12 @@ class _ForwardScreenState extends ConsumerState<ForwardScreen> {
     final recentTargets = <ForwardTarget>[
       for (final d in recents)
         if (d.kind == 'group' && d.id != null)
-          ForwardTarget.group(d.id!, d.name, avatar: d.avatar, subtitle: l.forwardGroup)
+          ForwardTarget.group(
+            d.id!,
+            d.name,
+            avatar: d.avatar,
+            subtitle: l.forwardGroup,
+          )
         else if (d.kind == 'contact' &&
             !d.isUnknownContact &&
             !d.isBot &&

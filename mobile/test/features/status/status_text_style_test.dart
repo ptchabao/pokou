@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokou/features/status/data/status_model.dart';
 import 'package:pokou/features/status/data/status_text_style.dart';
@@ -25,20 +26,21 @@ void main() {
     }
   });
 
-  test('une ancienne version ne voit que le texte : le style est invisible', () {
-    final sent = StatusTextStyle.encode(
-      const StatusTextStyle(background: 3, font: 1),
-      'Bonne fête',
-    );
-    final visible = sent.replaceAll(RegExp('[⁣​‌]'), '');
-    expect(visible, 'Bonne fête');
-  });
+  test(
+    'une ancienne version ne voit que le texte : le style est invisible',
+    () {
+      final sent = StatusTextStyle.encode(
+        const StatusTextStyle(background: 3, font: 1),
+        'Bonne fête',
+      );
+      final visible = sent.replaceAll(RegExp('[⁣​‌]'), '');
+      expect(visible, 'Bonne fête');
+    },
+  );
 
   test('un style inconnu ou abîmé ne casse rien', () {
     // Indice hors palette (version future) : premier fond.
-    final (style, text) = StatusTextStyle.decode(
-      '⁣${'​' * 40}⁣⁣Salut',
-    );
+    final (style, text) = StatusTextStyle.decode('⁣${'​' * 40}⁣⁣Salut');
     expect(style.background, 0);
     expect(text, 'Salut');
     // Marqueur incomplet : tout est du texte.
@@ -65,5 +67,27 @@ void main() {
   test('un mot court s\'écrit en grand, un long texte reste lisible', () {
     expect(StatusTextStyle.fontSizeFor('Merci'), 34);
     expect(StatusTextStyle.fontSizeFor('a' * 300), 18);
+  });
+
+  testWidgets('StatusMediaTint n\'applique de filtre que pour indice > 0', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Column(
+          children: [
+            StatusMediaTint(
+              backgroundIndex: 0,
+              child: SizedBox(key: Key('raw')),
+            ),
+            StatusMediaTint(
+              backgroundIndex: 2,
+              child: SizedBox(key: Key('tinted')),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(find.byType(ColorFiltered), findsOneWidget);
   });
 }

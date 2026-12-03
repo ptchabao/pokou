@@ -32,10 +32,16 @@ void main() {
       for (final locale in L.supportedLocales) {
         final l = lookupL(locale);
         for (final audience in StatusAudience.values) {
-          expect(audience.labelOf(l), isNotEmpty,
-              reason: 'libellé manquant en ${locale.languageCode}');
-          expect(audience.descriptionOf(l), isNotEmpty,
-              reason: 'explication manquante en ${locale.languageCode}');
+          expect(
+            audience.labelOf(l),
+            isNotEmpty,
+            reason: 'libellé manquant en ${locale.languageCode}',
+          );
+          expect(
+            audience.descriptionOf(l),
+            isNotEmpty,
+            reason: 'explication manquante en ${locale.languageCode}',
+          );
         }
       }
     });
@@ -43,7 +49,10 @@ void main() {
 
   group('StatusPrivacy.fromJson', () {
     test('lit le réglage et sa liste', () {
-      final parsed = StatusPrivacy.fromJson({'mode': 'EXCEPT', 'user_ids': [4, 7]});
+      final parsed = StatusPrivacy.fromJson({
+        'mode': 'EXCEPT',
+        'user_ids': [4, 7],
+      });
       expect(parsed.audience, StatusAudience.except);
       expect(parsed.userIds, [4, 7]);
     });

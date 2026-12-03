@@ -10,7 +10,7 @@ Les règles des services restent celles des services :
 - Kory : Pokou ne touche jamais l'argent. L'équipe peut CLÔTURER une
   collecte frauduleuse ou DISSOUDRE une tontine, avec un motif ; elle ne
   modifie jamais un montant ni une contribution.
-- Honam : l'ordonnance ne se montre qu'à l'officine destinataire. La console
+- Honam : l'ordonnance ne se montre qu'à la pharmacie destinataire. La console
   voit les métadonnées d'une commande (étapes, montants, remboursement),
   jamais l'image ni les produits ni les notes du patient.
 - Assimé et Pokou certifié : les décisions sont des décisions humaines,
@@ -112,7 +112,7 @@ def queues(user: User = Depends(require_permission("dashboard.view")), db: Sessi
     add("sellers", "Vendeurs à vérifier",
         n(db.query(func.count(SellerVerificationApplication.id)).filter(SellerVerificationApplication.status == "PENDING")),
         "/assime/?tab=verifications", "assime.view")
-    add("pharmacies", "Officines à valider (wallet)",
+    add("pharmacies", "Pharmacies à valider (wallet)",
         n(db.query(func.count(Pharmacy.id)).filter(Pharmacy.wallet_verified.is_(False), Pharmacy.status != "EXCLUDED")),
         "/honam/?tab=pharmacies", "honam.view")
     add("couriers", "Candidatures de coursiers",
@@ -551,7 +551,7 @@ def honam_order_detail(order_id: int, user: User = Depends(require_permission("h
         if actor_id == order.patient_id:
             return "Patient"
         if actor_id in staff:
-            return "Officine"
+            return "Pharmacie"
         if actor_id == order.courier_id:
             return "Coursier"
         actor = people.get(actor_id)
@@ -597,9 +597,9 @@ def honam_order_cancel(
     db: Session = Depends(get_db),
 ):
     """Annuler une commande pour cause de litige. Si le patient a payé
-    l'officine (wallet à wallet), le remboursement complet lui est dû : le
+    la pharmacie (wallet à wallet), le remboursement complet lui est dû : le
     flux existant prend le relais (2 h pour rembourser, sinon suspension
-    automatique de l'officine, HON-35 ; le patient confirme la réception)."""
+    automatique de la pharmacie, HON-35 ; le patient confirme la réception)."""
     from app.services.honam import rules
     from app.services.honam.order_notifications import notify_order_state_changed
     order = _get_order(db, order_id)
@@ -668,7 +668,7 @@ def honam_pharmacies_search(
 def _get_pharmacy(db: Session, pharmacy_id: int) -> Pharmacy:
     pharmacy = db.get(Pharmacy, pharmacy_id)
     if pharmacy is None:
-        raise HTTPException(status_code=404, detail="Officine introuvable")
+        raise HTTPException(status_code=404, detail="Pharmacie introuvable")
     return pharmacy
 
 
@@ -710,12 +710,12 @@ def honam_pharmacy_suspend(
     les suspensions automatiques de HON-35 le font)."""
     p = _get_pharmacy(db, pharmacy_id)
     if p.status != "ACTIVE":
-        raise HTTPException(status_code=409, detail="Cette officine n'est pas active")
+        raise HTTPException(status_code=409, detail="Cette pharmacie n'est pas active")
     reason = body.reason.strip()
     p.status = "SUSPENDED"
     p.suspension_reason = f"Équipe Pokou : {reason}"[:255]
     staff = [s.user_id for s in db.query(PharmacyStaff).filter(PharmacyStaff.pharmacy_id == p.id)]
-    notify(db, staff, service="honam", title=p.name, body=f"Officine suspendue par l'équipe Pokou. Motif : « {reason} »")
+    notify(db, staff, service="honam", title=p.name, body=f"Pharmacie suspendue par l'équipe Pokou. Motif : « {reason} »")
     _audit(db, user, "pharmacy_suspend", "pharmacy", p.id, {"reason": reason}, request)
     db.commit()
     return honam_pharmacy_detail(p.id, user, db)
@@ -733,7 +733,7 @@ def honam_pharmacy_reactivate(
     from app.services.honam import rules
     p = _get_pharmacy(db, pharmacy_id)
     if p.status == "ACTIVE":
-        raise HTTPException(status_code=409, detail="Cette officine est déjà active")
+        raise HTTPException(status_code=409, detail="Cette pharmacie est déjà active")
     previous = p.status
     p.status = "ACTIVE"
     p.suspension_reason = None

@@ -1,4 +1,4 @@
-// Honam — espace officine (application web installable, BM-08).
+// Honam — espace pharmacie (application web installable, BM-08).
 //
 // Aucun texte venu du serveur n'est inséré comme HTML : tout passe par
 // `el()` et `textContent`. Une ordonnance, un nom de patient ou un motif de
@@ -64,7 +64,7 @@ function errorBox(message) {
 
 // ── Session ──────────────────────────────────────────────────────────────
 // Le jeton d'accès reste en mémoire ; le jeton de rafraîchissement est
-// gardé dans le navigateur pour qu'une officine ne refasse pas un SMS toutes
+// gardé dans le navigateur pour qu'une pharmacie ne refasse pas un SMS toutes
 // les 30 minutes. La page n'exécute que son propre script (CSP du serveur).
 
 async function refresh() {
@@ -123,7 +123,7 @@ function showLogin(message) {
     showDashboard();
   }
   render(
-    el("h1", {}, "Espace officine"),
+    el("h1", {}, "Espace pharmacie"),
     el("div", { class: "card" },
       el("p", { class: "muted" }, "Connectez-vous avec le numéro du pharmacien titulaire ou d'un collaborateur."),
       message ? errorBox(message) : null,
@@ -148,12 +148,12 @@ async function showDashboard(tab = "") {
     me = await api("/honam/pharmacy/me");
     orders = await api(`/honam/pharmacy/orders${tab ? `?status=${tab}` : ""}`);
   } catch (e) {
-    return render(el("h1", {}, "Espace officine"), errorBox(e.message));
+    return render(el("h1", {}, "Espace pharmacie"), errorBox(e.message));
   }
   const p = me.pharmacy;
   const banner = !me.visible ? el("div", { class: "card", role: "status" },
     el("span", { class: "pill danger" }, "Non visible des patients"),
-    el("p", {}, p.status !== "ACTIVE" ? `Officine suspendue : ${p.suspension_reason || ""}` :
+    el("p", {}, p.status !== "ACTIVE" ? `Pharmacie suspendue : ${p.suspension_reason || ""}` :
       !p.wallet_verified ? "Votre wallet n'est pas encore vérifié par l'équipe Pokou." :
       "Abonnement ou crédit à renouveler.")) : null;
 
@@ -167,7 +167,7 @@ async function showDashboard(tab = "") {
     el("h1", {}, p.name),
     banner,
     el("div", { class: "card" },
-      el("div", { class: "row" }, duty, el("label", { for: "duty", class: "m0" }, "Officine de garde")),
+      el("div", { class: "row" }, duty, el("label", { for: "duty", class: "m0" }, "Pharmacie de garde")),
       el("p", { class: "muted" }, p.address, " · ", p.phone),
       el("div", { class: "stats" },
         stat("Reçues ce mois", me.stats_month.received), stat("Payées", me.stats_month.paid),
@@ -280,7 +280,7 @@ async function showOrder(id) {
       el("p", {}, "À rembourser : ", el("span", { class: "amount" }, fcfa(o.refund_due))),
       el("p", {}, "Uniquement sur le numéro qui a payé : ", el("strong", {}, o.refund_to_phone || "")),
       o.refund_confirmed_at ? el("span", { class: "pill success" }, "Reçu par la patiente") :
-        el("span", { class: "pill danger" }, "Sous 2 h, sinon l'officine est suspendue")));
+        el("span", { class: "pill danger" }, "Sous 2 h, sinon la pharmacie est suspendue")));
   }
   if (o.courier_name && ["READY", "IN_DELIVERY"].includes(o.status)) {
     sections.push(el("button", { on: { click: () => {

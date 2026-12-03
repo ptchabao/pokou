@@ -46,9 +46,14 @@ const _kMaxVideoDuration = Duration(seconds: 60);
 /// statuts, façon WhatsApp/Instagram stories. Marque chaque statut comme vu
 /// dès qu'il s'affiche (sauf les siens, voir POST /status/{id}/view côté API).
 class StoryViewerScreen extends ConsumerStatefulWidget {
-  const StoryViewerScreen({super.key, required this.item});
+  const StoryViewerScreen({
+    super.key,
+    required this.item,
+    this.initialIndex = 0,
+  });
 
   final StatusFeedItem item;
+  final int initialIndex;
 
   @override
   ConsumerState<StoryViewerScreen> createState() => _StoryViewerScreenState();
@@ -77,6 +82,9 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     // Pas de capture d'écran d'un statut pendant qu'on le regarde
     // (FLAG_SECURE sur Android, le canal de la vue unique).
     unawaited(SecureScreen.acquire());
+    _index = widget.item.statuses.isEmpty
+        ? 0
+        : widget.initialIndex.clamp(0, widget.item.statuses.length - 1);
     _controller = AnimationController(vsync: this, duration: _kStoryDuration)
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _next();
@@ -242,6 +250,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
   /// son expéditeur. Sans ce rangement local, la réponse arrivait bien chez
   /// l'auteur, mais l'échange paraissait vide de notre côté.
   Future<void> _sendToAuthor(String text, L l) async {
+    final currentStatus = widget.item.statuses[_index];
     final saved = await ref
         .read(messagingRepositoryProvider)
         .send(
@@ -249,7 +258,11 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
           // La citation du statut voyage DANS le message chiffré (voir
           // messaging/presentation/status_reply.dart) : la discussion
           // l'affiche en carte « {Nom} · Statut ».
-          content: encodeStatusReply(caption: _replyCaption(l), text: text),
+          content: encodeStatusReply(
+            caption: _replyCaption(l),
+            text: text,
+            statusId: currentStatus.id,
+          ),
         );
     final store = ref.read(pokouMessageStoreProvider);
     await store.saveDirect([saved]);
@@ -448,7 +461,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (_captionOf(status) case final caption?)
-                        _StoryCaption(text: caption),
+                        _StoryCaption(text: caption, style: status.textStyle),
                       if (mine &&
                           !isLot1(
                             ref.watch(currentCountryConfigProvider).modules,
@@ -472,13 +485,14 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                                 // La progression continue pendant la feuille : on la
                                 // met en pause, sinon le statut défile derrière elle.
                                 _controller.stop();
+                                final navigator = Navigator.of(context);
                                 StatusViewersSheet.show(
                                   context,
                                   status: status,
                                 ).then((deleted) {
                                   if (deleted == true && mounted) {
                                     ref.invalidate(statusFeedProvider);
-                                    Navigator.of(context).maybePop();
+                                    navigator.maybePop();
                                     return;
                                   }
                                   if (mounted) _controller.forward();
@@ -774,10 +788,13 @@ class _StoryContent extends ConsumerWidget {
     if (media == null) return const ColoredBox(color: Colors.black);
 
     if (status.contentType == 'VIDEO') {
-      return _StoryVideo(
-        media: media,
-        effects: status.effects,
-        onReady: onVideoReady,
+      return StatusMediaTint(
+        backgroundIndex: status.textStyle.background,
+        child: _StoryVideo(
+          media: media,
+          effects: status.effects,
+          onReady: onVideoReady,
+        ),
       );
     }
 
@@ -789,13 +806,16 @@ class _StoryContent extends ConsumerWidget {
       child: StatusEffectsFrame(
         effects: status.effects,
         // Plein écran : pas de `decodeWidth`, la définition est le sujet.
-        child: MediaImage.meta(
-          media,
-          fit: BoxFit.contain,
-          placeholder: const ColoredBox(
-            color: Colors.black,
-            child: Center(
-              child: CircularProgressIndicator(color: Colors.white),
+        child: StatusMediaTint(
+          backgroundIndex: status.textStyle.background,
+          child: MediaImage.meta(
+            media,
+            fit: BoxFit.contain,
+            placeholder: const ColoredBox(
+              color: Colors.black,
+              child: Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              ),
             ),
           ),
         ),
@@ -806,9 +826,10 @@ class _StoryContent extends ConsumerWidget {
 
 /// La légende d'un statut média, au-dessus des commandes du bas.
 class _StoryCaption extends StatelessWidget {
-  const _StoryCaption({required this.text});
+  const _StoryCaption({required this.text, required this.style});
 
   final String text;
+  final StatusTextStyle style;
 
   @override
   Widget build(BuildContext context) {
@@ -823,12 +844,14 @@ class _StoryCaption extends StatelessWidget {
           child: Text(
             text,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              height: 1.3,
-              shadows: [Shadow(color: Colors.black54, blurRadius: 4)],
-            ),
+            style: style
+                .textStyle(text)
+                .copyWith(
+                  color: Colors.white,
+                  fontSize: 16,
+                  height: 1.3,
+                  shadows: const [Shadow(color: Colors.black87, blurRadius: 6)],
+                ),
           ),
         ),
       ),

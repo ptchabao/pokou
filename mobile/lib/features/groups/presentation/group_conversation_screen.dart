@@ -462,7 +462,7 @@ class _GroupConversationScreenState
               },
               onMore: () async {
                 Navigator.pop(sheetContext);
-                final emoji = await promptCustomEmoji(context);
+                final emoji = await pickReactionEmoji(context);
                 if (emoji != null && emoji.isNotEmpty) _reactTo(message, emoji);
               },
             ),

@@ -224,7 +224,7 @@ final _inDelivery = _order(
     ('ACCEPTED', null, 90),
     ('ACCEPTED', 'Paiement déclaré par le patient', 84),
     ('PAID', null, 71),
-    ('READY', "Coursier en route vers l'officine", 40),
+    ('READY', "Coursier en route vers la pharmacie", 40),
     ('IN_DELIVERY', null, 12),
   ]),
 );

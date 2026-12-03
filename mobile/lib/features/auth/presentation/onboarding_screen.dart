@@ -1,11 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
+import '../../../core/media/image_cropper.dart';
+import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
+import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/widgets/contact_avatar.dart';
+import '../../../core/widgets/pokou_sheet.dart';
 import '../../../core/widgets/pokou_background.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../contacts/data/contact_model.dart';
@@ -218,9 +225,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // La photo est facultative et s'ajoute depuis le profil : le
-                // cercle annonce sa place sans la réclamer ici.
-                Tooltip(message: l.onbPhotoLater, child: const _AvatarSlot()),
+                Tooltip(
+                  message: l.chatXChangePhoto,
+                  child: const _AvatarSlot(),
+                ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: TextField(
@@ -248,40 +256,43 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             // Consentements FACULTATIFS, désactivés par défaut (AUTH-09).
             // Séparés l'un de l'autre : un consentement groupé ne vaut pas
             // consentement.
-            Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
+            Material(
+              color: AppColors.surface,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.lg),
-                border: Border.all(color: AppColors.border),
+                side: BorderSide(color: AppColors.border),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l.onbOptional.toUpperCase(),
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 11,
-                      letterSpacing: 0.6,
-                      fontWeight: FontWeight.w700,
+              clipBehavior: Clip.antiAlias,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.onbOptional.toUpperCase(),
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                        letterSpacing: 0.6,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: _analytics,
-                    onChanged: (v) => setState(() => _analytics = v),
-                    title: Text(l.onbAnalytics),
-                    subtitle: Text(l.onbAnalyticsSub),
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: _marketing,
-                    onChanged: (v) => setState(() => _marketing = v),
-                    title: Text(l.onbMarketing),
-                    subtitle: Text(l.onbMarketingSub),
-                  ),
-                ],
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: _analytics,
+                      onChanged: (v) => setState(() => _analytics = v),
+                      title: Text(l.onbAnalytics),
+                      subtitle: Text(l.onbAnalyticsSub),
+                    ),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: _marketing,
+                      onChanged: (v) => setState(() => _marketing = v),
+                      title: Text(l.onbMarketing),
+                      subtitle: Text(l.onbMarketingSub),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -453,42 +464,149 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 }
 
-/// La place de la photo : un cercle et un petit appareil photo.
-class _AvatarSlot extends StatelessWidget {
+/// La place de la photo lors de la configuration initiale du profil.
+class _AvatarSlot extends ConsumerStatefulWidget {
   const _AvatarSlot();
 
   @override
-  Widget build(BuildContext context) => Stack(
-    clipBehavior: Clip.none,
-    children: [
-      Container(
-        width: 64,
-        height: 64,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.terracottaTint,
-          border: Border.all(color: AppColors.border),
+  ConsumerState<_AvatarSlot> createState() => _AvatarSlotState();
+}
+
+class _AvatarSlotState extends ConsumerState<_AvatarSlot> {
+  MediaMeta? _avatar;
+  bool _uploading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _avatar = ref.read(authControllerProvider).user?.avatar;
+  }
+
+  Future<void> _changeAvatar() async {
+    final l = L.of(context);
+    final source = await showPokouSheet<ImageSource>(
+      scrollable: true,
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: Text(l.profileGallery),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: Text(l.profileCamera),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
+            ),
+          ],
         ),
-        child: Icon(Icons.person_outline, color: AppColors.accentPrimaryDark),
       ),
-      Positioned(
-        right: -2,
-        bottom: -2,
-        child: Container(
-          padding: const EdgeInsets.all(4),
-          decoration: const BoxDecoration(
-            color: AppColors.accentPrimary,
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(
-            Icons.photo_camera_outlined,
-            size: 14,
-            color: Colors.white,
-          ),
+    );
+    if (source == null) return;
+
+    final picked = await ImagePicker().pickImage(
+      source: source,
+      imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
+    );
+    if (picked == null || !mounted) return;
+
+    final bytes = await picked.readAsBytes();
+    if (!mounted) return;
+    final cropped = await cropSquareImage(context, bytes);
+    if (cropped == null || !mounted) return;
+
+    setState(() => _uploading = true);
+    try {
+      final uploaded = await ref
+          .read(mediaRepositoryProvider)
+          .upload(
+            bytes: cropped,
+            filename: '${picked.name}.png',
+            mimeType: 'image/png',
+            messageType: 'IMAGE',
+          );
+      final updated = await ref
+          .read(profileRepositoryProvider)
+          .updateMine(avatarMediaId: uploaded.id);
+      if (!mounted) return;
+      setState(() {
+        _avatar = updated.avatar;
+        _uploading = false;
+      });
+      unawaited(ref.read(authControllerProvider.notifier).reloadProfile());
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _uploading = false);
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.profileAvatarFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Semantics(
+      button: true,
+      label: l.chatXChangePhoto,
+      child: GestureDetector(
+        onTap: _uploading ? null : _changeAvatar,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            if (_avatar != null)
+              ContactAvatar(avatar: _avatar, displayName: '', size: 64)
+            else
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.terracottaTint,
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Icon(
+                  Icons.person_outline,
+                  color: AppColors.accentPrimaryDark,
+                ),
+              ),
+            Positioned(
+              right: -2,
+              bottom: -2,
+              child: Container(
+                width: 24,
+                height: 24,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.accentPrimary,
+                  shape: BoxShape.circle,
+                ),
+                child: _uploading
+                    ? const SizedBox(
+                        width: 12,
+                        height: 12,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.photo_camera_outlined,
+                        size: 14,
+                        color: Colors.white,
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
-    ],
-  );
+    );
+  }
 }
 
 /// L'étiquette « IA » à côté du nom de Baba.

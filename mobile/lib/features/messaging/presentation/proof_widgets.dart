@@ -29,12 +29,19 @@ class ProofModeBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
-          const Icon(Icons.gavel_outlined, size: 18, color: AppColors.feedbackInfo),
+          const Icon(
+            Icons.gavel_outlined,
+            size: 18,
+            color: AppColors.feedbackInfo,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: RichText(
               text: TextSpan(
-                style: const TextStyle(fontSize: 13, color: AppColors.feedbackInfo),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.feedbackInfo,
+                ),
                 children: [
                   if (activatedBy != null) ...[
                     TextSpan(
@@ -95,7 +102,9 @@ class ProofKeptMessage extends StatelessWidget {
     return Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
-        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.8),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.8,
+        ),
         margin: const EdgeInsets.symmetric(vertical: 2),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
@@ -107,7 +116,13 @@ class ProofKeptMessage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (!isMine)
-              Text(author, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+              Text(
+                author,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                ),
+              ),
             if (content != null)
               Text(
                 content!,
@@ -129,14 +144,21 @@ class ProofKeptMessage extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.gavel_outlined, size: 14, color: AppColors.textSecondary),
+                Icon(
+                  Icons.gavel_outlined,
+                  size: 14,
+                  color: AppColors.textSecondary,
+                ),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
                     _edited
                         ? '${L.of(context).convEdited} · ${TimeOfDay.fromDateTime(editedAt!.toLocal()).format(context)}'
                         : L.of(context).deletedKept,
-                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
               ],
@@ -147,7 +169,6 @@ class ProofKeptMessage extends StatelessWidget {
     );
   }
 }
-
 
 /// Le message système du mode preuve : au centre, comme un appel terminé —
 /// c'est un évènement de la discussion, pas la parole de quelqu'un.
@@ -169,10 +190,20 @@ class ProofModeNotice extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.gavel_outlined, size: 14, color: AppColors.feedbackInfo),
+            const Icon(
+              Icons.gavel_outlined,
+              size: 14,
+              color: AppColors.feedbackInfo,
+            ),
             const SizedBox(width: 6),
             Flexible(
-              child: Text(text, style: const TextStyle(fontSize: 12, color: AppColors.feedbackInfo)),
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.feedbackInfo,
+                ),
+              ),
             ),
           ],
         ),

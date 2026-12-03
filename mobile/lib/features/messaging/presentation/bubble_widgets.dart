@@ -1,10 +1,12 @@
+import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
 import '../data/direct_message_model.dart';
-import '../../../core/widgets/pokou_context_menu.dart';
+import '../../../core/widgets/pokou_sheet.dart';
 
 /// Émojis de réaction rapide, façon barre WhatsApp — six choix courants
 /// suffisent à la plupart des réactions, le bouton "plus" couvre le reste
@@ -56,32 +58,60 @@ class ReactionQuickBar extends StatelessWidget {
   }
 }
 
-/// Boîte de dialogue minimale pour un émoji "libre" — le clavier du système
-/// donne déjà accès à tous les émojis (onglet dédié), inutile d'embarquer un
-/// sélecteur pour n'en choisir qu'un.
-Future<String?> promptCustomEmoji(BuildContext context) {
-  final controller = TextEditingController();
-  return showDialog<String>(
+/// Palette complète des émojis pour réagir à un message en un appui,
+/// sans passer par une fenêtre de saisie manuelle.
+Future<String?> pickReactionEmoji(BuildContext context) {
+  final l = L.of(context);
+  return showPokouSheet<String>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(L.of(context).reactWith),
-      content: TextField(
-        contextMenuBuilder: pokouContextMenuBuilder,
-        controller: controller,
-        autofocus: true,
-        maxLength: 16,
-        decoration: InputDecoration(hintText: L.of(context).reactPickEmoji),
+    isScrollControlled: true,
+    backgroundColor: AppColors.chatComposerBg,
+    shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
+    builder: (sheetContext) => SafeArea(
+      child: SizedBox(
+        height: 360,
+        child: EmojiPicker(
+          onEmojiSelected: (_, emoji) => Navigator.pop(sheetContext, emoji.emoji),
+          config: Config(
+            height: 360,
+            emojiViewConfig: EmojiViewConfig(
+              backgroundColor: AppColors.chatComposerBg,
+              columns: 8,
+              emojiSizeMax: 30,
+              verticalSpacing: 6,
+              horizontalSpacing: 2,
+              gridPadding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+              noRecents: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  l.emojiNoRecents,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 14),
+                ),
+              ),
+            ),
+            categoryViewConfig: CategoryViewConfig(
+              backgroundColor: AppColors.chatComposerBg,
+              indicatorColor: AppColors.accentPrimary,
+              iconColorSelected: AppColors.accentPrimaryDark,
+              iconColor: AppColors.textMuted,
+              dividerColor: AppColors.border.withValues(alpha: 0.6),
+              recentTabBehavior: RecentTabBehavior.RECENT,
+              initCategory: Category.SMILEYS,
+              extraTab: CategoryExtraTab.SEARCH,
+            ),
+            bottomActionBarConfig: const BottomActionBarConfig(enabled: false),
+            searchViewConfig: SearchViewConfig(
+              backgroundColor: AppColors.chatComposerBg,
+              buttonIconColor: AppColors.textSecondary,
+              hintText: l.emojiSearchHint,
+              hintTextStyle: TextStyle(color: AppColors.textMuted),
+              inputTextStyle: TextStyle(color: AppColors.textPrimary),
+            ),
+            skinToneConfig: const SkinToneConfig(enabled: true),
+          ),
+        ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: Text(L.of(context).actionCancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
-          child: Text(L.of(context).reactAction),
-        ),
-      ],
     ),
   );
 }

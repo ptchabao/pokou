@@ -275,7 +275,8 @@ const kMessageCollapseAt = 600;
 String? collapsedMessageText(String text) {
   if (text.length <= kMessageCollapseAt + 120) return null;
   var cut = text.lastIndexOf(RegExp(r'\s'), kMessageCollapseAt);
-  if (cut < kMessageCollapseAt ~/ 2) cut = graphemeBoundaryBefore(text, kMessageCollapseAt);
+  if (cut < kMessageCollapseAt ~/ 2)
+    cut = graphemeBoundaryBefore(text, kMessageCollapseAt);
   return text.substring(0, cut).trimRight();
 }
 

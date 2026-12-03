@@ -42,7 +42,7 @@ def test_la_france_est_un_pays_de_test_aux_tarifs_du_togo(client):
         assert "honam" in fr["modules"] and "Paris" in fr["honam_cities"]
         for key in ("delivery_price", "pharmacy_monthly_price", "pharmacy_yearly_price", "vat_rate"):
             assert fr[key] == tg[key]
-        assert tg["test_only"] is False and tg["discover_video_url"] is None
+        assert tg["test_only"] is False and tg["discover_video_url"] == "https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS"
         assert simulated_payments_enabled(db, "FR") is True
         # Jamais au Togo ni en Côte d'Ivoire, même si un réglage le demande.
         db.add(SystemSetting(key="country.CI", value='{"test_only": true, "test_payments": true}'))

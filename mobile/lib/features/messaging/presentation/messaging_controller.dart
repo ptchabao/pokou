@@ -1,7 +1,7 @@
 import '../../pokoumoji/domain/pokoumoji.dart';
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -213,17 +213,7 @@ class MessagingController extends StateNotifier<MessagingState> {
       // Pas de préchargement pour un message encore CHIFFRÉ : sa clé n'est
       // pas encore connue, et le fichier téléchargé ne serait qu'un bloc
       // illisible. Il sera chargé une fois le message ouvert.
-      if (message.media != null &&
-          !message.isEncrypted &&
-          !message.viewOnce &&
-          (message.messageType == 'IMAGE' || message.messageType == 'VIDEO')) {
-        unawaited(
-          _media.resolveLocalFile(
-            message.media!.id,
-            extension: mediaExtension(message.media!),
-          ),
-        );
-      }
+      _prefetch(message);
     } else if (event.type != 'message:deleted') {
       return;
     }
@@ -243,14 +233,18 @@ class MessagingController extends StateNotifier<MessagingState> {
     try {
       final page = await _repository.getConversationPage(_key.contactUserId);
       final history = page.items;
-      _serverLoaded = history.length;
+      // Le compte BRUT de la page : un élément illisible écarté occupe quand
+      // même sa place côté serveur, et la page suivante doit commencer après.
+      _serverLoaded = page.count;
       await _store.saveDirect(history);
       // Un message supprimé pendant qu'on était hors ligne doit disparaître :
-      // l'événement WS `message:deleted` a été manqué.
+      // l'événement WS `message:deleted` a été manqué. Les identifiants bruts
+      // protègent les messages que cette version ne sait pas lire.
       await _store.reconcileDirect(
         myUserId: _key.myUserId,
         contactUserId: _key.contactUserId,
         serverMessages: history,
+        serverIds: page.serverIds,
       );
       if (!mounted) return;
       _applyCache(await _readCache());
@@ -258,19 +252,7 @@ class MessagingController extends StateNotifier<MessagingState> {
       _markIncomingAsRead(history);
       // Pré-téléchargement silencieux en tâche de fond comme WhatsApp
       for (final m in history) {
-        // Pas un message resté chiffré (clé illisible) : son fichier n'est
-        // qu'un bloc opaque, qu'il ne faut ni télécharger ni afficher.
-        if (m.media != null &&
-            !m.isEncrypted &&
-            !m.viewOnce &&
-            (m.messageType == 'IMAGE' || m.messageType == 'VIDEO')) {
-          unawaited(
-            _media.resolveLocalFile(
-              m.media!.id,
-              extension: mediaExtension(m.media!),
-            ),
-          );
-        }
+        _prefetch(m);
       }
     } on NetworkException {
       // Hors ligne : le cache EST la réponse. Une erreur ne se justifie que
@@ -280,15 +262,52 @@ class MessagingController extends StateNotifier<MessagingState> {
           error: _l.convOfflineNotCached,
           initialCacheLoaded: true,
         );
+      } else if (mounted) {
+        // Le cache s'affiche, mais il peut ne couvrir qu'une partie de
+        // l'historique : on laisse le geste vers le haut redemander au
+        // serveur (hasOlder restait faux, et les anciens messages
+        // devenaient inaccessibles jusqu'à la prochaine réouverture).
+        state = state.copyWith(hasOlder: true);
       }
-    } catch (_) {
-      if (mounted && cached.isEmpty) {
+    } catch (error, stack) {
+      // Plus avalée en silence : une page qui ne se lit pas est un défaut,
+      // pas un état normal — on le trace, et on le dit à l'écran.
+      debugPrint('historique direct : échec du chargement ($error)\n$stack');
+      if (mounted) {
         state = state.copyWith(
           error: _l.convLoadFailed,
           initialCacheLoaded: true,
+          hasOlder: cached.isEmpty ? null : true,
         );
       }
     }
+  }
+
+  /// Pré-téléchargement silencieux d'une photo ou d'une vidéo, comme
+  /// WhatsApp — AVEC sa clé.
+  ///
+  /// Sans la clé, le fichier chiffré était rangé dans le cache sous le nom
+  /// du clair, et la bulle récupérait ce bloc illisible : l'image moulinait
+  /// indéfiniment chez le destinataire. Pas de préchargement pour un message
+  /// resté chiffré (clé inconnue : il le sera une fois ouvert), ni pour une
+  /// vue unique (elle ne se télécharge qu'à l'ouverture).
+  void _prefetch(DirectMessage m) {
+    final media = m.media;
+    if (media == null ||
+        m.isEncrypted ||
+        m.viewOnce ||
+        (m.messageType != 'IMAGE' && m.messageType != 'VIDEO')) {
+      return;
+    }
+    unawaited(
+      _media
+          .resolveLocalFile(
+            media.id,
+            extension: mediaExtension(media),
+            mediaKey: m.mediaKey,
+          )
+          .then((_) {}, onError: (_) {}),
+    );
   }
 
   /// Combien de messages du serveur ont été chargés, depuis le plus récent.
@@ -307,13 +326,13 @@ class MessagingController extends StateNotifier<MessagingState> {
         _key.contactUserId,
         skip: _serverLoaded,
       );
-      _serverLoaded += page.items.length;
+      _serverLoaded += page.count;
       await _store.saveDirect(page.items);
       if (!mounted) return;
       _applyCache(await _readCache());
       state = state.copyWith(
         loadingOlder: false,
-        hasOlder: page.items.isNotEmpty && _serverLoaded < page.total,
+        hasOlder: page.count > 0 && _serverLoaded < page.total,
       );
     } catch (_) {
       // Hors ligne ou panne : on garde ce qu'on a, le prochain geste vers

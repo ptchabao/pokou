@@ -38,17 +38,6 @@ const kStatusMaxVideoDuration = Duration(seconds: 60, milliseconds: 500);
 /// contenu qui disparaît en 24 h.
 const _kMaxAttachmentBytes = 15 * 1024 * 1024;
 
-/// Les couleurs proposées pour le texte posé sur une photo ou une vidéo.
-const _kOverlayColors = <int>[
-  0xFFFFFFFF,
-  0xFF000000,
-  0xFFFFD54F,
-  0xFFE53935,
-  0xFF43A047,
-  0xFF1E88E5,
-  0xFFD81B60,
-];
-
 /// L'extrait musical choisi, avant publication.
 class _AudioDraft {
   const _AudioDraft({
@@ -77,8 +66,12 @@ class PostStatusScreen extends ConsumerStatefulWidget {
 class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   _Mode _mode = _Mode.text;
   StatusTextStyle _style = StatusTextStyle.plain;
+  StatusTextStyle _mediaStyle = StatusTextStyle.plain;
+  bool _showMediaTextEditor = false;
+  bool _showMediaColorBar = false;
   final _textController = TextEditingController();
   final _captionController = TextEditingController();
+  final _mediaOverlayFocus = FocusNode();
 
   XFile? _pickedFile;
   String? _pickedContentType; // IMAGE | VIDEO
@@ -92,10 +85,8 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   /// Largeur / hauteur du média choisi — le texte se place sur ce cadre.
   double? _aspectRatio;
 
-  // ── Retouches (crayon : filtre ; « T » : texte) ─────────────────────
+  // ── Crayon : filtre de couleur (le « T » est la légende stylée) ─────
   StatusFilter _filter = StatusFilter.none;
-  StatusOverlay? _overlay;
-  bool _showFilters = false;
 
   // ── Musique (statut photo seulement) ────────────────────────────────
   _AudioDraft? _audio;
@@ -125,6 +116,7 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   void dispose() {
     _textController.dispose();
     _captionController.dispose();
+    _mediaOverlayFocus.dispose();
     _previewController?.dispose();
     _textFocus.dispose();
     unawaited(_audioPreview?.dispose());
@@ -249,10 +241,9 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     if (video) {
       ratio = _previewController?.value.aspectRatio;
     } else {
-      final head = await picked.openRead(0, 6).fold<List<int>>(
-        [],
-        (all, chunk) => all..addAll(chunk),
-      );
+      final head = await picked
+          .openRead(0, 6)
+          .fold<List<int>>([], (all, chunk) => all..addAll(chunk));
       gif = isGifBytes(head);
       ratio = await _imageAspectRatio(File(picked.path));
     }
@@ -263,6 +254,9 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
       _pickedContentType = video ? 'VIDEO' : 'IMAGE';
       _isGif = gif;
       _aspectRatio = ratio;
+      _mediaStyle = StatusTextStyle.plain;
+      _showMediaTextEditor = false;
+      _showMediaColorBar = false;
       _mode = _Mode.mediaPreview;
     });
   }
@@ -270,6 +264,7 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   /// Un GIF animé, choisi dans les fichiers (la galerie de certains
   /// téléphones ne les montre pas, ou les convertit).
   Future<void> _pickGif() async {
+    final l = L.of(context);
     final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['gif'],
@@ -277,7 +272,6 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     final path = result?.files.single.path;
     if (path == null) return;
     final file = File(path);
-    final l = L.of(context);
     if (await file.length() > _kMaxAttachmentBytes) {
       if (mounted) {
         ScaffoldMessenger.of(
@@ -328,142 +322,9 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
   void _resetEdits() {
     unawaited(_audioPreview?.dispose());
     _filter = StatusFilter.none;
-    _overlay = null;
-    _showFilters = false;
     _audio = null;
     _audioStart = Duration.zero;
     _audioPreview = null;
-  }
-
-  /// « T » : écrire (ou modifier) le texte posé sur le média.
-  Future<void> _editOverlay() async {
-    final l = L.of(context);
-    final controller = TextEditingController(text: _overlay?.text ?? '');
-    var color = _overlay?.color ?? _kOverlayColors.first;
-    var size = _overlay?.size ?? 0.08;
-    // `null` : feuille fermée sans décision ; un enregistrement au texte
-    // `null` : retirer le texte.
-    final result = await showModalBottomSheet<({StatusOverlay? overlay})>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: const Color(0xF0101010),
-      builder: (sheet) => StatefulBuilder(
-        builder: (sheet, setSheet) => Padding(
-          padding: EdgeInsets.fromLTRB(
-            16,
-            16,
-            16,
-            16 + MediaQuery.viewInsetsOf(sheet).bottom,
-          ),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  contextMenuBuilder: pokouContextMenuBuilder,
-                  controller: controller,
-                  autofocus: true,
-                  maxLength: 200,
-                  minLines: 1,
-                  maxLines: 4,
-                  textAlign: TextAlign.center,
-                  textCapitalization: TextCapitalization.sentences,
-                  cursorColor: Colors.white,
-                  style: TextStyle(
-                    color: Color(color),
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    shadows: const [
-                      Shadow(color: Colors.black54, blurRadius: 4),
-                    ],
-                  ),
-                  decoration: InputDecoration(
-                    hintText: l.statusOverlayHint,
-                    hintStyle: const TextStyle(color: Colors.white54),
-                    border: InputBorder.none,
-                    filled: false,
-                    counterStyle: const TextStyle(color: Colors.white54),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    for (final option in _kOverlayColors)
-                      GestureDetector(
-                        onTap: () => setSheet(() => color = option),
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: Color(option),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: option == color
-                                  ? Colors.white
-                                  : Colors.white38,
-                              width: option == color ? 3 : 1,
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Text(
-                      l.statusTextSize,
-                      style: const TextStyle(color: Colors.white70),
-                    ),
-                    Expanded(
-                      child: Slider(
-                        value: size,
-                        min: 0.04,
-                        max: 0.16,
-                        onChanged: (v) => setSheet(() => size = v),
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    if (_overlay != null)
-                      TextButton(
-                        onPressed: () =>
-                            Navigator.pop(sheet, (overlay: null)),
-                        child: Text(l.actionRemove),
-                      ),
-                    const Spacer(),
-                    FilledButton(
-                      onPressed: () {
-                        final text = controller.text.trim();
-                        Navigator.pop(sheet, (
-                          overlay: text.isEmpty
-                              ? null
-                              : (_overlay ?? const StatusOverlay(text: ''))
-                                    .copyWith(
-                                      text: text,
-                                      color: color,
-                                      size: size,
-                                    ),
-                        ));
-                      },
-                      child: Text(l.actionDone),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-    controller.dispose();
-    if (result == null || !mounted) return;
-    setState(() => _overlay = result.overlay);
   }
 
   /// La musique d'un statut photo : un fichier du téléphone, lu en boucle
@@ -562,6 +423,11 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     final contentType = _pickedContentType;
     if (file == null || contentType == null) return;
     final direction = Directionality.of(context);
+    final rawCaption = _captionController.text.trim();
+    final hasCustomStyle = _mediaStyle.background != 0 || _mediaStyle.font != 0;
+    final encodedCaption = rawCaption.isEmpty && !hasCustomStyle
+        ? null
+        : StatusTextStyle.encode(_mediaStyle, rawCaption);
     try {
       var bytes = await file.readAsBytes();
       var filename = file.name;
@@ -570,13 +436,12 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
           (contentType == 'VIDEO' ? 'video/mp4' : 'image/jpeg');
       StatusEffects? effects;
       if (contentType == 'IMAGE' && !_isGif) {
-        // Photo : filtre et texte incrustés, et recompression (c'est elle
-        // qui remplace l'ancien `imageQuality: 85`).
+        // Photo : filtre incrusté, et recompression (c'est elle qui
+        // remplace l'ancien `imageQuality: 85`).
         try {
           bytes = await renderStatusPhoto(
             bytes,
             filter: _filter,
-            overlay: _overlay,
             textDirection: direction,
           );
           mimeType = 'image/jpeg';
@@ -586,17 +451,13 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
           debugPrint('Rendu de la photo de statut impossible : $error');
           // Sans retouche, la photo d'origine fait l'affaire ; avec, on ne
           // publie pas autre chose que ce que l'auteur a composé.
-          if (_filter != StatusFilter.none || _overlay != null) rethrow;
+          if (_filter != StatusFilter.none) rethrow;
         }
       } else {
-        // Vidéo ou GIF : pas de réencodage — le filtre et le texte voyagent
-        // dans le contenu chiffré et s'appliquent à la lecture.
+        // Vidéo ou GIF : pas de réencodage — le filtre voyage dans le
+        // contenu chiffré et s'applique à la lecture.
         if (_isGif) mimeType = 'image/gif';
-        final fx = StatusEffects(
-          filter: _filter,
-          overlay: _overlay,
-          aspectRatio: _aspectRatio,
-        );
+        final fx = StatusEffects(filter: _filter, aspectRatio: _aspectRatio);
         effects = fx.isEmpty ? null : fx;
       }
       final audio = _audio;
@@ -617,7 +478,7 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
             filename: filename,
             mimeType: mimeType,
             contentType: contentType,
-            caption: _captionController.text,
+            caption: encodedCaption,
             effects: effects,
             audio: audioUpload,
           );
@@ -639,7 +500,36 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
       _previewController = null;
       _pickedFile = null;
       _pickedContentType = null;
+      _mediaStyle = StatusTextStyle.plain;
+      _showMediaTextEditor = false;
+      _showMediaColorBar = false;
       _mode = _Mode.text;
+    });
+  }
+
+  void _toggleMediaTextEditor() {
+    setState(() {
+      _showMediaTextEditor = !_showMediaTextEditor;
+      if (_showMediaTextEditor) {
+        _showMediaColorBar = false;
+      }
+    });
+    if (_showMediaTextEditor) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _mediaOverlayFocus.requestFocus();
+      });
+    } else {
+      _mediaOverlayFocus.unfocus();
+    }
+  }
+
+  void _toggleMediaColorBar() {
+    _mediaOverlayFocus.unfocus();
+    setState(() {
+      _showMediaColorBar = !_showMediaColorBar;
+      if (_showMediaColorBar) {
+        _showMediaTextEditor = false;
+      }
     });
   }
 
@@ -845,6 +735,79 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     );
   }
 
+  String _filterLabel(L l, StatusFilter filter) => switch (filter) {
+    StatusFilter.none => l.statusFilterNone,
+    StatusFilter.warm => l.statusFilterWarm,
+    StatusFilter.cool => l.statusFilterCool,
+    StatusFilter.mono => l.statusFilterMono,
+    StatusFilter.sepia => l.statusFilterSepia,
+  };
+
+  static String _clock(Duration d) =>
+      '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
+  /// L'extrait choisi : son nom, de quoi le retirer, et — s'il dure plus de
+  /// 30 s — le curseur du début de la fenêtre lue.
+  Widget _buildMusicBar(L l) {
+    final audio = _audio!;
+    final latestStart = audio.total - StatusAudioClip.maxDuration;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.black54,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.music_note, color: Colors.white, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      audio.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l.statusMusicRemove,
+                    onPressed: _removeMusic,
+                    icon: const Icon(Icons.close, color: Colors.white),
+                  ),
+                ],
+              ),
+              if (latestStart > Duration.zero) ...[
+                Text(
+                  l.statusMusicStart(_clock(_audioStart)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
+                Slider(
+                  value: _audioStart.inMilliseconds.toDouble(),
+                  max: latestStart.inMilliseconds.toDouble(),
+                  onChanged: (v) => setState(
+                    () => _audioStart = Duration(milliseconds: v.round()),
+                  ),
+                  onChangeEnd: (_) => _playAudioPreview(),
+                ),
+              ],
+              Text(
+                l.statusMusicClipNote,
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              const SizedBox(height: 4),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildMediaPreview(bool posting) {
     final l = L.of(context);
     final file = _pickedFile;
@@ -858,13 +821,19 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Center(
-          child: isVideo
-              ? AspectRatio(
-                  aspectRatio: previewController.value.aspectRatio,
-                  child: VideoPlayer(previewController),
-                )
-              : Image.file(File(file.path), fit: BoxFit.contain),
+        // L'aperçu avec le filtre choisi au crayon — le même rendu que la
+        // visionneuse (StatusEffectsFrame). Un GIF s'anime ici aussi.
+        StatusEffectsFrame(
+          effects: StatusEffects(filter: _filter),
+          child: StatusMediaTint(
+            backgroundIndex: _mediaStyle.background,
+            child: isVideo
+                ? AspectRatio(
+                    aspectRatio: previewController.value.aspectRatio,
+                    child: VideoPlayer(previewController),
+                  )
+                : Image.file(File(file.path), fit: BoxFit.contain),
+          ),
         ),
         // Un voile en haut et en bas : les commandes restent lisibles sur
         // une photo claire.
@@ -885,6 +854,50 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
             ),
           ),
         ),
+        if (_showMediaTextEditor)
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: TextField(
+                contextMenuBuilder: pokouContextMenuBuilder,
+                controller: _captionController,
+                focusNode: _mediaOverlayFocus,
+                maxLines: null,
+                maxLength: 700,
+                textAlign: TextAlign.center,
+                textCapitalization: TextCapitalization.sentences,
+                cursorColor: Colors.white,
+                style: _mediaStyle
+                    .textStyle(_captionController.text)
+                    .copyWith(
+                      color: Colors.white,
+                      fontSize: 28,
+                      shadows: const [
+                        Shadow(blurRadius: 8, color: Colors.black87),
+                      ],
+                    ),
+                decoration: InputDecoration(
+                  hintText: l.statusOverlayTextHint,
+                  hintStyle: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 22,
+                  ),
+                  filled: true,
+                  fillColor: Colors.black45,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(18),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                  counterText: '',
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ),
+          ),
         SafeArea(
           child: Column(
             children: [
@@ -898,11 +911,37 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                       icon: const Icon(Icons.close, color: Colors.white),
                     ),
                     const Spacer(),
-                    // « T » : ajouter une légende texte par-dessus la photo.
+                    if (_showMediaTextEditor) ...[
+                      _GlassButton(
+                        tooltip: l.statusChangeFont,
+                        ink: Colors.white,
+                        onTap: posting
+                            ? null
+                            : () => setState(
+                                () => _mediaStyle = _mediaStyle.copyWith(
+                                  font:
+                                      (_mediaStyle.font + 1) %
+                                      statusFonts.length,
+                                ),
+                              ),
+                        child: Text(
+                          'Aa',
+                          style: _mediaStyle
+                              .textStyle('Aa')
+                              .copyWith(
+                                color: Colors.white,
+                                fontSize: 17,
+                                height: 1,
+                              ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    // « T » : ajouter une légende texte par-dessus le média.
                     _GlassButton(
                       tooltip: l.statusText,
                       ink: Colors.white,
-                      onTap: null,
+                      onTap: posting ? null : _toggleMediaTextEditor,
                       child: const Text(
                         'T',
                         style: TextStyle(
@@ -913,13 +952,28 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    // Le crayon ouvre le même champ : il n'y a qu'une seule
-                    // légende à cet écran, le réserver à un futur éditeur
-                    // (recadrage, dessin) n'a rien à annoncer aujourd'hui.
+                    // Musique : une photo (ou un GIF) seulement — une vidéo
+                    // a déjà son propre son.
+                    if (_pickedContentType == 'IMAGE') ...[
+                      _GlassButton(
+                        tooltip: l.statusMusic,
+                        ink: Colors.white,
+                        onTap: posting ? null : _pickMusic,
+                        child: Icon(
+                          _audio == null
+                              ? Icons.music_note_outlined
+                              : Icons.music_note,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    // Crayon : filtre de couleur sur la photo ou la vidéo.
                     _GlassButton(
-                      tooltip: l.actionEdit,
+                      tooltip: l.statusFilters,
                       ink: Colors.white,
-                      onTap: null,
+                      onTap: posting ? null : _toggleMediaColorBar,
                       child: const Icon(
                         Icons.edit_outlined,
                         color: Colors.white,
@@ -930,36 +984,59 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                 ),
               ),
               const Spacer(),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                child: TextField(
-                  contextMenuBuilder: pokouContextMenuBuilder,
-                  controller: _captionController,
-                  minLines: 1,
-                  maxLines: 4,
-                  maxLength: 700,
-                  textCapitalization: TextCapitalization.sentences,
-                  cursorColor: Colors.white,
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
-                  decoration: InputDecoration(
-                    hintText: l.composerCaptionHint,
-                    hintStyle: const TextStyle(color: Colors.white70),
-                    filled: true,
-                    fillColor: Colors.white.withValues(alpha: 0.16),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(26),
-                      borderSide: BorderSide(
-                        color: Colors.white.withValues(alpha: 0.28),
-                      ),
+              if (_showMediaColorBar)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: SizedBox(
+                    height: 40,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: StatusFilter.values.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, index) {
+                        final filter = StatusFilter.values[index];
+                        return ChoiceChip(
+                          label: Text(_filterLabel(l, filter)),
+                          selected: filter == _filter,
+                          onSelected: (_) => setState(() => _filter = filter),
+                        );
+                      },
                     ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 10,
-                    ),
-                    counterText: '',
                   ),
                 ),
-              ),
+              if (_audio != null) _buildMusicBar(l),
+              if (!_showMediaTextEditor)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: TextField(
+                    contextMenuBuilder: pokouContextMenuBuilder,
+                    controller: _captionController,
+                    minLines: 1,
+                    maxLines: 4,
+                    maxLength: 700,
+                    textCapitalization: TextCapitalization.sentences,
+                    cursorColor: Colors.white,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    decoration: InputDecoration(
+                      hintText: l.composerCaptionHint,
+                      hintStyle: const TextStyle(color: Colors.white70),
+                      filled: true,
+                      fillColor: Colors.white.withValues(alpha: 0.16),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(26),
+                        borderSide: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.28),
+                        ),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 10,
+                      ),
+                      counterText: '',
+                    ),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Row(

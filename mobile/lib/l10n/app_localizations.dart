@@ -9186,7 +9186,7 @@ abstract class L {
   /// No description provided for @onbProfileBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ton prénom ou un surnom. Tu pourras ajouter une photo plus tard, depuis ton profil.'**
+  /// **'Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).'**
   String get onbProfileBody;
 
   /// No description provided for @onbDisplayName.
@@ -11931,6 +11931,18 @@ abstract class L {
   /// **'Version {version}'**
   String aboutVersion(String version);
 
+  /// No description provided for @aboutTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'La super app panafricaine'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s\'adresse à tous les peuples du monde. Elle est faite pour tout le monde.'**
+  String get aboutIntro;
+
   /// No description provided for @aboutNamesTitle.
   ///
   /// In fr, this message translates to:
@@ -11940,26 +11952,62 @@ abstract class L {
   /// No description provided for @aboutPokou.
   ///
   /// In fr, this message translates to:
-  /// **'un nom baoulé'**
+  /// **'le Nom de la reine Abla Pokou, reine Akan, fille du Roi Oseï Tutu du Ghana, et devenue la figure fondatrice du peuple Baoulé.'**
   String get aboutPokou;
 
   /// No description provided for @aboutKory.
   ///
   /// In fr, this message translates to:
-  /// **'le cauris'**
+  /// **'le cauris, symbole ancestral d\'échange et de partage. C\'est le service de cagnottes et de tontines.'**
   String get aboutKory;
 
   /// No description provided for @aboutHonam.
   ///
   /// In fr, this message translates to:
-  /// **'« aide-moi », en éwé'**
+  /// **'« aide-moi » en éwé. C\'est le service d\'accès aux pharmacies et de livraison de médicaments.'**
   String get aboutHonam;
 
   /// No description provided for @aboutAssime.
   ///
   /// In fr, this message translates to:
-  /// **'« au marché », en éwé'**
+  /// **'« au marché » en éwé. C\'est le service de petites annonces.'**
   String get aboutAssime;
+
+  /// No description provided for @aboutAblavi.
+  ///
+  /// In fr, this message translates to:
+  /// **'“Abla” désigne en éwé les natives du mardi.'**
+  String get aboutAblavi;
+
+  /// No description provided for @aboutKimia.
+  ///
+  /// In fr, this message translates to:
+  /// **'“la paix” en lingala'**
+  String get aboutKimia;
+
+  /// No description provided for @aboutKomi.
+  ///
+  /// In fr, this message translates to:
+  /// **'désigne les natifs du “Samedi” en éwé.'**
+  String get aboutKomi;
+
+  /// No description provided for @aboutNanaOhene.
+  ///
+  /// In fr, this message translates to:
+  /// **'prononcé “Nana Ohini” en Akan (Ghana) signifie “le grand père, le sage”'**
+  String get aboutNanaOhene;
+
+  /// No description provided for @aboutNanaOhemaa.
+  ///
+  /// In fr, this message translates to:
+  /// **'signifie “la Reine mère, grand mère, l\'ancêtre, ou encore Queen mother”'**
+  String get aboutNanaOhemaa;
+
+  /// No description provided for @aboutNana.
+  ///
+  /// In fr, this message translates to:
+  /// **'est un titre royal qui signifie “votre altesse”.'**
+  String get aboutNana;
 
   /// No description provided for @aboutWetri.
   ///
@@ -11976,8 +12024,50 @@ abstract class L {
   /// No description provided for @aboutNextNames.
   ///
   /// In fr, this message translates to:
-  /// **'Nos prochains services porteront eux aussi des noms venus de langues africaines.'**
+  /// **'Ce n\'est qu\'un début : chaque nouveau service portera lui aussi un nom venu d\'une langue africaine.'**
   String get aboutNextNames;
+
+  /// No description provided for @aboutCommitmentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre engagement'**
+  String get aboutCommitmentTitle;
+
+  /// No description provided for @aboutCommitmentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou est un écosystème de services numériques exploité par P & ASSOCIÉS.\n\nPokou n\'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve aucun fonds. Tes paiements partent directement de ton compte Mobile Money et passent par des prestataires de services de paiement habilités.\n\nHONAM ne vend pas de médicaments. Il facilite l\'envoi de tes ordonnances et l\'organisation de la livraison, sous la responsabilité de ton pharmacien.'**
+  String get aboutCommitmentBody;
+
+  /// No description provided for @aboutContactTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous contacter'**
+  String get aboutContactTitle;
+
+  /// No description provided for @aboutContactSupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Service client'**
+  String get aboutContactSupport;
+
+  /// No description provided for @aboutContactGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact'**
+  String get aboutContactGeneral;
+
+  /// No description provided for @aboutContactPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protection des données'**
+  String get aboutContactPrivacy;
+
+  /// No description provided for @aboutContactPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone et Pokou'**
+  String get aboutContactPhone;
 
   /// No description provided for @aboutLicenses.
   ///
@@ -17633,7 +17723,7 @@ abstract class L {
   /// No description provided for @offiEntryTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Espace officine'**
+  /// **'Espace pharmacie'**
   String get offiEntryTitle;
 
   /// No description provided for @offiEntryToDo.
@@ -17645,13 +17735,13 @@ abstract class L {
   /// No description provided for @offiNotStaffTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune officine sur ce compte'**
+  /// **'Aucune pharmacie sur ce compte'**
   String get offiNotStaffTitle;
 
   /// No description provided for @offiNotStaffBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ce numéro n’est rattaché à l’équipe d’aucune officine Honam.'**
+  /// **'Ce numéro n’est rattaché à l’équipe d’aucune pharmacie Honam.'**
   String get offiNotStaffBody;
 
   /// No description provided for @offiTabOrders.
@@ -17681,7 +17771,7 @@ abstract class L {
   /// No description provided for @offiLeave.
   ///
   /// In fr, this message translates to:
-  /// **'Quitter l’espace officine'**
+  /// **'Quitter l’espace pharmacie'**
   String get offiLeave;
 
   /// No description provided for @offiOpen.
@@ -17699,7 +17789,7 @@ abstract class L {
   /// No description provided for @offiSuspended.
   ///
   /// In fr, this message translates to:
-  /// **'Officine suspendue : {reason}'**
+  /// **'Pharmacie suspendue : {reason}'**
   String offiSuspended(String reason);
 
   /// No description provided for @offiWalletNotVerified.
@@ -17999,7 +18089,7 @@ abstract class L {
   /// No description provided for @offiOriginalNotice.
   ///
   /// In fr, this message translates to:
-  /// **'{patient} sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à l’officine.'**
+  /// **'{patient} sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à la pharmacie.'**
   String offiOriginalNotice(String patient);
 
   /// No description provided for @offiProducts.
@@ -18179,7 +18269,7 @@ abstract class L {
   /// No description provided for @offiReasonUnavailableHint.
   ///
   /// In fr, this message translates to:
-  /// **'{patient} verra d’autres officines proches'**
+  /// **'{patient} verra d’autres pharmacies proches'**
   String offiReasonUnavailableHint(String patient);
 
   /// No description provided for @offiReasonIllegible.
@@ -18203,7 +18293,7 @@ abstract class L {
   /// No description provided for @offiReasonInPersonHint.
   ///
   /// In fr, this message translates to:
-  /// **'{patient} pourra la retirer à l’officine'**
+  /// **'{patient} pourra la retirer à la pharmacie'**
   String offiReasonInPersonHint(String patient);
 
   /// No description provided for @offiReasonExpired.
@@ -18227,7 +18317,7 @@ abstract class L {
   /// No description provided for @offiReasonOutOfZoneHint.
   ///
   /// In fr, this message translates to:
-  /// **'{patient} verra des officines plus proches'**
+  /// **'{patient} verra des pharmacies plus proches'**
   String offiReasonOutOfZoneHint(String patient);
 
   /// No description provided for @offiReasonOther.
@@ -18251,7 +18341,7 @@ abstract class L {
   /// No description provided for @offiRejectMsgUnavailable.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {patient}, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des officines proches qui peuvent vous servir.'**
+  /// **'Bonjour {patient}, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des pharmacies proches qui peuvent vous servir.'**
   String offiRejectMsgUnavailable(String patient);
 
   /// No description provided for @offiRejectMsgIllegible.
@@ -18263,7 +18353,7 @@ abstract class L {
   /// No description provided for @offiRejectMsgInPerson.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {patient}, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à l’officine.'**
+  /// **'Bonjour {patient}, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à la pharmacie.'**
   String offiRejectMsgInPerson(String patient);
 
   /// No description provided for @offiRejectMsgExpired.
@@ -18275,7 +18365,7 @@ abstract class L {
   /// No description provided for @offiRejectMsgOutOfZone.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {patient}, votre adresse est hors de notre zone de livraison. Honam vous propose des officines plus proches.'**
+  /// **'Bonjour {patient}, votre adresse est hors de notre zone de livraison. Honam vous propose des pharmacies plus proches.'**
   String offiRejectMsgOutOfZone(String patient);
 
   /// No description provided for @offiRejectMsgOther.
@@ -18359,7 +18449,7 @@ abstract class L {
   /// No description provided for @offiNext2.
   ///
   /// In fr, this message translates to:
-  /// **'Honam lui propose les officines ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.'**
+  /// **'Honam lui propose les pharmacies ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.'**
   String get offiNext2;
 
   /// No description provided for @offiNext3.
@@ -18509,7 +18599,7 @@ abstract class L {
   /// No description provided for @offiCancelUnpaidReason.
   ///
   /// In fr, this message translates to:
-  /// **'Paiement non reçu par l’officine'**
+  /// **'Paiement non reçu par la pharmacie'**
   String get offiCancelUnpaidReason;
 
   /// No description provided for @offiPaymentMissingTitle.
@@ -18599,13 +18689,13 @@ abstract class L {
   /// No description provided for @offiNotReceivedMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {patient}, l’officine n’a pas reçu vos {amount} sur {wallet}. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.'**
+  /// **'Bonjour {patient}, la pharmacie n’a pas reçu vos {amount} sur {wallet}. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.'**
   String offiNotReceivedMessage(String patient, String amount, String wallet);
 
   /// No description provided for @offiDifferentAmountMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {patient}, l’officine a reçu {received} au lieu de {expected}. Il reste {rest} à payer pour que nous préparions votre commande.'**
+  /// **'Bonjour {patient}, la pharmacie a reçu {received} au lieu de {expected}. Il reste {rest} à payer pour que nous préparions votre commande.'**
   String offiDifferentAmountMessage(
     String patient,
     String received,
@@ -18730,7 +18820,7 @@ abstract class L {
   /// No description provided for @offiCancelPaidReason.
   ///
   /// In fr, this message translates to:
-  /// **'Commande annulée par l’officine ; remboursement complet'**
+  /// **'Commande annulée par la pharmacie ; remboursement complet'**
   String get offiCancelPaidReason;
 
   /// No description provided for @offiRefundTitle.
@@ -18892,7 +18982,7 @@ abstract class L {
   /// No description provided for @offiLeftForPharmacy.
   ///
   /// In fr, this message translates to:
-  /// **'Reste pour l’officine'**
+  /// **'Reste pour la pharmacie'**
   String get offiLeftForPharmacy;
 
   /// No description provided for @offiWhatHonamKeeps.
@@ -18976,7 +19066,7 @@ abstract class L {
   /// No description provided for @offiByYourWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Votre officine, sur son wallet'**
+  /// **'Votre pharmacie, sur son wallet'**
   String get offiByYourWallet;
 
   /// No description provided for @offiSealedNote.
@@ -19006,7 +19096,7 @@ abstract class L {
   /// No description provided for @offiProposePickupTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Proposer le retrait à l’officine'**
+  /// **'Proposer le retrait à la pharmacie'**
   String get offiProposePickupTitle;
 
   /// No description provided for @offiProposePickupBody.
@@ -19024,7 +19114,7 @@ abstract class L {
   /// No description provided for @offiPickupMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {patient}, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à l’officine : nous vous rembourserons alors la course de {amount}.'**
+  /// **'Bonjour {patient}, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à la pharmacie : nous vous rembourserons alors la course de {amount}.'**
   String offiPickupMessage(String patient, String amount);
 
   /// No description provided for @offiInviteCouriers.
@@ -19210,7 +19300,7 @@ abstract class L {
   /// No description provided for @offiOriginalReturnedAt.
   ///
   /// In fr, this message translates to:
-  /// **'Rapportée à l’officine le {date}.'**
+  /// **'Rapportée à la pharmacie le {date}.'**
   String offiOriginalReturnedAt(String date);
 
   /// No description provided for @offiOriginalReceived.
@@ -19264,7 +19354,7 @@ abstract class L {
   /// No description provided for @offiInviteYourCouriersBody.
   ///
   /// In fr, this message translates to:
-  /// **'Vos courses leur sont proposées en premier, pendant {minutes} min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres officines. Ils doivent être coursiers Pokou validés.'**
+  /// **'Vos courses leur sont proposées en premier, pendant {minutes} min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres pharmacies. Ils doivent être coursiers Pokou validés.'**
   String offiInviteYourCouriersBody(int minutes);
 
   /// No description provided for @offiNoAttachedCourier.
@@ -19384,7 +19474,7 @@ abstract class L {
   /// No description provided for @offiChatNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Discussion entre l’officine et le coursier, liée à la course de {patient}. La patiente ne la voit pas. Les numéros restent masqués.'**
+  /// **'Discussion entre la pharmacie et le coursier, liée à la course de {patient}. La patiente ne la voit pas. Les numéros restent masqués.'**
   String offiChatNotice(String patient);
 
   /// No description provided for @offiQuickReady.
@@ -19804,7 +19894,7 @@ abstract class L {
   /// No description provided for @offiOnDuty.
   ///
   /// In fr, this message translates to:
-  /// **'Officine de garde'**
+  /// **'Pharmacie de garde'**
   String get offiOnDuty;
 
   /// No description provided for @offiOnDutyHint.
@@ -20446,7 +20536,7 @@ abstract class L {
   /// No description provided for @courierAccidentBody.
   ///
   /// In fr, this message translates to:
-  /// **'L’officine est prévenue et la course est réattribuée'**
+  /// **'La pharmacie est prévenue et la course est réattribuée'**
   String get courierAccidentBody;
 
   /// No description provided for @courierAddZone.
@@ -20524,7 +20614,7 @@ abstract class L {
   /// No description provided for @courierAwaitingPayment.
   ///
   /// In fr, this message translates to:
-  /// **'Livrée · paiement de l’officine en attente'**
+  /// **'Livrée · paiement de la pharmacie en attente'**
   String get courierAwaitingPayment;
 
   /// No description provided for @courierBack.
@@ -20752,7 +20842,7 @@ abstract class L {
   /// No description provided for @courierEarningsNote.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque officine te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.'**
+  /// **'Chaque pharmacie te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.'**
   String courierEarningsNote(String wallet);
 
   /// No description provided for @courierEarningsTitle.
@@ -21154,7 +21244,7 @@ abstract class L {
   /// No description provided for @courierNotYetBody.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune officine de {city} n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.'**
+  /// **'Aucune pharmacie de {city} n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.'**
   String courierNotYetBody(String city);
 
   /// No description provided for @courierNotYetIn.
@@ -21244,19 +21334,19 @@ abstract class L {
   /// No description provided for @courierPaidByPharmacy.
   ///
   /// In fr, this message translates to:
-  /// **'versés par l’officine sur ton wallet, quand tu veux, près de chez toi'**
+  /// **'versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi'**
   String get courierPaidByPharmacy;
 
   /// No description provided for @courierPaidByPharmacyShort.
   ///
   /// In fr, this message translates to:
-  /// **'payés par l’officine sur ton wallet'**
+  /// **'payés par la pharmacie sur ton wallet'**
   String get courierPaidByPharmacyShort;
 
   /// No description provided for @courierPaidOnYourWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Payée par l’officine sur ton wallet.'**
+  /// **'Payée par la pharmacie sur ton wallet.'**
   String get courierPaidOnYourWallet;
 
   /// No description provided for @courierPaidRides.
@@ -21292,7 +21382,7 @@ abstract class L {
   /// No description provided for @courierPharmacyWrote.
   ///
   /// In fr, this message translates to:
-  /// **'Ce qu’a écrit l’officine'**
+  /// **'Ce qu’a écrit la pharmacie'**
   String get courierPharmacyWrote;
 
   /// No description provided for @courierPickedUpAt.
@@ -21316,7 +21406,7 @@ abstract class L {
   /// No description provided for @courierPositionShared.
   ///
   /// In fr, this message translates to:
-  /// **'Ta position est partagée avec {name} et l’officine jusqu’à la remise.'**
+  /// **'Ta position est partagée avec {name} et la pharmacie jusqu’à la remise.'**
   String courierPositionShared(String name);
 
   /// No description provided for @courierProblem.
@@ -21364,7 +21454,7 @@ abstract class L {
   /// No description provided for @courierQuiz1Right.
   ///
   /// In fr, this message translates to:
-  /// **'Je refuse : l’officine me paie'**
+  /// **'Je refuse : la pharmacie me paie'**
   String get courierQuiz1Right;
 
   /// No description provided for @courierQuiz1Wrong.
@@ -21454,7 +21544,7 @@ abstract class L {
   /// No description provided for @courierReturnParcel.
   ///
   /// In fr, this message translates to:
-  /// **'Rapporter le colis à l’officine'**
+  /// **'Rapporter le colis à la pharmacie'**
   String get courierReturnParcel;
 
   /// No description provided for @courierReviewNotice.
@@ -21514,7 +21604,7 @@ abstract class L {
   /// No description provided for @courierRule2Body.
   ///
   /// In fr, this message translates to:
-  /// **'L’officine te paie la course sur ton wallet.'**
+  /// **'La pharmacie te paie la course sur ton wallet.'**
   String get courierRule2Body;
 
   /// No description provided for @courierRule3.
@@ -21952,7 +22042,7 @@ abstract class L {
   /// No description provided for @courierWalletNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Les officines te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.'**
+  /// **'Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.'**
   String get courierWalletNotice;
 
   /// No description provided for @courierWalletNumber.
@@ -22066,13 +22156,13 @@ abstract class L {
   /// No description provided for @courierRideReleased.
   ///
   /// In fr, this message translates to:
-  /// **'La course est rendue à l’officine, qui la réattribue. Ce n’est pas un défaut.'**
+  /// **'La course est rendue à la pharmacie, qui la réattribue. Ce n’est pas un défaut.'**
   String get courierRideReleased;
 
   /// No description provided for @courierParcelReturned.
   ///
   /// In fr, this message translates to:
-  /// **'Colis à rapporter fermé à l’officine. Ce n’est pas un défaut.'**
+  /// **'Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.'**
   String get courierParcelReturned;
 
   /// No description provided for @courierBecomeHonam.
@@ -23188,7 +23278,7 @@ abstract class L {
   /// No description provided for @offiChatPatientNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Discussion entre l’officine et {patient}. Le coursier ne la voit pas. Les numéros restent masqués.'**
+  /// **'Discussion entre la pharmacie et {patient}. Le coursier ne la voit pas. Les numéros restent masqués.'**
   String offiChatPatientNotice(String patient);
 
   /// No description provided for @offiChatWithPatient.
@@ -24382,7 +24472,7 @@ abstract class L {
   /// No description provided for @officineRegEntryTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Référencer mon officine'**
+  /// **'Référencer ma pharmacie'**
   String get officineRegEntryTitle;
 
   /// No description provided for @officineRegEntrySubtitle.
@@ -24412,13 +24502,13 @@ abstract class L {
   /// No description provided for @officineRegInfoTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Référencer votre officine'**
+  /// **'Référencer votre pharmacie'**
   String get officineRegInfoTitle;
 
   /// No description provided for @officineRegName.
   ///
   /// In fr, this message translates to:
-  /// **'Nom de l’officine'**
+  /// **'Nom de la pharmacie'**
   String get officineRegName;
 
   /// No description provided for @officineRegAddress.
@@ -24454,7 +24544,7 @@ abstract class L {
   /// No description provided for @officineRegWalletHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Les patients vous paient sur ce numéro. Il doit être au nom de l’officine.'**
+  /// **'Les patients vous paient sur ce numéro. Il doit être au nom de la pharmacie.'**
   String get officineRegWalletHelp;
 
   /// No description provided for @officineRegAuthorization.
@@ -24526,7 +24616,7 @@ abstract class L {
   /// No description provided for @officineRegBenefitVisible.
   ///
   /// In fr, this message translates to:
-  /// **'Votre officine visible des patients proches'**
+  /// **'Votre pharmacie visible des patients proches'**
   String get officineRegBenefitVisible;
 
   /// No description provided for @officineRegBenefitPrescriptions.
@@ -24550,7 +24640,7 @@ abstract class L {
   /// No description provided for @officineRegNoPaymentYet.
   ///
   /// In fr, this message translates to:
-  /// **'Aucun paiement avant la vérification de votre officine. Vous payez ensuite par CashPay : mobile money ou carte.'**
+  /// **'Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite par CashPay : mobile money ou carte.'**
   String get officineRegNoPaymentYet;
 
   /// No description provided for @officineRegSend.
@@ -24698,7 +24788,7 @@ abstract class L {
   /// No description provided for @officineDispatchCancelBody.
   ///
   /// In fr, this message translates to:
-  /// **'La course ne sera plus proposée aux coursiers. Vous pourrez relancer la recherche ou proposer le retrait à l’officine.'**
+  /// **'La course ne sera plus proposée aux coursiers. Vous pourrez relancer la recherche ou proposer le retrait à la pharmacie.'**
   String get officineDispatchCancelBody;
 
   /// No description provided for @officineDispatchKeep.
@@ -24758,7 +24848,7 @@ abstract class L {
   /// No description provided for @officineDispatchPickupTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Retrait à l’officine'**
+  /// **'Retrait à la pharmacie'**
   String get officineDispatchPickupTitle;
 
   /// No description provided for @officineDispatchPickupBody.
@@ -24890,13 +24980,13 @@ abstract class L {
   /// No description provided for @officineAccountCloseTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Fermer temporairement l’officine ?'**
+  /// **'Fermer temporairement la pharmacie ?'**
   String get officineAccountCloseTitle;
 
   /// No description provided for @officineAccountCloseBody.
   ///
   /// In fr, this message translates to:
-  /// **'Votre officine disparaît de l’annuaire et ne reçoit plus d’ordonnances tant que vous ne la rouvrez pas. Les commandes en cours continuent.'**
+  /// **'Votre pharmacie disparaît de l’annuaire et ne reçoit plus d’ordonnances tant que vous ne la rouvrez pas. Les commandes en cours continuent.'**
   String get officineAccountCloseBody;
 
   /// No description provided for @officineAccountCloseYes.
@@ -24920,13 +25010,13 @@ abstract class L {
   /// No description provided for @officineAccountLogoutBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ce téléphone n’aura plus accès à l’espace officine. Le titulaire pourra l’ajouter de nouveau.'**
+  /// **'Ce téléphone n’aura plus accès à l’espace pharmacie. Le titulaire pourra l’ajouter de nouveau.'**
   String get officineAccountLogoutBody;
 
   /// No description provided for @officineAccountInfoTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Informations de l’officine'**
+  /// **'Informations de la pharmacie'**
   String get officineAccountInfoTitle;
 
   /// No description provided for @officineAccountAddress.
@@ -24938,13 +25028,13 @@ abstract class L {
   /// No description provided for @officineAccountPhone.
   ///
   /// In fr, this message translates to:
-  /// **'Téléphone de l’officine'**
+  /// **'Téléphone de la pharmacie'**
   String get officineAccountPhone;
 
   /// No description provided for @officineAccountNameNote.
   ///
   /// In fr, this message translates to:
-  /// **'Le nom de l’officine se change avec l’équipe Pokou.'**
+  /// **'Le nom de la pharmacie se change avec l’équipe Pokou.'**
   String get officineAccountNameNote;
 
   /// No description provided for @officineAccountSave.
@@ -24974,7 +25064,7 @@ abstract class L {
   /// No description provided for @officineAccountWalletBody.
   ///
   /// In fr, this message translates to:
-  /// **'Le nouveau numéro doit être au nom de l’officine. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le wallet actuel.'**
+  /// **'Le nouveau numéro doit être au nom de la pharmacie. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le wallet actuel.'**
   String get officineAccountWalletBody;
 
   /// No description provided for @officineAccountWalletPending.
@@ -24986,7 +25076,7 @@ abstract class L {
   /// No description provided for @officineAccountWalletName.
   ///
   /// In fr, this message translates to:
-  /// **'{phone} · au nom de l’officine'**
+  /// **'{phone} · au nom de la pharmacie'**
   String officineAccountWalletName(String phone);
 
   /// No description provided for @officineAccountTitulaireOnly.
@@ -26267,30 +26357,6 @@ abstract class L {
   /// **'Remettre le son'**
   String get statusAudioUnmute;
 
-  /// No description provided for @statusAddText.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajouter un texte'**
-  String get statusAddText;
-
-  /// No description provided for @statusOverlayHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Écris ton texte…'**
-  String get statusOverlayHint;
-
-  /// No description provided for @statusOverlayDragHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Fais glisser le texte pour le placer'**
-  String get statusOverlayDragHint;
-
-  /// No description provided for @statusTextSize.
-  ///
-  /// In fr, this message translates to:
-  /// **'Taille'**
-  String get statusTextSize;
-
   /// No description provided for @statusFilters.
   ///
   /// In fr, this message translates to:
@@ -26374,6 +26440,30 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Ce fichier audio ne peut pas être lu.'**
   String get statusMusicUnreadable;
+
+  /// No description provided for @statusReplyUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce statut a expiré ou a été supprimé.'**
+  String get statusReplyUnavailable;
+
+  /// No description provided for @statusOverlayTextHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire sur le média…'**
+  String get statusOverlayTextHint;
+
+  /// No description provided for @statusColorFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get statusColorFilter;
+
+  /// No description provided for @statusOriginalColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Original'**
+  String get statusOriginalColor;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

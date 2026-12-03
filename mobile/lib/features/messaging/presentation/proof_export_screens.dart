@@ -48,7 +48,8 @@ class ProofExportOptionsScreen extends StatefulWidget {
   final Future<File> Function(ProofExportOptions options) onCreate;
 
   @override
-  State<ProofExportOptionsScreen> createState() => _ProofExportOptionsScreenState();
+  State<ProofExportOptionsScreen> createState() =>
+      _ProofExportOptionsScreenState();
 }
 
 class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
@@ -64,7 +65,10 @@ class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
       context: context,
       firstDate: DateTime(now.year - 2),
       lastDate: now,
-      initialDateRange: DateTimeRange(start: _from ?? widget.since, end: _to ?? now),
+      initialDateRange: DateTimeRange(
+        start: _from ?? widget.since,
+        end: _to ?? now,
+      ),
     );
     if (range != null) {
       setState(() {
@@ -82,20 +86,27 @@ class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
     }
     setState(() => _busy = true);
     try {
-      final file = await widget.onCreate(ProofExportOptions(
-        period: _period,
-        customFrom: _from,
-        customTo: _to,
-        includeMedia: _includeMedia,
-      ));
+      final file = await widget.onCreate(
+        ProofExportOptions(
+          period: _period,
+          customFrom: _from,
+          customTo: _to,
+          includeMedia: _includeMedia,
+        ),
+      );
       if (!mounted) return;
       await Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => ProofReadyScreen(scopeName: widget.scopeName, file: file)),
+        MaterialPageRoute(
+          builder: (_) =>
+              ProofReadyScreen(scopeName: widget.scopeName, file: file),
+        ),
       );
       if (mounted) Navigator.of(context).pop();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.honamFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.honamFailed)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -115,7 +126,11 @@ class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           ModuleSectionTitle(l.proofExportPeriodLabel),
-          _radio(ProofExportPeriod.sinceActivation, l.proofExportSinceActivation, stamp.format(widget.since)),
+          _radio(
+            ProofExportPeriod.sinceActivation,
+            l.proofExportSinceActivation,
+            stamp.format(widget.since),
+          ),
           _radio(ProofExportPeriod.all, l.proofExportAllDiscussion, null),
           _radio(
             ProofExportPeriod.custom,
@@ -142,27 +157,45 @@ class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
           const SizedBox(height: 16),
           ModuleCallout(tone: CalloutTone.beige, text: l.proofExportLegalNote),
           const SizedBox(height: 20),
-          ModuleActionButton(label: l.proofCreatePdf, busy: _busy, onPressed: _busy ? null : _create),
+          ModuleActionButton(
+            label: l.proofCreatePdf,
+            busy: _busy,
+            onPressed: _busy ? null : _create,
+          ),
         ],
       ),
     );
   }
 
-  Widget _radio(ProofExportPeriod value, String label, String? subtitle) => ModuleCard(
+  Widget _radio(ProofExportPeriod value, String label, String? subtitle) =>
+      ModuleCard(
         onTap: () {
           setState(() => _period = value);
           if (value == ProofExportPeriod.custom) _pickRange();
         },
         child: Row(
           children: [
-            Radio<ProofExportPeriod>(value: value, groupValue: _period, onChanged: (v) => setState(() => _period = v!)),
+            Radio<ProofExportPeriod>(
+              value: value,
+              groupValue: _period,
+              onChanged: (v) => setState(() => _period = v!),
+            ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Text(
+                    label,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   if (subtitle != null)
-                    Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -171,15 +204,15 @@ class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
       );
 
   Widget _contains(IconData icon, String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(
-          children: [
-            Icon(icon, size: 18, color: AppColors.textSecondary),
-            const SizedBox(width: 10),
-            Expanded(child: Text(text)),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [
+        Icon(icon, size: 18, color: AppColors.textSecondary),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text)),
+      ],
+    ),
+  );
 }
 
 /// « 9. PDF prêt » (maquette 28/68) : l'aperçu, l'empreinte SHA-256 du
@@ -189,7 +222,11 @@ class _ProofExportOptionsScreenState extends State<ProofExportOptionsScreen> {
 /// groupe, c'est le PDF du SERVEUR qu'on empreint, pas une promesse faite
 /// à l'écran d'avant : la moindre différence de rendu changerait le hachage.
 class ProofReadyScreen extends StatefulWidget {
-  const ProofReadyScreen({super.key, required this.scopeName, required this.file});
+  const ProofReadyScreen({
+    super.key,
+    required this.scopeName,
+    required this.file,
+  });
 
   final String scopeName;
   final File file;
@@ -245,9 +282,19 @@ class _ProofReadyScreenState extends State<ProofReadyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.picture_as_pdf_outlined, size: 40, color: AppColors.accentPrimary),
+                Icon(
+                  Icons.picture_as_pdf_outlined,
+                  size: 40,
+                  color: AppColors.accentPrimary,
+                ),
                 const SizedBox(height: 8),
-                Text(l.proofReadyPreviewNote, style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                Text(
+                  l.proofReadyPreviewNote,
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
               ],
             ),
           ),
@@ -257,7 +304,11 @@ class _ProofReadyScreenState extends State<ProofReadyScreen> {
             child: SelectableText(
               _hash == null ? '…' : _formattedHash,
               contextMenuBuilder: pokouContextMenuBuilder,
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 13, height: 1.5),
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 13,
+                height: 1.5,
+              ),
             ),
           ),
           const SizedBox(height: 10),
@@ -269,7 +320,9 @@ class _ProofReadyScreenState extends State<ProofReadyScreen> {
                 child: ModuleQuietButton(
                   icon: Icons.download_outlined,
                   label: l.actionSave,
-                  onPressed: () => Share.shareXFiles([XFile(widget.file.path, mimeType: 'application/pdf')]),
+                  onPressed: () => Share.shareXFiles([
+                    XFile(widget.file.path, mimeType: 'application/pdf'),
+                  ]),
                 ),
               ),
               const SizedBox(width: 12),
@@ -277,7 +330,9 @@ class _ProofReadyScreenState extends State<ProofReadyScreen> {
                 child: ModuleActionButton(
                   icon: Icons.ios_share,
                   label: l.actionShare,
-                  onPressed: () => Share.shareXFiles([XFile(widget.file.path, mimeType: 'application/pdf')]),
+                  onPressed: () => Share.shareXFiles([
+                    XFile(widget.file.path, mimeType: 'application/pdf'),
+                  ]),
                 ),
               ),
             ],
