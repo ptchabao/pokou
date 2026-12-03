@@ -847,30 +847,31 @@ def _add_community_group(client, headers, community_id, name):
     return response.json()
 
 
-def test_une_communaute_apparait_dans_la_liste(client):
+def test_le_groupe_annonces_apparait_dans_la_liste_avec_sa_communaute(client):
+    """COM-1 : pas de ligne « communauté » à part — Annonces est une ligne
+    comme les autres, qui porte le nom et l'avatar carré de sa communauté."""
     headers, _ = _signup(client, "+22893100001")
     community = _create_community(client, headers, "Quartier Bè")
+    announcements = next(g for g in community["groups"] if g["is_announcement"])
 
     listing = _list(client, headers)
-    row = _entry(listing, "community", community["id"])
-    assert row is not None, "une communauté doit figurer dans la liste d'accueil"
-    assert row["name"] == "Quartier Bè"
-    # Créée avec son groupe d'annonces.
-    assert row["group_count"] >= 1
+    assert _entry(listing, "community", community["id"]) is None
+    row = _entry(listing, "group", announcements["id"])
+    assert row is not None
+    assert row["is_announcement"] is True
+    assert row["community_id"] == community["id"]
+    assert row["community_name"] == "Quartier Bè"
 
 
-def test_les_groupes_d_une_communaute_ne_sont_pas_listes_a_part(client):
-    """Les afficher aux deux endroits montrerait la même conversation deux
-    fois — et on n'ouvrirait jamais une communauté dont on voit déjà tous les
-    groupes au-dessus."""
+def test_les_groupes_d_une_communaute_sont_des_lignes_de_la_liste(client):
     headers, _ = _signup(client, "+22893100002")
     community = _create_community(client, headers)
     inner = _add_community_group(client, headers, community["id"], "Voisins")
 
-    listing = _list(client, headers)
-    assert _entry(listing, "group", inner["id"]) is None
-    row = _entry(listing, "community", community["id"])
-    assert row["group_count"] == 2, "annonces + le groupe ajouté"
+    row = _entry(_list(client, headers), "group", inner["id"])
+    assert row is not None
+    assert row["is_announcement"] is False
+    assert row["community_id"] == community["id"]
 
 
 def test_un_groupe_sans_communaute_reste_a_sa_place(client):
@@ -878,32 +879,21 @@ def test_un_groupe_sans_communaute_reste_a_sa_place(client):
     _create_community(client, headers)
     standalone = _create_group(client, headers, "Foot du dimanche")
 
-    listing = _list(client, headers)
-    assert _entry(listing, "group", standalone["id"]) is not None
+    row = _entry(_list(client, headers), "group", standalone["id"])
+    assert row is not None
+    assert row["community_id"] is None
 
 
-def test_l_apercu_d_une_communaute_est_le_dernier_message_de_ses_groupes(client):
-    """C'est la seule information qui dise s'il s'y passe quelque chose sans
-    avoir à l'ouvrir."""
+def test_l_apercu_d_un_groupe_de_communaute_est_son_dernier_message(client):
     headers, _ = _signup(client, "+22893100004")
     community = _create_community(client, headers)
     inner = _add_community_group(client, headers, community["id"], "Voisins")
     _send_group(client, headers, inner["id"], "On se voit ce soir")
 
-    row = _entry(_list(client, headers), "community", community["id"])
+    row = _entry(_list(client, headers), "group", inner["id"])
     assert row["last_message"] is not None
     # Chiffré : l'aperçu porte le message, pas son texte.
     assert row["last_message"]["content"] is None
-
-
-def test_une_communaute_sans_message_se_range_quand_meme(client):
-    headers, _ = _signup(client, "+22893100005")
-    community = _create_community(client, headers)
-
-    row = _entry(_list(client, headers), "community", community["id"])
-    assert row["last_message"] is None
-    # La ligne existe malgré tout : c'est le compte de groupes qui la remplit.
-    assert row["group_count"] >= 1
 
 
 def test_l_etiquette_d_un_contact_apparait_dans_la_liste_des_discussions(client):

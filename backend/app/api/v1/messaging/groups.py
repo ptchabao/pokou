@@ -455,6 +455,12 @@ def _require_can_post(db: Session, group: Group, user_id: int) -> None:
     serait incompréhensible."""
     if not group.is_announcement and not group.admins_only_messages:
         return
+    # Communauté désactivée (COM-17) : « Annonces passe en lecture seule :
+    # chacun garde l'historique » — administrateurs compris.
+    if group.is_announcement and group.community is not None and group.community.deactivated_at is not None:
+        raise HTTPException(
+            status_code=403, detail="Cette communauté est désactivée : ses annonces sont en lecture seule"
+        )
     membership = _require_membership(db, group.id, user_id)
     if membership.role in _MANAGER_ROLES:
         return

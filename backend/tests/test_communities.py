@@ -75,6 +75,7 @@ def _signup(client, phone):
 
 
 def _create_community(client, headers, name="Marché de Lomé", **extra):
+    extra.setdefault("join_approval", False)
     response = client.post("/api/v1/communities", json={"name": name, **extra}, headers=headers)
     assert response.status_code == 200, response.text
     return response.json()
@@ -248,23 +249,23 @@ def test_joining_twice_is_idempotent(client):
     assert second.json()["member_count"] == 2
 
 
-def test_invite_preview_hides_the_composition(client):
+def test_invite_preview_shows_groups_but_not_members(client):
+    """COM-18 : « nom, description, créateur, groupes » — jamais les membres
+    ni leurs numéros."""
     headers_a, _ = _signup(client, "+22898000014")
     headers_b, _ = _signup(client, "+22898000015")
     group = _create_group(client, headers_a, "Vendeurs")
     community = _create_community(client, headers_a, "Marché", group_ids=[group["id"]])
-    code = client.post(
-        f"/api/v1/communities/{community['id']}/invite-link", headers=headers_a
-    ).json()["invite_code"]
+    code = community["invite_code"]
 
     preview = client.get(f"/api/v1/communities/invite/{code}", headers=headers_b).json()
 
     assert preview["name"] == "Marché"
     assert preview["group_count"] == 2
     assert preview["already_member"] is False
-    # On ne révèle pas la composition à quelqu'un qui n'y est pas encore.
-    assert "groups" not in preview
+    assert [g["name"] for g in preview["groups"]] == ["Annonces", "Vendeurs"]
     assert "members" not in preview
+    assert "22898000014" not in str(preview)
 
 
 def test_regenerating_the_link_invalidates_the_previous_one(client):
@@ -376,7 +377,7 @@ def test_the_announcement_group_cannot_be_detached(client):
 
 # ─── Membres et rôles ─────────────────────────────────────────────────────────
 
-def test_an_admin_cannot_appoint_other_admins(client):
+def test_an_admin_can_appoint_other_admins_but_not_touch_the_owner(client):
     headers_a, _ = _signup(client, "+22898000026")
     headers_b, user_id_b = _signup(client, "+22898000027")
     headers_c, user_id_c = _signup(client, "+22898000028")
@@ -397,12 +398,18 @@ def test_an_admin_cannot_appoint_other_admins(client):
         json={"role": "ADMIN"},
         headers=headers_b,
     )
+    assert response.status_code == 200
+    owner_id = community["created_by"]
+    response = client.put(
+        f"/api/v1/communities/{community['id']}/members/{owner_id}/role",
+        json={"role": "MEMBER"},
+        headers=headers_b,
+    )
     assert response.status_code == 403
 
 
-def test_leaving_a_community_leaves_announcements_but_not_other_groups(client):
-    """On n'expulse pas quelqu'un de conversations où il a été invité
-    personnellement."""
+def test_leaving_a_community_also_leaves_its_groups(client):
+    """COM-24 : « Tu quittes la communauté et les groupes où tu es »."""
     headers_a, _ = _signup(client, "+22898000029")
     headers_b, user_id_b = _signup(client, "+22898000030")
     group = _create_group(client, headers_a, "Vendeurs", [("+22898000030", user_id_b)])
@@ -418,7 +425,7 @@ def test_leaving_a_community_leaves_announcements_but_not_other_groups(client):
     assert left.status_code == 200
 
     my_groups = {g["name"] for g in client.get("/api/v1/groups", headers=headers_b).json()["items"]}
-    assert my_groups == {"Vendeurs"}
+    assert my_groups == set()
     assert client.get("/api/v1/communities", headers=headers_b).json()["items"] == []
 
 
@@ -507,3 +514,214 @@ def test_the_community_photo_loads_for_its_members_and_for_nobody_else(client):
 
     assert client.get(f"/api/v1/media/{media_id}", headers=headers_owner).status_code == 200
     assert client.get(f"/api/v1/media/{media_id}", headers=headers_stranger).status_code == 404
+
+
+# ─── Maquette COM-1 à COM-25 ──────────────────────────────────────────────────
+
+def _member(client, phone):
+    return _signup(client, phone)
+
+
+def test_attaching_a_group_enrolls_its_members(client):
+    """COM-6 : « tous les membres des groupes ajoutés reçoivent les
+    annonces »."""
+    headers_a, _ = _signup(client, "+22898100001")
+    headers_b, user_b = _signup(client, "+22898100002")
+    group = _create_group(client, headers_a, "CM1", [("+22898100002", user_b)])
+    community = _create_community(client, headers_a, "Parents", group_ids=[group["id"]])
+    assert community["member_count"] == 2
+    seen = client.get(f"/api/v1/communities/{community['id']}", headers=headers_b).json()
+    announcements = next(g for g in seen["groups"] if g["is_announcement"])
+    assert announcements["is_member"] is True
+
+
+def test_name_is_limited_to_fifty_characters(client):
+    headers, _ = _signup(client, "+22898100003")
+    response = client.post("/api/v1/communities", json={"name": "x" * 51}, headers=headers)
+    assert response.status_code == 422
+
+
+def test_the_invite_link_exists_from_creation(client):
+    headers, _ = _signup(client, "+22898100004")
+    community = _create_community(client, headers)
+    assert community["invite_code"]
+
+
+def test_join_approval_creates_a_request_that_an_admin_accepts(client):
+    headers_a, _ = _signup(client, "+22898100005")
+    headers_b, user_b = _signup(client, "+22898100006")
+    community = _create_community(client, headers_a, "Parents", join_approval=True)
+    code = community["invite_code"]
+
+    pending = client.post(f"/api/v1/communities/invite/{code}/join", headers=headers_b)
+    assert pending.status_code == 202
+    assert client.get(f"/api/v1/communities/{community['id']}", headers=headers_b).status_code == 403
+
+    # Un membre simple ne voit pas les demandes.
+    requests = client.get(f"/api/v1/communities/{community['id']}/requests", headers=headers_a).json()
+    assert [r["user_id"] for r in requests["members"]] == [user_b]
+    assert "22898100006" not in str(requests)
+    detail = client.get(f"/api/v1/communities/{community['id']}", headers=headers_a).json()
+    assert detail["pending_count"] == 1
+
+    decided = client.post(
+        f"/api/v1/communities/{community['id']}/requests/{requests['members'][0]['id']}",
+        json={"approve": True},
+        headers=headers_a,
+    )
+    assert decided.status_code == 200
+    assert client.get(f"/api/v1/communities/{community['id']}", headers=headers_b).status_code == 200
+
+
+def test_a_member_cannot_decide_requests(client):
+    headers_a, _ = _signup(client, "+22898100007")
+    headers_b, _ = _signup(client, "+22898100008")
+    community = _create_community(client, headers_a)
+    client.post(f"/api/v1/communities/invite/{community['invite_code']}/join", headers=headers_b)
+    assert client.get(f"/api/v1/communities/{community['id']}/requests", headers=headers_b).status_code == 403
+    assert client.get(f"/api/v1/communities/{community['id']}/members", headers=headers_b).status_code == 403
+    assert client.patch(
+        f"/api/v1/communities/{community['id']}", json={"join_approval": False}, headers=headers_b
+    ).status_code == 403
+
+
+def test_members_list_shows_masked_numbers_and_groups_to_admins(client):
+    headers_a, _ = _signup(client, "+22898100009")
+    headers_b, user_b = _signup(client, "+22898100010")
+    group = _create_group(client, headers_a, "CM1", [("+22898100010", user_b)])
+    community = _create_community(client, headers_a, group_ids=[group["id"]])
+
+    items = client.get(f"/api/v1/communities/{community['id']}/members", headers=headers_a).json()["items"]
+    assert items[0]["role"] == "OWNER"
+    member = next(i for i in items if i["user_id"] == user_b)
+    assert member["groups"] == ["CM1"]
+    assert member["phone_masked"] and "22898100010" not in member["phone_masked"]
+
+
+def test_removing_a_member_removes_them_from_the_groups(client):
+    headers_a, _ = _signup(client, "+22898100011")
+    headers_b, user_b = _signup(client, "+22898100012")
+    group = _create_group(client, headers_a, "CM1", [("+22898100012", user_b)])
+    community = _create_community(client, headers_a, group_ids=[group["id"]])
+
+    removed = client.delete(f"/api/v1/communities/{community['id']}/members/{user_b}", headers=headers_a)
+    assert removed.status_code == 200
+    assert client.get("/api/v1/groups", headers=headers_b).json()["items"] == []
+
+
+def test_the_owner_cannot_leave_an_active_community(client):
+    headers_a, user_a = _signup(client, "+22898100013")
+    community = _create_community(client, headers_a)
+    response = client.delete(f"/api/v1/communities/{community['id']}/members/{user_a}", headers=headers_a)
+    assert response.status_code == 400
+
+
+def test_joining_open_and_on_request_groups(client):
+    headers_a, _ = _signup(client, "+22898100014")
+    headers_b, _ = _signup(client, "+22898100015")
+    community = _create_community(client, headers_a)
+    open_group = client.post(
+        f"/api/v1/communities/{community['id']}/groups", json={"name": "Entraide"}, headers=headers_a
+    ).json()
+    closed = client.post(
+        f"/api/v1/communities/{community['id']}/groups", json={"name": "Bureau"}, headers=headers_a
+    ).json()
+    client.patch(f"/api/v1/groups/{closed['id']}/settings", json={"join_approval": True}, headers=headers_a)
+    client.post(f"/api/v1/communities/invite/{community['invite_code']}/join", headers=headers_b)
+
+    preview = client.get(
+        f"/api/v1/communities/{community['id']}/groups/{open_group['id']}", headers=headers_b
+    ).json()
+    assert preview["creator_name"] and preview["is_member"] is False
+
+    joined = client.post(
+        f"/api/v1/communities/{community['id']}/groups/{open_group['id']}/join", headers=headers_b
+    )
+    assert joined.status_code == 200 and joined.json()["is_member"] is True
+
+    asked = client.post(f"/api/v1/communities/{community['id']}/groups/{closed['id']}/join", headers=headers_b)
+    assert asked.status_code in (200, 202)
+
+
+def test_a_non_member_cannot_join_a_community_group(client):
+    headers_a, _ = _signup(client, "+22898100016")
+    headers_b, _ = _signup(client, "+22898100017")
+    community = _create_community(client, headers_a)
+    group = client.post(
+        f"/api/v1/communities/{community['id']}/groups", json={"name": "Entraide"}, headers=headers_a
+    ).json()
+    response = client.post(f"/api/v1/communities/{community['id']}/groups/{group['id']}/join", headers=headers_b)
+    assert response.status_code == 403
+
+
+def test_members_propose_groups_and_an_admin_validates(client):
+    headers_a, _ = _signup(client, "+22898100018")
+    headers_b, _ = _signup(client, "+22898100019")
+    community = _create_community(client, headers_a)
+    client.post(f"/api/v1/communities/invite/{community['invite_code']}/join", headers=headers_b)
+    own = _create_group(client, headers_b, "Club de lecture")
+
+    refused = client.post(
+        f"/api/v1/communities/{community['id']}/proposals", json={"group_id": own["id"]}, headers=headers_b
+    )
+    assert refused.status_code == 403
+
+    client.patch(f"/api/v1/communities/{community['id']}", json={"members_propose_groups": True}, headers=headers_a)
+    proposed = client.post(
+        f"/api/v1/communities/{community['id']}/proposals", json={"group_id": own["id"]}, headers=headers_b
+    )
+    assert proposed.status_code == 202
+    proposals = client.get(f"/api/v1/communities/{community['id']}/requests", headers=headers_a).json()["groups"]
+    assert proposals[0]["name"] == "Club de lecture"
+    accepted = client.post(
+        f"/api/v1/communities/{community['id']}/proposals/{proposals[0]['id']}",
+        json={"approve": True},
+        headers=headers_a,
+    )
+    assert accepted.status_code == 200
+    detail = client.get(f"/api/v1/communities/{community['id']}", headers=headers_a).json()
+    assert "Club de lecture" in [g["name"] for g in detail["groups"]]
+
+
+def test_only_the_owner_deactivates_and_groups_stay(client):
+    headers_a, _ = _signup(client, "+22898100020")
+    headers_b, user_b = _signup(client, "+22898100021")
+    community = _create_community(client, headers_a)
+    group = client.post(
+        f"/api/v1/communities/{community['id']}/groups", json={"name": "Entraide"}, headers=headers_a
+    ).json()
+    client.post(f"/api/v1/communities/invite/{community['invite_code']}/join", headers=headers_b)
+    client.put(
+        f"/api/v1/communities/{community['id']}/members/{user_b}/role", json={"role": "ADMIN"}, headers=headers_a
+    )
+    assert client.post(f"/api/v1/communities/{community['id']}/deactivate", headers=headers_b).status_code == 403
+
+    done = client.post(f"/api/v1/communities/{community['id']}/deactivate", headers=headers_a)
+    assert done.status_code == 200
+    # Le groupe reste, indépendant.
+    assert client.get(f"/api/v1/groups/{group['id']}", headers=headers_a).json()["community_id"] is None
+    # Le lien ne marche plus, et la communauté sort de la liste.
+    assert client.get(
+        f"/api/v1/communities/invite/{community['invite_code']}", headers=headers_b
+    ).status_code == 404
+    assert client.get("/api/v1/communities", headers=headers_a).json()["items"] == []
+    # Annonces en lecture seule, administrateurs compris.
+    announcements = _announcement_group(community)
+    assert _post(client, announcements["id"], "encore ?", headers_a).status_code == 403
+
+
+def test_arrival_event_never_carries_a_phone_number(client):
+    headers_a, _ = _signup(client, "+22898100022")
+    headers_b, _ = _signup(client, "+22898100023")
+    community = _create_community(client, headers_a)
+    sent = []
+
+    async def fake_send(user_id, event):
+        sent.append(event)
+        return True
+
+    with patch("app.api.v1.communities.communities.manager.send_to_user", side_effect=fake_send):
+        client.post(f"/api/v1/communities/invite/{community['invite_code']}/join", headers=headers_b)
+    arrivals = [e for e in sent if e["type"] == "community:member:added"]
+    assert arrivals
+    assert "22898100023" not in str(arrivals)

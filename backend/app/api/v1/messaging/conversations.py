@@ -1004,78 +1004,31 @@ async def list_conversations(
         }
         rows.append((payload, last.created_at, None))
 
-    # ── Les COMMUNAUTÉS, et leurs groupes rangés dedans ───────────────────
+    # ── Les groupes de COMMUNAUTÉ ─────────────────────────────────────────
     #
-    # Une communauté est une ligne de la liste d'accueil, comme un groupe ou
-    # une discussion. Ses groupes, eux, n'y apparaissent PAS séparément : les
-    # afficher aux deux endroits ferait figurer la même conversation deux
-    # fois, et viderait la communauté de son sens — on n'ouvrirait jamais
-    # celle dont on voit déjà tous les groupes au-dessus.
+    # Maquette « Pokou – Communautés » (COM-1) : pas de ligne « communauté »
+    # à part. Le groupe Annonces et les groupes d'une communauté sont des
+    # lignes comme les autres, triées par activité ; ce qui les distingue,
+    # c'est l'avatar CARRÉ de la communauté sur Annonces et le nom de la
+    # communauté sous celui du groupe. La communauté elle-même se retrouve
+    # par le filtre « Communautés » (GET /communities).
     #
-    # L'aperçu d'une communauté est le message le plus récent de TOUS ses
-    # groupes : c'est la seule information qui dise s'il s'y passe quelque
-    # chose sans avoir à l'ouvrir.
-    community_rows: dict[int, dict] = {}
-    community_activity: dict[int, datetime] = {}
-    grouped_into_community: set[int] = set()
-
-    for membership in memberships:
-        group = membership.group
-        if group is None or group.community is None:
-            continue
-        community = group.community
-        grouped_into_community.add(membership.group_id)
-        last = latest_group.get(membership.group_id)
-        activity = last.created_at if last else membership.joined_at
-
-        existing = community_rows.get(community.id)
-        if existing is None:
-            community_rows[community.id] = {
-                "kind": "community",
-                "id": community.id,
-                "name": community.name,
-                "community_name": None,
-                "avatar": _serialize_media(community.avatar_media),
-                # Épingler/archiver/couper une COMMUNAUTÉ n'existe pas encore :
-                # ces réglages vivent sur l'appartenance à un groupe, pas sur
-                # celle à une communauté. Renvoyés à faux plutôt qu'omis, pour
-                # que le client garde une seule forme de ligne.
-                "is_pinned": False,
-                "is_muted": False,
-                "muted_until": None,
-                "is_archived": False,
-                "last_message": None,
-                "unread_count": 0,
-                "group_count": 0,
-            }
-        row = community_rows[community.id]
-        row["group_count"] += 1
-        if last is not None and (
-            community_activity.get(community.id) is None
-            or activity > community_activity[community.id]
-        ):
-            row["last_message"] = _last_message_payload(
-                last, user_id, names.get(last.sender_id)
-            )
-        if community_activity.get(community.id) is None or activity > community_activity[community.id]:
-            community_activity[community.id] = activity
-
-    for community_id, payload in community_rows.items():
-        rows.append((payload, community_activity[community_id], None))
-
+    # Une communauté désactivée n'en garde que l'historique d'Annonces, en
+    # lecture seule : son nom reste, pour qu'on sache d'où il vient.
     for membership in memberships:
         group = membership.group
         if group is None:
             continue
-        # Déjà compté dans sa communauté.
-        if membership.group_id in grouped_into_community:
-            continue
         last = latest_group.get(membership.group_id)
+        community = group.community
         payload = {
             "kind": "group",
             "id": group.id,
             "name": group.name,
-            "community_name": group.community.name if group.community else None,
+            "community_name": community.name if community else None,
+            "community_id": community.id if community else None,
+            "community_avatar": _serialize_media(community.avatar_media) if community else None,
+            "is_announcement": bool(group.is_announcement),
             "avatar": _serialize_media(group.avatar_media),
             "is_pinned": bool(membership.is_pinned),
             "is_favorite": bool(membership.is_favorite),
