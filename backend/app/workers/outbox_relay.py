@@ -49,7 +49,9 @@ def _producer_kwargs(settings) -> dict:
     return kwargs
 
 
-async def run() -> None:
+async def run(stop: "asyncio.Event | None" = None) -> None:
+    """`stop` : fourni par `app.workers.main`, qui lance aussi le consommateur
+    et installe lui-même les signaux ; seul, le relais installe les siens."""
     settings = get_settings()
     if not settings.kafka_bootstrap_servers:
         logger.warning("[Outbox] KAFKA_BOOTSTRAP_SERVERS vide : relais inactif, les évènements restent en base.")
@@ -59,10 +61,11 @@ async def run() -> None:
 
     producer = AIOKafkaProducer(**_producer_kwargs(settings))
     await producer.start()
-    stop = asyncio.Event()
     loop = asyncio.get_running_loop()
-    for sig in (signal.SIGTERM, signal.SIGINT):
-        loop.add_signal_handler(sig, stop.set)
+    if stop is None:
+        stop = asyncio.Event()
+        for sig in (signal.SIGTERM, signal.SIGINT):
+            loop.add_signal_handler(sig, stop.set)
 
     async def send(topic: str, key, value: bytes) -> None:
         await producer.send_and_wait(topic, value=value, key=key)

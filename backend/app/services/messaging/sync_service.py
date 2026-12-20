@@ -84,6 +84,37 @@ def append_sync_event(
     return row
 
 
+def append_sync_events_batch(
+    db: Session, events: list[tuple[int, dict[str, Any]]]
+) -> dict[int, str]:
+    """Variante par lot d'`append_sync_event` : UN seul flush pour tous les
+    destinataires, sans commit (celui de l'appelant écrit le tout, avec ce
+    qu'il y joint). Rend `{user_id: numéro public}` ; un type non durable est
+    ignoré. Un utilisateur présent deux fois garde son DERNIER numéro."""
+    rows: list[tuple[int, SyncEvent]] = []
+    for user_id, event in events:
+        event_type = event.get("type")
+        if event_type not in DURABLE_EVENT_TYPES:
+            continue
+        rows.append((
+            user_id,
+            SyncEvent(
+                user_id=user_id,
+                event_type=event_type,
+                payload={key: value for key, value in event.items() if key != "sync_event_id"},
+            ),
+        ))
+    if not rows:
+        return {}
+    # La génération se lit (et s'écrit, la toute première fois, dans SA
+    # session) AVANT nos insertions : sous SQLite, elle se bloquerait sur le
+    # verrou d'écriture que le lot vient de prendre.
+    sync_generation(db)
+    db.add_all([row for _, row in rows])
+    db.flush()
+    return {user_id: public_event_id(db, row.id) for user_id, row in rows}
+
+
 # ── La génération de la base ────────────────────────────────────────────
 #
 # Les numéros d'événement sont les identifiants de `sync_events`. Après une

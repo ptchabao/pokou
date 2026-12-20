@@ -275,6 +275,10 @@ class Settings(BaseSettings):
     kafka_topic_prefix: str = "pokou"
     #: Durée de conservation des lignes déjà publiées, en jours.
     outbox_retention_days: int = 7
+    #: Groupe de consommateurs du fan-out de la messagerie (sujet
+    #: `{prefix}.messaging.fanout`). Un nom stable : c'est lui qui retient
+    #: les offsets déjà traités entre deux redémarrages du worker.
+    kafka_fanout_group: str = "pokou-messaging-fanout"
 
     model_config = SettingsConfigDict(
         env_file=".env",

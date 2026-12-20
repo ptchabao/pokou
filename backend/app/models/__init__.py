@@ -169,6 +169,7 @@ from app.models.kory import (  # noqa: F401
 )
 from app.models.events import (  # noqa: F401
     OutboxEvent,
+    ProcessedEvent,
 )
 from app.models.certified import (  # noqa: F401
     CertifiedSubscription,

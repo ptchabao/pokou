@@ -104,8 +104,8 @@ def test_un_membre_cree_un_sondage_chiffre_diffuse_comme_un_message(client):
         sent_to.append((user_id, event["type"]))
         return True
 
-    with patch("app.api.v1.messaging.groups.manager.send_to_user", new=AsyncMock(side_effect=fake_send)), patch(
-        "app.api.v1.messaging.groups.send_push"
+    with patch("app.services.messaging.group_fanout.manager.send_to_user", new=AsyncMock(side_effect=fake_send)), patch(
+        "app.services.messaging.group_fanout.send_push"
     ) as push:
         created = _send_poll(client, group_id, epoch, headers_a)
 

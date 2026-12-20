@@ -380,6 +380,17 @@ Les routes écrivent leurs événements dans la table `outbox_events`
 `PROC_TYPE=worker`) les publie vers Kafka. Sans Kafka, le relais se met en
 veille et les événements restent en base (7 jours).
 
+**Fan-out des messages de groupe.** `POST /groups/{id}/messages` n'écrit que le
+message et un événement `messaging.group_message.created` (même transaction).
+Le worker (`workers/main.py` : relais + consommateur) lit le sujet
+`{prefix}.messaging.fanout` (groupe `KAFKA_FANOUT_GROUP`, offsets validés après
+traitement) et exécute `services/messaging/group_fanout.py` : `sync_events` de
+tous les membres en un seul commit, publication temps réel, puis push selon
+`notification_policy`. Idempotent grâce à la table `processed_events`. Sans
+Kafka, le même code s'exécute en tâche de fond de l'API après la réponse. Les
+push FCM (`push_service.send_push`) partent toujours dans un thread, jamais
+sur la boucle d'événements.
+
 ### 4.15 Journal d'audit
 
 `core/audit.py` et la table `audit_logs` : connexions, actions de l'équipe
