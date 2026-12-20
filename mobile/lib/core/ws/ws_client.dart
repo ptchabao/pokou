@@ -21,9 +21,9 @@ bool _isExpiredOrNearExpiry(String jwt) {
     final parts = jwt.split('.');
     if (parts.length != 3) return true;
     final normalized = base64Url.normalize(parts[1]);
-    final payload =
-        jsonDecode(utf8.decode(base64Url.decode(normalized)))
-            as Map<String, dynamic>;
+    final payload = jsonDecode(
+      utf8.decode(base64Url.decode(normalized)),
+    ) as Map<String, dynamic>;
     final exp = payload['exp'] as int?;
     if (exp == null) return true;
     final expiresAt = DateTime.fromMillisecondsSinceEpoch(
@@ -118,6 +118,57 @@ class WsClient {
 
   bool get isConnected => _channel != null;
 
+  /// Envoie une trame au serveur. Sans socket ouvert la trame est perdue —
+  /// c'est voulu : les seuls messages sortants (abonnement de présence) se
+  /// renvoient d'eux-mêmes à la reconnexion, voir [_resendPresenceWatch].
+  void send(Map<String, dynamic> frame) {
+    final channel = _channel;
+    if (channel == null) return;
+    try {
+      channel.sink.add(jsonEncode(frame));
+    } catch (_) {
+      // Un socket en train de tomber : la reconnexion rejouera l'abonnement.
+    }
+  }
+
+  /// Ce que chaque écran ouvert dit vouloir observer (« conversation:12 » →
+  /// {12}). L'union est envoyée au serveur, bornée à [maxPresenceWatch] ;
+  /// un écran qui se ferme retire sa part avec un ensemble vide.
+  final Map<String, Set<int>> _presenceWatchers = {};
+
+  /// La borne du serveur (presence_watch.MAX_WATCHED).
+  static const maxPresenceWatch = 50;
+
+  /// Déclare ce que [owner] observe, et prévient le serveur si l'union a
+  /// changé. Les abonnements sont aussi rejoués à chaque reconnexion : côté
+  /// serveur ils sont effacés dès qu'on n'a plus de socket.
+  void setPresenceWatch(String owner, Set<int> userIds) {
+    final before = _presenceUnion();
+    if (userIds.isEmpty) {
+      _presenceWatchers.remove(owner);
+    } else {
+      _presenceWatchers[owner] = {...userIds};
+    }
+    final after = _presenceUnion();
+    if (after.length == before.length && after.toSet().containsAll(before)) {
+      return;
+    }
+    _sendPresenceWatch(after);
+  }
+
+  List<int> _presenceUnion() =>
+      {for (final ids in _presenceWatchers.values) ...ids}
+          .take(maxPresenceWatch)
+          .toList();
+
+  void _sendPresenceWatch(List<int> ids) =>
+      send({'type': 'presence:watch', 'user_ids': ids});
+
+  void _resendPresenceWatch() {
+    final ids = _presenceUnion();
+    if (ids.isNotEmpty) _sendPresenceWatch(ids);
+  }
+
   void _emitConnection(bool connected) {
     if (_disposed || _connectionController.isClosed) return;
     _connectionController.add(connected);
@@ -198,6 +249,7 @@ class WsClient {
       _channel = channel;
       _attempt = 0;
       _emitConnection(true);
+      _resendPresenceWatch();
       _subscription = channel.stream.listen(
         (raw) {
           try {

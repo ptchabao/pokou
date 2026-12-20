@@ -1,17 +1,26 @@
 import '../../../core/platform/store_policy.dart';
+
 import 'dart:async';
+
 import '../../../core/widgets/keyboard_height.dart';
+
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+
+import '../../../core/identity/identity_providers.dart'
+    show Presence, presenceProvider;
+import '../../../core/ws/ws_client.dart';
+
 import 'package:mime/mime.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
@@ -166,6 +175,24 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   L get _l => L.of(context);
 
   late final TypingSignal _typing;
+  late final WsClient _presenceWs;
+
+  /// « en ligne » ou « vu aujourd'hui à 14:02 » ; `null` quand la personne
+  /// ne partage pas sa présence (ou qu'on ne la connaît pas encore).
+  String? _presenceLabel(Presence? presence) {
+    if (presence == null) return null;
+    if (presence.isOnline == true) return _l.presenceOnlineNow;
+    final seen = presence.lastSeenAt?.toLocal();
+    if (seen == null) return null;
+    final now = DateTime.now();
+    if (seen.year == now.year &&
+        seen.month == now.month &&
+        seen.day == now.day) {
+      return _l.presenceLastSeenToday(DateFormat.Hm().format(seen));
+    }
+    return _l.presenceLastSeenOn(DateFormat.MMMd().format(seen));
+  }
+
   final _scrollController = ScrollController();
 
   /// La barre d'écriture comme MACHINE À ÉTATS : écrire, enregistrer,
@@ -398,6 +425,14 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     );
     _inputController.addListener(_onInputChanged);
     _scrollController.addListener(_maybeLoadOlder);
+    // Présence poussée : tant que la conversation est ouverte, le serveur
+    // prévient quand le correspondant passe en ligne ou hors ligne. Le
+    // client capturé ici : au démontage, lire un provider lève.
+    _presenceWs = ref.read(wsClientProvider);
+    _presenceWs.setPresenceWatch('conversation:${widget.contactUserId}', {
+      widget.contactUserId,
+    });
+    ref.read(presenceProvider.notifier).demander(widget.contactUserId);
     // Se notifier soi-même pendant qu'on lit la conversation est le défaut
     // le plus visible qu'une messagerie puisse avoir. Le serveur ne peut pas
     // le savoir — il voit une socket ouverte, pas l'écran affiché.
@@ -428,6 +463,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 
   @override
   void dispose() {
+    _presenceWs.setPresenceWatch('conversation:${widget.contactUserId}', {});
     // Avant tout le reste : sans ce « j'ai fini », le correspondant voit
     // « écrit… » jusqu'à l'expiration côté réception, soit plusieurs secondes
     // après qu'on a quitté l'écran.
@@ -764,9 +800,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
       }
     }
   }
@@ -900,9 +935,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       feed = await ref.read(statusFeedProvider.future);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
       return;
     }
     StatusFeedItem? matchedItem;
@@ -929,9 +963,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     }
     if (!mounted) return;
     if (matchedItem == null || matchedIndex < 0) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
       return;
     }
     await Navigator.of(context).push(
@@ -958,9 +991,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       PokoumojiRuntime.instance.catalogue.value,
     );
     if (rich != null && rich.errors.isNotEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
       return;
     }
     // Le message part : on n'écrit plus. Le dire tout de suite évite le
@@ -1117,9 +1149,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   Future<bool> _ensurePermission(Permission permission) async {
     final status = await permission.request();
     if (!status.isGranted && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
     }
     return status.isGranted;
   }
@@ -1331,9 +1362,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         .shareRich(messageType: messageType, payload: payload);
     if (!mounted) return;
     if (failure != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _scrollToBottom();
@@ -1351,9 +1381,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           allowsMultiple: draft.allowsMultiple,
         );
     if (failure != null && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _scrollToBottom();
@@ -1491,9 +1520,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       Navigator.of(context).maybePop();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.contactActionFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.contactActionFailed)));
       }
     }
   }
@@ -1576,9 +1604,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       ref.invalidate(discussionsProvider);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
       }
     }
   }
@@ -1670,20 +1697,17 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           ),
         );
         if (open == true && mounted) {
-          await Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
+          await Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
         }
         return;
       }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
     }
   }
@@ -2146,6 +2170,24 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                             fontSize: 12,
                                             fontWeight: FontWeight.w500,
                                             color: AppColors.accentPrimary,
+                                          ),
+                                        )
+                                      // « en ligne » / « vu à … », tenu à jour
+                                      // par `presence:update` — et seulement
+                                      // si la personne accepte de le dire :
+                                      // le serveur renvoie `null` sinon, et
+                                      // rien ne s'affiche.
+                                      else if (_presenceLabel(
+                                            ref.watch(
+                                              presenceProvider,
+                                            )[widget.contactUserId],
+                                          )
+                                          case final label?)
+                                        Text(
+                                          label,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: AppColors.textSecondary,
                                           ),
                                         ),
                                     ],
@@ -2696,9 +2738,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         .editMessage(message.id, edited);
     if (!mounted) return;
     if (failure != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _cancelEditing();

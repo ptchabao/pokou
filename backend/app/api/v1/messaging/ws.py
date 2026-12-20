@@ -26,6 +26,7 @@ from app.models import User
 from app.services.messaging.sync_service import persist_delivered_event
 from app.services.auth import ws_ticket_service
 from app.services.messaging.ws_registry import registry
+from app.services.messaging import presence_watch
 from app.core.security import verify_token, _reject_if_revoked, get_current_user
 from fastapi import HTTPException
 
@@ -318,6 +319,10 @@ async def websocket_endpoint(
             data = await websocket.receive_json()
             if data.get("type") == "ping":
                 await websocket.send_json({"type": "pong"})
+            else:
+                # Autres messages entrants du client (abonnement de
+                # présence…) : délégués, ce module n'en connaît pas le détail.
+                await presence_watch.handle_client_message(user_id, data, db)
     except WebSocketDisconnect:
         pass
     except Exception as exc:

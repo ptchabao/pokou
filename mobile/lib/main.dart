@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -27,6 +28,7 @@ import 'features/calls/presentation/native_call_gate.dart';
 import 'features/channels/presentation/channel_controller.dart';
 import 'features/contacts/presentation/contacts_controller.dart';
 import 'features/contacts/presentation/discussions_controller.dart';
+import 'features/groups/presentation/group_receipts.dart';
 import 'features/presence/presentation/typing_controller.dart';
 import 'features/status/presentation/status_controller.dart';
 import 'features/settings/presentation/account_pin_reminder.dart';
@@ -116,6 +118,9 @@ class PokouApp extends ConsumerWidget {
     // Global et non local à l'écran : une conversation doit remonter en tête
     // de liste même pendant qu'on regarde un autre onglet.
     ref.watch(discussionsRealtimeProvider);
+    // Messages de groupe « reçus sur ce téléphone » : accusé de remise, par
+    // lot — voir group_receipts.dart.
+    ref.watch(groupDeliveryReporterProvider);
     // Socket rouvert au retour au premier plan, journal d'appels, cloche et
     // identités tenus à jour — voir core/sync/live_refresh.dart.
     ref.watch(liveRefreshProvider);

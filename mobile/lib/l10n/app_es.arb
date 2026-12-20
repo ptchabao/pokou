@@ -4695,5 +4695,14 @@
   "dmDisappearingTitle": "Mensajes temporales",
   "dmDisappearingHint": "Tus nuevos mensajes en esta conversación desaparecerán tras el tiempo elegido.",
   "dmDisappearingCertifiedWarning": "{name} es Pokou certificado: {name} seguirá viendo estos mensajes después de que desaparezcan para ti.",
-  "dmDisappearingFailed": "No se pudieron cambiar los mensajes temporales."
+  "dmDisappearingFailed": "No se pudieron cambiar los mensajes temporales.",
+  "presenceOnlineNow": "en línea",
+  "presenceLastSeenToday": "visto hoy a las {time}",
+  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "presenceLastSeenOn": "visto el {date}",
+  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "groupReceiptsReadBy": "Leído por",
+  "groupReceiptsDeliveredTo": "Entregado a",
+  "groupReceiptsRemaining": "Aún sin entregar",
+  "groupReceiptsLoadFailed": "No se pudo cargar la información del mensaje."
 }

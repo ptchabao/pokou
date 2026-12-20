@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4056,8 +4057,7 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one:
-          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -14949,8 +14949,7 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one:
-          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }
@@ -17365,4 +17364,30 @@ class LFr extends L {
   @override
   String get dmDisappearingFailed =>
       'Impossible de modifier les messages éphémères.';
+
+  @override
+  String get presenceOnlineNow => 'en ligne';
+
+  @override
+  String presenceLastSeenToday(String time) {
+    return 'vu aujourd\'hui à $time';
+  }
+
+  @override
+  String presenceLastSeenOn(String date) {
+    return 'vu le $date';
+  }
+
+  @override
+  String get groupReceiptsReadBy => 'Lu par';
+
+  @override
+  String get groupReceiptsDeliveredTo => 'Remis à';
+
+  @override
+  String get groupReceiptsRemaining => 'Pas encore remis';
+
+  @override
+  String get groupReceiptsLoadFailed =>
+      'Impossible de charger les infos du message.';
 }

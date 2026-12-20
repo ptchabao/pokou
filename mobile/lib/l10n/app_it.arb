@@ -4695,5 +4695,14 @@
   "dmDisappearingTitle": "Messaggi effimeri",
   "dmDisappearingHint": "I tuoi nuovi messaggi in questa chat scompariranno dopo la durata scelta.",
   "dmDisappearingCertifiedWarning": "{name} è Pokou certificato: {name} continuerà a vedere questi messaggi dopo che saranno scomparsi per te.",
-  "dmDisappearingFailed": "Impossibile modificare i messaggi effimeri."
+  "dmDisappearingFailed": "Impossibile modificare i messaggi effimeri.",
+  "presenceOnlineNow": "online",
+  "presenceLastSeenToday": "ultimo accesso oggi alle {time}",
+  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "presenceLastSeenOn": "ultimo accesso il {date}",
+  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "groupReceiptsReadBy": "Letto da",
+  "groupReceiptsDeliveredTo": "Consegnato a",
+  "groupReceiptsRemaining": "Non ancora consegnato",
+  "groupReceiptsLoadFailed": "Impossibile caricare le info del messaggio."
 }

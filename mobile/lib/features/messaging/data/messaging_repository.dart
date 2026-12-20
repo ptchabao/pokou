@@ -1,7 +1,10 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+
 import '../../../core/crypto/undecryptable.dart';
 import '../../../core/api/api_client.dart';
+import '../../../core/api/api_exceptions.dart';
 import '../../../core/crypto/e2ee_outcome.dart';
 import '../../../core/crypto/e2ee_service.dart';
 import '../../../core/crypto/media_cipher.dart';
@@ -687,6 +690,22 @@ class MessagingRepository {
   Future<void> markRead(String messageId) =>
       _api.post('/messages/$messageId/read', body: const {});
 
+  /// Marque lus, EN UN SEUL APPEL, les messages de [messageIds]. Un serveur
+  /// qui ne connaît pas encore la route répond 404/405 : on retombe alors
+  /// sur l'ancienne, message par message.
+  Future<void> markReadBatch(List<String> messageIds) async {
+    if (messageIds.isEmpty) return;
+    try {
+      await _api.post(
+        '/messages/read-batch',
+        body: {'message_ids': messageIds},
+      );
+    } on ApiException catch (e) {
+      if (e.statusCode != 404 && e.statusCode != 405) rethrow;
+      await Future.wait(messageIds.map(markRead));
+    }
+  }
+
   Future<DirectMessage> forward({
     required String messageId,
     required int recipientId,
@@ -716,10 +735,9 @@ class MessagingRepository {
   Future<DirectProofMode> setProofMode(int contactUserId, bool enabled) async =>
       DirectProofMode.fromJson(
         await _api.put(
-              '/messages/$contactUserId/proof-mode',
-              body: {'enabled': enabled},
-            )
-            as Map<String, dynamic>,
+          '/messages/$contactUserId/proof-mode',
+          body: {'enabled': enabled},
+        ) as Map<String, dynamic>,
       );
 
   // ── Messages éphémères à deux ───────────────────────────────────────────
@@ -735,10 +753,9 @@ class MessagingRepository {
     int? seconds,
   ) async => DirectDisappearing.fromJson(
     await _api.put(
-          '/messages/$contactUserId/disappearing',
-          body: {'seconds': seconds},
-        )
-        as Map<String, dynamic>,
+      '/messages/$contactUserId/disappearing',
+      body: {'seconds': seconds},
+    ) as Map<String, dynamic>,
   );
 
   /// Pose OU remplace sa réaction (une seule par personne et par message,

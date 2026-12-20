@@ -10760,5 +10760,14 @@
       }
     }
   },
-  "dmDisappearingFailed": "Impossible de modifier les messages éphémères."
+  "dmDisappearingFailed": "Impossible de modifier les messages éphémères.",
+  "presenceOnlineNow": "en ligne",
+  "presenceLastSeenToday": "vu aujourd'hui à {time}",
+  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "presenceLastSeenOn": "vu le {date}",
+  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "groupReceiptsReadBy": "Lu par",
+  "groupReceiptsDeliveredTo": "Remis à",
+  "groupReceiptsRemaining": "Pas encore remis",
+  "groupReceiptsLoadFailed": "Impossible de charger les infos du message."
 }

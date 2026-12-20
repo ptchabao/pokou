@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14854,8 +14855,7 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one:
-          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -17215,4 +17215,29 @@ class LAr extends L {
 
   @override
   String get dmDisappearingFailed => 'تعذر تعديل الرسائل المؤقتة.';
+
+  @override
+  String get presenceOnlineNow => 'متصل';
+
+  @override
+  String presenceLastSeenToday(String time) {
+    return 'آخر ظهور اليوم عند $time';
+  }
+
+  @override
+  String presenceLastSeenOn(String date) {
+    return 'آخر ظهور في $date';
+  }
+
+  @override
+  String get groupReceiptsReadBy => 'قرأها';
+
+  @override
+  String get groupReceiptsDeliveredTo => 'تم التسليم إلى';
+
+  @override
+  String get groupReceiptsRemaining => 'لم تُسلَّم بعد';
+
+  @override
+  String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
 }

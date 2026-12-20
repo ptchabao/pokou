@@ -292,14 +292,14 @@ class GroupMessageMention(Base):
 
 class GroupMessage(Base):
     """Message de groupe — même forme que DirectMessage, moins `status` /
-    `delivered_at` / `read_at`. Absence volontaire : un accusé par membre
-    (« vu par X, Y ») demande une table (message_id, member_id) avec une
-    ligne par membre et par message, une agrégation à chaque bulle affichée
-    et une rafale d'événements WS vers l'expéditeur au fil des lectures.
-    C'est une fonctionnalité à part entière (« accusés de lecture de
-    groupe »), pas un prérequis de « créer un groupe et y discuter » — donc
-    hors périmètre ici. L'ajouter plus tard reste purement additif : aucune
-    colonne de statut existante avec laquelle entrer en conflit."""
+    `delivered_at` / `read_at`. Absence volontaire de ces colonnes : un accusé
+    par membre et par message demanderait une ligne par membre et par
+    message, une agrégation à chaque bulle et une rafale d'événements WS
+    vers l'expéditeur. Les accusés de groupe existent donc, mais sous une
+    forme COMPACTE, hors de cette table : un « filigrane » par membre et par
+    groupe (voir GroupReceiptState, « remis jusqu'à » / « lu jusqu'à »), dont
+    le statut agrégé d'un message se déduit à la lecture. Aucune colonne de
+    statut ici, donc aucun conflit avec elles."""
     __tablename__ = "group_messages"
 
     id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))

@@ -64,9 +64,22 @@ class Presence {
 /// demandent une présence, on accumule les demandes d'une même image de
 /// rendu, et on part chercher le lot.
 class PresenceNotifier extends StateNotifier<Map<int, Presence>> {
-  PresenceNotifier(this._api) : super(const {});
+  PresenceNotifier(this._api, [Stream<Map<String, dynamic>>? events])
+    : super(const {}) {
+    // Présence POUSSÉE (`presence:update`) : le serveur ne l'envoie qu'aux
+    // observateurs, et déjà filtrée par les réglages de confidentialité —
+    // `null` y veut toujours dire « cette personne ne le dit pas ».
+    _events = events?.listen((event) {
+      if (event['type'] != 'presence:update') return;
+      final id = event['user_id'];
+      if (id is! int) return;
+      _demandeLe[id] = DateTime.now();
+      if (mounted) state = {...state, id: Presence.fromJson(event)};
+    });
+  }
 
   final ApiClient _api;
+  StreamSubscription<Map<String, dynamic>>? _events;
 
   /// Au plus ce que la route accepte par appel (voir MAX_BATCH_IDS).
   static const _maxParLot = 50;
@@ -132,6 +145,7 @@ class PresenceNotifier extends StateNotifier<Map<int, Presence>> {
 
   @override
   void dispose() {
+    _events?.cancel();
     _minuteur?.cancel();
     super.dispose();
   }
@@ -139,7 +153,10 @@ class PresenceNotifier extends StateNotifier<Map<int, Presence>> {
 
 final presenceProvider =
     StateNotifierProvider<PresenceNotifier, Map<int, Presence>>(
-      (ref) => PresenceNotifier(ref.watch(apiClientProvider)),
+      (ref) => PresenceNotifier(
+        ref.watch(apiClientProvider),
+        ref.watch(wsClientProvider).events,
+      ),
     );
 
 /// Les personnes dont j'ai au moins un statut NON VU.

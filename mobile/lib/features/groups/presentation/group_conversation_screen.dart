@@ -1,12 +1,16 @@
 import '../../../core/platform/store_policy.dart';
+
 import 'dart:async';
+
 import '../../../core/widgets/keyboard_height.dart';
+
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -76,6 +80,7 @@ import '../../messaging/presentation/forward_screen.dart';
 import '../../messaging/presentation/offline_banner.dart';
 import '../../messaging/presentation/report_sheet.dart';
 import 'group_info_screen.dart';
+import 'group_receipts.dart';
 import 'group_kory_banner.dart';
 import 'mention_picker.dart';
 import '../../../core/api/api_exceptions.dart';
@@ -238,9 +243,8 @@ class _GroupConversationScreenState
     // Groupe supprimé, ou moi retiré, pendant que l'écran est ouvert : il
     // se ferme en le disant.
     ref.listenManual(
-      groupChatControllerProvider(
-        widget.groupId,
-      ).select((state) => state.closed),
+      groupChatControllerProvider(widget.groupId)
+          .select((state) => state.closed),
       (_, closed) {
         if (closed == null || !mounted) return;
         final l = L.of(context);
@@ -261,6 +265,31 @@ class _GroupConversationScreenState
         .read(wsClientProvider)
         .events
         .listen(_onRichContentEvent);
+    // Lu par lot : le plus récent message d'un AUTRE affiché vaut tout ce
+    // qui le précède, d'où un seul appel et non un par bulle.
+    ref.listenManual(
+      groupChatControllerProvider(widget.groupId).select(_newestIncomingId),
+      (_, newest) {
+        if (newest != null) {
+          ref
+              .read(groupReceiptsProvider(widget.groupId).notifier)
+              .reportRead(newest);
+        }
+      },
+      fireImmediately: true,
+    );
+  }
+
+  /// L'identifiant du dernier message reçu d'un autre membre, ou `null`.
+  String? _newestIncomingId(GroupChatState state) {
+    for (var i = state.messages.length - 1; i >= 0; i--) {
+      final message = state.messages[i];
+      if (message.senderId != widget.myUserId &&
+          !PokouMessageStore.isLocalId(message.id)) {
+        return message.id;
+      }
+    }
+    return null;
   }
 
   @override
@@ -446,9 +475,8 @@ class _GroupConversationScreenState
       );
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
       }
     }
   }
@@ -586,6 +614,24 @@ class _GroupConversationScreenState
                   _editMessage(message);
                 },
               ),
+            // Infos du message : qui l'a reçu, qui l'a lu — à l'expéditeur
+            // seul, le serveur refuse tout autre.
+            if (message.senderId == widget.myUserId &&
+                !PokouMessageStore.isLocalId(message.id) &&
+                message.deletedAt == null)
+              ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(_l.messageInfoTitle),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  showGroupMessageInfo(
+                    context,
+                    api: ref.read(apiClientProvider),
+                    groupId: widget.groupId,
+                    messageId: message.id,
+                  );
+                },
+              ),
             if (message.deletedAt == null &&
                 (message.senderId == widget.myUserId ||
                     (ref
@@ -664,9 +710,8 @@ class _GroupConversationScreenState
           .editMessage(message.id, edited);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.convEditFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.convEditFailed)));
     }
   }
 
@@ -722,9 +767,8 @@ class _GroupConversationScreenState
       _patches.remove(message.id);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
     }
   }
 
@@ -768,14 +812,12 @@ class _GroupConversationScreenState
           ),
         );
         if (open == true && mounted) {
-          await Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
+          await Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
         }
       } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(error.message)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error.message)));
       }
     }
   }
@@ -797,9 +839,8 @@ class _GroupConversationScreenState
               .cast<Map<String, dynamic>>();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
       return;
     }
@@ -1136,9 +1177,8 @@ class _GroupConversationScreenState
   Future<bool> _ensurePermission(Permission permission) async {
     final status = await permission.request();
     if (!status.isGranted && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
     }
     return status.isGranted;
   }
@@ -1477,9 +1517,8 @@ class _GroupConversationScreenState
     } catch (_) {
       if (!mounted) return;
       setState(() => _startingCall = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.contactCallFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.contactCallFailed)));
     }
   }
 
@@ -1779,23 +1818,20 @@ class _GroupConversationScreenState
     } else if (action == 'copy') {
       await Clipboard.setData(ClipboardData(text: link));
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.groupLinkCopied)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.groupLinkCopied)));
       }
     } else if (action == 'rotate') {
       await controller.createInviteLink();
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.groupNewLinkCreated)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.groupNewLinkCreated)));
       }
     } else if (action == 'revoke') {
       await controller.revokeInviteLink();
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_l.groupLinkDisabled)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_l.groupLinkDisabled)));
       }
     }
   }
@@ -1813,9 +1849,8 @@ class _GroupConversationScreenState
         .toList();
     if (!mounted) return;
     if (candidates.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.groupAllContactsIn)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.groupAllContactsIn)));
       return;
     }
 
@@ -1890,9 +1925,8 @@ class _GroupConversationScreenState
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(_l.groupAddFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l.groupAddFailed)));
     }
   }
 
@@ -1963,6 +1997,7 @@ class _GroupConversationScreenState
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(groupChatControllerProvider(widget.groupId));
+    final receipts = ref.watch(groupReceiptsProvider(widget.groupId));
     final group = state.group;
     final starredIds = ref.watch(starredControllerProvider(_starKey));
     ref.watch(pinsControllerProvider(_pinScope));
@@ -2263,6 +2298,20 @@ class _GroupConversationScreenState
                                           message.senderId == widget.myUserId,
                                       isLast: index == messages.length - 1,
                                       child: _GroupBubble(
+                                        receiptStatus:
+                                            message.senderId ==
+                                                    widget.myUserId &&
+                                                !PokouMessageStore.isLocalId(
+                                                  message.id,
+                                                ) &&
+                                                !state.pendingIds.contains(
+                                                  message.id,
+                                                ) &&
+                                                !state.failedIds.contains(
+                                                  message.id,
+                                                )
+                                            ? (receipts[message.id] ?? 'sent')
+                                            : null,
                                         onSenderTap: () => _messageMember(
                                           message.senderId,
                                           _authorName(
@@ -2732,9 +2781,15 @@ class _GroupBubble extends StatefulWidget {
     this.onViewOnceOpen,
     this.onSenderTap,
     this.senderAvatar,
+    this.receiptStatus,
   });
 
   final GroupMessage message;
+
+  /// Statut agrégé de MON message (`sent`, `delivered`, `read`) — `null`
+  /// pour le message d'un autre, ou tant qu'il n'est pas parti (voir
+  /// group_receipts.dart).
+  final String? receiptStatus;
 
   /// La photo de l'auteur (réglage « Photo de profil » respecté par le
   /// serveur) — `null` : l'initiale.
@@ -3015,6 +3070,10 @@ class _GroupBubbleState extends State<_GroupBubble> {
                   ),
                   if (message.isEdited)
                     EditedLabel(color: AppColors.chatTimestamp),
+                  if (widget.receiptStatus != null) ...[
+                    const SizedBox(width: 4),
+                    GroupTicks(status: widget.receiptStatus),
+                  ],
                 ],
               ),
             ),
@@ -3155,41 +3214,41 @@ class _GroupBubbleState extends State<_GroupBubble> {
           padding: EdgeInsets.only(top: marginTop),
           child: _withSenderAvatar(
             Column(
-            crossAxisAlignment: isMine
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
-            children: [
-              ?senderLabel,
-              body,
-              // Pastille de réaction superposée au coin inférieur de la bulle
-              // — voir le pendant 1:1 pour la justification de la translation
-              // plutôt qu'un Stack/Positioned dans une ListView virtualisée.
-              if (message.reactions.isNotEmpty)
-                Transform.translate(
-                  offset: const Offset(0, -10),
-                  child: Align(
-                    alignment: isMine
-                        ? Alignment.centerRight
-                        : Alignment.centerLeft,
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: isMine ? 0 : 14,
-                        right: isMine ? 14 : 0,
-                      ),
-                      child: ReactionPillRow(
-                        reactions: message.reactions,
-                        onTap: widget.onReactionPick,
+              crossAxisAlignment: isMine
+                  ? CrossAxisAlignment.end
+                  : CrossAxisAlignment.start,
+              children: [
+                ?senderLabel,
+                body,
+                // Pastille de réaction superposée au coin inférieur de la bulle
+                // — voir le pendant 1:1 pour la justification de la translation
+                // plutôt qu'un Stack/Positioned dans une ListView virtualisée.
+                if (message.reactions.isNotEmpty)
+                  Transform.translate(
+                    offset: const Offset(0, -10),
+                    child: Align(
+                      alignment: isMine
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left: isMine ? 0 : 14,
+                          right: isMine ? 14 : 0,
+                        ),
+                        child: ReactionPillRow(
+                          reactions: message.reactions,
+                          onTap: widget.onReactionPick,
+                        ),
                       ),
                     ),
                   ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: _timestampRow(),
                 ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: _timestampRow(),
-              ),
-              ?_persistentStateBadge(),
-            ],
-          ),
+                ?_persistentStateBadge(),
+              ],
+            ),
           ),
         ),
       ),
