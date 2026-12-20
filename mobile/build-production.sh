@@ -3,8 +3,13 @@
 # Pokou — build du bundle de production (Play Store)
 #
 # Produit un Android App Bundle signé, plus les APK par ABI pour la
-# distribution directe, et les symboles de désobfuscation à déposer dans la
-# Play Console.
+# distribution directe, et les symboles Dart de désobfuscation.
+#
+# Rien à déposer à la main dans la Play Console : les symboles natifs sont
+# déjà DANS le bundle (BUNDLE-METADATA/…/debugsymbols), et R8 n'est pas
+# activé (pas de mapping.txt). Les fichiers *.symbols sont propres à Dart et
+# ne se déposent nulle part : on les garde pour décoder une trace de plantage
+# avec `flutter symbolize`.
 #
 # Usage : ./build-production.sh [--clean] [--apk] [--skip-checks]
 # =============================================================================
@@ -154,5 +159,5 @@ echo "════════════════════════�
 ls -lh "$BUILD_DIR"/pokou-v${VERSION_NAME}+${VERSION_CODE}-* 2>/dev/null
 echo ""
 echo " 📦 Play Store  : pokou-v${VERSION_NAME}+${VERSION_CODE}-release.aab"
-echo " 🪲 Symboles    : $SYMBOLS_DIR (à déposer dans la Play Console)"
+echo " 🪲 Symboles    : $SYMBOLS_DIR (à garder, pour flutter symbolize)"
 echo "═══════════════════════════════════════════════════════════════════════"
