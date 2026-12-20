@@ -83,6 +83,8 @@ function Notifications() {
   const queues = useApi<{ items: Queue[] }>(can("dashboard.view") ? "/admin/queues" : null)
   const pending = (queues.data?.items ?? []).filter((q) => q.count > 0)
   const total = pending.reduce((a, q) => a + q.count, 0)
+  // Le serveur ne renvoie que les files permises au rôle : aucune file, pas de cloche.
+  if (!can("dashboard.view") || (queues.data && queues.data.items.length === 0)) return null
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
