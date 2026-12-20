@@ -2,6 +2,14 @@
  *  inconnue s'affiche telle quelle. */
 export const AUDIT_ACTIONS: Record<string, string> = {
   console_login: "Connexion à la console",
+  project_create: "Projet créé",
+  project_update: "Projet modifié",
+  project_delete: "Projet supprimé",
+  project_transition: "Projet : changement d'état",
+  project_close: "Projet clôturé",
+  project_item_create: "Projet : élément ajouté",
+  project_item_update: "Projet : élément modifié",
+  project_item_delete: "Projet : élément supprimé",
   country_update: "Configuration d'un pays modifiée",
   country_reset: "Pays remis aux valeurs par défaut",
   setting_update: "Réglage système modifié",

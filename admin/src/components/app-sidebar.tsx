@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  IconBriefcase,
   IconBuildingStore,
   IconCertificate,
   IconChevronRight,
@@ -22,6 +23,7 @@ import {
 } from "@tabler/icons-react"
 
 import { useAuth } from "@/lib/auth"
+import { PROJECT_MENU } from "@/lib/projects"
 import {
   Sidebar,
   SidebarContent,
@@ -38,7 +40,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-type SubItem = { title: string; url: string; perm?: string }
+type SubItem = { title: string; url: string; perm?: string; group?: string }
 type NavItem = { title: string; url: string; icon: React.ComponentType<{ className?: string }>; perm: string; items?: SubItem[] }
 
 /** La navigation, filtrée par les permissions du rôle (RBAC). Chaque module
@@ -84,6 +86,10 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     ] },
     { title: "Modules", url: "/modules/", icon: IconPuzzle, perm: "modules.manage" },
     { title: "Bannières", url: "/banners/", icon: IconSpeakerphone, perm: "banners.view" },
+  ] },
+  { group: "Gestion", items: [
+    { title: "Projets", url: "/projets/", icon: IconBriefcase, perm: "projects.view",
+      items: PROJECT_MENU.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group }))) },
   ] },
   { group: "Administration", items: [
     { title: "Équipe", url: "/team/", icon: IconShieldLock, perm: "team.view", items: [
@@ -158,8 +164,11 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                           </CollapsibleTrigger>
                           <CollapsibleContent>
                             <SidebarMenuSub className="mx-0 ml-[22px] gap-0.5 border-l-2 border-sidebar-border px-0 py-1 pl-3">
-                              {subs.map((sub) => (
+                              {subs.map((sub, idx) => (
                                 <SidebarMenuSubItem key={sub.url}>
+                                  {sub.group && sub.group !== subs[idx - 1]?.group && (
+                                    <div className="px-2 pt-2 pb-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{sub.group}</div>
+                                  )}
                                   <SidebarMenuSubButton asChild isActive={pathname === norm(sub.url)}
                                     className="h-8 text-[13px] text-sidebar-foreground/75 data-[active=true]:bg-transparent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary">
                                     <Link href={sub.url}>
