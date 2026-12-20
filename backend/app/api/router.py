@@ -27,7 +27,7 @@ from app.api.v1.marketplace import threads as assime_threads
 from app.api.v1.media import media, stickers, status
 from app.api.v1.honam import honam
 from app.api.v1.kory import kory
-from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, sync, ws
+from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
 from app.api.v1.payments import connect as payment_connect
 from app.api.v1.modules import heart_league, hype_train, modules, social_tax, streak_lock, truth_market, vip_room
@@ -47,6 +47,9 @@ for router in (
     ws.router,
     sync.router,
     contacts.router,
+    # Accusés de groupe et lecture par lot : avant messages/groupes, ses
+    # chemins sont plus précis.
+    receipts.router,
     messages.router,
     groups.router,
     communities.router,

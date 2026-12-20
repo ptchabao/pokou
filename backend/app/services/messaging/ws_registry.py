@@ -98,6 +98,10 @@ class WsRegistry:
         self._local_users: set[int] = set()
         self._deliver: Optional[Callable[[int, Dict[str, Any]], Any]] = None
         self._enabled = False
+        # Rappelé aux seules TRANSITIONS de présence (première socket
+        # d'un utilisateur sur tout le parc, ou dernière fermée) :
+        # `await on_presence_change(user_id, en_ligne)`. Voir presence_watch.
+        self.on_presence_change: Optional[Callable[[int, bool], Any]] = None
 
     @property
     def enabled(self) -> bool:
@@ -167,25 +171,60 @@ class WsRegistry:
 
     async def register(self, user_id: int) -> None:
         """Déclare qu'un utilisateur a une socket ouverte ICI."""
+        premiere_ici = user_id not in self._local_users
         self._local_users.add(user_id)
         if not self._enabled:
+            if premiere_ici:
+                await self._signal_transition(user_id, True)
             return
+        # Lu AVANT l'écriture : « en ligne ailleurs » doit désigner les
+        # autres instances, pas nous.
+        ailleurs = premiere_ici and await self._live_elsewhere(user_id)
         try:
             key = _presence_key(user_id)
             await self._redis.hset(key, self.instance_id, str(time.time()))
             await self._redis.expire(key, KEY_TTL_SECONDS)
         except Exception as exc:
             logger.warning("[WS] Présence non enregistrée : %s", exc)
+        if premiere_ici and not ailleurs:
+            await self._signal_transition(user_id, True)
 
     async def unregister(self, user_id: int) -> None:
         """Cet utilisateur n'a plus de socket ici."""
+        etait_ici = user_id in self._local_users
         self._local_users.discard(user_id)
         if not self._enabled:
+            if etait_ici:
+                await self._signal_transition(user_id, False)
             return
         try:
             await self._redis.hdel(_presence_key(user_id), self.instance_id)
         except Exception as exc:
             logger.warning("[WS] Présence non retirée : %s", exc)
+        if etait_ici and not await self._live_elsewhere(user_id):
+            await self._signal_transition(user_id, False)
+
+    async def _live_elsewhere(self, user_id: int) -> bool:
+        """Une AUTRE instance détient-elle une socket vivante de cet
+        utilisateur ? Sert à ne signaler que les vraies transitions."""
+        try:
+            entries = await self._redis.hgetall(_presence_key(user_id))
+        except Exception:
+            return False
+        limite = time.time() - PRESENCE_TTL_SECONDS
+        return any(
+            float(vu) > limite
+            for champ, vu in entries.items()
+            if vu and champ != self.instance_id
+        )
+
+    async def _signal_transition(self, user_id: int, en_ligne: bool) -> None:
+        if self.on_presence_change is None:
+            return
+        try:
+            await self.on_presence_change(user_id, en_ligne)
+        except Exception as exc:  # jamais au prix d'une connexion
+            logger.warning("[WS] Transition de présence non diffusée : %s", exc)
 
     async def is_online(self, user_id: int, local: bool) -> bool:
         """Cet utilisateur a-t-il une socket ouverte QUELQUE PART ?

@@ -4695,5 +4695,14 @@
   "dmDisappearingTitle": "Исчезающие сообщения",
   "dmDisappearingHint": "Ваши новые сообщения в этом чате исчезнут через выбранное время.",
   "dmDisappearingCertifiedWarning": "{name} — Pokou certifié: {name} продолжит видеть эти сообщения после того, как они исчезнут у вас.",
-  "dmDisappearingFailed": "Не удалось изменить исчезающие сообщения."
+  "dmDisappearingFailed": "Не удалось изменить исчезающие сообщения.",
+  "presenceOnlineNow": "в сети",
+  "presenceLastSeenToday": "был(а) сегодня в {time}",
+  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "presenceLastSeenOn": "был(а) {date}",
+  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "groupReceiptsReadBy": "Прочитали",
+  "groupReceiptsDeliveredTo": "Доставлено",
+  "groupReceiptsRemaining": "Ещё не доставлено",
+  "groupReceiptsLoadFailed": "Не удалось загрузить информацию о сообщении."
 }

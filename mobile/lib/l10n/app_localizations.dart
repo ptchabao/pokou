@@ -28294,6 +28294,48 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de modifier les messages éphémères.'**
   String get dmDisappearingFailed;
+
+  /// No description provided for @presenceOnlineNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'en ligne'**
+  String get presenceOnlineNow;
+
+  /// No description provided for @presenceLastSeenToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'vu aujourd\'hui à {time}'**
+  String presenceLastSeenToday(String time);
+
+  /// No description provided for @presenceLastSeenOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'vu le {date}'**
+  String presenceLastSeenOn(String date);
+
+  /// No description provided for @groupReceiptsReadBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu par'**
+  String get groupReceiptsReadBy;
+
+  /// No description provided for @groupReceiptsDeliveredTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remis à'**
+  String get groupReceiptsDeliveredTo;
+
+  /// No description provided for @groupReceiptsRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore remis'**
+  String get groupReceiptsRemaining;
+
+  /// No description provided for @groupReceiptsLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les infos du message.'**
+  String get groupReceiptsLoadFailed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

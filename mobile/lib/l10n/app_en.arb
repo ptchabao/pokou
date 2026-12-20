@@ -4751,5 +4751,14 @@
   "dmDisappearingTitle": "Disappearing messages",
   "dmDisappearingHint": "Your new messages in this chat will disappear after the chosen time.",
   "dmDisappearingCertifiedWarning": "{name} is Pokou certified: {name} will still see these messages after they disappear for you.",
-  "dmDisappearingFailed": "Couldn't change disappearing messages."
+  "dmDisappearingFailed": "Couldn't change disappearing messages.",
+  "presenceOnlineNow": "online",
+  "presenceLastSeenToday": "last seen today at {time}",
+  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "presenceLastSeenOn": "last seen {date}",
+  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "groupReceiptsReadBy": "Read by",
+  "groupReceiptsDeliveredTo": "Delivered to",
+  "groupReceiptsRemaining": "Not delivered yet",
+  "groupReceiptsLoadFailed": "Couldn't load the message info."
 }

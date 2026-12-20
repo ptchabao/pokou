@@ -1,4 +1,5 @@
 import '../../pokoumoji/domain/pokoumoji.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
@@ -424,9 +425,7 @@ class MessagingController extends StateNotifier<MessagingState> {
     // liste — ouvrir une conversation déjà lue ne doit rien coûter.
     if (unread.isEmpty) return;
     try {
-      await Future.wait(
-        unread.map((message) => _repository.markRead(message.id)),
-      );
+      await _repository.markReadBatch([for (final m in unread) m.id]);
     } catch (_) {
       // Best-effort : un accusé perdu (hors ligne) se rejouera à la
       // prochaine ouverture de la conversation.

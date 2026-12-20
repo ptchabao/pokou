@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14865,8 +14866,7 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one:
-          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -17262,4 +17262,29 @@ class LEn extends L {
 
   @override
   String get dmDisappearingFailed => 'Couldn\'t change disappearing messages.';
+
+  @override
+  String get presenceOnlineNow => 'online';
+
+  @override
+  String presenceLastSeenToday(String time) {
+    return 'last seen today at $time';
+  }
+
+  @override
+  String presenceLastSeenOn(String date) {
+    return 'last seen $date';
+  }
+
+  @override
+  String get groupReceiptsReadBy => 'Read by';
+
+  @override
+  String get groupReceiptsDeliveredTo => 'Delivered to';
+
+  @override
+  String get groupReceiptsRemaining => 'Not delivered yet';
+
+  @override
+  String get groupReceiptsLoadFailed => 'Couldn\'t load the message info.';
 }

@@ -4695,5 +4695,14 @@
   "dmDisappearingTitle": "الرسائل المؤقتة",
   "dmDisappearingHint": "ستختفي رسائلك الجديدة في هذه المحادثة بعد المدة المختارة.",
   "dmDisappearingCertifiedWarning": "{name} موثّق في Pokou: سيظل {name} يرى هذه الرسائل بعد اختفائها لديك.",
-  "dmDisappearingFailed": "تعذر تعديل الرسائل المؤقتة."
+  "dmDisappearingFailed": "تعذر تعديل الرسائل المؤقتة.",
+  "presenceOnlineNow": "متصل",
+  "presenceLastSeenToday": "آخر ظهور اليوم عند {time}",
+  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "presenceLastSeenOn": "آخر ظهور في {date}",
+  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "groupReceiptsReadBy": "قرأها",
+  "groupReceiptsDeliveredTo": "تم التسليم إلى",
+  "groupReceiptsRemaining": "لم تُسلَّم بعد",
+  "groupReceiptsLoadFailed": "تعذّر تحميل معلومات الرسالة."
 }
