@@ -1,8 +1,9 @@
 """Reçus de nouvel essai (voir app/models/e2ee_retry.py).
 
 1. Le destinataire qui n'ouvre pas un message : POST /e2ee/retries.
-2. L'expéditeur (prévenu en temps réel, ou à sa prochaine synchronisation)
-   rescelle le clair POUR LUI : POST /e2ee/retries/{id}/fulfill.
+2. L'expéditeur (prévenu en temps réel, ou par un push silencieux s'il
+   n'est pas connecté) rescelle le clair POUR LUI :
+   POST /e2ee/retries/{id}/fulfill.
 3. Le destinataire l'ouvre, puis l'acquitte : POST /e2ee/retries/{id}/ack.
 """
 from typing import Any, Dict, Literal, Optional
@@ -16,6 +17,7 @@ from app.api.v1.messaging.ws import manager
 from app.core.database import get_db
 from app.core.security import get_current_user
 from app.models import DirectMessage, E2EERetry, GroupMember, GroupMessage
+from app.services.notifications.push_service import send_push
 
 router = APIRouter(prefix="/e2ee/retries", tags=["E2EE"])
 
@@ -34,6 +36,26 @@ class RetryFulfill(BaseModel):
     envelope: Optional[Dict[str, Any]] = None
     #: L'expéditeur n'a plus le clair (réinstallation de son côté).
     unavailable: bool = False
+
+
+#: Le type du push silencieux qui réveille un téléphone pour traiter ses
+#: re-livraisons (voir firebaseMessagingBackgroundHandler côté mobile).
+WAKE_PUSH_TYPE = "e2ee_retry"
+
+
+async def _notify(db: Session, user_id: int, event: dict) -> None:
+    """Prévient [user_id] qu'une re-livraison l'attend.
+
+    En temps réel s'il est connecté. Sinon, un push SILENCIEUX : sans lui,
+    la demande attendait que l'expéditeur rouvre l'application — parfois des
+    jours — et le destinataire restait devant « En attente de ce message ».
+    Le push ne porte rien du message : le téléphone réveillé relit lui-même
+    ce qui l'attend.
+    """
+    await manager.send_to_user(user_id, event)
+    if await manager.is_online(user_id):
+        return
+    send_push(db, user_id, title="", body="", data={"type": WAKE_PUSH_TYPE}, silent=True)
 
 
 def _item(r: E2EERetry) -> dict:
@@ -84,6 +106,15 @@ async def request_retry(
         E2EERetry.requester_id == me,
     ).first()
     if existing is not None:
+        # Déjà re-livré et acquitté, mais de nouveau illisible ici (seconde
+        # réinstallation, cache effacé) : la demande repart. Sans ça, elle
+        # restait close et le message « en attente » pour toujours.
+        if existing.status == "DONE":
+            existing.status = "PENDING"
+            existing.ciphertext = None
+            existing.envelope = None
+            db.commit()
+            await _notify(db, existing.sender_id, {"type": "e2ee:retry_request", "retry_id": existing.id})
         return _item(existing)
     pending = db.query(E2EERetry).filter(
         E2EERetry.requester_id == me, E2EERetry.status == "PENDING"
@@ -101,7 +132,7 @@ async def request_retry(
     db.add(row)
     db.commit()
     db.refresh(row)
-    await manager.send_to_user(sender_id, {"type": "e2ee:retry_request", "retry_id": row.id})
+    await _notify(db, sender_id, {"type": "e2ee:retry_request", "retry_id": row.id})
     return _item(row)
 
 
@@ -168,7 +199,7 @@ async def fulfill_retry(
         row.envelope = payload.envelope
         row.status = "DELIVERED"
     db.commit()
-    await manager.send_to_user(row.requester_id, {"type": "e2ee:retry_delivered", "retry_id": row.id})
+    await _notify(db, row.requester_id, {"type": "e2ee:retry_delivered", "retry_id": row.id})
     return {"status": row.status}
 
 

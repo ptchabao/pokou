@@ -7208,6 +7208,23 @@ class LIt extends L {
   String get messageWaiting => 'In attesa di questo messaggio…';
 
   @override
+  String get messageUnavailable => 'Questo messaggio non è più disponibile';
+
+  @override
+  String get messageWaitingTitle => 'In attesa di questo messaggio';
+
+  @override
+  String get messageWaitingHelp =>
+      'Questo messaggio è crittografato end-to-end e il tuo telefono non è riuscito ad aprirlo, ad esempio dopo una reinstallazione. Pokou ha chiesto al mittente di rinviartelo: apparirà appena il suo telefono sarà connesso.';
+
+  @override
+  String get messageUnavailableHelp =>
+      'Il mittente non può più rinviare questo messaggio: non lo ha più sul telefono, oppure non eri ancora nel gruppo quando è stato scritto. Puoi chiedergli di riscriverlo.';
+
+  @override
+  String get messageWaitingRetry => 'Richiedi di nuovo';
+
+  @override
   String get callWaitingNotice =>
       'Sei già in chiamata. Rifiuta per mantenerla; accetta per terminarla.';
 

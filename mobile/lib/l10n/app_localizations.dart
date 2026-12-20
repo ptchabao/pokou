@@ -12483,6 +12483,36 @@ abstract class L {
   /// **'En attente de ce message…'**
   String get messageWaiting;
 
+  /// No description provided for @messageUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce message n’est plus disponible'**
+  String get messageUnavailable;
+
+  /// No description provided for @messageWaitingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de ce message'**
+  String get messageWaitingTitle;
+
+  /// No description provided for @messageWaitingHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce message est chiffré de bout en bout et ton téléphone n’a pas pu l’ouvrir, par exemple après une réinstallation. Pokou a demandé à l’expéditeur de te le renvoyer : il s’affichera dès que son téléphone sera connecté.'**
+  String get messageWaitingHelp;
+
+  /// No description provided for @messageUnavailableHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’expéditeur ne peut plus renvoyer ce message : il ne l’a plus sur son téléphone, ou tu n’étais pas encore dans le groupe quand il a été écrit. Tu peux lui demander de te le réécrire.'**
+  String get messageUnavailableHelp;
+
+  /// No description provided for @messageWaitingRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Redemander'**
+  String get messageWaitingRetry;
+
   /// No description provided for @callWaitingNotice.
   ///
   /// In fr, this message translates to:

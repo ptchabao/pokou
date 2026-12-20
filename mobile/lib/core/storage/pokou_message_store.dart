@@ -98,7 +98,7 @@ class PokouMessageStore {
   Future<Database> _openDatabase(String path, String password) => openDatabase(
     path,
     password: password,
-    version: 5,
+    version: 6,
     onCreate: (db, version) => createSchema(db),
     // Existing databases are migrated rather than silently recreated.
     onUpgrade: (db, oldVersion, newVersion) async {
@@ -106,6 +106,7 @@ class PokouMessageStore {
       if (oldVersion < 3) await _createPendingActionsTable(db);
       if (oldVersion < 4) await _createSyncTables(db);
       if (oldVersion < 5) await _createStarredTable(db);
+      if (oldVersion < 6) await _createRetryStateTable(db);
     },
   );
 
@@ -204,6 +205,79 @@ class PokouMessageStore {
     await _createPendingActionsTable(db);
     await _createSyncTables(db);
     await _createStarredTable(db);
+    await _createRetryStateTable(db);
+  }
+
+  /// Où en est la re-livraison d'un message illisible (voir
+  /// e2ee_retry_service.dart).
+  ///
+  /// - `ASK` : la demande n'a pas pu partir (hors ligne) ; elle repart au
+  ///   retour du réseau, même après un redémarrage de l'application.
+  /// - `UNAVAILABLE` : l'expéditeur ne peut plus le re-livrer. La bulle le
+  ///   dit, au lieu d'attendre pour toujours.
+  static Future<void> _createRetryStateTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS e2ee_retry_state (
+        kind TEXT NOT NULL,
+        message_id TEXT NOT NULL,
+        state TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (kind, message_id)
+      )
+    ''');
+  }
+
+  Future<void> setRetryState(
+    String kind,
+    String messageId,
+    String state,
+  ) async {
+    final db = await _database;
+    await db.insert('e2ee_retry_state', {
+      'kind': kind,
+      'message_id': messageId,
+      'state': state,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<void> clearRetryState(String kind, String messageId) async {
+    final db = await _database;
+    await db.delete(
+      'e2ee_retry_state',
+      where: 'kind = ? AND message_id = ?',
+      whereArgs: [kind, messageId],
+    );
+  }
+
+  /// L'état de re-livraison de ce message, s'il en a un.
+  Future<String?> retryStateOf(String kind, String messageId) async {
+    final db = await _database;
+    final rows = await db.query(
+      'e2ee_retry_state',
+      columns: ['state'],
+      where: 'kind = ? AND message_id = ?',
+      whereArgs: [kind, messageId],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : rows.single['state'] as String;
+  }
+
+  /// Les messages dans l'état [state].
+  Future<List<({String kind, String messageId})>> retryStates(
+    String state,
+  ) async {
+    final db = await _database;
+    final rows = await db.query(
+      'e2ee_retry_state',
+      columns: ['kind', 'message_id'],
+      where: 'state = ?',
+      whereArgs: [state],
+    );
+    return [
+      for (final r in rows)
+        (kind: r['kind'] as String, messageId: r['message_id'] as String),
+    ];
   }
 
   /// Messages marqués « importants » (l'étoile de WhatsApp).
@@ -1750,6 +1824,7 @@ class PokouMessageStore {
     await db.delete('sync_inbox');
     await db.delete('sync_outbox');
     await db.delete('starred_messages');
+    await db.delete('e2ee_retry_state');
 
     if (_injectedDb != null) return;
 

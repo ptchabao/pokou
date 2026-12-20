@@ -117,6 +117,7 @@ import '../pins/pinned_banner.dart';
 import '../starred/starred_messages.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../core/widgets/pokou_sheet.dart';
+import 'e2ee_waiting_bubble.dart';
 
 class ConversationScreen extends ConsumerStatefulWidget {
   const ConversationScreen({
@@ -3681,20 +3682,13 @@ class _BubbleState extends State<_Bubble> {
     }
 
     // Pas encore ouvert : une re-livraison a été demandée à l'expéditeur
-    // (voir e2ee_retry_service.dart). Le dire, plutôt qu'une bulle vide.
+    // (voir e2ee_retry_service.dart). Le dire, plutôt qu'une bulle vide —
+    // et dire aussi quand elle ne viendra plus.
     if (message.isEncrypted && message.mediaAssetId == null) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.hourglass_empty, size: 16, color: AppColors.textSecondary),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              L.of(context).messageWaiting,
-              style: textStyle.copyWith(fontStyle: FontStyle.italic),
-            ),
-          ),
-        ],
+      return E2EEWaitingBubble(
+        kind: 'direct',
+        messageId: message.id,
+        textStyle: textStyle,
       );
     }
 

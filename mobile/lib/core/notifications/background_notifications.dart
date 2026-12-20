@@ -10,6 +10,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../features/messaging/data/messaging_repository.dart';
 import '../../features/groups/data/group_repository.dart';
 import '../api/api_client.dart';
+import '../crypto/e2ee_retry_service.dart';
 import '../crypto/e2ee_service.dart';
 import '../crypto/group_sender_keys.dart';
 import '../l10n/l10n_standalone.dart';
@@ -50,6 +51,21 @@ Future<bool> handOffToMainIsolate(Map<String, Object?> event) async {
     return false;
   } finally {
     reply.close();
+  }
+}
+
+/// Un push silencieux de re-livraison : quelqu'un n'a pas pu ouvrir un de
+/// mes messages, ou ma demande a reçu sa réponse. Traité ici même quand
+/// l'application est fermée — sinon l'autre restait devant « En attente de
+/// ce message » jusqu'à ce que je rouvre Pokou.
+Future<void> handleE2eeRetryPushInBackground() async {
+  final taken = await handOffToMainIsolate({'kind': kE2eeRetryPushType});
+  if (taken) return;
+  final worker = await _StandaloneNotifications.retryWorker();
+  try {
+    await worker.process();
+  } finally {
+    worker.dispose();
   }
 }
 
@@ -219,6 +235,30 @@ class _StandaloneNotifications {
       },
     );
     return _StandaloneNotifications(handler, await _settings());
+  }
+
+  /// Les re-livraisons, avec les mêmes clés et le même stockage que les
+  /// notifications de cet isolat.
+  static Future<E2EERetryWorker> retryWorker() async {
+    final l = await loadStandaloneL();
+    final tokens = SecureTokenStorage();
+    final api = ApiClient(tokenStorage: tokens, l: l);
+    final e2ee = E2EEService(apiClient: api);
+    final store = PokouMessageStore();
+    final userId = await _myUserId(tokens);
+    return E2EERetryWorker(
+      api: api,
+      store: store,
+      e2ee: e2ee,
+      messaging: MessagingRepository(apiClient: api, e2ee: e2ee, store: store),
+      groups: GroupRepository(
+        apiClient: api,
+        e2ee: e2ee,
+        senderKeys: GroupSenderKeys(),
+        store: store,
+      ),
+      me: () => userId,
+    );
   }
 
   static Future<int?> _myUserId(SecureTokenStorage tokens) async {

@@ -7216,6 +7216,23 @@ class LFr extends L {
   String get messageWaiting => 'En attente de ce message…';
 
   @override
+  String get messageUnavailable => 'Ce message n’est plus disponible';
+
+  @override
+  String get messageWaitingTitle => 'En attente de ce message';
+
+  @override
+  String get messageWaitingHelp =>
+      'Ce message est chiffré de bout en bout et ton téléphone n’a pas pu l’ouvrir, par exemple après une réinstallation. Pokou a demandé à l’expéditeur de te le renvoyer : il s’affichera dès que son téléphone sera connecté.';
+
+  @override
+  String get messageUnavailableHelp =>
+      'L’expéditeur ne peut plus renvoyer ce message : il ne l’a plus sur son téléphone, ou tu n’étais pas encore dans le groupe quand il a été écrit. Tu peux lui demander de te le réécrire.';
+
+  @override
+  String get messageWaitingRetry => 'Redemander';
+
+  @override
   String get callWaitingNotice =>
       'Tu es déjà en appel. Refuser le garde ; accepter le termine.';
 

@@ -7147,6 +7147,23 @@ class LAr extends L {
   String get messageWaiting => 'بانتظار هذه الرسالة…';
 
   @override
+  String get messageUnavailable => 'لم تعد هذه الرسالة متاحة';
+
+  @override
+  String get messageWaitingTitle => 'في انتظار هذه الرسالة';
+
+  @override
+  String get messageWaitingHelp =>
+      'هذه الرسالة مشفّرة من طرف إلى طرف ولم يتمكن هاتفك من فتحها، مثلًا بعد إعادة التثبيت. طلب Pokou من المرسل إعادة إرسالها: ستظهر بمجرد اتصال هاتفه بالإنترنت.';
+
+  @override
+  String get messageUnavailableHelp =>
+      'لم يعد بإمكان المرسل إعادة إرسال هذه الرسالة: لم تعد على هاتفه، أو لم تكن بعد في المجموعة عند كتابتها. يمكنك أن تطلب منه كتابتها من جديد.';
+
+  @override
+  String get messageWaitingRetry => 'اطلب مجددًا';
+
+  @override
   String get callWaitingNotice =>
       'أنت في مكالمة بالفعل. الرفض يبقيها؛ القبول ينهيها.';
 

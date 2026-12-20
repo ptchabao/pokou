@@ -105,6 +105,7 @@ import '../../messaging/starred/starred_messages.dart';
 import '../../../core/storage/pokou_message_store.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../core/widgets/pokou_sheet.dart';
+import '../../messaging/presentation/e2ee_waiting_bubble.dart';
 
 /// Conversation de groupe — pendant de ConversationScreen. Différences
 /// assumées : pas de Mode Bouclier (il note une conversation par contact),
@@ -2892,20 +2893,13 @@ class _GroupBubbleState extends State<_GroupBubble> {
     if (richContent != null) return richContent;
 
     // Pas encore ouvert : une re-livraison a été demandée à l'expéditeur
-    // (voir e2ee_retry_service.dart). Le dire, plutôt qu'une bulle vide.
+    // (voir e2ee_retry_service.dart). Le dire, plutôt qu'une bulle vide —
+    // et dire aussi quand elle ne viendra plus.
     if (message.isEncrypted && message.mediaAssetId == null) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.hourglass_empty, size: 16, color: AppColors.textSecondary),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              L.of(context).messageWaiting,
-              style: textStyle.copyWith(fontStyle: FontStyle.italic),
-            ),
-          ),
-        ],
+      return E2EEWaitingBubble(
+        kind: 'group',
+        messageId: message.id,
+        textStyle: textStyle,
       );
     }
 

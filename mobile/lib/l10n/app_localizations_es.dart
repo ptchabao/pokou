@@ -7193,6 +7193,23 @@ class LEs extends L {
   String get messageWaiting => 'Esperando este mensaje…';
 
   @override
+  String get messageUnavailable => 'Este mensaje ya no está disponible';
+
+  @override
+  String get messageWaitingTitle => 'Esperando este mensaje';
+
+  @override
+  String get messageWaitingHelp =>
+      'Este mensaje está cifrado de extremo a extremo y tu teléfono no pudo abrirlo, por ejemplo tras una reinstalación. Pokou pidió al remitente que te lo reenvíe: aparecerá en cuanto su teléfono esté conectado.';
+
+  @override
+  String get messageUnavailableHelp =>
+      'El remitente ya no puede reenviar este mensaje: ya no lo tiene en su teléfono, o aún no estabas en el grupo cuando se escribió. Puedes pedirle que te lo vuelva a escribir.';
+
+  @override
+  String get messageWaitingRetry => 'Volver a pedir';
+
+  @override
   String get callWaitingNotice =>
       'Ya estás en una llamada. Rechazar la mantiene; aceptar la termina.';
 

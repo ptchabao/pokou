@@ -7165,6 +7165,23 @@ class LEn extends L {
   String get messageWaiting => 'Waiting for this message…';
 
   @override
+  String get messageUnavailable => 'This message is no longer available';
+
+  @override
+  String get messageWaitingTitle => 'Waiting for this message';
+
+  @override
+  String get messageWaitingHelp =>
+      'This message is end-to-end encrypted and your phone couldn’t open it, for example after reinstalling. Pokou asked the sender to send it again: it will appear as soon as their phone is online.';
+
+  @override
+  String get messageUnavailableHelp =>
+      'The sender can no longer resend this message: it’s no longer on their phone, or you weren’t in the group yet when it was written. You can ask them to write it again.';
+
+  @override
+  String get messageWaitingRetry => 'Ask again';
+
+  @override
   String get callWaitingNotice =>
       'You\'re already on a call. Decline to keep it; accept to end it.';
 

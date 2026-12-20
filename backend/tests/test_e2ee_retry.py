@@ -77,3 +77,75 @@ def test_un_message_illisible_est_reliv_re_par_l_expediteur(client):
     assert client.post(f"/api/v1/e2ee/retries/{asked['id']}/ack", headers=bob).json()["status"] == "DONE"
     assert client.get("/api/v1/e2ee/retries", headers=bob).json()["to_open"] == []
     assert eve_id  # un tiers n'a rien vu passer
+
+
+def test_un_telephone_hors_ligne_est_reveille_par_un_push_silencieux(client):
+    from app.api.v1.e2ee_retry import e2ee_retry as module
+
+    alice, alice_id = _signup(client, "+22890000711")
+    bob, bob_id = _signup(client, "+22890000712")
+    with TestingSessionLocal() as db:
+        msg = DirectMessage(sender_id=alice_id, recipient_id=bob_id, encryption="v1", ciphertext="x", envelope={})
+        db.add(msg)
+        db.commit()
+        message_id = msg.id
+
+    async def offline(_user_id):
+        return False
+
+    with patch.object(module.manager, "is_online", side_effect=offline), patch.object(module, "send_push") as push:
+        asked = client.post("/api/v1/e2ee/retries", json={"kind": "direct", "message_id": message_id}, headers=bob).json()
+        # L'expéditeur, hors ligne, est réveillé — sans rien du message.
+        assert push.call_args.args[1] == alice_id
+        assert push.call_args.kwargs["data"] == {"type": "e2ee_retry"}
+        assert push.call_args.kwargs["silent"] is True
+
+        client.post(
+            f"/api/v1/e2ee/retries/{asked['id']}/fulfill",
+            json={"encryption": "v1", "ciphertext": "rescelle", "envelope": {"sid": "s"}},
+            headers=alice,
+        )
+        # Puis le destinataire, pour qu'il ouvre la re-livraison.
+        assert push.call_args.args[1] == bob_id
+
+
+def test_un_telephone_connecte_n_est_pas_reveille(client):
+    from app.api.v1.e2ee_retry import e2ee_retry as module
+
+    _, alice_id = _signup(client, "+22890000721")
+    bob, bob_id = _signup(client, "+22890000722")
+    with TestingSessionLocal() as db:
+        msg = DirectMessage(sender_id=alice_id, recipient_id=bob_id, encryption="v1", ciphertext="x", envelope={})
+        db.add(msg)
+        db.commit()
+        message_id = msg.id
+
+    async def online(_user_id):
+        return True
+
+    with patch.object(module.manager, "is_online", side_effect=online), patch.object(module, "send_push") as push:
+        client.post("/api/v1/e2ee/retries", json={"kind": "direct", "message_id": message_id}, headers=bob)
+        push.assert_not_called()
+
+
+def test_une_demande_close_repart_si_le_message_redevient_illisible(client):
+    alice, alice_id = _signup(client, "+22890000731")
+    bob, bob_id = _signup(client, "+22890000732")
+    with TestingSessionLocal() as db:
+        msg = DirectMessage(sender_id=alice_id, recipient_id=bob_id, encryption="v1", ciphertext="x", envelope={})
+        db.add(msg)
+        db.commit()
+        message_id = msg.id
+
+    asked = client.post("/api/v1/e2ee/retries", json={"kind": "direct", "message_id": message_id}, headers=bob).json()
+    client.post(
+        f"/api/v1/e2ee/retries/{asked['id']}/fulfill",
+        json={"encryption": "v1", "ciphertext": "rescelle", "envelope": {"sid": "s"}},
+        headers=alice,
+    )
+    client.post(f"/api/v1/e2ee/retries/{asked['id']}/ack", headers=bob)
+
+    # Bob réinstalle : le message est de nouveau illisible chez lui.
+    again = client.post("/api/v1/e2ee/retries", json={"kind": "direct", "message_id": message_id}, headers=bob).json()
+    assert again["id"] == asked["id"] and again["status"] == "PENDING"
+    assert [t["id"] for t in client.get("/api/v1/e2ee/retries", headers=alice).json()["to_fulfill"]] == [asked["id"]]

@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../crypto/e2ee_retry_service.dart';
 import '../media/media_repository.dart';
 import '../theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -121,6 +122,12 @@ bool shouldBuildCallNotificationInBackground(TargetPlatform platform) =>
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // Une re-livraison à traiter (voir e2ee_retry_service.dart) : rien à
+  // afficher, seulement du travail.
+  if (message.data['type'] == kE2eeRetryPushType) {
+    await handleE2eeRetryPushInBackground();
+    return;
+  }
   // Un message, dans le format que cette version sait mettre en forme —
   // voir core/notifications/background_notifications.dart.
   if (MessagePush.tryParse(message.data) != null) {
@@ -411,6 +418,11 @@ class PushService {
       }
 
       FirebaseMessaging.onMessage.listen((message) {
+        // Un réveil de re-livraison : rien à afficher.
+        if (message.data['type'] == kE2eeRetryPushType) {
+          unawaited(_ref.read(e2eeRetryServiceProvider).process());
+          return;
+        }
         // Une notification de SERVICE : la cloche de l'Accueil se met à jour.
         if (message.data['type'] == 'service') {
           _ref.invalidate(serviceNotificationsProvider);
@@ -786,6 +798,8 @@ class PushService {
           unawaited(
             _showMessage(Map<String, dynamic>.from(event['data'] as Map)),
           );
+        case kE2eeRetryPushType:
+          unawaited(_ref.read(e2eeRetryServiceProvider).process());
         case 'action':
           final payload = event['payload'] as String?;
           if (payload == null) return;

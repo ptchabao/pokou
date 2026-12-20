@@ -7239,6 +7239,23 @@ class LRu extends L {
   String get messageWaiting => 'Ожидание сообщения…';
 
   @override
+  String get messageUnavailable => 'Это сообщение больше недоступно';
+
+  @override
+  String get messageWaitingTitle => 'Ожидание этого сообщения';
+
+  @override
+  String get messageWaitingHelp =>
+      'Это сообщение защищено сквозным шифрованием, и твой телефон не смог его открыть — например, после переустановки. Pokou попросил отправителя прислать его снова: оно появится, как только его телефон будет в сети.';
+
+  @override
+  String get messageUnavailableHelp =>
+      'Отправитель больше не может переслать это сообщение: его уже нет на его телефоне, или тебя ещё не было в группе, когда оно было написано. Можно попросить написать его снова.';
+
+  @override
+  String get messageWaitingRetry => 'Запросить снова';
+
+  @override
   String get callWaitingNotice =>
       'Ты уже в звонке. Отклони, чтобы продолжить; прими, чтобы завершить его.';
 
