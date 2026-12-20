@@ -44,23 +44,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-svh bg-background lg:grid-cols-2">
-      <div className="hidden flex-col justify-center gap-6 bg-secondary p-12 lg:flex">
-        <Illustration name="login" className="mx-auto h-72" />
-        <div className="mx-auto max-w-md text-center">
-          <h2 className="text-xl font-semibold">L&apos;équipe Pokou</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Modération, services et équipe, au même endroit. Chaque action est tracée dans le journal d&apos;audit.
-          </p>
-        </div>
-      </div>
-      <div className="flex items-center justify-center p-4">
-        <Card className="w-full max-w-sm">
-          <CardHeader>
-            <div className="mb-2 flex size-10 items-center justify-center rounded-xl bg-primary text-lg font-bold text-primary-foreground">
+    <div className="relative flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-background p-4">
+      <div className="pointer-events-none absolute -top-40 -right-32 size-[28rem] rounded-full bg-primary/10" />
+      <div className="pointer-events-none absolute -bottom-48 -left-32 size-[30rem] rounded-full bg-chart-2/15" />
+      <Illustration name="login" className="relative hidden h-40 sm:block" />
+      <div className="relative w-full max-w-md">
+        <Card className="w-full gap-5 px-2 py-8 sm:px-6">
+          <CardHeader className="justify-items-center text-center">
+            <div className="mb-2 flex size-12 items-center justify-center rounded-xl bg-primary text-xl font-bold text-primary-foreground shadow-[0_8px_18px_-6px_var(--primary)]">
               P
             </div>
-            <CardTitle>Console Pokou</CardTitle>
+            <CardTitle className="text-2xl">Console Pokou</CardTitle>
             <CardDescription>Connecte-toi avec ton e-mail d&apos;équipe et ton mot de passe.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -88,6 +82,7 @@ export default function LoginPage() {
           </CardContent>
         </Card>
       </div>
+      <p className="relative text-center text-xs text-muted-foreground">Chaque action est tracée dans le journal d&apos;audit.</p>
     </div>
   )
 }

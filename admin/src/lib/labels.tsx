@@ -43,7 +43,7 @@ const TONES: Record<string, "default" | "secondary" | "destructive" | "outline">
   CURRENT: "default", FAILED: "destructive", ANSWERED: "secondary",
 }
 
-const STATUS_LABELS: Record<string, string> = {
+export const STATUS_LABELS: Record<string, string> = {
   OPEN: "Ouvert", FROZEN: "Suspendue", PENDING: "En attente", ACTIVE: "Actif", APPROVED: "Approuvé",
   ACTIONED: "Sanctionné", DISMISSED: "Classé", REJECTED: "Refusé", CLOSED: "Clôturé",
   COMPLETED: "Terminé", CANCELLED: "Annulé", DELIVERED: "Livré", PAUSED: "En pause",

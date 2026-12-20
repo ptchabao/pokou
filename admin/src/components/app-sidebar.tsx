@@ -8,19 +8,15 @@ import {
   IconCertificate,
   IconChevronRight,
   IconDashboard,
-  IconDotsVertical,
   IconFirstAidKit,
   IconFlag,
   IconHistory,
-  IconKey,
   IconLifebuoy,
-  IconLogout,
   IconPigMoney,
   IconPuzzle,
   IconSettings,
   IconShieldLock,
   IconSpeakerphone,
-  IconUserCircle,
   IconUsers,
   IconWorld,
 } from "@tabler/icons-react"
@@ -29,7 +25,6 @@ import { useAuth } from "@/lib/auth"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -41,21 +36,8 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarRail,
-  useSidebar,
 } from "@/components/ui/sidebar"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { PasswordDialog } from "@/components/password-dialog"
-
 type SubItem = { title: string; url: string; perm?: string }
 type NavItem = { title: string; url: string; icon: React.ComponentType<{ className?: string }>; perm: string; items?: SubItem[] }
 
@@ -120,31 +102,31 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { can } = useAuth()
   const pathname = norm(usePathname())
   return (
-    <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
+    <Sidebar collapsible="icon" className="shadow-[0_0_11px_rgb(26_22_21/8%)]" {...props}>
+      <SidebarHeader className="h-16 justify-center border-b px-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
+            <SidebarMenuButton size="lg" asChild className="hover:bg-transparent">
               <Link href="/dashboard/">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
+                <div className="flex aspect-square size-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-[0_6px_14px_-6px_var(--primary)]">
                   P
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">Pokou</span>
-                  <span className="truncate text-xs text-muted-foreground">Console d&apos;administration</span>
+                  <span className="truncate text-lg font-bold tracking-tight">Pokou</span>
+                  <span className="truncate text-[11px] text-muted-foreground">Console d&apos;administration</span>
                 </div>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="px-2 py-2">
         {NAV.map((section) => {
           const items = section.items.filter((i) => can(i.perm))
           if (items.length === 0) return null
           return (
             <SidebarGroup key={section.group}>
-              <SidebarGroupLabel>{section.group}</SidebarGroupLabel>
+              <SidebarGroupLabel className="h-7 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{section.group}</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {items.map((item) => {
@@ -153,7 +135,8 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                     if (!subs || subs.length === 0) {
                       return (
                         <SidebarMenuItem key={item.url}>
-                          <SidebarMenuButton asChild tooltip={item.title} isActive={inModule}>
+                          <SidebarMenuButton asChild tooltip={item.title} isActive={inModule}
+                            className="h-10 gap-3 rounded-md px-3 text-[14px] font-semibold tracking-[0.2px] text-sidebar-foreground/85 data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary [&>svg]:size-[18px]">
                             <Link href={item.url}>
                               <item.icon />
                               <span>{item.title}</span>
@@ -166,17 +149,19 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                       <Collapsible key={item.url} asChild defaultOpen={inModule} className="group/collapsible">
                         <SidebarMenuItem>
                           <CollapsibleTrigger asChild>
-                            <SidebarMenuButton tooltip={item.title}>
+                            <SidebarMenuButton tooltip={item.title} isActive={inModule}
+                              className="h-10 gap-3 rounded-md px-3 text-[14px] font-semibold tracking-[0.2px] text-sidebar-foreground/85 data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary [&>svg]:size-[18px]">
                               <item.icon />
                               <span>{item.title}</span>
                               <IconChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                             </SidebarMenuButton>
                           </CollapsibleTrigger>
                           <CollapsibleContent>
-                            <SidebarMenuSub>
+                            <SidebarMenuSub className="mx-0 ml-[22px] gap-0.5 border-l-2 border-sidebar-border px-0 py-1 pl-3">
                               {subs.map((sub) => (
                                 <SidebarMenuSubItem key={sub.url}>
-                                  <SidebarMenuSubButton asChild isActive={pathname === norm(sub.url)}>
+                                  <SidebarMenuSubButton asChild isActive={pathname === norm(sub.url)}
+                                    className="h-8 text-[13px] text-sidebar-foreground/75 data-[active=true]:bg-transparent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary">
                                     <Link href={sub.url}>
                                       <span>{sub.title}</span>
                                     </Link>
@@ -195,71 +180,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
           )
         })}
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser />
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  )
-}
-
-/** Le compte connecté (bloc « nav-user » de shadcn) : profil, mot de passe,
- *  déconnexion. */
-function NavUser() {
-  const { me, logout } = useAuth()
-  const { isMobile } = useSidebar()
-  const [passwordOpen, setPasswordOpen] = React.useState(false)
-  const initials = (me?.full_name ?? "P")
-    .split(" ")
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join("")
-  const name = me?.full_name ?? me?.email ?? me?.phone ?? ""
-  return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-              <Avatar className="size-8 rounded-lg">
-                <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>
-              </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{name}</span>
-                <span className="truncate text-xs text-muted-foreground">{me?.role_label}</span>
-              </div>
-              <IconDotsVertical className="ml-auto size-4" />
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="min-w-56 rounded-lg" side={isMobile ? "bottom" : "right"} align="end" sideOffset={4}>
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="size-8 rounded-lg">
-                  <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{name}</span>
-                  <span className="truncate text-xs text-muted-foreground">{me?.email}</span>
-                </div>
-              </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem asChild>
-                <Link href="/account/"><IconUserCircle />Mon profil</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => setPasswordOpen(true)}>
-                <IconKey />Changer mon mot de passe
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={logout}>
-              <IconLogout />Se déconnecter
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <PasswordDialog open={passwordOpen} onOpenChange={setPasswordOpen} />
-      </SidebarMenuItem>
-    </SidebarMenu>
   )
 }

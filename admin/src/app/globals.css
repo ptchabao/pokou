@@ -42,10 +42,21 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --shadow-card: var(--card-shadow);
+  --shadow-header: var(--header-shadow);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
 }
 
 :root {
-  --radius: 0.75rem;
+  /* Valeurs reprises de Viho (carte, ombres) : rayon réduit, ombre bleutée -> teintée ébène */
+  --radius: 0.5rem;
+  --card-shadow: 0 12px 40px rgb(26 22 21 / 6%);
+  --header-shadow: 0 2px 20px rgb(26 22 21 / 6%);
+  --success: #1e7a46;
+  --warning: #b8860b;
+  --info: #245c9e;
   --background: #fbf7f2;
   --foreground: #1a1615;
   --card: #ffffff;
@@ -69,12 +80,12 @@
   --chart-3: #245c9e;
   --chart-4: #1e7a46;
   --chart-5: #8c7d73;
-  --sidebar: #f3eae1;
+  --sidebar: #ffffff;
   --sidebar-foreground: #1a1615;
   --sidebar-primary: #a4512a;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f7e2d4;
-  --sidebar-accent-foreground: #7f3d1e;
+  --sidebar-accent: #f9ece4;
+  --sidebar-accent-foreground: #a4512a;
   --sidebar-border: #eaded2;
   --sidebar-ring: #a4512a;
 }
@@ -111,15 +122,18 @@
   --sidebar-accent-foreground: #f7e2d4;
   --sidebar-border: rgb(255 255 255 / 10%);
   --sidebar-ring: #e0875a;
+  --card-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+  --header-shadow: 0 2px 20px rgb(0 0 0 / 30%);
+  --success: #5cc08a;
+  --warning: #e3c45a;
+  --info: #7aa7e0;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground text-[14px] leading-relaxed;
   }
 }

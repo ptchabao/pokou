@@ -2,17 +2,28 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { IconChevronRight } from "@tabler/icons-react"
+import {
+  IconBuildingStore,
+  IconCertificate,
+  IconFirstAidKit,
+  IconFlag,
+  IconMessages,
+  IconPigMoney,
+  IconUsers,
+  IconUsersGroup,
+} from "@tabler/icons-react"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 
 import { ConsoleShell } from "@/components/console-shell"
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { ActivityList, ChartCard, ProgressRow, StatWidget } from "@/components/widgets"
 import { useApi, useAuth } from "@/lib/auth"
 import { Illustration } from "@/components/illustration"
 import { fcfa } from "@/lib/api"
+import { STATUS_LABELS } from "@/lib/labels"
 
 type Overview = {
   users: { total: number; new_7d: number; active_7d: number }
@@ -41,19 +52,6 @@ const chartConfig = {
   signups: { label: "Inscriptions", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
-function Stat({ label, value, hint, badge }: { label: string; value: string; hint?: string; badge?: React.ReactNode }) {
-  return (
-    <Card className="@container/card">
-      <CardHeader>
-        <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">{value}</CardTitle>
-        {badge && <CardAction>{badge}</CardAction>}
-      </CardHeader>
-      {hint && <CardFooter className="text-sm text-muted-foreground">{hint}</CardFooter>}
-    </Card>
-  )
-}
-
 export default function DashboardPage() {
   const { me } = useAuth()
   const [days, setDays] = React.useState("30")
@@ -63,77 +61,47 @@ export default function DashboardPage() {
   return (
     <ConsoleShell title="Tableau de bord" permission="dashboard.view">
       {error && <p className="text-sm text-destructive">{error}</p>}
-      <Card className="flex-row items-center justify-between gap-6 overflow-hidden bg-accent py-0">
+      <Card className="flex-row items-center justify-between gap-6 overflow-hidden border-0 bg-primary py-0 text-primary-foreground">
         <div className="flex flex-col gap-1 py-6 pl-6">
-          <p className="text-sm text-accent-foreground/80">{greeting()}{me?.full_name ? `, ${me.full_name.split(" ")[0]}` : ""}</p>
-          <h2 className="text-xl font-semibold text-accent-foreground">
+          <p className="text-sm opacity-80">{greeting()}{me?.full_name ? `, ${me.full_name.split(" ")[0]}` : ""}</p>
+          <h2 className="text-xl font-semibold">
             {data && data.reports.open > 0
               ? `${data.reports.open} signalement${data.reports.open > 1 ? "s" : ""} attend${data.reports.open > 1 ? "ent" : ""} une décision`
               : "Tout est calme dans la communauté"}
           </h2>
-          <p className="text-sm text-accent-foreground/80">
-            {data ? `${nf.format(data.users.new_7d)} nouvelles personnes cette semaine.` : "\u00a0"}
+          <p className="text-sm opacity-80">
+            {data ? `${nf.format(data.users.new_7d)} nouvelles personnes cette semaine.` : " "}
           </p>
         </div>
         <Illustration name={data && data.reports.open > 0 ? "team_work" : "all_clear"} className="hidden h-36 shrink-0 pr-6 sm:block" />
       </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>À traiter</CardTitle>
-          <CardDescription>Les files d&apos;attente qui demandent une décision de l&apos;équipe</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {queues.error && <p className="text-sm text-destructive">{queues.error}</p>}
-          {!queues.data ? (
-            <p className="text-sm text-muted-foreground">Chargement…</p>
-          ) : (
-            <div className="grid grid-cols-1 gap-2 @xl/main:grid-cols-2 @5xl/main:grid-cols-3">
-              {queues.data.items.map((q) => (
-                <Link key={q.key} href={q.href}
-                  className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm hover:bg-accent">
-                  <span className={q.count ? "font-medium" : "text-muted-foreground"}>{q.label}</span>
-                  <span className="flex items-center gap-2">
-                    {q.urgent > 0 && <Badge variant="destructive">{nf.format(q.urgent)} en retard</Badge>}
-                    <Badge variant={q.count ? "default" : "outline"} className="tabular-nums">{nf.format(q.count)}</Badge>
-                    <IconChevronRight className="size-4 text-muted-foreground" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
       <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
-        <Stat label="Utilisateurs" value={data ? nf.format(data.users.total) : "…"}
-          badge={data && <Badge variant="outline">+{nf.format(data.users.new_7d)} en 7 j</Badge>}
+        <StatWidget label="Utilisateurs" icon={IconUsers} tone="primary" value={data ? nf.format(data.users.total) : "…"}
+          badge={data && <Badge variant="outline" className="text-success">+{nf.format(data.users.new_7d)} en 7 j</Badge>}
           hint={data ? `${nf.format(data.users.active_7d)} actifs ces 7 derniers jours` : undefined} />
-        <Stat label={`Messages (${days} j)`} value={data ? nf.format(data.messages.direct + data.messages.group) : "…"}
-          hint={data ? `${nf.format(data.messages.direct)} directs · ${nf.format(data.messages.group)} en groupe · ${nf.format(data.groups)} groupes` : undefined} />
-        <Stat label="Kory" value={data ? fcfa(data.kory.confirmed_amount) : "…"}
+        <StatWidget label={`Messages (${days} j)`} icon={IconMessages} tone="info" value={data ? nf.format(data.messages.direct + data.messages.group) : "…"}
+          hint={data ? `${nf.format(data.messages.direct)} directs · ${nf.format(data.messages.group)} en groupe` : undefined} />
+        <StatWidget label="Kory" icon={IconPigMoney} tone="gold" value={data ? fcfa(data.kory.confirmed_amount) : "…"}
           hint={data ? `${nf.format(data.kory.open_pots)} cagnottes ouvertes` : undefined} />
-        <Stat label="Signalements ouverts" value={data ? nf.format(data.reports.open) : "…"}
+        <StatWidget label="Signalements ouverts" icon={IconFlag} tone="danger" value={data ? nf.format(data.reports.open) : "…"}
           badge={data && data.reports.open > 0 && <Badge variant="destructive">À traiter</Badge>}
           hint="File de modération" />
-        <Stat label="Honam" value={data ? nf.format(honamTotal) : "…"}
+        <StatWidget label="Honam" icon={IconFirstAidKit} tone="success" value={data ? nf.format(honamTotal) : "…"}
           hint={data ? `commandes · ${nf.format(data.honam.pharmacies)} pharmacies` : undefined} />
-        <Stat label="Assimé" value={data ? nf.format(data.assime.live_products) : "…"} hint="annonces en ligne" />
-        <Stat label="Pokou certifié" value={data ? nf.format(data.certified.active) : "…"} hint="abonnements actifs" />
-        <Stat label="Groupes" value={data ? nf.format(data.groups) : "…"} hint="groupes et communautés" />
+        <StatWidget label="Assimé" icon={IconBuildingStore} tone="primary" value={data ? nf.format(data.assime.live_products) : "…"} hint="annonces en ligne" />
+        <StatWidget label="Pokou certifié" icon={IconCertificate} tone="gold" value={data ? nf.format(data.certified.active) : "…"} hint="abonnements actifs" />
+        <StatWidget label="Groupes" icon={IconUsersGroup} tone="info" value={data ? nf.format(data.groups) : "…"} hint="groupes et communautés" />
       </div>
-      <Card className="@container/card">
-        <CardHeader>
-          <CardTitle>Activité</CardTitle>
-          <CardDescription>Messages envoyés et inscriptions, par jour</CardDescription>
-          <CardAction>
+      <div className="grid grid-cols-1 gap-4 @5xl/main:grid-cols-3">
+        <ChartCard className="@5xl/main:col-span-2" title="Activité" description="Messages envoyés et inscriptions, par jour"
+          action={
             <ToggleGroup type="single" value={days} onValueChange={(v) => v && setDays(v)} variant="outline">
               <ToggleGroupItem value="90">3 mois</ToggleGroupItem>
               <ToggleGroupItem value="30">30 jours</ToggleGroupItem>
               <ToggleGroupItem value="7">7 jours</ToggleGroupItem>
             </ToggleGroup>
-          </CardAction>
-        </CardHeader>
-        <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-          <ChartContainer config={chartConfig} className="aspect-auto h-[280px] w-full">
+          }>
+          <ChartContainer config={chartConfig} className="aspect-auto h-[300px] w-full">
             <AreaChart data={data?.activity ?? []}>
               <defs>
                 {(["direct", "group", "signups"] as const).map((k) => (
@@ -143,7 +111,7 @@ export default function DashboardPage() {
                   </linearGradient>
                 ))}
               </defs>
-              <CartesianGrid vertical={false} />
+              <CartesianGrid vertical={false} strokeDasharray="4 4" />
               <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} minTickGap={32}
                 tickFormatter={(v) => new Date(v).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} />
               <ChartTooltip cursor={false} content={
@@ -156,8 +124,41 @@ export default function DashboardPage() {
               <ChartLegend content={<ChartLegendContent />} />
             </AreaChart>
           </ChartContainer>
-        </CardContent>
-      </Card>
+        </ChartCard>
+        <ChartCard title="À traiter" description="Les files d'attente qui demandent une décision de l'équipe">
+          {queues.error && <p className="text-sm text-destructive">{queues.error}</p>}
+          {!queues.data ? (
+            <p className="text-sm text-muted-foreground">Chargement…</p>
+          ) : (
+            <ActivityList items={queues.data.items.map((q) => ({
+              key: q.key,
+              tone: q.urgent > 0 ? "danger" : q.count ? "primary" : "muted",
+              title: <Link href={q.href} className="hover:text-primary">{q.label}</Link>,
+              meta: q.urgent > 0 ? `${nf.format(q.urgent)} en retard` : undefined,
+              trailing: <Badge variant={q.count ? "default" : "outline"} className="tabular-nums">{nf.format(q.count)}</Badge>,
+            }))} />
+          )}
+        </ChartCard>
+      </div>
+      {data && (
+        <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2">
+          <ChartCard title="Commandes Honam" description="Répartition par statut">
+            <div className="grid gap-4">
+              {Object.entries(data.honam.orders_by_status).map(([status, n]) => (
+                <ProgressRow key={status} label={STATUS_LABELS[status] ?? status} value={n} total={honamTotal} />
+              ))}
+              {honamTotal === 0 && <p className="text-sm text-muted-foreground">Aucune commande.</p>}
+            </div>
+          </ChartCard>
+          <ChartCard title="Communauté" description="Répartition de l'activité">
+            <div className="grid gap-4">
+              <ProgressRow label="Utilisateurs actifs sur 7 jours" value={data.users.active_7d} total={data.users.total} />
+              <ProgressRow label="Messages de groupe" value={data.messages.group} total={data.messages.direct + data.messages.group}
+                display={`${nf.format(data.messages.group)} sur ${nf.format(data.messages.direct + data.messages.group)}`} />
+            </div>
+          </ChartCard>
+        </div>
+      )}
     </ConsoleShell>
   )
 }
