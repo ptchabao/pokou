@@ -62,6 +62,11 @@ os.environ["STRIPE_CONNECT_ENABLED"] = "false"
 os.environ["PAYMENT_CHECKOUT_MODE"] = "direct"
 
 
+# Push : l'envoi FCM part normalement dans un thread, sans que la requête
+# l'attende. Les tests, eux, vérifient le résultat tout de suite.
+os.environ["PUSH_DISPATCH_INLINE"] = "true"
+
+
 import pytest  # noqa: E402
 
 

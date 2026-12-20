@@ -30,3 +30,19 @@ class OutboxEvent(Base):
     published_at = Column(DateTime, nullable=True, index=True)
     attempts = Column(Integer, nullable=False, default=0)
     last_error = Column(String(500), nullable=True)
+
+
+class ProcessedEvent(Base):
+    """Un évènement Kafka déjà traité par un consommateur : l'idempotence.
+
+    Kafka livre « au moins une fois » : après un redémarrage ou un
+    rééquilibrage, un évènement peut revenir. Le consommateur écrit cette ligne
+    dans la MÊME transaction que ses effets durables ; au rejeu, la clé
+    primaire refuse le doublon et rien n'est recréé."""
+
+    __tablename__ = "processed_events"
+
+    #: Identifiant de l'enveloppe (`id` de `record_event`).
+    event_id = Column(String(64), primary_key=True)
+    consumer = Column(String(80), primary_key=True)
+    processed_at = Column(DateTime, default=datetime.utcnow, nullable=False)

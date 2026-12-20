@@ -148,8 +148,8 @@ if [ "${PROC_TYPE:-}" = "worker" ] && [ "$#" -eq 0 ]; then
     echo "PROC_TYPE=worker sans KAFKA_BOOTSTRAP_SERVERS : relais en veille, les évènements restent en base."
     exec sleep infinity
   fi
-  echo "PROC_TYPE=worker : relais des évènements vers Kafka."
-  exec python -m app.workers.outbox_relay
+  echo "PROC_TYPE=worker : relais des évènements vers Kafka + consommateur du fan-out de la messagerie."
+  exec python -m app.workers.main
 fi
 
 if [ "${RUN_MIGRATIONS:-1}" = "1" ]; then

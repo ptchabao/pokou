@@ -11,6 +11,7 @@ l'utilisateur.
 import logging
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from typing import Dict, List, Optional
 
@@ -23,6 +24,13 @@ logger = logging.getLogger(__name__)
 
 _firebase_app = None
 _firebase_init_failed = False
+
+#: L'appel FCM (`messaging.send_each`) est une requête HTTP SYNCHRONE : lancée
+#: depuis une route `async`, elle gelait la boucle d'évènements — donc toutes
+#: les autres requêtes et sockets du processus — le temps de la réponse de
+#: Firebase. `send_push` ne fait plus que construire les messages ; l'envoi
+#: part dans ce petit groupe de threads, sans que l'appelant l'attende.
+_PUSH_EXECUTOR = ThreadPoolExecutor(max_workers=8, thread_name_prefix="pokou-push")
 
 
 def _get_firebase_app():
@@ -147,6 +155,7 @@ def send_push(
     data: Optional[Dict[str, str]] = None,
     silent: bool = False,
     rich_data: Optional[Dict[str, str]] = None,
+    wait: bool = False,
 ) -> None:
     """Envoie une notification à tous les appareils enregistrés de
     l'utilisateur. N'importe quel échec (FCM non configuré, jeton invalide,
@@ -159,7 +168,12 @@ def send_push(
     (firebaseMessagingBackgroundHandler dans push_service.dart) qui doit
     construire lui-même la vraie UI d'appel entrant à partir de `data`.
     Un payload combiné notification+data afficherait les DEUX (le système
-    ET notre propre notification), d'où l'exclusion mutuelle ici."""
+    ET notre propre notification), d'où l'exclusion mutuelle ici.
+
+    Ne bloque pas l'appelant : l'appel réseau vers FCM part dans un thread
+    (voir `_PUSH_EXECUTOR`). `wait=True` l'exécute au contraire sur place —
+    pour le consommateur de diffusion, qui est déjà dans son propre thread,
+    et pour les tests (réglage `PUSH_DISPATCH_INLINE`, voir conftest)."""
     app = _get_firebase_app()
     if app is None:
         return
@@ -213,6 +227,21 @@ def send_push(
         )
 
     messages = [_message(t) for t in tokens]
+    token_ids = [t.id for t in tokens]
+    bind = db.get_bind()
+
+    if wait or os.environ.get("PUSH_DISPATCH_INLINE", "").lower() in ("1", "true", "yes"):
+        _deliver_messages(app, bind, user_id, messages, token_ids)
+        return
+    _PUSH_EXECUTOR.submit(_deliver_messages, app, bind, user_id, messages, token_ids)
+
+
+def _deliver_messages(app, bind, user_id: int, messages: list, token_ids: List[int]) -> None:
+    """La partie bloquante : l'envoi, puis le ménage des jetons morts.
+
+    Tourne dans un thread, donc avec SA session (celle de la requête n'est
+    pas partageable) ; n'importe quelle erreur est journalisée et avalée."""
+    from firebase_admin import messaging
 
     try:
         response = messaging.send_each(messages, app=app)
@@ -227,18 +256,26 @@ def send_push(
         response.failure_count,
     )
 
-    for token_row, result in zip(tokens, response.responses):
+    dead_ids: List[int] = []
+    for token_id, result in zip(token_ids, response.responses):
         if result.success:
             continue
         if _token_is_dead(result.exception):
             logger.info("[Push] Jeton invalide pour l'utilisateur %s (%s) — suppression", user_id, result.exception)
-            db.delete(token_row)
+            dead_ids.append(token_id)
         else:
             # Erreur passagère (quota, Firebase indisponible, délai) : le
             # jeton reste. Le supprimer laissait le téléphone sans aucune
             # notification jusqu'au prochain démarrage de l'application.
             logger.warning("[Push] Échec passager pour l'utilisateur %s (%s) — jeton conservé", user_id, result.exception)
-    db.commit()
+    if not dead_ids:
+        return
+    try:
+        with Session(bind=bind) as own:
+            own.query(DeviceToken).filter(DeviceToken.id.in_(dead_ids)).delete(synchronize_session=False)
+            own.commit()
+    except Exception as exc:
+        logger.warning("[Push] Suppression des jetons morts impossible: %s", exc)
 
 
 #: Les seules réponses de Firebase qui disent que le jeton ne servira plus :

@@ -44,3 +44,19 @@ spec:
   config:
     retention.ms: 604800000    # 7 jours
     min.insync.replicas: 2
+---
+# Fan-out de la messagerie : un évènement par message de groupe, consommé par
+# le worker (groupe `pokou-messaging-fanout`) qui écrit les sync_events par lot,
+# publie en temps réel et envoie les push. Clé = groupe : ordre conservé.
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: pokou.messaging.fanout
+  labels:
+    strimzi.io/cluster: pokou-kafka
+spec:
+  partitions: 6
+  replicas: 3
+  config:
+    retention.ms: 604800000    # 7 jours : de quoi rattraper une panne du worker
+    min.insync.replicas: 2

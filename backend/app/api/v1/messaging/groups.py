@@ -11,7 +11,7 @@ import logging
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import or_
@@ -27,7 +27,7 @@ from app.services.privacy import privacy_service
 from app.core.security import get_current_user
 from app.api.v1.messaging.ws import manager
 from app.api.v1.messaging.messages import MAX_PINS, PIN_DURATIONS, VIEW_ONCE_TYPES, reaction_push_body
-from app.services.messaging import notification_policy, poll_window
+from app.services.messaging import group_fanout, notification_policy, poll_window
 from app.services.media import sticker_service
 from app.services.notifications.push_service import send_push
 
@@ -1555,6 +1555,7 @@ async def list_group_messages(
 async def send_group_message(
     group_id: int,
     payload: GroupMessageCreate,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
     user_agent: Optional[str] = Header(None),
@@ -1681,90 +1682,22 @@ async def send_group_message(
     db.flush()  # besoin de message.id avant d'insérer les mentions
     for mentioned_id in mention_ids:
         db.add(GroupMessageMention(message_id=message.id, user_id=mentioned_id))
+    # La diffusion (sync_events par lot, temps réel, push) n'est PLUS faite
+    # ici : un seul évènement durable, écrit dans la transaction du message,
+    # et un consommateur fait le fan-out (voir services/messaging/group_fanout.py
+    # et workers/fanout_consumer.py). Sans Kafka, il part en tâche de fond.
+    pending = group_fanout.enqueue_group_message(
+        db,
+        group_id=group_id,
+        message_id=message.id,
+        sender_id=sender_id,
+        mention_user_ids=mention_ids,
+    )
     db.commit()
     db.refresh(message)
 
     serialized = _serialize_message(message, sender_id)
-    # L'expéditeur a déjà le message dans la réponse HTTP — inutile de le lui
-    # renvoyer par socket (messages.py ne le fait pas non plus en 1:1).
-    await _broadcast(
-        db,
-        group_id,
-        {"type": "group:message:new", "message": serialized},
-        exclude_user_id=sender_id,
-    )
-    # L'expéditeur est prévenu que SA liste de discussions a bougé, comme en
-    # conversation à deux (messages.py) : sans ça, le groupe où il venait
-    # d'écrire ne remontait en tête de sa liste qu'en tirant pour rafraîchir.
-    try:
-        await manager.send_to_user(
-            sender_id,
-            {"type": "conversation:updated", "group_id": group_id, "message_id": str(message.id)},
-        )
-    except Exception:  # pragma: no cover - transport au mieux
-        logger.warning("conversation:updated non remis à %s", sender_id, exc_info=True)
-
-    group = db.query(Group).filter(Group.id == group_id).first()
-    body = "Nouveau message chiffré"
-    mentioned = set(mention_ids)
-    for member in group.members:
-        if member.user_id == sender_id:
-            continue
-        # Le push complète le WebSocket : Android doit encore pouvoir afficher
-        # la notification si l'application passe en arrière-plan juste après
-        # l'envoi du message.
-        #
-        # Une personne citée reçoit ce push comme les autres, mais avec son
-        # propre libellé : être cité, c'est justement l'événement pour lequel
-        # on accepte d'être dérangé alors qu'on ne suivait pas la discussion,
-        # donc « X vous a mentionné » et non un extrait du fil.
-        if member.user_id in mentioned:
-            push_body = f"{serialized['sender_name']} vous a mentionné dans {group.name}"
-            event = notification_policy.NotificationEvent.GROUP_MENTION
-        else:
-            # L'existence du message, pas son contenu — même règle que pour
-            # les conversations privées (voir routes/messages.py
-            # ::_push_preview). Un message de groupe n'est pas moins
-            # confidentiel parce qu'il est lu par dix personnes, et il passe
-            # par Firebase puis par un écran verrouillé exactement pareil.
-            push_body = f"{serialized['sender_name']} a envoyé un message"
-            event = notification_policy.NotificationEvent.GROUP_MESSAGE
-        # Un groupe en sourdine ne sonne pas — sauf si on y est cité. La
-        # nuance est décidée en un seul endroit, pas répartie dans les
-        # routes (voir services/notification_policy.py).
-        decision = notification_policy.decide(
-            db,
-            recipient_id=member.user_id,
-            event=event,
-            group_id=group_id,
-        )
-        if not decision.deliver:
-            continue
-        send_push(
-            db,
-            member.user_id,
-            title=group.name,
-            body=push_body,
-            data={
-                "type": event.value,
-                "group_id": str(group_id),
-                "group_name": group.name,
-                **decision.as_payload(),
-            },
-            # L'appareil construit lui-même la notification groupée et va
-            # chercher le texte par `message_id` : il ne passe pas par
-            # Firebase (voir routes/messages.py::_rich_push_data).
-            rich_data={
-                "rich": "1",
-                "message_id": str(serialized["id"]),
-                "sender_id": str(sender_id),
-                "sender_name": serialized["sender_name"],
-                "sender_certified_name": serialized.get("sender_certified_name") or "",
-                "msg_type": serialized["message_type"],  # pas `message_type`, réservé par Firebase
-                "sent_at": serialized["created_at"] + "Z",
-                "mentioned": "1" if member.user_id in mentioned else "0",
-            },
-        )
+    group_fanout.dispatch_after_response(background_tasks, pending)
 
     return serialized
 

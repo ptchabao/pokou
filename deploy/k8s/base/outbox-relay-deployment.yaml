@@ -30,7 +30,7 @@ spec:
       containers:
         - name: relay
           image: pokou-api
-          command: ["python", "-m", "app.workers.outbox_relay"]
+          command: ["python", "-m", "app.workers.main"]
           envFrom:
             - configMapRef:
                 name: pokou-api-config

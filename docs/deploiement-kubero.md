@@ -21,7 +21,7 @@ Les fichiers sont dans [`deploy/kubero/`](../deploy/kubero) :
 | Pokou | Sous Kubero |
 |---|---|
 | L'API (FastAPI, port 8000) | Le processus **web** : 2 pods au moins, jusqu'à 6 selon le CPU |
-| Le relais des évènements vers Kafka | Le processus **worker** : 1 pod, ou 0 sans Kafka |
+| Le relais des évènements vers Kafka et le consommateur du fan-out de la messagerie (sujet `pokou.messaging.fanout`, à créer) | Le processus **worker** : 1 pod, ou 0 sans Kafka (le fan-out se fait alors dans l'API) |
 | Les migrations Alembic | Au démarrage de chaque pod web, sous verrou PostgreSQL : le premier migre, les autres attendent puis trouvent la base à jour |
 | `api.pok.app` et les chemins publics de `pok.app` | L'Ingress de l'application, certificat par cert-manager |
 
