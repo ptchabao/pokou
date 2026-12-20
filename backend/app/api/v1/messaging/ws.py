@@ -14,13 +14,14 @@ dépendance configurée via `settings.redis_url`) pour que chaque instance
 apprenne qu'un autre process détient la connexion d'un destinataire.
 """
 import logging
+from contextlib import contextmanager
 from datetime import datetime
-from typing import Any, Dict, Optional, Set
+from typing import Any, Dict, Iterator, Optional, Set
 
 from fastapi import APIRouter, Depends, Query, WebSocket, WebSocketDisconnect
 from sqlalchemy.orm import Session
 
-from app.core.database import get_db
+from app.core.database import SessionLocal, get_db
 from app.models import User
 from app.services.messaging.sync_service import persist_delivered_event
 from app.services.auth import ws_ticket_service
@@ -129,7 +130,42 @@ class ConnectionManager:
 manager = ConnectionManager()
 
 
-def _touch_last_seen(db: Session, user_id: int) -> None:
+@contextmanager
+def _short_session(websocket: WebSocket) -> Iterator[Session]:
+    """Une session COURTE, pour UNE opération sur le WebSocket.
+
+    Une socket vit des heures ; une session SQLAlchemy qui la suivrait
+    garderait, dès la première requête, une connexion PostgreSQL « idle in
+    transaction » (la transaction ne se ferme qu'au commit/rollback). Avec
+    5+5 connexions par worker, une dizaine d'applications ouvertes suffisaient
+    à affamer toute l'API HTTP. Ici la session est ouverte pour l'opération,
+    puis ANNULÉE si elle a échoué, et TOUJOURS fermée : la connexion retourne
+    au pool avant que la socket ne reste des heures à attendre une trame.
+
+    Les tests posent un override de `get_db` (base SQLite jetable) ; un appel
+    direct à `SessionLocal()` l'ignorerait et irait taper la vraie base, donc
+    on le respecte quand il existe."""
+    override = websocket.app.dependency_overrides.get(get_db)
+    generator = None
+    if override is not None:
+        generator = override()
+        db = next(generator)
+    else:
+        db = SessionLocal()
+    try:
+        yield db
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        # close() annule toute transaction restée ouverte (lecture seule,
+        # rien à valider) et rend la connexion au pool.
+        db.close()
+        if generator is not None:
+            generator.close()
+
+
+def _touch_last_seen(websocket: WebSocket, user_id: int) -> None:
     """Une écriture aux seules transitions de connexion (ouverture,
     fermeture), jamais dans la boucle de réception : celle-ci est le chemin
     le plus chaud de l'API, et un UPDATE par trame reçue ferait payer à la
@@ -140,12 +176,12 @@ def _touch_last_seen(db: Session, user_id: int) -> None:
     Un « vu à » perdu ne doit jamais faire échouer la connexion elle-même :
     toute erreur est annulée et journalisée, pas propagée."""
     try:
-        db.query(User).filter(User.id == user_id).update(
-            {"last_seen_at": datetime.utcnow()}, synchronize_session=False
-        )
-        db.commit()
+        with _short_session(websocket) as db:
+            db.query(User).filter(User.id == user_id).update(
+                {"last_seen_at": datetime.utcnow()}, synchronize_session=False
+            )
+            db.commit()
     except Exception as exc:
-        db.rollback()
         logger.warning("[WS] « Vu à » non enregistré pour l'utilisateur %s: %s", user_id, exc)
 
 
@@ -193,7 +229,7 @@ def _authenticate(token: Optional[str], db: Session) -> int:
     return user_id
 
 
-async def _acknowledge_delivery(db: Session, user_id: int) -> None:
+async def _acknowledge_delivery(websocket: WebSocket, user_id: int) -> None:
     """Les messages envoyés à [user_id] pendant qu'il était hors ligne sont
     « remis » dès que son téléphone se reconnecte.
 
@@ -208,26 +244,32 @@ async def _acknowledge_delivery(db: Session, user_id: int) -> None:
     from app.models import DirectMessage, MessageStatus
     from app.services.messaging.sync_service import append_sync_event
 
-    pending = (
-        db.query(DirectMessage)
-        .filter(DirectMessage.recipient_id == user_id, DirectMessage.status == MessageStatus.SENT)
-        .order_by(DirectMessage.created_at.asc())
-        .limit(500)
-        .all()
-    )
-    if not pending:
-        return
-    now = datetime.utcnow()
     events = []
-    for message in pending:
-        message.status = MessageStatus.DELIVERED
-        message.delivered_at = now
-        event = {"type": "message:status", "message": _serialize(message, message.sender_id)}
-        events.append((message.sender_id, event, append_sync_event(db, message.sender_id, event)))
-    db.commit()
-    for sender_id, event, row in events:
-        if row is not None:
-            event["sync_event_id"] = str(row.id)
+    # La session ne vit que le temps de lire et valider : l'envoi sur les
+    # sockets (qui peut attendre) se fait APRÈS, connexion déjà rendue.
+    with _short_session(websocket) as db:
+        pending = (
+            db.query(DirectMessage)
+            .filter(DirectMessage.recipient_id == user_id, DirectMessage.status == MessageStatus.SENT)
+            .order_by(DirectMessage.created_at.asc())
+            .limit(500)
+            .all()
+        )
+        if not pending:
+            return
+        now = datetime.utcnow()
+        for message in pending:
+            message.status = MessageStatus.DELIVERED
+            message.delivered_at = now
+            event = {"type": "message:status", "message": _serialize(message, message.sender_id)}
+            events.append((message.sender_id, event, append_sync_event(db, message.sender_id, event)))
+        db.commit()
+        # Lus avant la fermeture : après close(), l'objet est détaché et un
+        # attribut expiré par le commit ne serait plus relisible.
+        ids = [(sender_id, event, row.id if row is not None else None) for sender_id, event, row in events]
+    for sender_id, event, row_id in ids:
+        if row_id is not None:
+            event["sync_event_id"] = str(row_id)
         await manager.send_to_user(sender_id, event)
 
 
@@ -236,7 +278,6 @@ async def websocket_endpoint(
     websocket: WebSocket,
     ticket: Optional[str] = Query(None),
     token: Optional[str] = Query(None),
-    db: Session = Depends(get_db),
 ):
     """Ouverture du canal temps réel.
 
@@ -245,12 +286,10 @@ async def websocket_endpoint(
     rien). `token` est l'ancien chemin, gardé le temps que le parc
     d'applications installées se renouvelle — voir _authenticate.
 
-    `db` passe par `Depends(get_db)` (et non `SessionLocal()` en direct)
-    pour respecter les overrides de session utilisés par les tests — un
-    appel direct à `SessionLocal()` ignorerait `app.dependency_overrides`
-    et irait taper la vraie base de données même en test."""
+    Aucune session ne dépasse une opération : voir _short_session."""
     if ticket:
-        user_id = ws_ticket_service.consume(db, ticket)
+        with _short_session(websocket) as db:
+            user_id = ws_ticket_service.consume(db, ticket)
         if user_id is None:
             # Expiré, déjà utilisé, inconnu, ou session révoquée : une seule
             # réponse pour tous les cas. Les distinguer dirait à un attaquant
@@ -259,19 +298,19 @@ async def websocket_endpoint(
             return
     else:
         try:
-            user_id = _authenticate(token, db)
+            with _short_session(websocket) as db:
+                user_id = _authenticate(token, db)
         except HTTPException:
             await websocket.close(code=4401)
             return
 
     await websocket.accept()
     await manager.connect(user_id, websocket)
-    _touch_last_seen(db, user_id)
+    _touch_last_seen(websocket, user_id)
     logger.info("[WS] Utilisateur %s connecté", user_id)
     try:
-        await _acknowledge_delivery(db, user_id)
+        await _acknowledge_delivery(websocket, user_id)
     except Exception:  # noqa: BLE001 — jamais au prix de la connexion
-        db.rollback()
         logger.warning("[WS] accusés de remise non envoyés pour %s", user_id, exc_info=True)
 
     try:
@@ -288,5 +327,5 @@ async def websocket_endpoint(
         # Après le retrait de la connexion : c'est cet instant que le « vu à »
         # doit désigner, et l'ordre garantit que plus personne ne verra
         # « en ligne » avec une date d'activité antérieure à la fermeture.
-        _touch_last_seen(db, user_id)
+        _touch_last_seen(websocket, user_id)
         logger.info("[WS] Utilisateur %s déconnecté", user_id)

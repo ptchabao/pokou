@@ -987,9 +987,22 @@ async def get_conversation(
     contact_user_id: int,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
+    before: Optional[datetime] = Query(None),
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """L'historique d'une conversation, du plus récent vers le passé.
+
+    Deux façons de paginer, la seconde étant celle qui passe à l'échelle :
+
+    - `skip` (décalage) : l'application actuelle. Le coût croît avec la
+      profondeur, et `total` oblige un `count()` à chaque page ;
+    - `before` (curseur) : les messages STRICTEMENT antérieurs à cet instant
+      (le `created_at` du plus ancien message déjà reçu). Coût constant grâce
+      à l'index (sender, recipient, created_at), et les messages qui arrivent
+      pendant qu'on remonte ne décalent pas les pages. Pas de `count()` :
+      `total` vaut alors `null` et `has_more` dit s'il reste une page.
+    """
     user_id = current_user["user_id"]
     query = db.query(DirectMessage).filter(
         _conversation_pair(user_id, contact_user_id),
@@ -997,28 +1010,35 @@ async def get_conversation(
         # Effacée pour moi : l'historique repart de là, chez moi seulement.
         _after_clear(db, user_id, contact_user_id),
     )
+    if before is not None:
+        query = query.filter(DirectMessage.created_at < before)
     # Le comptage garde la requête NUE : les chargements anticipés n'ont pas
     # de sens dans un count() et y ajouteraient des jointures pour rien.
-    total = query.count()
+    # Sauté en mode curseur : le client n'en a pas besoin pour continuer.
+    total = query.count() if before is None else None
     # Most-recent-first page, then re-ascend for display order — matches
     # the usual "load latest page, scroll up for older" chat UX.
+    # Un de plus que demandé : sa présence dit s'il reste une page.
     items = (
         query.options(*_load_options())
         .order_by(DirectMessage.created_at.desc())
         .offset(skip)
-        .limit(limit)
+        .limit(limit + 1)
         .all()
     )
+    has_more = len(items) > limit
+    items = items[:limit]
     items.reverse()
     return {
         "items": [_serialize(m, user_id) for m in items],
         "total": total,
+        "has_more": has_more,
         "skip": skip,
         "limit": limit,
         # Épingles en cours, avec la première page seulement : le bandeau
         # s'affiche à l'ouverture, les pages plus anciennes n'en ont pas
         # besoin.
-        "pins": _pins_payload(db, user_id, contact_user_id) if skip == 0 else None,
+        "pins": _pins_payload(db, user_id, contact_user_id) if skip == 0 and before is None else None,
         # Un certifié garde les éphémères échus (voir _not_expired) : l'appli
         # ne les efface alors pas de son cache.
         "keeps_expired": _reader_keeps_expired(db, user_id),

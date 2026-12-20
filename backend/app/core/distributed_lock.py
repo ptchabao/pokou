@@ -21,11 +21,19 @@ plantage.
 
 ── Le repli ──────────────────────────────────────────────────────────────
 
-Redis absent : le verrou est accordé. C'est le comportement d'aujourd'hui —
-une seule instance qui exécute tout — et il est correct tant qu'il n'y en a
-qu'une. Refuser la tâche serait pire : elle ne s'exécuterait plus du tout.
+Redis NON CONFIGURÉ (aucune `REDIS_URL` fournie : développement, tests) : le
+verrou est accordé. C'est le comportement historique — une seule instance
+qui exécute tout — et il est correct tant qu'il n'y en a qu'une.
+
+Redis CONFIGURÉ mais injoignable : le verrou est REFUSÉ. Le configurer, c'est
+déclarer qu'il y a (ou qu'il peut y avoir) plusieurs instances ; accorder le
+verrou à chacune pendant la panne les ferait toutes ordonnancer en même
+temps (webhooks et facturation en double). Mieux vaut un cycle manqué : les
+instances réessaient (voir `Scheduler._wait_for_lock_loop`) dès que Redis
+revient, et les tâches sont rattrapables.
 """
 import logging
+import time
 
 from app.core.config import get_settings
 
@@ -33,6 +41,19 @@ logger = logging.getLogger(__name__)
 
 _redis = None
 _unavailable = False
+_retry_at = 0.0
+
+#: Redis configuré mais en panne : on ne retente pas à chaque appel (un
+#: aller-retour par tentative), mais assez souvent pour reprendre vite.
+RETRY_SECONDS = 15
+
+
+def _configured() -> bool:
+    """Une `REDIS_URL` a-t-elle été fournie explicitement (environnement ou
+    .env) ? L'URL par défaut de `Settings` ne compte pas : elle ne sert qu'à
+    donner une valeur en développement."""
+    settings = get_settings()
+    return "redis_url" in settings.model_fields_set and bool(settings.redis_url)
 
 
 def _client():
@@ -41,8 +62,8 @@ def _client():
     Un échec est mémorisé : sans ça, chaque tentative de verrou paierait un
     aller-retour vers un Redis qu'on sait absent.
     """
-    global _redis, _unavailable
-    if _unavailable:
+    global _redis, _unavailable, _retry_at
+    if _unavailable and time.monotonic() < _retry_at:
         return None
     if _redis is not None:
         return _redis
@@ -52,22 +73,35 @@ def _client():
         client = redis.from_url(get_settings().redis_url, decode_responses=True)
         client.ping()
         _redis = client
+        _unavailable = False
         return _redis
     except Exception as exc:
         _unavailable = True
-        logger.warning(
-            "[Verrou] Redis indisponible (%s) — les tâches planifiées "
-            "s'exécutent sans coordination, ce qui reste correct à UNE instance",
-            exc.__class__.__name__,
-        )
+        if _configured():
+            _retry_at = time.monotonic() + RETRY_SECONDS
+            logger.error(
+                "[Verrou] Redis configuré mais injoignable (%s) — le verrou "
+                "n'est PAS pris, nouvel essai dans %ss",
+                exc.__class__.__name__,
+                RETRY_SECONDS,
+            )
+        else:
+            # Non configuré : définitif, inutile de réessayer.
+            _retry_at = float("inf")
+            logger.warning(
+                "[Verrou] Redis non configuré (%s) — les tâches planifiées "
+                "s'exécutent sans coordination, ce qui reste correct à UNE instance",
+                exc.__class__.__name__,
+            )
         return None
 
 
 def reset() -> None:
     """Oublie l'état du client — pour les tests."""
-    global _redis, _unavailable
+    global _redis, _unavailable, _retry_at
     _redis = None
     _unavailable = False
+    _retry_at = 0.0
 
 
 def acquire(name: str, ttl_seconds: int, owner: str) -> bool:
@@ -80,15 +114,18 @@ def acquire(name: str, ttl_seconds: int, owner: str) -> bool:
     """
     client = _client()
     if client is None:
+        if _configured():
+            logger.warning("[Verrou] %s refusé : Redis configuré mais injoignable", name)
+            return False
         return True
     try:
         return bool(client.set(f"pokou:lock:{name}", owner, nx=True, ex=ttl_seconds))
     except Exception as exc:
-        logger.warning("[Verrou] %s non vérifié : %s", name, exc)
-        # En cas de doute on EXÉCUTE : une tâche jouée deux fois est
-        # généralement moins grave qu'une tâche jamais jouée — et les nôtres
-        # sont idempotentes (voir notification_queue).
-        return True
+        logger.warning("[Verrou] %s refusé, Redis ne répond pas : %s", name, exc)
+        # Redis est configuré (on y était connecté) : en cas de doute on ne
+        # prend PAS le verrou, sans quoi chaque instance se croirait
+        # l'ordonnanceur pendant la panne.
+        return False
 
 
 def release(name: str, owner: str) -> None:

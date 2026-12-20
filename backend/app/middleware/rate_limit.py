@@ -190,18 +190,23 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self._redis = None
         self._redis_checked = False
 
-    def _client(self):
+    async def _client(self):
         """Le client Redis, ouvert au premier besoin et jamais réessayé s'il
         échoue : payer un aller-retour par requête vers un Redis qu'on sait
-        absent coûterait plus cher que le plafond ne rapporte."""
+        absent coûterait plus cher que le plafond ne rapporte.
+
+        Client ASYNCHRONE (`redis.asyncio`) : un client synchrone appelé dans
+        ce middleware bloquait la boucle d'évènements — donc TOUTES les
+        requêtes et sockets du worker — le temps de chaque aller-retour
+        réseau."""
         if self._redis_checked:
             return self._redis
         self._redis_checked = True
         try:
-            import redis
+            import redis.asyncio as aioredis
 
-            client = redis.from_url(get_settings().redis_url, decode_responses=True)
-            client.ping()
+            client = aioredis.from_url(get_settings().redis_url, decode_responses=True)
+            await client.ping()
             self._redis = client
             logger.info("[Débit] Plafond distribué actif")
         except Exception as exc:
@@ -213,7 +218,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             self._redis = None
         return self._redis
 
-    def _over_limit_redis(self, key: tuple[str, str], limit: int) -> bool | None:
+    async def _over_limit_redis(self, key: tuple[str, str], limit: int) -> bool | None:
         """Compte dans Redis. Renvoie `None` si Redis n'a pas répondu.
 
         Fenêtre par intervalle plutôt que glissante : `INCR` sur une clé
@@ -223,17 +228,17 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         coûterait trois et un tri. Pour un garde-fou contre l'emballement,
         l'approximation suffit largement.
         """
-        client = self._client()
+        client = await self._client()
         if client is None:
             return None
         bucket = int(time.time()) // WINDOW_SECONDS
         redis_key = f"pokou:rate:{key[0]}:{key[1]}:{bucket}"
         try:
-            count = client.incr(redis_key)
+            count = await client.incr(redis_key)
             if count == 1:
                 # Expire un peu après la fenêtre : la clé disparaît d'elle-
                 # même, il n'y a aucun ménage à faire.
-                client.expire(redis_key, WINDOW_SECONDS * 2)
+                await client.expire(redis_key, WINDOW_SECONDS * 2)
             return count > limit
         except Exception:
             # Redis est tombé en cours de route : on retombe sur le compteur
@@ -249,7 +254,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         categorie, limit = category_for(path)
         key = (client_key(request), categorie)
 
-        depasse = self._over_limit_redis(key, limit)
+        depasse = await self._over_limit_redis(key, limit)
         if depasse is not None:
             if depasse:
                 return self._refus(key[0], limit, path)

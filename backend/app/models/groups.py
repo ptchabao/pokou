@@ -342,6 +342,11 @@ class GroupMessage(Base):
     # serveur d'imposer la règle sans rien lire. Nul hors sondage.
     poll_allows_multiple = Column(Boolean, nullable=True)
 
+    # L'historique d'un groupe se lit par (groupe, date décroissante) : sans
+    # cet index composite, PostgreSQL filtre sur `group_id` puis trie tout le
+    # groupe en mémoire à chaque page.
+    __table_args__ = (Index("ix_group_messages_group_created", "group_id", "created_at"),)
+
     group = relationship("Group")
     sender = relationship("User", foreign_keys=[sender_id])
     media_asset = relationship("MediaAsset")
