@@ -3,7 +3,7 @@ from datetime import datetime
 import enum
 import uuid
 
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, JSON, ForeignKey, Text, Enum as SQLEnum, UniqueConstraint
+from sqlalchemy import Column, Index, Integer, String, DateTime, Boolean, JSON, ForeignKey, Text, Enum as SQLEnum, UniqueConstraint
 from sqlalchemy.orm import relationship
 
 from app.core.database import Base
@@ -132,6 +132,15 @@ class DirectMessage(Base):
     #: de 5, la bulle dit « Transféré plusieurs fois ». Le message chiffré se
     #: transfère depuis l'appareil, qui annonce lui-même ce compte.
     forward_score = Column(Integer, default=0, nullable=False)
+
+    # Deux index composites, un par sens : la conversation se lit avec
+    # (sender = moi ET recipient = lui) OU (sender = lui ET recipient = moi),
+    # triée par date. Chaque branche du OU trouve ainsi son index (parcours
+    # ordonné par created_at, sans tri) et PostgreSQL fusionne les deux.
+    __table_args__ = (
+        Index("ix_direct_messages_pair_created", "sender_id", "recipient_id", "created_at"),
+        Index("ix_direct_messages_pair_rev_created", "recipient_id", "sender_id", "created_at"),
+    )
 
     sender = relationship("User", foreign_keys=[sender_id])
     recipient = relationship("User", foreign_keys=[recipient_id])

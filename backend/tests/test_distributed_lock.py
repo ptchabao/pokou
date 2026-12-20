@@ -80,24 +80,57 @@ def test_sans_redis_le_verrou_est_ACCORDE(monkeypatch):
     """
     distributed_lock.reset()
     monkeypatch.setattr(distributed_lock, "_client", lambda: None)
+    monkeypatch.setattr(distributed_lock, "_configured", lambda: False)
 
     assert distributed_lock.acquire("scheduler", 60, "inst-1") is True
     # Et rendre un verrou qui n'existe pas ne lève pas.
     distributed_lock.release("scheduler", "inst-1")
 
 
-def test_un_redis_qui_tombe_en_route_laisse_EXECUTER(monkeypatch):
-    """En cas de doute on exécute : une tâche jouée deux fois est moins
-    grave qu'une tâche jamais jouée — et les nôtres sont idempotentes."""
+def test_un_redis_configure_qui_tombe_en_route_REFUSE_le_verrou(monkeypatch):
+    """Redis est configuré : plusieurs instances existent. Les laisser toutes
+    prendre le verrou pendant la panne les ferait ordonnancer ensemble."""
 
-    class Cassé:
+    class Casse:
         def set(self, *a, **k):
             raise RuntimeError("Redis coupé")
 
     distributed_lock.reset()
-    monkeypatch.setattr(distributed_lock, "_client", lambda: Cassé())
+    monkeypatch.setattr(distributed_lock, "_client", lambda: Casse())
 
-    assert distributed_lock.acquire("scheduler", 60, "inst-1") is True
+    assert distributed_lock.acquire("scheduler", 60, "inst-1") is False
+
+
+def test_redis_configure_mais_injoignable_ne_prend_pas_le_verrou(monkeypatch):
+    distributed_lock.reset()
+    monkeypatch.setattr(distributed_lock, "_client", lambda: None)
+    monkeypatch.setattr(distributed_lock, "_configured", lambda: True)
+
+    assert distributed_lock.acquire("scheduler", 60, "inst-1") is False
+
+
+def test_configured_suit_la_presence_explicite_de_redis_url(monkeypatch):
+    from app.core.config import Settings
+
+    monkeypatch.setattr(distributed_lock, "get_settings", lambda: Settings(redis_url="redis://x:6379/0"))
+    assert distributed_lock._configured() is True
+    monkeypatch.setattr(distributed_lock, "get_settings", lambda: Settings(redis_url=""))
+    assert distributed_lock._configured() is False
+
+
+def test_chaque_worker_du_meme_pod_a_son_propre_proprietaire(monkeypatch):
+    """Même POKOU_INSTANCE_ID (nom du pod) : deux processus doivent rester
+    distincts, sinon le second renouvellerait le verrou du premier."""
+    from app.core import instance
+
+    monkeypatch.setenv("POKOU_INSTANCE_ID", "pod-1")
+    monkeypatch.setattr(instance, "_cached", None)
+    premier = instance.process_instance_id()
+    assert premier == instance.process_instance_id()  # stable dans le processus
+    assert premier.startswith("pod-1-")
+
+    monkeypatch.setattr(instance, "_cached", None)  # « un autre processus »
+    assert instance.process_instance_id() != premier
 
 
 def test_le_scheduler_declare_une_duree_de_verrou_plus_longue_que_son_renouvellement():

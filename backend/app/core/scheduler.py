@@ -5,16 +5,16 @@ core/distributed_lock.py) :
 
 - ménage des appels : clôt les appels abandonnés, purge les jetons d'action ;
 - Pokou Business : remise des webhooks des bots, facturation mensuelle ;
-- purge des statuts expirés (24 h) et de leurs médias orphelins.
+- purge des statuts expirés (24 h) et de leurs médias orphelins ;
+- purge des évènements de synchronisation de plus de 30 jours.
 """
 import asyncio
 import logging
-import os
-import uuid
 from datetime import datetime
 
 from app.core import distributed_lock
 from app.core.database import SessionLocal
+from app.core.instance import process_instance_id
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +23,7 @@ class Scheduler:
     def __init__(self):
         # Qui tient le verrou : un identifiant par PROCESSUS. Deux workers
         # uvicorn sur la même machine sont deux candidats distincts.
-        self._owner = os.environ.get("POKOU_INSTANCE_ID", f"{os.getpid()}-{uuid.uuid4().hex[:8]}")
+        self._owner = process_instance_id()
         self.stop_event = asyncio.Event()
         self.tasks: list[asyncio.Task] = []
 
@@ -61,6 +61,7 @@ class Scheduler:
             asyncio.create_task(self._pharmacy_subscription_reminders_loop()),
             asyncio.create_task(self._status_purge_loop()),
             asyncio.create_task(self._kory_reminders_loop()),
+            asyncio.create_task(self._sync_events_purge_loop()),
         ]
 
     async def stop(self):
@@ -260,6 +261,31 @@ class Scheduler:
                 logger.error("Status purge error: %s", str(exc), exc_info=True)
 
             await self._sleep_interval(3600)
+
+    #: Intervalle entre deux purges des évènements de synchronisation.
+    SYNC_PURGE_INTERVAL_SECONDS = 6 * 3600
+
+    async def _sync_events_purge_loop(self):
+        """Supprime les évènements de synchronisation de plus de
+        SYNC_EVENT_RETENTION_DAYS jours, par lots (voir sync_purge)."""
+        await self._sleep_interval(3600)
+        while not self.stop_event.is_set():
+            try:
+                purged = await asyncio.to_thread(self._purge_sync_events)
+                if purged:
+                    logger.info("[SYNC_PURGE] %d évènement(s) purgé(s)", purged)
+            except Exception as exc:
+                logger.error("Sync events purge error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(self.SYNC_PURGE_INTERVAL_SECONDS)
+
+    def _purge_sync_events(self) -> int:
+        from app.services.messaging.sync_purge import purge_old_sync_events
+
+        db = SessionLocal()
+        try:
+            return purge_old_sync_events(db)
+        finally:
+            db.close()
 
     # ── Helpers ───────────────────────────────────────────────────────────────
 

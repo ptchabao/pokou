@@ -45,12 +45,11 @@ panne pour ceux qui n'en ont pas besoin.
 import asyncio
 import json
 import logging
-import os
 import time
-import uuid
 from typing import Any, Callable, Dict, Optional
 
 from app.core.config import get_settings
+from app.core.instance import process_instance_id
 
 logger = logging.getLogger(__name__)
 
@@ -88,9 +87,9 @@ class WsRegistry:
         # Un identifiant par PROCESSUS, pas par machine : deux workers
         # uvicorn sur le même hôte sont deux instances du point de vue des
         # sockets qu'ils détiennent.
-        self.instance_id = instance_id or os.environ.get(
-            "POKOU_INSTANCE_ID", f"{os.getpid()}-{uuid.uuid4().hex[:8]}"
-        )
+        # `POKOU_INSTANCE_ID` (nom du pod) n'est que le PRÉFIXE : il est
+        # partagé par tous les workers du pod (voir core/instance.py).
+        self.instance_id = instance_id or process_instance_id()
         self._redis = None
         self._pubsub = None
         self._listener: Optional[asyncio.Task] = None
