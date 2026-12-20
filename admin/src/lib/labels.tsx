@@ -11,6 +11,9 @@ export const ROLE_OPTIONS = [
 
 export const PERMISSION_LABELS: Record<string, string> = {
   "roles.manage": "Créer et modifier les rôles",
+  "projects.view": "Voir les projets",
+  "projects.manage": "Créer et modifier les projets",
+  "projects.finance": "Voir et gérer le budget des projets",
   "dashboard.view": "Voir le tableau de bord",
   "users.view": "Voir les utilisateurs",
   "users.manage": "Gérer les comptes (suspendre, déconnecter, supprimer…)",
