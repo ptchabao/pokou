@@ -4,7 +4,15 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  IconBuildingBank,
   IconBuildingStore,
+  IconBuildingWarehouse,
+  IconBook2,
+  IconReceipt2,
+  IconReceiptTax,
+  IconScale,
+  IconCalculator,
+  IconGavel,
   IconCertificate,
   IconChevronRight,
   IconDashboard,
@@ -85,6 +93,48 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     { title: "Modules", url: "/modules/", icon: IconPuzzle, perm: "modules.manage" },
     { title: "Bannières", url: "/banners/", icon: IconSpeakerphone, perm: "banners.view" },
   ] },
+  { group: "Comptabilité", items: [
+    { title: "Paramétrage et référentiels", url: "/accounting/plan-comptable/", icon: IconBook2, perm: "accounting.view", items: [
+      { title: "Plan comptable", url: "/accounting/plan-comptable/" },
+      { title: "Paramétrage comptable", url: "/accounting/parametrage/" },
+      { title: "Tiers", url: "/accounting/tiers/" },
+    ] },
+    { title: "Opérations commerciales", url: "/accounting/ventes/", icon: IconReceipt2, perm: "accounting.view", items: [
+      { title: "Ventes et facturation", url: "/accounting/ventes/" },
+      { title: "Achats et fournisseurs", url: "/accounting/achats/" },
+      { title: "Créances et dettes", url: "/accounting/creances-dettes/" },
+    ] },
+    { title: "Comptabilité générale", url: "/accounting/ecritures/", icon: IconScale, perm: "accounting.view", items: [
+      { title: "Écritures", url: "/accounting/ecritures/" },
+      { title: "Journaux et grand livre", url: "/accounting/journaux/" },
+      { title: "Balance et lettrage", url: "/accounting/balance/" },
+      { title: "Rapprochement bancaire", url: "/accounting/rapprochement/" },
+    ] },
+    { title: "Trésorerie et financements", url: "/accounting/tresorerie/", icon: IconBuildingBank, perm: "accounting.view", items: [
+      { title: "Trésorerie et caisses", url: "/accounting/tresorerie/" },
+      { title: "Emprunts et financements", url: "/accounting/emprunts/" },
+      { title: "Multidevise", url: "/accounting/multidevise/" },
+    ] },
+    { title: "Actifs et stocks", url: "/accounting/immobilisations/", icon: IconBuildingWarehouse, perm: "accounting.view", items: [
+      { title: "Immobilisations", url: "/accounting/immobilisations/" },
+      { title: "Stocks", url: "/accounting/stocks/" },
+    ] },
+    { title: "Fiscalité et conformité", url: "/accounting/fiscalite/", icon: IconReceiptTax, perm: "accounting.view", items: [
+      { title: "Fiscalité", url: "/accounting/fiscalite/" },
+      { title: "Conformité", url: "/accounting/conformite/" },
+    ] },
+    { title: "Clôture et états financiers", url: "/accounting/clotures/", icon: IconCalculator, perm: "accounting.view", items: [
+      { title: "Clôtures", url: "/accounting/clotures/" },
+      { title: "États financiers", url: "/accounting/etats-financiers/" },
+      { title: "Analytique et contrôle de gestion", url: "/accounting/analytique/" },
+    ] },
+    { title: "Gouvernance et pilotage", url: "/accounting/pieces/", icon: IconGavel, perm: "accounting.view", items: [
+      { title: "Pièces justificatives", url: "/accounting/pieces/" },
+      { title: "Audit et contrôle interne", url: "/accounting/audit/" },
+      { title: "Reporting et analyse", url: "/accounting/reporting/" },
+      { title: "Assistant comptable", url: "/accounting/assistant/" },
+    ] },
+  ] },
   { group: "Administration", items: [
     { title: "Équipe", url: "/team/", icon: IconShieldLock, perm: "team.view", items: [
       { title: "Membres", url: "/team/" },
@@ -130,7 +180,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               <SidebarGroupContent>
                 <SidebarMenu>
                   {items.map((item) => {
-                    const inModule = pathname.startsWith(item.url)
+                    const inModule = pathname.startsWith(item.url) || !!item.items?.some((s) => pathname.startsWith(norm(s.url)))
                     const subs = item.items?.filter((s) => !s.perm || can(s.perm))
                     if (!subs || subs.length === 0) {
                       return (

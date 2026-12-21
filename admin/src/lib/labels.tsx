@@ -33,6 +33,11 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "countries.view": "Voir la configuration des pays",
   "countries.manage": "Modifier la configuration des pays",
   "settings.manage": "Gérer les réglages système",
+  "accounting.view": "Voir la comptabilité",
+  "accounting.entry": "Saisir écritures, factures et règlements",
+  "accounting.validate": "Valider les écritures (pas les siennes)",
+  "accounting.close": "Verrouiller les périodes, clôturer",
+  "accounting.settings": "Plan comptable, journaux, exercices, TVA",
 }
 
 const TONES: Record<string, "default" | "secondary" | "destructive" | "outline"> = {

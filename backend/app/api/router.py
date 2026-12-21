@@ -15,6 +15,7 @@ from app.api.v1.notifications import notifications as service_notifications
 from app.api.v1.backup import backup as user_backup
 from app.api.v1.admin import admin as admin_space
 from app.api.v1.admin import admin_config
+from app.api.v1.admin import accounting as accounting_admin, accounting_ops as accounting_ops_admin
 from app.api.v1.admin import admin_services
 from app.api.v1.auth import auth, devices, e2ee
 from app.api.v1.business import bot_api, business
@@ -70,6 +71,8 @@ for router in (
     user_backup.router,
     admin_space.router,
     admin_config.router,
+    accounting_admin.router,
+    accounting_ops_admin.router,
     media.router,
     link_preview.router,
     status.router,

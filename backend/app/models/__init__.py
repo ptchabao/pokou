@@ -218,3 +218,9 @@ from app.models.payments import (  # noqa: F401,E402
     PaymentWebhookEvent,
     StripeConnectAccount,
 )
+from app.models.accounting import (  # noqa: F401
+    AccAccount, AccFiscalYear, AccPeriod, AccJournal, AccSequence, AccCurrency, AccRate,
+    AccSetting, AccVatRate, AccTier, AccCostCenter, AccEntry, AccEntryLine, AccRecurring,
+    AccInvoice, AccInvoiceLine, AccTreasuryAccount, AccPayment, AccAsset, AccDepreciation,
+    AccBankStatement, AccBankLine, AccAttachment,
+)
