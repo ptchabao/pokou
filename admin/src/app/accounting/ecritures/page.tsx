@@ -45,11 +45,14 @@ export default function EntriesPage() {
   const [form, setForm] = React.useState<{ id?: number; recurring?: boolean } | null>(null)
   const [reverse, setReverse] = React.useState(false)
 
-  // Liens directs : ?nouvelle=1 ouvre la saisie, ?brouillon=ID rouvre ce brouillon.
+  // Liens directs : ?nouvelle=1 ouvre la saisie, ?brouillon=ID ouvre la
+  // fiche de l'écriture. La fiche, et non le formulaire : elle ne propose
+  // « Modifier » que pour un brouillon, alors qu'un lien vers une écriture
+  // déjà validée rouvrait la saisie (l'API aurait refusé l'enregistrement).
   React.useEffect(() => {
     const sp = new URLSearchParams(window.location.search)
     if (sp.get("nouvelle")) setForm({})
-    else if (sp.get("brouillon")) setForm({ id: Number(sp.get("brouillon")) })
+    else if (sp.get("brouillon")) setOpen(Number(sp.get("brouillon")))
   }, [])
   const refresh = () => { list.reload(); rec.reload(); detail.reload() }
   async function act(path: string, method: string, ok: string, body?: unknown) {
