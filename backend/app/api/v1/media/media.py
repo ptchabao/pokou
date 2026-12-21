@@ -134,6 +134,16 @@ def _can_access(db: Session, asset: MediaAsset, user_id: int) -> bool:
         deputy = pot.deputy_id if pot is not None and pot.kind == "COTISATION" else None
         return user_id == reviewer or (deputy is not None and user_id == deputy)
 
+    # Pièce justificative de la comptabilité : toute l'équipe qui voit la
+    # comptabilité (accounting.view), et personne d'autre.
+    from app.models.accounting import AccAttachment
+
+    if db.query(AccAttachment.id).filter(AccAttachment.media_id == asset.id).first():
+        from app.core.permissions import permissions_of
+
+        viewer = db.query(User).filter(User.id == user_id).first()
+        return viewer is not None and "accounting.view" in permissions_of(viewer)
+
     # Justificatif Pokou certifié Pro : le support qui le vérifie, et lui
     # seul. Jamais affiché sur le profil Pro.
     from app.models.certified import CertifiedProApplication

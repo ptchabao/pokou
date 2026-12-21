@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import {
   IconBriefcase,
   IconBuildingStore,
+  IconScale,
   IconCertificate,
   IconChevronRight,
   IconDashboard,
@@ -90,6 +91,32 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   { group: "Gestion", items: [
     { title: "Projets", url: "/projets/", icon: IconBriefcase, perm: "projects.view",
       items: PROJECT_MENU.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group }))) },
+    { title: "Comptabilité", url: "/accounting/plan-comptable/", icon: IconScale, perm: "accounting.view", items: [
+      { title: "Plan comptable", url: "/accounting/plan-comptable/", group: "Paramétrage et référentiels" },
+      { title: "Paramétrage comptable", url: "/accounting/parametrage/", group: "Paramétrage et référentiels" },
+      { title: "Tiers", url: "/accounting/tiers/", group: "Paramétrage et référentiels" },
+      { title: "Ventes et facturation", url: "/accounting/ventes/", group: "Opérations commerciales" },
+      { title: "Achats et fournisseurs", url: "/accounting/achats/", group: "Opérations commerciales" },
+      { title: "Créances et dettes", url: "/accounting/creances-dettes/", group: "Opérations commerciales" },
+      { title: "Écritures", url: "/accounting/ecritures/", group: "Comptabilité générale" },
+      { title: "Journaux et grand livre", url: "/accounting/journaux/", group: "Comptabilité générale" },
+      { title: "Balance et lettrage", url: "/accounting/balance/", group: "Comptabilité générale" },
+      { title: "Rapprochement bancaire", url: "/accounting/rapprochement/", group: "Comptabilité générale" },
+      { title: "Trésorerie et caisses", url: "/accounting/tresorerie/", group: "Trésorerie et financements" },
+      { title: "Emprunts et financements", url: "/accounting/emprunts/", group: "Trésorerie et financements" },
+      { title: "Multidevise", url: "/accounting/multidevise/", group: "Trésorerie et financements" },
+      { title: "Immobilisations", url: "/accounting/immobilisations/", group: "Actifs et stocks" },
+      { title: "Stocks", url: "/accounting/stocks/", group: "Actifs et stocks" },
+      { title: "Fiscalité", url: "/accounting/fiscalite/", group: "Fiscalité et conformité" },
+      { title: "Conformité", url: "/accounting/conformite/", group: "Fiscalité et conformité" },
+      { title: "Clôtures", url: "/accounting/clotures/", group: "Clôture et états financiers" },
+      { title: "États financiers", url: "/accounting/etats-financiers/", group: "Clôture et états financiers" },
+      { title: "Analytique et contrôle de gestion", url: "/accounting/analytique/", group: "Clôture et états financiers" },
+      { title: "Pièces justificatives", url: "/accounting/pieces/", group: "Gouvernance et pilotage" },
+      { title: "Audit et contrôle interne", url: "/accounting/audit/", group: "Gouvernance et pilotage" },
+      { title: "Reporting et analyse", url: "/accounting/reporting/", group: "Gouvernance et pilotage" },
+      { title: "Assistant comptable", url: "/accounting/assistant/", group: "Gouvernance et pilotage" },
+    ] },
   ] },
   { group: "Administration", items: [
     { title: "Équipe", url: "/team/", icon: IconShieldLock, perm: "team.view", items: [
@@ -136,7 +163,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               <SidebarGroupContent>
                 <SidebarMenu>
                   {items.map((item) => {
-                    const inModule = pathname.startsWith(item.url)
+                    const inModule = pathname.startsWith(item.url) || !!item.items?.some((s) => pathname.startsWith(norm(s.url)))
                     const subs = item.items?.filter((s) => !s.perm || can(s.perm))
                     if (!subs || subs.length === 0) {
                       return (

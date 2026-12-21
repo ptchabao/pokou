@@ -27,6 +27,7 @@ ALL = {
     "countries.view", "countries.manage",
     "settings.manage",
     "roles.manage",
+    "accounting.view", "accounting.entry", "accounting.validate", "accounting.close", "accounting.settings",
     "projects.view", "projects.manage", "projects.finance",
 }
 
@@ -43,6 +44,11 @@ PERMISSION_CATALOG = [
     ("Pokou certifié", [("certified.view", "Voir les dossiers"), ("certified.manage", "Valider ou refuser les dossiers")]),
     ("Contenus", [("banners.view", "Voir les bannières"), ("banners.manage", "Gérer les bannières"),
                   ("modules.manage", "Ouvrir ou fermer les modules")]),
+    ("Comptabilité", [("accounting.view", "Voir la comptabilité"),
+                      ("accounting.entry", "Saisir écritures, factures et règlements (brouillons)"),
+                      ("accounting.validate", "Valider (jamais ses propres saisies, sauf super-administrateur)"),
+                      ("accounting.close", "Verrouiller les périodes, clôturer les exercices"),
+                      ("accounting.settings", "Plan comptable, journaux, exercices, devises, TVA")]),
     ("Configuration", [("countries.view", "Voir les réglages par pays"), ("countries.manage", "Modifier les réglages par pays"),
                        ("settings.manage", "Modifier les réglages système")]),
     ("Projets", [("projects.view", "Voir les projets"), ("projects.manage", "Créer et modifier les projets et leurs objets"),
