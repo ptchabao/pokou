@@ -137,3 +137,87 @@
     @apply bg-background text-foreground text-[14px] leading-relaxed;
   }
 }
+/* Hauteur de l'en-tête fixe (82 px comme Viho sur grand écran). */
+:root {
+  --header-h: 64px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 82px;
+  }
+}
+
+/* Carte d'accueil de Viho (« profile-greeting ») : dégradé terre cuite et
+   confettis qui montent. */
+.profile-greeting {
+  background: linear-gradient(135deg, #b9633a 0%, var(--primary) 45%, #7f3d1e 100%);
+}
+.profile-greeting .confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+.profile-greeting .confetti-piece {
+  position: absolute;
+  top: 100%;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  border-radius: 10px 50px 35px 20px;
+  background: rgb(255 255 255 / 40%);
+  animation: make-it-rain 5s infinite ease-out;
+}
+.profile-greeting .confetti-piece:nth-child(odd) {
+  background: #d4af37;
+}
+.profile-greeting .confetti-piece:nth-child(4n) {
+  width: 5px;
+  height: 12px;
+}
+.profile-greeting .confetti-piece:nth-child(3n) {
+  width: 3px;
+  height: 10px;
+}
+@keyframes make-it-rain {
+  from {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-350px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-greeting .confetti-piece {
+    animation: none;
+  }
+}
+
+/* Tableaux « table-bordernone » de Viho : sans filets, titres gras, ligne
+   teintée au survol. */
+.table-bordernone th {
+  height: 36px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground);
+  background: transparent;
+}
+.table-bordernone td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  font-size: 13px;
+  color: #717171;
+}
+.table-bordernone tr {
+  border: 0;
+}
+.table-bordernone tbody tr:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.table-bordernone tbody tr:hover td {
+  color: var(--primary);
+}

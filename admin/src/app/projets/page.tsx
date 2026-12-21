@@ -11,7 +11,7 @@ import { SimpleTable } from "@/components/simple-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { ActivityList, ChartCard, ProgressRow, StatWidget } from "@/components/widgets"
+import { ActivityList, ChartCard, ProgressRow, SolidWidget } from "@/components/widgets"
 import { fcfa } from "@/lib/api"
 import { useApi, useAuth } from "@/lib/auth"
 import { AUDIT_ACTIONS } from "@/lib/audit-labels"
@@ -52,17 +52,17 @@ export default function PortfolioPage() {
       </p>
       {dash.error && <p className="text-sm text-destructive">{dash.error}</p>}
       <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
-        <StatWidget label="Projets" icon={IconBriefcase} tone="primary" value={d ? String(d.total) : "…"}
+        <SolidWidget label="Projets" icon={IconBriefcase} tone="primary" value={d ? String(d.total) : "…"}
           hint={d ? `${d.by_status.idea + d.by_status.study + d.by_status.framing} en amont, ${d.by_status.closed} clôturés` : undefined} />
-        <StatWidget label="En cours" icon={IconPlayerPlay} tone="success" value={d ? String(d.running) : "…"}
+        <SolidWidget label="En cours" icon={IconPlayerPlay} tone="success" value={d ? String(d.running) : "…"}
           hint={d?.avg_progress != null ? `Avancement moyen ${d.avg_progress} %` : "Aucun projet en cours"} />
-        <StatWidget label="Risques critiques ouverts" icon={IconAlertTriangle} tone={d && d.critical_risks > 0 ? "danger" : "muted"}
+        <SolidWidget label="Risques critiques ouverts" icon={IconAlertTriangle} tone={d && d.critical_risks > 0 ? "danger" : "muted"}
           value={d ? String(d.critical_risks) : "…"} hint="Criticité de 15 à 25 sur 25" />
         {d?.can_see_finance ? (
-          <StatWidget label="Budget cumulé" icon={IconCash} tone="gold" value={d.budget_total != null ? fcfa(d.budget_total) : "…"}
+          <SolidWidget label="Budget cumulé" icon={IconCash} tone="gold" value={d.budget_total != null ? fcfa(d.budget_total) : "…"}
             hint="Projets non abandonnés" />
         ) : (
-          <StatWidget label="Échéances dépassées" icon={IconFlag} tone={d && d.late.length > 0 ? "danger" : "muted"}
+          <SolidWidget label="Échéances dépassées" icon={IconFlag} tone={d && d.late.length > 0 ? "danger" : "muted"}
             value={d ? String(d.late.length) : "…"} hint="Projets au-delà de leur date de fin" />
         )}
       </div>
