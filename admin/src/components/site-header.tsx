@@ -3,14 +3,13 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { IconBell, IconSearch } from "@tabler/icons-react"
+import { IconAlignCenter, IconBell, IconMaximize, IconSearch } from "@tabler/icons-react"
 
 import { NAV } from "@/components/app-sidebar"
 import { UserMenu } from "@/components/user-menu"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import { SidebarTrigger } from "@/components/ui/sidebar"
+import { useSidebar } from "@/components/ui/sidebar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -49,17 +48,17 @@ function PageSearch() {
     router.push(url)
   }
   return (
-    <div className="relative hidden w-full max-w-sm md:block">
-      <IconSearch className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+    <div className="relative hidden w-full max-w-md md:block">
+      <IconSearch className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-primary" />
       <input
         value={q}
         onChange={(e) => { setQ(e.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 120)}
         onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) go(hits[0].url) }}
-        placeholder="Aller à une page…"
+        placeholder="Aller à une page....."
         aria-label="Rechercher une page"
-        className="h-10 w-full rounded-full border border-transparent bg-muted pr-4 pl-9 text-sm outline-none placeholder:text-muted-foreground focus:border-ring focus:bg-card"
+        className="h-10 w-full border-0 bg-transparent pr-4 pl-8 text-[14px] font-medium text-foreground/70 outline-none placeholder:font-medium placeholder:text-foreground/70"
       />
       {open && hits.length > 0 && (
         <ul className="absolute top-12 z-30 w-full overflow-hidden rounded-lg border bg-popover py-1 shadow-card">
@@ -89,7 +88,7 @@ function Notifications() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="relative rounded-full" aria-label="Notifications">
-          <IconBell className="size-5" />
+          <IconBell className="size-[18px]" />
           {total > 0 && <span className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-destructive ring-2 ring-card" />}
         </Button>
       </DropdownMenuTrigger>
@@ -116,16 +115,38 @@ function Notifications() {
   )
 }
 
-/** Barre supérieure à la Viho : menu, recherche, notifications, profil. */
-export function SiteHeader() {
+function Fullscreen() {
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 bg-card px-4 shadow-header lg:px-6">
-      <SidebarTrigger className="-ml-1" />
-      <Separator orientation="vertical" className="mx-1 data-[orientation=vertical]:h-5" />
-      <PageSearch />
-      <div className="ml-auto flex items-center gap-1 sm:gap-2">
-        <Notifications />
-        <UserMenu />
+    <Button variant="ghost" size="icon" className="hidden rounded-full sm:inline-flex" aria-label="Plein écran"
+      onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen() }}>
+      <IconMaximize className="size-[18px]" />
+    </Button>
+  )
+}
+
+/** Barre supérieure à la Viho : bloc logo + bouton de barre latérale (290 px,
+ *  filet à droite), recherche, plein écran, notifications, profil. */
+export function SiteHeader() {
+  const { toggleSidebar } = useSidebar()
+  return (
+    <header className="fixed inset-x-0 top-0 z-30 flex h-(--header-h) items-center bg-card shadow-header">
+      <div className="flex h-full items-center justify-between gap-3 px-4 lg:w-[290px] lg:shrink-0 lg:border-r lg:px-10">
+        <Link href="/dashboard/" className="flex items-center gap-2.5">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-[0_6px_14px_-6px_var(--primary)]">P</span>
+          <span className="text-xl font-bold tracking-tight">Pokou</span>
+        </Link>
+        <button type="button" onClick={toggleSidebar} aria-label="Afficher ou masquer le menu"
+          className="cursor-pointer rounded-[5px] px-2 py-[5px] text-primary transition-colors hover:bg-primary/10">
+          <IconAlignCenter className="size-5" />
+        </button>
+      </div>
+      <div className="flex min-w-0 flex-1 items-center px-4 lg:px-10">
+        <PageSearch />
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Fullscreen />
+          <Notifications />
+          <UserMenu />
+        </div>
       </div>
     </header>
   )

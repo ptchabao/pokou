@@ -7,6 +7,7 @@ import {
   IconBriefcase,
   IconBuildingStore,
   IconCertificate,
+  IconChevronDown,
   IconChevronRight,
   IconDashboard,
   IconFirstAidKit,
@@ -16,6 +17,7 @@ import {
   IconPigMoney,
   IconPuzzle,
   IconSettings,
+  IconSettings2,
   IconShieldLock,
   IconSpeakerphone,
   IconUsers,
@@ -24,22 +26,9 @@ import {
 
 import { useAuth } from "@/lib/auth"
 import { PROJECT_MENU } from "@/lib/projects"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarRail,
-} from "@/components/ui/sidebar"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Sidebar, useSidebar } from "@/components/ui/sidebar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 type SubItem = { title: string; url: string; perm?: string; group?: string }
 type NavItem = { title: string; url: string; icon: React.ComponentType<{ className?: string }>; perm: string; items?: SubItem[] }
 
@@ -104,92 +93,118 @@ export const NAV: { group: string; items: NavItem[] }[] = [
 
 const norm = (p?: string | null) => (p ?? "/").replace(/\/?$/, "/")
 
+/** Bloc profil en tête de barre (« sidebar-user » de Viho) : avatar rond à
+ *  bordure teintée, pastille, nom, rôle et deux compteurs tirés du compte. */
+function SidebarUser({ pages }: { pages: number }) {
+  const { me } = useAuth()
+  const initials = (me?.full_name ?? "P")
+    .split(" ")
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("")
+  const name = me?.full_name ?? me?.email ?? me?.phone ?? "Pokou"
+  return (
+    <div className="relative shrink-0 border-b px-[30px] pt-[30px] pb-[26px] text-center">
+      <Link href="/account/" aria-label="Mon profil" className="absolute top-[30px] right-[35px] text-primary hover:opacity-70">
+        <IconSettings2 className="size-[18px]" />
+      </Link>
+      <Avatar className="mx-auto size-[90px] border-[10px] border-primary/20">
+        <AvatarFallback className="bg-primary text-[26px] font-semibold text-primary-foreground">{initials}</AvatarFallback>
+      </Avatar>
+      <div className="absolute inset-x-0 top-[95px] mx-auto w-fit">
+        <Badge className="rounded-[3px] px-1.5 pt-[4px] pb-[3px] text-[11px] shadow-[0_7px_10px_rgb(164_81_42/30%)]">{me?.role_label ?? "Console"}</Badge>
+      </div>
+      <h6 className="mt-[18px] truncate text-[14px] font-semibold">{name}</h6>
+      <p className="mb-0 truncate text-[13px] text-[#999]">{me?.email ?? me?.phone ?? "Console d’administration"}</p>
+      <ul className="mt-[15px] flex justify-around">
+        <li className="relative">
+          <span className="font-semibold tracking-[0.05em]">{pages}</span>
+          <p className="-mb-[5px] text-[12px] text-[#999]">Pages</p>
+        </li>
+        <li className="relative before:absolute before:top-[15px] before:-left-[14px] before:h-[15px] before:w-0.5 before:bg-border">
+          <span className="font-semibold tracking-[0.05em]">{me?.permissions.length ?? 0}</span>
+          <p className="-mb-[5px] text-[12px] text-[#999]">Droits</p>
+        </li>
+      </ul>
+    </div>
+  )
+}
+
+const LINK =
+  "relative flex w-full items-center rounded-[10px] px-[15px] py-[10px] text-left text-[14px] font-semibold text-[#222] transition-all duration-500 hover:bg-primary hover:text-[#f6e8df] [&>svg]:mr-[15px] [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[2.5px] [&>svg]:hover:text-[#f6e8df] data-[active=true]:bg-primary data-[active=true]:text-[#f6e8df] data-[active=true]:[&>svg]:text-[#f6e8df]"
+
+function NavEntry({ item, pathname, can }: { item: NavItem; pathname: string; can: (p: string) => boolean }) {
+  const inModule = pathname.startsWith(item.url)
+  const subs = item.items?.filter((s) => !s.perm || can(s.perm))
+  const [open, setOpen] = React.useState(inModule)
+  const hasSubs = !!subs && subs.length > 0
+  if (!hasSubs) {
+    return (
+      <li className="px-5">
+        <Link href={item.url} data-active={inModule} className={LINK}>
+          <item.icon />
+          <span>{item.title}</span>
+        </Link>
+      </li>
+    )
+  }
+  return (
+    <li className="px-5">
+      <button type="button" aria-expanded={open} data-active={open} onClick={() => setOpen((o) => !o)} className={LINK}>
+        <item.icon />
+        <span>{item.title}</span>
+        {open
+          ? <IconChevronDown className="absolute top-[13px] right-[15px] size-[14px] text-current" />
+          : <IconChevronRight className="absolute top-[13px] right-[15px] size-[14px] text-foreground" />}
+      </button>
+      {open && (
+        <ul className="pb-1">
+          {subs.map((sub, idx) => {
+            const active = pathname === norm(sub.url)
+            return (
+              <li key={sub.url}>
+                {sub.group && sub.group !== subs[idx - 1]?.group && (
+                  <div className="pt-2.5 pr-[25px] pb-0.5 pl-[45px] text-[10px] font-semibold tracking-wider text-[#999] uppercase">{sub.group}</div>
+                )}
+                <Link href={sub.url} data-active={active}
+                  className="relative block py-2 pr-[25px] pl-[45px] text-[13px] tracking-[0.08em] text-[#717171] transition-colors before:absolute before:top-1/2 before:left-[27px] before:size-[5px] before:-translate-y-1/2 before:rounded-full before:bg-[#ccc] hover:text-primary data-[active=true]:text-primary data-[active=true]:before:bg-primary">
+                  {sub.title}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </li>
+  )
+}
+
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { can } = useAuth()
   const pathname = norm(usePathname())
+  const { setOpenMobile } = useSidebar()
+  React.useEffect(() => setOpenMobile(false), [pathname, setOpenMobile])
+  const sections = NAV.map((s) => ({ ...s, items: s.items.filter((i) => can(i.perm)) })).filter((s) => s.items.length > 0)
+  const pages = sections.reduce((n, s) => n + s.items.length, 0)
   return (
-    <Sidebar collapsible="icon" className="shadow-[0_0_11px_rgb(26_22_21/8%)]" {...props}>
-      <SidebarHeader className="h-16 justify-center border-b px-4">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild className="hover:bg-transparent">
-              <Link href="/dashboard/">
-                <div className="flex aspect-square size-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-[0_6px_14px_-6px_var(--primary)]">
-                  P
+    <Sidebar collapsible="offcanvas" className="top-(--header-h) h-[calc(100svh-var(--header-h))]! border-r! bg-sidebar" {...props}>
+      <SidebarUser pages={pages} />
+      <nav className="min-h-0 flex-1 overflow-y-auto pb-[15px] [scrollbar-width:thin]">
+        <ul>
+          {sections.map((section) => (
+            <React.Fragment key={section.group}>
+              <li className="px-5">
+                <div className="mt-[15px] mb-[15px] truncate border-b pb-[10px]">
+                  <h6 className="text-[18px] font-semibold text-primary">{section.group}</h6>
                 </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate text-lg font-bold tracking-tight">Pokou</span>
-                  <span className="truncate text-[11px] text-muted-foreground">Console d&apos;administration</span>
-                </div>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent className="px-2 py-2">
-        {NAV.map((section) => {
-          const items = section.items.filter((i) => can(i.perm))
-          if (items.length === 0) return null
-          return (
-            <SidebarGroup key={section.group}>
-              <SidebarGroupLabel className="h-7 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{section.group}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {items.map((item) => {
-                    const inModule = pathname.startsWith(item.url)
-                    const subs = item.items?.filter((s) => !s.perm || can(s.perm))
-                    if (!subs || subs.length === 0) {
-                      return (
-                        <SidebarMenuItem key={item.url}>
-                          <SidebarMenuButton asChild tooltip={item.title} isActive={inModule}
-                            className="h-10 gap-3 rounded-md px-3 text-[14px] font-semibold tracking-[0.2px] text-sidebar-foreground/85 data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary [&>svg]:size-[18px]">
-                            <Link href={item.url}>
-                              <item.icon />
-                              <span>{item.title}</span>
-                            </Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      )
-                    }
-                    return (
-                      <Collapsible key={item.url} asChild defaultOpen={inModule} className="group/collapsible">
-                        <SidebarMenuItem>
-                          <CollapsibleTrigger asChild>
-                            <SidebarMenuButton tooltip={item.title} isActive={inModule}
-                              className="h-10 gap-3 rounded-md px-3 text-[14px] font-semibold tracking-[0.2px] text-sidebar-foreground/85 data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary [&>svg]:size-[18px]">
-                              <item.icon />
-                              <span>{item.title}</span>
-                              <IconChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                            </SidebarMenuButton>
-                          </CollapsibleTrigger>
-                          <CollapsibleContent>
-                            <SidebarMenuSub className="mx-0 ml-[22px] gap-0.5 border-l-2 border-sidebar-border px-0 py-1 pl-3">
-                              {subs.map((sub, idx) => (
-                                <SidebarMenuSubItem key={sub.url}>
-                                  {sub.group && sub.group !== subs[idx - 1]?.group && (
-                                    <div className="px-2 pt-2 pb-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{sub.group}</div>
-                                  )}
-                                  <SidebarMenuSubButton asChild isActive={pathname === norm(sub.url)}
-                                    className="h-8 text-[13px] text-sidebar-foreground/75 data-[active=true]:bg-transparent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary">
-                                    <Link href={sub.url}>
-                                      <span>{sub.title}</span>
-                                    </Link>
-                                  </SidebarMenuSubButton>
-                                </SidebarMenuSubItem>
-                              ))}
-                            </SidebarMenuSub>
-                          </CollapsibleContent>
-                        </SidebarMenuItem>
-                      </Collapsible>
-                    )
-                  })}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          )
-        })}
-      </SidebarContent>
-      <SidebarRail />
+              </li>
+              {section.items.map((item) => (
+                <NavEntry key={item.url} item={item} pathname={pathname} can={can} />
+              ))}
+            </React.Fragment>
+          ))}
+        </ul>
+      </nav>
     </Sidebar>
   )
 }

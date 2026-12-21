@@ -138,7 +138,7 @@ export function SimpleTable<T>({
           {toolbar}
         </div>
       )}
-      <div className="overflow-hidden rounded-lg border">
+      <div className="overflow-hidden border">
         <Table>
           <TableHeader className="sticky top-0 z-10 bg-muted">
             <TableRow>
