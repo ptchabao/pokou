@@ -28,6 +28,7 @@ ALL = {
     "settings.manage",
     "roles.manage",
     "accounting.view", "accounting.entry", "accounting.validate", "accounting.close", "accounting.settings",
+    "projects.view", "projects.manage", "projects.finance",
 }
 
 #: Ce que chaque permission autorise, regroupé comme dans la console.
@@ -50,6 +51,8 @@ PERMISSION_CATALOG = [
                       ("accounting.settings", "Plan comptable, journaux, exercices, devises, TVA")]),
     ("Configuration", [("countries.view", "Voir les réglages par pays"), ("countries.manage", "Modifier les réglages par pays"),
                        ("settings.manage", "Modifier les réglages système")]),
+    ("Projets", [("projects.view", "Voir les projets"), ("projects.manage", "Créer et modifier les projets et leurs objets"),
+                 ("projects.finance", "Voir et gérer le budget, les engagements et les dépenses")]),
 ]
 assert {k for _, items in PERMISSION_CATALOG for k, _ in items} == ALL
 
@@ -74,7 +77,7 @@ ROLE_PERMISSIONS = {
     UserRole.VIEWER: {
         "dashboard.view", "users.view", "kory.view", "honam.view", "reports.view",
         "assime.view", "certified.view", "team.view", "banners.view",
-        "countries.view",
+        "countries.view", "projects.view",
     },
     UserRole.USER: set(),
 }

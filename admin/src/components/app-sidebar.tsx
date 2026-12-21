@@ -4,15 +4,9 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  IconBuildingBank,
+  IconBriefcase,
   IconBuildingStore,
-  IconBuildingWarehouse,
-  IconBook2,
-  IconReceipt2,
-  IconReceiptTax,
   IconScale,
-  IconCalculator,
-  IconGavel,
   IconCertificate,
   IconChevronRight,
   IconDashboard,
@@ -30,6 +24,7 @@ import {
 } from "@tabler/icons-react"
 
 import { useAuth } from "@/lib/auth"
+import { PROJECT_MENU } from "@/lib/projects"
 import {
   Sidebar,
   SidebarContent,
@@ -46,7 +41,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-type SubItem = { title: string; url: string; perm?: string }
+type SubItem = { title: string; url: string; perm?: string; group?: string }
 type NavItem = { title: string; url: string; icon: React.ComponentType<{ className?: string }>; perm: string; items?: SubItem[] }
 
 /** La navigation, filtrée par les permissions du rôle (RBAC). Chaque module
@@ -93,46 +88,34 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     { title: "Modules", url: "/modules/", icon: IconPuzzle, perm: "modules.manage" },
     { title: "Bannières", url: "/banners/", icon: IconSpeakerphone, perm: "banners.view" },
   ] },
-  { group: "Comptabilité", items: [
-    { title: "Paramétrage et référentiels", url: "/accounting/plan-comptable/", icon: IconBook2, perm: "accounting.view", items: [
-      { title: "Plan comptable", url: "/accounting/plan-comptable/" },
-      { title: "Paramétrage comptable", url: "/accounting/parametrage/" },
-      { title: "Tiers", url: "/accounting/tiers/" },
-    ] },
-    { title: "Opérations commerciales", url: "/accounting/ventes/", icon: IconReceipt2, perm: "accounting.view", items: [
-      { title: "Ventes et facturation", url: "/accounting/ventes/" },
-      { title: "Achats et fournisseurs", url: "/accounting/achats/" },
-      { title: "Créances et dettes", url: "/accounting/creances-dettes/" },
-    ] },
-    { title: "Comptabilité générale", url: "/accounting/ecritures/", icon: IconScale, perm: "accounting.view", items: [
-      { title: "Écritures", url: "/accounting/ecritures/" },
-      { title: "Journaux et grand livre", url: "/accounting/journaux/" },
-      { title: "Balance et lettrage", url: "/accounting/balance/" },
-      { title: "Rapprochement bancaire", url: "/accounting/rapprochement/" },
-    ] },
-    { title: "Trésorerie et financements", url: "/accounting/tresorerie/", icon: IconBuildingBank, perm: "accounting.view", items: [
-      { title: "Trésorerie et caisses", url: "/accounting/tresorerie/" },
-      { title: "Emprunts et financements", url: "/accounting/emprunts/" },
-      { title: "Multidevise", url: "/accounting/multidevise/" },
-    ] },
-    { title: "Actifs et stocks", url: "/accounting/immobilisations/", icon: IconBuildingWarehouse, perm: "accounting.view", items: [
-      { title: "Immobilisations", url: "/accounting/immobilisations/" },
-      { title: "Stocks", url: "/accounting/stocks/" },
-    ] },
-    { title: "Fiscalité et conformité", url: "/accounting/fiscalite/", icon: IconReceiptTax, perm: "accounting.view", items: [
-      { title: "Fiscalité", url: "/accounting/fiscalite/" },
-      { title: "Conformité", url: "/accounting/conformite/" },
-    ] },
-    { title: "Clôture et états financiers", url: "/accounting/clotures/", icon: IconCalculator, perm: "accounting.view", items: [
-      { title: "Clôtures", url: "/accounting/clotures/" },
-      { title: "États financiers", url: "/accounting/etats-financiers/" },
-      { title: "Analytique et contrôle de gestion", url: "/accounting/analytique/" },
-    ] },
-    { title: "Gouvernance et pilotage", url: "/accounting/pieces/", icon: IconGavel, perm: "accounting.view", items: [
-      { title: "Pièces justificatives", url: "/accounting/pieces/" },
-      { title: "Audit et contrôle interne", url: "/accounting/audit/" },
-      { title: "Reporting et analyse", url: "/accounting/reporting/" },
-      { title: "Assistant comptable", url: "/accounting/assistant/" },
+  { group: "Gestion", items: [
+    { title: "Projets", url: "/projets/", icon: IconBriefcase, perm: "projects.view",
+      items: PROJECT_MENU.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group }))) },
+    { title: "Comptabilité", url: "/accounting/plan-comptable/", icon: IconScale, perm: "accounting.view", items: [
+      { title: "Plan comptable", url: "/accounting/plan-comptable/", group: "Paramétrage et référentiels" },
+      { title: "Paramétrage comptable", url: "/accounting/parametrage/", group: "Paramétrage et référentiels" },
+      { title: "Tiers", url: "/accounting/tiers/", group: "Paramétrage et référentiels" },
+      { title: "Ventes et facturation", url: "/accounting/ventes/", group: "Opérations commerciales" },
+      { title: "Achats et fournisseurs", url: "/accounting/achats/", group: "Opérations commerciales" },
+      { title: "Créances et dettes", url: "/accounting/creances-dettes/", group: "Opérations commerciales" },
+      { title: "Écritures", url: "/accounting/ecritures/", group: "Comptabilité générale" },
+      { title: "Journaux et grand livre", url: "/accounting/journaux/", group: "Comptabilité générale" },
+      { title: "Balance et lettrage", url: "/accounting/balance/", group: "Comptabilité générale" },
+      { title: "Rapprochement bancaire", url: "/accounting/rapprochement/", group: "Comptabilité générale" },
+      { title: "Trésorerie et caisses", url: "/accounting/tresorerie/", group: "Trésorerie et financements" },
+      { title: "Emprunts et financements", url: "/accounting/emprunts/", group: "Trésorerie et financements" },
+      { title: "Multidevise", url: "/accounting/multidevise/", group: "Trésorerie et financements" },
+      { title: "Immobilisations", url: "/accounting/immobilisations/", group: "Actifs et stocks" },
+      { title: "Stocks", url: "/accounting/stocks/", group: "Actifs et stocks" },
+      { title: "Fiscalité", url: "/accounting/fiscalite/", group: "Fiscalité et conformité" },
+      { title: "Conformité", url: "/accounting/conformite/", group: "Fiscalité et conformité" },
+      { title: "Clôtures", url: "/accounting/clotures/", group: "Clôture et états financiers" },
+      { title: "États financiers", url: "/accounting/etats-financiers/", group: "Clôture et états financiers" },
+      { title: "Analytique et contrôle de gestion", url: "/accounting/analytique/", group: "Clôture et états financiers" },
+      { title: "Pièces justificatives", url: "/accounting/pieces/", group: "Gouvernance et pilotage" },
+      { title: "Audit et contrôle interne", url: "/accounting/audit/", group: "Gouvernance et pilotage" },
+      { title: "Reporting et analyse", url: "/accounting/reporting/", group: "Gouvernance et pilotage" },
+      { title: "Assistant comptable", url: "/accounting/assistant/", group: "Gouvernance et pilotage" },
     ] },
   ] },
   { group: "Administration", items: [
@@ -208,8 +191,11 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                           </CollapsibleTrigger>
                           <CollapsibleContent>
                             <SidebarMenuSub className="mx-0 ml-[22px] gap-0.5 border-l-2 border-sidebar-border px-0 py-1 pl-3">
-                              {subs.map((sub) => (
+                              {subs.map((sub, idx) => (
                                 <SidebarMenuSubItem key={sub.url}>
+                                  {sub.group && sub.group !== subs[idx - 1]?.group && (
+                                    <div className="px-2 pt-2 pb-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{sub.group}</div>
+                                  )}
                                   <SidebarMenuSubButton asChild isActive={pathname === norm(sub.url)}
                                     className="h-8 text-[13px] text-sidebar-foreground/75 data-[active=true]:bg-transparent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary">
                                     <Link href={sub.url}>

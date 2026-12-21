@@ -325,57 +325,64 @@ def overview(
     def count(q):
         return int(q.scalar() or 0)
 
-    users_total = count(db.query(func.count(User.id)))
-    users_new = count(db.query(func.count(User.id)).filter(User.created_at >= week))
-    users_active = count(db.query(func.count(User.id)).filter(User.last_seen_at >= week))
-    direct = count(db.query(func.count(DirectMessage.id)).filter(DirectMessage.created_at >= since))
-    group_msgs = count(db.query(func.count(GroupMessage.id)).filter(GroupMessage.created_at >= since))
-    groups = count(db.query(func.count(Group.id)))
-    pots_open = count(db.query(func.count(KoryPot.id)).filter(KoryPot.status == "OPEN"))
-    kory_confirmed = count(
-        db.query(func.coalesce(func.sum(KoryEntry.amount), 0)).filter(
-            KoryEntry.status == "CONFIRMED", KoryEntry.declared_at >= since)
-    )
-    orders_by_status = dict(
-        db.query(HonamOrder.status, func.count(HonamOrder.id)).group_by(HonamOrder.status).all()
-    )
-    products = count(db.query(func.count(MarketplaceProduct.id)).filter(
-        MarketplaceProduct.deleted_at.is_(None), MarketplaceProduct.sold_at.is_(None)))
-    certified = count(db.query(func.count(CertifiedSubscription.user_id)).filter(
-        CertifiedSubscription.status.in_(("ACTIVE", "TRIAL", "NAME_MISMATCH"))))
-    reports_open = count(db.query(func.count(AbuseReport.id)).filter(AbuseReport.status == "OPEN"))
+    # Chaque section n'est calculée ni renvoyée que si le rôle détient la
+    # permission de son domaine : une section interdite est ABSENTE de la
+    # réponse (jamais à zéro).
+    perms = permissions_of(user)
+    out: dict = {}
 
-    # Séries quotidiennes : inscriptions et messages.
-    def series(column, model_id, extra=None):
-        q = db.query(func.date(column), func.count(model_id)).filter(column >= since)
-        if extra is not None:
-            q = q.filter(extra)
-        rows = dict((str(d), int(c)) for d, c in q.group_by(func.date(column)).all())
-        return [
-            {"date": (since + timedelta(days=i)).date().isoformat(),
-             "value": rows.get((since + timedelta(days=i)).date().isoformat(), 0)}
-            for i in range(days + 1)
+    if "users.view" in perms:
+        out["users"] = {
+            "total": count(db.query(func.count(User.id))),
+            "new_7d": count(db.query(func.count(User.id)).filter(User.created_at >= week)),
+            "active_7d": count(db.query(func.count(User.id)).filter(User.last_seen_at >= week)),
+        }
+        out["messages"] = {
+            "direct": count(db.query(func.count(DirectMessage.id)).filter(DirectMessage.created_at >= since)),
+            "group": count(db.query(func.count(GroupMessage.id)).filter(GroupMessage.created_at >= since)),
+            "days": days,
+        }
+        out["groups"] = count(db.query(func.count(Group.id)))
+
+        # Séries quotidiennes : inscriptions et messages.
+        def series(column, model_id):
+            q = db.query(func.date(column), func.count(model_id)).filter(column >= since)
+            rows = dict((str(d), int(c)) for d, c in q.group_by(func.date(column)).all())
+            return [
+                {"date": (since + timedelta(days=i)).date().isoformat(),
+                 "value": rows.get((since + timedelta(days=i)).date().isoformat(), 0)}
+                for i in range(days + 1)
+            ]
+
+        signups = series(User.created_at, User.id)
+        dm_series = series(DirectMessage.created_at, DirectMessage.id)
+        gm_series = series(GroupMessage.created_at, GroupMessage.id)
+        out["activity"] = [
+            {"date": a["date"], "signups": a["value"], "direct": b["value"], "group": c["value"]}
+            for a, b, c in zip(signups, dm_series, gm_series)
         ]
-
-    signups = series(User.created_at, User.id)
-    dm_series = series(DirectMessage.created_at, DirectMessage.id)
-    gm_series = series(GroupMessage.created_at, GroupMessage.id)
-    activity = [
-        {"date": a["date"], "signups": a["value"], "direct": b["value"], "group": c["value"]}
-        for a, b, c in zip(signups, dm_series, gm_series)
-    ]
-    return {
-        "users": {"total": users_total, "new_7d": users_new, "active_7d": users_active},
-        "messages": {"direct": direct, "group": group_msgs, "days": days},
-        "groups": groups,
-        "kory": {"open_pots": pots_open, "confirmed_amount": kory_confirmed},
-        "honam": {"orders_by_status": orders_by_status,
-                  "pharmacies": count(db.query(func.count(Pharmacy.id)))},
-        "assime": {"live_products": products},
-        "certified": {"active": certified},
-        "reports": {"open": reports_open},
-        "activity": activity,
-    }
+    if "kory.view" in perms:
+        out["kory"] = {
+            "open_pots": count(db.query(func.count(KoryPot.id)).filter(KoryPot.status == "OPEN")),
+            "confirmed_amount": count(
+                db.query(func.coalesce(func.sum(KoryEntry.amount), 0)).filter(
+                    KoryEntry.status == "CONFIRMED", KoryEntry.declared_at >= since)),
+        }
+    if "honam.view" in perms:
+        out["honam"] = {
+            "orders_by_status": dict(
+                db.query(HonamOrder.status, func.count(HonamOrder.id)).group_by(HonamOrder.status).all()),
+            "pharmacies": count(db.query(func.count(Pharmacy.id))),
+        }
+    if "assime.view" in perms:
+        out["assime"] = {"live_products": count(db.query(func.count(MarketplaceProduct.id)).filter(
+            MarketplaceProduct.deleted_at.is_(None), MarketplaceProduct.sold_at.is_(None)))}
+    if "certified.view" in perms:
+        out["certified"] = {"active": count(db.query(func.count(CertifiedSubscription.user_id)).filter(
+            CertifiedSubscription.status.in_(("ACTIVE", "TRIAL", "NAME_MISMATCH"))))}
+    if "reports.view" in perms:
+        out["reports"] = {"open": count(db.query(func.count(AbuseReport.id)).filter(AbuseReport.status == "OPEN"))}
+    return out
 
 
 # ── Utilisateurs ────────────────────────────────────────────────────────

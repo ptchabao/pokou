@@ -17,6 +17,7 @@ from app.api.v1.admin import admin as admin_space
 from app.api.v1.admin import admin_config
 from app.api.v1.admin import accounting as accounting_admin, accounting_ops as accounting_ops_admin
 from app.api.v1.admin import admin_services
+from app.api.v1.admin import projects as admin_projects
 from app.api.v1.auth import auth, devices, e2ee
 from app.api.v1.business import bot_api, business
 from app.api.v1.calls import calls
@@ -117,6 +118,7 @@ for router in (
     # Après les routeurs d'administration des services : leurs chemins
     # fixes (« /couriers/pending », « /pro/pending ») passent avant les
     # chemins à identifiant de la console.
+    admin_projects.router,
     admin_services.router,
     metrics.router,
 ):

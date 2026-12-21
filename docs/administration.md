@@ -91,6 +91,29 @@ immédiatement, sans attendre l'expiration d'un jeton.
 | Ouvrir / fermer les modules | ✓ | ✓ | | | |
 | Journal d'audit | ✓ | ✓ | | | |
 
+### Ce que chaque rôle voit sur le tableau de bord
+
+Le serveur (`/admin/overview`, `/admin/queues`) ne renvoie que les sections
+des domaines que le rôle détient : une section interdite est absente, jamais
+à zéro. La console affiche chaque widget selon la même permission. Matrice
+dérivée des permissions des rôles par défaut :
+
+| Widget (permission) | Super-admin | Admin | Support | Opérateur IA | Lecture seule |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Utilisateurs, Messages, Groupes, graphique Activité, « Communauté » (`users.view`) | ✓ | ✓ | ✓ | | ✓ |
+| Kory (`kory.view`) | ✓ | ✓ | ✓ | | ✓ |
+| Honam + barres « Commandes Honam » (`honam.view`) | ✓ | ✓ | ✓ | | ✓ |
+| Assimé (`assime.view`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Pokou certifié (`certified.view`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Signalements + bandeau d'accueil « à décider » (`reports.view`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| « À traiter » et cloche : files Signalements, Support (`reports.view`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| … files Pokou certifié (`certified.view`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| … files Assimé (`assime.view`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| … files Honam (`honam.view`) et Kory (`kory.view`) | ✓ | ✓ | ✓ | | ✓ |
+
+Un rôle qui n'a que « Tableau de bord » voit un accueil sobre, sans carte ni
+cloche ; sans `dashboard.view`, la page et les deux routes répondent 403.
+
 La console affiche ce tableau (« Équipe et rôles »), lu depuis l'API : il ne
 peut pas diverger du code. La console cache ce que le rôle ne permet pas,
 mais c'est l'API qui refuse.
