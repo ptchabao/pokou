@@ -16317,7 +16317,7 @@ class LIt extends L {
   String get paymentConfirmedOnReturn => 'Pagamento confermato.';
 
   @override
-  String get assimeThreadsTitle => 'Le mie conversazioni Assimé';
+  String get assimeThreadsTitle => 'Messaggi Assimé';
 
   @override
   String get assimeThreadsEmpty =>
@@ -18705,4 +18705,81 @@ class LIt extends L {
 
   @override
   String get courierPackSpentTitle => 'Pacchetto esaurito';
+
+  @override
+  String get assimeMessagesSubtitle => 'Le tue conversazioni sugli annunci';
+
+  @override
+  String assimeMessagesBuying(int count) {
+    return 'Compro · $count';
+  }
+
+  @override
+  String assimeMessagesSelling(int count) {
+    return 'Vendo · $count';
+  }
+
+  @override
+  String get assimeMessagesNote =>
+      'I messaggi legati a un annuncio restano qui, in Assimé: non si mescolano alle tue chat Pokou. Il tuo numero non viene mai mostrato.';
+
+  @override
+  String get assimeMessagesSearchHint => 'Articolo o persona';
+
+  @override
+  String get assimeMessagesNoMatch =>
+      'Nessuna conversazione corrisponde alla ricerca.';
+
+  @override
+  String assimeCodeIntro(String seller) {
+    return '$seller ha convalidato la consegna dell’articolo. Ecco il tuo codice di convalida:';
+  }
+
+  @override
+  String assimeCodeGive(String seller) {
+    return 'Dallo al venditore solo quando hai l’articolo in mano. Chiude la vendita, poi potrai valutare $seller.';
+  }
+
+  @override
+  String assimeRateInviteCode(String price, String seller) {
+    return 'Vendita chiusa con il tuo codice: hai comprato questo articolo a $price. Valuta $seller.';
+  }
+
+  @override
+  String get assimeHandoverPick =>
+      'Sei davanti all’acquirente? Sceglilo: riceve un codice di convalida da darti per chiudere la vendita.';
+
+  @override
+  String assimeCloseWith(String product, String buyer) {
+    return '$product · con $buyer';
+  }
+
+  @override
+  String assimeCloseDelivered(String time) {
+    return 'Ordine convalidato e consegnato · $time';
+  }
+
+  @override
+  String assimeCloseSent(String buyer) {
+    return '$buyer ha appena ricevuto un codice di convalida nella vostra conversazione Assimé.';
+  }
+
+  @override
+  String assimeCloseAsk(int digits, String buyer) {
+    return 'Chiedigli il codice di $digits cifre e inseriscilo: la vendita si chiude e $buyer è invitato a valutarti.';
+  }
+
+  @override
+  String assimeCloseFinalPrice(String price) {
+    return 'Prezzo finale: $price, visibile solo a te e all’acquirente.';
+  }
+
+  @override
+  String get assimeCloseSafety =>
+      'Consegna l’articolo di persona, in un luogo pubblico. Pokou non incassa alcun pagamento e non ti chiederà mai il codice segreto Mobile Money.';
+
+  @override
+  String assimeCloseNoCode(String buyer) {
+    return '$buyer non ha ricevuto il codice?';
+  }
 }

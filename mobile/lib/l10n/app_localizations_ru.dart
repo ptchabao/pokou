@@ -16358,7 +16358,7 @@ class LRu extends L {
   String get paymentConfirmedOnReturn => 'Платёж подтверждён.';
 
   @override
-  String get assimeThreadsTitle => 'Мои чаты Assimé';
+  String get assimeThreadsTitle => 'Сообщения Assimé';
 
   @override
   String get assimeThreadsEmpty =>
@@ -18725,4 +18725,81 @@ class LRu extends L {
 
   @override
   String get courierPackSpentTitle => 'Пакет исчерпан';
+
+  @override
+  String get assimeMessagesSubtitle => 'Ваши переписки по объявлениям';
+
+  @override
+  String assimeMessagesBuying(int count) {
+    return 'Покупаю · $count';
+  }
+
+  @override
+  String assimeMessagesSelling(int count) {
+    return 'Продаю · $count';
+  }
+
+  @override
+  String get assimeMessagesNote =>
+      'Сообщения по объявлению остаются здесь, в Assimé: они не смешиваются с вашими чатами Pokou. Ваш номер никогда не показывается.';
+
+  @override
+  String get assimeMessagesSearchHint => 'Товар или человек';
+
+  @override
+  String get assimeMessagesNoMatch =>
+      'Ни одна переписка не соответствует поиску.';
+
+  @override
+  String assimeCodeIntro(String seller) {
+    return '$seller подтвердил(а) передачу товара. Вот ваш код подтверждения:';
+  }
+
+  @override
+  String assimeCodeGive(String seller) {
+    return 'Назовите его продавцу, только когда товар будет у вас в руках. Продавец закроет сделку, и вы сможете оценить $seller.';
+  }
+
+  @override
+  String assimeRateInviteCode(String price, String seller) {
+    return 'Сделка закрыта вашим кодом: вы купили этот товар за $price. Оцените $seller.';
+  }
+
+  @override
+  String get assimeHandoverPick =>
+      'Покупатель рядом с вами? Выберите его: он получит код подтверждения, который назовёт вам, чтобы закрыть сделку.';
+
+  @override
+  String assimeCloseWith(String product, String buyer) {
+    return '$product · с $buyer';
+  }
+
+  @override
+  String assimeCloseDelivered(String time) {
+    return 'Заказ подтверждён и передан · $time';
+  }
+
+  @override
+  String assimeCloseSent(String buyer) {
+    return '$buyer только что получил(а) код подтверждения в вашем чате Assimé.';
+  }
+
+  @override
+  String assimeCloseAsk(int digits, String buyer) {
+    return 'Попросите у него код из $digits цифр и введите его: сделка закроется, и $buyer сможет вас оценить.';
+  }
+
+  @override
+  String assimeCloseFinalPrice(String price) {
+    return 'Итоговая цена: $price, её видите только вы и покупатель.';
+  }
+
+  @override
+  String get assimeCloseSafety =>
+      'Передавайте товар лично, в общественном месте. Pokou не принимает никаких платежей и никогда не спросит ваш секретный код Mobile Money.';
+
+  @override
+  String assimeCloseNoCode(String buyer) {
+    return '$buyer не получил(а) код?';
+  }
 }

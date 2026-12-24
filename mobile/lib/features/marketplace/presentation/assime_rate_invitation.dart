@@ -128,6 +128,16 @@ class AssimeRateInvitationCard extends ConsumerWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 6),
+            InkWell(
+              onTap: () => _open(context, ref),
+              child: Row(
+                children: [
+                  for (var i = 0; i < 5; i++)
+                    Icon(Icons.star_border, color: AppColors.brandOr),
+                ],
+              ),
+            ),
             const SizedBox(height: 8),
             ModuleActionButton(
               label: l.annRateTitle,

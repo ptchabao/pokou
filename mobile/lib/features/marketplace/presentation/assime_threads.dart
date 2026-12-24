@@ -159,10 +159,31 @@ class _ProductThumb extends StatelessWidget {
   }
 }
 
-// ── La boîte « Mes discussions Assimé » ────────────────────────────────
+// ── La boîte « Messages Assimé » (écran 25, maquette du 21 déc.) ────────
 
-class AssimeThreadsScreen extends ConsumerWidget {
+/// « Messages Assimé » : les échanges sur les annonces, à part des
+/// discussions Pokou, en deux listes — « J'achète » et « Je vends » — avec
+/// une recherche sur l'article et la personne.
+class AssimeThreadsScreen extends ConsumerStatefulWidget {
   const AssimeThreadsScreen({super.key});
+
+  @override
+  ConsumerState<AssimeThreadsScreen> createState() =>
+      _AssimeThreadsScreenState();
+}
+
+class _AssimeThreadsScreenState extends ConsumerState<AssimeThreadsScreen> {
+  /// 0 : J'achète, 1 : Je vends. Vide tant que la personne n'a pas choisi :
+  /// on ouvre alors la liste qui a des échanges (J'achète d'abord).
+  int? _tab;
+  bool _searching = false;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   String _preview(L l, AssimeThreadPreview? last) {
     if (last == null) return '';
@@ -173,109 +194,206 @@ class AssimeThreadsScreen extends ConsumerWidget {
     };
   }
 
+  /// « 18:07 » aujourd'hui, « Hier », « lun. » dans la semaine, « 3 nov. »
+  /// au-delà.
+  String _when(L l, String locale, DateTime at) {
+    final now = DateTime.now();
+    final day = DateUtils.dateOnly(at);
+    final days = DateUtils.dateOnly(now).difference(day).inDays;
+    if (days <= 0) return DateFormat.Hm(locale).format(at);
+    if (days == 1) return l.dayYesterday;
+    if (days < 7) {
+      final name = DateFormat.E(locale).format(at);
+      return name.isEmpty ? name : name[0].toUpperCase() + name.substring(1);
+    }
+    return DateFormat.MMMd(locale).format(at);
+  }
+
+  Future<void> _open(AssimeThread thread) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AssimeThreadScreen(threadId: thread.id),
+      ),
+    );
+    ref.invalidate(assimeThreadsProvider);
+    ref.invalidate(assimeThreadsUnreadProvider);
+  }
+
+  Widget _row(L l, String locale, AssimeThread thread) {
+    final unread = thread.unread > 0;
+    final product = thread.product;
+    return InkWell(
+      key: ValueKey('assime-thread-${thread.id}'),
+      onTap: () => _open(thread),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _ProductThumb(product: product, size: 44),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    [
+                      product.name,
+                      if (thread.sale.isSold)
+                        l.assimeThreadSoldBadge
+                      else
+                        '${product.price} ${product.currency}',
+                    ].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.accentPrimaryDark,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    thread.otherName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontWeight: unread ? FontWeight.w800 : FontWeight.w700,
+                    ),
+                  ),
+                  if (thread.lastMessage != null)
+                    Text(
+                      _preview(l, thread.lastMessage),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: unread
+                            ? AppColors.textPrimary
+                            : AppColors.textSecondary,
+                        fontWeight: unread
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  _when(l, locale, thread.lastMessageAt.toLocal()),
+                  style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                ),
+                if (unread) ...[
+                  const SizedBox(height: 6),
+                  Badge(
+                    label: Text('${thread.unread}'),
+                    backgroundColor: AppColors.accentPrimary,
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = L.of(context);
     final async = ref.watch(assimeThreadsProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final Widget body;
     if (async.hasValue) {
-      final items = async.requireValue.items;
-      body = items.isEmpty
-          ? ModuleEmptyState(
-              icon: Icons.chat_bubble_outline,
-              title: l.assimeThreadsTitle,
-              message: l.assimeThreadsEmpty,
-            )
-          : ListView.separated(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              itemCount: items.length,
-              separatorBuilder: (_, _) =>
-                  Divider(height: 1, color: AppColors.border),
-              itemBuilder: (context, index) {
-                final thread = items[index];
-                final unread = thread.unread > 0;
-                final when = thread.lastMessageAt.toLocal();
-                final today = DateUtils.isSameDay(when, DateTime.now());
-                return ListTile(
-                  key: ValueKey('assime-thread-${thread.id}'),
-                  leading: _ProductThumb(product: thread.product),
-                  title: Text(
-                    thread.product.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: unread ? FontWeight.w800 : FontWeight.w600,
+      final all = async.requireValue.items;
+      final buying = [
+        for (final t in all)
+          if (!t.isSeller) t,
+      ];
+      final selling = [
+        for (final t in all)
+          if (t.isSeller) t,
+      ];
+      final tab = _tab ?? (buying.isEmpty && selling.isNotEmpty ? 1 : 0);
+      final query = _search.text.trim().toLowerCase();
+      final shown = [
+        for (final t in tab == 0 ? buying : selling)
+          if (query.isEmpty ||
+              t.product.name.toLowerCase().contains(query) ||
+              t.otherName.toLowerCase().contains(query))
+            t,
+      ];
+      body = ListView(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        children: [
+          ModuleSegmented(
+            labels: [
+              l.assimeMessagesBuying(buying.length),
+              l.assimeMessagesSelling(selling.length),
+            ],
+            index: tab,
+            onChanged: (i) => setState(() => _tab = i),
+          ),
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: shown.isEmpty
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Text(
+                      query.isEmpty
+                          ? l.assimeThreadsEmpty
+                          : l.assimeMessagesNoMatch,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                  )
+                : ModuleCard(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < shown.length; i++) ...[
+                          if (i > 0)
+                            Divider(height: 1, color: AppColors.border),
+                          _row(l, locale, shown[i]),
+                        ],
+                      ],
                     ),
                   ),
-                  subtitle: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        [
-                          thread.otherName,
-                          thread.isSeller
-                              ? l.assimeThreadYouSell
-                              : l.assimeThreadYouBuy,
-                          if (thread.sale.isSold) l.assimeThreadSoldBadge,
-                        ].join(' · '),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      if (thread.lastMessage != null)
-                        Text(
-                          _preview(l, thread.lastMessage),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: unread
-                                ? AppColors.textPrimary
-                                : AppColors.textSecondary,
-                            fontWeight: unread
-                                ? FontWeight.w600
-                                : FontWeight.normal,
-                          ),
-                        ),
-                    ],
+          ),
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ModuleCard(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    size: 16,
+                    color: AppColors.accentPrimaryDark,
                   ),
-                  trailing: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        today
-                            ? DateFormat.Hm(locale).format(when)
-                            : DateFormat.MMMd(locale).format(when),
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.textMuted,
-                        ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l.assimeMessagesNote,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
                       ),
-                      if (unread) ...[
-                        const SizedBox(height: 4),
-                        Badge(
-                          label: Text('${thread.unread}'),
-                          backgroundColor: AppColors.accentPrimary,
-                        ),
-                      ],
-                    ],
+                    ),
                   ),
-                  onTap: () async {
-                    await Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => AssimeThreadScreen(threadId: thread.id),
-                      ),
-                    );
-                    ref.invalidate(assimeThreadsProvider);
-                    ref.invalidate(assimeThreadsUnreadProvider);
-                  },
-                );
-              },
-            );
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
     } else if (async.hasError) {
       body = ModuleEmptyState(
         icon: Icons.cloud_off,
@@ -287,7 +405,46 @@ class AssimeThreadsScreen extends ConsumerWidget {
     }
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: Text(l.assimeThreadsTitle)),
+      appBar: AppBar(
+        title: _searching
+            ? TextField(
+                key: const ValueKey('assime-threads-search'),
+                controller: _search,
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: l.assimeMessagesSearchHint,
+                  border: InputBorder.none,
+                ),
+                onChanged: (_) => setState(() {}),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l.assimeThreadsTitle),
+                  Text(
+                    l.assimeMessagesSubtitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+        actions: [
+          IconButton(
+            tooltip: _searching
+                ? MaterialLocalizations.of(context).closeButtonTooltip
+                : MaterialLocalizations.of(context).searchFieldLabel,
+            icon: Icon(_searching ? Icons.close : Icons.search),
+            onPressed: () => setState(() {
+              _searching = !_searching;
+              if (!_searching) _search.clear();
+            }),
+          ),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: () async => ref.invalidate(assimeThreadsProvider),
         child: body,
@@ -822,22 +979,48 @@ class _MessageTile extends StatelessWidget {
     final code = message.code;
     const title = TextStyle(fontWeight: FontWeight.w700);
     if (!thread.isSeller && status == 'PENDING' && code != null) {
+      // Maquette Assimé 27 : « Boutique Mensah a validé la remise de
+      // l'article. Voici ton code de validation : » — un chiffre par case.
       return _card([
-        Text(l.assXDelivered, style: title),
-        const SizedBox(height: 4),
-        Text(l.assXCodeBody(thread.otherName)),
+        Text(l.assimeCodeIntro(thread.otherName)),
         const SizedBox(height: 10),
         Center(
-          child: SelectableText(
-            code,
-            key: const ValueKey('assime-thread-buyer-code'),
-            style: const TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 8,
-              fontFeatures: [FontFeature.tabularFigures()],
+          child: Semantics(
+            label: code,
+            child: Row(
+              key: const ValueKey('assime-thread-buyer-code'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final digit in code.split(''))
+                  Container(
+                    width: 40,
+                    height: 48,
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: ExcludeSemantics(
+                      child: Text(
+                        digit,
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l.assimeCodeGive(thread.otherName),
+          style: const TextStyle(fontSize: 13),
         ),
         if (message.expiresAt != null)
           Center(
@@ -848,12 +1031,7 @@ class _MessageTile extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
           ),
-        const SizedBox(height: 6),
-        Text(
-          l.assimeTipNoCode,
-          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-        ),
-      ], icon: Icons.key_outlined);
+      ], icon: Icons.lock_outline);
     }
     final String? detail = switch (status) {
       'DONE' => l.assimeThreadCodeUsed,
@@ -880,7 +1058,7 @@ class _MessageTile extends StatelessWidget {
       ], icon: Icons.shopping_bag_outlined);
     }
     return _card([
-      Text(l.assimeRateInvite(thread.otherName, price)),
+      Text(l.assimeRateInviteCode(price, thread.otherName)),
       const SizedBox(height: 6),
       if (message.reviewed == true)
         Text(
@@ -888,6 +1066,17 @@ class _MessageTile extends StatelessWidget {
           style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
         )
       else ...[
+        // Maquette Assimé 19 : cinq étoiles vides, qui ouvrent la notation.
+        InkWell(
+          onTap: onRate,
+          child: Row(
+            children: [
+              for (var i = 0; i < 5; i++)
+                Icon(Icons.star_border, color: AppColors.brandOr),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
         ModuleActionButton(
           key: const ValueKey('assime-thread-rate'),
           label: l.annRateTitle,

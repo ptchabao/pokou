@@ -84,6 +84,8 @@ def _json(db: Session, handover: MarketplaceHandover, product: MarketplaceProduc
         "buyer_name": _name(db, handover.buyer_id, "Acheteur"),
         "final_price": handover.final_price,
         "expires_at": handover.expires_at.isoformat(),
+        # Écran 26 : « Commande validée et livrée · 11:02 ».
+        "created_at": handover.created_at.isoformat() if handover.created_at else None,
         "attempts_left": max(0, HANDOVER_MAX_ATTEMPTS - (handover.attempts or 0)),
         "ttl_minutes": HANDOVER_TTL_MINUTES,
     }

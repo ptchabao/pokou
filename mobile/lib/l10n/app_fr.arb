@@ -10150,7 +10150,7 @@
   "@paymentConfirmedOnReturn": {
     "description": "Retour dans l'appli après la page de paiement du site : le serveur a confirmé le paiement."
   },
-  "assimeThreadsTitle": "Mes discussions Assimé",
+  "assimeThreadsTitle": "Messages Assimé",
   "assimeThreadsEmpty": "Aucune discussion pour l’instant. Contacte un vendeur depuis une annonce : vos échanges sur cette annonce se retrouvent ici.",
   "assimeThreadYouSell": "Tu vends",
   "assimeThreadYouBuy": "Tu achètes",
@@ -11673,5 +11673,108 @@
   "honamAbroadStep3Empty": "Celle du SMS de confirmation, puis reviens ici",
   "honamAbroadNote": "Pokou ne transfère pas l’argent. La pharmacie confirme à réception du montant en FCFA, puis prépare la commande. Les frais de ton service restent à ta charge.",
   "honamAbroadSent": "J’ai envoyé le paiement",
-  "courierPackSpentTitle": "Pack épuisé"
+  "courierPackSpentTitle": "Pack épuisé",
+  "assimeMessagesSubtitle": "Tes échanges sur les annonces",
+  "assimeMessagesBuying": "J’achète · {count}",
+  "@assimeMessagesBuying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesSelling": "Je vends · {count}",
+  "@assimeMessagesSelling": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesNote": "Les messages liés à une annonce restent ici, dans Assimé : ils ne se mêlent pas à tes discussions Pokou. Ton numéro n’est jamais montré.",
+  "assimeMessagesSearchHint": "Article ou personne",
+  "assimeMessagesNoMatch": "Aucun échange ne correspond à ta recherche.",
+  "assimeCodeIntro": "{seller} a validé la remise de l’article. Voici ton code de validation :",
+  "@assimeCodeIntro": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCodeGive": "Donne-le au vendeur seulement quand tu as l’article en main. Il clôt la vente, puis tu pourras noter {seller}.",
+  "@assimeCodeGive": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeRateInviteCode": "Vente clôturée avec ton code : tu as acheté cet article {price}. Note {seller}.",
+  "@assimeRateInviteCode": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeHandoverPick": "Tu es face à l’acheteur ? Choisis-le : il reçoit un code de validation à te donner pour clôturer la vente.",
+  "assimeCloseWith": "{product} · avec {buyer}",
+  "@assimeCloseWith": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseDelivered": "Commande validée et livrée · {time}",
+  "@assimeCloseDelivered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSent": "{buyer} vient de recevoir un code de validation dans votre discussion Assimé.",
+  "@assimeCloseSent": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseAsk": "Demande-lui le code à {digits} chiffres et saisis-le : la vente se clôt et {buyer} est invité à te noter.",
+  "@assimeCloseAsk": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseFinalPrice": "Prix final : {price}, visible seulement de toi et de l’acheteur.",
+  "@assimeCloseFinalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSafety": "Remets l’article en main propre, dans un lieu public. Pokou n’encaisse aucun paiement et ne te demandera jamais ton code secret Mobile Money.",
+  "assimeCloseNoCode": "{buyer} n’a pas reçu de code ?",
+  "@assimeCloseNoCode": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  }
 }

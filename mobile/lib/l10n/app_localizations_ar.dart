@@ -16207,7 +16207,7 @@ class LAr extends L {
   String get paymentConfirmedOnReturn => 'تم تأكيد الدفع.';
 
   @override
-  String get assimeThreadsTitle => 'محادثاتي في Assimé';
+  String get assimeThreadsTitle => 'رسائل Assimé';
 
   @override
   String get assimeThreadsEmpty =>
@@ -18537,4 +18537,80 @@ class LAr extends L {
 
   @override
   String get courierPackSpentTitle => 'نفدت الباقة';
+
+  @override
+  String get assimeMessagesSubtitle => 'محادثاتك حول الإعلانات';
+
+  @override
+  String assimeMessagesBuying(int count) {
+    return 'أشتري · $count';
+  }
+
+  @override
+  String assimeMessagesSelling(int count) {
+    return 'أبيع · $count';
+  }
+
+  @override
+  String get assimeMessagesNote =>
+      'تبقى الرسائل المرتبطة بإعلان هنا في Assimé: لا تختلط بمحادثاتك في Pokou. لا يُعرض رقمك أبدًا.';
+
+  @override
+  String get assimeMessagesSearchHint => 'سلعة أو شخص';
+
+  @override
+  String get assimeMessagesNoMatch => 'لا توجد محادثة تطابق بحثك.';
+
+  @override
+  String assimeCodeIntro(String seller) {
+    return 'أكّد $seller تسليم السلعة. هذا رمز التأكيد الخاص بك:';
+  }
+
+  @override
+  String assimeCodeGive(String seller) {
+    return 'أعطه للبائع فقط عندما تكون السلعة في يدك. يُغلق البيع، ثم يمكنك تقييم $seller.';
+  }
+
+  @override
+  String assimeRateInviteCode(String price, String seller) {
+    return 'أُغلق البيع برمزك: اشتريت هذه السلعة بـ $price. قيّم $seller.';
+  }
+
+  @override
+  String get assimeHandoverPick =>
+      'هل أنت أمام المشتري؟ اختره: سيتلقى رمز تأكيد يعطيك إياه لإغلاق البيع.';
+
+  @override
+  String assimeCloseWith(String product, String buyer) {
+    return '$product · مع $buyer';
+  }
+
+  @override
+  String assimeCloseDelivered(String time) {
+    return 'تم تأكيد الطلب وتسليمه · $time';
+  }
+
+  @override
+  String assimeCloseSent(String buyer) {
+    return 'تلقى $buyer للتو رمز تأكيد في محادثتكما على Assimé.';
+  }
+
+  @override
+  String assimeCloseAsk(int digits, String buyer) {
+    return 'اطلب منه الرمز المكوّن من $digits أرقام وأدخله: يُغلق البيع ويُدعى $buyer إلى تقييمك.';
+  }
+
+  @override
+  String assimeCloseFinalPrice(String price) {
+    return 'السعر النهائي: $price، لا يراه إلا أنت والمشتري.';
+  }
+
+  @override
+  String get assimeCloseSafety =>
+      'سلّم السلعة يدًا بيد في مكان عام. لا تحصّل Pokou أي دفعة ولن تطلب منك أبدًا رمزك السري لـ Mobile Money.';
+
+  @override
+  String assimeCloseNoCode(String buyer) {
+    return 'لم يتلقَّ $buyer رمزًا؟';
+  }
 }
