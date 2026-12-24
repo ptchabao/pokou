@@ -4073,9 +4073,6 @@ class LEs extends L {
   String get statusNobodySeen => 'Todavía no lo ha visto nadie.';
 
   @override
-  String get statusBoostFailed => 'No se pudo impulsar el estado.';
-
-  @override
   String get statusDeleteTitle => '¿Eliminar este estado?';
 
   @override
@@ -4088,9 +4085,6 @@ class LEs extends L {
   @override
   String get statusPublishFailed =>
       'No se pudo publicar: revisa tu conexión e inténtalo de nuevo.';
-
-  @override
-  String get statusBoostAction => 'Impulsar este estado · 1 000 FCFA';
 
   @override
   String get modulesSubtitle => 'Añade lo que te sirva, deja el resto';
@@ -17406,6 +17400,17 @@ class LEs extends L {
   String get comAdminTag => 'admin';
 
   @override
+  String get captureBlockedTitle => 'Captura de pantalla bloqueada';
+
+  @override
   String get captureBlockedNote =>
-      'Las capturas de pantalla de los estados están bloqueadas para proteger la privacidad.';
+      'Los estados están protegidos para respetar la privacidad de su autor. La captura da una imagen negra.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Las fotos de perfil están protegidas. La captura de pantalla da una imagen negra.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Lápiz: cambia el color de la foto o del vídeo. Texto: escribe encima. Música: elige un fragmento.';
 }

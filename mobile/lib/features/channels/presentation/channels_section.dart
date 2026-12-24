@@ -11,7 +11,6 @@ import 'channel_controller.dart';
 import 'channel_editor_screen.dart';
 import 'channel_screen.dart';
 import 'channel_search_screen.dart';
-import 'channel_certification_screen.dart';
 import 'channel_avatar.dart';
 import 'channel_skeletons.dart';
 import 'channel_tools_screens.dart';
@@ -401,20 +400,6 @@ class _ChannelTile extends StatelessWidget {
                 ],
               ),
             ),
-            // La certification ne se propose qu'au PROPRIÉTAIRE, et
-            // seulement tant qu'elle manque : un badge déjà obtenu se voit
-            // dans le titre, le reproposer laisserait croire qu'il a expiré.
-            if (channel.isOwner && !channel.isVerified)
-              IconButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        ChannelCertificationScreen(channel: channel),
-                  ),
-                ),
-                icon: const Icon(Icons.verified_outlined),
-                tooltip: L.of(context).certifyTooltip,
-              ),
             if (channel.isAdmin) ...[
               IconButton(
                 onPressed: onInvite,

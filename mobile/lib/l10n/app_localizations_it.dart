@@ -4082,9 +4082,6 @@ class LIt extends L {
   String get statusNobodySeen => 'Nessuno l\'ha ancora visto.';
 
   @override
-  String get statusBoostFailed => 'Impossibile mettere in evidenza lo stato.';
-
-  @override
   String get statusDeleteTitle => 'Eliminare questo stato?';
 
   @override
@@ -4098,9 +4095,6 @@ class LIt extends L {
   @override
   String get statusPublishFailed =>
       'Pubblicazione impossibile: controlla la connessione e riprova.';
-
-  @override
-  String get statusBoostAction => 'Metti in evidenza questo stato · 1 000 FCFA';
 
   @override
   String get modulesSubtitle => 'Aggiungi ciò che ti serve, lascia il resto';
@@ -17430,6 +17424,17 @@ class LIt extends L {
   String get comAdminTag => 'admin';
 
   @override
+  String get captureBlockedTitle => 'Screenshot bloccato';
+
+  @override
   String get captureBlockedNote =>
-      'Gli screenshot degli stati sono bloccati per proteggere la privacy.';
+      'Gli stati sono protetti per rispettare la privacy del loro autore. Lo screenshot produce un’immagine nera.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Le foto del profilo sono protette. Lo screenshot produce un’immagine nera.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Matita: cambia il colore della foto o del video. Testo: scrivi sopra. Musica: scegli un estratto.';
 }

@@ -4056,9 +4056,6 @@ class LEn extends L {
   String get statusNobodySeen => 'Nobody has seen it yet.';
 
   @override
-  String get statusBoostFailed => 'Could not boost the status.';
-
-  @override
   String get statusDeleteTitle => 'Delete this status?';
 
   @override
@@ -4071,9 +4068,6 @@ class LEn extends L {
   @override
   String get statusPublishFailed =>
       'Couldn\'t publish — check your connection and try again.';
-
-  @override
-  String get statusBoostAction => 'Boost this status · 1,000 FCFA';
 
   @override
   String get modulesSubtitle => 'Add what serves you, leave the rest';
@@ -17332,6 +17326,17 @@ class LEn extends L {
   String get comAdminTag => 'admin';
 
   @override
+  String get captureBlockedTitle => 'Screenshot blocked';
+
+  @override
   String get captureBlockedNote =>
-      'Screenshots of statuses are blocked to protect privacy.';
+      'Statuses are protected to respect their author’s privacy. A screenshot gives a black image.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Profile photos are protected. A screenshot gives a black image.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Pencil: change the colour of the photo or video. Text: write over it. Music: pick a clip.';
 }

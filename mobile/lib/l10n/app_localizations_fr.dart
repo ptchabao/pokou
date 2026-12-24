@@ -4082,9 +4082,6 @@ class LFr extends L {
   String get statusNobodySeen => 'Personne ne l\'a encore vu.';
 
   @override
-  String get statusBoostFailed => 'Boost du statut impossible.';
-
-  @override
   String get statusDeleteTitle => 'Supprimer ce statut ?';
 
   @override
@@ -4098,9 +4095,6 @@ class LFr extends L {
   @override
   String get statusPublishFailed =>
       'Publication impossible — vérifie ta connexion et réessaie.';
-
-  @override
-  String get statusBoostAction => 'Booster ce statut · 1 000 FCFA';
 
   @override
   String get modulesSubtitle => 'Ajoute ce qui te sert, laisse le reste';
@@ -17438,6 +17432,17 @@ class LFr extends L {
   String get comAdminTag => 'admin';
 
   @override
+  String get captureBlockedTitle => 'Capture d’écran bloquée';
+
+  @override
   String get captureBlockedNote =>
-      'Les captures d’écran des statuts sont bloquées pour protéger la vie privée.';
+      'Les statuts sont protégés pour respecter la vie privée de leur auteur. La capture donne une image noire.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Les photos de profil sont protégées. La capture d’écran donne une image noire.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Crayon : change la couleur de la photo ou de la vidéo. Texte : écris par-dessus. Musique : choisis un extrait.';
 }

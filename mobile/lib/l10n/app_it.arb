@@ -1174,12 +1174,10 @@
   "statusViewersUnavailable": "Elenco delle visualizzazioni non disponibile.",
   "statusSeenBy": "Visto da {count}",
   "statusNobodySeen": "Nessuno l'ha ancora visto.",
-  "statusBoostFailed": "Impossibile mettere in evidenza lo stato.",
   "statusDeleteTitle": "Eliminare questo stato?",
   "statusDeleteBody": "Scomparirà per tutti quelli che possono vederlo.",
   "statusDeleteFailed": "Eliminazione impossibile: controlla la connessione.",
   "statusPublishFailed": "Pubblicazione impossibile: controlla la connessione e riprova.",
-  "statusBoostAction": "Metti in evidenza questo stato · 1 000 FCFA",
   "modulesSubtitle": "Aggiungi ciò che ti serve, lascia il resto",
   "modulePaymentFailed": "Impossibile avviare il pagamento.",
   "deeplinkFollowedChannel": "Iscritto al canale «{name}»",
@@ -4714,5 +4712,8 @@
   "comJoinedGroupNote": "Sei entrato nel gruppo dalla comunità.",
   "comReplyPrivately": "Rispondi in privato",
   "comAdminTag": "admin",
-  "captureBlockedNote": "Gli screenshot degli stati sono bloccati per proteggere la privacy."
+  "captureBlockedTitle": "Screenshot bloccato",
+  "captureBlockedNote": "Gli stati sono protetti per rispettare la privacy del loro autore. Lo screenshot produce un’immagine nera.",
+  "captureBlockedProfile": "Le foto del profilo sono protette. Lo screenshot produce un’immagine nera.",
+  "statusMediaToolsHint": "Matita: cambia il colore della foto o del video. Testo: scrivi sopra. Musica: scegli un estratto."
 }

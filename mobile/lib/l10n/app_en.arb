@@ -1174,12 +1174,10 @@
   "statusViewersUnavailable": "Viewer list unavailable.",
   "statusSeenBy": "Seen by {count}",
   "statusNobodySeen": "Nobody has seen it yet.",
-  "statusBoostFailed": "Could not boost the status.",
   "statusDeleteTitle": "Delete this status?",
   "statusDeleteBody": "It will disappear for everyone who can see it.",
   "statusDeleteFailed": "Couldn't delete — check your connection.",
   "statusPublishFailed": "Couldn't publish — check your connection and try again.",
-  "statusBoostAction": "Boost this status · 1,000 FCFA",
   "modulesSubtitle": "Add what serves you, leave the rest",
   "modulePaymentFailed": "The payment could not be started.",
   "deeplinkFollowedChannel": "Subscribed to the channel “{name}”",
@@ -4770,5 +4768,8 @@
   "comJoinedGroupNote": "You joined the group from the community.",
   "comReplyPrivately": "Reply privately",
   "comAdminTag": "admin",
-  "captureBlockedNote": "Screenshots of statuses are blocked to protect privacy."
+  "captureBlockedTitle": "Screenshot blocked",
+  "captureBlockedNote": "Statuses are protected to respect their author’s privacy. A screenshot gives a black image.",
+  "captureBlockedProfile": "Profile photos are protected. A screenshot gives a black image.",
+  "statusMediaToolsHint": "Pencil: change the colour of the photo or video. Text: write over it. Music: pick a clip."
 }

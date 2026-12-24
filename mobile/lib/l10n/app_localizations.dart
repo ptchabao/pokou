@@ -7149,12 +7149,6 @@ abstract class L {
   /// **'Personne ne l\'a encore vu.'**
   String get statusNobodySeen;
 
-  /// No description provided for @statusBoostFailed.
-  ///
-  /// In fr, this message translates to:
-  /// **'Boost du statut impossible.'**
-  String get statusBoostFailed;
-
   /// No description provided for @statusDeleteTitle.
   ///
   /// In fr, this message translates to:
@@ -7178,12 +7172,6 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Publication impossible — vérifie ta connexion et réessaie.'**
   String get statusPublishFailed;
-
-  /// No description provided for @statusBoostAction.
-  ///
-  /// In fr, this message translates to:
-  /// **'Booster ce statut · 1 000 FCFA'**
-  String get statusBoostAction;
 
   /// No description provided for @modulesSubtitle.
   ///
@@ -28391,11 +28379,29 @@ abstract class L {
   /// **'admin'**
   String get comAdminTag;
 
+  /// No description provided for @captureBlockedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capture d’écran bloquée'**
+  String get captureBlockedTitle;
+
   /// No description provided for @captureBlockedNote.
   ///
   /// In fr, this message translates to:
-  /// **'Les captures d’écran des statuts sont bloquées pour protéger la vie privée.'**
+  /// **'Les statuts sont protégés pour respecter la vie privée de leur auteur. La capture donne une image noire.'**
   String get captureBlockedNote;
+
+  /// No description provided for @captureBlockedProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les photos de profil sont protégées. La capture d’écran donne une image noire.'**
+  String get captureBlockedProfile;
+
+  /// No description provided for @statusMediaToolsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crayon : change la couleur de la photo ou de la vidéo. Texte : écris par-dessus. Musique : choisis un extrait.'**
+  String get statusMediaToolsHint;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

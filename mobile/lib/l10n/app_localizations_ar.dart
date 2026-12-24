@@ -4088,9 +4088,6 @@ class LAr extends L {
   String get statusNobodySeen => 'لم يشاهده أحد بعد.';
 
   @override
-  String get statusBoostFailed => 'تعذّر تعزيز الحالة.';
-
-  @override
   String get statusDeleteTitle => 'حذف هذه الحالة؟';
 
   @override
@@ -4102,9 +4099,6 @@ class LAr extends L {
   @override
   String get statusPublishFailed =>
       'تعذّر النشر — تحقّق من اتصالك وأعد المحاولة.';
-
-  @override
-  String get statusBoostAction => 'عزّز هذه الحالة · 1000 فرنك';
 
   @override
   String get modulesSubtitle => 'أضف ما يفيدك، ودع الباقي';
@@ -17285,6 +17279,17 @@ class LAr extends L {
   String get comAdminTag => 'مشرف';
 
   @override
+  String get captureBlockedTitle => 'لقطة الشاشة محظورة';
+
+  @override
   String get captureBlockedNote =>
-      'لقطات الشاشة للحالات محظورة لحماية الخصوصية.';
+      'الحالات محمية احترامًا لخصوصية صاحبها. تظهر لقطة الشاشة صورة سوداء.';
+
+  @override
+  String get captureBlockedProfile =>
+      'صور الملفات الشخصية محمية. تظهر لقطة الشاشة صورة سوداء.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'القلم: يغيّر لون الصورة أو الفيديو. النص: اكتب فوقها. الموسيقى: اختر مقطعًا.';
 }

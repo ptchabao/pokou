@@ -1174,12 +1174,10 @@
   "statusViewersUnavailable": "قائمة المشاهدات غير متاحة.",
   "statusSeenBy": "شاهده {count}",
   "statusNobodySeen": "لم يشاهده أحد بعد.",
-  "statusBoostFailed": "تعذّر تعزيز الحالة.",
   "statusDeleteTitle": "حذف هذه الحالة؟",
   "statusDeleteBody": "ستختفي لدى كل من يمكنه رؤيتها.",
   "statusDeleteFailed": "تعذّر الحذف — تحقّق من اتصالك.",
   "statusPublishFailed": "تعذّر النشر — تحقّق من اتصالك وأعد المحاولة.",
-  "statusBoostAction": "عزّز هذه الحالة · 1000 فرنك",
   "modulesSubtitle": "أضف ما يفيدك، ودع الباقي",
   "modulePaymentFailed": "تعذّر بدء الدفع.",
   "deeplinkFollowedChannel": "تم الاشتراك في قناة «{name}»",
@@ -4714,5 +4712,8 @@
   "comJoinedGroupNote": "انضممت إلى المجموعة من المجتمع.",
   "comReplyPrivately": "الرد بشكل خاص",
   "comAdminTag": "مشرف",
-  "captureBlockedNote": "لقطات الشاشة للحالات محظورة لحماية الخصوصية."
+  "captureBlockedTitle": "لقطة الشاشة محظورة",
+  "captureBlockedNote": "الحالات محمية احترامًا لخصوصية صاحبها. تظهر لقطة الشاشة صورة سوداء.",
+  "captureBlockedProfile": "صور الملفات الشخصية محمية. تظهر لقطة الشاشة صورة سوداء.",
+  "statusMediaToolsHint": "القلم: يغيّر لون الصورة أو الفيديو. النص: اكتب فوقها. الموسيقى: اختر مقطعًا."
 }

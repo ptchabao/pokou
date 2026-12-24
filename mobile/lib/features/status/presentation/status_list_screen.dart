@@ -1,13 +1,9 @@
 import '../../marketplace/presentation/assime_extras.dart';
 
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../../core/country/country_config.dart';
 import '../../../core/widgets/pokou_back_button.dart';
-import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/theme/app_radius.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,8 +58,9 @@ class _StatusListScreenState extends ConsumerState<StatusListScreen> {
     WidgetRef ref,
     StatusFeedItem item,
   ) async {
-    await Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => StoryViewerScreen(item: item)));
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => StoryViewerScreen(item: item)));
     ref.invalidate(statusFeedProvider);
   }
 
@@ -83,29 +80,12 @@ class _StatusListScreenState extends ConsumerState<StatusListScreen> {
     final l = L.of(context);
     final myUserId = ref.watch(authControllerProvider).user?.id;
     final feedAsync = ref.watch(statusFeedProvider);
-    // Onglet (rien où revenir) : titre et loupe en haut, crayon et appareil
-    // photo en boutons flottants (maquette Lot 1 · 2). Poussé depuis la bande
-    // des Discussions : l'en-tête de STA-1, avec retour, appareil et crayon.
-    final asTab = !Navigator.of(context).canPop();
     final query = _search.text.trim().toLowerCase();
     bool matches(StatusFeedItem item) =>
         query.isEmpty || item.displayName.toLowerCase().contains(query);
-    final lot1 = isLot1(ref.watch(currentCountryConfigProvider).modules);
     final audience = ref.watch(statusPrivacyProvider).valueOrNull;
 
     return Scaffold(
-      floatingActionButton: asTab
-          ? _StatusFabs(
-              lift: math.max(
-                0.0,
-                MediaQuery.paddingOf(context).bottom -
-                    MediaQuery.viewPaddingOf(context).bottom,
-              ),
-              onText: () => _openComposer(context, ref),
-              onCamera: () =>
-                  _openComposer(context, ref, start: StatusComposerStart.photo),
-            )
-          : null,
       // Un fond plein : ouvert par-dessus la coquille (« Tout voir » de la
       // bande des statuts), l'écran n'a plus le fond de la coquille derrière
       // lui, et un fond transparent laissait voir du noir.
@@ -137,7 +117,7 @@ class _StatusListScreenState extends ConsumerState<StatusListScreen> {
                     tooltip: l.statusSearchTooltip,
                     onPressed: () => setState(() => _searching = true),
                   ),
-                  if (!asTab) ...[
+                  ...[
                     const SizedBox(width: 8),
                     PokouAppBarAction(
                       icon: Icons.photo_camera_outlined,
@@ -160,11 +140,9 @@ class _StatusListScreenState extends ConsumerState<StatusListScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async {
-                  if (!lot1) {
-                    ref.invalidate(myChannelsProvider);
-                    ref.invalidate(suggestedChannelsProvider);
-                    ref.invalidate(adFeedProvider('STATUS'));
-                  }
+                  ref.invalidate(myChannelsProvider);
+                  ref.invalidate(suggestedChannelsProvider);
+                  ref.invalidate(adFeedProvider('STATUS'));
                   ref.invalidate(statusPrivacyProvider);
                   ref.invalidate(statusFeedProvider);
                   await ref.read(statusFeedProvider.future);
@@ -213,9 +191,9 @@ class _StatusListScreenState extends ConsumerState<StatusListScreen> {
                         final myStatus = mine;
                         // Une seule place sponsorisée, jamais devant les
                         // proches, et jamais au lot 1.
-                        final sponsored = lot1
-                            ? null
-                            : ref.watch(sponsoredStatusProvider).valueOrNull;
+                        final sponsored = ref
+                            .watch(sponsoredStatusProvider)
+                            .valueOrNull;
                         return [
                           _MyStatusCard(
                             mine: myStatus,
@@ -293,7 +271,7 @@ class _StatusListScreenState extends ConsumerState<StatusListScreen> {
                         ref.invalidate(statusPrivacyProvider);
                       },
                     ),
-                    if (!lot1) ...[
+                    ...[
                       const SizedBox(height: 24),
                       // Les publicités vendues pour l'emplacement « Statuts »,
                       // SOUS la liste : une publicité déguisée en statut d'ami
@@ -374,54 +352,6 @@ class _StatusSearchBar extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Maquette Lot 1 · 2 : le crayon (statut texte) en petit bouton, l'appareil
-/// photo (statut photo) en grand, au-dessus de la barre du bas.
-class _StatusFabs extends StatelessWidget {
-  const _StatusFabs({
-    required this.lift,
-    required this.onText,
-    required this.onCamera,
-  });
-
-  final double lift;
-  final VoidCallback onText;
-  final VoidCallback onCamera;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return Padding(
-      padding: EdgeInsets.only(bottom: lift),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          FloatingActionButton.small(
-            heroTag: 'status-text',
-            tooltip: l.statusNewTitle,
-            backgroundColor: AppColors.surface,
-            foregroundColor: AppColors.accentPrimary,
-            onPressed: onText,
-            child: const Icon(Icons.edit_outlined),
-          ),
-          const SizedBox(height: 14),
-          FloatingActionButton(
-            heroTag: 'status-camera',
-            tooltip: l.statusCamera,
-            backgroundColor: AppColors.accentPrimary,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            onPressed: onCamera,
-            child: const Icon(Icons.photo_camera_outlined, size: 26),
-          ),
-        ],
       ),
     );
   }

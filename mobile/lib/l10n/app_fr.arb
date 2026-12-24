@@ -1871,12 +1871,10 @@
     }
   },
   "statusNobodySeen": "Personne ne l'a encore vu.",
-  "statusBoostFailed": "Boost du statut impossible.",
   "statusDeleteTitle": "Supprimer ce statut ?",
   "statusDeleteBody": "Il disparaîtra pour tous ceux qui peuvent le voir.",
   "statusDeleteFailed": "Suppression impossible — vérifie ta connexion.",
   "statusPublishFailed": "Publication impossible — vérifie ta connexion et réessaie.",
-  "statusBoostAction": "Booster ce statut · 1 000 FCFA",
   "modulesSubtitle": "Ajoute ce qui te sert, laisse le reste",
   "modulePaymentFailed": "Le paiement n'a pas pu être lancé.",
   "deeplinkFollowedChannel": "Abonné à la chaîne « {name} »",
@@ -10796,5 +10794,8 @@
   "comJoinedGroupNote": "Tu as rejoint le groupe depuis la communauté.",
   "comReplyPrivately": "Répondre en privé",
   "comAdminTag": "admin",
-  "captureBlockedNote": "Les captures d’écran des statuts sont bloquées pour protéger la vie privée."
+  "captureBlockedTitle": "Capture d’écran bloquée",
+  "captureBlockedNote": "Les statuts sont protégés pour respecter la vie privée de leur auteur. La capture donne une image noire.",
+  "captureBlockedProfile": "Les photos de profil sont protégées. La capture d’écran donne une image noire.",
+  "statusMediaToolsHint": "Crayon : change la couleur de la photo ou de la vidéo. Texte : écris par-dessus. Musique : choisis un extrait."
 }

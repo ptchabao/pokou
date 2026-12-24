@@ -1174,12 +1174,10 @@
   "statusViewersUnavailable": "Lista de vistas no disponible.",
   "statusSeenBy": "Visto por {count}",
   "statusNobodySeen": "Todavía no lo ha visto nadie.",
-  "statusBoostFailed": "No se pudo impulsar el estado.",
   "statusDeleteTitle": "¿Eliminar este estado?",
   "statusDeleteBody": "Desaparecerá para todos los que pueden verlo.",
   "statusDeleteFailed": "No se pudo eliminar: revisa tu conexión.",
   "statusPublishFailed": "No se pudo publicar: revisa tu conexión e inténtalo de nuevo.",
-  "statusBoostAction": "Impulsar este estado · 1 000 FCFA",
   "modulesSubtitle": "Añade lo que te sirva, deja el resto",
   "modulePaymentFailed": "No se pudo iniciar el pago.",
   "deeplinkFollowedChannel": "Suscrito al canal «{name}»",
@@ -4714,5 +4712,8 @@
   "comJoinedGroupNote": "Te uniste al grupo desde la comunidad.",
   "comReplyPrivately": "Responder en privado",
   "comAdminTag": "admin",
-  "captureBlockedNote": "Las capturas de pantalla de los estados están bloqueadas para proteger la privacidad."
+  "captureBlockedTitle": "Captura de pantalla bloqueada",
+  "captureBlockedNote": "Los estados están protegidos para respetar la privacidad de su autor. La captura da una imagen negra.",
+  "captureBlockedProfile": "Las fotos de perfil están protegidas. La captura de pantalla da una imagen negra.",
+  "statusMediaToolsHint": "Lápiz: cambia el color de la foto o del vídeo. Texto: escribe encima. Música: elige un fragmento."
 }
