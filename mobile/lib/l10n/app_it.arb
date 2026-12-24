@@ -1529,7 +1529,7 @@
   "moreConsents": "Statistiche e comunicazioni",
   "navHonam": "Honam",
   "honamSubtitle": "Farmacie e consegna",
-  "honamIntro": "Una farmacia vicina ti invia un preventivo. Pagalo dal tuo wallet e un corriere te lo consegna.",
+  "honamIntro": "Una farmacia vicina ti invia un preventivo. Pagalo dal tuo compte Mobile Money e un corriere te lo consegna.",
   "honamSend": "Invia una ricetta",
   "honamPhotograph": "Fotografa la ricetta",
   "honamFromGallery": "Scegli una foto",
@@ -1564,7 +1564,7 @@
   "honamDelivery": "Consegna",
   "honamTotal": "Totale da pagare",
   "honamAcceptQuote": "Accetta il preventivo",
-  "honamPayTo": "Invia {amount} dal tuo wallet al {phone} (la farmacia), poi conferma.",
+  "honamPayTo": "Invia {amount} dal tuo compte Mobile Money al {phone} (la farmacia), poi conferma.",
   "honamDeclarePaid": "Ho pagato la farmacia",
   "honamPaidDeclared": "Pagamento segnalato: la farmacia lo confermerà.",
   "honamPaymentNotReceived": "La farmacia non ha ricevuto il pagamento. Controlla numero e importo.",
@@ -1580,7 +1580,7 @@
   "honamOrderMessages": "Messaggi dell'ordine",
   "honamWriteMessage": "Scrivi un messaggio",
   "honamCourierMode": "Modalità corriere",
-  "honamCourierJoin": "Diventa corriere Win Pokou",
+  "honamCourierJoin": "Unisciti a Win Pokou",
   "honamCourierJoinBody": "5 corse di prova senza commissione per un mese. Poi: adesione Win Pokou e pacchetto prepagato.",
   "honamRidesLeft": "Corse rimanenti: {count}",
   "honamUnlimited": "Corse illimitate",
@@ -1637,7 +1637,7 @@
   "honamCancelAll": "Annullare tutto",
   "honamRefundDelay": "La farmacia ti rimborsa entro 2 ore, sul numero che ha pagato.",
   "honamZones": "Zone e orari (es. Bè, Tokoin — sere)",
-  "honamWallet": "Numero del wallet che riceve i pagamenti",
+  "honamWallet": "Numero del compte Mobile Money che riceve i pagamenti",
   "honamRules": "Accetto le regole d'oro: consegno il pacco solo con il codice, non guardo le ricette, resto cortese.",
   "honamApply": "Invia la candidatura",
   "honamPending": "Candidatura inviata: il team Pokou la sta verificando.",
@@ -2331,7 +2331,7 @@
   "honamUiHeadQuoted": "Il tuo preventivo è arrivato",
   "honamUiHelpQuoted": "Controlla gli articoli e il totale, poi accetta il preventivo.",
   "honamUiHeadAccepted": "Paga la farmacia",
-  "honamUiHelpAccepted": "Invia l'importo dal tuo wallet, poi conferma il pagamento.",
+  "honamUiHelpAccepted": "Invia l'importo dal tuo compte Mobile Money, poi conferma il pagamento.",
   "honamUiHeadPaid": "Ordine in preparazione",
   "honamUiHelpPaid": "La farmacia prepara il tuo pacco. Tieni a portata di mano il codice di consegna.",
   "honamUiHeadReady": "Il tuo pacco è pronto",
@@ -2937,7 +2937,7 @@
   "offiOpen": "Ouverte",
   "offiHidden": "Non visible",
   "offiSuspended": "Pharmacie suspendue : {reason}",
-  "offiWalletNotVerified": "Les patients ne vous voient pas encore : votre wallet doit être vérifié par l’équipe Pokou.",
+  "offiWalletNotVerified": "Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.",
   "offiRenewToShow": "Les patients ne vous voient plus : abonnement ou crédit à renouveler.",
   "offiPatient": "Patiente",
   "offiAgoNow": "à l’instant",
@@ -2974,7 +2974,7 @@
   "offiTagRejected": "Refusée",
   "offiTagExpired": "Expirée",
   "offiTagRefunded": "Remboursée",
-  "offiAwaitedOnWallet": "{amount} attendus sur votre wallet",
+  "offiAwaitedOnWallet": "{amount} attendus sur votre compte Mobile Money",
   "offiPaidAt": "Payée {amount} à {time}",
   "offiNoCourierYet": "Aucun coursier pour l’instant",
   "offiDeliveredBy": "Livrée à {time} · {courier}",
@@ -3053,7 +3053,7 @@
   "offiQuoteSentAt": "Devis envoyé à {time}",
   "offiPatientRemindedAt": "{patient} · relancée à {time}",
   "offiAmountAwaited": "Montant attendu",
-  "offiOnYourWallet": "Sur votre wallet · {wallet}",
+  "offiOnYourWallet": "Sur votre compte Mobile Money · {wallet}",
   "offiPending": "En attente",
   "offiPatientDeclaredPaid": "{patient} a signalé son paiement à {time}",
   "offiCheckBeforeValidating": "Vérifiez la réception dans votre application Mobile Money ou dans le SMS de l’opérateur avant de valider. L’argent ne passe pas par Pokou.",
@@ -3065,7 +3065,7 @@
   "offiPaymentFinallyReceived": "Paiement reçu finalement",
   "offiNotYetReceived": "Pas encore reçu",
   "offiConfirmPaymentTitle": "Paiement reçu ?",
-  "offiConfirmPaymentBody": "Confirmez-vous avoir reçu {amount} sur votre wallet ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.",
+  "offiConfirmPaymentBody": "Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.",
   "offiConfirmPaymentYes": "Oui, reçu",
   "offiCancelOrder": "Annuler la commande",
   "offiCancelOrderTitle": "Annuler la commande ?",
@@ -3148,7 +3148,7 @@
   "offiCourierAcceptsHint": "Vous voyez son nom, et l’écran passe à la livraison",
   "offiCoursePaidToCourier": "Course payée au coursier",
   "offiBy": "Par",
-  "offiByYourWallet": "Votre pharmacie, sur son wallet",
+  "offiByYourWallet": "Votre pharmacie, sur son compte Mobile Money",
   "offiSealedNote": "Le colis reste fermé, au nom de {patient}. Le coursier ne voit ni l’ordonnance ni les produits.",
   "offiNoCourierTitle": "Aucun coursier disponible",
   "offiNoCourierBody": "Aucun coursier n’a accepté la course depuis {minutes} minutes.",
@@ -3178,7 +3178,7 @@
   "offiDeliveredTo": "Livrée à {patient}",
   "offiCodeEnteredBy": "Code saisi par {courier} à {time}",
   "offiToSettle": "À régler",
-  "offiPayCourierOn": "Payez {courier} sur son wallet :",
+  "offiPayCourierOn": "Payez {courier} sur son compte Mobile Money :",
   "offiNoFeeOnPayment": "Pokou ne prélève rien sur ce paiement.",
   "offiPaidToCourier": "Course reversée à {courier}",
   "offiIPaid": "J’ai payé {courier}",
@@ -3282,13 +3282,13 @@
   "offiAccountTitle": "Compte",
   "offiOpeningHours": "Horaires",
   "offiCounterPhone": "Téléphone du comptoir",
-  "offiReceivingWallet": "Wallet de réception",
+  "offiReceivingWallet": "Compte Mobile Money de réception",
   "offiWalletVerified": "vérifié",
   "offiWalletPending": "vérification en attente",
   "offiAttachedCount": "{count} rattaché(s)",
   "offiOnDuty": "Pharmacie de garde",
   "offiOnDutyHint": "Les patients voient la mention « De garde » dans l’annuaire.",
-  "offiTeamNote": "Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.",
+  "offiTeamNote": "Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.",
   "courierTransportMoto": "moto",
   "courierTransportBike": "vélo",
   "courierTransportWalk": "à pied",
@@ -3329,17 +3329,17 @@
   "honamPMore": "Plus d’options",
   "honamPMyOrder": "Ma commande",
   "honamPNothingPaid": "{pharmacy} · rien n’a été payé",
-  "honamPOnItsWallet": "Sur son application de wallet",
+  "honamPOnItsWallet": "Sur son application de compte Mobile Money",
   "honamPOrderOf": "Commande de {pharmacy}",
   "honamPPaidOrderOf": "{pharmacy} · commande payée",
   "honamPPast": "Passées",
   "honamPPastQuestion": "Une question sur une commande passée ? Ouvre-la : la discussion avec la pharmacie y reste.",
   "honamPPayAmount": "Payer {amount}",
-  "honamPPayDirectly": "Tu paies la pharmacie directement depuis ton wallet. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.",
+  "honamPPayDirectly": "Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.",
   "honamPPayTitle": "Payer la pharmacie",
   "honamPPharmacyHonam": "{pharmacy} · Honam",
   "honamPPhotoAdded": "Photo ajoutée",
-  "honamPPhotoHelp": "Vérifie que toute la page est visible, nom du médecin compris.",
+  "honamPPhotoHelp": "Tutta la pagina è visibile, compreso il nome del medico.",
   "honamPPillCancelled": "Annulée",
   "honamPPillDelivered": "Livrée",
   "honamPPillExpired": "Expirée",
@@ -3397,7 +3397,7 @@
   "courierAddZone": "Ajouter un quartier",
   "courierAddressNotFound": "Adresse introuvable",
   "courierAddressNotFoundBody": "{name} est prévenu(e) et peut te guider par message",
-  "courierAfterHandover": "Après la remise : la course est décomptée de ton essai ou de ton pack, et {pharmacy} te paie {amount} sur ton wallet. Tu confirmes la réception dans le mode coursier.",
+  "courierAfterHandover": "Après la remise : la course est décomptée de ton essai ou de ton pack, et {pharmacy} te paie {amount} sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.",
   "courierAfternoon": "Après-midi",
   "courierAlreadyValidated": "Déjà validé",
   "courierAnswerIn30": "Réponds dans 30 secondes",
@@ -3444,7 +3444,7 @@
   "courierDocVoter": "Carte d’électeur",
   "courierDone": "Terminé",
   "courierEarned": "{amount} gagnés",
-  "courierEarningsNote": "Chaque pharmacie te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.",
+  "courierEarningsNote": "Chaque pharmacie te paie la course sur ton compte Mobile Money {wallet}. Un paiement en retard se signale depuis la course.",
   "courierEarningsTitle": "Mes courses et gains",
   "courierEnterCode": "Saisir le code",
   "courierEvening": "Soir",
@@ -3470,7 +3470,7 @@
   "courierHowMuch": "Combien je peux gagner ?",
   "courierHt": "{amount} HT",
   "courierIdDocument": "Pièce d’identité",
-  "courierIdNameNotice": "Le nom de ta pièce doit être celui du titulaire de ton wallet.",
+  "courierIdNameNotice": "Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.",
   "courierIdPrivacy": "Ta pièce sert seulement à vérifier ton identité. Elle est chiffrée et supprimée 30 jours après la décision.",
   "courierInviteMessage": "Livre pour Honam avec moi : payé à chaque course, près de chez toi. Mon code : {code} — {link}",
   "courierInviteSubtitle": "{count} courses offertes après sa première livraison",
@@ -3481,7 +3481,7 @@
   "courierItemBack": "Verso de la pièce illisible",
   "courierItemFront": "Recto de la pièce illisible",
   "courierItemSelfie": "Selfie",
-  "courierItemWallet": "Wallet",
+  "courierItemWallet": "Compte Mobile Money",
   "courierItinerary": "Itinéraire",
   "courierKmAfterPickup": "{km} km après le retrait",
   "courierKmFromYou": "à {km} km de toi",
@@ -3499,7 +3499,7 @@
   "courierMoreRides": "Courses en plus ce mois-ci",
   "courierMorning": "Matin",
   "courierNeedAge": "18 ans ou plus, une pièce d’identité",
-  "courierNeedPhone": "Un smartphone et un wallet mobile money",
+  "courierNeedPhone": "Un smartphone et un compte Mobile Money mobile money",
   "courierNeedVehicle": "Une moto, un vélo, ou tes pieds pour les courses proches",
   "courierNetForYou": "Net pour toi",
   "courierNewRide": "Nouvelle course",
@@ -3526,9 +3526,9 @@
   "courierPackLine": "Pack {pack}",
   "courierPackRides": "{pack} · {count} courses",
   "courierPaid": "Payée",
-  "courierPaidByPharmacy": "versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi",
-  "courierPaidByPharmacyShort": "payés par la pharmacie sur ton wallet",
-  "courierPaidOnYourWallet": "Payée par la pharmacie sur ton wallet.",
+  "courierPaidByPharmacy": "versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi",
+  "courierPaidByPharmacyShort": "payés par la pharmacie sur ton compte Mobile Money",
+  "courierPaidOnYourWallet": "Payée par la pharmacie sur ton compte Mobile Money.",
   "courierPaidRides": "{count, plural, =0{aucune course payée} =1{1 course payée} other{{count} courses payées}}",
   "courierPayByCashPay": "Payer {amount} par CashPay",
   "courierPending": "En attente",
@@ -3571,7 +3571,7 @@
   "courierRule1": "Le colis reste fermé",
   "courierRule1Body": "Tu ne vois ni l’ordonnance ni les produits.",
   "courierRule2": "Tu n’encaisses rien du patient",
-  "courierRule2Body": "La pharmacie te paie la course sur ton wallet.",
+  "courierRule2Body": "La pharmacie te paie la course sur ton compte Mobile Money.",
   "courierRule3": "Le code vient du patient",
   "courierRule3Body": "Il s’affiche dans son application, à la remise.",
   "courierRule4": "3 défauts, compte suspendu",
@@ -3597,7 +3597,7 @@
   "courierSmsCode": "Code reçu par SMS",
   "courierStepBefore": "Avant de commencer",
   "courierStepIdentity": "Ton identité",
-  "courierStepOf": "Devenir coursier · étape {step} sur {total}",
+  "courierStepOf": "Unisciti a Win Pokou · passo {step} di {total}",
   "courierStepRules": "Les règles d’or",
   "courierStepSent": "Candidature envoyée",
   "courierStepWallet": "Où recevoir tes gains",
@@ -3642,10 +3642,10 @@
   "courierWaitingOnSite": "Attente sur place",
   "courierWaitlistHelps": "Ces inscriptions aident Pokou à choisir les prochaines villes.",
   "courierWaitlistJoined": "Tu seras prévenu",
-  "courierWallet": "Wallet",
-  "courierWalletLabel": "Wallet {wallet}",
-  "courierWalletNotice": "Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.",
-  "courierWalletNumber": "Numéro du wallet",
+  "courierWallet": "Compte Mobile Money",
+  "courierWalletLabel": "Compte Mobile Money {wallet}",
+  "courierWalletNotice": "Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.",
+  "courierWalletNumber": "Numéro du compte Mobile Money",
   "courierWalletVerified": "Numéro vérifié par SMS.",
   "courierWed": "Mer.",
   "courierWelcomeBody": "Ton identité est vérifiée, {name}. Ton mode coursier est activé.",
@@ -3665,11 +3665,11 @@
   "courierZonesTitle": "Quartiers où tu livres",
   "courierRideReleased": "La course est rendue à la pharmacie, qui la réattribue. Ce n’est pas un défaut.",
   "courierParcelReturned": "Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.",
-  "courierBecomeHonam": "Devenir coursier Honam",
+  "courierBecomeHonam": "Unisciti a Win Pokou",
   "courierOfferSubtitle": "Payé à chaque course, près de chez toi",
   "courierLaunchShort": "Période de lancement · sans pack",
   "courierTrialRidesLeftShort": "{count, plural, =1{1 course d’essai restante} other{{count} courses d’essai restantes}}",
-  "courierBannerTitle": "Gagne de l’argent en livrant près de chez toi",
+  "courierBannerTitle": "Guadagna da 1 000 FCFA a corsa",
   "courierDiscover": "Découvrir",
   "courierAfterDelivery": "Livrée par {who}. Toi aussi, tu peux livrer pour Honam quand tu veux.",
   "courierLearnMore": "En savoir plus",
@@ -4041,10 +4041,10 @@
   "courierInviteOnPokou": "Su Pokou",
   "courierInviteBySms": "Non ancora su Pokou · invito via SMS",
   "courierInviteNoContact": "Nessun contatto trovato. Senza contatti selezionati, il messaggio parte con la condivisione del telefono.",
-  "courierInviteCardAdded": "La scheda «Diventa corriere Honam» viene aggiunta al messaggio.",
+  "courierInviteCardAdded": "La scheda «Unisciti a Win Pokou» viene aggiunta al messaggio.",
   "courierInviteFriendNotice": "{count, plural, =1{Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.} other{Ricevi {count} corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.}}",
   "courierInviteCodeApplied": "Codice {code} applicato",
-  "courierInviteNeeds": "Devi avere almeno 18 anni, un documento d’identità, uno smartphone e un portafoglio mobile money. Una moto, una bici, o i tuoi piedi per le corse vicine.",
+  "courierInviteNeeds": "Devi avere almeno 18 anni, un documento d’identità, uno smartphone e un conti Mobile Moneyo mobile money. Una moto, una bici, o i tuoi piedi per le corse vicine.",
   "courierInviteTrialCaption": "Appena la tua iscrizione è convalidata, senza abbonamento né pacchetto",
   "courierInviteSimpleRides": "Prime corse semplici",
   "courierInviteSimpleRidesCaption": "Ordini sotto i 15 000 FCFA, il tempo di prendere confidenza",
@@ -4060,7 +4060,7 @@
   "officineRegAddress": "Indirizzo",
   "officineRegLicense": "N. di autorizzazione all’esercizio",
   "officineRegLicenseHint": "Come riportato nel decreto",
-  "officineRegWallet": "Wallet di incasso",
+  "officineRegWallet": "Compte Mobile Money di incasso",
   "officineRegWalletHint": "Numero mobile money",
   "officineRegWalletHelp": "I pazienti ti pagano su questo numero. Deve essere intestato alla farmacia.",
   "officineRegAuthorization": "Autorizzazione all’apertura",
@@ -4081,7 +4081,7 @@
   "officineRegNoPaymentYet": "Nessun pagamento prima della verifica della tua farmacia. Poi paghi con CashPay: mobile money o carta.",
   "officineRegSend": "Invia per la verifica",
   "officineRegPendingTitle": "Verifica in corso",
-  "officineRegPendingText": "Il supporto di Pokou verifica la tua autorizzazione e il tuo wallet entro {hours} h. Ricevi una notifica appena c’è una decisione.",
+  "officineRegPendingText": "Il supporto di Pokou verifica la tua autorizzazione e il tuo compte Mobile Money entro {hours} h. Ricevi una notifica appena c’è una decisione.",
   "officineRegStepSent": "Pratica inviata",
   "officineRegToday": "Oggi, {time}",
   "officineRegOn": "Il {date} alle {time}",
@@ -4147,9 +4147,9 @@
   "officineAccountSave": "Salva",
   "officineAccountSaved": "Salvato",
   "officineAccountHoursHint": "Lun.–sab., 8–21",
-  "officineAccountWalletTitle": "Cambia il wallet di incasso",
-  "officineAccountWalletBody": "Il nuovo numero deve essere intestato alla farmacia. Il team Pokou lo verifica; nel frattempo i pazienti pagano sul wallet attuale.",
-  "officineAccountWalletPending": "Nuovo wallet in verifica: {phone}",
+  "officineAccountWalletTitle": "Cambia il compte Mobile Money di incasso",
+  "officineAccountWalletBody": "Il nuovo numero deve essere intestato alla farmacia. Il team Pokou lo verifica; nel frattempo i pazienti pagano sul compte Mobile Money attuale.",
+  "officineAccountWalletPending": "Nuovo compte Mobile Money in verifica: {phone}",
   "officineAccountWalletName": "{phone} · intestato alla farmacia",
   "officineAccountTitulaireOnly": "Solo il farmacista titolare può fare questa modifica.",
   "officineAccountPhonesNote": "Ogni telefono del banco riceve le ricette e gestisce gli ordini. I numeri restano nascosti.",
@@ -4704,5 +4704,223 @@
   "groupReceiptsReadBy": "Letto da",
   "groupReceiptsDeliveredTo": "Consegnato a",
   "groupReceiptsRemaining": "Non ancora consegnato",
-  "groupReceiptsLoadFailed": "Impossibile caricare le info del messaggio."
+  "groupReceiptsLoadFailed": "Impossibile caricare le info del messaggio.",
+  "honamPPhotoSharp": "Foto nitida",
+  "honamPPhotoBlurry": "Foto sfocata",
+  "honamPPhotoBlurryHelp": "La farmacia potrebbe non riuscire a leggere il testo. Rifai la foto, ben distesa e ben illuminata.",
+  "offiProposedAttachedHintSec": "La vedono {seconds} s prima degli altri",
+  "@offiProposedAttachedHintSec": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "officineDispatchNoAnswerSec": "{name} non ha risposto in {seconds} s",
+  "@officineDispatchNoAnswerSec": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "officineDispatchNoAnswerManySec": "{count} corrieri abituali non hanno risposto in {seconds} s",
+  "@officineDispatchNoAnswerManySec": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "offiInviteYourCouriersBodySec": "Le tue corse vengono proposte prima a loro, per {seconds} s, prima degli altri corrieri della zona. Restano liberi di accettare altre farmacie. Devono essere corrieri Pokou convalidati.",
+  "@offiInviteYourCouriersBodySec": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "courierPacksOutside": "L’adesione e i pack si pagano fuori dall’app. Qui vedi la tua adesione, il tuo pack e le corse rimaste.",
+  "courierMembershipOn": "Attiva",
+  "courierMembershipOff": "Non ancora attiva",
+  "courierCurrentPackLine": "Pack in corso",
+  "courierNoPack": "Nessuno",
+  "courierRidesLeftLine": "Corse rimaste",
+  "courierPacksTitle": "I pack",
+  "courierCurrentPack": "In corso",
+  "courierPackExhaustedOutside": "Questa corsa ti fa guadagnare {gain}. Dopo aver rinnovato il pack fuori dall’app, potrai accettare nuove corse.",
+  "@courierPackExhaustedOutside": {
+    "placeholders": {
+      "gain": {
+        "type": "String"
+      }
+    }
+  },
+  "offiInvoiceBySales": "Abbonamento e credito sono fatturati dal vostro commerciale Pokou: ricevete una fattura. Nell’app non si paga nulla.",
+  "officineRegPerYear": "all’anno",
+  "offiInvoiceBySalesShort": "Fattura inviata dal vostro commerciale Pokou",
+  "courierLicenceQuestion": "Hai la patente di guida?",
+  "courierLicenceA": "Patente A · moto",
+  "courierLicenceB": "Patente B · auto",
+  "courierNoLicence": "Non ho la patente",
+  "courierTransportCarTitle": "Auto",
+  "courierLicenceARequired": "patente A richiesta",
+  "courierLicenceBRequired": "patente B richiesta",
+  "courierTransportNote2": "La patente viene verificata al passo successivo, insieme al documento d’identità. Le consegne proposte tengono conto del tuo mezzo di trasporto. La modalità corriere non è accessibile prima dei 18 anni.",
+  "courierLicenceShot": "Fotografa la tua patente {licence}",
+  "@courierLicenceShot": {
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "courierLicenceShotHint": "Fronte, categoria {licence} visibile",
+  "@courierLicenceShotHint": {
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "courierNoLicenceTitle": "Senza patente",
+  "courierNoLicenceLead": "Per consegnare in moto o in auto serve la patente corrispondente: A per la moto, B per l’auto. Ecco perché non facciamo eccezioni.",
+  "courierNoLicenceLawTitle": "È la legge",
+  "courierNoLicenceLawBody": "In Togo come in Costa d’Avorio guidare una moto o un’auto senza patente è vietato. La tua moto può essere sequestrata.",
+  "courierNoLicenceInsTitle": "La tua assicurazione",
+  "courierNoLicenceInsBody": "Senza patente, l’assicuratore può rivalersi su di te dopo un incidente: rischieresti di pagare i danni di tasca tua.",
+  "courierNoLicenceWaitTitle": "Chi ti aspetta",
+  "courierNoLicenceWaitBody": "Pazienti che aspettano i farmaci, clienti che aspettano i pacchi. Ogni consegna deve arrivare senza pericoli, per loro e per te.",
+  "courierNoLicenceNow": "Puoi consegnare da subito",
+  "courierNoLicenceLater": "Il giorno in cui avrai la patente, aggiungila al tuo profilo corriere: dopo la verifica riceverai anche le consegne in moto o in auto.",
+  "courierNoLicenceGo": "Consegnare in bici o a piedi",
+  "courierHaveLicence": "Ho la patente",
+  "courierPackOffered": "{count, plural, =1{1 consegna in regalo} other{{count} consegne in regalo}}",
+  "@courierPackOffered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "courierPackExactTen": "Il prezzo esatto del 10 % delle consegne",
+  "courierCarryNote": "Se Honam non ti propone abbastanza consegne, il credito residuo passa al mese successivo e Honam ti regala un mese di Win Pokou. Se rifiuti 3 consegne proposte, il credito resta riportato ma l’adesione del mese è dovuta.",
+  "courierPackSpentSubtitle": "Win Pokou · {month}",
+  "@courierPackSpentSubtitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "courierPackSpentBody": "{done} consegne effettuate su {done} questo mese, {amount} guadagnati. Riceverai nuove consegne appena un pacchetto sarà attivo.",
+  "@courierPackSpentBody": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courierPackSpentNote": "La tua adesione Win Pokou di {month} è attiva. Una consegna in corso non viene mai interrotta.",
+  "@courierPackSpentNote": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "courierPackSpentCardSub": "Riceverai nuove consegne appena un pacchetto sarà attivo",
+  "honamMyPosition": "La mia posizione",
+  "honamAnotherAddress": "Un altro indirizzo",
+  "honamSortedFromPosition": "Ordinate per distanza dalla tua posizione",
+  "honamNearAddress": "Farmacie vicino a questo indirizzo",
+  "honamSearchAction": "Cerca",
+  "honamRelativeHint": "Per un familiare in un’altra città o in un altro paese.",
+  "honamPlaceTitle": "Indirizzo o quartiere del tuo familiare",
+  "honamPlaceHint": "Quartiere, città o paese",
+  "honamPlaceNone": "Nessun luogo trovato",
+  "honamChange": "Cambia",
+  "honamSearchTitle": "Cerca una farmacia",
+  "honamSearchSub": "Ricerca manuale, se manca un prodotto",
+  "honamSearchHint": "Una farmacia o un quartiere",
+  "honamFilterNearest": "Le più vicine",
+  "honamFilterOnDuty": "Di turno",
+  "honamSearchAround": "Intorno a {place}, dalla più vicina alla più lontana",
+  "@honamSearchAround": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "honamSearchStockNote": "Honam non conosce le scorte: la farmacia conferma la disponibilità nel preventivo. Viene inviata la stessa foto della ricetta.",
+  "honamSearchNone": "Nessuna farmacia trovata",
+  "honamPMissingElse": "Cercare il prodotto altrove",
+  "honamPMissingElseBody": "Ricevi il resto e la farmacia ti rimborsa {amount}. Honam ti apre la ricerca delle farmacie vicine che lo hanno.",
+  "@honamPMissingElseBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hnxEmergencyScreenTitle": "Emergenze",
+  "hnxEmergencyScreenSub": "Numeri di emergenza del paese",
+  "hnxEmergencyFootnote": "I numeri dipendono dal paese in cui ti trovi. In Costa d’Avorio per esempio: polizia 170, vigili del fuoco 180, SAMU 185.",
+  "honamAbroadLink": "Paghi dall’estero?",
+  "honamAbroadLinkSub": "Con un servizio di trasferimento verso Mobile Money",
+  "honamAbroadTitle": "Pagare dall’estero",
+  "honamAbroadCurrency": "La tua valuta · dal tuo numero {dial}",
+  "@honamAbroadCurrency": {
+    "placeholders": {
+      "dial": {
+        "type": "String"
+      }
+    }
+  },
+  "honamAbroadAmount": "Importo che la farmacia deve ricevere",
+  "honamAbroadRate": "≈ {amount} · tasso fisso: 1 € = 655,957 FCFA · commissioni escluse",
+  "@honamAbroadRate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "honamAbroadStep1": "Apri la tua app di trasferimento",
+  "honamAbroadStep1Sub": "Un servizio che consegna su Mobile Money in Togo, o l’app del tuo Mobile Money",
+  "honamAbroadStep2": "Invia alla farmacia",
+  "honamAbroadStep2Sub": "{wallet}, {amount} da ricevere",
+  "@honamAbroadStep2Sub": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "honamAbroadStep3": "Indica il riferimento",
+  "honamAbroadStep3Sub": "{reference}, poi torna qui",
+  "@honamAbroadStep3Sub": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "honamAbroadStep3Empty": "Quello dell’SMS di conferma, poi torna qui",
+  "honamAbroadNote": "Pokou non trasferisce il denaro. La farmacia conferma alla ricezione dell’importo in FCFA, poi prepara l’ordine. Le commissioni del tuo servizio sono a tuo carico.",
+  "honamAbroadSent": "Ho inviato il pagamento",
+  "courierPackSpentTitle": "Pacchetto esaurito"
 }

@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../kory/presentation/kory_controller.dart' show formatFcfa;
 import '../../kory/presentation/kory_ui.dart';
 import '../../kory/presentation/kory_wallet.dart';
 import '../data/honam_models.dart';
 import 'honam_controller.dart';
-import 'honam_ui.dart';
 
 /// Payer la pharmacie (maquette Honam patient 4), de wallet à wallet,
 /// comme dans Kory : Pokou ne touche pas l'argent. L'écran donne le
@@ -91,53 +88,42 @@ class _HonamPayScreenState extends ConsumerState<HonamPayScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          KoryCard(
-            padding: EdgeInsets.zero,
-            child: Column(
+          // Les trois chemins vers son wallet (maquette Honam patient 4) :
+          // l'appli de l'opérateur, son menu USSD, ou le numéro à coller.
+          if (wallet != null)
+            KoryRowsCard(
               children: [
-                if (wallet?.ussd != null) ...[
-                  HonamLinkRow(
-                    icon: Icons.dialpad,
-                    title: l.honamPDialUssd,
-                    subtitle: wallet!.operator,
+                if (wallet.operator != null)
+                  KoryChevronRow(
+                    label: l.koryMqOpenOperatorApp(wallet.operator!),
                     onTap: () async {
-                      // Le montant et le numéro se copient d'abord : le menu
-                      // de l'opérateur les demande l'un après l'autre.
-                      await Clipboard.setData(ClipboardData(text: wallet.phone));
+                      final ok = await wallet.openApp();
+                      if (!ok && context.mounted) koryFailed(context);
+                    },
+                  ),
+                if (wallet.ussd != null)
+                  KoryChevronRow(
+                    label: l.koryMqDialUssd,
+                    trailing: l.koryMqPrefilled,
+                    onTap: () async {
+                      // Le numéro se copie d'abord : le menu de l'opérateur
+                      // le demande après le montant.
+                      await Clipboard.setData(
+                        ClipboardData(text: wallet.phone),
+                      );
                       final ok = await wallet.dialUssd();
                       if (!ok && context.mounted) koryFailed(context);
                     },
                   ),
-                  Divider(height: 1, color: AppColors.border),
-                ],
-                HonamLinkRow(
-                  icon: Icons.copy,
-                  title: l.koryCopyPhone,
-                  subtitle: wallet?.masked,
-                  onTap: wallet == null
-                      ? null
-                      : () async {
-                          await Clipboard.setData(
-                            ClipboardData(text: wallet.phone),
-                          );
-                          if (context.mounted) koryToast(context, l.koryCopied);
-                        },
-                ),
-                Divider(height: 1, color: AppColors.border),
-                HonamLinkRow(
-                  icon: Icons.payments_outlined,
-                  title: l.honamPCopyAmount,
-                  subtitle: formatFcfa(order.total ?? 0),
+                KoryChevronRow(
+                  label: l.koryCopyPhone,
                   onTap: () async {
-                    await Clipboard.setData(
-                      ClipboardData(text: '${order.total ?? 0}'),
-                    );
+                    await Clipboard.setData(ClipboardData(text: wallet.phone));
                     if (context.mounted) koryToast(context, l.koryCopied);
                   },
                 ),
               ],
             ),
-          ),
           if (order.paymentNotReceived) ...[
             const SizedBox(height: 12),
             KoryNotice(tone: KoryTone.danger, text: l.honamPaymentNotReceived),

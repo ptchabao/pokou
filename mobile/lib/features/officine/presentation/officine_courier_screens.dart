@@ -103,7 +103,7 @@ class OfficineCouriersScreen extends ConsumerWidget {
             children: [
               OfficineCardTitle(l.offiInviteYourCouriers),
               Text(
-                l.offiInviteYourCouriersBody(data?.priorityMinutes ?? 5),
+                l.offiInviteYourCouriersBodySec(data?.prioritySeconds ?? 30),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
             ],
@@ -646,7 +646,7 @@ class _Bubble extends StatelessWidget {
 }
 
 /// Les défauts que l'officine peut signaler (maquette 11).
-enum _Defect { late, damaged, originalMissing, behaviour, noShow }
+enum _Defect { late, damaged, behaviour, noShow }
 
 /// Officine · 11. Signaler un défaut du coursier.
 ///
@@ -710,8 +710,6 @@ class _OfficineDefectScreenState extends ConsumerState<OfficineDefectScreen> {
       if (!delivered) (_Defect.noShow, l.offiDefectNoShow),
       (_Defect.late, l.offiDefectLate),
       (_Defect.damaged, l.offiDefectDamaged),
-      if (order.originalRequired)
-        (_Defect.originalMissing, l.offiDefectOriginal),
       (_Defect.behaviour, l.offiDefectBehaviour),
     ];
     final selected = options.where((o) => o.$1 == _defect).firstOrNull;

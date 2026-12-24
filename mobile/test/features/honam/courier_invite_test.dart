@@ -152,7 +152,7 @@ void main() {
       expect(find.text('Envoyer l’invitation'), findsOneWidget);
       expect(
         find.text(
-          'La carte « Devenir coursier Honam » est ajoutée au message.',
+          'La carte « Rejoindre Win Pokou » est ajoutée au message.',
         ),
         findsOneWidget,
       );

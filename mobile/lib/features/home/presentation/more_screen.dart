@@ -228,42 +228,29 @@ class MoreScreen extends ConsumerWidget {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            // COU-26 : la puce suit le vrai état.
-                            if (courier?.available ?? false) ...[
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.feedbackSuccess.withValues(
-                                    alpha: 0.15,
-                                  ),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Text(
-                                  l.courierAvailable,
-                                  style: const TextStyle(
-                                    color: AppColors.feedbackSuccess,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ],
                           ],
                         ),
                         Text(
+                          // COU-26 : « Disponible · 3 courses d'essai
+                          // restantes » — l'état réel, puis ce qui reste.
                           courier == null
                               ? l.courierOfferSubtitle
-                              : courier.launchPeriod
-                              ? l.courierLaunchShort
-                              : courier.unlimited
-                              ? l.honamUnlimited
-                              : courier.status == 'TRIAL'
-                              ? l.courierTrialRidesLeftShort(courier.ridesLeft)
-                              : l.honamRidesLeft('${courier.ridesLeft}'),
+                              : [
+                                  if (courier.status != 'SUSPENDED')
+                                    courier.available
+                                        ? l.courierAvailable
+                                        : l.courierUnavailable,
+                                  if (courier.launchPeriod)
+                                    l.courierLaunchShort
+                                  else if (courier.unlimited)
+                                    l.honamUnlimited
+                                  else if (courier.status == 'TRIAL')
+                                    l.courierTrialRidesLeftShort(
+                                      courier.ridesLeft,
+                                    )
+                                  else
+                                    l.honamRidesLeft('${courier.ridesLeft}'),
+                                ].join(' · '),
                           style: TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 13,

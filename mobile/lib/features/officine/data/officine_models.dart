@@ -360,7 +360,7 @@ class OfficineDispatch {
     this.cancelledAt,
     this.attachedCount = 0,
     this.unanswered = const [],
-    this.priorityMinutes = 5,
+    this.prioritySeconds = 30,
     this.noCourierMinutes = 10,
     this.area,
   });
@@ -380,7 +380,7 @@ class OfficineDispatch {
   /// Les livreurs habituels qui n'ont pas pris la course pendant leur
   /// avance (« Kodjo n'a pas répondu »).
   final List<String> unanswered;
-  final int priorityMinutes;
+  final int prioritySeconds;
   final int noCourierMinutes;
 
   /// Le quartier de l'officine (« autour de Tokoin »).
@@ -400,7 +400,7 @@ class OfficineDispatch {
         unanswered: [
           for (final name in (json['unanswered'] as List? ?? const [])) '$name',
         ],
-        priorityMinutes: (json['priority_minutes'] as num?)?.toInt() ?? 5,
+        prioritySeconds: (json['priority_seconds'] as num?)?.toInt() ?? 30,
         noCourierMinutes: (json['no_courier_minutes'] as num?)?.toInt() ?? 10,
         area: json['area'] as String?,
       );
@@ -475,10 +475,10 @@ class AttachedCourier {
 
 /// La liste des livreurs habituels, et l'avance qu'ils ont sur les autres.
 class OfficineCouriers {
-  const OfficineCouriers({required this.items, required this.priorityMinutes});
+  const OfficineCouriers({required this.items, required this.prioritySeconds});
 
   final List<AttachedCourier> items;
-  final int priorityMinutes;
+  final int prioritySeconds;
 
   factory OfficineCouriers.fromJson(Map<String, dynamic> json) =>
       OfficineCouriers(
@@ -486,7 +486,7 @@ class OfficineCouriers {
           for (final c in (json['items'] as List? ?? const []))
             AttachedCourier.fromJson((c as Map).cast<String, dynamic>()),
         ],
-        priorityMinutes: json['priority_minutes'] as int? ?? 5,
+        prioritySeconds: json['priority_seconds'] as int? ?? 30,
       );
 }
 

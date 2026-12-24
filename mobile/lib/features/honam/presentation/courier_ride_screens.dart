@@ -16,8 +16,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../kory/presentation/kory_controller.dart' show formatFcfa;
 import '../../kory/presentation/kory_ui.dart';
 import '../data/honam_models.dart';
+import 'courier_pack_widgets.dart';
 import 'honam_controller.dart';
 import 'honam_order_messages.dart';
+import 'honam_send_screen.dart' show currentPosition;
 import 'honam_tracking.dart' show honamRelayedCall;
 import 'honam_ui.dart';
 import '../../../core/widgets/pokou_sheet.dart';
@@ -26,7 +28,17 @@ import '../../../core/widgets/pokou_sheet.dart';
 final courierRidesProvider =
     FutureProvider.autoDispose<
       ({List<HonamOrder> available, List<HonamOrder> mine})
-    >((ref) => ref.watch(honamRepositoryProvider).rides());
+    >((ref) async {
+      final repository = ref.watch(honamRepositoryProvider);
+      // La position n'est lue (sans jamais la demander ici) et envoyée que
+      // si le coursier est DISPONIBLE : disponible = « je veux des courses
+      // près de moi ».
+      final status = ref.watch(courierStatusProvider).valueOrNull;
+      final here = status?.available == true
+          ? await currentPosition(ask: false)
+          : null;
+      return repository.rides(lat: here?.latitude, lng: here?.longitude);
+    });
 
 /// Maquette Coursiers 27 : un coursier DISPONIBLE reçoit les courses même
 /// hors du mode coursier. Le serveur pousse `honam:ride_offered` ; la
@@ -34,16 +46,29 @@ final courierRidesProvider =
 /// l'écran en cours, puis on y revient.
 final courierRideOfferListenerProvider = Provider<void>((ref) {
   final shown = <int>{};
-  final subscription = ref.watch(wsClientProvider).events.listen((event) async {
-    if (event['type'] != 'honam:ride_offered') return;
-    final id = event['order_id'];
-    if (id is! int || !shown.add(id)) return;
+  var disposed = false;
+
+  Future<void> offer(int id, {required bool retry}) async {
     try {
       final status = await ref.read(honamRepositoryProvider).courierMe();
       if (status == null || !status.available) return;
-      final rides = await ref.read(honamRepositoryProvider).rides();
+      final here = await currentPosition(ask: false);
+      final rides = await ref
+          .read(honamRepositoryProvider)
+          .rides(lat: here?.latitude, lng: here?.longitude);
       final order = rides.available.where((o) => o.id == id).firstOrNull;
-      if (order == null) return;
+      if (order == null) {
+        // Pas encore pour ce coursier : les livreurs habituels de
+        // l'officine l'ont seuls pendant 30 s, puis la course s'ouvre à
+        // la zone. On regarde une seconde fois, juste après.
+        if (retry) {
+          Future.delayed(const Duration(seconds: 33), () {
+            if (!disposed) offer(id, retry: false);
+          });
+        }
+        return;
+      }
+      if (!shown.add(id)) return;
       rootNavigatorKey.currentState?.push(
         MaterialPageRoute(
           fullscreenDialog: true,
@@ -54,8 +79,18 @@ final courierRideOfferListenerProvider = Provider<void>((ref) {
     } catch (_) {
       // Hors ligne : la course reste visible dans le mode coursier.
     }
+  }
+
+  final subscription = ref.watch(wsClientProvider).events.listen((event) {
+    if (event['type'] != 'honam:ride_offered') return;
+    final id = event['order_id'];
+    if (id is! int || shown.contains(id)) return;
+    offer(id, retry: true);
   });
-  ref.onDispose(subscription.cancel);
+  ref.onDispose(() {
+    disposed = true;
+    subscription.cancel();
+  });
 });
 
 /// Le coursier navigue avec l'application de cartes de son téléphone :
@@ -98,8 +133,8 @@ double? rideLengthKm(HonamOrder order) {
 }
 
 /// Accepter une course. Un pack épuisé ouvre d'abord la feuille « Ton pack
-/// est épuisé » (maquette Coursiers 14) : on passe au pack supérieur en
-/// payant la différence, ou on laisse passer la course.
+/// est épuisé » (maquette Coursiers 14) : sans prix ni paiement dans
+/// l'application (décision du 20 déc.), on laisse passer la course.
 Future<bool> acceptRide(
   BuildContext context,
   WidgetRef ref,
@@ -166,59 +201,18 @@ Future<void> showPackExhaustedSheet(
             ),
             const SizedBox(height: 6),
             Text(
-              next == null
-                  ? l.courierPackExhaustedNoNext
-                  : l.courierPackExhaustedBody(
-                      formatFcfa(order.deliveryPrice ?? 0),
-                      next.label,
-                    ),
+              l.courierPackExhaustedBody(
+                formatFcfa(order.deliveryPrice ?? 0),
+                (next ?? current)?.label ?? '',
+              ),
               style: TextStyle(color: AppColors.textSecondary),
             ),
-            if (next != null) ...[
-              const SizedBox(height: 12),
-              KoryCard(
-                child: Column(
-                  children: [
-                    KoryLine(
-                      l.courierPackDifference(current?.label ?? '', next.label),
-                      l.courierHt(formatFcfa(next.upgradePriceHt)),
-                    ),
-                    KoryLine(
-                      l.courierToPay,
-                      l.courierTtc(
-                        formatFcfa(
-                          (next.upgradePriceHt * (1 + status.vatRate)).round(),
-                        ),
-                      ),
-                    ),
-                    if (next.rides != null && current?.rides != null)
-                      KoryLine(
-                        l.courierMoreRides,
-                        '${next.rides! - current!.rides!}',
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              KoryButton(
-                label: l.courierSwitchTo(
-                  next.label,
-                  formatFcfa(
-                    (next.upgradePriceHt * (1 + status.vatRate)).round(),
-                  ),
-                ),
-                onPressed: () async {
-                  Navigator.pop(sheet);
-                  final simulated = await openPayment(
-                    context,
-                    ref
-                        .read(honamRepositoryProvider)
-                        .pay('/honam/courier/pack', body: {'pack': next.code}),
-                  );
-                  if (simulated) ref.invalidate(courierStatusProvider);
-                },
-              ),
-            ],
+            const SizedBox(height: 12),
+            CourierPackRows(
+              status: status,
+              highlight: next?.code ?? current?.code,
+              showCurrent: false,
+            ),
             TextButton(
               onPressed: () => Navigator.pop(sheet),
               child: Text(l.courierLetGo),
@@ -264,7 +258,7 @@ class _CourierIncomingRideScreenState
         setState(() => _left--);
       } else {
         timer.cancel();
-        if (mounted) Navigator.of(context).maybePop();
+        _decline();
       }
     });
     _locate();
@@ -297,6 +291,18 @@ class _CourierIncomingRideScreenState
   void dispose() {
     _timer?.cancel();
     super.dispose();
+  }
+
+  /// « Laisser passer » (ou 30 s sans réponse) : le serveur compte la course
+  /// laissée passer — 3 dans le mois, et le crédit reporté ne s'accompagne
+  /// plus d'un mois d'adhésion offert.
+  void _decline() {
+    _timer?.cancel();
+    ref
+        .read(honamRepositoryProvider)
+        .rideAction(widget.order.id, 'decline')
+        .then((_) {}, onError: (_) {});
+    if (mounted) Navigator.of(context).maybePop();
   }
 
   Future<void> _accept() async {
@@ -451,7 +457,7 @@ class _CourierIncomingRideScreenState
                       label: l.courierSkip,
                       icon: Icons.close,
                       color: AppColors.securityCritical,
-                      onTap: () => Navigator.of(context).maybePop(),
+                      onTap: _decline,
                     ),
                     _RoundAction(
                       label: l.courierAccept,
@@ -476,7 +482,7 @@ class _CourierIncomingRideScreenState
             children: [
               Expanded(
                 child: OutlinedButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
+                  onPressed: _decline,
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(50),
                   ),
@@ -534,10 +540,6 @@ class _CourierIncomingRideScreenState
           route,
           const SizedBox(height: 10),
           Text(footnote, style: TextStyle(fontSize: 13, color: soft)),
-          if (order.originalRequired) ...[
-            const SizedBox(height: 10),
-            KoryNotice(icon: Icons.description_outlined, text: l.honamOriginal),
-          ],
         ],
       ),
     );
@@ -730,14 +732,6 @@ class _CourierDeliveryScreenState extends ConsumerState<CourierDeliveryScreen> {
               ],
             ),
           ),
-          if (order.originalRequired) ...[
-            const SizedBox(height: 12),
-            KoryNotice(
-              tone: KoryTone.warning,
-              icon: Icons.description_outlined,
-              text: l.honamOriginal,
-            ),
-          ],
         ],
       ),
     );

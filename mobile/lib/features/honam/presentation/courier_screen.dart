@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +9,7 @@ import 'package:barcode/barcode.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/location/pokou_location.dart' show obtainPosition;
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
@@ -21,6 +24,7 @@ import '../../messaging/presentation/messaging_controller.dart';
 import '../data/courier_invite_message.dart';
 import '../data/honam_models.dart';
 import 'courier_join_screen.dart';
+import 'courier_pack_widgets.dart';
 import 'courier_ride_screens.dart';
 import 'honam_controller.dart';
 import 'honam_tracking.dart' show honamTransportLabel;
@@ -40,7 +44,11 @@ class CourierScreen extends ConsumerWidget {
     final l = L.of(context);
     final async = ref.watch(courierStatusProvider);
     if (!async.hasValue) {
-      return KoryPage(title: l.honamCourierMode, loading: true, body: const SizedBox());
+      return KoryPage(
+        title: l.honamCourierMode,
+        loading: true,
+        body: const SizedBox(),
+      );
     }
     final status = async.requireValue;
     if (status == null) return const CourierOfferScreen();
@@ -51,7 +59,9 @@ class CourierScreen extends ConsumerWidget {
         title: l.courierStatusRejected,
         body: ListView(
           padding: const EdgeInsets.all(16),
-          children: [KoryNotice(tone: KoryTone.danger, text: l.courierRejectedBody)],
+          children: [
+            KoryNotice(tone: KoryTone.danger, text: l.courierRejectedBody),
+          ],
         ),
       ),
       'SUSPENDED' => _Suspended(status: status),
@@ -101,14 +111,17 @@ class _ApplicationIncomplete extends ConsumerStatefulWidget {
       _ApplicationIncompleteState();
 }
 
-class _ApplicationIncompleteState extends ConsumerState<_ApplicationIncomplete> {
+class _ApplicationIncompleteState
+    extends ConsumerState<_ApplicationIncomplete> {
   bool _busy = false;
 
   Future<void> _retake() async {
     final item = widget.status.incompleteItem ?? 'SELFIE';
     final photo = await ImagePicker().pickImage(
       source: ImageSource.camera,
-      preferredCameraDevice: item == 'SELFIE' ? CameraDevice.front : CameraDevice.rear,
+      preferredCameraDevice: item == 'SELFIE'
+          ? CameraDevice.front
+          : CameraDevice.rear,
       imageQuality: 80,
       maxWidth: 1600,
     );
@@ -154,7 +167,8 @@ class _ApplicationIncompleteState extends ConsumerState<_ApplicationIncomplete> 
     final validated = [
       if (item != 'ID_FRONT' && item != 'ID_BACK') l.courierIdDocument,
       l.courierZonesAndSlots,
-      if (item != 'WALLET' && wallet != null) l.courierWalletLabel(wallet.shortLabel),
+      if (item != 'WALLET' && wallet != null)
+        l.courierWalletLabel(wallet.shortLabel),
       l.courierRulesAccepted,
     ];
     return KoryPage(
@@ -182,7 +196,10 @@ class _ApplicationIncompleteState extends ConsumerState<_ApplicationIncomplete> 
             color: AppColors.securityWarning,
           ),
           const SizedBox(height: 12),
-          Text(l.courierCouldNotVerify, style: TextStyle(color: AppColors.textPrimary)),
+          Text(
+            l.courierCouldNotVerify,
+            style: TextStyle(color: AppColors.textPrimary),
+          ),
           const SizedBox(height: 12),
           KoryCard(
             child: Column(
@@ -190,16 +207,25 @@ class _ApplicationIncompleteState extends ConsumerState<_ApplicationIncomplete> 
               children: [
                 Text(
                   l.courierToRedo,
-                  style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 Text(
                   itemLabel,
-                  style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
                 if (status.incompleteReason != null)
                   Text(
                     status.incompleteReason!,
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
               ],
             ),
@@ -213,7 +239,11 @@ class _ApplicationIncompleteState extends ConsumerState<_ApplicationIncomplete> 
                     padding: const EdgeInsets.symmetric(vertical: 3),
                     child: Row(
                       children: [
-                        Icon(Icons.check, size: 18, color: AppColors.feedbackSuccess),
+                        Icon(
+                          Icons.check,
+                          size: 18,
+                          color: AppColors.feedbackSuccess,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(child: Text(line)),
                       ],
@@ -243,7 +273,9 @@ class _Welcome extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
-    final name = ref.watch(authControllerProvider).user?.fullName?.split(' ').first ?? '';
+    final name =
+        ref.watch(authControllerProvider).user?.fullName?.split(' ').first ??
+        '';
     final wallet = KoryWallet.of(status.walletPhone);
     return KoryPage(
       title: l.courierWelcomeTitle,
@@ -263,13 +295,20 @@ class _Welcome extends ConsumerWidget {
         children: [
           HonamRoundIcon(icon: Icons.check, color: AppColors.feedbackSuccess),
           const SizedBox(height: 12),
-          Text(l.courierWelcomeBody(name), style: TextStyle(color: AppColors.textPrimary)),
+          Text(
+            l.courierWelcomeBody(name),
+            style: TextStyle(color: AppColors.textPrimary),
+          ),
           const SizedBox(height: 12),
           KoryNotice(
             tone: KoryTone.warning,
-            title: status.launchPeriod ? null : l.courierTrialOffered(status.trialRides),
+            title: status.launchPeriod
+                ? null
+                : l.courierTrialOffered(status.trialRides),
             icon: Icons.card_giftcard_outlined,
-            text: status.launchPeriod ? l.honamLaunch : l.courierTrialOfferedBody,
+            text: status.launchPeriod
+                ? l.honamLaunch
+                : l.courierTrialOfferedBody,
           ),
           const SizedBox(height: 12),
           _ProfileCard(status: status, wallet: wallet),
@@ -376,14 +415,18 @@ class _SuspendedState extends ConsumerState<_Suspended> {
       footer: KoryFooter(
         children: [
           KoryButton(
-            label: requested ? l.courierReviewRequested : l.courierRequestReview,
+            label: requested
+                ? l.courierReviewRequested
+                : l.courierRequestReview,
             busy: _busy,
             onPressed: requested
                 ? null
                 : () async {
                     setState(() => _busy = true);
                     try {
-                      await ref.read(honamRepositoryProvider).courierPost('review-request');
+                      await ref
+                          .read(honamRepositoryProvider)
+                          .courierPost('review-request');
                       ref.invalidate(courierStatusProvider);
                     } catch (_) {
                       if (context.mounted) koryFailed(context);
@@ -432,7 +475,10 @@ class _SuspendedState extends ConsumerState<_Suspended> {
                           ),
                           Expanded(
                             child: Text(
-                              [d.reason, if (d.pharmacyName != null) d.pharmacyName!].join(' · '),
+                              [
+                                d.reason,
+                                if (d.pharmacyName != null) d.pharmacyName!,
+                              ].join(' · '),
                             ),
                           ),
                         ],
@@ -469,10 +515,38 @@ class _CourierMode extends ConsumerStatefulWidget {
 
 class _CourierModeState extends ConsumerState<_CourierMode> {
   bool _busy = false;
+  Timer? _locate;
+
+  @override
+  void initState() {
+    super.initState();
+    // Disponible, le coursier renvoie sa position de temps en temps (la
+    // liste des courses la porte) : le rayon de 5 à 8 km autour de
+    // l'officine reste juste quand il se déplace.
+    _locate = Timer.periodic(const Duration(minutes: 5), (_) {
+      if (mounted && widget.status.available) {
+        ref.invalidate(courierRidesProvider);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _locate?.cancel();
+    super.dispose();
+  }
 
   Future<void> _setAvailable(bool value) async {
     setState(() => _busy = true);
     try {
+      // Se dire disponible, c'est vouloir les courses près de soi : la
+      // position est demandée ici, avec sa raison. Refusée, le coursier
+      // reste disponible et reçoit les courses de sa ville sans filtre.
+      if (value) {
+        try {
+          await obtainPosition(context);
+        } catch (_) {}
+      }
       await ref
           .read(honamRepositoryProvider)
           .courierPost('availability', body: {'available': value});
@@ -520,7 +594,9 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
             Icons.power_settings_new,
             color: status.available ? green : AppColors.textMuted,
           ),
-          onPressed: _busy || ended ? null : () => _setAvailable(!status.available),
+          onPressed: _busy || ended
+              ? null
+              : () => _setAvailable(!status.available),
         ),
       ],
       body: RefreshIndicator(
@@ -565,19 +641,26 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            status.available ? l.courierAvailable : l.courierUnavailable,
+                            status.available
+                                ? l.courierAvailable
+                                : l.courierUnavailable,
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: status.available ? green : AppColors.textPrimary,
+                              color: status.available
+                                  ? green
+                                  : AppColors.textPrimary,
                             ),
                           ),
                           Text(
                             status.available
                                 ? l.courierAvailableBody
                                 : l.courierUnavailableBody,
-                            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -597,13 +680,39 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
               KoryNotice(tone: KoryTone.success, text: l.honamUnlimited)
             else if (status.packRides != null)
               _PackBar(status: status),
+            if (status.status == 'MEMBER' &&
+                !status.launchPeriod &&
+                status.ridesLeft <= 0) ...[
+              const SizedBox(height: 10),
+              KoryCard(
+                padding: EdgeInsets.zero,
+                child: HonamLinkRow(
+                  icon: Icons.inventory_2_outlined,
+                  title: l.courierPackExhausted(
+                    status.packs
+                            .where((p) => p.code == status.currentPack)
+                            .firstOrNull
+                            ?.label ??
+                        '',
+                  ),
+                  subtitle: l.courierPackSpentCardSub,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => CourierPackSpentScreen(status: status),
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
                   child: InkWell(
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const CourierEarningsScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const CourierEarningsScreen(),
+                      ),
                     ),
                     child: CourierTile(
                       label: l.courierMonthEarnings,
@@ -616,25 +725,14 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                 Expanded(
                   child: CourierTile(
                     label: l.courierDefaults,
-                    value: l.courierCountOf(status.defaultsCount, status.maxDefaults),
+                    value: l.courierCountOf(
+                      status.defaultsCount,
+                      status.maxDefaults,
+                    ),
                   ),
                 ),
               ],
             ),
-            for (final original in status.originalsToReturn) ...[
-              const SizedBox(height: 10),
-              KoryCard(
-                child: KoryPersonRow(
-                  name: l.courierOriginalToReturn,
-                  subtitle: [
-                    if (original.pharmacy != null) original.pharmacy!,
-                    if (original.dueAt != null)
-                      l.courierBefore(honamWhen(context, original.dueAt!)),
-                  ].join(' · '),
-                  trailing: Icon(Icons.description_outlined, color: AppColors.textSecondary),
-                ),
-              ),
-            ],
             if (status.referralCode != null) ...[
               const SizedBox(height: 10),
               KoryCard(
@@ -644,7 +742,9 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                   title: l.courierInviteTitle,
                   subtitle: l.courierInviteSubtitle(status.referralGiftRides),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => CourierReferralScreen(status: status)),
+                    MaterialPageRoute(
+                      builder: (_) => CourierReferralScreen(status: status),
+                    ),
                   ),
                 ),
               ),
@@ -658,16 +758,22 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                   title: l.honamPacks,
                   subtitle: status.currentPack == null
                       ? null
-                      : status.packs.where((p) => p.code == status.currentPack).firstOrNull?.label,
+                      : status.packs
+                            .where((p) => p.code == status.currentPack)
+                            .firstOrNull
+                            ?.label,
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => CourierPacksScreen(status: status)),
+                    MaterialPageRoute(
+                      builder: (_) => CourierPacksScreen(status: status),
+                    ),
                   ),
                 ),
               ),
             ],
             if (mine.isNotEmpty) ...[
               KorySection(l.honamMyRides),
-              for (final order in mine) _MyRideRow(order: order, onChanged: _refresh),
+              for (final order in mine)
+                _MyRideRow(order: order, onChanged: _refresh),
             ],
             if (!ended && (rides?.available.isNotEmpty ?? false)) ...[
               const SizedBox(height: 12),
@@ -676,21 +782,33 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Material(
                     color: AppColors.accentPrimaryDark,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                     child: ListTile(
-                      leading: const Icon(Icons.notifications_active_outlined, color: Colors.white),
+                      leading: const Icon(
+                        Icons.notifications_active_outlined,
+                        color: Colors.white,
+                      ),
                       title: Text(
                         l.courierNewRideNearby,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       subtitle: Text(
                         '${order.pharmacy?.name ?? ''} · ${formatFcfa(order.deliveryPrice ?? 0)}',
                         style: const TextStyle(color: Colors.white70),
                       ),
-                      trailing: const Icon(Icons.chevron_right, color: Colors.white),
+                      trailing: const Icon(
+                        Icons.chevron_right,
+                        color: Colors.white,
+                      ),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => CourierIncomingRideScreen(order: order),
+                          builder: (_) =>
+                              CourierIncomingRideScreen(order: order),
                         ),
                       ),
                     ),
@@ -714,11 +832,17 @@ class _PackBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final total = status.packRides ?? 1;
-    final until = status.status == 'TRIAL' ? status.trialEndsAt : status.packUntil;
+    final until = status.status == 'TRIAL'
+        ? status.trialEndsAt
+        : status.packUntil;
     final label = status.status == 'TRIAL'
         ? l.courierTrialLeft(status.ridesLeft, total)
         : l.courierPackLeft(
-            status.packs.where((p) => p.code == status.currentPack).firstOrNull?.label ?? '',
+            status.packs
+                    .where((p) => p.code == status.currentPack)
+                    .firstOrNull
+                    ?.label ??
+                '',
             status.ridesLeft,
             total,
           );
@@ -734,13 +858,19 @@ class _PackBar extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
               if (until != null)
                 Text(
                   l.courierUntil(koryDay(context, until)),
-                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
             ],
           ),
@@ -773,12 +903,16 @@ class _MyRideRow extends ConsumerWidget {
         child: HonamLinkRow(
           icon: Icons.delivery_dining_outlined,
           title: '${order.pharmacy?.name ?? ''} › ${order.deliveryAddress}',
-          subtitle: paidPending ? l.courierAwaitingPayment : honamStatusLabel(l, order.status),
+          subtitle: paidPending
+              ? l.courierAwaitingPayment
+              : honamStatusLabel(l, order.status),
           trailing: paidPending
               ? TextButton(
                   onPressed: () async {
                     try {
-                      await ref.read(honamRepositoryProvider).rideAction(order.id, 'paid');
+                      await ref
+                          .read(honamRepositoryProvider)
+                          .rideAction(order.id, 'paid');
                       HapticFeedback.lightImpact();
                       onChanged();
                     } catch (_) {
@@ -791,7 +925,9 @@ class _MyRideRow extends ConsumerWidget {
           onTap: paidPending
               ? null
               : () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => CourierDeliveryScreen(orderId: order.id)),
+                  MaterialPageRoute(
+                    builder: (_) => CourierDeliveryScreen(orderId: order.id),
+                  ),
                 ),
         ),
       ),
@@ -816,7 +952,9 @@ class _TrialEndCard extends StatelessWidget {
         title: l.honamTrialEnded,
         subtitle: l.courierChooseYourPack,
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => CourierTrialEndScreen(status: status)),
+          MaterialPageRoute(
+            builder: (_) => CourierTrialEndScreen(status: status),
+          ),
         ),
       ),
     );
@@ -832,34 +970,13 @@ class CourierTrialEndScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
     final earnings = ref.watch(_earningsProvider(null)).valueOrNull;
-    final recommended = status.packs.where((p) => p.code == status.recommendedPack).firstOrNull;
-    final others = [
-      for (final p in status.packs)
-        if (p.code != status.recommendedPack) p,
-    ];
-    int ttc(int ht) => (ht * (1 + status.vatRate)).round();
-    final membershipTtc = ttc(status.membershipPriceHt);
+    final recommended = status.packs
+        .where((p) => p.code == status.recommendedPack)
+        .firstOrNull;
+    // Maquette du 21 déc. : l'adhésion et les packs se règlent hors de
+    // l'application, qui n'en montre ni prix ni bouton de paiement.
     return KoryPage(
       title: l.courierTrialEndTitle,
-      footer: KoryFooter(
-        children: [
-          if (recommended != null)
-            KoryButton(
-              label: l.courierChoosePack(recommended.label),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => CourierPacksScreen(status: status, preselect: recommended.code),
-                ),
-              ),
-            ),
-          TextButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => CourierPacksScreen(status: status)),
-            ),
-            child: Text(l.courierSeeAllPacks),
-          ),
-        ],
-      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -870,7 +987,13 @@ class CourierTrialEndScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.courierThisMonth, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  Text(
+                    l.courierThisMonth,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                   Text(
                     l.courierEarned(formatFcfa(earnings.earnings)),
                     style: TextStyle(
@@ -881,8 +1004,14 @@ class CourierTrialEndScreen extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    l.courierRidesAndDefaults(earnings.rides, earnings.defaults),
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    l.courierRidesAndDefaults(
+                      earnings.rides,
+                      earnings.defaults,
+                    ),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -891,40 +1020,41 @@ class CourierTrialEndScreen extends ConsumerWidget {
             KorySection(l.courierPackForYou),
             KoryCard(
               borderColor: AppColors.accentPrimary,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l.courierPackRides(recommended.label, recommended.rides ?? 0),
-                          style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
-                        ),
+                  Expanded(
+                    child: Text(
+                      l.courierPackRides(
+                        recommended.label,
+                        recommended.rides ?? 0,
                       ),
-                      HonamPill(l.courierRecommended),
-                    ],
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
                   ),
-                  Text(
-                    l.courierMembershipAndPackTtc(formatFcfa(membershipTtc + ttc(recommended.priceHt))),
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-                  ),
+                  HonamPill(l.courierRecommended),
                 ],
               ),
             ),
           ],
           const SizedBox(height: 10),
-          for (final p in others)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: KoryCard(
-                child: KoryLine(
-                  p.rides == null ? '${p.label} · ${l.honamUnlimited}' : l.courierPackRides(p.label, p.rides!),
-                  l.courierTtc(formatFcfa(ttc(p.priceHt))),
-                  caption: p.code == 'QUEEN' && !status.queenUnlocked ? l.honamQueenLocked : null,
-                ),
+          CourierPackRows(
+            status: status,
+            exclude: status.recommendedPack,
+            showCurrent: false,
+          ),
+          const SizedBox(height: 4),
+          KoryNotice(icon: Icons.info_outline, text: l.courierPacksOutside),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => CourierPacksScreen(status: status),
               ),
             ),
+            child: Text(l.courierSeeAllPacks),
+          ),
         ],
       ),
     );
@@ -933,92 +1063,57 @@ class CourierTrialEndScreen extends ConsumerWidget {
 
 // ── 13. Adhésion et pack ──
 
-class CourierPacksScreen extends ConsumerStatefulWidget {
+/// Ton adhésion, ton pack et tes courses restantes : en lecture seule. Les
+/// packs se règlent hors de l'application (décision du 20 déc.) : aucun prix,
+/// aucun bouton de paiement ici.
+class CourierPacksScreen extends ConsumerWidget {
   const CourierPacksScreen({super.key, required this.status, this.preselect});
 
   final CourierStatus status;
   final String? preselect;
 
   @override
-  ConsumerState<CourierPacksScreen> createState() => _CourierPacksScreenState();
-}
-
-class _CourierPacksScreenState extends ConsumerState<CourierPacksScreen> {
-  late String? _pack = widget.preselect ?? widget.status.recommendedPack;
-
-  /// Pays de test : le paiement simulé est déjà acquis, l'écran se met à
-  /// jour tout de suite.
-  Future<void> _pay(Future<Object?> payment) async {
-    if (await openPayment(context, payment)) {
-      ref.invalidate(courierStatusProvider);
-      if (mounted) Navigator.of(context).maybePop();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
-    final status = widget.status;
-    int ttc(int ht) => (ht * (1 + status.vatRate)).round();
     final member = status.status == 'MEMBER';
-    final pack = status.packs.where((p) => p.code == _pack).firstOrNull;
-    final membership = member ? 0 : ttc(status.membershipPriceHt);
-    final packTtc = pack == null ? 0 : ttc(member ? pack.upgradePriceHt : pack.priceHt);
-    final repository = ref.read(honamRepositoryProvider);
+    final current = status.packs
+        .where((p) => p.code == status.currentPack)
+        .firstOrNull;
     return KoryPage(
       title: 'Win Pokou',
-      subtitle: l.courierMembershipAndPackOf(koryMonth(context, DateTime.now())),
-      footer: KoryFooter(
-        children: [
-          KoryButton(
-            label: member
-                ? l.courierPayByCashPay(formatFcfa(packTtc))
-                : l.honamPayMembership,
-            onPressed: member
-                ? (pack == null || pack.code == status.currentPack
-                      ? null
-                      : () => _pay(
-                          repository.pay('/honam/courier/pack', body: {'pack': pack.code}),
-                        ))
-                : () => _pay(repository.pay('/honam/courier/membership')),
-          ),
-        ],
+      subtitle: l.courierMembershipAndPackOf(
+        koryMonth(context, DateTime.now()),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          for (final p in status.packs)
-            KoryChoice(
-              selected: _pack == p.code,
-              title: p.rides == null
-                  ? '${p.label} · ${l.honamUnlimited}'
-                  : l.courierPackRides(p.label, p.rides!),
-              subtitle: [
-                l.courierHt(formatFcfa(member ? p.upgradePriceHt : p.priceHt)),
-                l.courierTtc(formatFcfa(ttc(member ? p.upgradePriceHt : p.priceHt))),
-                if (p.code == 'QUEEN')
-                  status.queenUnlocked ? l.courierQueenUnlocked : l.honamQueenLocked,
-              ].join(' · '),
-              onTap: p.code == 'QUEEN' && !status.queenUnlocked
-                  ? () {}
-                  : () => setState(() => _pack = p.code),
-            ),
           KoryCard(
             child: Column(
               children: [
-                if (!member)
-                  KoryLine(l.courierMembershipLine, l.courierTtc(formatFcfa(membership))),
-                if (pack != null) KoryLine(l.courierPackLine(pack.label), l.courierTtc(formatFcfa(packTtc))),
-                KoryLine(l.honamPTotalToPay, l.courierTtc(formatFcfa(membership + packTtc)), strong: true),
+                KoryLine(
+                  l.courierMembershipLine,
+                  member || status.launchPeriod
+                      ? l.courierMembershipOn
+                      : l.courierMembershipOff,
+                ),
+                KoryLine(
+                  l.courierCurrentPackLine,
+                  current?.label ?? l.courierNoPack,
+                ),
+                KoryLine(
+                  l.courierRidesLeftLine,
+                  '${status.ridesLeft}',
+                  strong: true,
+                ),
               ],
             ),
           ),
+          KorySection(l.courierPacksTitle),
+          CourierPackRows(status: status),
           const SizedBox(height: 12),
-          KoryNotice(icon: Icons.info_outline, text: l.honamPriceNote),
-          if (!member) ...[
-            const SizedBox(height: 8),
-            KoryNotice(icon: Icons.info_outline, text: l.courierMembershipFirst),
-          ],
+          KoryNotice(icon: Icons.info_outline, text: l.courierCarryNote),
+          const SizedBox(height: 4),
+          KoryNotice(icon: Icons.info_outline, text: l.courierPacksOutside),
         ],
       ),
     );
@@ -1027,15 +1122,17 @@ class _CourierPacksScreenState extends ConsumerState<CourierPacksScreen> {
 
 // ── 22. Mes courses et gains ──
 
-final _earningsProvider = FutureProvider.autoDispose.family<CourierEarnings, String?>(
-  (ref, month) => ref.watch(honamRepositoryProvider).earnings(month: month),
-);
+final _earningsProvider = FutureProvider.autoDispose
+    .family<CourierEarnings, String?>(
+      (ref, month) => ref.watch(honamRepositoryProvider).earnings(month: month),
+    );
 
 class CourierEarningsScreen extends ConsumerStatefulWidget {
   const CourierEarningsScreen({super.key});
 
   @override
-  ConsumerState<CourierEarningsScreen> createState() => _CourierEarningsScreenState();
+  ConsumerState<CourierEarningsScreen> createState() =>
+      _CourierEarningsScreenState();
 }
 
 class _CourierEarningsScreenState extends ConsumerState<CourierEarningsScreen> {
@@ -1061,7 +1158,9 @@ class _CourierEarningsScreenState extends ConsumerState<CourierEarningsScreen> {
                       for (final m in data.months.take(3))
                         ButtonSegment(
                           value: m,
-                          label: Text(koryMonth(context, DateTime.parse('$m-01'))),
+                          label: Text(
+                            koryMonth(context, DateTime.parse('$m-01')),
+                          ),
                         ),
                     ],
                     selected: {data.month},
@@ -1071,14 +1170,27 @@ class _CourierEarningsScreenState extends ConsumerState<CourierEarningsScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: CourierTile(label: l.courierRides, value: '${data.rides}')),
+                    Expanded(
+                      child: CourierTile(
+                        label: l.courierRides,
+                        value: '${data.rides}',
+                      ),
+                    ),
                     const SizedBox(width: 8),
-                    Expanded(child: CourierTile(label: l.courierGains, value: formatFcfa(data.earnings))),
+                    Expanded(
+                      child: CourierTile(
+                        label: l.courierGains,
+                        value: formatFcfa(data.earnings),
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: CourierTile(
                         label: l.courierDefaults,
-                        value: l.courierCountOf(data.defaults, data.maxDefaults),
+                        value: l.courierCountOf(
+                          data.defaults,
+                          data.maxDefaults,
+                        ),
                       ),
                     ),
                   ],
@@ -1092,11 +1204,16 @@ class _CourierEarningsScreenState extends ConsumerState<CourierEarningsScreen> {
                     child: Column(
                       children: [
                         KoryLine(
-                          data.currentPack == 'TRIAL' ? l.courierTrial : l.courierPackLine(data.currentPack ?? ''),
+                          data.currentPack == 'TRIAL'
+                              ? l.courierTrial
+                              : l.courierPackLine(data.currentPack ?? ''),
                           l.courierRidesLeftOf(data.ridesLeft, data.packRides!),
                         ),
                         LinearProgressIndicator(
-                          value: (data.ridesLeft / data.packRides!).clamp(0.0, 1.0),
+                          value: (data.ridesLeft / data.packRides!).clamp(
+                            0.0,
+                            1.0,
+                          ),
                           color: AppColors.accentPrimaryDark,
                         ),
                       ],
@@ -1112,24 +1229,37 @@ class _CourierEarningsScreenState extends ConsumerState<CourierEarningsScreen> {
                     child: Column(
                       children: [
                         for (final (i, item) in data.items.indexed) ...[
-                          if (i > 0) Divider(height: 1, color: AppColors.border),
+                          if (i > 0)
+                            Divider(height: 1, color: AppColors.border),
                           ListTile(
                             title: Text(
                               '${item.pharmacy ?? ''} › ${item.address}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontWeight: FontWeight.w700),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
-                            subtitle: Text(honamWhen(context, item.deliveredAt)),
+                            subtitle: Text(
+                              honamWhen(context, item.deliveredAt),
+                            ),
                             trailing: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(formatFcfa(item.amount), style: const TextStyle(fontWeight: FontWeight.w700)),
+                                Text(
+                                  formatFcfa(item.amount),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                                 HonamPill(
                                   item.paid ? l.courierPaid : l.courierPending,
-                                  background: (item.paid ? AppColors.feedbackSuccess : AppColors.securityWarning)
-                                      .withValues(alpha: 0.14),
+                                  background:
+                                      (item.paid
+                                              ? AppColors.feedbackSuccess
+                                              : AppColors.securityWarning)
+                                          .withValues(alpha: 0.14),
                                   ink: AppColors.textPrimary,
                                 ),
                               ],
@@ -1142,7 +1272,10 @@ class _CourierEarningsScreenState extends ConsumerState<CourierEarningsScreen> {
                 const SizedBox(height: 10),
                 Text(
                   l.courierEarningsNote(wallet?.label ?? ''),
-                  style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -1166,27 +1299,26 @@ class CourierReferralScreen extends ConsumerWidget {
     final l = L.of(context);
     final code = status.referralCode ?? '';
     final link = courierInviteLink(code);
-    final friends = ref.watch(_referralsProvider).valueOrNull?.items ?? const [];
+    final friends =
+        ref.watch(_referralsProvider).valueOrNull?.items ?? const [];
     final qr = Barcode.qrCode().toSvg(link, width: 140, height: 140);
     return KoryPage(
       title: l.courierInviteTitle,
       footer: KoryFooter(
         children: [
+          // Maquette Coursiers 15 : « Partager mon lien » ouvre « Proposer
+          // à un ami » (COU-23), où l'on choisit des contacts ou copie le lien.
           KoryButton(
-            icon: Icons.person_add_alt_1_outlined,
-            label: l.courierProposeToFriend,
+            icon: Icons.share_outlined,
+            label: l.courierShareLink,
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => CourierInviteFriendScreen(
-                code: code,
-                giftRides: status.referralGiftRides,
+              MaterialPageRoute(
+                builder: (_) => CourierInviteFriendScreen(
+                  code: code,
+                  giftRides: status.referralGiftRides,
+                ),
               ),
             ),
-            ),
-          ),
-          TextButton.icon(
-            onPressed: () => Share.share(l.courierInviteMessage(code, link)),
-            icon: const Icon(Icons.share_outlined, size: 18),
-            label: Text(l.courierShareLink),
           ),
         ],
       ),
@@ -1206,7 +1338,13 @@ class CourierReferralScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l.courierYourCode, style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
+                      Text(
+                        l.courierYourCode,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                       SelectableText(
                         code,
                         style: TextStyle(
@@ -1217,7 +1355,13 @@ class CourierReferralScreen extends ConsumerWidget {
                           color: AppColors.textPrimary,
                         ),
                       ),
-                      Text(l.courierShowOrShare, style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
+                      Text(
+                        l.courierShowOrShare,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -1417,13 +1561,14 @@ class _CourierInviteFriendScreenState
       _price = ref.read(courierOfferProvider(null)).valueOrNull?.deliveryPrice;
       _message.text = _proposedMessage(l, _price);
     }
-    final contacts = [
-      ...?ref.watch(contactsProvider).valueOrNull,
-    ]..sort((a, b) {
+    final contacts = [...?ref.watch(contactsProvider).valueOrNull]
+      ..sort((a, b) {
         final pokou = (b.isRegistered ? 1 : 0) - (a.isRegistered ? 1 : 0);
         return pokou != 0
             ? pokou
-            : a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
+            : a.displayName.toLowerCase().compareTo(
+                b.displayName.toLowerCase(),
+              );
       });
     final shown = [
       for (final c in contacts)
@@ -1506,7 +1651,10 @@ class _CourierInviteFriendScreenState
               children: [
                 Text(
                   l.courierYourMessage,
-                  style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 TextField(

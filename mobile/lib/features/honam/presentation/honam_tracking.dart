@@ -71,9 +71,13 @@ final honamTrackingProvider = StreamProvider.autoDispose
 /// d'arrivée, la frise Pharmacie → Chez toi, le coursier et le code. Une
 /// ligne de texte coûte quelques octets ; la carte se charge à la demande.
 class HonamTrackingBody extends ConsumerWidget {
-  const HonamTrackingBody({super.key, required this.order});
+  const HonamTrackingBody({super.key, required this.order, this.onMap});
 
   final HonamOrder order;
+
+  /// « Afficher la carte » : l'écran qui suit le choix (carte ou non) le
+  /// prend en charge ; sans lui, la carte s'ouvre par-dessus.
+  final VoidCallback? onMap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -97,9 +101,13 @@ class HonamTrackingBody extends ConsumerWidget {
         const SizedBox(height: 16),
         Center(
           child: OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => HonamMapScreen(order: order)),
-            ),
+            onPressed:
+                onMap ??
+                () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => HonamMapScreen(order: order),
+                  ),
+                ),
             icon: const Icon(Icons.location_on_outlined, size: 18),
             label: Text(l.honamPShowMap),
           ),
@@ -363,9 +371,19 @@ class HonamCodeCard extends StatelessWidget {
 /// Le suivi SUR la carte (maquette « Honam · Suivi sur la carte ») : la
 /// carte, chargée à la demande, avec l'officine, le coursier et l'adresse.
 class HonamMapScreen extends ConsumerWidget {
-  const HonamMapScreen({super.key, required this.order});
+  const HonamMapScreen({
+    super.key,
+    required this.order,
+    this.onLight,
+    this.actions = const [],
+  });
 
   final HonamOrder order;
+
+  /// « Suivre sans la carte » : repasse au suivi léger quand la carte est
+  /// l'écran de la commande ; sans lui, on referme la carte.
+  final VoidCallback? onLight;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -376,6 +394,7 @@ class HonamMapScreen extends ConsumerWidget {
     return KoryPage(
       title: l.honamPPharmacyHonam(order.pharmacy?.name ?? l.honamUiPharmacy),
       subtitle: l.honamPInDelivery,
+      actions: actions,
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -441,7 +460,7 @@ class HonamMapScreen extends ConsumerWidget {
                 ],
                 const SizedBox(height: 8),
                 TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: onLight ?? () => Navigator.of(context).pop(),
                   child: Text(l.honamPFollowWithoutMap),
                 ),
               ],

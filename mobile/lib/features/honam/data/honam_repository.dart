@@ -16,13 +16,43 @@ class HonamRepository {
   Future<void> restartCourierApplication() =>
       _api.delete('/honam/courier/application');
 
-  Future<List<Pharmacy>> pharmacies({double? lat, double? lng}) async {
-    final query = lat != null && lng != null ? '?lat=$lat&lng=$lng' : '';
+  /// L'annuaire, du plus proche au plus loin. [country] : les pharmacies d'un
+  /// autre pays (commande pour un proche) ; [query] : recherche manuelle ;
+  /// [onDuty] : seulement les pharmacies de garde.
+  Future<List<Pharmacy>> pharmacies({
+    double? lat,
+    double? lng,
+    String? country,
+    String? query,
+    bool onDuty = false,
+  }) async {
+    final params = <String, String>{
+      if (lat != null && lng != null) 'lat': '$lat',
+      if (lat != null && lng != null) 'lng': '$lng',
+      'country': ?country,
+      if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
+      if (onDuty) 'on_duty': 'true',
+    };
     final json =
-        await _api.get('/honam/pharmacies$query') as Map<String, dynamic>;
+        await _api.get(
+              '/honam/pharmacies${params.isEmpty ? '' : '?${Uri(queryParameters: params).query}'}',
+            )
+            as Map<String, dynamic>;
     return [
       for (final p in (json['items'] as List? ?? const []))
         Pharmacy.fromJson(p as Map<String, dynamic>),
+    ];
+  }
+
+  /// Une adresse ou un quartier tapés → lieux (Honam patient 1b).
+  Future<List<HonamPlace>> searchPlaces(String query, {String? country}) async {
+    final params = {'q': query, 'country': ?country};
+    final json =
+        await _api.get('/geo/search?${Uri(queryParameters: params).query}')
+            as Map<String, dynamic>;
+    return [
+      for (final p in (json['items'] as List? ?? const []))
+        HonamPlace.fromJson(p as Map<String, dynamic>),
     ];
   }
 
@@ -112,6 +142,8 @@ class HonamRepository {
     String? referralCode,
     DateTime? birthDate,
     String? transport,
+    String? licenceClass,
+    int? licenceMediaId,
     String? idDocType,
     int? idFrontMediaId,
     int? idBackMediaId,
@@ -136,6 +168,8 @@ class HonamRepository {
                   '${birthDate.month.toString().padLeft(2, '0')}-'
                   '${birthDate.day.toString().padLeft(2, '0')}',
             'transport': ?transport,
+            'licence_class': ?licenceClass,
+            'licence_media_id': ?licenceMediaId,
             'id_doc_type': ?idDocType,
             'id_front_media_id': ?idFrontMediaId,
             'id_back_media_id': ?idBackMediaId,
@@ -282,8 +316,21 @@ class HonamRepository {
     }
   }
 
-  Future<({List<HonamOrder> available, List<HonamOrder> mine})> rides() async {
-    final json = await _api.get('/honam/courier/rides') as Map<String, dynamic>;
+  /// Les courses du coursier. [lat] et [lng] : sa position, envoyée
+  /// SEULEMENT quand il est disponible, pour que le rayon de 5 km (8 km si
+  /// l'officine élargit) filtre vraiment. Le serveur n'en garde qu'une,
+  /// écrasée à chaque envoi, et l'oublie dès qu'il passe indisponible.
+  Future<({List<HonamOrder> available, List<HonamOrder> mine})> rides({
+    double? lat,
+    double? lng,
+  }) async {
+    final json =
+        await _api.get(
+              lat == null || lng == null
+                  ? '/honam/courier/rides'
+                  : '/honam/courier/rides?lat=$lat&lng=$lng',
+            )
+            as Map<String, dynamic>;
     List<HonamOrder> read(String key) => [
       for (final o in (json[key] as List? ?? const []))
         HonamOrder.fromJson(o as Map<String, dynamic>),

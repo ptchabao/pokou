@@ -275,7 +275,15 @@ class CourierProfile(Base):
     #: Maquette Coursiers 2 : le mode coursier n'est ouvert qu'aux 18 ans et
     #: plus ; le moyen de transport règle la distance des courses proposées.
     birth_date = Column(Date, nullable=True)
-    transport = Column(String(6), nullable=True)  # MOTO | VELO | PIED
+    transport = Column(String(6), nullable=True)  # MOTO | AUTO | VELO | PIED
+    #: Maquette du 21 déc. (Coursiers 2) : le permis A (moto) ou B (voiture),
+    #: vérifié avec la pièce d'identité ; sans permis : vélo ou à pied.
+    licence_class = Column(String(1), nullable=True)
+    licence_media_id = Column(Integer, nullable=True)
+    #: Courses proposées et laissées passer ce mois-ci (3 : plus de mois
+    #: offert au report du crédit) et période déjà reportée.
+    declined_rides = Column(Integer, default=0, nullable=False, server_default="0")
+    credit_carried_until = Column(DateTime, nullable=True)
     #: Maquette Coursiers 3 : la pièce (CNI | PASSPORT | VOTER), ses deux
     #: faces et un selfie. Supprimées 30 jours après la décision.
     id_doc_type = Column(String(10), nullable=True)

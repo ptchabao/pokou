@@ -392,13 +392,6 @@ class _OfficineRegistrationPlanScreenState
   Widget build(BuildContext context) {
     final l = L.of(context);
     final registration = ref.watch(officineRegistrationProvider).valueOrNull;
-    final wetri = registration?.pricesHt['WETRI'];
-    final epe = registration?.pricesHt['EPE'];
-    final vat = ((registration?.vatRate ?? 0) * 100).round();
-    final freeMonths = wetri != null && epe != null && wetri > 0
-        ? (12 * wetri - epe) ~/ wetri
-        : 0;
-    int? ttc(int? ht) => ht == null ? null : registration!.ttc(ht);
 
     return OfficinePage(
       title: l.officineRegPlanTitle,
@@ -413,33 +406,17 @@ class _OfficineRegistrationPlanScreenState
           selected: _plan == 'WETRI',
           onTap: () => setState(() => _plan = 'WETRI'),
           title: l.offiPlanWetri,
-          trailing: Text(
-            l.officineRegPerMonth,
-            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
-          ),
-          price: wetri == null
-              ? l.hnxPriceUnset
-              : l.officineRegAmountHt(fcfa(wetri)),
-          caption: wetri == null
-              ? ''
-              : l.officineRegWetriCaption(fcfa(ttc(wetri)), vat),
+          // Les montants des formules ne s'affichent pas côté pharmacie :
+          // la facture est envoyée par le commercial (21 déc.).
+          price: l.officineRegPerMonth,
+          caption: '',
         ),
         _PlanCard(
           selected: _plan == 'EPE',
           onTap: () => setState(() => _plan = 'EPE'),
           title: l.offiPlanEpe,
-          trailing: freeMonths > 0
-              ? OfficineTag(l.offiFreeMonths(freeMonths))
-              : null,
-          price: epe == null
-              ? l.hnxPriceUnset
-              : l.officineRegAmountHt(fcfa(epe)),
-          caption: epe == null
-              ? ''
-              : l.officineRegEpeCaption(
-                  fcfa(wetri == null ? null : 12 * wetri),
-                  fcfa(ttc(epe)),
-                ),
+          price: l.officineRegPerYear,
+          caption: '',
         ),
         ModuleCard(
           child: Column(
@@ -468,7 +445,7 @@ class _OfficineRegistrationPlanScreenState
             ],
           ),
         ),
-        OfficineNote(l.officineRegNoPaymentYet),
+        OfficineNote(l.offiInvoiceBySales),
       ],
     );
   }
@@ -482,7 +459,6 @@ class _PlanCard extends StatelessWidget {
     required this.title,
     required this.price,
     required this.caption,
-    this.trailing,
   });
 
   final bool selected;
@@ -490,7 +466,6 @@ class _PlanCard extends StatelessWidget {
   final String title;
   final String price;
   final String caption;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -536,7 +511,6 @@ class _PlanCard extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
-                  ?trailing,
                 ],
               ),
               const SizedBox(height: 6),
@@ -581,7 +555,6 @@ class OfficineRegistrationPendingScreen extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final plan = registration.plan == 'WETRI' ? 'WETRI' : 'EPE';
     final planName = plan == 'WETRI' ? l.offiPlanWetri : l.offiPlanEpe;
-    final price = registration.pricesHt[plan];
     final sent = registration.submittedAt?.toLocal();
     final due = registration.reviewDueAt?.toLocal();
     final now = DateTime.now();
@@ -639,9 +612,7 @@ class OfficineRegistrationPendingScreen extends StatelessWidget {
               ),
               OfficineStepRow(
                 title: l.officineRegStepPayment(planName),
-                subtitle: price == null
-                    ? null
-                    : l.officineRegPaymentAmount(fcfa(registration.ttc(price))),
+                subtitle: l.offiInvoiceBySalesShort,
                 number: 3,
               ),
             ],

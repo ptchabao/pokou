@@ -13,6 +13,7 @@ import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../kory/presentation/kory_ui.dart';
 import '../data/honam_models.dart';
+import '../data/prescription_sharpness.dart';
 import 'honam_controller.dart';
 import 'honam_order_screen.dart';
 import 'honam_ui.dart';
@@ -79,6 +80,7 @@ class HonamSendScreen extends ConsumerStatefulWidget {
 class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
   final _note = TextEditingController();
   XFile? _photo;
+  bool _sharp = true;
   Position? _position;
   List<Pharmacy> _pharmacies = const [];
   int? _pharmacyId;
@@ -143,7 +145,19 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
       imageQuality: 80,
       maxWidth: 2000,
     );
-    if (photo != null) setState(() => _photo = photo);
+    if (photo == null) return;
+    setState(() {
+      _photo = photo;
+      _sharp = true;
+    });
+    // Contrôle de netteté sur l'appareil : « Photo nette », ou une
+    // invitation à reprendre si le texte risque d'être illisible.
+    try {
+      final sharp = await checkPrescriptionSharpness(
+        await File(photo.path).readAsBytes(),
+      );
+      if (mounted && _photo == photo) setState(() => _sharp = sharp);
+    } catch (_) {}
   }
 
   Future<void> _choosePhoto() async {
@@ -257,7 +271,7 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          _PhotoCard(photo: _photo, onPick: _choosePhoto),
+          _PhotoCard(photo: _photo, sharp: _sharp, onPick: _choosePhoto),
           KorySection(l.honamUiPharmacy),
           if (_loading)
             const Center(
@@ -310,9 +324,14 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
 /// La photo de l'ordonnance : la vignette, ce qu'il faut vérifier, et
 /// « Reprendre ».
 class _PhotoCard extends StatelessWidget {
-  const _PhotoCard({required this.photo, required this.onPick});
+  const _PhotoCard({
+    required this.photo,
+    required this.sharp,
+    required this.onPick,
+  });
 
   final XFile? photo;
+  final bool sharp;
   final VoidCallback onPick;
 
   @override
@@ -370,17 +389,21 @@ class _PhotoCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HonamPill(
-                  l.honamPPhotoAdded,
-                  background: AppColors.feedbackSuccess.withValues(
-                    alpha: AppColors.isDark ? 0.22 : 0.12,
-                  ),
+                  sharp ? l.honamPPhotoSharp : l.honamPPhotoBlurry,
+                  background:
+                      (sharp
+                              ? AppColors.feedbackSuccess
+                              : AppColors.feedbackWarning)
+                          .withValues(alpha: AppColors.isDark ? 0.22 : 0.12),
                   ink: AppColors.isDark
                       ? AppColors.textPrimary
-                      : AppColors.feedbackSuccess,
+                      : (sharp
+                            ? AppColors.feedbackSuccess
+                            : AppColors.feedbackWarning),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  l.honamPPhotoHelp,
+                  sharp ? l.honamPPhotoHelp : l.honamPPhotoBlurryHelp,
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,

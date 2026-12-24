@@ -283,6 +283,28 @@ class HonamOrder {
   );
 }
 
+/// Un lieu trouvé pour une adresse tapée (pharmacies autour d'une autre adresse).
+class HonamPlace {
+  const HonamPlace({
+    required this.label,
+    required this.lat,
+    required this.lng,
+    this.countryCode,
+  });
+
+  final String label;
+  final double lat;
+  final double lng;
+  final String? countryCode;
+
+  factory HonamPlace.fromJson(Map<String, dynamic> json) => HonamPlace(
+    label: json['label'] as String? ?? json['display'] as String? ?? '',
+    lat: (json['lat'] as num).toDouble(),
+    lng: (json['lng'] as num).toDouble(),
+    countryCode: json['country_code'] as String?,
+  );
+}
+
 class CourierPack {
   const CourierPack({
     required this.code,
@@ -290,6 +312,7 @@ class CourierPack {
     required this.priceHt,
     required this.upgradePriceHt,
     this.rides,
+    this.offeredRides = 0,
   });
 
   final String code;
@@ -298,12 +321,16 @@ class CourierPack {
   final int priceHt;
   final int upgradePriceHt;
 
+  /// Les courses offertes du pack (« 4 courses offertes »).
+  final int offeredRides;
+
   factory CourierPack.fromJson(Map<String, dynamic> json) => CourierPack(
     code: json['code'] as String,
     label: json['label'] as String,
     rides: json['rides'] as int?,
     priceHt: json['price_ht'] as int,
     upgradePriceHt: json['upgrade_price_ht'] as int,
+    offeredRides: json['offered_rides'] as int? ?? 0,
   );
 }
 

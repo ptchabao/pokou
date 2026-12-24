@@ -531,6 +531,9 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
   DateTime? _birth;
   String? _city;
   String _transport = 'MOTO';
+  // Permis A (moto) et B (voiture) ; sans permis : vélo ou à pied.
+  final Set<String> _licences = {'A'};
+  int? _licenceShot;
   // 2. Identité
   String _docType = 'CNI';
   int? _front;
@@ -580,16 +583,28 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
   }
 
   bool get _canContinue => switch (_step) {
-    1 => _adult && _city != null,
+    1 => _adult && _city != null && _transportAllowed(_transport),
     2 =>
       _front != null &&
           (_docType == 'PASSPORT' || _back != null) &&
-          _selfie != null,
+          _selfie != null &&
+          (!_needsLicence || _licenceShot != null),
     3 => _zones.isNotEmpty && _days.isNotEmpty && _moments.isNotEmpty,
     4 => _walletVerified,
     5 => _quizDone,
     _ => true,
   };
+
+  /// Moto : permis A ; voiture : permis B ; vélo et à pied : aucun permis.
+  bool _transportAllowed(String code) => switch (code) {
+    'MOTO' => _licences.contains('A'),
+    'AUTO' => _licences.contains('B'),
+    _ => true,
+  };
+
+  bool get _needsLicence => _transport == 'MOTO' || _transport == 'AUTO';
+
+  String get _licenceClass => _transport == 'AUTO' ? 'B' : 'A';
 
   Future<int?> _shoot({bool selfie = false}) async {
     final photo = await ImagePicker().pickImage(
@@ -668,6 +683,8 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
             referralCode: widget.referralCode,
             birthDate: _birth,
             transport: _transport,
+            licenceClass: _needsLicence ? _licenceClass : null,
+            licenceMediaId: _needsLicence ? _licenceShot : null,
             idDocType: _docType,
             idFrontMediaId: _front,
             idBackMediaId: _back,
@@ -730,6 +747,10 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
         _birth = null;
         _city = widget.offer.servedCities.firstOrNull;
         _transport = 'MOTO';
+        _licences
+          ..clear()
+          ..add('A');
+        _licenceShot = null;
         _docType = 'CNI';
         _front = null;
         _back = null;
@@ -867,48 +888,52 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
           onTap: _otherCity,
         ),
       ),
-      KorySection(l.courierHowDoYouDeliver),
+      KorySection(l.courierLicenceQuestion),
       Row(
         children: [
-          for (final (code, icon, label) in [
-            ('MOTO', Icons.two_wheeler, l.courierTransportMotoTitle),
-            ('VELO', Icons.pedal_bike, l.courierTransportBikeTitle),
-            ('PIED', Icons.directions_walk, l.courierTransportWalkTitle),
+          for (final (code, label) in [
+            ('A', l.courierLicenceA),
+            ('B', l.courierLicenceB),
           ]) ...[
-            if (code != 'MOTO') const SizedBox(width: 8),
+            if (code != 'A') const SizedBox(width: 8),
             Expanded(
               child: KoryCard(
-                onTap: () => setState(() => _transport = code),
-                borderColor: _transport == code
+                onTap: () => setState(() {
+                  if (!_licences.add(code)) _licences.remove(code);
+                  // Un moyen de transport qui n'a plus son permis retombe
+                  // sur le vélo.
+                  if (!_transportAllowed(_transport)) _transport = 'VELO';
+                }),
+                borderColor: _licences.contains(code)
                     ? AppColors.accentPrimary
                     : null,
-                color: _transport == code ? AppColors.terracottaTint : null,
+                color: _licences.contains(code)
+                    ? AppColors.terracottaTint
+                    : null,
                 padding: const EdgeInsets.symmetric(
                   vertical: 12,
-                  horizontal: 6,
+                  horizontal: 8,
                 ),
-                child: Column(
+                child: Row(
                   children: [
-                    Icon(icon, color: AppColors.accentPrimaryDark),
-                    Text(
-                      label,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                    Icon(
+                      _licences.contains(code)
+                          ? Icons.check_box
+                          : Icons.check_box_outline_blank,
+                      size: 20,
+                      color: AppColors.accentPrimaryDark,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
-                    if (widget.offer.transports[code] != null)
-                      Text(
-                        l.courierUpToKm(
-                          widget.offer.transports[code]!.toStringAsFixed(
-                            widget.offer.transports[code]! % 1 == 0 ? 0 : 1,
-                          ),
-                        ),
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
                   ],
                 ),
               ),
@@ -916,9 +941,96 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
           ],
         ],
       ),
-      const SizedBox(height: 12),
-      KoryNotice(icon: Icons.info_outline, text: l.courierTransportNote),
+      KoryCard(
+        padding: EdgeInsets.zero,
+        child: HonamLinkRow(
+          icon: Icons.do_not_disturb_alt_outlined,
+          title: l.courierNoLicence,
+          onTap: _noLicence,
+        ),
+      ),
+      KorySection(l.courierHowDoYouDeliver),
+      for (final row in [
+        [
+          ('MOTO', Icons.two_wheeler, l.courierTransportMotoTitle),
+          ('AUTO', Icons.directions_car_outlined, l.courierTransportCarTitle),
+        ],
+        [
+          ('VELO', Icons.pedal_bike, l.courierTransportBikeTitle),
+          ('PIED', Icons.directions_walk, l.courierTransportWalkTitle),
+        ],
+      ])
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            children: [
+              for (final (code, icon, label) in row) ...[
+                if (code != row.first.$1) const SizedBox(width: 8),
+                Expanded(child: _transportTile(l, code, icon, label)),
+              ],
+            ],
+          ),
+        ),
+      const SizedBox(height: 4),
+      KoryNotice(icon: Icons.info_outline, text: l.courierTransportNote2),
     ];
+  }
+
+  Widget _transportTile(L l, String code, IconData icon, String label) {
+    final allowed = _transportAllowed(code);
+    final selected = _transport == code;
+    final km = widget.offer.transports[code];
+    final caption = !allowed
+        ? (code == 'AUTO'
+              ? l.courierLicenceBRequired
+              : l.courierLicenceARequired)
+        : km == null
+        ? null
+        : l.courierUpToKm(km.toStringAsFixed(km % 1 == 0 ? 0 : 1));
+    return Opacity(
+      opacity: allowed ? 1 : 0.55,
+      child: KoryCard(
+        onTap: allowed ? () => setState(() => _transport = code) : null,
+        borderColor: selected ? AppColors.accentPrimary : null,
+        color: selected ? AppColors.terracottaTint : null,
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+        child: Column(
+          children: [
+            Icon(icon, color: AppColors.accentPrimaryDark),
+            Text(
+              label,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            if (caption != null)
+              Text(
+                caption,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// « Je n'ai pas de permis » : l'écran qui explique, puis vélo ou à pied.
+  Future<void> _noLicence() async {
+    final go = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => CourierNoLicenceScreen(offer: widget.offer),
+      ),
+    );
+    if (go != true || !mounted) return;
+    setState(() {
+      _licences.clear();
+      _licenceShot = null;
+      if (_transport == 'MOTO' || _transport == 'AUTO') _transport = 'VELO';
+    });
   }
 
   Future<void> _otherCity() async {
@@ -1025,6 +1137,54 @@ class _CourierJoinScreenState extends ConsumerState<CourierJoinScreen> {
         ),
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
       ),
+      if (_needsLicence) ...[
+        const SizedBox(height: 10),
+        KoryCard(
+          onTap: _busy
+              ? null
+              : () async {
+                  final id = await _shoot();
+                  if (id != null) setState(() => _licenceShot = id);
+                },
+          color: _licenceShot != null
+              ? AppColors.feedbackSuccess.withValues(alpha: 0.10)
+              : null,
+          child: Row(
+            children: [
+              Icon(
+                _licenceShot != null
+                    ? Icons.check
+                    : Icons.photo_library_outlined,
+                color: _licenceShot != null
+                    ? AppColors.feedbackSuccess
+                    : AppColors.accentPrimaryDark,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.courierLicenceShot(_licenceClass),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      l.courierLicenceShotHint(_licenceClass),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
       const SizedBox(height: 12),
       KoryNotice(icon: Icons.info_outline, text: l.courierIdNameNotice),
       const SizedBox(height: 8),
@@ -1401,4 +1561,123 @@ List<Widget> courierApplicationSteps(
           : l.courierTrialWaiting(offer?.trialRides ?? status?.trialRides ?? 5),
     ),
   ];
+}
+
+/// Coursiers 2b · Sans permis : pourquoi la moto et la voiture demandent un
+/// permis, et ce qu'on peut livrer dès maintenant (vélo, à pied). Renvoie
+/// `true` pour « Livrer à vélo ou à pied », `false` pour « J'ai un permis ».
+class CourierNoLicenceScreen extends StatelessWidget {
+  const CourierNoLicenceScreen({super.key, required this.offer});
+
+  final CourierOffer offer;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    Widget reason(IconData icon, String title, String body) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: AppColors.accentPrimaryDark),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                Text(body, style: TextStyle(color: AppColors.textSecondary)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    Widget tile(IconData icon, String label, String code) {
+      final km = offer.transports[code];
+      return Expanded(
+        child: KoryCard(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+          child: Column(
+            children: [
+              Icon(icon, color: AppColors.accentPrimaryDark),
+              Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+              if (km != null)
+                Text(
+                  l.courierUpToKm(km.toStringAsFixed(km % 1 == 0 ? 0 : 1)),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return KoryPage(
+      title: l.courierNoLicenceTitle,
+      subtitle: l.courierStepOf(1, 6),
+      footer: KoryFooter(
+        children: [
+          KoryButton(
+            label: l.courierNoLicenceGo,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l.courierHaveLicence),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          Text(
+            l.courierNoLicenceLead,
+            style: TextStyle(color: AppColors.textPrimary),
+          ),
+          const SizedBox(height: 8),
+          KoryCard(
+            child: Column(
+              children: [
+                reason(
+                  Icons.gavel_outlined,
+                  l.courierNoLicenceLawTitle,
+                  l.courierNoLicenceLawBody,
+                ),
+                reason(
+                  Icons.shield_outlined,
+                  l.courierNoLicenceInsTitle,
+                  l.courierNoLicenceInsBody,
+                ),
+                reason(
+                  Icons.favorite_border,
+                  l.courierNoLicenceWaitTitle,
+                  l.courierNoLicenceWaitBody,
+                ),
+              ],
+            ),
+          ),
+          KorySection(l.courierNoLicenceNow),
+          Row(
+            children: [
+              tile(Icons.pedal_bike, l.courierTransportBikeTitle, 'VELO'),
+              const SizedBox(width: 8),
+              tile(Icons.directions_walk, l.courierTransportWalkTitle, 'PIED'),
+            ],
+          ),
+          const SizedBox(height: 12),
+          KoryNotice(icon: Icons.info_outline, text: l.courierNoLicenceLater),
+        ],
+      ),
+    );
+  }
 }
