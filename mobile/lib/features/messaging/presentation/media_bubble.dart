@@ -52,6 +52,9 @@ class _AudioMessageBubbleState extends ConsumerState<AudioMessageBubble> {
   bool _loading = false;
   String? _error;
 
+  /// Vitesse de lecture : ×1, ×1,5, ×2 (maquette DIS-4 : la puce « ×1,5 »).
+  double _speed = 1.0;
+
   /// La silhouette de cette note, faute d'avoir mesuré son niveau réel.
   ///
   /// Calculée UNE fois à partir de l'identifiant du média : une forme
@@ -103,6 +106,18 @@ class _AudioMessageBubbleState extends ConsumerState<AudioMessageBubble> {
     _activeAudioPlayer = _player;
     unawaited(_player.play());
   }
+
+  Future<void> _cycleSpeed() async {
+    final next = _speed == 1.0 ? 1.5 : (_speed == 1.5 ? 2.0 : 1.0);
+    setState(() => _speed = next);
+    await _player.setSpeed(next);
+  }
+
+  String get _speedLabel => switch (_speed) {
+    1.5 => '×1,5',
+    2.0 => '×2',
+    _ => '×1',
+  };
 
   Future<void> _togglePlay() async {
     if (_player.playing) {
@@ -226,19 +241,58 @@ class _AudioMessageBubbleState extends ConsumerState<AudioMessageBubble> {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            // La durée RESTANTE pendant la lecture, la durée
-                            // totale à l'arrêt : c'est l'information utile à
-                            // chaque moment, et c'est ce que fait WhatsApp.
-                            hasDuration
-                                ? (playing
-                                      ? _fmt(total - safePosition)
-                                      : _fmt(total))
-                                : (_error ?? L.of(context).mediaVoiceNote),
-                            style: TextStyle(
-                              color: AppColors.chatTextReceived,
-                              fontSize: 11,
-                            ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  // La durée RESTANTE pendant la lecture, la
+                                  // durée totale à l'arrêt : c'est
+                                  // l'information utile à chaque moment.
+                                  hasDuration
+                                      ? (playing
+                                            ? _fmt(total - safePosition)
+                                            : _fmt(total))
+                                      : (_error ??
+                                            L.of(context).mediaVoiceNote),
+                                  style: TextStyle(
+                                    color: AppColors.chatTextReceived,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ),
+                              // La puce de vitesse : seulement pendant
+                              // l'écoute, ou tant qu'elle n'est pas à ×1.
+                              if (playing || _speed != 1.0)
+                                Semantics(
+                                  button: true,
+                                  label: L.of(context).voiceSpeedLabel,
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(999),
+                                    onTap: _cycleSpeed,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 1,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.chatIconMuted
+                                            .withValues(alpha: 0.25),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        _speedLabel,
+                                        style: TextStyle(
+                                          color: AppColors.chatTextReceived,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ],
                       ),

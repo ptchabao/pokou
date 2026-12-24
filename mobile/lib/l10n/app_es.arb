@@ -5073,5 +5073,84 @@
   "koryTileCotisationHint": "El mismo importe en cada vencimiento",
   "koryTileTontineHint": "Cada uno recibe a su turno",
   "koryTileNoFees": "Sin comisiones",
-  "koryTilePlusTag": "Kory Plus"
+  "koryTilePlusTag": "Kory Plus",
+  "callsNewCall": "Nueva llamada",
+  "callsNewCallAudio": "Audio",
+  "callsNewCallHint": "Elige a una persona, o a varias para una llamada de grupo.",
+  "callsNewCallStart": "Llamar",
+  "callsNewCallStartGroup": "Llamar a {count} personas",
+  "@callsNewCallStartGroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "callsUnknownCut": "Desconocido, llamada silenciada",
+  "callsUnknownNote": "Las llamadas silenciadas de desconocidos siguen en la lista. Puedes devolverlas o bloquearlas.",
+  "callsVideoIncoming": "Videollamada entrante",
+  "callsVideoOutgoing": "Videollamada saliente",
+  "composerAddText": "Añadir texto",
+  "composerTextHint": "Escribe tu texto",
+  "composerTextDone": "Aceptar",
+  "composerAddPhoto": "Añadir una foto",
+  "composerRemovePhoto": "Quitar esta foto",
+  "composerPhotoN": "Foto {number}",
+  "@composerPhotoN": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "composerHd": "HD",
+  "composerHdNote": "Las fotos se comprimen para ahorrar datos. «HD» envía la calidad original.",
+  "composerHdOnNote": "Calidad original: las fotos pesarán más al enviarlas.",
+  "composerSendPhotos": "Enviar {count} fotos",
+  "@composerSendPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proofCardActive": "Modo prueba activo",
+  "proofCardBody": "Activado por {who} el {date}. En un chat de dos, solo quien lo activó puede desactivarlo.",
+  "@proofCardBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proofExportSubtitle": "Con fecha, con los mensajes eliminados señalados",
+  "proofChip": "Modo prueba",
+  "securityCodeTitle": "Verificar el código de seguridad",
+  "securityCodeUnavailable": "No se puede calcular el código ahora. Revisa tu conexión.",
+  "securityCodeNoKeys": "{name} aún no tiene clave de cifrado: no hay código que comparar.",
+  "@securityCodeNoKeys": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "securityCodeBody": "Compara este código con el de {name}, en persona o por otro medio. Si coinciden, vuestro chat está cifrado de extremo a extremo, sin nadie en medio.",
+  "@securityCodeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "securityCodeCopied": "Código copiado",
+  "securityCodeCopy": "Copiar el código",
+  "securityCodeEncryption": "Cifrado",
+  "securityCodeEncryptionSub": "Mensajes y llamadas cifrados de extremo a extremo. Verificar el código de seguridad.",
+  "voiceSpeedLabel": "Velocidad de reproducción",
+  "messageDeletedGeneric": "Este mensaje fue eliminado",
+  "messageDeletedByYou": "Eliminaste este mensaje"
 }

@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'group_search_screen.dart';
 
 import '../../../l10n/app_localizations.dart';
 
@@ -243,8 +244,9 @@ class _GroupConversationScreenState
     // Groupe supprimé, ou moi retiré, pendant que l'écran est ouvert : il
     // se ferme en le disant.
     ref.listenManual(
-      groupChatControllerProvider(widget.groupId)
-          .select((state) => state.closed),
+      groupChatControllerProvider(
+        widget.groupId,
+      ).select((state) => state.closed),
       (_, closed) {
         if (closed == null || !mounted) return;
         final l = L.of(context);
@@ -475,8 +477,9 @@ class _GroupConversationScreenState
       );
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
       }
     }
   }
@@ -710,8 +713,9 @@ class _GroupConversationScreenState
           .editMessage(message.id, edited);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.convEditFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.convEditFailed)));
     }
   }
 
@@ -767,8 +771,9 @@ class _GroupConversationScreenState
       _patches.remove(message.id);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
     }
   }
 
@@ -812,12 +817,14 @@ class _GroupConversationScreenState
           ),
         );
         if (open == true && mounted) {
-          await Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
         }
       } else {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.message)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error.message)));
       }
     }
   }
@@ -839,8 +846,9 @@ class _GroupConversationScreenState
               .cast<Map<String, dynamic>>();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
       return;
     }
@@ -1177,8 +1185,9 @@ class _GroupConversationScreenState
   Future<bool> _ensurePermission(Permission permission) async {
     final status = await permission.request();
     if (!status.isGranted && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
     }
     return status.isGranted;
   }
@@ -1227,31 +1236,32 @@ class _GroupConversationScreenState
         !await _ensurePermission(Permission.camera)) {
       return;
     }
-    final picked = await ImagePicker().pickImage(
-      source: source,
-      imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
-    );
+    final picked = await ImagePicker().pickImage(source: source);
     if (picked == null || !mounted) return;
-    // L'écran de préparation, comme en tête-à-tête : légende et VUE UNIQUE
-    // (chaque membre l'ouvrira une fois). Revenir en arrière annule.
-    final prepared = await Navigator.of(context).push<PreparedMedia>(
-      MaterialPageRoute(
-        builder: (_) => MediaComposerScreen(
-          file: File(picked.path),
-          recipientName: widget.groupName,
-        ),
-      ),
+    await _prepareAndSendImages([File(picked.path)]);
+  }
+
+  /// L'aperçu avant l'envoi (plusieurs photos, légendes, texte, HD, vue
+  /// unique), puis un message par photo. Revenir en arrière annule.
+  Future<void> _prepareAndSendImages(List<File> files) async {
+    final prepared = await openMediaComposer(
+      context,
+      files: files,
+      recipientName: widget.groupName,
+      quality: ref.read(appSettingsProvider).imageUploadQuality,
     );
     if (prepared == null) return;
-    await _sendMediaFile(
-      path: prepared.file.path,
-      bytes: await prepared.file.readAsBytes(),
-      filename: picked.name,
-      mimeType: lookupMimeType(picked.name) ?? 'image/jpeg',
-      messageType: 'IMAGE',
-      caption: prepared.caption,
-      viewOnce: prepared.viewOnce,
-    );
+    for (final item in prepared) {
+      await _sendMediaFile(
+        path: item.file.path,
+        bytes: await item.file.readAsBytes(),
+        filename: item.name,
+        mimeType: item.mime,
+        messageType: 'IMAGE',
+        caption: item.caption,
+        viewOnce: item.viewOnce,
+      );
+    }
   }
 
   /// Discussions · 2 — « Joindre à {nom} » : Galerie / Caméra / Document /
@@ -1393,30 +1403,24 @@ class _GroupConversationScreenState
   /// Un seul sélecteur pour la galerie : image ou vidéo — voir
   /// conversation_screen.dart::_pickGalleryMedia, même logique.
   Future<void> _pickGalleryMedia() async {
-    final picked = await ImagePicker().pickMedia(
-      imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
-    );
-    if (picked == null || !mounted) return;
-    final mime = lookupMimeType(picked.path) ?? '';
-    if (mime.startsWith('video/')) {
-      final bytes = await picked.readAsBytes();
-      await _sendMediaFile(
-        path: picked.path,
-        bytes: bytes,
-        filename: picked.name,
-        mimeType: mime,
-        messageType: 'VIDEO',
-      );
-      return;
+    final picked = await ImagePicker().pickMultipleMedia();
+    if (picked.isEmpty || !mounted) return;
+    final images = <File>[];
+    for (final item in picked) {
+      final mime = lookupMimeType(item.path) ?? '';
+      if (mime.startsWith('video/')) {
+        await _sendMediaFile(
+          path: item.path,
+          bytes: await item.readAsBytes(),
+          filename: item.name,
+          mimeType: mime,
+          messageType: 'VIDEO',
+        );
+      } else {
+        images.add(File(item.path));
+      }
     }
-    final bytes = await picked.readAsBytes();
-    await _sendMediaFile(
-      path: picked.path,
-      bytes: bytes,
-      filename: picked.name,
-      mimeType: lookupMimeType(picked.name) ?? 'image/jpeg',
-      messageType: 'IMAGE',
-    );
+    if (images.isNotEmpty && mounted) await _prepareAndSendImages(images);
   }
 
   Future<void> _beginRecording() async {
@@ -1517,8 +1521,9 @@ class _GroupConversationScreenState
     } catch (_) {
       if (!mounted) return;
       setState(() => _startingCall = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.contactCallFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.contactCallFailed)));
     }
   }
 
@@ -1570,6 +1575,17 @@ class _GroupConversationScreenState
       }
     } else if (action == 'starred') {
       await _openStarred();
+    } else if (action == 'search') {
+      final messageId = await Navigator.of(context).push<String>(
+        MaterialPageRoute(
+          builder: (_) =>
+              GroupSearchScreen(groupId: widget.groupId, groupName: group.name),
+        ),
+      );
+      if (messageId != null && mounted) {
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        if (mounted) await _revealMessage(messageId);
+      }
     } else if (action == 'wallpaper') {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -1818,20 +1834,23 @@ class _GroupConversationScreenState
     } else if (action == 'copy') {
       await Clipboard.setData(ClipboardData(text: link));
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.groupLinkCopied)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.groupLinkCopied)));
       }
     } else if (action == 'rotate') {
       await controller.createInviteLink();
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.groupNewLinkCreated)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.groupNewLinkCreated)));
       }
     } else if (action == 'revoke') {
       await controller.revokeInviteLink();
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.groupLinkDisabled)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.groupLinkDisabled)));
       }
     }
   }
@@ -1849,8 +1868,9 @@ class _GroupConversationScreenState
         .toList();
     if (!mounted) return;
     if (candidates.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.groupAllContactsIn)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.groupAllContactsIn)));
       return;
     }
 
@@ -1925,8 +1945,9 @@ class _GroupConversationScreenState
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.groupAddFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.groupAddFailed)));
     }
   }
 
@@ -2260,6 +2281,11 @@ class _GroupConversationScreenState
                                               message.senderName,
                                             ),
                                           ),
+                                  )
+                                else if (message.tombstone)
+                                  DeletedMessageBubble(
+                                    key: _keyFor(message.id),
+                                    isMine: message.senderId == widget.myUserId,
                                   )
                                 else if (message.deletedAt != null)
                                   ProofKeptMessage(

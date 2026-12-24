@@ -5073,5 +5073,84 @@
   "koryTileCotisationHint": "المبلغ نفسه في كل استحقاق",
   "koryTileTontineHint": "كل واحد يستلم دوره",
   "koryTileNoFees": "بلا رسوم",
-  "koryTilePlusTag": "Kory Plus"
+  "koryTilePlusTag": "Kory Plus",
+  "callsNewCall": "مكالمة جديدة",
+  "callsNewCallAudio": "صوت",
+  "callsNewCallHint": "اختر شخصًا واحدًا، أو عدة أشخاص لإجراء مكالمة جماعية.",
+  "callsNewCallStart": "اتصال",
+  "callsNewCallStartGroup": "اتصال بـ {count} أشخاص",
+  "@callsNewCallStartGroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "callsUnknownCut": "مجهول، تم كتم المكالمة",
+  "callsUnknownNote": "تبقى المكالمات المكتومة من المجهولين في القائمة. يمكنك معاودة الاتصال بهم أو حظرهم.",
+  "callsVideoIncoming": "فيديو وارد",
+  "callsVideoOutgoing": "فيديو صادر",
+  "composerAddText": "إضافة نص",
+  "composerTextHint": "اكتب نصك",
+  "composerTextDone": "تم",
+  "composerAddPhoto": "إضافة صورة",
+  "composerRemovePhoto": "إزالة هذه الصورة",
+  "composerPhotoN": "صورة {number}",
+  "@composerPhotoN": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "composerHd": "HD",
+  "composerHdNote": "يتم ضغط الصور لتوفير بياناتك. يرسل «HD» الجودة الأصلية.",
+  "composerHdOnNote": "الجودة الأصلية: ستكون الصور أثقل عند الإرسال.",
+  "composerSendPhotos": "إرسال {count} صور",
+  "@composerSendPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proofCardActive": "وضع الإثبات مفعّل",
+  "proofCardBody": "فعّله {who} في {date}. في محادثة ثنائية، لا يستطيع إيقافه إلا من فعّله.",
+  "@proofCardBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proofExportSubtitle": "مؤرخ، مع الإشارة إلى الرسائل المحذوفة",
+  "proofChip": "وضع الإثبات",
+  "securityCodeTitle": "التحقق من رمز الأمان",
+  "securityCodeUnavailable": "تعذر حساب الرمز الآن. تحقق من اتصالك.",
+  "securityCodeNoKeys": "ليس لدى {name} مفتاح تشفير بعد: لا يوجد رمز للمقارنة.",
+  "@securityCodeNoKeys": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "securityCodeBody": "قارن هذا الرمز برمز {name}، شخصيًا أو بطريقة أخرى. إذا تطابقا فمحادثتكما مشفّرة من طرف إلى طرف دون وسيط.",
+  "@securityCodeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "securityCodeCopied": "تم نسخ الرمز",
+  "securityCodeCopy": "نسخ الرمز",
+  "securityCodeEncryption": "التشفير",
+  "securityCodeEncryptionSub": "الرسائل والمكالمات مشفّرة من طرف إلى طرف. التحقق من رمز الأمان.",
+  "voiceSpeedLabel": "سرعة التشغيل",
+  "messageDeletedGeneric": "تم حذف هذه الرسالة",
+  "messageDeletedByYou": "لقد حذفت هذه الرسالة"
 }

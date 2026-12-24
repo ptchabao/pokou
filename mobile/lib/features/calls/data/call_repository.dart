@@ -156,9 +156,13 @@ class CallLogEntry {
     required this.endedAt,
     required this.durationSeconds,
     required this.others,
+    this.silenced = false,
   });
 
   final String id;
+
+  /// Sonnerie coupée par « Couper les appels d'inconnus » chez moi.
+  final bool silenced;
   final String direction; // outgoing | incoming
   final String callType; // 1:1 | group
 
@@ -189,6 +193,7 @@ class CallLogEntry {
           : null,
       durationSeconds: json['duration_seconds'] as int?,
       others: othersJson.map(CallLogOther.fromJson).toList(),
+      silenced: json['silenced'] as bool? ?? false,
     );
   }
 }

@@ -466,13 +466,12 @@ class MessagingController extends StateNotifier<MessagingState> {
         );
         return;
       }
-      // Retiré aussi du cache, sinon il réapparaîtrait à la réouverture.
-      _store.deleteDirect(deletedId);
-      state = state.copyWith(
-        messages: state.messages
-            .where((message) => message.id != deletedId)
-            .toList(),
-      );
+      // Hors mode preuve : seule la trace « Ce message a été supprimé »
+      // reste, dans le cache aussi (sans quoi il réapparaîtrait entier à la
+      // réouverture). Le contenu, lui, est effacé de cet appareil.
+      await _store.markDirectTombstone(deletedId, DateTime.now().toUtc());
+      if (!mounted) return;
+      _applyCache(await _readCache());
       return;
     }
 
@@ -936,13 +935,11 @@ class MessagingController extends StateNotifier<MessagingState> {
         );
         return;
       }
-      await _store.deleteDirect(messageId);
+      // Hors mode preuve : la trace « Ce message a été supprimé » reste.
+      await _store.markDirectTombstone(messageId, DateTime.now().toUtc());
       await _store.dropActionsFor(messageId);
-      state = state.copyWith(
-        messages: state.messages
-            .where((message) => message.id != messageId)
-            .toList(),
-      );
+      if (!mounted) return;
+      _applyCache(await _readCache());
     } on NetworkException {
       // ── Hors ligne : la suppression est GARDÉE ─────────────────────
       //
@@ -959,15 +956,11 @@ class MessagingController extends StateNotifier<MessagingState> {
       // L'ORDRE compte : `dropActionsFor` efface TOUT ce qui vise cette
       // cible. Mettre la suppression en file avant l'aurait emportée avec
       // les réactions — et le message serait resté chez l'autre.
-      await _store.deleteDirect(messageId);
+      await _store.markDirectTombstone(messageId, DateTime.now().toUtc());
       await _store.dropActionsFor(messageId);
       await _store.enqueueAction(kind: 'message:delete', targetId: messageId);
       if (!mounted) return;
-      state = state.copyWith(
-        messages: state.messages
-            .where((message) => message.id != messageId)
-            .toList(),
-      );
+      _applyCache(await _readCache());
     } catch (_) {
       state = state.copyWith(error: _l.convDeleteFailed);
     }

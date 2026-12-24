@@ -18209,4 +18209,123 @@ class LRu extends L {
 
   @override
   String get koryTilePlusTag => 'Kory Plus';
+
+  @override
+  String get callsNewCall => 'Новый звонок';
+
+  @override
+  String get callsNewCallAudio => 'Аудио';
+
+  @override
+  String get callsNewCallHint =>
+      'Выбери одного человека или нескольких для группового звонка.';
+
+  @override
+  String get callsNewCallStart => 'Позвонить';
+
+  @override
+  String callsNewCallStartGroup(int count) {
+    return 'Позвонить ($count)';
+  }
+
+  @override
+  String get callsUnknownCut => 'Неизвестный, звонок заглушён';
+
+  @override
+  String get callsUnknownNote =>
+      'Заглушённые звонки от неизвестных остаются в списке. Можно перезвонить или заблокировать.';
+
+  @override
+  String get callsVideoIncoming => 'Входящее видео';
+
+  @override
+  String get callsVideoOutgoing => 'Исходящее видео';
+
+  @override
+  String get composerAddText => 'Добавить текст';
+
+  @override
+  String get composerTextHint => 'Напиши текст';
+
+  @override
+  String get composerTextDone => 'Готово';
+
+  @override
+  String get composerAddPhoto => 'Добавить фото';
+
+  @override
+  String get composerRemovePhoto => 'Убрать это фото';
+
+  @override
+  String composerPhotoN(int number) {
+    return 'Фото $number';
+  }
+
+  @override
+  String get composerHd => 'HD';
+
+  @override
+  String get composerHdNote =>
+      'Фото сжимаются для экономии трафика. «HD» отправляет оригинальное качество.';
+
+  @override
+  String get composerHdOnNote => 'Оригинальное качество: фото будут тяжелее.';
+
+  @override
+  String composerSendPhotos(int count) {
+    return 'Отправить фото: $count';
+  }
+
+  @override
+  String get proofCardActive => 'Режим доказательства включён';
+
+  @override
+  String proofCardBody(String who, String date) {
+    return 'Включил(а) $who, $date. В личном чате отключить может только тот, кто включил.';
+  }
+
+  @override
+  String get proofExportSubtitle => 'С датой, с пометкой удалённых сообщений';
+
+  @override
+  String get proofChip => 'Режим доказательства';
+
+  @override
+  String get securityCodeTitle => 'Проверка кода безопасности';
+
+  @override
+  String get securityCodeUnavailable =>
+      'Не удаётся вычислить код. Проверь соединение.';
+
+  @override
+  String securityCodeNoKeys(String name) {
+    return 'У $name пока нет ключа шифрования: сравнивать нечего.';
+  }
+
+  @override
+  String securityCodeBody(String name) {
+    return 'Сравни этот код с кодом у $name — лично или другим способом. Если они совпадают, ваш чат защищён сквозным шифрованием, посторонних нет.';
+  }
+
+  @override
+  String get securityCodeCopied => 'Код скопирован';
+
+  @override
+  String get securityCodeCopy => 'Скопировать код';
+
+  @override
+  String get securityCodeEncryption => 'Шифрование';
+
+  @override
+  String get securityCodeEncryptionSub =>
+      'Сообщения и звонки защищены сквозным шифрованием. Проверить код безопасности.';
+
+  @override
+  String get voiceSpeedLabel => 'Скорость воспроизведения';
+
+  @override
+  String get messageDeletedGeneric => 'Это сообщение удалено';
+
+  @override
+  String get messageDeletedByYou => 'Ты удалил(а) это сообщение';
 }

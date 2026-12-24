@@ -25,10 +25,8 @@ import '../../../core/widgets/pokou_sheet.dart';
 /// preuve garde ainsi ses propres feuilles d'activation, et rien n'est
 /// écrit deux fois.
 ///
-/// Pas de « Rechercher » : la recherche dans une conversation n'existe que
-/// pour les discussions à deux (les messages de groupe sont chiffrés par
-/// clé d'expéditeur, la recherche serveur n'y a pas accès). Pas de bandeau
-/// de cagnotte non plus : aucune donnée ne relie encore une cagnotte Kory
+/// « Rechercher » cherche dans les messages déchiffrés gardés sur le
+/// téléphone (voir GroupSearchScreen). Pas de bandeau de cagnotte : aucune donnée ne relie encore une cagnotte Kory
 /// à son groupe côté application.
 class GroupInfoScreen extends ConsumerWidget {
   const GroupInfoScreen({
@@ -146,6 +144,14 @@ class GroupInfoScreen extends ConsumerWidget {
                     icon: Icons.person_add_alt,
                     label: l.groupInfoAdd,
                     onTap: () => act('add'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _ActionTile(
+                    icon: Icons.search,
+                    label: l.actionSearch,
+                    onTap: () => act('search'),
                   ),
                 ),
               ],

@@ -122,6 +122,7 @@ class ConversationSummary {
     required this.isMuted,
     required this.isArchived,
     this.isFavorite = false,
+    this.proofMode = false,
     this.priorityTag,
     required this.isUnknownContact,
     required this.contactUserId,
@@ -154,6 +155,10 @@ class ConversationSummary {
   /// Dans le filtre « Favoris » — un choix de MA liste, que les autres ne
   /// voient pas.
   final bool isFavorite;
+
+  /// Le mode preuve est actif dans cette discussion : la ligne de la liste
+  /// porte la puce « Mode preuve ».
+  final bool proofMode;
 
   /// L'étiquette que j'ai posée sur ce contact (BUSINESS, CLIENT…), ou
   /// `null`. Conversations à deux seulement.
@@ -194,9 +199,8 @@ class ConversationSummary {
   /// Le titre de la ligne. Annonces porte le nom de SA COMMUNAUTÉ (COM-1 :
   /// « Parents des Flamboyants », puis « Annonces · … ») ; un autre groupe
   /// de communauté garde le sien, la communauté s'écrit en dessous.
-  String get displayName => isAnnouncement && communityName != null
-      ? communityName!
-      : name;
+  String get displayName =>
+      isAnnouncement && communityName != null ? communityName! : name;
 
   factory ConversationSummary.fromJson(Map<String, dynamic> json) {
     final avatarJson = json['avatar'] as Map<String, dynamic>?;
@@ -218,6 +222,7 @@ class ConversationSummary {
       isMuted: json['is_muted'] as bool? ?? false,
       isArchived: json['is_archived'] as bool? ?? false,
       isFavorite: json['is_favorite'] as bool? ?? false,
+      proofMode: json['proof_mode'] as bool? ?? false,
       priorityTag: json['priority_tag'] as String?,
       isUnknownContact: json['is_unknown_contact'] as bool? ?? false,
       isVerified: json['is_verified'] as bool? ?? false,

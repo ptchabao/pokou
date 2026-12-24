@@ -2,7 +2,7 @@
 from datetime import datetime
 import uuid
 
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, JSON, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, Boolean, JSON, ForeignKey, false
 from sqlalchemy.orm import relationship
 
 from app.core.database import Base
@@ -76,5 +76,9 @@ class CallParticipant(Base):
     # qu'un message chiffré : {encryption, ciphertext, envelope}. Opaque pour
     # le serveur, qui ne fait que la rendre à l'invité quand il rejoint.
     sealed_key = Column(JSON, nullable=True)
+    # « Couper les appels d'inconnus » : la sonnerie a été coupée chez cet
+    # invité (ni WebSocket ni push). L'appel reste dans son journal, signalé
+    # « Inconnu, appel coupé » (Discussions · 21).
+    silenced = Column(Boolean, nullable=False, default=False, server_default=false())
 
     user = relationship("User")

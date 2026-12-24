@@ -421,12 +421,8 @@ class GroupChatController extends StateNotifier<GroupChatState> {
     if (type == 'group:message:deleted') {
       if (event['group_id'] != groupId) return;
       final messageId = event['message_id'] as String?;
-      state = state.copyWith(
-        messages: [
-          for (final m in state.messages)
-            if (m.id != messageId) m,
-        ],
-      );
+      if (messageId == null) return;
+      unawaited(_tombstone(messageId));
       return;
     }
 
@@ -511,11 +507,29 @@ class GroupChatController extends StateNotifier<GroupChatState> {
     }
   }
 
+  /// Hors mode preuve, il ne reste que « Ce message a été supprimé » : le
+  /// contenu est effacé de cet appareil, la ligne devient une trace.
+  Future<void> _tombstone(String messageId) async {
+    final at = DateTime.now().toUtc();
+    await _store.markGroupTombstone(messageId, at);
+    if (!mounted) return;
+    state = state.copyWith(
+      messages: [
+        for (final m in state.messages)
+          if (m.id == messageId) m.asTombstone(at) else m,
+      ],
+    );
+  }
+
   /// Supprimer pour tous ; en mode preuve, le message reste, barré.
   Future<void> deleteForEveryone(String messageId) async {
     final kept = await _repository.deleteMessage(groupId, messageId);
+    if (kept == null) {
+      await _tombstone(messageId);
+      return;
+    }
     final previous = state.messages.where((m) => m.id == messageId).firstOrNull;
-    final resolved = kept != null && previous != null
+    final resolved = previous != null
         ? kept.copyWith(
             content: previous.content,
             payload: previous.payload,
@@ -525,11 +539,11 @@ class GroupChatController extends StateNotifier<GroupChatState> {
             clearCiphertext: true,
           )
         : kept;
-    if (resolved != null) await _store.saveGroup([resolved]);
+    await _store.saveGroup([resolved]);
     state = state.copyWith(
       messages: [
         for (final m in state.messages)
-          if (m.id != messageId) m else ?resolved,
+          if (m.id != messageId) m else resolved,
       ],
     );
   }
