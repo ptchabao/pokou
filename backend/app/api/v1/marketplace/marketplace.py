@@ -26,6 +26,7 @@ from app.api.v1.messaging.messages import _deliver as deliver_direct_message
 from app.api.v1.messaging.messages import _serialize as serialize_direct_message
 from app.core.security import get_current_user
 from app.utils.identity import est_vendeur_verifie, nom_sans_numero
+from app.services.parental.service import ADULT_AGE, CHILD, TEEN, age_group_of, forbid
 from app.services.marketplace import marketplace_config_service
 from app.services.marketplace.marketplace_monetization_service import (
     BOOST_FORBIDDEN_CATEGORIES,
@@ -609,13 +610,19 @@ def _refuse_medicines(category: Optional[str], name: Optional[str] = None) -> No
         )
 
 
-# AGE_GATE: Assimé (publier, contacter un vendeur) — branchement du chantier G.
+# AGE_GATE: Assimé (publier, contacter un vendeur).
 def require_adult_for_assime(db: Session, user_id: int) -> None:
-    """POINT D'ACCROCHE : Assimé est réservé aux 18 ans et plus (décision du
-    21 déc.). Le contrôle d'âge (date de naissance, contrôle parental) est
-    fourni par le chantier G ; il se branche ICI, et nulle part ailleurs,
-    pour publier comme pour contacter un vendeur. Sans lui, aucun refus."""
-    return None
+    """Assimé est réservé aux 18 ans et plus (décision du 21 déc.). Le routeur
+    refuse déjà tout Assimé aux mineurs (`require_adult`) ; ce contrôle reste
+    sur la publication et le contact d'un vendeur au cas où une route y
+    échapperait."""
+    user = db.get(User, user_id)
+    if user is not None and age_group_of(user) in (TEEN, CHILD):
+        raise forbid(
+            "age_restricted",
+            "Ce service est réservé aux personnes de 18 ans et plus.",
+            min_age=ADULT_AGE,
+        )
 
 
 def _refuse_kilos(category: Optional[str], name: Optional[str] = None, description: Optional[str] = None) -> None:

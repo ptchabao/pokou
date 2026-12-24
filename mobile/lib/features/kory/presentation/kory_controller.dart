@@ -5,6 +5,7 @@ import '../../../core/providers.dart';
 import '../../../core/sync/pokou_sync_engine.dart';
 import '../data/kory_model.dart';
 import '../data/kory_repository.dart';
+import '../../parental/application/age_gate.dart';
 
 final koryRepositoryProvider = Provider<KoryRepository>((ref) {
   return KoryRepository(apiClient: ref.watch(apiClientProvider));
@@ -34,12 +35,13 @@ final koryPotProvider = FutureProvider.autoDispose.family<KoryPot, int>((
   return ref.watch(koryRepositoryProvider).pot(potId);
 });
 
-// AGE_GATE: point d'accroche du chantier G.
-/// POINT D'ACCROCHE (chantier G) : Kory est réservé aux 18 ans et plus.
-/// Le contrôle d'âge et l'écran « Kory réservé » viennent du chantier G, qui
-/// remplace ce fournisseur (`true` : accès permis) ; l'entrée de Kory
-/// (onglet, liens d'invitation) doit lire `koryAgeAllowedProvider`.
-final koryAgeAllowedProvider = Provider<bool>((ref) => true);
+// AGE_GATE: Kory est réservé aux 18 ans et plus (décision du 21 déc.).
+/// L'entrée de Kory (onglet, liens d'invitation) lit ce fournisseur, branché
+/// sur le contrôle d'âge ; l'écran « Kory s'ouvre à tes 18 ans » est
+/// `AgeGated` et le serveur refuse aussi les routes aux mineurs (403).
+final koryAgeAllowedProvider = Provider<bool>(
+  (ref) => ref.watch(ageGateProvider).canOpenAdultModules,
+);
 
 /// Mon moyen de réception (Wero, pour les comptes en France).
 final koryReceiveMethodProvider = FutureProvider.autoDispose<KoryReceiveMethod>(
