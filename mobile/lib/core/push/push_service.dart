@@ -20,6 +20,8 @@ import 'web_notifications_stub.dart'
 
 import '../../features/calls/presentation/call_session.dart';
 import '../../features/notifications/presentation/notifications_center_screen.dart';
+import '../widgets/pokou_bottom_nav.dart';
+import '../widgets/pokou_tab_page.dart';
 import '../../features/calls/presentation/call_controller.dart';
 import '../../features/calls/presentation/call_screen.dart';
 import '../../features/calls/presentation/incoming_call_screen.dart';
@@ -900,7 +902,19 @@ class PushService {
       // Kory, Honam… : l'écran que la notification désigne.
       final navigator = rootNavigatorKey.currentState;
       if (navigator != null) {
-        openServiceRoute(navigator, data['route']?.toString());
+        openServiceRoute(
+          navigator,
+          data['route']?.toString(),
+          service: data['service']?.toString(),
+          myUserId: _myUserId,
+          openDiscussions: () {
+            _ref.read(pokouCurrentTabProvider.notifier).state =
+                PokouTab.discussions;
+            navigator.popUntil(
+              (r) => r.settings.name == pokouShellRouteName || r.isFirst,
+            );
+          },
+        );
       }
     }
   }

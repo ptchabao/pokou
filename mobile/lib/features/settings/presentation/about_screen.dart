@@ -7,7 +7,10 @@ import '../../auth/presentation/legal_screen.dart';
 
 /// Version affichée : passée au build (`--dart-define=POKOU_VERSION=…`),
 /// pour ne pas embarquer un greffon natif juste pour lire un numéro.
-const _version = String.fromEnvironment('POKOU_VERSION', defaultValue: '1.21.0');
+const _version = String.fromEnvironment(
+  'POKOU_VERSION',
+  defaultValue: '1.21.0',
+);
 
 /// REG-11 · À propos de Pokou : présentation, sens des noms, engagement,
 /// coordonnées et documents légaux.
@@ -33,9 +36,8 @@ class AboutScreen extends StatelessWidget {
         ('Nana', l.aboutNana),
       ],
     ];
-    void open(Widget screen) => Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => screen));
+    void open(Widget screen) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -225,6 +227,11 @@ class AboutScreen extends StatelessWidget {
                   onTap: () => open(const LegalScreen(name: 'conditions')),
                 ),
                 ListTile(
+                  title: Text(l.legalSales),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => open(const LegalScreen(name: 'ventes')),
+                ),
+                ListTile(
                   title: Text(l.legalPrivacyPolicy),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => open(const LegalScreen(name: 'confidentialite')),
@@ -262,10 +269,7 @@ class _ContactTile extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     dense: true,
     title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
-    subtitle: Text(
-      value,
-      style: TextStyle(color: AppColors.accentPrimaryDark),
-    ),
+    subtitle: Text(value, style: TextStyle(color: AppColors.accentPrimaryDark)),
     trailing: const Icon(Icons.open_in_new, size: 16),
     onTap: () => launchUrl(uri, mode: LaunchMode.externalApplication),
   );

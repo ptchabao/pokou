@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -318,6 +317,17 @@ class LEn extends L {
 
   @override
   String get authCodeSentWhatsapp => 'A new code was sent on WhatsApp.';
+
+  @override
+  String get otpCallByPhone => 'Get the code by phone call';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'Get the code by phone call (in $time)';
+  }
+
+  @override
+  String get otpCallSent => 'You will get a call that reads out the code.';
 
   @override
   String get chatsPin => 'Pin';
@@ -4968,6 +4978,34 @@ class LEn extends L {
   String get moreCertifiedTitle => 'Pokou certified';
 
   @override
+  String get moreCertifiedSub =>
+      'Verified name and proof mode · one-month trial';
+
+  @override
+  String get accountEmailTitle => 'E-mail address';
+
+  @override
+  String get accountEmailSub => 'Optional · so we can reach you if needed';
+
+  @override
+  String get accountEmailAdd => 'Add';
+
+  @override
+  String get accountEmailHint => 'your.address@example.com';
+
+  @override
+  String get accountEmailSave => 'Save';
+
+  @override
+  String get accountEmailRemove => 'Remove address';
+
+  @override
+  String get accountEmailSaved => 'E-mail address saved.';
+
+  @override
+  String get accountEmailRemoved => 'E-mail address removed.';
+
+  @override
   String get moreCertifiedBody =>
       'Verified identity and proof mode: coming soon.';
 
@@ -5210,6 +5248,9 @@ class LEn extends L {
   String get legalTerms => 'Terms of use';
 
   @override
+  String get legalSales => 'Terms of sale';
+
+  @override
   String get legalUnavailable => 'Document unavailable for now.';
 
   @override
@@ -5222,7 +5263,7 @@ class LEn extends L {
 
   @override
   String get onbProfileBody =>
-      'Your first name or a nickname, and a photo if you like (editable from your profile).';
+      'Your first name or a nickname, 25 characters at most. The photo is optional.';
 
   @override
   String get onbDisplayName => 'Display name';
@@ -7772,7 +7813,7 @@ class LEn extends L {
 
   @override
   String get welcomeBackOrder =>
-      'Chats and proof-mode state first; photos and videos afterwards, when you open each chat.';
+      'Chats and proof-mode state first; photos and videos afterwards, over Wi-Fi.';
 
   @override
   String get welcomeBackOldPhone => 'Your old phone will be signed out.';
@@ -7791,7 +7832,7 @@ class LEn extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done of $total chats. Photos and videos afterwards, when opened.';
+    return '$done of $total chats. Photos and videos afterwards, over Wi‑Fi.';
   }
 
   @override
@@ -14866,7 +14907,8 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one:
+          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }

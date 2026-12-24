@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -319,6 +318,17 @@ class LFr extends L {
 
   @override
   String get authCodeSentWhatsapp => 'Nouveau code envoyé sur WhatsApp.';
+
+  @override
+  String get otpCallByPhone => 'Recevoir le code par appel';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'Recevoir le code par appel (dans $time)';
+  }
+
+  @override
+  String get otpCallSent => 'Tu vas recevoir un appel qui te dira le code.';
 
   @override
   String get chatsPin => 'Épingler';
@@ -4057,7 +4067,8 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one:
+          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -5001,6 +5012,34 @@ class LFr extends L {
   String get moreCertifiedTitle => 'Pokou certifié';
 
   @override
+  String get moreCertifiedSub => 'Nom vérifié et mode preuve · essai d’un mois';
+
+  @override
+  String get accountEmailTitle => 'Adresse e-mail';
+
+  @override
+  String get accountEmailSub =>
+      'Facultative · pour te joindre en cas de besoin';
+
+  @override
+  String get accountEmailAdd => 'Ajouter';
+
+  @override
+  String get accountEmailHint => 'ton.adresse@exemple.com';
+
+  @override
+  String get accountEmailSave => 'Enregistrer';
+
+  @override
+  String get accountEmailRemove => 'Retirer l’adresse';
+
+  @override
+  String get accountEmailSaved => 'Adresse e-mail enregistrée.';
+
+  @override
+  String get accountEmailRemoved => 'Adresse e-mail retirée.';
+
+  @override
   String get moreCertifiedBody =>
       'Identité vérifiée et mode preuve : bientôt disponible.';
 
@@ -5243,6 +5282,9 @@ class LFr extends L {
   String get legalTerms => 'Conditions d\'utilisation';
 
   @override
+  String get legalSales => 'Conditions générales de vente';
+
+  @override
   String get legalUnavailable => 'Document indisponible pour l\'instant.';
 
   @override
@@ -5255,7 +5297,7 @@ class LFr extends L {
 
   @override
   String get onbProfileBody =>
-      'Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).';
+      'Ton prénom ou un surnom, 25 caractères au plus. La photo est facultative.';
 
   @override
   String get onbDisplayName => 'Nom affiché';
@@ -7827,7 +7869,7 @@ class LFr extends L {
 
   @override
   String get welcomeBackOrder =>
-      'Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, à l’ouverture de chaque discussion.';
+      'Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, en Wi-Fi.';
 
   @override
   String get welcomeBackOldPhone => 'Ton ancien téléphone sera déconnecté.';
@@ -7847,7 +7889,7 @@ class LFr extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done discussions sur $total. Photos et vidéos ensuite, à l’ouverture.';
+    return '$done discussions sur $total. Photos et vidéos ensuite, en Wi‑Fi.';
   }
 
   @override
@@ -14949,7 +14991,8 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one:
+          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }

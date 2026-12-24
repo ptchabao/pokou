@@ -182,6 +182,58 @@ class _AccountSecurityScreenState extends ConsumerState<AccountSecurityScreen> {
     }
   }
 
+  Future<void> _editEmail(String? current) async {
+    final l = L.of(context);
+    final controller = TextEditingController(text: current ?? '');
+    final result = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.accountEmailTitle),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.emailAddress,
+          decoration: InputDecoration(hintText: l.accountEmailHint),
+        ),
+        actions: [
+          if (current != null)
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, ''),
+              child: Text(l.accountEmailRemove),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: Text(l.actionCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, controller.text.trim()),
+            child: Text(l.accountEmailSave),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (result == null || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(accountSecurityRepositoryProvider)
+          .setEmail(result.isEmpty ? null : result);
+      ref.invalidate(accountEmailProvider);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            result.isEmpty ? l.accountEmailRemoved : l.accountEmailSaved,
+          ),
+        ),
+      );
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.errorNetwork)));
+    }
+  }
+
   String _backupLine(L l, BackupInfo? info) {
     if (info == null) return l.backupNever;
     final where = info.source == BackupSource.googleDrive
@@ -239,6 +291,24 @@ class _AccountSecurityScreenState extends ConsumerState<AccountSecurityScreen> {
               icon: Icons.phone_outlined,
               label: l.changeNumberTitle,
               onTap: () => _push<void>(const ChangeNumberScreen()),
+            ),
+            SettingsRow(
+              icon: Icons.mail_outline,
+              label: l.accountEmailTitle,
+              subtitle:
+                  ref.watch(accountEmailProvider).valueOrNull ??
+                  l.accountEmailSub,
+              trailing: ref.watch(accountEmailProvider).valueOrNull == null
+                  ? Text(
+                      l.accountEmailAdd,
+                      style: TextStyle(
+                        color: AppColors.accentPrimaryDark,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )
+                  : null,
+              onTap: () =>
+                  _editEmail(ref.read(accountEmailProvider).valueOrNull),
             ),
             SettingsRow(
               icon: Icons.smartphone_outlined,

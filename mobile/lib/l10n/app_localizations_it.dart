@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -319,6 +318,17 @@ class LIt extends L {
 
   @override
   String get authCodeSentWhatsapp => 'Nuovo codice inviato su WhatsApp.';
+
+  @override
+  String get otpCallByPhone => 'Ricevi il codice con una chiamata';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'Ricevi il codice con una chiamata (tra $time)';
+  }
+
+  @override
+  String get otpCallSent => 'Riceverai una chiamata che ti leggerà il codice.';
 
   @override
   String get chatsPin => 'Fissa';
@@ -4056,7 +4066,8 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one:
+          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -4998,6 +5009,34 @@ class LIt extends L {
   String get moreCertifiedTitle => 'Pokou certificato';
 
   @override
+  String get moreCertifiedSub =>
+      'Nome verificato e modalità prova · prova di un mese';
+
+  @override
+  String get accountEmailTitle => 'Indirizzo e-mail';
+
+  @override
+  String get accountEmailSub => 'Facoltativo · per contattarti se serve';
+
+  @override
+  String get accountEmailAdd => 'Aggiungi';
+
+  @override
+  String get accountEmailHint => 'tuo.indirizzo@esempio.com';
+
+  @override
+  String get accountEmailSave => 'Salva';
+
+  @override
+  String get accountEmailRemove => 'Rimuovi l’indirizzo';
+
+  @override
+  String get accountEmailSaved => 'Indirizzo e-mail salvato.';
+
+  @override
+  String get accountEmailRemoved => 'Indirizzo e-mail rimosso.';
+
+  @override
   String get moreCertifiedBody =>
       'Identità verificata e modalità prova: in arrivo.';
 
@@ -5239,6 +5278,9 @@ class LIt extends L {
   String get legalTerms => 'Condizioni d\'uso';
 
   @override
+  String get legalSales => 'Condizioni generali di vendita';
+
+  @override
   String get legalUnavailable => 'Documento al momento non disponibile.';
 
   @override
@@ -5250,7 +5292,8 @@ class LIt extends L {
   String get onbProfileTitle => 'Il tuo profilo';
 
   @override
-  String get onbProfileBody => 'È il nome che vedranno i tuoi contatti.';
+  String get onbProfileBody =>
+      'Il tuo nome o un soprannome, al massimo 25 caratteri. La foto è facoltativa.';
 
   @override
   String get onbDisplayName => 'Nome visualizzato';
@@ -7818,7 +7861,7 @@ class LIt extends L {
 
   @override
   String get welcomeBackOrder =>
-      'Prima le chat e lo stato della modalità prova; foto e video dopo, all’apertura di ogni chat.';
+      'Prima le chat e lo stato della modalità prova; foto e video dopo, con il Wi-Fi.';
 
   @override
   String get welcomeBackOldPhone =>
@@ -7839,7 +7882,7 @@ class LIt extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done chat su $total. Foto e video dopo, all’apertura.';
+    return '$done chat su $total. Foto e video dopo, con il Wi‑Fi.';
   }
 
   @override
@@ -14942,7 +14985,8 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one:
+          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }

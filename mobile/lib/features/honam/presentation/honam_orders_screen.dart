@@ -31,9 +31,9 @@ class HonamOrdersScreen extends ConsumerWidget {
           KoryButton(
             icon: Icons.photo_camera_outlined,
             label: l.honamSend,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const HonamSendScreen()),
-            ),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const HonamSendScreen())),
           ),
         ],
       ),
@@ -43,13 +43,16 @@ class HonamOrdersScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
             if (async.hasError && orders == null)
+              KoryNotice(tone: KoryTone.danger, text: l.honamUiOrdersError)
+            else if (orders != null && orders.isEmpty) ...[
+              KoryNotice(text: l.honamUiEmptyBody, title: l.honamUiEmptyTitle),
+              const SizedBox(height: 12),
+              // VID-3 : la note beige, toujours sous l'état vide.
               KoryNotice(
-                tone: KoryTone.danger,
-                text: l.honamUiOrdersError,
-              )
-            else if (orders != null && orders.isEmpty)
-              KoryNotice(text: l.honamUiEmptyBody, title: l.honamUiEmptyTitle)
-            else if (orders != null) ...[
+                text: l.emptyHonamNotEmergency,
+                icon: Icons.info_outline,
+              ),
+            ] else if (orders != null) ...[
               if (orders.any((o) => !o.isFinished)) ...[
                 KorySection(l.honamPInProgress),
                 for (final order in orders.where((o) => !o.isFinished))

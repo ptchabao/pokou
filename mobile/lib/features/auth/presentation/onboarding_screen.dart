@@ -235,7 +235,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     contextMenuBuilder: pokouContextMenuBuilder,
                     controller: _name,
                     autofocus: true,
-                    maxLength: 60,
+                    maxLength: 25,
                     textCapitalization: TextCapitalization.words,
                     decoration: InputDecoration(
                       labelText: l.onbDisplayName,

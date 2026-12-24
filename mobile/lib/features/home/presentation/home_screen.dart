@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/country/country_config.dart';
 import '../../../core/theme/app_colors.dart';
@@ -83,13 +82,9 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-            // « Découvrir Pokou » : la vidéo de présentation, sous Assimé.
-            // Réglée depuis la console ; tant qu'elle est vide, rien.
-            if (config.discoverVideoUrl != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: _DiscoverRow(url: config.discoverVideoUrl!),
-              ),
+            // GRIOT_CARD_SLOT : la carte Griot (ocre, dernier épisode) prend
+            // ici la place de « Découvrir Pokou » (maquette du 21 déc.) ;
+            // elle est livrée par le chantier Griot.
           ],
         ),
       ),
@@ -740,60 +735,4 @@ Future<void> openHomeDiscussion(
   if (!context.mounted) return;
   ref.invalidate(discussionsProvider);
   ref.invalidate(unreadCountsProvider);
-}
-
-/// « Découvrir Pokou » (sous Assimé) : ouvre la vidéo de présentation.
-class _DiscoverRow extends StatelessWidget {
-  const _DiscoverRow({required this.url});
-
-  final String url;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return _Card(
-      onTap: () =>
-          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-      child: Row(
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: AppColors.accentPrimary.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.play_arrow_rounded,
-              color: AppColors.accentPrimaryDark,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.homeXDiscoverTitle,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                Text(
-                  l.homeXDiscoverSubtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Icon(Icons.open_in_new, size: 18, color: AppColors.textMuted),
-        ],
-      ),
-    );
-  }
 }

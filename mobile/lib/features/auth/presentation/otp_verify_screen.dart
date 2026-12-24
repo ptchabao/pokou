@@ -189,6 +189,10 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
   Future<void> _resendWhatsApp() =>
       _resend('whatsapp', _l.authCodeSentWhatsapp);
 
+  /// INS-2 : « Recevoir le code par appel » — Twilio Verify lit le code à
+  /// voix haute. Le serveur refuse si l'appel n'est pas disponible.
+  Future<void> _resendCall() => _resend('call', _l.otpCallSent);
+
   Future<void> _resend(String channel, String confirmation) async {
     setState(() => _error = null);
     try {
@@ -420,7 +424,17 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen>
                 )
               : Text(l.authVerifyButton),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: _resendCooldown > 0 || _verifying ? null : _resendCall,
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+          child: Text(
+            _resendCooldown > 0
+                ? l.otpCallByPhoneIn(_formatCooldown(_resendCooldown))
+                : l.otpCallByPhone,
+          ),
+        ),
+        const SizedBox(height: 16),
         Center(child: _buildResendArea()),
       ],
     );

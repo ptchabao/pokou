@@ -13,7 +13,7 @@ from app.api.v1.auth.auth import TERMS_VERSION
 router = APIRouter(prefix="/legal", tags=["legal"])
 
 _DIR = Path(__file__).resolve().parents[2] / "legal"
-_DOCS = {"conditions": "conditions.md", "confidentialite": "confidentialite.md"}
+_DOCS = {"conditions": "conditions.md", "confidentialite": "confidentialite.md", "ventes": "ventes.md"}
 
 
 @router.get("/{name}")

@@ -175,7 +175,7 @@ class MoreScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                l.certPitch,
+                                l.moreCertifiedSub,
                                 style: const TextStyle(
                                   color: Color(0xFFE6D9BD),
                                   fontSize: 13,

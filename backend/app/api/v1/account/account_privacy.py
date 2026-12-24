@@ -447,6 +447,46 @@ async def verify_two_step(
     return {"verified": True}
 
 
+# ─── Adresse e-mail facultative (Réglages · 3) ───────────────────────────────
+#
+# Elle ne sert JAMAIS à réinitialiser le code PIN (décision produit) : c'est
+# un moyen de joindre la personne. Vide : l'adresse est retirée.
+
+class EmailPayload(BaseModel):
+    email: Optional[str] = Field(None, max_length=255)
+
+
+@router.get("/email")
+async def get_email(
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    return {"email": _load_me(db, current_user).email}
+
+
+@router.put("/email")
+async def set_email(
+    payload: EmailPayload,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    import re
+
+    user = _load_me(db, current_user)
+    value = (payload.email or "").strip().lower()
+    if not value:
+        user.email = None
+    else:
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]{2,}", value):
+            raise HTTPException(status_code=422, detail="Adresse e-mail invalide")
+        taken = db.query(User.id).filter(User.email == value, User.id != user.id).first()
+        if taken:
+            raise HTTPException(status_code=409, detail="Cette adresse est déjà utilisée")
+        user.email = value
+    db.commit()
+    return {"email": user.email}
+
+
 # ─── Télécharger mes données ──────────────────────────────────────────────────
 
 @router.get("/export")

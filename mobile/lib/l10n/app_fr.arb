@@ -145,6 +145,16 @@
   "authResendWhatsapp": "Renvoyer via WhatsApp",
   "authCodeSentSms": "Nouveau code envoyé par SMS.",
   "authCodeSentWhatsapp": "Nouveau code envoyé sur WhatsApp.",
+  "otpCallByPhone": "Recevoir le code par appel",
+  "otpCallByPhoneIn": "Recevoir le code par appel (dans {time})",
+  "@otpCallByPhoneIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCallSent": "Tu vas recevoir un appel qui te dira le code.",
   "chatsPin": "Épingler",
   "chatsUnpin": "Désépingler",
   "chatsArchive": "Archiver",
@@ -2215,6 +2225,15 @@
   "homeKoryEmpty": "Aucune cagnotte en cours",
   "homeSearchHint": "Rechercher une discussion",
   "moreCertifiedTitle": "Pokou certifié",
+  "moreCertifiedSub": "Nom vérifié et mode preuve · essai d’un mois",
+  "accountEmailTitle": "Adresse e-mail",
+  "accountEmailSub": "Facultative · pour te joindre en cas de besoin",
+  "accountEmailAdd": "Ajouter",
+  "accountEmailHint": "ton.adresse@exemple.com",
+  "accountEmailSave": "Enregistrer",
+  "accountEmailRemove": "Retirer l’adresse",
+  "accountEmailSaved": "Adresse e-mail enregistrée.",
+  "accountEmailRemoved": "Adresse e-mail retirée.",
   "moreCertifiedBody": "Identité vérifiée et mode preuve : bientôt disponible.",
   "moreSectionServices": "Services",
   "moreSectionSettings": "Réglages",
@@ -2356,6 +2375,7 @@
   "welcomeServiceKory": "Cagnottes & tontines",
   "legalPrivacy": "Confidentialité",
   "legalTerms": "Conditions d'utilisation",
+  "legalSales": "Conditions générales de vente",
   "legalUnavailable": "Document indisponible pour l'instant.",
   "onbStep": "Étape {step} sur 3",
   "@onbStep": {
@@ -2366,7 +2386,7 @@
     }
   },
   "onbProfileTitle": "Ton profil",
-  "onbProfileBody": "Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).",
+  "onbProfileBody": "Ton prénom ou un surnom, 25 caractères au plus. La photo est facultative.",
   "onbDisplayName": "Nom affiché",
   "onbNameRequired": "Indique un nom (2 caractères au moins).",
   "onbPhotoLater": "Tu pourras ajouter une photo plus tard, depuis ton profil.",
@@ -3661,13 +3681,13 @@
   "backupDelete": "Supprimer la sauvegarde",
   "backupFailed": "La sauvegarde n’a pas abouti. Réessaie.",
   "welcomeBackBaba": "Bon retour, {name} ! J’ai retrouvé ton compte et ta sauvegarde. Tes groupes, tes cagnottes Kory et ton badge te suivent.",
-  "welcomeBackOrder": "Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, à l’ouverture de chaque discussion.",
+  "welcomeBackOrder": "Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, en Wi-Fi.",
   "welcomeBackOldPhone": "Ton ancien téléphone sera déconnecté.",
   "welcomeBackRestore": "Restaurer",
   "welcomeBackSkip": "Continuer sans restaurer",
   "restoreWrongPassword": "Ce mot de passe ne correspond pas à la sauvegarde.",
   "restoreCardTitle": "Restauration de tes discussions",
-  "restoreCardBody": "{done} discussions sur {total}. Photos et vidéos ensuite, à l’ouverture.",
+  "restoreCardBody": "{done} discussions sur {total}. Photos et vidéos ensuite, en Wi‑Fi.",
   "restoreDone": "Tes discussions sont de retour.",
   "koryParticipantsTitle": "Participants",
   "koryStepOf": "{title} · étape {step} sur {total}",

@@ -28,7 +28,7 @@ router = APIRouter(tags=["site"], include_in_schema=False)
 
 _SITE = (Path(__file__).resolve().parents[2] / "site").resolve()
 _LEGAL = Path(__file__).resolve().parents[2] / "legal"
-_DOCS = {"conditions": "conditions.md", "confidentialite": "confidentialite.md"}
+_DOCS = {"conditions": "conditions.md", "confidentialite": "confidentialite.md", "ventes": "ventes.md"}
 _HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; "
@@ -43,6 +43,7 @@ _TYPES = {".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".png": "imag
 #: Les pages du site, pour le plan (sitemap.xml) : chemin, priorité, fréquence.
 SITEMAP = [("/", "1.0", "weekly"), ("/kory", "0.8", "monthly"), ("/officine", "0.8", "monthly"),
            ("/livreur", "0.8", "monthly"), ("/confidentialite", "0.4", "yearly"), ("/conditions", "0.4", "yearly"),
+           ("/ventes", "0.4", "yearly"),
            ("/compte/suppression/", "0.3", "yearly")]
 
 
@@ -212,8 +213,10 @@ def _legal_page(name: str) -> HTMLResponse:
     body = markdown_to_html(source)
     from app.api.public.site_pages import head_tags
 
-    summary = ("Comment Pokou utilise, protège et partage vos données, et comment exercer vos droits."
-               if name == "confidentialite" else "Les conditions d'utilisation de l'application Pokou.")
+    summary = {
+        "confidentialite": "Comment Pokou utilise, protège et partage tes données, et comment exercer tes droits.",
+        "ventes": "Les conditions générales de vente des offres payantes de Pokou.",
+    }.get(name, "Les conditions d'utilisation de l'application Pokou.")
     page = f"""<!doctype html>
 <html lang="fr">
 <head>

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -323,6 +322,17 @@ class LRu extends L {
 
   @override
   String get authCodeSentWhatsapp => 'Новый код отправлен в WhatsApp.';
+
+  @override
+  String get otpCallByPhone => 'Получить код по звонку';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'Получить код по звонку (через $time)';
+  }
+
+  @override
+  String get otpCallSent => 'Вам позвонят и продиктуют код.';
 
   @override
   String get chatsPin => 'Закрепить';
@@ -5045,6 +5055,35 @@ class LRu extends L {
   String get moreCertifiedTitle => 'Pokou certifié';
 
   @override
+  String get moreCertifiedSub =>
+      'Подтверждённое имя и режим доказательств · пробный месяц';
+
+  @override
+  String get accountEmailTitle => 'Адрес электронной почты';
+
+  @override
+  String get accountEmailSub =>
+      'Необязательно · чтобы связаться с вами при необходимости';
+
+  @override
+  String get accountEmailAdd => 'Добавить';
+
+  @override
+  String get accountEmailHint => 'your.address@example.com';
+
+  @override
+  String get accountEmailSave => 'Сохранить';
+
+  @override
+  String get accountEmailRemove => 'Удалить адрес';
+
+  @override
+  String get accountEmailSaved => 'Адрес сохранён.';
+
+  @override
+  String get accountEmailRemoved => 'Адрес удалён.';
+
+  @override
   String get moreCertifiedBody =>
       'Подтверждённая личность и режим доказательства: скоро.';
 
@@ -5285,6 +5324,9 @@ class LRu extends L {
   String get legalTerms => 'Условия использования';
 
   @override
+  String get legalSales => 'Общие условия продажи';
+
+  @override
   String get legalUnavailable => 'Документ пока недоступен.';
 
   @override
@@ -5296,7 +5338,8 @@ class LRu extends L {
   String get onbProfileTitle => 'Ваш профиль';
 
   @override
-  String get onbProfileBody => 'Это имя увидят ваши контакты.';
+  String get onbProfileBody =>
+      'Ваше имя или псевдоним, не более 25 символов. Фото необязательно.';
 
   @override
   String get onbDisplayName => 'Отображаемое имя';
@@ -7851,7 +7894,7 @@ class LRu extends L {
 
   @override
   String get welcomeBackOrder =>
-      'Сначала чаты и режим доказательств; фото и видео — потом, при открытии каждого чата.';
+      'Сначала чаты и режим доказательств; фото и видео — потом, по Wi-Fi.';
 
   @override
   String get welcomeBackOldPhone => 'Старый телефон будет отключён.';
@@ -7870,7 +7913,7 @@ class LRu extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done из $total чатов. Фото и видео — потом, при открытии.';
+    return '$done из $total чатов. Фото и видео — потом, по Wi‑Fi.';
   }
 
   @override
@@ -14982,7 +15025,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }

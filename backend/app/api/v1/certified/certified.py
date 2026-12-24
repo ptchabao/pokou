@@ -708,6 +708,6 @@ def pro_review(
         "CORRECTION": f"Ton justificatif Pro est à corriger : {application.review_note}",
         "REJECT": f"Ton dossier Pro n'a pas été retenu. Motif : « {application.review_note} »",
     }
-    notify(db, [application.user_id], service="certified", title="Pokou certifié Pro", body=messages[decision])
+    notify(db, [application.user_id], service="certified", title="Pokou certifié Pro", body=messages[decision], route="certified/pro")
     db.commit()
     return _pro_json(application)

@@ -50,14 +50,20 @@ def test_privacy_policy_page_is_complete():
     assert response.status_code == 200
     text = response.text
     assert "<h1>Politique de confidentialité de Pokou</h1>" in text
-    for needed in ("support@pokou.app", "Supprimer votre compte", "Vos droits",
-                   "donnée de santé", "Les enfants", "pokou.app/compte/suppression/"):
+    for needed in ("legalite@pokou.app", "Tes droits", "Combien de temps nous les gardons",
+                   "Ordonnances et vérification du nom", "Mineurs", "Nous contacter"):
         assert needed in text, needed
 
 
 def test_terms_page():
     response = client.get("/conditions", headers={"host": "pokou.app"})
     assert response.status_code == 200 and "Conditions d'utilisation" in response.text
+
+
+def test_sales_conditions_page():
+    response = client.get("/ventes", headers={"host": "pokou.app"})
+    assert response.status_code == 200
+    assert "Conditions générales de vente" in response.text and "Packs de courses" in response.text
 
 
 def test_site_assets_and_traversal():

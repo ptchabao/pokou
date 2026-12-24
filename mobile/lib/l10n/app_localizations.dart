@@ -657,6 +657,24 @@ abstract class L {
   /// **'Nouveau code envoyé sur WhatsApp.'**
   String get authCodeSentWhatsapp;
 
+  /// No description provided for @otpCallByPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir le code par appel'**
+  String get otpCallByPhone;
+
+  /// No description provided for @otpCallByPhoneIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir le code par appel (dans {time})'**
+  String otpCallByPhoneIn(String time);
+
+  /// No description provided for @otpCallSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vas recevoir un appel qui te dira le code.'**
+  String get otpCallSent;
+
   /// No description provided for @chatsPin.
   ///
   /// In fr, this message translates to:
@@ -8733,6 +8751,60 @@ abstract class L {
   /// **'Pokou certifié'**
   String get moreCertifiedTitle;
 
+  /// No description provided for @moreCertifiedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom vérifié et mode preuve · essai d’un mois'**
+  String get moreCertifiedSub;
+
+  /// No description provided for @accountEmailTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get accountEmailTitle;
+
+  /// No description provided for @accountEmailSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultative · pour te joindre en cas de besoin'**
+  String get accountEmailSub;
+
+  /// No description provided for @accountEmailAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get accountEmailAdd;
+
+  /// No description provided for @accountEmailHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'ton.adresse@exemple.com'**
+  String get accountEmailHint;
+
+  /// No description provided for @accountEmailSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get accountEmailSave;
+
+  /// No description provided for @accountEmailRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l’adresse'**
+  String get accountEmailRemove;
+
+  /// No description provided for @accountEmailSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail enregistrée.'**
+  String get accountEmailSaved;
+
+  /// No description provided for @accountEmailRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail retirée.'**
+  String get accountEmailRemoved;
+
   /// No description provided for @moreCertifiedBody.
   ///
   /// In fr, this message translates to:
@@ -9165,6 +9237,12 @@ abstract class L {
   /// **'Conditions d\'utilisation'**
   String get legalTerms;
 
+  /// No description provided for @legalSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions générales de vente'**
+  String get legalSales;
+
   /// No description provided for @legalUnavailable.
   ///
   /// In fr, this message translates to:
@@ -9186,7 +9264,7 @@ abstract class L {
   /// No description provided for @onbProfileBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).'**
+  /// **'Ton prénom ou un surnom, 25 caractères au plus. La photo est facultative.'**
   String get onbProfileBody;
 
   /// No description provided for @onbDisplayName.
@@ -13452,7 +13530,7 @@ abstract class L {
   /// No description provided for @welcomeBackOrder.
   ///
   /// In fr, this message translates to:
-  /// **'Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, à l’ouverture de chaque discussion.'**
+  /// **'Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, en Wi-Fi.'**
   String get welcomeBackOrder;
 
   /// No description provided for @welcomeBackOldPhone.
@@ -13488,7 +13566,7 @@ abstract class L {
   /// No description provided for @restoreCardBody.
   ///
   /// In fr, this message translates to:
-  /// **'{done} discussions sur {total}. Photos et vidéos ensuite, à l’ouverture.'**
+  /// **'{done} discussions sur {total}. Photos et vidéos ensuite, en Wi‑Fi.'**
   String restoreCardBody(Object done, Object total);
 
   /// No description provided for @restoreDone.
