@@ -68,7 +68,8 @@ class _OfficineQuoteViewState extends ConsumerState<OfficineQuoteView> {
         available: item.available,
       ),
   ];
-  late bool _original = widget.order.originalRequired;
+  // Retour de l’ordonnance originale retiré (maquette du 21 déc.).
+  final bool _original = false;
 
   OfficineOrder get order => widget.order;
 
@@ -238,22 +239,6 @@ class _OfficineQuoteViewState extends ConsumerState<OfficineQuoteView> {
             ],
           ),
         ),
-        const SizedBox(height: 8),
-        CheckboxListTile(
-          value: _original,
-          onChanged: (value) => setState(() => _original = value ?? false),
-          controlAffinity: ListTileControlAffinity.leading,
-          contentPadding: EdgeInsets.zero,
-          activeColor: AppColors.accentPrimary,
-          title: Text(
-            l.offiOriginalToCollect,
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-        ),
-        if (_original) ...[
-          OfficineNote(l.offiOriginalNotice(patient)),
-          officineGap,
-        ],
         ModuleSectionTitle(l.offiProducts),
         ModuleCard(
           padding: EdgeInsets.zero,
@@ -285,8 +270,6 @@ class _OfficineQuoteViewState extends ConsumerState<OfficineQuoteView> {
             children: [
               OfficineAmountRow(l.offiMedicines, fcfa(_medicines)),
               OfficineAmountRow(l.offiCourseAddedByHonam, fcfa(deliveryPrice)),
-              if (_original)
-                OfficineAmountRow(l.offiOriginalReturn, fcfa(0), muted: true),
               const Divider(height: 18),
               OfficineAmountRow(
                 l.offiTotalToPay,

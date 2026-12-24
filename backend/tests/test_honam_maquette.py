@@ -103,7 +103,7 @@ def test_inscription_en_6_etapes_et_wallet_verifie(client):
                        headers=headers).json()["verified"] is True
     me = client.post("/api/v1/honam/courier/join", json={
         "wallet_phone": "+22890777777", "accept_rules": True, "quiz_passed": True,
-        "birth_date": "1999-03-12", "transport": "MOTO", "id_doc_type": "CNI", "selfie_media_id": selfie,
+        "birth_date": "1999-03-12", "transport": "MOTO", "licence_class": "A", "id_doc_type": "CNI", "selfie_media_id": selfie,
         "zones_list": ["Bè", "Tokoin"], "days": ["MON", "XXX"], "moments": ["EVENING"],
     }, headers=headers).json()
     assert me["status"] == "PENDING" and me["wallet_verified"] is True

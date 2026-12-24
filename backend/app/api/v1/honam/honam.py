@@ -20,7 +20,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.api.v1.modules.common import open_payment, payment_json
-from app.core.countries import country_config, country_of_phone, module_open
+from app.core.countries import country_config, country_of_phone, module_open, world
 from app.core.database import get_db
 from app.core.permissions import require_permission_claims
 from app.core.rbac import require_admin_role
@@ -120,7 +120,9 @@ class RefundBody(BaseModel):
 
 
 class MissingChoiceBody(BaseModel):
-    choice: str  # KEEP (recevoir le reste) | CANCEL (tout annuler)
+    #: KEEP (recevoir le reste) | CANCEL (tout annuler) | ELSE (recevoir le
+    #: reste et chercher le produit manquant dans une autre pharmacie)
+    choice: str
 
 
 class OrderMessageBody(BaseModel):
@@ -142,7 +144,11 @@ class CourierApplication(BaseModel):
     referral_code: Optional[str] = Field(None, max_length=12)
     # ── Inscription en 6 étapes (maquettes Coursiers 2 à 6) ──
     birth_date: Optional[date] = None
-    transport: Optional[str] = Field(None, pattern="^(MOTO|VELO|PIED)$")
+    transport: Optional[str] = Field(None, pattern="^(MOTO|AUTO|VELO|PIED)$")
+    #: Permis de conduire (21 déc.) : A pour la moto, B pour la voiture ; la
+    #: photo du permis part avec la pièce d'identité. Sans permis : VELO / PIED.
+    licence_class: Optional[str] = Field(None, pattern="^(A|B)$")
+    licence_media_id: Optional[int] = None
     id_doc_type: Optional[str] = Field(None, pattern="^(CNI|PASSPORT|VOTER)$")
     id_front_media_id: Optional[int] = None
     id_back_media_id: Optional[int] = None
@@ -593,7 +599,7 @@ def _dispatch_json(db: Session, pharmacy: Pharmacy, order: HonamOrder) -> Option
     attached_ids = {
         row[0] for row in db.query(PharmacyCourier.courier_id).filter(PharmacyCourier.pharmacy_id == pharmacy.id)
     }
-    priority_over = started + timedelta(minutes=rules.ATTACHED_PRIORITY_MINUTES) <= now
+    priority_over = started + timedelta(seconds=rules.ATTACHED_PRIORITY_SECONDS) <= now
     # « Kodjo A. n'a pas répondu » : les livreurs habituels disponibles à
     # qui la course a été proposée d'abord, une fois leur avance passée.
     unanswered = [
@@ -609,7 +615,7 @@ def _dispatch_json(db: Session, pharmacy: Pharmacy, order: HonamOrder) -> Option
         "attached_count": len(attached_ids),
         "attached_available_count": sum(1 for c in couriers if c.id in attached_ids),
         "unanswered": [name for name in unanswered if name],
-        "priority_minutes": rules.ATTACHED_PRIORITY_MINUTES,
+        "priority_seconds": rules.ATTACHED_PRIORITY_SECONDS,
         "no_courier_minutes": rules.NO_COURIER_MINUTES,
         "area": area,
     }
@@ -680,23 +686,45 @@ def emergency_numbers(
     return honam_emergency.emergency_for(db, country or country_of_phone(user.phone))
 
 
+@router.get("/emergency/countries")
+def emergency_countries(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Les pays où Honam est ouvert et dont on connaît les numéros d'urgence,
+    pour « Changer » de pays sur l'écran Urgences (Honam patient 10)."""
+    known = set(honam_emergency.known_countries())
+    items = []
+    for code in sorted(rules.HONAM_COUNTRIES & known):
+        entry = honam_emergency.emergency_for(db, code)
+        items.append({"code": code, "name": entry.get("country_name") or code})
+    items.sort(key=lambda i: i["name"])
+    return {"items": items}
+
+
 @router.get("/pharmacies")
 def directory(
     lat: Optional[float] = None,
     lng: Optional[float] = None,
     on_duty: bool = False,
+    q: Optional[str] = Query(None, max_length=80),
+    country: Optional[str] = Query(None, min_length=2, max_length=2),
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """L'annuaire (BM-12) : toutes les officines abonnées, triées par
-    distance, sans mise en avant ni classement payant."""
+    """L'annuaire (BM-12) : toutes les pharmacies abonnées, triées du plus
+    proche au plus loin, sans mise en avant ni classement payant. `country` :
+    pharmacies d'un autre pays (commande pour un proche ailleurs) ; `q` :
+    recherche manuelle par nom, quartier ou adresse."""
     user = _user(db, current_user)
-    country = country_of_phone(user.phone)
+    country = (country or country_of_phone(user.phone) or "").upper()
+    if country not in rules.HONAM_COUNTRIES:
+        return {"items": []}
+    needle = rules.city_served_key(q) if q and q.strip() else None
     rows = []
     for pharmacy in db.query(Pharmacy).filter(Pharmacy.country == country).all():
         if not rules.pharmacy_accepts_orders(db, pharmacy):
             continue
         if on_duty and not pharmacy.is_on_duty:
+            continue
+        if needle and needle not in rules.city_served_key(f"{pharmacy.name} {pharmacy.address or ''}"):
             continue
         distance = (
             rules.distance_km(lat, lng, pharmacy.latitude, pharmacy.longitude)
@@ -714,7 +742,9 @@ def directory(
 
 def _create_order(db: Session, user: User, body: OrderCreate) -> HonamOrder:
     pharmacy = db.query(Pharmacy).filter(Pharmacy.id == body.pharmacy_id).first()
-    if pharmacy is None or pharmacy.country != country_of_phone(user.phone) or not rules.pharmacy_accepts_orders(db, pharmacy):
+    # Une pharmacie d'un autre pays est permise (commande pour un proche) tant
+    # que Honam y est ouvert.
+    if pharmacy is None or pharmacy.country not in rules.HONAM_COUNTRIES or not rules.pharmacy_accepts_orders(db, pharmacy):
         raise HTTPException(status_code=404, detail="Pharmacie indisponible")
     order = HonamOrder(
         patient_id=user.id,
@@ -900,6 +930,38 @@ def resend_to_other_pharmacy(
     return _order_json(db, order, "patient")
 
 
+#: Parité fixe de l'euro avec le franc CFA (BCEAO et BEAC) : la seule
+#: conversion que Pokou affiche, sans taux du marché à inventer.
+EUR_TO_XOF = 655.957
+
+
+@router.get("/orders/{order_id}/abroad")
+def pay_from_abroad(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Honam patient 4b : payer depuis l'étranger. Le montant que la pharmacie
+    doit recevoir (en FCFA), et le même montant dans la devise de la personne
+    d'après son indicatif (euro : parité fixe ; autre devise : non converti)."""
+    user = _user(db, current_user)
+    order = _patient_order(db, order_id, user.id)
+    pharmacy = db.query(Pharmacy).filter(Pharmacy.id == order.pharmacy_id).first()
+    home = country_of_phone(user.phone)
+    config = country_config(db, home)
+    currency = (config.get("currency") or "XOF").upper()
+    amount = (order.medicines_total or 0) + (order.delivery_price or 0)
+    local = round(amount / EUR_TO_XOF, 2) if currency == "EUR" else None
+    return {
+        "amount": amount,
+        "currency": currency,
+        "amount_local": local,
+        "rate": EUR_TO_XOF if local is not None else None,
+        "user_country": home,
+        "dial": (world().get(home or "", {}) or {}).get("dial"),
+        "pharmacy_country": pharmacy.country if pharmacy else None,
+        "pharmacy_name": pharmacy.name if pharmacy else None,
+        "pay_to_phone": pharmacy.wallet_phone if pharmacy and order.status == "ACCEPTED" else None,
+        "abroad": bool(pharmacy and home and home != pharmacy.country),
+    }
+
+
 @router.post("/orders/{order_id}/missing-choice")
 def missing_choice(order_id: int, body: MissingChoiceBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     """Un produit manque : recevoir le reste (remboursement du manquant), ou
@@ -909,15 +971,18 @@ def missing_choice(order_id: int, body: MissingChoiceBody, current_user: dict = 
     if order.missing_amount is None or order.missing_choice is not None:
         raise HTTPException(status_code=409, detail="Aucun choix attendu")
     choice = body.choice.upper()
-    if choice not in ("KEEP", "CANCEL"):
+    if choice == "ELSEWHERE":
+        choice = "ELSE"
+    if choice not in ("KEEP", "CANCEL", "ELSE"):
         raise HTTPException(status_code=422, detail="Choix inconnu")
     order.missing_choice = choice
     order.refund_requested_at = datetime.utcnow()
     order.refund_reason = order.missing_reason
-    if choice == "KEEP":
+    if choice in ("KEEP", "ELSE"):
         order.refund_due = order.missing_amount
         db.add(HonamOrderEvent(order_id=order.id, actor_id=user.id, status=order.status,
-                               note="La patiente reçoit le reste ; remboursement du manquant attendu"))
+                               note="La patiente reçoit le reste ; remboursement du manquant attendu"
+                               + (" ; elle cherche le produit dans une autre pharmacie" if choice == "ELSE" else "")))
     else:
         order.refund_due = (order.medicines_total or 0) + (order.delivery_price or 0)
         _move(db, order, "CANCELLED", user.id, "Commande annulée après un produit manquant ; remboursement complet attendu")
@@ -1034,8 +1099,13 @@ def send_quote(order_id: int, body: QuoteBody, current_user: dict = Depends(get_
         raise HTTPException(status_code=422, detail="Aucun produit disponible : refusez plutôt l'ordonnance")
     order.quote_items = items
     order.medicines_total = sum(i["unit_price"] * i["quantity"] for i in available)
-    order.delivery_price = rules.pharmacy_prices(db, pharmacy.country)["delivery_price"]
-    order.original_required = body.original_required
+    # Course par tranches de distance (21 déc.) ; le retour de l'ordonnance
+    # originale est retiré : jamais demandé.
+    order.delivery_price = rules.delivery_price_for(
+        pharmacy.country, _delivery_distance(pharmacy, order),
+        rules.pharmacy_prices(db, pharmacy.country)["delivery_price"],
+    )
+    order.original_required = False
     order.quote_expires_at = datetime.utcnow() + timedelta(hours=rules.QUOTE_TTL_HOURS)
     _move(db, order, "QUOTED", current_user["user_id"])
     _commit_order_change(db, order, current_user["user_id"])
@@ -1741,7 +1811,7 @@ def pharmacy_dossier_resubmit(
 
 
 def _courier_json(db: Session, courier: CourierProfile) -> dict:
-    rules.refresh_courier_status(courier)
+    rules.refresh_courier(db, courier)
     honam_dossier.close_if_expired(db, honam_dossier.COURIER, courier)
     country = courier.country
     vat = rules.pharmacy_prices(db, country)["vat_rate"]
@@ -1750,7 +1820,7 @@ def _courier_json(db: Session, courier: CourierProfile) -> dict:
         "launch_period": rules.launch_active(db, country),
         "queen_unlocked": rules.queen_unlocked(db, courier),
         "rides_left": rules.rides_left(db, courier),
-        "unlimited": courier.current_pack == "QUEEN" and courier.status == "MEMBER",
+        "unlimited": False,  # Queen Pokou : 35 courses (21 déc.), plus d'illimité
         "trial_ends_at": courier.trial_ends_at.isoformat() if courier.trial_ends_at else None,
         "membership_until": courier.membership_until.isoformat() if courier.membership_until else None,
         "current_pack": courier.current_pack,
@@ -1765,6 +1835,7 @@ def _courier_json(db: Session, courier: CourierProfile) -> dict:
         "recommended_pack": rules.recommended_pack(db, courier) if courier.status in ("TRIAL", "ENDED") else None,
         "packs": [
             {"code": code, "label": p["label"], "rides": None if p["rides"] == rules.UNLIMITED else p["rides"],
+             "offered_rides": rules.offered_rides(code),
              "price_ht": rules.pack_price(country, code),
              "upgrade_price_ht": rules.upgrade_price(country, courier.current_pack, code)}
             for code, p in rules.PACKS.items()
@@ -1772,6 +1843,7 @@ def _courier_json(db: Session, courier: CourierProfile) -> dict:
         # ── Maquettes Coursiers 8, 17, 18, 20, 21, 26 ──
         "available": courier.available,
         "transport": courier.transport,
+        "licence_class": courier.licence_class,
         "zones": courier.zones,
         "zones_list": courier.zones_list or [],
         "days": courier.days or [],
@@ -1869,6 +1941,7 @@ def _month_summary(db: Session, courier: CourierProfile, month: Optional[str] = 
 def _originals_to_return(db: Session, courier: CourierProfile) -> list:
     """Maquette Coursiers 8 : les ordonnances originales récupérées chez le
     patient et pas encore rendues à la pharmacie."""
+    return []  # retour de l'ordonnance originale retiré (maquette du 21 déc.)
     rows = db.query(HonamOrder).filter(
         HonamOrder.courier_id == courier.user_id,
         HonamOrder.original_required.is_(True),
@@ -1966,7 +2039,17 @@ def courier_join(body: CourierApplication, current_user: dict = Depends(get_curr
         courier.days = [d for d in (body.days or []) if d in _DAYS] or courier.days
         courier.moments = [m for m in (body.moments or []) if m in _MOMENTS] or courier.moments
         courier.birth_date = body.birth_date or courier.birth_date
+        needed = rules.LICENCE_FOR_TRANSPORT.get(body.transport or "")
+        if needed and body.licence_class != needed:
+            raise HTTPException(status_code=422, detail=(
+                "Le permis A est demandé pour la moto, le permis B pour la voiture : "
+                "sans permis, livre à vélo ou à pied"
+            ))
         courier.transport = body.transport or courier.transport
+        courier.licence_class = body.licence_class if needed else None
+        courier.licence_media_id = (
+            _check_media(db, user, body.licence_media_id) or courier.licence_media_id if needed else None
+        )
         courier.id_doc_type = body.id_doc_type or courier.id_doc_type
         courier.id_front_media_id = _check_media(db, user, body.id_front_media_id) or courier.id_front_media_id
         courier.id_back_media_id = _check_media(db, user, body.id_back_media_id) or courier.id_back_media_id
@@ -2055,6 +2138,7 @@ def courier_offer(code: Optional[str] = None, current_user: dict = Depends(get_c
         "transports": {code: t["range_km"] for code, t in rules.TRANSPORTS.items()},
         "packs": [
             {"code": code, "label": p["label"], "rides": None if p["rides"] == rules.UNLIMITED else p["rides"],
+             "offered_rides": rules.offered_rides(code),
              "price_ht": rules.pack_price(country, code), "price_ttc": rules.ttc(rules.pack_price(country, code), vat)}
             for code, p in rules.PACKS.items()
         ],
@@ -2187,7 +2271,7 @@ def courier_availability(body: AvailabilityBody, current_user: dict = Depends(ge
     """Le bouton marche/arrêt (maquettes Coursiers 8 et 26)."""
     user = _user(db, current_user)
     courier = _courier(db, user)
-    if body.available and rules.refresh_courier_status(courier) in ("PENDING", "INCOMPLETE", "REJECTED", "SUSPENDED"):
+    if body.available and rules.refresh_courier(db, courier) in ("PENDING", "INCOMPLETE", "REJECTED", "SUSPENDED"):
         raise HTTPException(status_code=409, detail="Le mode coursier n'est pas actif")
     courier.available = body.available
     if not body.available:
@@ -2240,7 +2324,7 @@ def courier_earnings(month: Optional[str] = None, current_user: dict = Depends(g
             "amount": order.delivery_price or 0,
             "paid": order.courier_paid_at is not None,
         })
-    rules.refresh_courier_status(courier)
+    rules.refresh_courier(db, courier)
     db.commit()
     return {
         **_month_summary(db, courier, start.strftime("%Y-%m")),
@@ -2381,7 +2465,7 @@ def available_rides(
             PharmacyCourier.pharmacy_id.in_({o.pharmacy_id for o in open_rides} or {0})
         )
     }
-    priority_cutoff = now - timedelta(minutes=rules.ATTACHED_PRIORITY_MINUTES)
+    priority_cutoff = now - timedelta(seconds=rules.ATTACHED_PRIORITY_SECONDS)
     # L'avance des livreurs habituels repart de zéro à chaque relance.
     open_rides = [
         o for o in open_rides
@@ -2407,6 +2491,21 @@ def _courier_order(db: Session, order_id: int, user_id: int) -> HonamOrder:
     if order is None:
         raise HTTPException(status_code=404, detail="Course introuvable")
     return order
+
+
+@router.post("/courier/rides/{order_id}/decline")
+def decline_ride(order_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """« Laisser passer cette course » (ou 30 s sans réponse) : comptée pour le
+    report du crédit — après 3 courses laissées passer dans le mois, le
+    crédit reste reporté mais l'adhésion est due."""
+    user = _user(db, current_user)
+    courier = _courier(db, user)
+    order = db.query(HonamOrder).filter(HonamOrder.id == order_id).first()
+    if order is None or order.status != "READY" or order.courier_id is not None:
+        return {"declined": courier.declined_rides or 0}
+    courier.declined_rides = (courier.declined_rides or 0) + 1
+    db.commit()
+    return {"declined": courier.declined_rides}
 
 
 @router.post("/courier/rides/{order_id}/accept")
@@ -2736,7 +2835,7 @@ def leave_waitlist(current_user: dict = Depends(get_current_user), db: Session =
 
 
 def _attached_json(db: Session, pharmacy: Pharmacy, courier: CourierProfile, link: PharmacyCourier) -> dict:
-    rules.refresh_courier_status(courier)
+    rules.refresh_courier(db, courier)
     delivered = db.query(func.count(HonamOrder.id)).filter(
         HonamOrder.pharmacy_id == pharmacy.id, HonamOrder.courier_id == courier.user_id,
         HonamOrder.status == "DELIVERED",
@@ -2770,7 +2869,7 @@ def pharmacy_couriers(current_user: dict = Depends(get_current_user), db: Sessio
     )
     items = [_attached_json(db, pharmacy, courier, link) for link, courier in rows]
     db.commit()
-    return {"items": items, "priority_minutes": rules.ATTACHED_PRIORITY_MINUTES}
+    return {"items": items, "priority_seconds": rules.ATTACHED_PRIORITY_SECONDS}
 
 
 @router.post("/pharmacy/couriers", status_code=201)

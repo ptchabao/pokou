@@ -36,7 +36,9 @@ def _act(client, headers, order_id, action, **body):
     return client.post(f"/api/v1/honam/pharmacy/orders/{order_id}/{action}", json=body, headers=headers)
 
 
-def test_remise_course_payee_original_et_defaut_apres_livraison(client):
+def test_remise_course_payee_et_defaut_apres_livraison(client):
+    # Le retour de l'ordonnance originale est retiré (maquette du 21 déc.) :
+    # même demandé, le devis ne l'exige plus.
     patient, pharmacist, other, oid = _paid_order(client, original=True)
     courier_headers, _ = _signup(client)
     _act(client, pharmacist, oid, "ready")
@@ -52,12 +54,11 @@ def test_remise_course_payee_original_et_defaut_apres_livraison(client):
     assert _act(client, pharmacist, oid, "handed-over").status_code == 409
     # Avant la livraison : ni course payée, ni original.
     assert _act(client, pharmacist, oid, "courier-paid").status_code == 409
-    assert _act(client, pharmacist, oid, "original-received").status_code == 409
 
     code = client.get(f"/api/v1/honam/orders/{oid}", headers=patient).json()["delivery_code"]
     client.post(f"/api/v1/honam/courier/rides/{oid}/deliver", json={"code": code}, headers=courier_headers)
     seen = client.get(f"/api/v1/honam/pharmacy/orders/{oid}", headers=pharmacist).json()
-    assert seen["courier_wallet_phone"] == "+22890777777" and seen["original_collected_at"]
+    assert seen["courier_wallet_phone"] == "+22890777777" and not seen["original_required"]
     # Le wallet du coursier ne part qu'à l'officine.
     assert "courier_wallet_phone" not in client.get(f"/api/v1/honam/orders/{oid}", headers=patient).json()
 
@@ -66,11 +67,10 @@ def test_remise_course_payee_original_et_defaut_apres_livraison(client):
     assert paid["courier_paid_declared_at"] and paid["courier_paid_at"] is None
     ride = next(r for r in client.get("/api/v1/honam/courier/rides", headers=courier_headers).json()["mine"] if r["id"] == oid)
     assert ride["courier_paid_declared_at"]
-    assert _act(client, other, oid, "original-received").status_code == 404
-    assert _act(client, pharmacist, oid, "original-received").json()["original_returned_at"]
+    assert _act(client, pharmacist, oid, "original-received").status_code == 409
 
     # Défaut signalé après la livraison : compté, la commande ne bouge pas.
-    default = _act(client, pharmacist, oid, "courier-default", reason="Original non rapporté").json()
+    default = _act(client, pharmacist, oid, "courier-default", reason="Colis abîmé").json()
     assert default["order"]["status"] == "DELIVERED"
     with TestingSessionLocal() as db:
         assert db.query(CourierProfile).first().defaults_count == 1

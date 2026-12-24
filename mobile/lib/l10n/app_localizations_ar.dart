@@ -5319,7 +5319,7 @@ class LAr extends L {
 
   @override
   String get honamIntro =>
-      'ترسل إليك صيدلية قريبة عرض السعر. ادفع من محفظتك وسيوصل الطلب مندوب.';
+      'ترسل إليك صيدلية قريبة عرض السعر. ادفع من حسابك على Mobile Money وسيوصل الطلب مندوب.';
 
   @override
   String get honamSend => 'إرسال وصفة طبية';
@@ -5427,7 +5427,7 @@ class LAr extends L {
 
   @override
   String honamPayTo(String amount, String phone) {
-    return 'أرسل $amount من محفظتك إلى $phone (الصيدلية)، ثم أكّد.';
+    return 'أرسل $amount من حسابك على Mobile Money إلى $phone (الصيدلية)، ثم أكّد.';
   }
 
   @override
@@ -5482,7 +5482,7 @@ class LAr extends L {
   String get honamCourierMode => 'وضع المندوب';
 
   @override
-  String get honamCourierJoin => 'كن مندوب Win Pokou';
+  String get honamCourierJoin => 'الانضمام إلى Win Pokou';
 
   @override
   String get honamCourierJoinBody =>
@@ -5689,7 +5689,7 @@ class LAr extends L {
   String get honamZones => 'المناطق والأوقات (مثل Bè وTokoin — مساءً)';
 
   @override
-  String get honamWallet => 'رقم المحفظة التي تستلم أجرة التوصيل';
+  String get honamWallet => 'رقم الحساب Mobile Money التي تستلم أجرة التوصيل';
 
   @override
   String get honamRules =>
@@ -8252,7 +8252,8 @@ class LAr extends L {
   String get honamUiHeadAccepted => 'ادفع للصيدلية';
 
   @override
-  String get honamUiHelpAccepted => 'أرسل المبلغ من محفظتك ثم أكّد الدفع.';
+  String get honamUiHelpAccepted =>
+      'أرسل المبلغ من حسابك على Mobile Money ثم أكّد الدفع.';
 
   @override
   String get honamUiHeadPaid => 'الطلب قيد التحضير';
@@ -10698,7 +10699,7 @@ class LAr extends L {
 
   @override
   String get offiWalletNotVerified =>
-      'Les patients ne vous voient pas encore : votre wallet doit être vérifié par l’équipe Pokou.';
+      'Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.';
 
   @override
   String get offiRenewToShow =>
@@ -10824,7 +10825,7 @@ class LAr extends L {
 
   @override
   String offiAwaitedOnWallet(String amount) {
-    return '$amount attendus sur votre wallet';
+    return '$amount attendus sur votre compte Mobile Money';
   }
 
   @override
@@ -11131,7 +11132,7 @@ class LAr extends L {
 
   @override
   String offiOnYourWallet(String wallet) {
-    return 'Sur votre wallet · $wallet';
+    return 'Sur votre compte Mobile Money · $wallet';
   }
 
   @override
@@ -11174,7 +11175,7 @@ class LAr extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Confirmez-vous avoir reçu $amount sur votre wallet ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
+    return 'Confirmez-vous avoir reçu $amount sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
   }
 
   @override
@@ -11505,7 +11506,7 @@ class LAr extends L {
   String get offiBy => 'Par';
 
   @override
-  String get offiByYourWallet => 'Votre pharmacie, sur son wallet';
+  String get offiByYourWallet => 'Votre pharmacie, sur son compte Mobile Money';
 
   @override
   String offiSealedNote(String patient) {
@@ -11623,7 +11624,7 @@ class LAr extends L {
 
   @override
   String offiPayCourierOn(String courier) {
-    return 'Payez $courier sur son wallet :';
+    return 'Payez $courier sur son compte Mobile Money :';
   }
 
   @override
@@ -11997,7 +11998,7 @@ class LAr extends L {
   String get offiCounterPhone => 'Téléphone du comptoir';
 
   @override
-  String get offiReceivingWallet => 'Wallet de réception';
+  String get offiReceivingWallet => 'Compte Mobile Money de réception';
 
   @override
   String get offiWalletVerified => 'vérifié';
@@ -12019,7 +12020,7 @@ class LAr extends L {
 
   @override
   String get offiTeamNote =>
-      'Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.';
+      'Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.';
 
   @override
   String get courierTransportMoto => 'moto';
@@ -12175,7 +12176,7 @@ class LAr extends L {
   }
 
   @override
-  String get honamPOnItsWallet => 'Sur son application de wallet';
+  String get honamPOnItsWallet => 'Sur son application de compte Mobile Money';
 
   @override
   String honamPOrderOf(String pharmacy) {
@@ -12201,7 +12202,7 @@ class LAr extends L {
 
   @override
   String get honamPPayDirectly =>
-      'Tu paies la pharmacie directement depuis ton wallet. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
+      'Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
 
   @override
   String get honamPPayTitle => 'Payer la pharmacie';
@@ -12215,8 +12216,7 @@ class LAr extends L {
   String get honamPPhotoAdded => 'Photo ajoutée';
 
   @override
-  String get honamPPhotoHelp =>
-      'Vérifie que toute la page est visible, nom du médecin compris.';
+  String get honamPPhotoHelp => 'الصفحة كاملة ظاهرة، بما فيها اسم الطبيب.';
 
   @override
   String get honamPPillCancelled => 'Annulée';
@@ -12435,7 +12435,7 @@ class LAr extends L {
 
   @override
   String courierAfterHandover(String pharmacy, String amount) {
-    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton wallet. Tu confirmes la réception dans le mode coursier.';
+    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.';
   }
 
   @override
@@ -12609,7 +12609,7 @@ class LAr extends L {
 
   @override
   String courierEarningsNote(String wallet) {
-    return 'Chaque pharmacie te paie la course sur ton wallet $wallet. Un paiement en retard se signale depuis la course.';
+    return 'Chaque pharmacie te paie la course sur ton compte Mobile Money $wallet. Un paiement en retard se signale depuis la course.';
   }
 
   @override
@@ -12699,7 +12699,7 @@ class LAr extends L {
 
   @override
   String get courierIdNameNotice =>
-      'Le nom de ta pièce doit être celui du titulaire de ton wallet.';
+      'Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.';
 
   @override
   String get courierIdPrivacy =>
@@ -12743,7 +12743,7 @@ class LAr extends L {
   String get courierItemSelfie => 'Selfie';
 
   @override
-  String get courierItemWallet => 'Wallet';
+  String get courierItemWallet => 'Compte Mobile Money';
 
   @override
   String get courierItinerary => 'Itinéraire';
@@ -12811,7 +12811,8 @@ class LAr extends L {
   String get courierNeedAge => '18 ans ou plus, une pièce d’identité';
 
   @override
-  String get courierNeedPhone => 'Un smartphone et un wallet mobile money';
+  String get courierNeedPhone =>
+      'Un smartphone et un compte Mobile Money mobile money';
 
   @override
   String get courierNeedVehicle =>
@@ -12918,15 +12919,15 @@ class LAr extends L {
 
   @override
   String get courierPaidByPharmacy =>
-      'versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi';
+      'versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi';
 
   @override
   String get courierPaidByPharmacyShort =>
-      'payés par la pharmacie sur ton wallet';
+      'payés par la pharmacie sur ton compte Mobile Money';
 
   @override
   String get courierPaidOnYourWallet =>
-      'Payée par la pharmacie sur ton wallet.';
+      'Payée par la pharmacie sur ton compte Mobile Money.';
 
   @override
   String courierPaidRides(int count) {
@@ -13099,7 +13100,7 @@ class LAr extends L {
 
   @override
   String get courierRule2Body =>
-      'La pharmacie te paie la course sur ton wallet.';
+      'La pharmacie te paie la course sur ton compte Mobile Money.';
 
   @override
   String get courierRule3 => 'Le code vient du patient';
@@ -13184,7 +13185,7 @@ class LAr extends L {
 
   @override
   String courierStepOf(int step, int total) {
-    return 'Devenir coursier · étape $step sur $total';
+    return 'الانضمام إلى Win Pokou · الخطوة $step من $total';
   }
 
   @override
@@ -13347,19 +13348,19 @@ class LAr extends L {
   String get courierWaitlistJoined => 'Tu seras prévenu';
 
   @override
-  String get courierWallet => 'Wallet';
+  String get courierWallet => 'Compte Mobile Money';
 
   @override
   String courierWalletLabel(String wallet) {
-    return 'Wallet $wallet';
+    return 'Compte Mobile Money $wallet';
   }
 
   @override
   String get courierWalletNotice =>
-      'Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.';
+      'Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.';
 
   @override
-  String get courierWalletNumber => 'Numéro du wallet';
+  String get courierWalletNumber => 'Numéro du compte Mobile Money';
 
   @override
   String get courierWalletVerified => 'Numéro vérifié par SMS.';
@@ -13428,7 +13429,7 @@ class LAr extends L {
       'Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.';
 
   @override
-  String get courierBecomeHonam => 'Devenir coursier Honam';
+  String get courierBecomeHonam => 'الانضمام إلى Win Pokou';
 
   @override
   String get courierOfferSubtitle => 'Payé à chaque course, près de chez toi';
@@ -13448,8 +13449,7 @@ class LAr extends L {
   }
 
   @override
-  String get courierBannerTitle =>
-      'Gagne de l’argent en livrant près de chez toi';
+  String get courierBannerTitle => 'اكسب ابتداءً من 1000 فرنك للرحلة';
 
   @override
   String get courierDiscover => 'Découvrir';
@@ -14877,7 +14877,7 @@ class LAr extends L {
 
   @override
   String get courierInviteCardAdded =>
-      'تُضاف بطاقة «كن مندوب توصيل Honam» إلى الرسالة.';
+      'تُضاف بطاقة «الانضمام إلى Win Pokou» إلى الرسالة.';
 
   @override
   String courierInviteFriendNotice(int count) {
@@ -14899,7 +14899,7 @@ class LAr extends L {
 
   @override
   String get courierInviteNeeds =>
-      'يجب أن يكون عمرك 18 عامًا أو أكثر، ولديك وثيقة هوية وهاتف ذكي ومحفظة أموال عبر الهاتف. دراجة نارية أو هوائية، أو قدماك للرحلات القريبة.';
+      'يجب أن يكون عمرك 18 عامًا أو أكثر، ولديك وثيقة هوية وهاتف ذكي وحساب Mobile Money أموال عبر الهاتف. دراجة نارية أو هوائية، أو قدماك للرحلات القريبة.';
 
   @override
   String get courierInviteTrialCaption =>
@@ -14961,7 +14961,7 @@ class LAr extends L {
   String get officineRegLicenseHint => 'كما هو مذكور في القرار';
 
   @override
-  String get officineRegWallet => 'محفظة الاستلام';
+  String get officineRegWallet => 'حساب Mobile Money الاستلام';
 
   @override
   String get officineRegWalletHint => 'رقم الدفع عبر الهاتف';
@@ -15037,7 +15037,7 @@ class LAr extends L {
 
   @override
   String officineRegPendingText(int hours) {
-    return 'يتحقق دعم Pokou من رخصتك ومحفظتك خلال $hours ساعة. ستصلك إشعار فور صدور القرار.';
+    return 'يتحقق دعم Pokou من رخصتك وحسابك على Mobile Money خلال $hours ساعة. ستصلك إشعار فور صدور القرار.';
   }
 
   @override
@@ -15302,15 +15302,15 @@ class LAr extends L {
   String get officineAccountHoursHint => 'الإثنين–السبت، 8–21';
 
   @override
-  String get officineAccountWalletTitle => 'تغيير محفظة الاستلام';
+  String get officineAccountWalletTitle => 'تغيير حساب Mobile Money الاستلام';
 
   @override
   String get officineAccountWalletBody =>
-      'يجب أن يكون الرقم الجديد باسم الصيدلية. يتحقق منه فريق Pokou؛ وحتى ذلك الحين يدفع المرضى إلى المحفظة الحالية.';
+      'يجب أن يكون الرقم الجديد باسم الصيدلية. يتحقق منه فريق Pokou؛ وحتى ذلك الحين يدفع المرضى إلى الحساب Mobile Money الحالية.';
 
   @override
   String officineAccountWalletPending(String phone) {
-    return 'محفظة جديدة قيد التحقق: $phone';
+    return 'حساب Mobile Money جديدة قيد التحقق: $phone';
   }
 
   @override
@@ -18220,4 +18220,321 @@ class LAr extends L {
   @override
   String get assimeAlertsDaily =>
       'يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم.';
+
+  @override
+  String get honamPPhotoSharp => 'صورة واضحة';
+
+  @override
+  String get honamPPhotoBlurry => 'الصورة غير واضحة';
+
+  @override
+  String get honamPPhotoBlurryHelp =>
+      'قد لا تتمكن الصيدلية من قراءة النص. أعد التقاط الصورة والورقة مسطحة وبإضاءة جيدة.';
+
+  @override
+  String offiProposedAttachedHintSec(int seconds) {
+    return 'يرونها قبل الآخرين بـ $seconds ث';
+  }
+
+  @override
+  String officineDispatchNoAnswerSec(String name, int seconds) {
+    return 'لم يردّ $name خلال $seconds ث';
+  }
+
+  @override
+  String officineDispatchNoAnswerManySec(int count, int seconds) {
+    return 'لم يردّ $count من المندوبين المعتادين خلال $seconds ث';
+  }
+
+  @override
+  String offiInviteYourCouriersBodySec(int seconds) {
+    return 'تُعرض عليهم رحلاتكم أولاً لمدة $seconds ثانية قبل بقية المندوبين في المنطقة. يظلون أحراراً في قبول رحلات صيدليات أخرى. يجب أن يكونوا مندوبي Pokou معتمدين.';
+  }
+
+  @override
+  String get courierPacksOutside =>
+      'يُدفع الاشتراك والباقات خارج التطبيق. هنا ترى اشتراكك وباقتك والرحلات المتبقية.';
+
+  @override
+  String get courierMembershipOn => 'نشط';
+
+  @override
+  String get courierMembershipOff => 'غير نشط بعد';
+
+  @override
+  String get courierCurrentPackLine => 'الباقة الحالية';
+
+  @override
+  String get courierNoPack => 'لا شيء';
+
+  @override
+  String get courierRidesLeftLine => 'الرحلات المتبقية';
+
+  @override
+  String get courierPacksTitle => 'الباقات';
+
+  @override
+  String get courierCurrentPack => 'الحالية';
+
+  @override
+  String courierPackExhaustedOutside(String gain) {
+    return 'تُدرّ عليك هذه الرحلة $gain. بعد تجديد باقتك خارج التطبيق يمكنك قبول رحلات جديدة.';
+  }
+
+  @override
+  String get offiInvoiceBySales =>
+      'يُصدر مندوبكم التجاري في Pokou فاتورة اشتراككم ورصيدكم: تتلقون فاتورة. لا يتم أي دفع داخل التطبيق.';
+
+  @override
+  String get officineRegPerYear => 'سنوياً';
+
+  @override
+  String get offiInvoiceBySalesShort =>
+      'تُرسل الفاتورة من مندوبكم التجاري في Pokou';
+
+  @override
+  String get courierLicenceQuestion => 'هل لديك رخصة قيادة؟';
+
+  @override
+  String get courierLicenceA => 'رخصة A · دراجة نارية';
+
+  @override
+  String get courierLicenceB => 'رخصة B · سيارة';
+
+  @override
+  String get courierNoLicence => 'ليس لدي رخصة';
+
+  @override
+  String get courierTransportCarTitle => 'سيارة';
+
+  @override
+  String get courierLicenceARequired => 'رخصة A مطلوبة';
+
+  @override
+  String get courierLicenceBRequired => 'رخصة B مطلوبة';
+
+  @override
+  String get courierTransportNote2 =>
+      'تُتحقق رخصتك في الخطوة التالية مع بطاقة الهوية. تُقترح عليك الطلبات وفق وسيلة تنقلك. وضع المندوب غير متاح قبل سن 18.';
+
+  @override
+  String courierLicenceShot(String licence) {
+    return 'صوّر رخصتك $licence';
+  }
+
+  @override
+  String courierLicenceShotHint(String licence) {
+    return 'الوجه الأمامي، فئة $licence ظاهرة';
+  }
+
+  @override
+  String get courierNoLicenceTitle => 'بدون رخصة';
+
+  @override
+  String get courierNoLicenceLead =>
+      'للتوصيل بالدراجة النارية أو السيارة يلزم الرخصة المناسبة: A للدراجة النارية وB للسيارة. وهذا سبب عدم وجود استثناءات.';
+
+  @override
+  String get courierNoLicenceLawTitle => 'إنه القانون';
+
+  @override
+  String get courierNoLicenceLawBody =>
+      'في توغو كما في ساحل العاج يُمنع قيادة دراجة نارية أو سيارة بدون رخصة، وقد تُحجز دراجتك.';
+
+  @override
+  String get courierNoLicenceInsTitle => 'تأمينك';
+
+  @override
+  String get courierNoLicenceInsBody =>
+      'بدون رخصة يمكن لشركة التأمين الرجوع عليك بعد حادث، فقد تدفع الأضرار بنفسك.';
+
+  @override
+  String get courierNoLicenceWaitTitle => 'من ينتظرونك';
+
+  @override
+  String get courierNoLicenceWaitBody =>
+      'مرضى ينتظرون أدويتهم وزبائن ينتظرون طرودهم. يجب أن يصل كل طلب بأمان، من أجلهم ومن أجلك.';
+
+  @override
+  String get courierNoLicenceNow => 'يمكنك التوصيل الآن';
+
+  @override
+  String get courierNoLicenceLater =>
+      'يوم تحصل على رخصتك أضفها إلى ملفك كمندوب: بعد التحقق ستصلك أيضا طلبات الدراجة النارية والسيارة.';
+
+  @override
+  String get courierNoLicenceGo => 'التوصيل بالدراجة الهوائية أو سيرا';
+
+  @override
+  String get courierHaveLicence => 'لدي رخصة';
+
+  @override
+  String courierPackOffered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count توصيلات مجانية',
+      one: 'توصيلة مجانية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get courierPackExactTen => 'السعر الدقيق لـ 10 % من الطلبات';
+
+  @override
+  String get courierCarryNote =>
+      'إذا لم تقترح عليك هونام طلبات كافية ينتقل رصيدك المتبقي إلى الشهر التالي وتمنحك هونام شهرا مجانيا من Win Pokou. إذا رفضت 3 طلبات مقترحة يبقى رصيدك مرحّلا لكن اشتراك الشهر مستحق.';
+
+  @override
+  String courierPackSpentSubtitle(String month) {
+    return 'Win Pokou · $month';
+  }
+
+  @override
+  String courierPackSpentBody(int done, String amount) {
+    return '$done طلبا موصّلا من أصل $done هذا الشهر، ربحت $amount. ستصلك طلبات جديدة فور تفعيل باقة.';
+  }
+
+  @override
+  String courierPackSpentNote(String month) {
+    return 'اشتراكك في Win Pokou لشهر $month نشط. لا يُقطع أي طلب جارٍ أبدا.';
+  }
+
+  @override
+  String get courierPackSpentCardSub => 'ستصلك طلبات جديدة فور تفعيل باقة';
+
+  @override
+  String get honamMyPosition => 'موقعي';
+
+  @override
+  String get honamAnotherAddress => 'عنوان آخر';
+
+  @override
+  String get honamSortedFromPosition => 'مرتبة حسب المسافة من موقعك';
+
+  @override
+  String get honamNearAddress => 'صيدليات قرب هذا العنوان';
+
+  @override
+  String get honamSearchAction => 'بحث';
+
+  @override
+  String get honamRelativeHint => 'لقريب في مدينة أخرى أو بلد آخر.';
+
+  @override
+  String get honamPlaceTitle => 'عنوان أو حي قريبك';
+
+  @override
+  String get honamPlaceHint => 'حي أو مدينة أو بلد';
+
+  @override
+  String get honamPlaceNone => 'لم يُعثر على أي مكان';
+
+  @override
+  String get honamChange => 'تغيير';
+
+  @override
+  String get honamSearchTitle => 'البحث عن صيدلية';
+
+  @override
+  String get honamSearchSub => 'بحث يدوي إذا نقص منتج';
+
+  @override
+  String get honamSearchHint => 'صيدلية أو حي';
+
+  @override
+  String get honamFilterNearest => 'الأقرب';
+
+  @override
+  String get honamFilterOnDuty => 'المناوبة';
+
+  @override
+  String honamSearchAround(String place) {
+    return 'حول $place، من الأقرب إلى الأبعد';
+  }
+
+  @override
+  String get honamSearchStockNote =>
+      'لا تعرف هونام المخزون: تؤكد الصيدلية التوفر في عرضها. تُرسل صورة الوصفة نفسها.';
+
+  @override
+  String get honamSearchNone => 'لم يُعثر على صيدلية';
+
+  @override
+  String get honamPMissingElse => 'البحث عن المنتج في مكان آخر';
+
+  @override
+  String honamPMissingElseBody(String amount) {
+    return 'تستلم الباقي وتعيد لك الصيدلية $amount. تفتح لك هونام البحث عن الصيدليات القريبة التي تملكه.';
+  }
+
+  @override
+  String get hnxEmergencyScreenTitle => 'الطوارئ';
+
+  @override
+  String get hnxEmergencyScreenSub => 'أرقام الطوارئ في البلد';
+
+  @override
+  String get hnxEmergencyFootnote =>
+      'تظهر الأرقام حسب البلد الذي تتواجد فيه. في ساحل العاج مثلا: الشرطة 170، الإطفاء 180، الإسعاف 185.';
+
+  @override
+  String get honamAbroadLink => 'تدفع من الخارج؟';
+
+  @override
+  String get honamAbroadLinkSub => 'عبر خدمة تحويل إلى Mobile Money';
+
+  @override
+  String get honamAbroadTitle => 'الدفع من الخارج';
+
+  @override
+  String honamAbroadCurrency(String dial) {
+    return 'عملتك · حسب رقمك $dial';
+  }
+
+  @override
+  String get honamAbroadAmount => 'المبلغ الذي يجب أن تستلمه الصيدلية';
+
+  @override
+  String honamAbroadRate(String amount) {
+    return '≈ $amount · سعر ثابت: 1 € = 655,957 فرنك · دون الرسوم';
+  }
+
+  @override
+  String get honamAbroadStep1 => 'افتح تطبيق التحويل';
+
+  @override
+  String get honamAbroadStep1Sub =>
+      'خدمة توصل إلى Mobile Money في توغو أو تطبيق Mobile Money الخاص بك';
+
+  @override
+  String get honamAbroadStep2 => 'أرسل إلى الصيدلية';
+
+  @override
+  String honamAbroadStep2Sub(String wallet, String amount) {
+    return '$wallet، $amount للاستلام';
+  }
+
+  @override
+  String get honamAbroadStep3 => 'أدخل المرجع';
+
+  @override
+  String honamAbroadStep3Sub(String reference) {
+    return '$reference، ثم عد إلى هنا';
+  }
+
+  @override
+  String get honamAbroadStep3Empty =>
+      'المرجع الموجود في رسالة التأكيد، ثم عد إلى هنا';
+
+  @override
+  String get honamAbroadNote =>
+      'لا تحوّل بوكو المال. تؤكد الصيدلية عند استلام المبلغ بالفرنك ثم تجهّز الطلب. رسوم خدمتك على نفقتك.';
+
+  @override
+  String get honamAbroadSent => 'لقد أرسلت الدفع';
+
+  @override
+  String get courierPackSpentTitle => 'نفدت الباقة';
 }

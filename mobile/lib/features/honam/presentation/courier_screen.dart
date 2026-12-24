@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +9,7 @@ import 'package:barcode/barcode.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/location/pokou_location.dart' show obtainPosition;
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
@@ -21,6 +24,7 @@ import '../../messaging/presentation/messaging_controller.dart';
 import '../data/courier_invite_message.dart';
 import '../data/honam_models.dart';
 import 'courier_join_screen.dart';
+import 'courier_pack_widgets.dart';
 import 'courier_ride_screens.dart';
 import 'dossier_screens.dart';
 import 'honam_controller.dart';
@@ -516,10 +520,38 @@ class _CourierMode extends ConsumerStatefulWidget {
 
 class _CourierModeState extends ConsumerState<_CourierMode> {
   bool _busy = false;
+  Timer? _locate;
+
+  @override
+  void initState() {
+    super.initState();
+    // Disponible, le coursier renvoie sa position de temps en temps (la
+    // liste des courses la porte) : le rayon de 5 à 8 km autour de
+    // l'officine reste juste quand il se déplace.
+    _locate = Timer.periodic(const Duration(minutes: 5), (_) {
+      if (mounted && widget.status.available) {
+        ref.invalidate(courierRidesProvider);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _locate?.cancel();
+    super.dispose();
+  }
 
   Future<void> _setAvailable(bool value) async {
     setState(() => _busy = true);
     try {
+      // Se dire disponible, c'est vouloir les courses près de soi : la
+      // position est demandée ici, avec sa raison. Refusée, le coursier
+      // reste disponible et reçoit les courses de sa ville sans filtre.
+      if (value) {
+        try {
+          await obtainPosition(context);
+        } catch (_) {}
+      }
       await ref
           .read(honamRepositoryProvider)
           .courierPost('availability', body: {'available': value});
@@ -653,6 +685,30 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
               KoryNotice(tone: KoryTone.success, text: l.honamUnlimited)
             else if (status.packRides != null)
               _PackBar(status: status),
+            if (status.status == 'MEMBER' &&
+                !status.launchPeriod &&
+                status.ridesLeft <= 0) ...[
+              const SizedBox(height: 10),
+              KoryCard(
+                padding: EdgeInsets.zero,
+                child: HonamLinkRow(
+                  icon: Icons.inventory_2_outlined,
+                  title: l.courierPackExhausted(
+                    status.packs
+                            .where((p) => p.code == status.currentPack)
+                            .firstOrNull
+                            ?.label ??
+                        '',
+                  ),
+                  subtitle: l.courierPackSpentCardSub,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => CourierPackSpentScreen(status: status),
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 10),
             Row(
               children: [
@@ -682,23 +738,6 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                 ),
               ],
             ),
-            for (final original in status.originalsToReturn) ...[
-              const SizedBox(height: 10),
-              KoryCard(
-                child: KoryPersonRow(
-                  name: l.courierOriginalToReturn,
-                  subtitle: [
-                    if (original.pharmacy != null) original.pharmacy!,
-                    if (original.dueAt != null)
-                      l.courierBefore(honamWhen(context, original.dueAt!)),
-                  ].join(' · '),
-                  trailing: Icon(
-                    Icons.description_outlined,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ),
-            ],
             if (status.referralCode != null) ...[
               const SizedBox(height: 10),
               KoryCard(
@@ -939,38 +978,10 @@ class CourierTrialEndScreen extends ConsumerWidget {
     final recommended = status.packs
         .where((p) => p.code == status.recommendedPack)
         .firstOrNull;
-    final others = [
-      for (final p in status.packs)
-        if (p.code != status.recommendedPack) p,
-    ];
-    int ttc(int ht) => (ht * (1 + status.vatRate)).round();
-    final membershipTtc = ttc(status.membershipPriceHt);
+    // Maquette du 21 déc. : l'adhésion et les packs se règlent hors de
+    // l'application, qui n'en montre ni prix ni bouton de paiement.
     return KoryPage(
       title: l.courierTrialEndTitle,
-      footer: KoryFooter(
-        children: [
-          if (recommended != null)
-            KoryButton(
-              label: l.courierChoosePack(recommended.label),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => CourierPacksScreen(
-                    status: status,
-                    preselect: recommended.code,
-                  ),
-                ),
-              ),
-            ),
-          TextButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => CourierPacksScreen(status: status),
-              ),
-            ),
-            child: Text(l.courierSeeAllPacks),
-          ),
-        ],
-      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -1014,55 +1025,41 @@ class CourierTrialEndScreen extends ConsumerWidget {
             KorySection(l.courierPackForYou),
             KoryCard(
               borderColor: AppColors.accentPrimary,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l.courierPackRides(
-                            recommended.label,
-                            recommended.rides ?? 0,
-                          ),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
+                  Expanded(
+                    child: Text(
+                      l.courierPackRides(
+                        recommended.label,
+                        recommended.rides ?? 0,
                       ),
-                      HonamPill(l.courierRecommended),
-                    ],
-                  ),
-                  Text(
-                    l.courierMembershipAndPackTtc(
-                      formatFcfa(membershipTtc + ttc(recommended.priceHt)),
-                    ),
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
                   ),
+                  HonamPill(l.courierRecommended),
                 ],
               ),
             ),
           ],
           const SizedBox(height: 10),
-          for (final p in others)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: KoryCard(
-                child: KoryLine(
-                  p.rides == null
-                      ? '${p.label} · ${l.honamUnlimited}'
-                      : l.courierPackRides(p.label, p.rides!),
-                  l.courierTtc(formatFcfa(ttc(p.priceHt))),
-                  caption: p.code == 'QUEEN' && !status.queenUnlocked
-                      ? l.honamQueenLocked
-                      : null,
-                ),
+          CourierPackRows(
+            status: status,
+            exclude: status.recommendedPack,
+            showCurrent: false,
+          ),
+          const SizedBox(height: 4),
+          KoryNotice(icon: Icons.info_outline, text: l.courierPacksOutside),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => CourierPacksScreen(status: status),
               ),
             ),
+            child: Text(l.courierSeeAllPacks),
+          ),
         ],
       ),
     );
@@ -1071,117 +1068,57 @@ class CourierTrialEndScreen extends ConsumerWidget {
 
 // ── 13. Adhésion et pack ──
 
-class CourierPacksScreen extends ConsumerStatefulWidget {
+/// Ton adhésion, ton pack et tes courses restantes : en lecture seule. Les
+/// packs se règlent hors de l'application (décision du 20 déc.) : aucun prix,
+/// aucun bouton de paiement ici.
+class CourierPacksScreen extends ConsumerWidget {
   const CourierPacksScreen({super.key, required this.status, this.preselect});
 
   final CourierStatus status;
   final String? preselect;
 
   @override
-  ConsumerState<CourierPacksScreen> createState() => _CourierPacksScreenState();
-}
-
-class _CourierPacksScreenState extends ConsumerState<CourierPacksScreen> {
-  late String? _pack = widget.preselect ?? widget.status.recommendedPack;
-
-  /// Pays de test : le paiement simulé est déjà acquis, l'écran se met à
-  /// jour tout de suite.
-  Future<void> _pay(Future<Object?> payment) async {
-    if (await openPayment(context, payment)) {
-      ref.invalidate(courierStatusProvider);
-      if (mounted) Navigator.of(context).maybePop();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
-    final status = widget.status;
-    int ttc(int ht) => (ht * (1 + status.vatRate)).round();
     final member = status.status == 'MEMBER';
-    final pack = status.packs.where((p) => p.code == _pack).firstOrNull;
-    final membership = member ? 0 : ttc(status.membershipPriceHt);
-    final packTtc = pack == null
-        ? 0
-        : ttc(member ? pack.upgradePriceHt : pack.priceHt);
-    final repository = ref.read(honamRepositoryProvider);
+    final current = status.packs
+        .where((p) => p.code == status.currentPack)
+        .firstOrNull;
     return KoryPage(
       title: 'Win Pokou',
       subtitle: l.courierMembershipAndPackOf(
         koryMonth(context, DateTime.now()),
       ),
-      footer: KoryFooter(
-        children: [
-          KoryButton(
-            label: member
-                ? l.courierPayByCashPay(formatFcfa(packTtc))
-                : l.honamPayMembership,
-            onPressed: member
-                ? (pack == null || pack.code == status.currentPack
-                      ? null
-                      : () => _pay(
-                          repository.pay(
-                            '/honam/courier/pack',
-                            body: {'pack': pack.code},
-                          ),
-                        ))
-                : () => _pay(repository.pay('/honam/courier/membership')),
-          ),
-        ],
-      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          for (final p in status.packs)
-            KoryChoice(
-              selected: _pack == p.code,
-              title: p.rides == null
-                  ? '${p.label} · ${l.honamUnlimited}'
-                  : l.courierPackRides(p.label, p.rides!),
-              subtitle: [
-                l.courierHt(formatFcfa(member ? p.upgradePriceHt : p.priceHt)),
-                l.courierTtc(
-                  formatFcfa(ttc(member ? p.upgradePriceHt : p.priceHt)),
-                ),
-                if (p.code == 'QUEEN')
-                  status.queenUnlocked
-                      ? l.courierQueenUnlocked
-                      : l.honamQueenLocked,
-              ].join(' · '),
-              onTap: p.code == 'QUEEN' && !status.queenUnlocked
-                  ? () {}
-                  : () => setState(() => _pack = p.code),
-            ),
           KoryCard(
             child: Column(
               children: [
-                if (!member)
-                  KoryLine(
-                    l.courierMembershipLine,
-                    l.courierTtc(formatFcfa(membership)),
-                  ),
-                if (pack != null)
-                  KoryLine(
-                    l.courierPackLine(pack.label),
-                    l.courierTtc(formatFcfa(packTtc)),
-                  ),
                 KoryLine(
-                  l.honamPTotalToPay,
-                  l.courierTtc(formatFcfa(membership + packTtc)),
+                  l.courierMembershipLine,
+                  member || status.launchPeriod
+                      ? l.courierMembershipOn
+                      : l.courierMembershipOff,
+                ),
+                KoryLine(
+                  l.courierCurrentPackLine,
+                  current?.label ?? l.courierNoPack,
+                ),
+                KoryLine(
+                  l.courierRidesLeftLine,
+                  '${status.ridesLeft}',
                   strong: true,
                 ),
               ],
             ),
           ),
+          KorySection(l.courierPacksTitle),
+          CourierPackRows(status: status),
           const SizedBox(height: 12),
-          KoryNotice(icon: Icons.info_outline, text: l.honamPriceNote),
-          if (!member) ...[
-            const SizedBox(height: 8),
-            KoryNotice(
-              icon: Icons.info_outline,
-              text: l.courierMembershipFirst,
-            ),
-          ],
+          KoryNotice(icon: Icons.info_outline, text: l.courierCarryNote),
+          const SizedBox(height: 4),
+          KoryNotice(icon: Icons.info_outline, text: l.courierPacksOutside),
         ],
       ),
     );
@@ -1374,9 +1311,11 @@ class CourierReferralScreen extends ConsumerWidget {
       title: l.courierInviteTitle,
       footer: KoryFooter(
         children: [
+          // Maquette Coursiers 15 : « Partager mon lien » ouvre « Proposer
+          // à un ami » (COU-23), où l'on choisit des contacts ou copie le lien.
           KoryButton(
-            icon: Icons.person_add_alt_1_outlined,
-            label: l.courierProposeToFriend,
+            icon: Icons.share_outlined,
+            label: l.courierShareLink,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => CourierInviteFriendScreen(
@@ -1385,11 +1324,6 @@ class CourierReferralScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          ),
-          TextButton.icon(
-            onPressed: () => Share.share(l.courierInviteMessage(code, link)),
-            icon: const Icon(Icons.share_outlined, size: 18),
-            label: Text(l.courierShareLink),
           ),
         ],
       ),

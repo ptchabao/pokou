@@ -44,8 +44,9 @@ UNLIMITED = 9999
 #: 2 courses offertes à la première course livrée de son filleul.
 REFERRAL_GIFT_RIDES = 2
 #: Les livreurs habituels d'une officine (Officine 6) voient ses courses
-#: seuls pendant ce délai, puis tous les coursiers de la ville. Hypothèse.
-ATTACHED_PRIORITY_MINUTES = 5
+#: seuls pendant 30 secondes (HON-42, HON-45, HON-47), puis tous les
+#: coursiers de la zone.
+ATTACHED_PRIORITY_SECONDS = 30
 #: Une position plus vieille que ça est montrée « position non à jour ».
 LOCATION_STALE_SECONDS = 60
 #: Maquette Honam patient 6 : sans choix de la patiente sous 15 minutes
@@ -58,9 +59,9 @@ MAX_CODE_ATTEMPTS = 5
 NO_ANSWER_WAIT_MINUTES = 10
 #: Maquette Coursiers 20 : un défaut se conteste pendant 48 heures.
 DEFAULT_CONTEST_HOURS = 48
-#: Maquette Coursiers 8 : l'original se rapporte à l'officine au plus tard
-#: le lendemain de la livraison. Hypothèse : 24 heures.
-ORIGINAL_RETURN_HOURS = 24
+#: Maquettes Officine 2b et 4b : l'original se rapporte à l'officine « au
+#: prochain passage du coursier, sans frais, au plus tard sous 48 h ».
+ORIGINAL_RETURN_HOURS = 48
 #: Maquette Coursiers 2 : le mode coursier est réservé aux 18 ans et plus.
 MIN_COURIER_AGE = 18
 #: Maquettes Officine 8 et 9 : la course est proposée aux coursiers à
@@ -81,10 +82,22 @@ COURIER_CHAT_HOURS = 24
 #: de transport (« jusqu'à 8 km »…), et l'allure qui sert à estimer une
 #: heure d'arrivée. Hypothèse pour l'allure : moto 25 km/h, vélo 12, à pied 5.
 TRANSPORTS = {
-    "MOTO": {"range_km": 8.0, "speed_kmh": 25.0},
+    "MOTO": {"range_km": 15.0, "speed_kmh": 25.0},
+    "AUTO": {"range_km": 15.0, "speed_kmh": 30.0},
     "VELO": {"range_km": 4.0, "speed_kmh": 12.0},
     "PIED": {"range_km": 1.5, "speed_kmh": 5.0},
 }
+
+#: Maquette du 21 déc. (Coursiers 2) : le permis A ouvre la moto, le B la
+#: voiture ; sans permis, on livre à vélo ou à pied.
+LICENCE_FOR_TRANSPORT = {"MOTO": "A", "AUTO": "B"}
+
+#: Honam est ouvert à tous les pays de la CEDEAO et de la CEMAC (la France :
+#: tests seulement, pour commander pour un proche). Une commande peut viser
+#: une pharmacie d'un autre pays que celui de l'utilisateur (proche ailleurs).
+CEDEAO = ("BJ", "BF", "CV", "CI", "GM", "GH", "GN", "GW", "LR", "ML", "NE", "NG", "SN", "SL", "TG")
+CEMAC = ("CM", "CF", "TD", "CG", "GQ", "GA")
+HONAM_COUNTRIES = frozenset(CEDEAO + CEMAC + ("FR",))
 
 #: Nombre de courses et prix HT au Togo. La Côte d'Ivoire paie 1,5 fois,
 #: comme le prix de sa course (1 500 FCFA contre 1 000).
@@ -92,8 +105,22 @@ PACKS = {
     "ABLAVI": {"label": "ABLAVI 1er", "rides": 5, "price_tg": 500},
     "POKOU_VI": {"label": "Pokou Vi", "rides": 10, "price_tg": 900},
     "OSEI_TUTU": {"label": "Oseï Tutu", "rides": 20, "price_tg": 1600},
-    "QUEEN": {"label": "Queen Pokou", "rides": UNLIMITED, "price_tg": 3000},
+    "QUEEN": {"label": "Queen Pokou", "rides": 35, "price_tg": 3000},
 }
+
+
+def offered_rides(code: str) -> int:
+    """Les courses offertes d'un pack : celles qui dépassent le prix payé
+    (1 course = 100 FCFA HT au Togo) — « 1 course offerte » pour Pokou Vi,
+    4 pour Oseï Tutu, 5 pour Queen Pokou."""
+    pack = PACKS[code]
+    return max(pack["rides"] - pack["price_tg"] // 100, 0)
+
+
+#: Après 3 courses proposées et refusées dans le mois, le crédit reste
+#: reporté mais l'adhésion du mois suivant est due (pas de mois offert).
+MAX_DECLINES_FOR_FREE_MONTH = 3
+CARRY_OVER_DAYS = 30
 PACK_ORDER = ["ABLAVI", "POKOU_VI", "OSEI_TUTU", "QUEEN"]
 
 
@@ -110,6 +137,28 @@ def pharmacy_prices(db: Session, country: str) -> dict:
         "vat_rate": config.get("vat_rate") or 0,
         "delivery_price": config.get("delivery_price"),
     }
+
+
+#: Décision du 7 décembre (maquette du 21 déc., Pharmacie 2, 8 et 9) : la
+#: course Honam Pharmacie se facture par tranches de distance, comme Honam
+#: Livraison. (km maximum, FCFA). Côte d'Ivoire : 1 500 / 2 000 / 3 000.
+DELIVERY_TIERS = {
+    "default": [(5.0, 1000), (10.0, 1500)],
+    "CI": [(5.0, 1500), (10.0, 2000), (15.0, 3000)],
+}
+
+
+def delivery_price_for(country: Optional[str], distance: Optional[float], fallback: Optional[int] = None) -> Optional[int]:
+    """Le prix de la course selon la distance officine -> adresse. Sans
+    distance connue, la première tranche. Au-delà de la dernière tranche, le
+    prix de la dernière."""
+    tiers = DELIVERY_TIERS.get((country or "").upper(), DELIVERY_TIERS["default"])
+    if distance is None:
+        return fallback if fallback else tiers[0][1]
+    for limit, price in tiers:
+        if distance <= limit:
+            return price
+    return tiers[-1][1]
 
 
 def ttc(amount_ht: int, vat_rate: float) -> int:
@@ -232,6 +281,40 @@ def refresh_courier_status(courier: CourierProfile, now: Optional[datetime] = No
     return courier.status
 
 
+def carry_over_credit(db: Session, courier: CourierProfile, now: Optional[datetime] = None) -> bool:
+    """Fin du mois d'un pack : si Honam n'a pas proposé assez de courses, le
+    crédit restant passe au mois suivant et Honam offre un mois de Win Pokou.
+    Si le coursier a laissé passer 3 courses proposées, le crédit reste
+    reporté mais l'adhésion du mois est due (pas de mois offert). Une seule
+    fois par période. Renvoie vrai quand un report a eu lieu."""
+    now = now or datetime.utcnow()
+    ended = courier.pack_until
+    if courier.status not in ("MEMBER", "ENDED") or ended is None or ended > now:
+        return False
+    if courier.credit_carried_until == ended:
+        return False
+    remaining = int(db.query(func.coalesce(func.sum(CourierLedgerEntry.rides), 0)).filter(
+        CourierLedgerEntry.courier_id == courier.id,
+        CourierLedgerEntry.period_end == ended,
+    ).scalar() or 0)
+    courier.credit_carried_until = ended
+    declined = courier.declined_rides or 0
+    courier.declined_rides = 0
+    if remaining <= 0:
+        return False
+    new_end = now + timedelta(days=CARRY_OVER_DAYS)
+    db.add(CourierLedgerEntry(
+        courier_id=courier.id, kind="CARRY", rides=remaining, pack=courier.current_pack, period_end=new_end,
+    ))
+    courier.pack_until = new_end
+    db.flush()
+    if declined < MAX_DECLINES_FOR_FREE_MONTH:
+        # Le mois d'adhésion offert : l'adhésion court avec le crédit.
+        courier.membership_until = new_end
+        courier.status = "MEMBER"
+    return True
+
+
 def launch_active(db: Session, country: str, now: Optional[datetime] = None) -> bool:
     """Les deux premiers mois de Honam dans le pays : les coursiers livrent
     sans adhésion ni pack. Fixé par l'équipe (`honam_launch_until` dans la
@@ -245,10 +328,16 @@ def launch_active(db: Session, country: str, now: Optional[datetime] = None) -> 
         return False
 
 
+def refresh_courier(db: Session, courier: CourierProfile, now: Optional[datetime] = None) -> str:
+    """Le report du crédit d'abord, puis l'état (essai ou adhésion échus)."""
+    carry_over_credit(db, courier, now)
+    return refresh_courier_status(courier, now)
+
+
 def courier_can_accept(db: Session, courier: CourierProfile) -> tuple[bool, Optional[str]]:
     """BM-03 : essai en cours, ou adhésion Win Pokou active, ET au moins une
     course dans le pack — sauf pendant la période de lancement."""
-    status = refresh_courier_status(courier)
+    status = refresh_courier(db, courier)
     if status == "SUSPENDED":
         return False, "Compte coursier suspendu"
     if status in ("PENDING", "INCOMPLETE"):
@@ -283,9 +372,6 @@ def record_ride(db: Session, courier: CourierProfile, order: HonamOrder) -> None
     course en cours."""
     if launch_active(db, courier.country):
         db.add(CourierLedgerEntry(courier_id=courier.id, kind="LAUNCH", rides=0, order_id=order.id))
-        return
-    if courier.current_pack == "QUEEN" and courier.pack_until and courier.pack_until > datetime.utcnow():
-        db.add(CourierLedgerEntry(courier_id=courier.id, kind="RIDE", rides=0, order_id=order.id, pack="QUEEN"))
         return
     db.add(CourierLedgerEntry(
         courier_id=courier.id, kind="RIDE", rides=-1, order_id=order.id,
@@ -422,6 +508,10 @@ def transition(db: Session, order: HonamOrder, status: str, actor_id: Optional[i
         raise TransitionError(f"Impossible de passer de {order.status} à {status}")
     order.status = status
     order.updated_at = datetime.utcnow()
+    if status not in ("READY", "IN_DELIVERY"):
+        # Hors de la course, plus aucune position du coursier : jamais
+        # conservée après la livraison (livrée, annulée, expirée...).
+        order.courier_latitude = order.courier_longitude = order.courier_location_at = None
     if status == "READY":
         # Prête (ou revenue prête après un défaut) : une nouvelle recherche
         # de coursier commence.

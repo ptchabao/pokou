@@ -29,7 +29,7 @@ void main() {
       'available_count': 4,
       'attached_count': 1,
       'unanswered': <String>[],
-      'priority_minutes': 5,
+      'priority_seconds': 30,
       'no_courier_minutes': 10,
       'area': 'Tokoin',
       ...?dispatch,
@@ -113,7 +113,7 @@ void main() {
         overrides: [
           officineCouriersProvider.overrideWith(
             (ref) async =>
-                const OfficineCouriers(items: [], priorityMinutes: 5),
+                const OfficineCouriers(items: [], prioritySeconds: 30),
           ),
         ],
         child: MaterialApp(
@@ -147,7 +147,7 @@ void main() {
     );
     expect(find.text('Demander un coursier'), findsOneWidget);
     expect(find.textContaining('5,8 km'), findsOneWidget);
-    expect(find.text('Kodjo n’a pas répondu en 5 min'), findsOneWidget);
+    expect(find.text('Kodjo n’a pas répondu en 30 s'), findsOneWidget);
     expect(find.text('4 disponibles autour de Tokoin'), findsOneWidget);
     expect(find.text('Annuler la demande'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());

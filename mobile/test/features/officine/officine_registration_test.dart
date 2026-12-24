@@ -127,7 +127,10 @@ void main() {
     expect(find.text('Dossier envoyé'), findsOneWidget);
     expect(find.text('Vérification par le support'), findsOneWidget);
     expect(find.text('Paiement ÉPÉ HONAM, puis ouverture'), findsOneWidget);
-    expect(find.textContaining('TTC par CashPay'), findsOneWidget);
+    expect(
+      find.text('Facture envoyée par votre commercial Pokou'),
+      findsOneWidget,
+    );
     expect(find.textContaining('l’affiche QR'), findsOneWidget);
 
     await tester.tap(find.text('Terminé'));
@@ -161,7 +164,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Choisissez votre formule'), findsOneWidget);
     expect(find.text('Étape 2 sur 3'), findsOneWidget);
-    expect(find.text('2 mois offerts'), findsOneWidget);
+    // Les montants des formules ne s'affichent pas côté pharmacie.
+    expect(find.text('2 mois offerts'), findsNothing);
+    expect(find.textContaining('FCFA'), findsNothing);
     expect(find.text('Votre pharmacie visible des patients proches'), findsOne);
 
     await tester.tap(find.text('Wétri HONAM'));

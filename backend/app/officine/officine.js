@@ -350,7 +350,7 @@ async function showCouriers() {
   render(
     el("button", { class: "text", on: { click: () => showDashboard() } }, "← Commandes"),
     el("h1", {}, "Vos coursiers"),
-    el("p", { class: "muted" }, `Vos livreurs habituels voient vos courses ${data.priority_minutes} minutes avant les autres coursiers Pokou. Ils doivent être coursiers Pokou validés.`),
+    el("p", { class: "muted" }, `Vos livreurs habituels voient vos courses ${data.priority_seconds} secondes avant les autres coursiers Pokou. Ils doivent être coursiers Pokou validés.`),
     el("div", { class: "card" },
       el("label", { for: "courier-phone" }, "Numéro du coursier"), phone,
       el("button", { class: "primary mt", on: { click: add } }, "Rattacher"), status),

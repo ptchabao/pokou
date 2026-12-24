@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/providers.dart';
+import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../l10n/app_localizations.dart';
@@ -39,6 +40,10 @@ class HonamOrderScreen extends ConsumerStatefulWidget {
 
 class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
   bool _busy = false;
+
+  /// Carte (SUI-1) ou suivi léger (SUI-2) : `null` tant que la personne n'a
+  /// pas choisi, le réglage d'économie de données décide alors.
+  bool? _showMap;
 
   /// Produit manquant : le choix en cours (KEEP | CANCEL).
   String? _missingChoice;
@@ -139,11 +144,26 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
     if (refused) return _refusedPage(l, order, pharmacy);
     if (order.awaitsMissingChoice) return _missingPage(l, order, pharmacy);
     if (delivering) {
+      // SUI-1 / SUI-2 : avec l'économie de données, le suivi léger est le
+      // mode par défaut ; sinon la carte, que le lien du bas quitte.
+      final map =
+          _showMap ??
+          !ref.watch(appSettingsProvider.select((s) => s.dataSaver));
+      if (map) {
+        return HonamMapScreen(
+          order: order,
+          actions: [_menu(l, order)],
+          onLight: () => setState(() => _showMap = false),
+        );
+      }
       return KoryPage(
         title: l.honamPPharmacyHonam(pharmacy),
         subtitle: l.honamPInDelivery,
         actions: [_menu(l, order)],
-        body: HonamTrackingBody(order: order),
+        body: HonamTrackingBody(
+          order: order,
+          onMap: () => setState(() => _showMap = true),
+        ),
       );
     }
 
@@ -372,10 +392,6 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
               icon: Icons.info_outline,
               text: l.honamPGenericOffered(generics.join(', ')),
             ),
-          ],
-          if (order.originalRequired) ...[
-            const SizedBox(height: 8),
-            KoryNotice(icon: Icons.description_outlined, text: l.honamOriginal),
           ],
           const SizedBox(height: 12),
           write,

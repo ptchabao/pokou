@@ -451,7 +451,7 @@ class _OfficineCourierSearchViewState
     final elapsed = DateTime.now().toUtc().difference(since.toUtc());
     final couriers = ref.watch(officineCouriersProvider).valueOrNull;
     final priority = Duration(
-      minutes: dispatch?.priorityMinutes ?? couriers?.priorityMinutes ?? 5,
+      seconds: dispatch?.prioritySeconds ?? couriers?.prioritySeconds ?? 30,
     );
     final hasAttached =
         (dispatch?.attachedCount ?? 0) > 0 ||
@@ -577,10 +577,13 @@ class _OfficineCourierSearchViewState
 
     final unanswered = dispatch?.unanswered ?? const <String>[];
     final attachedHint = !pastPriority || unanswered.isEmpty
-        ? l.offiProposedAttachedHint(priority.inMinutes)
+        ? l.offiProposedAttachedHintSec(priority.inSeconds)
         : unanswered.length == 1
-        ? l.officineDispatchNoAnswer(unanswered.single, priority.inMinutes)
-        : l.officineDispatchNoAnswerMany(unanswered.length, priority.inMinutes);
+        ? l.officineDispatchNoAnswerSec(unanswered.single, priority.inSeconds)
+        : l.officineDispatchNoAnswerManySec(
+            unanswered.length,
+            priority.inSeconds,
+          );
     final available = dispatch?.availableCount;
     final area = dispatch?.area;
     final zoneHint = available == null
@@ -1075,50 +1078,6 @@ class OfficineDeliveredView extends ConsumerWidget {
       ),
     );
 
-    final original = !order.originalRequired
-        ? null
-        : ModuleCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OfficineCardTitle(
-                  l.offiOriginal,
-                  trailing: OfficineTag(
-                    order.originalReturnedAt != null
-                        ? l.offiOriginalBack
-                        : l.offiPending,
-                    tone: order.originalReturnedAt != null
-                        ? OfficineTone.success
-                        : OfficineTone.warning,
-                  ),
-                ),
-                Text(
-                  order.originalReturnedAt != null
-                      ? l.offiOriginalReturnedAt(
-                          honamDateTime(context, order.originalReturnedAt!),
-                        )
-                      : order.originalCollectedAt != null
-                      ? l.offiOriginalCollected(
-                          courier,
-                          officineTime(context, order.originalCollectedAt!),
-                        )
-                      : l.offiOriginalWithCourier(courier),
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                if (order.originalReturnedAt == null) ...[
-                  const SizedBox(height: 10),
-                  OfficineOutlineButton(
-                    label: l.offiOriginalReceived,
-                    onPressed: busy ? null : () => run('original-received'),
-                  ),
-                ],
-              ],
-            ),
-          );
-
     if (closed) {
       return OfficinePage(
         actions: [OfficinePatientChatButton(order: order)],
@@ -1174,7 +1133,6 @@ class OfficineDeliveredView extends ConsumerWidget {
           ),
           officineGap,
           summary,
-          if (original != null) ...[officineGap, original],
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: OfficineTextAction(
@@ -1273,7 +1231,6 @@ class OfficineDeliveredView extends ConsumerWidget {
         ),
         officineGap,
         summary,
-        if (original != null) ...[officineGap, original],
       ],
     );
   }
