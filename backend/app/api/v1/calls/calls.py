@@ -189,6 +189,17 @@ async def _ring(
         if group is None and not privacy_service.appel_sonne_chez(
             db, db.query(User).filter(User.id == invitee_id).first(), caller.id
         ):
+            row = (
+                db.query(CallParticipant)
+                .filter(
+                    CallParticipant.call_log_id == call.id,
+                    CallParticipant.user_id == invitee_id,
+                )
+                .first()
+            )
+            if row is not None:
+                row.silenced = True
+                db.commit()
             continue
         # Le petname que CET invité a posé sur l'appelant l'emporte sur le
         # nom que l'appelant s'est choisi — propre à chaque destinataire,
@@ -1103,10 +1114,12 @@ def _serialize_call_log(db: Session, call: CallLog, viewer_id: int) -> dict:
     ) if other_user_ids else set()
 
     status = call.status
+    silenced = False
     if direction == "incoming":
         mine = next((p for p in call.participants if p.user_id == viewer_id), None)
         if mine:
             status = mine.status
+            silenced = bool(mine.silenced)
 
     accepted_at = next(
         (p.responded_at for p in call.participants if p.status == "accepted" and p.responded_at), None
@@ -1125,6 +1138,9 @@ def _serialize_call_log(db: Session, call: CallLog, viewer_id: int) -> dict:
         "group_name": call.group.name if call.group else None,
         "is_video": call.is_video,
         "status": status,
+        # Sonnerie coupée par « Couper les appels d'inconnus » chez ce
+        # spectateur : le journal l'écrit « Inconnu, appel coupé ».
+        "silenced": silenced,
         "created_at": call.created_at.isoformat(),
         "ended_at": call.ended_at.isoformat() if call.ended_at else None,
         "duration_seconds": duration_seconds,

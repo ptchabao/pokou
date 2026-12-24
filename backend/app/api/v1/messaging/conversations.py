@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.core import report_crypto
 from app.core.database import get_db
-from app.models import Community, Contact, DirectConversationClear, DirectMessage, Group, GroupMember, GroupMessage, MediaAsset, MessageStatus, User
+from app.models import Community, Contact, DirectConversationClear, DirectProofMode, DirectMessage, Group, GroupMember, GroupMessage, MediaAsset, MessageStatus, User
 from app.utils.identity import MEMBRE_NEUTRE, est_certifie, forme_du_badge, nom_affiche, nom_pour
 from app.core.security import get_current_user
 
@@ -919,6 +919,13 @@ async def list_conversations(
         if partner_id not in cleared or row.created_at > cleared[partner_id]
     }
     latest_group = _latest_group_messages(db, group_ids)
+    # Les discussions à deux où le mode preuve est actif : la ligne de la
+    # liste le dit (puce « Mode preuve », maquette DIS-11).
+    proof_partners = set()
+    for low, high in db.query(DirectProofMode.user_low_id, DirectProofMode.user_high_id).filter(
+        or_(DirectProofMode.user_low_id == user_id, DirectProofMode.user_high_id == user_id)
+    ).all():
+        proof_partners.add(high if low == user_id else low)
     unread_direct = _unread_direct_counts(db, user_id, partner_ids | stranger_ids, cleared)
     names = _sender_names(
         db,
@@ -968,6 +975,7 @@ async def list_conversations(
             "is_muted": _is_muted(contact.muted_until),
             "muted_until": contact.muted_until.isoformat() if contact.muted_until else None,
             "is_archived": bool(contact.is_archived),
+            "proof_mode": contact.contact_user_id in proof_partners,
             "last_message": _last_message_payload(last, user_id, sender_name),
             "unread_count": unread_direct.get(contact.contact_user_id, 0),
         }
@@ -1001,6 +1009,7 @@ async def list_conversations(
             "is_muted": False,
             "muted_until": None,
             "is_archived": False,
+            "proof_mode": stranger.id in proof_partners,
             "last_message": _last_message_payload(
                 last, user_id, names.get(last.sender_id) if last.sender_id == user_id else display_name
             ),
@@ -1039,6 +1048,7 @@ async def list_conversations(
             "is_muted": _is_muted(membership.muted_until),
             "muted_until": membership.muted_until.isoformat() if membership.muted_until else None,
             "is_archived": bool(membership.is_archived),
+            "proof_mode": bool(group.proof_mode),
             "last_message": (
                 _last_message_payload(last, user_id, names.get(last.sender_id))
                 if last

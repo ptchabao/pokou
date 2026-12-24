@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4057,7 +4056,8 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one:
+          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -14949,7 +14949,8 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one:
+          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }
@@ -17390,4 +17391,125 @@ class LFr extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Impossible de charger les infos du message.';
+
+  @override
+  String get callsNewCall => 'Nouvel appel';
+
+  @override
+  String get callsNewCallAudio => 'Audio';
+
+  @override
+  String get callsNewCallHint =>
+      'Choisis une personne, ou plusieurs pour un appel de groupe.';
+
+  @override
+  String get callsNewCallStart => 'Appeler';
+
+  @override
+  String callsNewCallStartGroup(int count) {
+    return 'Appeler $count personnes';
+  }
+
+  @override
+  String get callsUnknownCut => 'Inconnu, appel coupé';
+
+  @override
+  String get callsUnknownNote =>
+      'Les appels d’inconnus coupés restent dans la liste. Tu peux les rappeler ou les bloquer.';
+
+  @override
+  String get callsVideoIncoming => 'Vidéo entrant';
+
+  @override
+  String get callsVideoOutgoing => 'Vidéo sortant';
+
+  @override
+  String get composerAddText => 'Ajouter du texte';
+
+  @override
+  String get composerTextHint => 'Écris ton texte';
+
+  @override
+  String get composerTextDone => 'Valider';
+
+  @override
+  String get composerAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get composerRemovePhoto => 'Retirer cette photo';
+
+  @override
+  String composerPhotoN(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String get composerHd => 'HD';
+
+  @override
+  String get composerHdNote =>
+      'Photos compressées pour économiser tes données. « HD » envoie la qualité d’origine.';
+
+  @override
+  String get composerHdOnNote =>
+      'Qualité d’origine : les photos seront plus lourdes à envoyer.';
+
+  @override
+  String composerSendPhotos(int count) {
+    return 'Envoyer $count photos';
+  }
+
+  @override
+  String get proofCardActive => 'Mode preuve actif';
+
+  @override
+  String proofCardBody(String who, String date) {
+    return 'Activé par $who le $date. Dans une discussion à deux, seule la personne qui l’a activé peut le désactiver.';
+  }
+
+  @override
+  String get proofExportSubtitle =>
+      'Daté, avec les messages supprimés signalés';
+
+  @override
+  String get proofChip => 'Mode preuve';
+
+  @override
+  String get securityCodeTitle => 'Vérifier le code de sécurité';
+
+  @override
+  String get securityCodeUnavailable =>
+      'Impossible de calculer le code pour l’instant. Vérifie ta connexion.';
+
+  @override
+  String securityCodeNoKeys(String name) {
+    return '$name n’a pas encore de clé de chiffrement : il n’y a pas de code à comparer.';
+  }
+
+  @override
+  String securityCodeBody(String name) {
+    return 'Compare ce code avec celui de $name, en personne ou par un autre moyen. S’ils sont identiques, votre discussion est bien chiffrée de bout en bout, sans personne entre vous.';
+  }
+
+  @override
+  String get securityCodeCopied => 'Code copié';
+
+  @override
+  String get securityCodeCopy => 'Copier le code';
+
+  @override
+  String get securityCodeEncryption => 'Chiffrement';
+
+  @override
+  String get securityCodeEncryptionSub =>
+      'Messages et appels chiffrés de bout en bout. Vérifier le code de sécurité.';
+
+  @override
+  String get voiceSpeedLabel => 'Vitesse de lecture';
+
+  @override
+  String get messageDeletedGeneric => 'Ce message a été supprimé';
+
+  @override
+  String get messageDeletedByYou => 'Tu as supprimé ce message';
 }

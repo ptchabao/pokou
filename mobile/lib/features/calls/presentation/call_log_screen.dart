@@ -13,6 +13,7 @@ import '../../../core/widgets/verified_badge.dart';
 import '../data/call_repository.dart';
 import 'call_controller.dart';
 import 'call_screen.dart';
+import 'new_call_screen.dart';
 import 'ongoing_calls_section.dart';
 import '../../../core/widgets/skeleton.dart';
 
@@ -61,6 +62,14 @@ class _CallLogScreenState extends ConsumerState<CallLogScreen> {
             tooltip: L.of(context).actionSearch,
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'new-call',
+        onPressed: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const NewCallScreen())),
+        icon: const Icon(Icons.add_call),
+        label: Text(L.of(context).callsNewCall),
       ),
       body: SafeArea(
         top: false,
@@ -146,7 +155,8 @@ class _CallLogScreenState extends ConsumerState<CallLogScreen> {
                     // Les appels de groupe en cours d'abord, comme WhatsApp.
                     final children = <Widget>[const OngoingCallsSection()];
                     String? currentDay;
-                    for (final entry in entries) {
+                    for (final run in groupRepeatedCalls(entries, l)) {
+                      final entry = run.first;
                       final day = _dayLabel(entry.createdAt, l, context);
                       if (day != currentDay) {
                         currentDay = day;
@@ -155,7 +165,24 @@ class _CallLogScreenState extends ConsumerState<CallLogScreen> {
                       children.add(
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
-                          child: _CallLogTile(entry: entry),
+                          child: _CallLogTile(
+                            entry: entry,
+                            repeats: run.length,
+                          ),
+                        ),
+                      );
+                    }
+                    if (entries.any((e) => e.silenced)) {
+                      children.add(
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                          child: Text(
+                            l.callsUnknownNote,
+                            style: TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 12.5,
+                            ),
+                          ),
                         ),
                       );
                     }
@@ -174,12 +201,44 @@ class _CallLogScreenState extends ConsumerState<CallLogScreen> {
   }
 }
 
+/// Les appels répétés qui se suivent (même personne, même sens, même issue,
+/// même jour) ne font qu'une ligne : « Kafui K. (2) » (Discussions · 21).
+/// Chaque série garde son appel le plus récent en tête.
+List<List<CallLogEntry>> groupRepeatedCalls(List<CallLogEntry> entries, L l) {
+  final runs = <List<CallLogEntry>>[];
+  for (final e in entries) {
+    if (runs.isNotEmpty) {
+      final p = runs.last.first;
+      final sameDay =
+          p.createdAt.toLocal().year == e.createdAt.toLocal().year &&
+          p.createdAt.toLocal().month == e.createdAt.toLocal().month &&
+          p.createdAt.toLocal().day == e.createdAt.toLocal().day;
+      if (sameDay &&
+          p.direction == e.direction &&
+          p.status == e.status &&
+          p.isVideo == e.isVideo &&
+          p.callType == e.callType &&
+          p.silenced == e.silenced &&
+          _CallLogTile.titleOf(p, l) == _CallLogTile.titleOf(e, l)) {
+        runs.last.add(e);
+        continue;
+      }
+    }
+    runs.add([e]);
+  }
+  return runs;
+}
+
 class _CallLogTile extends ConsumerWidget {
-  const _CallLogTile({required this.entry});
+  const _CallLogTile({required this.entry, this.repeats = 1});
 
   final CallLogEntry entry;
+  final int repeats;
 
-  String _titleOf(L l) => titleOf(entry, l);
+  String _titleOf(L l) {
+    final title = titleOf(entry, l);
+    return repeats > 1 ? '$title ($repeats)' : title;
+  }
 
   static String titleOf(CallLogEntry entry, L l) {
     // Un appel de groupe s'intitule par son groupe : énumérer 8 participants
@@ -193,6 +252,7 @@ class _CallLogTile extends ConsumerWidget {
 
   (String, Color) _statusLabel(L l) {
     final incoming = entry.direction == 'incoming';
+    if (entry.silenced) return (l.callsUnknownCut, AppColors.textMuted);
     switch (entry.status) {
       case 'missed':
         return incoming
@@ -222,6 +282,8 @@ class _CallLogTile extends ConsumerWidget {
               );
         final kind = entry.callType != '1:1'
             ? (entry.isVideo ? l.callsGroupVideo : l.callsGroupAudio)
+            : entry.isVideo
+            ? (incoming ? l.callsVideoIncoming : l.callsVideoOutgoing)
             : (incoming ? l.callsIncoming : l.callsOutgoing);
         final people = entry.callType != '1:1'
             ? ' · ${l.callsPeople(entry.others.length + 1)}'

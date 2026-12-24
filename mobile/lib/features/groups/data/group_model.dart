@@ -318,7 +318,12 @@ class GroupMessage {
     this.forwardScore = 0,
     this.viewOnce = false,
     this.viewedAt,
+    this.tombstone = false,
   });
+
+  /// Supprimé pour tous hors mode preuve : seule la trace « Ce message a été
+  /// supprimé » reste dans la discussion, sans aucun contenu.
+  final bool tombstone;
 
   /// Photo ou vidéo à vue unique : chaque membre l'ouvre une fois.
   final bool viewOnce;
@@ -437,6 +442,8 @@ class GroupMessage {
     'forward_score': forwardScore,
     'view_once': viewOnce,
     'viewed_at': viewedAt?.toUtc().toIso8601String(),
+    if (deletedAt != null) 'deleted_at': deletedAt!.toUtc().toIso8601String(),
+    if (tombstone) 'tombstone': true,
   };
 
   factory GroupMessage.fromJson(Map<String, dynamic> json) {
@@ -494,6 +501,7 @@ class GroupMessage {
       forwardScore: json['forward_score'] as int? ?? 0,
       viewOnce: json['view_once'] as bool? ?? false,
       viewedAt: tryParseServerTime(json['viewed_at']),
+      tombstone: json['tombstone'] as bool? ?? false,
     );
   }
 
@@ -546,8 +554,27 @@ class GroupMessage {
       forwardScore: forwardScore,
       viewOnce: viewOnce,
       viewedAt: viewedAt ?? this.viewedAt,
+      tombstone: tombstone,
     );
   }
+
+  /// La même ligne, vidée de tout contenu : « Ce message a été supprimé ».
+  GroupMessage asTombstone(DateTime at) => GroupMessage(
+    id: id,
+    groupId: groupId,
+    senderId: senderId,
+    senderName: senderName,
+    senderCertifiedName: senderCertifiedName,
+    senderIsVerified: senderIsVerified,
+    senderAvatar: senderAvatar,
+    messageType: messageType,
+    content: null,
+    mediaAssetId: null,
+    media: null,
+    createdAt: createdAt,
+    deletedAt: at,
+    tombstone: true,
+  );
 
   GroupMessage resolvedWith({
     required String content,

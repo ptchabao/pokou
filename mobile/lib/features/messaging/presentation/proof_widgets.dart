@@ -184,6 +184,48 @@ class ProofKeptMessage extends StatelessWidget {
   }
 }
 
+/// « Ce message a été supprimé » : la trace laissée par une suppression pour
+/// tous hors mode preuve. Aucun contenu, seulement la mention.
+class DeletedMessageBubble extends StatelessWidget {
+  const DeletedMessageBubble({super.key, required this.isMine});
+
+  final bool isMine;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Align(
+      alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.block, size: 15, color: AppColors.textMuted),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                isMine ? l.messageDeletedByYou : l.messageDeletedGeneric,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontStyle: FontStyle.italic,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Le message système du mode preuve : au centre, comme un appel terminé —
 /// c'est un évènement de la discussion, pas la parole de quelqu'un.
 class ProofModeNotice extends StatelessWidget {

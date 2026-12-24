@@ -762,10 +762,11 @@ class PokouMessageStore {
           if (event.payload['proof'] == true) {
             await _markDeleted(txn, messageId, DateTime.now().toUtc());
           } else {
-            await txn.delete(
+            await _tombstone(
+              txn,
               'direct_messages',
-              where: 'id = ?',
-              whereArgs: [messageId],
+              messageId,
+              DateTime.now().toUtc(),
             );
           }
         case 'group:message:new':
@@ -1096,6 +1097,65 @@ class PokouMessageStore {
   Future<void> markDirectDeleted(String id, DateTime at) async {
     final db = await _database;
     await _markDeleted(db, id, at);
+  }
+
+  /// « Ce message a été supprimé » : hors mode preuve, un message supprimé
+  /// pour tous laisse une trace dans la discussion, comme ailleurs. Le
+  /// CONTENU, lui, est effacé de cet appareil — texte, média, sondage,
+  /// réponse citée, réactions — seule la ligne reste, marquée `tombstone`.
+  Future<void> markDirectTombstone(String id, DateTime at) async {
+    final db = await _database;
+    await _tombstone(db, 'direct_messages', id, at);
+  }
+
+  Future<void> markGroupTombstone(String id, DateTime at) async {
+    final db = await _database;
+    await _tombstone(db, 'group_messages', id, at);
+  }
+
+  Future<void> _tombstone(
+    DatabaseExecutor db,
+    String table,
+    String id,
+    DateTime at,
+  ) async {
+    final rows = await db.query(
+      table,
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    if (rows.isEmpty) return;
+    final payload = _payloadOf(rows.single);
+    for (final key in const [
+      'content',
+      'media',
+      'media_asset_id',
+      'payload',
+      'poll',
+      'reply_to',
+      'reply_to_id',
+      'ciphertext',
+      'envelope',
+      'encryption',
+      'crypto_epoch',
+      'original_content',
+      'media_key',
+      'pending_media',
+      'mentions',
+    ]) {
+      payload.remove(key);
+    }
+    payload['reactions'] = const [];
+    payload['view_once'] = false;
+    payload['deleted_at'] = at.toUtc().toIso8601String();
+    payload['tombstone'] = true;
+    await db.update(
+      table,
+      {'payload': jsonEncode(payload)},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<void> _markDeleted(DatabaseExecutor db, String id, DateTime at) async {
@@ -1544,6 +1604,9 @@ class PokouMessageStore {
       if (at == null || !at.isAfter(oldest)) continue;
       final payload = row['payload'] as String? ?? '';
       if (payload.contains('"proof_mode":true')) continue;
+      // Un message supprimé laisse sa trace (« Ce message a été
+      // supprimé ») : le serveur ne le rend plus, il reste ici.
+      if (payload.contains('"tombstone":true')) continue;
       gone.add(id);
     }
     return gone;

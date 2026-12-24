@@ -800,8 +800,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
       }
     }
   }
@@ -935,8 +936,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       feed = await ref.read(statusFeedProvider.future);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
       return;
     }
     StatusFeedItem? matchedItem;
@@ -963,8 +965,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     }
     if (!mounted) return;
     if (matchedItem == null || matchedIndex < 0) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
       return;
     }
     await Navigator.of(context).push(
@@ -991,8 +994,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       PokoumojiRuntime.instance.catalogue.value,
     );
     if (rich != null && rich.errors.isNotEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
       return;
     }
     // Le message part : on n'écrit plus. Le dire tout de suite évite le
@@ -1149,8 +1153,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   Future<bool> _ensurePermission(Permission permission) async {
     final status = await permission.request();
     if (!status.isGranted && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
     }
     return status.isGranted;
   }
@@ -1223,33 +1228,34 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     if (source == ImageSource.camera &&
         !await _ensurePermission(Permission.camera))
       return;
-    final picked = await ImagePicker().pickImage(
-      source: source,
-      imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
-    );
+    // Sans `imageQuality` : l'aperçu compresse à l'envoi, ou garde la qualité
+    // d'origine en « HD » (Discussions · 24).
+    final picked = await ImagePicker().pickImage(source: source);
     if (picked == null || !mounted) return;
+    await _prepareAndSendImages([File(picked.path)]);
+  }
 
-    final prepared = await Navigator.of(context).push<PreparedMedia>(
-      MaterialPageRoute(
-        builder: (_) => MediaComposerScreen(
-          file: File(picked.path),
-          recipientName: widget.contactName,
-        ),
-      ),
+  /// L'aperçu avant l'envoi (plusieurs photos, légendes, texte, HD), puis un
+  /// message par photo. Revenir en arrière ANNULE l'envoi.
+  Future<void> _prepareAndSendImages(List<File> files) async {
+    final prepared = await openMediaComposer(
+      context,
+      files: files,
+      recipientName: widget.contactName,
+      quality: ref.read(appSettingsProvider).imageUploadQuality,
     );
-    // Revenir en arrière depuis l'écran de préparation ANNULE l'envoi : on
-    // s'est trompé de photo, c'est le moment de le dire.
     if (prepared == null) return;
-
-    await _sendMediaFile(
-      path: prepared.file.path,
-      bytes: await prepared.file.readAsBytes(),
-      filename: picked.name,
-      mimeType: lookupMimeType(picked.name) ?? 'image/jpeg',
-      messageType: 'IMAGE',
-      caption: prepared.caption,
-      viewOnce: prepared.viewOnce,
-    );
+    for (final item in prepared) {
+      await _sendMediaFile(
+        path: item.file.path,
+        bytes: await item.file.readAsBytes(),
+        filename: item.name,
+        mimeType: item.mime,
+        messageType: 'IMAGE',
+        caption: item.caption,
+        viewOnce: item.viewOnce,
+      );
+    }
   }
 
   /// Discussions · 2 — « Joindre à {nom} » : Galerie / Caméra / Document /
@@ -1287,40 +1293,24 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   /// Un seul sélecteur pour la galerie : image ou vidéo, selon ce que la
   /// personne choisit — la maquette n'a qu'une pastille « Galerie ».
   Future<void> _pickGalleryMedia() async {
-    final picked = await ImagePicker().pickMedia(
-      imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
-    );
-    if (picked == null || !mounted) return;
-    final mime = lookupMimeType(picked.path) ?? '';
-    if (mime.startsWith('video/')) {
-      final bytes = await picked.readAsBytes();
-      await _sendMediaFile(
-        path: picked.path,
-        bytes: bytes,
-        filename: picked.name,
-        mimeType: mime,
-        messageType: 'VIDEO',
-      );
-      return;
+    final picked = await ImagePicker().pickMultipleMedia();
+    if (picked.isEmpty || !mounted) return;
+    final images = <File>[];
+    for (final item in picked) {
+      final mime = lookupMimeType(item.path) ?? '';
+      if (mime.startsWith('video/')) {
+        await _sendMediaFile(
+          path: item.path,
+          bytes: await item.readAsBytes(),
+          filename: item.name,
+          mimeType: mime,
+          messageType: 'VIDEO',
+        );
+      } else {
+        images.add(File(item.path));
+      }
     }
-    final prepared = await Navigator.of(context).push<PreparedMedia>(
-      MaterialPageRoute(
-        builder: (_) => MediaComposerScreen(
-          file: File(picked.path),
-          recipientName: widget.contactName,
-        ),
-      ),
-    );
-    if (prepared == null) return;
-    await _sendMediaFile(
-      path: prepared.file.path,
-      bytes: await prepared.file.readAsBytes(),
-      filename: picked.name,
-      mimeType: lookupMimeType(picked.name) ?? 'image/jpeg',
-      messageType: 'IMAGE',
-      caption: prepared.caption,
-      viewOnce: prepared.viewOnce,
-    );
+    if (images.isNotEmpty && mounted) await _prepareAndSendImages(images);
   }
 
   /// Ma position actuelle, chiffrée (voir share_sheets.dart).
@@ -1362,8 +1352,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         .shareRich(messageType: messageType, payload: payload);
     if (!mounted) return;
     if (failure != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _scrollToBottom();
@@ -1381,8 +1372,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           allowsMultiple: draft.allowsMultiple,
         );
     if (failure != null && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _scrollToBottom();
@@ -1449,6 +1441,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           proofOn: on,
           proofForced: _proof.forced,
           canExportProof: list.isNotEmpty,
+          proofSince: _proof.since,
+          proofEnabledByMe: _proof.enabledByMe,
+          proofCanDisable: _proof.canDisable,
         ),
       ),
     );
@@ -1520,8 +1515,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       Navigator.of(context).maybePop();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.contactActionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.contactActionFailed)));
       }
     }
   }
@@ -1604,8 +1600,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       ref.invalidate(discussionsProvider);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
       }
     }
   }
@@ -1697,17 +1694,20 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           ),
         );
         if (open == true && mounted) {
-          await Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
         }
         return;
       }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
     }
   }
@@ -2392,6 +2392,13 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                                     _proofAuthor(message),
                                                   ),
                                           )
+                                        else if (message.isTombstone)
+                                          DeletedMessageBubble(
+                                            key: _keyFor(message.id),
+                                            isMine:
+                                                message.senderId ==
+                                                widget.myUserId,
+                                          )
                                         else if (message.deletedAt != null ||
                                             message.originalContent != null)
                                           ProofKeptMessage(
@@ -2738,8 +2745,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         .editMessage(message.id, edited);
     if (!mounted) return;
     if (failure != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _cancelEditing();

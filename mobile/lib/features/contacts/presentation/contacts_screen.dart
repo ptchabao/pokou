@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../home/presentation/global_search_screen.dart';
 
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -191,29 +192,37 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
             // Discussions · 11 — en-tête : le nom, et le type de fil.
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      discussion.name,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                      ),
+              child: Row(
+                children: [
+                  // L'avatar en tête (maquette DIS-11).
+                  _AvatarWithKind(discussion: discussion),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          discussion.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Text(
+                          discussion.kind == 'contact'
+                              ? l.chatsMenuDirectChat
+                              : l.chatsMenuGroupChat,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      discussion.kind == 'contact'
-                          ? l.chatsMenuDirectChat
-                          : l.chatsMenuGroupChat,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             _ChatMenuRow(
@@ -655,16 +664,14 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                 else
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    onPressed: () {
-                      setState(() => _searchOpen = !_searchOpen);
-                      if (_searchOpen) {
-                        _searchFocus.requestFocus();
-                      } else {
-                        _searchController.clear();
-                        _searchFocus.unfocus();
-                      }
-                    },
-                    icon: Icon(_searchOpen ? Icons.close : Icons.search),
+                    // Discussions · 11 : la loupe ouvre la recherche globale
+                    // (DIS-22) : discussions, messages, photos et liens.
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const GlobalSearchScreen(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.search),
                     tooltip: L.of(context).chatsSearchHint,
                   ),
                 // Application complète : la barre du bas est ici celle de la
@@ -1637,6 +1644,31 @@ class _DiscussionTile extends ConsumerWidget {
                               ),
                             ),
                           ),
+                          // Maquette DIS-11 : la puce « Mode preuve » avant la
+                          // pastille de non-lus.
+                          if (discussion.proofMode) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.feedbackInfo.withValues(
+                                  alpha: 0.12,
+                                ),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                L.of(context).proofChip,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.feedbackInfo,
+                                ),
+                              ),
+                            ),
+                          ],
                           if (discussion.unreadCount > 0)
                             _UnreadBadge(count: discussion.unreadCount),
                         ],

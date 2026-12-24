@@ -353,6 +353,11 @@ class DirectMessage {
   /// « Supprimé pour tous » en mode preuve : le message reste, barré.
   final DateTime? deletedAt;
 
+  /// Supprimé pour tous hors mode preuve : la discussion garde seulement la
+  /// trace « Ce message a été supprimé » (le mode preuve, lui, garde le
+  /// texte, barré).
+  bool get isTombstone => deletedAt != null && !proofMode;
+
   /// Version d'origine d'un message modifié en mode preuve. Pour un
   /// message chiffré, le serveur ne l'a jamais eue : c'est CET appareil qui
   /// l'a gardée, au moment où la modification est arrivée (voir

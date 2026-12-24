@@ -28336,6 +28336,210 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos du message.'**
   String get groupReceiptsLoadFailed;
+
+  /// No description provided for @callsNewCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel appel'**
+  String get callsNewCall;
+
+  /// No description provided for @callsNewCallAudio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Audio'**
+  String get callsNewCallAudio;
+
+  /// No description provided for @callsNewCallHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis une personne, ou plusieurs pour un appel de groupe.'**
+  String get callsNewCallHint;
+
+  /// No description provided for @callsNewCallStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get callsNewCallStart;
+
+  /// No description provided for @callsNewCallStartGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler {count} personnes'**
+  String callsNewCallStartGroup(int count);
+
+  /// No description provided for @callsUnknownCut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inconnu, appel coupé'**
+  String get callsUnknownCut;
+
+  /// No description provided for @callsUnknownNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les appels d’inconnus coupés restent dans la liste. Tu peux les rappeler ou les bloquer.'**
+  String get callsUnknownNote;
+
+  /// No description provided for @callsVideoIncoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo entrant'**
+  String get callsVideoIncoming;
+
+  /// No description provided for @callsVideoOutgoing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo sortant'**
+  String get callsVideoOutgoing;
+
+  /// No description provided for @composerAddText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter du texte'**
+  String get composerAddText;
+
+  /// No description provided for @composerTextHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris ton texte'**
+  String get composerTextHint;
+
+  /// No description provided for @composerTextDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get composerTextDone;
+
+  /// No description provided for @composerAddPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo'**
+  String get composerAddPhoto;
+
+  /// No description provided for @composerRemovePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cette photo'**
+  String get composerRemovePhoto;
+
+  /// No description provided for @composerPhotoN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {number}'**
+  String composerPhotoN(int number);
+
+  /// No description provided for @composerHd.
+  ///
+  /// In fr, this message translates to:
+  /// **'HD'**
+  String get composerHd;
+
+  /// No description provided for @composerHdNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos compressées pour économiser tes données. « HD » envoie la qualité d’origine.'**
+  String get composerHdNote;
+
+  /// No description provided for @composerHdOnNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qualité d’origine : les photos seront plus lourdes à envoyer.'**
+  String get composerHdOnNote;
+
+  /// No description provided for @composerSendPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer {count} photos'**
+  String composerSendPhotos(int count);
+
+  /// No description provided for @proofCardActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode preuve actif'**
+  String get proofCardActive;
+
+  /// No description provided for @proofCardBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activé par {who} le {date}. Dans une discussion à deux, seule la personne qui l’a activé peut le désactiver.'**
+  String proofCardBody(String who, String date);
+
+  /// No description provided for @proofExportSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Daté, avec les messages supprimés signalés'**
+  String get proofExportSubtitle;
+
+  /// No description provided for @proofChip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode preuve'**
+  String get proofChip;
+
+  /// No description provided for @securityCodeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier le code de sécurité'**
+  String get securityCodeTitle;
+
+  /// No description provided for @securityCodeUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de calculer le code pour l’instant. Vérifie ta connexion.'**
+  String get securityCodeUnavailable;
+
+  /// No description provided for @securityCodeNoKeys.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} n’a pas encore de clé de chiffrement : il n’y a pas de code à comparer.'**
+  String securityCodeNoKeys(String name);
+
+  /// No description provided for @securityCodeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compare ce code avec celui de {name}, en personne ou par un autre moyen. S’ils sont identiques, votre discussion est bien chiffrée de bout en bout, sans personne entre vous.'**
+  String securityCodeBody(String name);
+
+  /// No description provided for @securityCodeCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code copié'**
+  String get securityCodeCopied;
+
+  /// No description provided for @securityCodeCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le code'**
+  String get securityCodeCopy;
+
+  /// No description provided for @securityCodeEncryption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffrement'**
+  String get securityCodeEncryption;
+
+  /// No description provided for @securityCodeEncryptionSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages et appels chiffrés de bout en bout. Vérifier le code de sécurité.'**
+  String get securityCodeEncryptionSub;
+
+  /// No description provided for @voiceSpeedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse de lecture'**
+  String get voiceSpeedLabel;
+
+  /// No description provided for @messageDeletedGeneric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce message a été supprimé'**
+  String get messageDeletedGeneric;
+
+  /// No description provided for @messageDeletedByYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as supprimé ce message'**
+  String get messageDeletedByYou;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

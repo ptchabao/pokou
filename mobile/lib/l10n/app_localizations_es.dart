@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4048,7 +4047,8 @@ class LEs extends L {
       locale: localeName,
       other:
           '$count mensajes retenidos por el Modo Escudo: desliza hacia abajo para verlos',
-      one: '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
+      one:
+          '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
     );
     return '$_temp0';
   }
@@ -14922,7 +14922,8 @@ class LEs extends L {
       locale: localeName,
       other:
           'Recibes $count carreras gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
-      one: 'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
+      one:
+          'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
     );
     return '$_temp0';
   }
@@ -17360,4 +17361,125 @@ class LEs extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'No se pudo cargar la información del mensaje.';
+
+  @override
+  String get callsNewCall => 'Nueva llamada';
+
+  @override
+  String get callsNewCallAudio => 'Audio';
+
+  @override
+  String get callsNewCallHint =>
+      'Elige a una persona, o a varias para una llamada de grupo.';
+
+  @override
+  String get callsNewCallStart => 'Llamar';
+
+  @override
+  String callsNewCallStartGroup(int count) {
+    return 'Llamar a $count personas';
+  }
+
+  @override
+  String get callsUnknownCut => 'Desconocido, llamada silenciada';
+
+  @override
+  String get callsUnknownNote =>
+      'Las llamadas silenciadas de desconocidos siguen en la lista. Puedes devolverlas o bloquearlas.';
+
+  @override
+  String get callsVideoIncoming => 'Videollamada entrante';
+
+  @override
+  String get callsVideoOutgoing => 'Videollamada saliente';
+
+  @override
+  String get composerAddText => 'Añadir texto';
+
+  @override
+  String get composerTextHint => 'Escribe tu texto';
+
+  @override
+  String get composerTextDone => 'Aceptar';
+
+  @override
+  String get composerAddPhoto => 'Añadir una foto';
+
+  @override
+  String get composerRemovePhoto => 'Quitar esta foto';
+
+  @override
+  String composerPhotoN(int number) {
+    return 'Foto $number';
+  }
+
+  @override
+  String get composerHd => 'HD';
+
+  @override
+  String get composerHdNote =>
+      'Las fotos se comprimen para ahorrar datos. «HD» envía la calidad original.';
+
+  @override
+  String get composerHdOnNote =>
+      'Calidad original: las fotos pesarán más al enviarlas.';
+
+  @override
+  String composerSendPhotos(int count) {
+    return 'Enviar $count fotos';
+  }
+
+  @override
+  String get proofCardActive => 'Modo prueba activo';
+
+  @override
+  String proofCardBody(String who, String date) {
+    return 'Activado por $who el $date. En un chat de dos, solo quien lo activó puede desactivarlo.';
+  }
+
+  @override
+  String get proofExportSubtitle =>
+      'Con fecha, con los mensajes eliminados señalados';
+
+  @override
+  String get proofChip => 'Modo prueba';
+
+  @override
+  String get securityCodeTitle => 'Verificar el código de seguridad';
+
+  @override
+  String get securityCodeUnavailable =>
+      'No se puede calcular el código ahora. Revisa tu conexión.';
+
+  @override
+  String securityCodeNoKeys(String name) {
+    return '$name aún no tiene clave de cifrado: no hay código que comparar.';
+  }
+
+  @override
+  String securityCodeBody(String name) {
+    return 'Compara este código con el de $name, en persona o por otro medio. Si coinciden, vuestro chat está cifrado de extremo a extremo, sin nadie en medio.';
+  }
+
+  @override
+  String get securityCodeCopied => 'Código copiado';
+
+  @override
+  String get securityCodeCopy => 'Copiar el código';
+
+  @override
+  String get securityCodeEncryption => 'Cifrado';
+
+  @override
+  String get securityCodeEncryptionSub =>
+      'Mensajes y llamadas cifrados de extremo a extremo. Verificar el código de seguridad.';
+
+  @override
+  String get voiceSpeedLabel => 'Velocidad de reproducción';
+
+  @override
+  String get messageDeletedGeneric => 'Este mensaje fue eliminado';
+
+  @override
+  String get messageDeletedByYou => 'Eliminaste este mensaje';
 }

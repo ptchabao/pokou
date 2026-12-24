@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14855,7 +14854,8 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one:
+          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -17240,4 +17240,123 @@ class LAr extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
+
+  @override
+  String get callsNewCall => 'مكالمة جديدة';
+
+  @override
+  String get callsNewCallAudio => 'صوت';
+
+  @override
+  String get callsNewCallHint =>
+      'اختر شخصًا واحدًا، أو عدة أشخاص لإجراء مكالمة جماعية.';
+
+  @override
+  String get callsNewCallStart => 'اتصال';
+
+  @override
+  String callsNewCallStartGroup(int count) {
+    return 'اتصال بـ $count أشخاص';
+  }
+
+  @override
+  String get callsUnknownCut => 'مجهول، تم كتم المكالمة';
+
+  @override
+  String get callsUnknownNote =>
+      'تبقى المكالمات المكتومة من المجهولين في القائمة. يمكنك معاودة الاتصال بهم أو حظرهم.';
+
+  @override
+  String get callsVideoIncoming => 'فيديو وارد';
+
+  @override
+  String get callsVideoOutgoing => 'فيديو صادر';
+
+  @override
+  String get composerAddText => 'إضافة نص';
+
+  @override
+  String get composerTextHint => 'اكتب نصك';
+
+  @override
+  String get composerTextDone => 'تم';
+
+  @override
+  String get composerAddPhoto => 'إضافة صورة';
+
+  @override
+  String get composerRemovePhoto => 'إزالة هذه الصورة';
+
+  @override
+  String composerPhotoN(int number) {
+    return 'صورة $number';
+  }
+
+  @override
+  String get composerHd => 'HD';
+
+  @override
+  String get composerHdNote =>
+      'يتم ضغط الصور لتوفير بياناتك. يرسل «HD» الجودة الأصلية.';
+
+  @override
+  String get composerHdOnNote =>
+      'الجودة الأصلية: ستكون الصور أثقل عند الإرسال.';
+
+  @override
+  String composerSendPhotos(int count) {
+    return 'إرسال $count صور';
+  }
+
+  @override
+  String get proofCardActive => 'وضع الإثبات مفعّل';
+
+  @override
+  String proofCardBody(String who, String date) {
+    return 'فعّله $who في $date. في محادثة ثنائية، لا يستطيع إيقافه إلا من فعّله.';
+  }
+
+  @override
+  String get proofExportSubtitle => 'مؤرخ، مع الإشارة إلى الرسائل المحذوفة';
+
+  @override
+  String get proofChip => 'وضع الإثبات';
+
+  @override
+  String get securityCodeTitle => 'التحقق من رمز الأمان';
+
+  @override
+  String get securityCodeUnavailable => 'تعذر حساب الرمز الآن. تحقق من اتصالك.';
+
+  @override
+  String securityCodeNoKeys(String name) {
+    return 'ليس لدى $name مفتاح تشفير بعد: لا يوجد رمز للمقارنة.';
+  }
+
+  @override
+  String securityCodeBody(String name) {
+    return 'قارن هذا الرمز برمز $name، شخصيًا أو بطريقة أخرى. إذا تطابقا فمحادثتكما مشفّرة من طرف إلى طرف دون وسيط.';
+  }
+
+  @override
+  String get securityCodeCopied => 'تم نسخ الرمز';
+
+  @override
+  String get securityCodeCopy => 'نسخ الرمز';
+
+  @override
+  String get securityCodeEncryption => 'التشفير';
+
+  @override
+  String get securityCodeEncryptionSub =>
+      'الرسائل والمكالمات مشفّرة من طرف إلى طرف. التحقق من رمز الأمان.';
+
+  @override
+  String get voiceSpeedLabel => 'سرعة التشغيل';
+
+  @override
+  String get messageDeletedGeneric => 'تم حذف هذه الرسالة';
+
+  @override
+  String get messageDeletedByYou => 'لقد حذفت هذه الرسالة';
 }

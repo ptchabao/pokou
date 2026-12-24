@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:cryptography/cryptography.dart' show SimpleKeyPair;
+import 'package:cryptography/cryptography.dart' show SimpleKeyPair, Sha512;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/presentation/auth_controller.dart';
@@ -76,6 +76,34 @@ class E2EEService {
   /// statut (StatusKeyBox), et qui ne s'use pas contrairement au cliquet.
   Future<SimpleKeyPair> identityKeyPair() async =>
       (await _store.loadOrCreateIdentity()).identityKeyPair;
+
+  /// Le code de sécurité de la discussion avec [peerUserId] : 60 chiffres en
+  /// 12 blocs de 5, dérivés des DEUX clés d'identité publiques (la mienne et
+  /// celle qu'il publie). Les deux téléphones calculent le même code, quel
+  /// que soit l'ordre ; si quelqu'un s'insère entre eux, les codes
+  /// diffèrent. `null` si l'un des deux n'a pas de clé publiée.
+  Future<List<String>?> safetyCode({required int peerUserId}) async {
+    final peer = (await peerCrypto(peerUserId, fresh: true)).identityKey;
+    if (peer == null) return null;
+    final mine = base64.encode(
+      (await (await identityKeyPair()).extractPublicKey()).bytes,
+    );
+    final ordered = [mine, peer]..sort();
+    final digest = await Sha512().hash(
+      utf8.encode('pokou-safety-v1|${ordered[0]}|${ordered[1]}'),
+    );
+    final bytes = digest.bytes;
+    return [
+      for (var i = 0; i < 12; i++)
+        (((bytes[i * 5] << 24) |
+                    (bytes[i * 5 + 1] << 16) |
+                    (bytes[i * 5 + 2] << 8) |
+                    bytes[i * 5 + 3]) %
+                100000)
+            .toString()
+            .padLeft(5, '0'),
+    ];
+  }
 
   /// Ce que l'on sait du correspondant, gardé deux minutes : une photo
   /// envoyée après une autre n'a pas à reposer la question, mais une

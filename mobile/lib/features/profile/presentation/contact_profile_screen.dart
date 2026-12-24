@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,7 +23,10 @@ import '../../marketplace/data/product_model.dart';
 import '../../marketplace/presentation/product_detail_screen.dart';
 import '../../messaging/presentation/conversation_search_screen.dart';
 import '../../messaging/presentation/message_links.dart' show CopyablePhone;
+import '../../messaging/presentation/delete_discussion.dart';
 import '../../messaging/presentation/report_sheet.dart';
+import '../../messaging/presentation/security_code_screen.dart';
+import '../../settings/presentation/storage_settings_screen.dart';
 import '../data/contact_profile_model.dart';
 import 'profile_screen.dart';
 import 'pro_profile_view.dart';
@@ -46,6 +50,9 @@ class ContactProfileScreen extends ConsumerStatefulWidget {
     this.proofOn = false,
     this.proofForced = false,
     this.canExportProof = false,
+    this.proofSince,
+    this.proofEnabledByMe = false,
+    this.proofCanDisable = false,
   });
 
   final int contactUserId;
@@ -63,6 +70,12 @@ class ContactProfileScreen extends ConsumerStatefulWidget {
   /// fiche ne propose pas de le couper.
   final bool proofForced;
   final bool canExportProof;
+
+  /// Quand le mode preuve a été activé, par qui, et si je peux le couper :
+  /// la carte « Mode preuve actif » de Discussions · 7.
+  final DateTime? proofSince;
+  final bool proofEnabledByMe;
+  final bool proofCanDisable;
 
   @override
   ConsumerState<ContactProfileScreen> createState() =>
@@ -281,6 +294,22 @@ class _ContactProfileScreenState extends ConsumerState<ContactProfileScreen> {
     if (seconds == null) return;
     await repository.mute(kind: 'contact', id: id, durationSeconds: seconds);
     ref.invalidate(discussionsProvider);
+  }
+
+  Future<void> _clearDiscussion() async {
+    final myUserId = ref.read(authControllerProvider).user?.id;
+    if (myUserId == null) return;
+    final deleted = await confirmAndDeleteDirectDiscussion(
+      context,
+      ref,
+      myUserId: myUserId,
+      contactUserId: widget.contactUserId,
+      name: widget.contactName,
+    );
+    // Retour à la liste : la discussion n'existe plus.
+    if (deleted && mounted) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
   }
 
   /// Discussions · 16 — « Signaler {nom} », avec les 5 derniers messages
@@ -663,8 +692,33 @@ class _ContactProfileScreenState extends ConsumerState<ContactProfileScreen> {
                           proofOn: widget.proofOn,
                           proofForced: widget.proofForced,
                           canExportProof: widget.canExportProof,
+                          proofSince: widget.proofSince,
+                          proofEnabledByMe: widget.proofEnabledByMe,
+                          proofCanDisable: widget.proofCanDisable,
+                          contactName: displayName,
                         ),
                       ],
+                      // Chiffrement (code de sécurité), stockage, et
+                      // effacer la discussion : ce que la fiche d'un
+                      // contact doit pouvoir régler.
+                      const SizedBox(height: 16),
+                      _PrivacyControls(
+                        contactName: displayName,
+                        onSecurityCode: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => SecurityCodeScreen(
+                              contactUserId: widget.contactUserId,
+                              contactName: displayName,
+                            ),
+                          ),
+                        ),
+                        onStorage: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const StorageSettingsScreen(),
+                          ),
+                        ),
+                        onClear: _clearDiscussion,
+                      ),
                       // Discussions · 7 — « Bloquer » toujours disponible :
                       // le serveur crée la ligne nécessaire pour un inconnu
                       // (conversations.py::_contact_for_block).
@@ -729,17 +783,160 @@ class _ConversationControls extends StatelessWidget {
     required this.proofOn,
     required this.proofForced,
     required this.canExportProof,
+    required this.contactName,
+    this.proofSince,
+    this.proofEnabledByMe = false,
+    this.proofCanDisable = false,
   });
 
   final bool proofOn;
   final bool proofForced;
   final bool canExportProof;
+  final String contactName;
+  final DateTime? proofSince;
+  final bool proofEnabledByMe;
+  final bool proofCanDisable;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     void close(ContactProfileAction action) =>
         Navigator.of(context).pop(action);
+    final since = proofSince == null
+        ? ''
+        : DateFormat.yMMMd(
+            Localizations.localeOf(context).toLanguageTag(),
+          ).add_Hm().format(proofSince!.toLocal());
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Discussions · 7 : l'encadré ambre « Mode preuve actif », avec qui
+        // l'a activé, quand, et le geste pour le couper (seulement à qui l'a
+        // activé ; jamais quand un Pro l'impose).
+        if (proofOn) ...[
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.feedbackInfo.withValues(alpha: 0.10),
+              borderRadius: AppRadius.card,
+              border: Border.all(
+                color: AppColors.feedbackInfo.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.proofCardActive,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.feedbackInfo,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  proofForced
+                      ? l.proofProForcedBody
+                      : l.proofCardBody(
+                          proofEnabledByMe ? l.callYou : contactName,
+                          since,
+                        ),
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
+                if (!proofForced && proofCanDisable) ...[
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: ActionChip(
+                      label: Text(l.proofModeDisable),
+                      onPressed: () => close(ContactProfileAction.toggleProof),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: AppRadius.card,
+          ),
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.star_outline_rounded),
+                title: Text(
+                  l.msgStarTitle,
+                  style: const TextStyle(fontSize: 14),
+                ),
+                onTap: () => close(ContactProfileAction.starred),
+              ),
+              ListTile(
+                leading: const Icon(Icons.timer_outlined),
+                title: Text(
+                  l.dmDisappearingTitle,
+                  style: const TextStyle(fontSize: 14),
+                ),
+                onTap: () => close(ContactProfileAction.disappearing),
+              ),
+              // Seulement pour ACTIVER : le geste de couper est dans la
+              // carte ambre ci-dessus.
+              if (!proofOn && !proofForced)
+                ListTile(
+                  leading: const Icon(Icons.gavel_outlined),
+                  title: Text(
+                    l.proofModeEnable,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                  subtitle: Text(
+                    l.proofModeDirectHint,
+                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                  ),
+                  onTap: () => close(ContactProfileAction.toggleProof),
+                ),
+              if (proofOn && canExportProof)
+                ListTile(
+                  leading: const Icon(Icons.picture_as_pdf_outlined),
+                  title: Text(
+                    l.proofExport,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                  subtitle: Text(
+                    l.proofExportSubtitle,
+                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                  ),
+                  onTap: () => close(ContactProfileAction.exportProof),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Chiffrement, stockage, effacer la discussion.
+class _PrivacyControls extends StatelessWidget {
+  const _PrivacyControls({
+    required this.contactName,
+    required this.onSecurityCode,
+    required this.onStorage,
+    required this.onClear,
+  });
+
+  final String contactName;
+  final VoidCallback onSecurityCode;
+  final VoidCallback onStorage;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -748,57 +945,36 @@ class _ConversationControls extends StatelessWidget {
       child: Column(
         children: [
           ListTile(
-            leading: const Icon(Icons.star_outline_rounded),
-            title: Text(l.msgStarTitle, style: const TextStyle(fontSize: 14)),
-            onTap: () => close(ContactProfileAction.starred),
-          ),
-          ListTile(
-            leading: const Icon(Icons.timer_outlined),
+            leading: const Icon(Icons.lock_outline),
             title: Text(
-              l.dmDisappearingTitle,
+              l.securityCodeEncryption,
               style: const TextStyle(fontSize: 14),
             ),
-            onTap: () => close(ContactProfileAction.disappearing),
+            subtitle: Text(
+              l.securityCodeEncryptionSub,
+              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+            ),
+            onTap: onSecurityCode,
           ),
-          // Imposé par un Pro : une ligne qui explique, pas un interrupteur.
-          // Sinon, la discussion vérifie qui a la main avant d'agir.
-          if (proofForced)
-            ListTile(
-              leading: const Icon(Icons.gavel_outlined),
-              title: Text(
-                l.proofProForcedTitle,
-                style: const TextStyle(fontSize: 14),
-              ),
-              subtitle: Text(
-                l.proofProForcedBody,
-                style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-              ),
-              onTap: () => close(ContactProfileAction.toggleProof),
-            )
-          else
-            ListTile(
-              leading: const Icon(Icons.gavel_outlined),
-              title: Text(
-                proofOn ? l.proofModeDisable : l.proofModeEnable,
-                style: const TextStyle(fontSize: 14),
-              ),
-              subtitle: proofOn
-                  ? null
-                  : Text(
-                      l.proofModeDirectHint,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppColors.textMuted,
-                      ),
-                    ),
-              onTap: () => close(ContactProfileAction.toggleProof),
+          ListTile(
+            leading: const Icon(Icons.sd_storage_outlined),
+            title: Text(l.storageManage, style: const TextStyle(fontSize: 14)),
+            onTap: onStorage,
+          ),
+          ListTile(
+            leading: const Icon(
+              Icons.delete_outline,
+              color: AppColors.semanticError,
             ),
-          if (proofOn && canExportProof)
-            ListTile(
-              leading: const Icon(Icons.picture_as_pdf_outlined),
-              title: Text(l.proofExport, style: const TextStyle(fontSize: 14)),
-              onTap: () => close(ContactProfileAction.exportProof),
+            title: Text(
+              l.chatXDeleteDiscussion,
+              style: const TextStyle(
+                color: AppColors.semanticError,
+                fontSize: 14,
+              ),
             ),
+            onTap: onClear,
+          ),
         ],
       ),
     );

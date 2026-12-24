@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14866,7 +14865,8 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one:
+          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -17287,4 +17287,124 @@ class LEn extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'Couldn\'t load the message info.';
+
+  @override
+  String get callsNewCall => 'New call';
+
+  @override
+  String get callsNewCallAudio => 'Audio';
+
+  @override
+  String get callsNewCallHint =>
+      'Pick one person, or several for a group call.';
+
+  @override
+  String get callsNewCallStart => 'Call';
+
+  @override
+  String callsNewCallStartGroup(int count) {
+    return 'Call $count people';
+  }
+
+  @override
+  String get callsUnknownCut => 'Unknown, call muted';
+
+  @override
+  String get callsUnknownNote =>
+      'Muted calls from unknown numbers stay in the list. You can call them back or block them.';
+
+  @override
+  String get callsVideoIncoming => 'Incoming video';
+
+  @override
+  String get callsVideoOutgoing => 'Outgoing video';
+
+  @override
+  String get composerAddText => 'Add text';
+
+  @override
+  String get composerTextHint => 'Write your text';
+
+  @override
+  String get composerTextDone => 'Done';
+
+  @override
+  String get composerAddPhoto => 'Add a photo';
+
+  @override
+  String get composerRemovePhoto => 'Remove this photo';
+
+  @override
+  String composerPhotoN(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String get composerHd => 'HD';
+
+  @override
+  String get composerHdNote =>
+      'Photos are compressed to save your data. “HD” sends the original quality.';
+
+  @override
+  String get composerHdOnNote =>
+      'Original quality: photos will be heavier to send.';
+
+  @override
+  String composerSendPhotos(int count) {
+    return 'Send $count photos';
+  }
+
+  @override
+  String get proofCardActive => 'Proof mode on';
+
+  @override
+  String proofCardBody(String who, String date) {
+    return 'Turned on by $who on $date. In a one-to-one chat, only the person who turned it on can turn it off.';
+  }
+
+  @override
+  String get proofExportSubtitle => 'Dated, with deleted messages flagged';
+
+  @override
+  String get proofChip => 'Proof mode';
+
+  @override
+  String get securityCodeTitle => 'Verify security code';
+
+  @override
+  String get securityCodeUnavailable =>
+      'Can’t compute the code right now. Check your connection.';
+
+  @override
+  String securityCodeNoKeys(String name) {
+    return '$name has no encryption key yet: there is no code to compare.';
+  }
+
+  @override
+  String securityCodeBody(String name) {
+    return 'Compare this code with the one on $name’s phone, in person or another way. If they match, your chat is end-to-end encrypted with nobody in between.';
+  }
+
+  @override
+  String get securityCodeCopied => 'Code copied';
+
+  @override
+  String get securityCodeCopy => 'Copy code';
+
+  @override
+  String get securityCodeEncryption => 'Encryption';
+
+  @override
+  String get securityCodeEncryptionSub =>
+      'Messages and calls are end-to-end encrypted. Verify the security code.';
+
+  @override
+  String get voiceSpeedLabel => 'Playback speed';
+
+  @override
+  String get messageDeletedGeneric => 'This message was deleted';
+
+  @override
+  String get messageDeletedByYou => 'You deleted this message';
 }
