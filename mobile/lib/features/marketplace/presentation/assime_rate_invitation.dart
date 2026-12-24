@@ -43,9 +43,14 @@ final _pendingHandoverProvider = FutureProvider.autoDispose
 /// étoiles et « Noter la transaction ». Rien tant que le vendeur n'a pas
 /// confirmé la vente à CET acheteur : pas de vente confirmée, pas de note.
 class AssimeRateInvitationCard extends ConsumerWidget {
-  const AssimeRateInvitationCard({super.key, required this.productId});
+  const AssimeRateInvitationCard({
+    super.key,
+    required this.productId,
+    this.padding = const EdgeInsets.fromLTRB(16, 4, 16, 4),
+  });
 
   final int productId;
+  final EdgeInsets padding;
 
   Future<void> _open(BuildContext context, WidgetRef ref) async {
     final done = await Navigator.of(context).push<bool>(
@@ -64,7 +69,7 @@ class AssimeRateInvitationCard extends ConsumerWidget {
     final pending = ref.watch(_pendingHandoverProvider(productId)).valueOrNull;
     if (pending != null) {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+        padding: padding,
         child: ModuleCard(
           padding: const EdgeInsets.all(12),
           child: Column(
@@ -97,7 +102,7 @@ class AssimeRateInvitationCard extends ConsumerWidget {
     if (sale == null) return const SizedBox.shrink();
     final price = sale['final_price'];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: padding,
       child: ModuleCard(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -122,16 +127,6 @@ class AssimeRateInvitationCard extends ConsumerWidget {
                   ),
                 ),
               ],
-            ),
-            const SizedBox(height: 6),
-            InkWell(
-              onTap: () => _open(context, ref),
-              child: Row(
-                children: [
-                  for (var i = 0; i < 5; i++)
-                    Icon(Icons.star_border, color: AppColors.brandOr),
-                ],
-              ),
             ),
             const SizedBox(height: 8),
             ModuleActionButton(

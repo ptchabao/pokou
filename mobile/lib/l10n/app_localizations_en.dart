@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9963,7 +9962,7 @@ class LEn extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'The alert lets you know as soon as a new ad matches.';
+      'The alert sends you at most one notification a day.';
 
   @override
   String get lot1SoonTitle => 'Coming soon: Kory, Honam, Assimé';
@@ -14866,7 +14865,8 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one:
+          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -17287,4 +17287,26 @@ class LEn extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'Couldn\'t load the message info.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'Chat of $date · “$extrait”';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'Pro seller · $count rated sales';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'Private seller · $count rated sales';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'Negotiable price';
+
+  @override
+  String get assimeAlertsDaily =>
+      'An alert sends you at most one notification a day.';
 }

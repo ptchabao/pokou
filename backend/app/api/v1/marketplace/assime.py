@@ -13,7 +13,7 @@ Les règles des maquettes (Assimé 12 et 14 à 17) :
 - **Pourquoi je vois ça** et **bilan** : ce que la personne voit d'une
   annonce payée, et ce que le vendeur en a obtenu.
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -233,6 +233,12 @@ def notify_alerts(db: Session, product: MarketplaceProduct) -> int:
         alert.last_matched_at = now
         if alert.paused or alert.user_id in notified:
             continue
+        # ASM-13 : au plus une notification par jour. Les correspondances
+        # du jour restent comptées (« 3 nouvelles annonces ») : elles
+        # attendent simplement qu'on ouvre l'alerte.
+        if alert.last_notified_at is not None and now - alert.last_notified_at < timedelta(days=1):
+            continue
+        alert.last_notified_at = now
         notified.add(alert.user_id)
         send_push(
             db, alert.user_id, "Assimé : nouvelle annonce",

@@ -16715,7 +16715,7 @@ abstract class L {
   /// No description provided for @emptyAssimeAlertNote.
   ///
   /// In fr, this message translates to:
-  /// **'L\'alerte te prévient dès qu\'une nouvelle annonce correspond.'**
+  /// **'L’alerte t’envoie au plus une notification par jour.'**
   String get emptyAssimeAlertNote;
 
   /// No description provided for @lot1SoonTitle.
@@ -28336,6 +28336,36 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos du message.'**
   String get groupReceiptsLoadFailed;
+
+  /// No description provided for @annSoldDiscussionExcerpt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussion du {date} · « {extrait} »'**
+  String annSoldDiscussionExcerpt(String date, String extrait);
+
+  /// No description provided for @assimeReviewsSubPro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendeuse Pro · {count} ventes notées'**
+  String assimeReviewsSubPro(int count);
+
+  /// No description provided for @assimeReviewsSubPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Particulier · {count} ventes notées'**
+  String assimeReviewsSubPrivate(int count);
+
+  /// No description provided for @assimeNegotiableCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix négociable'**
+  String get assimeNegotiableCheck;
+
+  /// No description provided for @assimeAlertsDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une alerte t’envoie au plus une notification par jour.'**
+  String get assimeAlertsDaily;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

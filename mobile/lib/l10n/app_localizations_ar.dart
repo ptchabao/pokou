@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9931,7 +9930,7 @@ class LAr extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'L\'alerte te prévient dès qu\'une nouvelle annonce correspond.';
+      'يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم.';
 
   @override
   String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
@@ -14855,7 +14854,8 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one:
+          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -17240,4 +17240,26 @@ class LAr extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'محادثة $date · «$extrait»';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'بائعة محترفة · $count عملية بيع مقيَّمة';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'فرد · $count عملية بيع مقيَّمة';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'السعر قابل للتفاوض';
+
+  @override
+  String get assimeAlertsDaily =>
+      'يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم.';
 }

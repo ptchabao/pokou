@@ -2752,7 +2752,7 @@
   "emptyAssimeAlertDone": "Alerte créée : tu seras prévenu dès qu'une annonce correspond.",
   "emptyAssimeWholeCountry": "Chercher dans tout le {country}",
   "emptyAssimeEverywhere": "Chercher partout",
-  "emptyAssimeAlertNote": "L'alerte te prévient dès qu'une nouvelle annonce correspond.",
+  "emptyAssimeAlertNote": "L’avviso ti invia al massimo una notifica al giorno.",
   "lot1SoonTitle": "Bientôt : Kory, Honam, Assimé",
   "lot1SoonBody": "Cagnottes, pharmacie et petites annonces arrivent ville par ville.",
   "lot1SoonNotify": "Me prévenir",
@@ -4704,5 +4704,34 @@
   "groupReceiptsReadBy": "Letto da",
   "groupReceiptsDeliveredTo": "Consegnato a",
   "groupReceiptsRemaining": "Non ancora consegnato",
-  "groupReceiptsLoadFailed": "Impossibile caricare le info del messaggio."
+  "groupReceiptsLoadFailed": "Impossibile caricare le info del messaggio.",
+  "annSoldDiscussionExcerpt": "Conversazione del {date} · «{extrait}»",
+  "@annSoldDiscussionExcerpt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "extrait": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeReviewsSubPro": "Venditrice Pro · {count} vendite valutate",
+  "@assimeReviewsSubPro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeReviewsSubPrivate": "Privato · {count} vendite valutate",
+  "@assimeReviewsSubPrivate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeNegotiableCheck": "Prezzo trattabile",
+  "assimeAlertsDaily": "Un avviso ti invia al massimo una notifica al giorno."
 }

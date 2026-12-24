@@ -241,14 +241,6 @@ class _AssimePreviewScreenState extends ConsumerState<AssimePreviewScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          // La mise en avant se paie APRÈS la publication, depuis « Mes
-          // annonces » : la maquette montre une bascule ici, mais le
-          // paiement porte sur une annonce qui doit déjà exister.
-          ModuleCallout(
-            tone: CalloutTone.beige,
-            title: l.assimePreviewBoost,
-            text: l.assimePreviewBoostSub,
-          ),
         ],
       ),
       bottomNavigationBar: SafeArea(

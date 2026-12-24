@@ -196,48 +196,100 @@ class ProductEditorState extends ConsumerState<ProductEditor> {
     );
   }
 
-  Future<MediaMeta?> _pickAndUpload() async {
-    final source = await _askSource();
-    if (source == null) return null;
-    final picked = await ImagePicker().pickImage(
-      source: source,
-      imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
-    );
-    if (picked == null) return null;
+  /// MSG-05 : « photos compressées avant l'envoi ». Sans plafond de largeur,
+  /// une photo de téléphone (4 000 points, 3 à 5 Mo) dépassait le délai de
+  /// l'envoi sur une 3G saturée : la photo « n'arrivait pas à se téléverser ».
+  static const _maxPhotoWidth = 1600.0;
 
+  Future<MediaMeta> _upload(XFile picked) async {
+    final bytes = await picked.readAsBytes();
+    // Un nom sans extension (certains sélecteurs Android) ne dit rien du
+    // type : c'est une photo, donc du JPEG.
+    final mime = lookupMimeType(picked.name, headerBytes: bytes);
+    final mimeType = mime != null && mime.startsWith('image/')
+        ? mime
+        : 'image/jpeg';
+    Future<MediaUploadResult> send() => ref
+        .read(mediaRepositoryProvider)
+        .upload(
+          bytes: bytes,
+          filename: picked.name,
+          mimeType: mimeType,
+          messageType: 'IMAGE',
+        );
+    MediaUploadResult uploaded;
+    try {
+      uploaded = await send();
+    } on ApiException catch (error) {
+      // Un refus du serveur (type, taille) ne se rejoue pas ; une panne
+      // passagère du stockage (503) ou du réseau, si.
+      if (error.statusCode < 500) rethrow;
+      uploaded = await send();
+    } on NetworkException {
+      uploaded = await send();
+    }
+    return MediaMeta(
+      id: uploaded.id,
+      mimeType: uploaded.mimeType,
+      sizeBytes: uploaded.sizeBytes,
+      originalFilename: picked.name,
+    );
+  }
+
+  /// Choisit une ou plusieurs photos (la galerie en laisse choisir autant
+  /// qu'il reste de places, d'un seul geste) et les envoie une à une. Rend
+  /// celles qui sont arrivées ; les autres sont signalées.
+  Future<List<MediaMeta>> _pickAndUpload() async {
+    final source = await _askSource();
+    if (source == null) return const [];
+    final picker = ImagePicker();
+    final quality = ref.read(appSettingsProvider).imageUploadQuality;
+    final room = _maxPhotos - _photos.length;
+    final List<XFile> picked;
+    if (source == ImageSource.gallery && room > 1) {
+      picked = await picker.pickMultiImage(
+        imageQuality: quality,
+        maxWidth: _maxPhotoWidth,
+        limit: room,
+      );
+    } else {
+      final single = await picker.pickImage(
+        source: source,
+        imageQuality: quality,
+        maxWidth: _maxPhotoWidth,
+      );
+      picked = single == null ? const [] : [single];
+    }
+    if (picked.isEmpty) return const [];
+
+    final done = <MediaMeta>[];
+    var failed = 0;
     setState(() => _uploading = true);
     try {
-      final bytes = await picked.readAsBytes();
-      final uploaded = await ref
-          .read(mediaRepositoryProvider)
-          .upload(
-            bytes: bytes,
-            filename: picked.name,
-            mimeType: lookupMimeType(picked.name) ?? 'image/jpeg',
-            messageType: 'IMAGE',
-          );
-      return MediaMeta(
-        id: uploaded.id,
-        mimeType: uploaded.mimeType,
-        sizeBytes: uploaded.sizeBytes,
-        originalFilename: picked.name,
-      );
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).marketImageFailed)),
-        );
+      for (final file in picked.take(room)) {
+        try {
+          done.add(await _upload(file));
+        } catch (_) {
+          failed++;
+        }
       }
-      return null;
     } finally {
       if (mounted) setState(() => _uploading = false);
     }
+    if (failed > 0 && mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(L.of(context).marketImageFailed)));
+    }
+    return done;
   }
 
   Future<void> _addPhoto() async {
     if (_photos.length >= _maxPhotos) return;
-    final media = await _pickAndUpload();
-    if (media != null && mounted) setState(() => _photos.add(media));
+    final added = await _pickAndUpload();
+    if (added.isNotEmpty && mounted) {
+      setState(() => _photos.addAll(added.take(_maxPhotos - _photos.length)));
+    }
   }
 
   Future<void> _useMyGpsLocation() async {
@@ -494,13 +546,24 @@ class ProductEditorState extends ConsumerState<ProductEditor> {
         ),
       ],
     ),
-    SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      value: _negotiable,
-      onChanged: (v) => setState(() => _negotiable = v),
-      title: Text(l.assimeNegotiable),
-      subtitle: Text(l.assimeNegotiableSub),
-    ),
+    // ANN-6 (publier) : un interrupteur « Prix à débattre » ; ANN-22
+    // (modifier) : une case « Prix négociable ».
+    if (widget.product != null)
+      CheckboxListTile(
+        contentPadding: EdgeInsets.zero,
+        controlAffinity: ListTileControlAffinity.leading,
+        value: _negotiable,
+        onChanged: (v) => setState(() => _negotiable = v ?? false),
+        title: Text(l.assimeNegotiableCheck),
+      )
+    else
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        value: _negotiable,
+        onChanged: (v) => setState(() => _negotiable = v),
+        title: Text(l.assimeNegotiable),
+        subtitle: Text(l.assimeNegotiableSub),
+      ),
     Text(
       l.assimeFilterCondition,
       style: const TextStyle(fontWeight: FontWeight.w600),

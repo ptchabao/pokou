@@ -261,15 +261,19 @@ class _AssimeMarkSoldScreenState extends ConsumerState<AssimeMarkSoldScreen> {
                       contentPadding: EdgeInsets.zero,
                       value: c['user_id'] as int,
                       title: Text(c['name'] as String? ?? ''),
-                      subtitle: Text(
-                        l.annSoldDiscussionOf(
-                          DateFormat.MMMd(locale).format(
-                            parseServerTime(
-                              c['last_message_at'] as String,
-                            ).toLocal(),
-                          ),
-                        ),
-                      ),
+                      subtitle: Text(() {
+                        final date = DateFormat.MMMd(locale).format(
+                          parseServerTime(
+                            c['last_message_at'] as String,
+                          ).toLocal(),
+                        );
+                        final extrait = (c['last_message'] as String?)?.trim();
+                        // ANN-18 : « Discussion du 3 nov. · « Je passe à
+                        // 11 h » » — l'extrait vient du fil Assimé.
+                        return extrait == null || extrait.isEmpty
+                            ? l.annSoldDiscussionOf(date)
+                            : l.annSoldDiscussionExcerpt(date, extrait);
+                      }()),
                     ),
                   RadioListTile<int>(
                     contentPadding: EdgeInsets.zero,

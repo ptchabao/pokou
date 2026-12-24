@@ -2816,7 +2816,7 @@
     }
   },
   "emptyAssimeEverywhere": "Search everywhere",
-  "emptyAssimeAlertNote": "The alert lets you know as soon as a new ad matches.",
+  "emptyAssimeAlertNote": "The alert sends you at most one notification a day.",
   "lot1SoonTitle": "Coming soon: Kory, Honam, Assimé",
   "lot1SoonBody": "Group funds, pharmacy and classified ads are arriving city by city.",
   "lot1SoonNotify": "Notify me",
@@ -4760,5 +4760,34 @@
   "groupReceiptsReadBy": "Read by",
   "groupReceiptsDeliveredTo": "Delivered to",
   "groupReceiptsRemaining": "Not delivered yet",
-  "groupReceiptsLoadFailed": "Couldn't load the message info."
+  "groupReceiptsLoadFailed": "Couldn't load the message info.",
+  "annSoldDiscussionExcerpt": "Chat of {date} · “{extrait}”",
+  "@annSoldDiscussionExcerpt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "extrait": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeReviewsSubPro": "Pro seller · {count} rated sales",
+  "@assimeReviewsSubPro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeReviewsSubPrivate": "Private seller · {count} rated sales",
+  "@assimeReviewsSubPrivate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeNegotiableCheck": "Negotiable price",
+  "assimeAlertsDaily": "An alert sends you at most one notification a day."
 }

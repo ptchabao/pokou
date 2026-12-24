@@ -172,6 +172,11 @@ class FavoritesAlertsScreen extends ConsumerWidget {
                       ),
                     ),
             ),
+            const SizedBox(height: 4),
+            Text(
+              l.assimeAlertsDaily,
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+            ),
             ModuleSectionTitle(l.assimeFavoriteListings),
             favorites.when(
               loading: () => const SkeletonCards(),

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -10050,7 +10049,7 @@ class LRu extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'L\'alerte te prévient dès qu\'une nouvelle annonce correspond.';
+      'Оповещение присылает не более одного уведомления в день.';
 
   @override
   String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
@@ -14982,7 +14981,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -17398,4 +17398,26 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'Чат от $date · «$extrait»';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'Продавец Pro · оценено продаж: $count';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'Частное лицо · оценено продаж: $count';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'Цена договорная';
+
+  @override
+  String get assimeAlertsDaily =>
+      'Оповещение присылает не более одного уведомления в день.';
 }

@@ -800,8 +800,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
       }
     }
   }
@@ -935,8 +936,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       feed = await ref.read(statusFeedProvider.future);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
       return;
     }
     StatusFeedItem? matchedItem;
@@ -963,8 +965,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     }
     if (!mounted) return;
     if (matchedItem == null || matchedIndex < 0) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.statusReplyUnavailable)));
       return;
     }
     await Navigator.of(context).push(
@@ -991,8 +994,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       PokoumojiRuntime.instance.catalogue.value,
     );
     if (rich != null && rich.errors.isNotEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.pokoumojiTooMany)));
       return;
     }
     // Le message part : on n'écrit plus. Le dire tout de suite évite le
@@ -1149,8 +1153,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   Future<bool> _ensurePermission(Permission permission) async {
     final status = await permission.request();
     if (!status.isGranted && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
     }
     return status.isGranted;
   }
@@ -1362,8 +1367,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         .shareRich(messageType: messageType, payload: payload);
     if (!mounted) return;
     if (failure != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _scrollToBottom();
@@ -1381,8 +1387,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           allowsMultiple: draft.allowsMultiple,
         );
     if (failure != null && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _scrollToBottom();
@@ -1520,8 +1527,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       Navigator.of(context).maybePop();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.contactActionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.contactActionFailed)));
       }
     }
   }
@@ -1604,8 +1612,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       ref.invalidate(discussionsProvider);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
       }
     }
   }
@@ -1697,17 +1706,20 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           ),
         );
         if (open == true && mounted) {
-          await Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
         }
         return;
       }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
     }
   }
@@ -2250,10 +2262,6 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                     product.id,
                                   ),
                           ),
-                          // Assimé 19 : l'acheteur d'une vente confirmée avant
-                          // les fils Assimé est invité à la noter.
-                          if (!isSeller)
-                            AssimeRateInvitationCard(productId: product.id),
                         ],
                         // Au-dessus du fil, et non dans un menu : une
                         // alerte de sécurité qu'il faut aller chercher n'est
@@ -2312,9 +2320,22 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                               : ListView.builder(
                                   controller: _scrollController,
                                   padding: const EdgeInsets.all(16),
-                                  itemCount: state.messages.length,
+                                  // Assimé 24 : l'invitation à noter vient À LA
+                                  // SUITE des messages, dans le fil (« Aujourd'hui
+                                  // · Boutique Mensah a indiqué que tu as acheté… »),
+                                  // et non épinglée en haut. Elle se tait tant que
+                                  // le vendeur n'a pas confirmé la vente.
+                                  itemCount:
+                                      state.messages.length +
+                                      (product != null && !isSeller ? 1 : 0),
                                   itemBuilder: (context, index) {
                                     final messages = state.messages;
+                                    if (index == messages.length) {
+                                      return AssimeRateInvitationCard(
+                                        productId: product!.id,
+                                        padding: const EdgeInsets.only(top: 8),
+                                      );
+                                    }
                                     final rawMessage = messages[index];
                                     // Superposition des mises à jour temps réel non
                                     // portées par MessagingController — voir
@@ -2738,8 +2759,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
         .editMessage(message.id, edited);
     if (!mounted) return;
     if (failure != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(failure)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(failure)));
       return;
     }
     _cancelEditing();

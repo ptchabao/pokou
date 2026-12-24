@@ -27,6 +27,14 @@ String assimeTagLabel(L l, String tag) => switch (tag) {
   _ => l.annTagCommunication,
 };
 
+/// « Aujourd'hui » pour un avis du jour, « 28 oct. » sinon (ANN-20).
+String _reviewDate(L l, String locale, DateTime at) {
+  final now = DateTime.now();
+  final today =
+      at.year == now.year && at.month == now.month && at.day == now.day;
+  return today ? l.dayToday : DateFormat.MMMd(locale).format(at);
+}
+
 /// Assimé 21 · Avis sur un vendeur : note moyenne et histogramme, points
 /// forts, avis datés avec la réponse du vendeur, « Signaler un avis ».
 class SellerReviewsScreen extends ConsumerWidget {
@@ -34,10 +42,14 @@ class SellerReviewsScreen extends ConsumerWidget {
     super.key,
     required this.sellerId,
     required this.sellerName,
+    this.isPro = false,
   });
 
   final int sellerId;
   final String sellerName;
+
+  /// ANN-20 : « Vendeuse Pro · 37 ventes notées » sous le titre.
+  final bool isPro;
 
   Future<void> _reply(
     BuildContext context,
@@ -132,7 +144,9 @@ class SellerReviewsScreen extends ConsumerWidget {
       title: l.assimeReviewsTitle(sellerName),
       subtitle: data.valueOrNull == null
           ? null
-          : l.assimeReviewsCount(data.valueOrNull!.reviewCount),
+          : isPro
+          ? l.assimeReviewsSubPro(data.valueOrNull!.reviewCount)
+          : l.assimeReviewsSubPrivate(data.valueOrNull!.reviewCount),
       child: data.when(
         loading: () => const SkeletonCards(),
         error: (_, _) => ModuleEmptyState(
@@ -161,9 +175,11 @@ class SellerReviewsScreen extends ConsumerWidget {
                           _ReviewRow(
                             review: reviews.items[i],
                             sellerName: sellerName,
-                            date: DateFormat.MMMd(
+                            date: _reviewDate(
+                              l,
                               locale,
-                            ).format(reviews.items[i].createdAt.toLocal()),
+                              reviews.items[i].createdAt.toLocal(),
+                            ),
                             onReply: isMe
                                 ? () => _reply(context, ref, reviews.items[i])
                                 : null,

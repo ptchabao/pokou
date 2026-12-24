@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4056,7 +4055,8 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one:
+          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -10017,7 +10017,7 @@ class LIt extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'L\'alerte te prévient dès qu\'une nouvelle annonce correspond.';
+      'L’avviso ti invia al massimo una notifica al giorno.';
 
   @override
   String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
@@ -14942,7 +14942,8 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one:
+          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }
@@ -17383,4 +17384,26 @@ class LIt extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Impossibile caricare le info del messaggio.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'Conversazione del $date · «$extrait»';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'Venditrice Pro · $count vendite valutate';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'Privato · $count vendite valutate';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'Prezzo trattabile';
+
+  @override
+  String get assimeAlertsDaily =>
+      'Un avviso ti invia al massimo una notifica al giorno.';
 }

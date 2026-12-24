@@ -274,6 +274,9 @@ def open_thread(payload: ThreadOpen, db: Session = Depends(get_db),
     from app.api.v1.messaging.conversations import is_blocked_between
 
     me = current_user["user_id"]
+    from app.api.v1.marketplace.marketplace import require_adult_for_assime
+
+    require_adult_for_assime(db, me)
     existing = thread_between(db, payload.product_id, me)
     if existing is not None:
         return _thread_json(db, existing, me, unread=_unread(db, [existing.id], me).get(existing.id, 0))

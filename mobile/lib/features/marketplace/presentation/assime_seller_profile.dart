@@ -138,6 +138,7 @@ class AssimeSellerProfileScreen extends ConsumerWidget {
                     builder: (_) => SellerReviewsScreen(
                       sellerId: sellerId,
                       sellerName: profile.sellerName,
+                      isPro: profile.isPro,
                     ),
                   ),
                 ),
@@ -296,9 +297,14 @@ class _SellerListing extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontSize: 12),
           ),
-          if (product.location != null)
+          if (product.location != null || product.createdAt != null)
             Text(
-              product.location!,
+              [
+                if (product.location != null) product.location!,
+                // ANN-21 : « Amoutivé · 28/10 ».
+                if (product.createdAt != null)
+                  DateFormat('dd/MM').format(product.createdAt!.toLocal()),
+              ].join(' · '),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 11, color: AppColors.textSecondary),

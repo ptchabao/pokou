@@ -49,6 +49,16 @@ def _client():
             retries={"max_attempts": 3, "mode": "standard"},
             connect_timeout=5,
             read_timeout=30,
+            # boto3 >= 1.36 ajoute par défaut une somme de contrôle CRC32 en
+            # « trailer » (Content-Encoding: aws-chunked) à CHAQUE écriture.
+            # Amazon S3 la comprend ; SeaweedFS et les MinIO anciens, qui
+            # servent Pokou, la refusent ou stockent l'objet avec l'enveloppe
+            # de découpage dedans : l'envoi d'une photo échouait (recette
+            # Assimé « les photos n'arrivent pas à upload »), ou l'image
+            # relue était illisible. On ne la demande que si l'opération
+            # l'exige.
+            request_checksum_calculation="when_required",
+            response_checksum_validation="when_required",
         ),
     )
 
@@ -74,7 +84,15 @@ def _ensure_bucket(bucket: str) -> None:
         # à quelqu'un d'autre (ou les droits manquent), ne pas le masquer.
         if code not in {"404", "NoSuchBucket"}:
             raise
-    client.create_bucket(Bucket=bucket)
+    region = get_settings().s3_region
+    if region and region != "us-east-1":
+        # Amazon S3 refuse un bucket créé hors de us-east-1 sans sa région ;
+        # SeaweedFS et MinIO ignorent le paramètre.
+        client.create_bucket(
+            Bucket=bucket, CreateBucketConfiguration={"LocationConstraint": region}
+        )
+    else:
+        client.create_bucket(Bucket=bucket)
     logger.info("Bucket de stockage objet créé: %s", bucket)
 
 
