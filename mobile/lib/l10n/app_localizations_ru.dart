@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14982,7 +14981,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -17398,4 +17398,452 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String get dossierCardCourier => 'Твоя заявка в Win Pokou';
+
+  @override
+  String dossierCardPharmacy(String name) {
+    return '$name в Honam';
+  }
+
+  @override
+  String dossierCardPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пункта',
+      many: '$count пунктов',
+      few: '$count пункта',
+      one: '$count пункт',
+    );
+    return 'Нужно доработать · $_temp0';
+  }
+
+  @override
+  String get dossierTitleCourier => 'Твоя заявка на доработку';
+
+  @override
+  String get dossierTitlePharmacy => 'Ваша заявка на доработку';
+
+  @override
+  String get dossierSubCourier => 'Заявка в Win Pokou';
+
+  @override
+  String dossierSubPharmacy(String name) {
+    return 'Регистрация $name';
+  }
+
+  @override
+  String dossierIntroCourier(String reviewed, String due, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'эти $count пункта',
+      many: 'эти $count пунктов',
+      few: 'эти $count пункта',
+      one: 'этот пункт',
+    );
+    return 'Поддержка проверила твою заявку $reviewed. Доработай $_temp0 до $due, чтобы включить режим курьера.';
+  }
+
+  @override
+  String dossierIntroPharmacy(String reviewed, String due, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'эти $count пункта',
+      many: 'эти $count пунктов',
+      few: 'эти $count пункта',
+      one: 'этот пункт',
+    );
+    return 'Поддержка проверила вашу заявку $reviewed. Доработайте $_temp0 до $due, чтобы открыть вашу аптеку в Honam.';
+  }
+
+  @override
+  String get dossierPieceId => 'Удостоверение личности';
+
+  @override
+  String get dossierPieceSelfie => 'Селфи';
+
+  @override
+  String get dossierPieceLicense => 'Водительские права';
+
+  @override
+  String get dossierPieceAuthorization => 'Разрешение на открытие';
+
+  @override
+  String get dossierPieceOrder => 'Членство в Палате';
+
+  @override
+  String get dossierRefusedF => 'Отклонено';
+
+  @override
+  String get dossierRefusedM => 'Отклонено';
+
+  @override
+  String get dossierRequested => 'Запрошено';
+
+  @override
+  String get dossierReplace => 'Заменить';
+
+  @override
+  String get dossierAdd => 'Добавить';
+
+  @override
+  String dossierSupportFrom(String date) {
+    return 'Поддержка Honam · $date';
+  }
+
+  @override
+  String get dossierAlreadyValidated => 'Уже подтверждено';
+
+  @override
+  String get dossierStart => 'Начать';
+
+  @override
+  String dossierOkNameAddress(String name, String address) {
+    return '$name · $address';
+  }
+
+  @override
+  String get dossierOkLicense => 'Номер разрешения на практику';
+
+  @override
+  String dossierOkWallet(String wallet) {
+    return 'Счёт Mobile Money $wallet';
+  }
+
+  @override
+  String dossierOkPlan(String plan) {
+    return 'Тариф $plan';
+  }
+
+  @override
+  String dossierStepOf(int index, int total) {
+    return 'Доработка · $index из $total';
+  }
+
+  @override
+  String get dossierReplaceTitleCourier => 'Замени свой документ';
+
+  @override
+  String get dossierSelfieTitle => 'Сделай селфи заново';
+
+  @override
+  String get dossierLicenseTitle => 'Твои водительские права';
+
+  @override
+  String dossierBannerRefusedF(String reason) {
+    return 'Документ отклонён: $reason';
+  }
+
+  @override
+  String dossierBannerRefusedM(String reason) {
+    return 'Документ отклонён: $reason';
+  }
+
+  @override
+  String get dossierReasonIllegible => 'нечитаем';
+
+  @override
+  String get dossierReasonExpiredF => 'просрочена';
+
+  @override
+  String get dossierReasonExpiredM => 'просрочен';
+
+  @override
+  String get dossierReasonNameMismatch =>
+      'имя не совпадает с владельцем счёта Mobile Money';
+
+  @override
+  String get dossierReasonIncompleteF => 'неполная';
+
+  @override
+  String get dossierReasonIncompleteM => 'неполный';
+
+  @override
+  String get dossierReasonOther => 'другая причина';
+
+  @override
+  String get dossierSentenceCourierIllegible =>
+      'Твой документ нечитаем. Отправь чёткое фото.';
+
+  @override
+  String get dossierSentenceCourierExpired =>
+      'Срок действия документа истёк. Отправь действующий.';
+
+  @override
+  String get dossierSentenceCourierNameMismatch =>
+      'Имя не совпадает с владельцем твоего счёта Mobile Money.';
+
+  @override
+  String get dossierSentenceCourierIncomplete =>
+      'Документ неполный: должны быть видны все четыре угла.';
+
+  @override
+  String get dossierSentenceCourierOther => 'Поддержка объяснит причину ниже.';
+
+  @override
+  String get dossierSentencePharmacyIllegible =>
+      'Документ нечитаем: отправьте чёткое фото или PDF.';
+
+  @override
+  String get dossierSentencePharmacyExpired =>
+      'Срок действия документа истёк: отправьте действующий.';
+
+  @override
+  String get dossierSentencePharmacyNameMismatch =>
+      'Имя не совпадает с владельцем счёта Mobile Money аптеки.';
+
+  @override
+  String get dossierSentencePharmacyIncomplete =>
+      'Документ неполный: должен быть виден весь документ, включая печать и подпись.';
+
+  @override
+  String get dossierSentencePharmacyOther => 'Поддержка объяснит причину ниже.';
+
+  @override
+  String get dossierIdTip1 => 'Действующий документ';
+
+  @override
+  String get dossierIdTip2 => 'Видны все четыре угла, без бликов';
+
+  @override
+  String get dossierIdTip3 =>
+      'То же имя, что у владельца твоего счёта Mobile Money';
+
+  @override
+  String get dossierCourierDeleteNote =>
+      'Отклонённый документ удаляется. Новый шифруется и удаляется через 30 дней после решения.';
+
+  @override
+  String get dossierTakePhoto => 'Сфотографировать';
+
+  @override
+  String get dossierReadable => 'Читаемо';
+
+  @override
+  String dossierCapturedReadable(String piece) {
+    return '$piece · читаемо';
+  }
+
+  @override
+  String get dossierSelfieTip1 => 'Всё лицо, анфас';
+
+  @override
+  String get dossierSelfieTip2 => 'Хорошее освещение, без очков и шлема';
+
+  @override
+  String get dossierWhyTitle => 'Зачем этот документ?';
+
+  @override
+  String get dossierPhotoFront => 'Сфотографировать лицевую сторону';
+
+  @override
+  String get dossierPhotoBack => 'Сфотографировать оборотную сторону';
+
+  @override
+  String get dossierFrontReadable => 'Лицевая сторона · читаемо';
+
+  @override
+  String get dossierBackReadable => 'Оборотная сторона · читаемо';
+
+  @override
+  String get dossierValidUntil => 'Действительно до';
+
+  @override
+  String get dossierValidUntilHint => 'Дата, указанная на твоих правах';
+
+  @override
+  String get dossierLicenseTip1 => 'Права на твоё имя, действующие';
+
+  @override
+  String get dossierLicenseTip2 => 'Категория A видна';
+
+  @override
+  String get dossierNoLicense => 'Нет прав? Доставляй на велосипеде или пешком';
+
+  @override
+  String get dossierTransportTitle => 'Доставлять на велосипеде или пешком?';
+
+  @override
+  String get dossierTransportBody =>
+      'Выбери транспорт. Запрос прав снимается, а предлагаемые заказы подстраиваются.';
+
+  @override
+  String get dossierPhotograph => 'Сфотографировать';
+
+  @override
+  String get dossierChoosePdf => 'Выбрать PDF';
+
+  @override
+  String dossierFileAdded(String name) {
+    return '$name · добавлено сегодня';
+  }
+
+  @override
+  String get dossierAuthTip1 => 'Весь документ, печать и подпись видны';
+
+  @override
+  String get dossierAuthTip2 =>
+      'Номер приказа совпадает с указанным в вашей заявке';
+
+  @override
+  String get dossierAuthTip3 =>
+      'Фото на ровной поверхности без бликов или PDF из министерства';
+
+  @override
+  String get dossierPharmacyDeleteNote =>
+      'Отклонённый документ удаляется. Новый нужен только для проверки вашей аптеки.';
+
+  @override
+  String get dossierHolder => 'Фармацевт-владелец';
+
+  @override
+  String get dossierHolderHint => 'Как указано в справке';
+
+  @override
+  String get dossierOrderAccepted =>
+      'Принимается: справка о членстве в Палате за текущий год или профессиональная карта.';
+
+  @override
+  String get dossierReviewTitle => 'Проверить и отправить';
+
+  @override
+  String get dossierReviewIntroCourier =>
+      'Проверь изменения, прежде чем снова отправить заявку в поддержку.';
+
+  @override
+  String get dossierReviewIntroPharmacy =>
+      'Проверьте изменения, прежде чем снова отправить заявку в поддержку.';
+
+  @override
+  String dossierToReverify(int count) {
+    return 'На повторную проверку · $count';
+  }
+
+  @override
+  String get dossierNew => 'Новое';
+
+  @override
+  String get dossierToProvide => 'Нужно загрузить';
+
+  @override
+  String get dossierModify => 'Изменить';
+
+  @override
+  String get dossierValidatedUnchanged => 'Уже подтверждено, без изменений';
+
+  @override
+  String get dossierCertifyCourier =>
+      'Подтверждаю, что эти документы мои и действительны';
+
+  @override
+  String get dossierCertifyPharmacy =>
+      'Подтверждаю, что эти документы подлинные и актуальные';
+
+  @override
+  String get dossierResendCourier => 'Отправить заявку повторно';
+
+  @override
+  String get dossierResendPharmacy => 'Отправить заявку повторно';
+
+  @override
+  String dossierLineLicense(String year) {
+    return 'Категория A · действительно до $year';
+  }
+
+  @override
+  String get dossierSentTitle => 'Заявка отправлена повторно';
+
+  @override
+  String dossierSentIntroCourier(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Поддержка перепроверит только $count документа, которые ты заменил, в течение $hours ч.',
+      many:
+          'Поддержка перепроверит только $count документов, которые ты заменил, в течение $hours ч.',
+      few:
+          'Поддержка перепроверит только $count документа, которые ты заменил, в течение $hours ч.',
+      one:
+          'Поддержка перепроверит только документ, который ты заменил, в течение $hours ч.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dossierSentIntroPharmacy(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Поддержка перепроверит только $count документа, которые вы заменили, в течение $hours ч.',
+      many:
+          'Поддержка перепроверит только $count документов, которые вы заменили, в течение $hours ч.',
+      few:
+          'Поддержка перепроверит только $count документа, которые вы заменили, в течение $hours ч.',
+      one:
+          'Поддержка перепроверит только документ, который вы заменили, в течение $hours ч.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dossierTlSentCourier => 'Заявка отправлена';
+
+  @override
+  String get dossierTlSentPharmacy => 'Заявка отправлена';
+
+  @override
+  String get dossierTlResume => 'Заявка на доработку';
+
+  @override
+  String dossierTlResumeSub(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пункта',
+      many: '$count пунктов',
+      few: '$count пункта',
+      one: '$count пункт',
+    );
+    return '$date · $_temp0';
+  }
+
+  @override
+  String dossierTodayAt(String time) {
+    return 'Сегодня, $time';
+  }
+
+  @override
+  String get dossierTlRecheck => 'Повторная проверка';
+
+  @override
+  String dossierTlRecheckSub(String date) {
+    return 'Не позднее $date';
+  }
+
+  @override
+  String get dossierTlCourierEnd => 'Режим курьера включён';
+
+  @override
+  String get dossierTlCourierEndSub => 'Ты включаешь «Доступен», когда хочешь';
+
+  @override
+  String get dossierTlPharmacyEnd => 'Счёт за тариф, затем открытие';
+
+  @override
+  String get dossierTlPharmacyEndSub =>
+      'Отправляется вашим торговым представителем после подтверждения';
+
+  @override
+  String get dossierSentNoteCourier =>
+      'Ты получишь уведомление о решении. Если документ снова отклонят, ты увидишь это здесь с причиной.';
+
+  @override
+  String get dossierSentNotePharmacy =>
+      'Вы получите уведомление о решении. Если документ снова отклонят, вы увидите это здесь с причиной.';
 }

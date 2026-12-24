@@ -3,7 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../honam/data/dossier_models.dart' show DossierAudience;
+import '../../honam/presentation/dossier_screens.dart';
+import '../../kory/presentation/kory_wallet.dart';
 import '../../modules/shared/module_ui.dart';
+import '../data/officine_models.dart';
 import 'officine_controller.dart';
 import 'officine_registration_screens.dart';
 import 'officine_shell.dart';
@@ -32,9 +36,9 @@ class OfficineEntryCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: ModuleCard(
-        onTap: () =>
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const OfficineShell())),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const OfficineShell())),
         child: Row(
           children: [
             const ModuleBadge(
@@ -70,6 +74,23 @@ class OfficineEntryCard extends ConsumerWidget {
   }
 }
 
+/// Le dossier de la pharmacie : son nom et son adresse, son compte Mobile
+/// Money, sa formule ; la carte de « Plus » se rafraîchit au renvoi.
+DossierSubject pharmacyDossierSubject(L l, OfficineRegistration registration) =>
+    DossierSubject(
+      audience: DossierAudience.pharmacy,
+      name: registration.name,
+      address: registration.address,
+      walletLabel: KoryWallet.of(registration.walletPhone)?.shortLabel,
+      planLabel: switch (registration.plan) {
+        'WETRI' => l.offiPlanWetri,
+        'EPE' => l.offiPlanEpe,
+        _ => null,
+      },
+      appliedAt: registration.submittedAt,
+      onChanged: (ref) => ref.invalidate(officineRegistrationProvider),
+    );
+
 /// « Référencer mon officine », ou le dossier en vérification (écran 16).
 /// Rien si Honam est fermé dans le pays ou si le dossier est validé.
 class _RegistrationEntry extends ConsumerWidget {
@@ -80,8 +101,26 @@ class _RegistrationEntry extends ConsumerWidget {
     final l = L.of(context);
     final registration = ref.watch(officineRegistrationProvider).valueOrNull;
     if (registration == null ||
-        !(registration.pending || registration.canApply)) {
+        !(registration.pending ||
+            registration.canApply ||
+            registration.toResume)) {
       return const SizedBox.shrink();
+    }
+    // OFF-17 : une pièce refusée ou un document demandé, la carte passe en
+    // orange et ouvre le dossier à reprendre.
+    if (registration.toResume) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+        child: DossierResumeCard(
+          title: l.dossierCardPharmacy(registration.name ?? ''),
+          points: registration.dossier!.points,
+          icon: Icons.local_pharmacy_outlined,
+          onTap: () async {
+            await openDossier(context, pharmacyDossierSubject(l, registration));
+            ref.invalidate(officineRegistrationProvider);
+          },
+        ),
+      );
     }
     final pending = registration.pending;
     return Padding(

@@ -28336,6 +28336,660 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos du message.'**
   String get groupReceiptsLoadFailed;
+
+  /// No description provided for @dossierCardCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta candidature Win Pokou'**
+  String get dossierCardCourier;
+
+  /// No description provided for @dossierCardPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} sur Honam'**
+  String dossierCardPharmacy(String name);
+
+  /// No description provided for @dossierCardPoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier à reprendre · {count, plural, =1{1 point} other{{count} points}}'**
+  String dossierCardPoints(int count);
+
+  /// No description provided for @dossierTitleCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton dossier à reprendre'**
+  String get dossierTitleCourier;
+
+  /// No description provided for @dossierTitlePharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre dossier à reprendre'**
+  String get dossierTitlePharmacy;
+
+  /// No description provided for @dossierSubCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature Win Pokou'**
+  String get dossierSubCourier;
+
+  /// No description provided for @dossierSubPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référencement de {name}'**
+  String dossierSubPharmacy(String name);
+
+  /// No description provided for @dossierIntroCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le support a vérifié ta candidature le {reviewed}. Reprends {count, plural, =1{ce point} other{ces {count} points}} avant le {due} pour activer ton mode coursier.'**
+  String dossierIntroCourier(String reviewed, String due, int count);
+
+  /// No description provided for @dossierIntroPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le support a vérifié votre dossier le {reviewed}. Reprenez {count, plural, =1{ce point} other{ces {count} points}} avant le {due} pour ouvrir votre pharmacie sur Honam.'**
+  String dossierIntroPharmacy(String reviewed, String due, int count);
+
+  /// No description provided for @dossierPieceId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce d’identité'**
+  String get dossierPieceId;
+
+  /// No description provided for @dossierPieceSelfie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Selfie'**
+  String get dossierPieceSelfie;
+
+  /// No description provided for @dossierPieceLicense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis de conduire'**
+  String get dossierPieceLicense;
+
+  /// No description provided for @dossierPieceAuthorization.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisation d’ouverture'**
+  String get dossierPieceAuthorization;
+
+  /// No description provided for @dossierPieceOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription à l’Ordre'**
+  String get dossierPieceOrder;
+
+  /// No description provided for @dossierRefusedF.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée'**
+  String get dossierRefusedF;
+
+  /// No description provided for @dossierRefusedM.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get dossierRefusedM;
+
+  /// No description provided for @dossierRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandé'**
+  String get dossierRequested;
+
+  /// No description provided for @dossierReplace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplacer'**
+  String get dossierReplace;
+
+  /// No description provided for @dossierAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get dossierAdd;
+
+  /// No description provided for @dossierSupportFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Support Honam · {date}'**
+  String dossierSupportFrom(String date);
+
+  /// No description provided for @dossierAlreadyValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà validé'**
+  String get dossierAlreadyValidated;
+
+  /// No description provided for @dossierStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get dossierStart;
+
+  /// No description provided for @dossierOkNameAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {address}'**
+  String dossierOkNameAddress(String name, String address);
+
+  /// No description provided for @dossierOkLicense.
+  ///
+  /// In fr, this message translates to:
+  /// **'N° d’autorisation d’exercice'**
+  String get dossierOkLicense;
+
+  /// No description provided for @dossierOkWallet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mobile Money {wallet}'**
+  String dossierOkWallet(String wallet);
+
+  /// No description provided for @dossierOkPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule {plan}'**
+  String dossierOkPlan(String plan);
+
+  /// No description provided for @dossierStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier à reprendre · {index} sur {total}'**
+  String dossierStepOf(int index, int total);
+
+  /// No description provided for @dossierReplaceTitleCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplacer ta pièce'**
+  String get dossierReplaceTitleCourier;
+
+  /// No description provided for @dossierSelfieTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre ton selfie'**
+  String get dossierSelfieTitle;
+
+  /// No description provided for @dossierLicenseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton permis de conduire'**
+  String get dossierLicenseTitle;
+
+  /// No description provided for @dossierBannerRefusedF.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce refusée : {reason}'**
+  String dossierBannerRefusedF(String reason);
+
+  /// No description provided for @dossierBannerRefusedM.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document refusé : {reason}'**
+  String dossierBannerRefusedM(String reason);
+
+  /// No description provided for @dossierReasonIllegible.
+  ///
+  /// In fr, this message translates to:
+  /// **'illisible'**
+  String get dossierReasonIllegible;
+
+  /// No description provided for @dossierReasonExpiredF.
+  ///
+  /// In fr, this message translates to:
+  /// **'expirée'**
+  String get dossierReasonExpiredF;
+
+  /// No description provided for @dossierReasonExpiredM.
+  ///
+  /// In fr, this message translates to:
+  /// **'expiré'**
+  String get dossierReasonExpiredM;
+
+  /// No description provided for @dossierReasonNameMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'nom différent du titulaire du compte Mobile Money'**
+  String get dossierReasonNameMismatch;
+
+  /// No description provided for @dossierReasonIncompleteF.
+  ///
+  /// In fr, this message translates to:
+  /// **'incomplète'**
+  String get dossierReasonIncompleteF;
+
+  /// No description provided for @dossierReasonIncompleteM.
+  ///
+  /// In fr, this message translates to:
+  /// **'incomplet'**
+  String get dossierReasonIncompleteM;
+
+  /// No description provided for @dossierReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'autre motif'**
+  String get dossierReasonOther;
+
+  /// No description provided for @dossierSentenceCourierIllegible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta pièce est illisible. Envoie une photo nette.'**
+  String get dossierSentenceCourierIllegible;
+
+  /// No description provided for @dossierSentenceCourierExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta pièce a expiré. Envoie une pièce en cours de validité.'**
+  String get dossierSentenceCourierExpired;
+
+  /// No description provided for @dossierSentenceCourierNameMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom ne correspond pas au titulaire de ton compte Mobile Money.'**
+  String get dossierSentenceCourierNameMismatch;
+
+  /// No description provided for @dossierSentenceCourierIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'La pièce est incomplète : les quatre coins doivent être visibles.'**
+  String get dossierSentenceCourierIncomplete;
+
+  /// No description provided for @dossierSentenceCourierOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le support te précise le motif ci-dessous.'**
+  String get dossierSentenceCourierOther;
+
+  /// No description provided for @dossierSentencePharmacyIllegible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document illisible : envoyez une photo nette ou le PDF.'**
+  String get dossierSentencePharmacyIllegible;
+
+  /// No description provided for @dossierSentencePharmacyExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document expiré : envoyez un document en cours de validité.'**
+  String get dossierSentencePharmacyExpired;
+
+  /// No description provided for @dossierSentencePharmacyNameMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom ne correspond pas au titulaire du compte Mobile Money de la pharmacie.'**
+  String get dossierSentencePharmacyNameMismatch;
+
+  /// No description provided for @dossierSentencePharmacyIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document incomplet : le document entier, cachet et signature compris, doit être visible.'**
+  String get dossierSentencePharmacyIncomplete;
+
+  /// No description provided for @dossierSentencePharmacyOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le support vous précise le motif ci-dessous.'**
+  String get dossierSentencePharmacyOther;
+
+  /// No description provided for @dossierIdTip1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce en cours de validité'**
+  String get dossierIdTip1;
+
+  /// No description provided for @dossierIdTip2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les quatre coins visibles, sans reflet'**
+  String get dossierIdTip2;
+
+  /// No description provided for @dossierIdTip3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le même nom que le titulaire de ton compte Mobile Money'**
+  String get dossierIdTip3;
+
+  /// No description provided for @dossierCourierDeleteNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La pièce refusée est supprimée. La nouvelle est chiffrée et supprimée 30 jours après la décision.'**
+  String get dossierCourierDeleteNote;
+
+  /// No description provided for @dossierTakePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre en photo'**
+  String get dossierTakePhoto;
+
+  /// No description provided for @dossierReadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lisible'**
+  String get dossierReadable;
+
+  /// No description provided for @dossierCapturedReadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'{piece} · lisible'**
+  String dossierCapturedReadable(String piece);
+
+  /// No description provided for @dossierSelfieTip1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton visage entier, de face'**
+  String get dossierSelfieTip1;
+
+  /// No description provided for @dossierSelfieTip2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne lumière, sans lunettes ni casque'**
+  String get dossierSelfieTip2;
+
+  /// No description provided for @dossierWhyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi ce document ?'**
+  String get dossierWhyTitle;
+
+  /// No description provided for @dossierPhotoFront.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographier le recto'**
+  String get dossierPhotoFront;
+
+  /// No description provided for @dossierPhotoBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographier le verso'**
+  String get dossierPhotoBack;
+
+  /// No description provided for @dossierFrontReadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recto · lisible'**
+  String get dossierFrontReadable;
+
+  /// No description provided for @dossierBackReadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verso · lisible'**
+  String get dossierBackReadable;
+
+  /// No description provided for @dossierValidUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valable jusqu’au'**
+  String get dossierValidUntil;
+
+  /// No description provided for @dossierValidUntilHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date inscrite sur ton permis'**
+  String get dossierValidUntilHint;
+
+  /// No description provided for @dossierLicenseTip1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis à ton nom, en cours de validité'**
+  String get dossierLicenseTip1;
+
+  /// No description provided for @dossierLicenseTip2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie A visible'**
+  String get dossierLicenseTip2;
+
+  /// No description provided for @dossierNoLicense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de permis ? Livrer à vélo ou à pied'**
+  String get dossierNoLicense;
+
+  /// No description provided for @dossierTransportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrer à vélo ou à pied ?'**
+  String get dossierTransportTitle;
+
+  /// No description provided for @dossierTransportBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis ton moyen de transport. La demande de permis est retirée et les courses proposées s’adaptent.'**
+  String get dossierTransportBody;
+
+  /// No description provided for @dossierPhotograph.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographier'**
+  String get dossierPhotograph;
+
+  /// No description provided for @dossierChoosePdf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un PDF'**
+  String get dossierChoosePdf;
+
+  /// No description provided for @dossierFileAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · ajouté aujourd’hui'**
+  String dossierFileAdded(String name);
+
+  /// No description provided for @dossierAuthTip1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le document entier, cachet et signature visibles'**
+  String get dossierAuthTip1;
+
+  /// No description provided for @dossierAuthTip2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le numéro de l’arrêté identique à celui de votre dossier'**
+  String get dossierAuthTip2;
+
+  /// No description provided for @dossierAuthTip3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une photo à plat, sans reflet, ou le PDF reçu du ministère'**
+  String get dossierAuthTip3;
+
+  /// No description provided for @dossierPharmacyDeleteNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le document refusé est supprimé. Le nouveau sert seulement à la vérification de votre pharmacie.'**
+  String get dossierPharmacyDeleteNote;
+
+  /// No description provided for @dossierHolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacien titulaire'**
+  String get dossierHolder;
+
+  /// No description provided for @dossierHolderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tel qu’il figure sur l’attestation'**
+  String get dossierHolderHint;
+
+  /// No description provided for @dossierOrderAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document accepté : l’attestation d’inscription au tableau de l’Ordre de l’année en cours, ou la carte professionnelle.'**
+  String get dossierOrderAccepted;
+
+  /// No description provided for @dossierReviewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier et renvoyer'**
+  String get dossierReviewTitle;
+
+  /// No description provided for @dossierReviewIntroCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifie tes changements avant de renvoyer ton dossier au support.'**
+  String get dossierReviewIntroCourier;
+
+  /// No description provided for @dossierReviewIntroPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez vos changements avant de renvoyer le dossier au support.'**
+  String get dossierReviewIntroPharmacy;
+
+  /// No description provided for @dossierToReverify.
+  ///
+  /// In fr, this message translates to:
+  /// **'À revérifier · {count}'**
+  String dossierToReverify(int count);
+
+  /// No description provided for @dossierNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau'**
+  String get dossierNew;
+
+  /// No description provided for @dossierToProvide.
+  ///
+  /// In fr, this message translates to:
+  /// **'À fournir'**
+  String get dossierToProvide;
+
+  /// No description provided for @dossierModify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get dossierModify;
+
+  /// No description provided for @dossierValidatedUnchanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà validé, inchangé'**
+  String get dossierValidatedUnchanged;
+
+  /// No description provided for @dossierCertifyCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je certifie que ces documents sont les miens et en cours de validité'**
+  String get dossierCertifyCourier;
+
+  /// No description provided for @dossierCertifyPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je certifie que ces documents sont authentiques et à jour'**
+  String get dossierCertifyPharmacy;
+
+  /// No description provided for @dossierResendCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer mon dossier'**
+  String get dossierResendCourier;
+
+  /// No description provided for @dossierResendPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le dossier'**
+  String get dossierResendPharmacy;
+
+  /// No description provided for @dossierLineLicense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie A · valable jusqu’en {year}'**
+  String dossierLineLicense(String year);
+
+  /// No description provided for @dossierSentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier renvoyé'**
+  String get dossierSentTitle;
+
+  /// No description provided for @dossierSentIntroCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Le support revérifie seulement le document que tu as changé, sous {hours} h.} other{Le support revérifie seulement les {count} documents que tu as changés, sous {hours} h.}}'**
+  String dossierSentIntroCourier(int count, int hours);
+
+  /// No description provided for @dossierSentIntroPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Le support revérifie seulement le document que vous avez changé, sous {hours} h.} other{Le support revérifie seulement les {count} documents que vous avez changés, sous {hours} h.}}'**
+  String dossierSentIntroPharmacy(int count, int hours);
+
+  /// No description provided for @dossierTlSentCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature envoyée'**
+  String get dossierTlSentCourier;
+
+  /// No description provided for @dossierTlSentPharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier envoyé'**
+  String get dossierTlSentPharmacy;
+
+  /// No description provided for @dossierTlResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier à reprendre'**
+  String get dossierTlResume;
+
+  /// No description provided for @dossierTlResumeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · {count, plural, =1{1 point} other{{count} points}}'**
+  String dossierTlResumeSub(String date, int count);
+
+  /// No description provided for @dossierTodayAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui, {time}'**
+  String dossierTodayAt(String time);
+
+  /// No description provided for @dossierTlRecheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle vérification'**
+  String get dossierTlRecheck;
+
+  /// No description provided for @dossierTlRecheckSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au plus tard le {date}'**
+  String dossierTlRecheckSub(String date);
+
+  /// No description provided for @dossierTlCourierEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode coursier activé'**
+  String get dossierTlCourierEnd;
+
+  /// No description provided for @dossierTlCourierEndSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu passes « Disponible » quand tu veux'**
+  String get dossierTlCourierEndSub;
+
+  /// No description provided for @dossierTlPharmacyEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facture de la formule, puis ouverture'**
+  String get dossierTlPharmacyEnd;
+
+  /// No description provided for @dossierTlPharmacyEndSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée par votre commercial, après la validation'**
+  String get dossierTlPharmacyEndSub;
+
+  /// No description provided for @dossierSentNoteCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu reçois une notification à la décision. Si un document est encore refusé, tu le verras ici, avec le motif.'**
+  String get dossierSentNoteCourier;
+
+  /// No description provided for @dossierSentNotePharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous recevez une notification à la décision. Si un document est encore refusé, vous le verrez ici, avec le motif.'**
+  String get dossierSentNotePharmacy;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

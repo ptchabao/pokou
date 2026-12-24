@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4056,7 +4055,8 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one:
+          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -14942,7 +14942,8 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one:
+          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }
@@ -17383,4 +17384,439 @@ class LIt extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Impossibile caricare le info del messaggio.';
+
+  @override
+  String get dossierCardCourier => 'La tua candidatura a Win Pokou';
+
+  @override
+  String dossierCardPharmacy(String name) {
+    return '$name su Honam';
+  }
+
+  @override
+  String dossierCardPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punti',
+      one: '1 punto',
+    );
+    return 'Pratica da riprendere · $_temp0';
+  }
+
+  @override
+  String get dossierTitleCourier => 'La tua pratica da riprendere';
+
+  @override
+  String get dossierTitlePharmacy => 'La Sua pratica da riprendere';
+
+  @override
+  String get dossierSubCourier => 'Candidatura a Win Pokou';
+
+  @override
+  String dossierSubPharmacy(String name) {
+    return 'Inserimento di $name';
+  }
+
+  @override
+  String dossierIntroCourier(String reviewed, String due, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questi $count punti',
+      one: 'questo punto',
+    );
+    return 'Il supporto ha verificato la tua candidatura il $reviewed. Riprendi $_temp0 entro il $due per attivare la modalità corriere.';
+  }
+
+  @override
+  String dossierIntroPharmacy(String reviewed, String due, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questi $count punti',
+      one: 'questo punto',
+    );
+    return 'Il supporto ha verificato la Sua pratica il $reviewed. Riprenda $_temp0 entro il $due per aprire la Sua farmacia su Honam.';
+  }
+
+  @override
+  String get dossierPieceId => 'Documento d’identità';
+
+  @override
+  String get dossierPieceSelfie => 'Selfie';
+
+  @override
+  String get dossierPieceLicense => 'Patente di guida';
+
+  @override
+  String get dossierPieceAuthorization => 'Autorizzazione all’apertura';
+
+  @override
+  String get dossierPieceOrder => 'Iscrizione all’Ordine';
+
+  @override
+  String get dossierRefusedF => 'Rifiutata';
+
+  @override
+  String get dossierRefusedM => 'Rifiutato';
+
+  @override
+  String get dossierRequested => 'Richiesto';
+
+  @override
+  String get dossierReplace => 'Sostituisci';
+
+  @override
+  String get dossierAdd => 'Aggiungi';
+
+  @override
+  String dossierSupportFrom(String date) {
+    return 'Supporto Honam · $date';
+  }
+
+  @override
+  String get dossierAlreadyValidated => 'Già convalidato';
+
+  @override
+  String get dossierStart => 'Inizia';
+
+  @override
+  String dossierOkNameAddress(String name, String address) {
+    return '$name · $address';
+  }
+
+  @override
+  String get dossierOkLicense => 'N. di autorizzazione all’esercizio';
+
+  @override
+  String dossierOkWallet(String wallet) {
+    return 'Conto Mobile Money $wallet';
+  }
+
+  @override
+  String dossierOkPlan(String plan) {
+    return 'Formula $plan';
+  }
+
+  @override
+  String dossierStepOf(int index, int total) {
+    return 'Pratica da riprendere · $index di $total';
+  }
+
+  @override
+  String get dossierReplaceTitleCourier => 'Sostituisci il tuo documento';
+
+  @override
+  String get dossierSelfieTitle => 'Rifai il selfie';
+
+  @override
+  String get dossierLicenseTitle => 'La tua patente di guida';
+
+  @override
+  String dossierBannerRefusedF(String reason) {
+    return 'Documento rifiutato: $reason';
+  }
+
+  @override
+  String dossierBannerRefusedM(String reason) {
+    return 'Documento rifiutato: $reason';
+  }
+
+  @override
+  String get dossierReasonIllegible => 'illeggibile';
+
+  @override
+  String get dossierReasonExpiredF => 'scaduta';
+
+  @override
+  String get dossierReasonExpiredM => 'scaduto';
+
+  @override
+  String get dossierReasonNameMismatch =>
+      'nome diverso dal titolare del conto Mobile Money';
+
+  @override
+  String get dossierReasonIncompleteF => 'incompleta';
+
+  @override
+  String get dossierReasonIncompleteM => 'incompleto';
+
+  @override
+  String get dossierReasonOther => 'altro motivo';
+
+  @override
+  String get dossierSentenceCourierIllegible =>
+      'Il tuo documento è illeggibile. Invia una foto nitida.';
+
+  @override
+  String get dossierSentenceCourierExpired =>
+      'Il tuo documento è scaduto. Invia un documento in corso di validità.';
+
+  @override
+  String get dossierSentenceCourierNameMismatch =>
+      'Il nome non corrisponde al titolare del tuo conto Mobile Money.';
+
+  @override
+  String get dossierSentenceCourierIncomplete =>
+      'Il documento è incompleto: i quattro angoli devono essere visibili.';
+
+  @override
+  String get dossierSentenceCourierOther =>
+      'Il supporto ti spiega il motivo qui sotto.';
+
+  @override
+  String get dossierSentencePharmacyIllegible =>
+      'Documento illeggibile: invii una foto nitida o il PDF.';
+
+  @override
+  String get dossierSentencePharmacyExpired =>
+      'Documento scaduto: invii un documento in corso di validità.';
+
+  @override
+  String get dossierSentencePharmacyNameMismatch =>
+      'Il nome non corrisponde al titolare del conto Mobile Money della farmacia.';
+
+  @override
+  String get dossierSentencePharmacyIncomplete =>
+      'Documento incompleto: deve essere visibile il documento intero, con timbro e firma.';
+
+  @override
+  String get dossierSentencePharmacyOther =>
+      'Il supporto Le spiega il motivo qui sotto.';
+
+  @override
+  String get dossierIdTip1 => 'Documento in corso di validità';
+
+  @override
+  String get dossierIdTip2 => 'I quattro angoli visibili, senza riflessi';
+
+  @override
+  String get dossierIdTip3 =>
+      'Lo stesso nome del titolare del tuo conto Mobile Money';
+
+  @override
+  String get dossierCourierDeleteNote =>
+      'Il documento rifiutato viene eliminato. Il nuovo è cifrato ed eliminato 30 giorni dopo la decisione.';
+
+  @override
+  String get dossierTakePhoto => 'Scatta una foto';
+
+  @override
+  String get dossierReadable => 'Leggibile';
+
+  @override
+  String dossierCapturedReadable(String piece) {
+    return '$piece · leggibile';
+  }
+
+  @override
+  String get dossierSelfieTip1 => 'Il tuo viso intero, di fronte';
+
+  @override
+  String get dossierSelfieTip2 => 'Buona luce, senza occhiali né casco';
+
+  @override
+  String get dossierWhyTitle => 'Perché questo documento?';
+
+  @override
+  String get dossierPhotoFront => 'Fotografa il fronte';
+
+  @override
+  String get dossierPhotoBack => 'Fotografa il retro';
+
+  @override
+  String get dossierFrontReadable => 'Fronte · leggibile';
+
+  @override
+  String get dossierBackReadable => 'Retro · leggibile';
+
+  @override
+  String get dossierValidUntil => 'Valida fino al';
+
+  @override
+  String get dossierValidUntilHint => 'La data riportata sulla tua patente';
+
+  @override
+  String get dossierLicenseTip1 => 'Patente a tuo nome e in corso di validità';
+
+  @override
+  String get dossierLicenseTip2 => 'Categoria A visibile';
+
+  @override
+  String get dossierNoLicense => 'Niente patente? Consegna in bici o a piedi';
+
+  @override
+  String get dossierTransportTitle => 'Consegnare in bici o a piedi?';
+
+  @override
+  String get dossierTransportBody =>
+      'Scegli il tuo mezzo. La richiesta della patente viene ritirata e le corse proposte si adattano.';
+
+  @override
+  String get dossierPhotograph => 'Fotografa';
+
+  @override
+  String get dossierChoosePdf => 'Scegli un PDF';
+
+  @override
+  String dossierFileAdded(String name) {
+    return '$name · aggiunto oggi';
+  }
+
+  @override
+  String get dossierAuthTip1 =>
+      'Il documento intero, con timbro e firma visibili';
+
+  @override
+  String get dossierAuthTip2 =>
+      'Il numero del decreto identico a quello della Sua pratica';
+
+  @override
+  String get dossierAuthTip3 =>
+      'Una foto in piano, senza riflessi, o il PDF ricevuto dal ministero';
+
+  @override
+  String get dossierPharmacyDeleteNote =>
+      'Il documento rifiutato viene eliminato. Il nuovo serve solo alla verifica della Sua farmacia.';
+
+  @override
+  String get dossierHolder => 'Farmacista titolare';
+
+  @override
+  String get dossierHolderHint => 'Come figura sull’attestato';
+
+  @override
+  String get dossierOrderAccepted =>
+      'Documento accettato: l’attestato di iscrizione all’albo dell’Ordine dell’anno in corso, o la tessera professionale.';
+
+  @override
+  String get dossierReviewTitle => 'Verifica e reinvia';
+
+  @override
+  String get dossierReviewIntroCourier =>
+      'Controlla le modifiche prima di rinviare la pratica al supporto.';
+
+  @override
+  String get dossierReviewIntroPharmacy =>
+      'Controlli le modifiche prima di rinviare la pratica al supporto.';
+
+  @override
+  String dossierToReverify(int count) {
+    return 'Da riverificare · $count';
+  }
+
+  @override
+  String get dossierNew => 'Nuovo';
+
+  @override
+  String get dossierToProvide => 'Da fornire';
+
+  @override
+  String get dossierModify => 'Modifica';
+
+  @override
+  String get dossierValidatedUnchanged => 'Già convalidato, invariato';
+
+  @override
+  String get dossierCertifyCourier =>
+      'Certifico che questi documenti sono miei e in corso di validità';
+
+  @override
+  String get dossierCertifyPharmacy =>
+      'Certifico che questi documenti sono autentici e aggiornati';
+
+  @override
+  String get dossierResendCourier => 'Rinvia la mia pratica';
+
+  @override
+  String get dossierResendPharmacy => 'Rinvia la pratica';
+
+  @override
+  String dossierLineLicense(String year) {
+    return 'Categoria A · valida fino al $year';
+  }
+
+  @override
+  String get dossierSentTitle => 'Pratica rinviata';
+
+  @override
+  String dossierSentIntroCourier(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Il supporto ricontrolla solo i $count documenti che hai cambiato, entro $hours h.',
+      one:
+          'Il supporto ricontrolla solo il documento che hai cambiato, entro $hours h.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dossierSentIntroPharmacy(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Il supporto ricontrolla solo i $count documenti che ha cambiato, entro $hours h.',
+      one:
+          'Il supporto ricontrolla solo il documento che ha cambiato, entro $hours h.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dossierTlSentCourier => 'Candidatura inviata';
+
+  @override
+  String get dossierTlSentPharmacy => 'Pratica inviata';
+
+  @override
+  String get dossierTlResume => 'Pratica da riprendere';
+
+  @override
+  String dossierTlResumeSub(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punti',
+      one: '1 punto',
+    );
+    return '$date · $_temp0';
+  }
+
+  @override
+  String dossierTodayAt(String time) {
+    return 'Oggi, $time';
+  }
+
+  @override
+  String get dossierTlRecheck => 'Nuova verifica';
+
+  @override
+  String dossierTlRecheckSub(String date) {
+    return 'Entro il $date al più tardi';
+  }
+
+  @override
+  String get dossierTlCourierEnd => 'Modalità corriere attivata';
+
+  @override
+  String get dossierTlCourierEndSub => 'Passi a «Disponibile» quando vuoi';
+
+  @override
+  String get dossierTlPharmacyEnd => 'Fattura della formula, poi apertura';
+
+  @override
+  String get dossierTlPharmacyEndSub =>
+      'Inviata dal Suo commerciale, dopo la convalida';
+
+  @override
+  String get dossierSentNoteCourier =>
+      'Ricevi una notifica alla decisione. Se un documento viene rifiutato di nuovo, lo vedrai qui, con il motivo.';
+
+  @override
+  String get dossierSentNotePharmacy =>
+      'Riceve una notifica alla decisione. Se un documento viene rifiutato di nuovo, lo vedrà qui, con il motivo.';
 }

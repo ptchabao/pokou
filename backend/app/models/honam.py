@@ -110,9 +110,16 @@ class PharmacyApplication(Base):
     #: support peut la corriger à la validation (l'annuaire en a besoin).
     latitude = Column(Float, nullable=True)
     longitude = Column(Float, nullable=True)
-    #: PENDING (en vérification) | APPROVED (officine créée) | REJECTED
+    #: PENDING (en vérification) | TO_RESUME (pièces à reprendre) |
+    #: APPROVED (officine créée) | REJECTED
     status = Column(String(12), nullable=False, default="PENDING", index=True)
     review_note = Column(String(500), nullable=True)
+    #: Dossier à reprendre (OFF-17 à OFF-22, HON-60) : quand le support refuse
+    #: une pièce ou en demande une autre, le statut passe à TO_RESUME ; le
+    #: dossier reste ouvert 30 jours (`resume_due_at`), puis il est fermé.
+    resume_requested_at = Column(DateTime, nullable=True)
+    resume_due_at = Column(DateTime, nullable=True)
+    resume_message = Column(String(500), nullable=True)
     submitted_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     #: L'engagement affiché : décision sous 48 h.
     review_due_at = Column(DateTime, nullable=False)
@@ -286,6 +293,14 @@ class CourierProfile(Base):
     #: reprendre (SELFIE | ID_FRONT | ID_BACK | WALLET) et pourquoi.
     incomplete_item = Column(String(10), nullable=True)
     incomplete_reason = Column(String(255), nullable=True)
+    #: Dossier à reprendre (COU-28 à COU-33, HON-59) : le statut reste
+    #: INCOMPLETE, la décision par pièce vit dans `honam_dossier_items`. Le
+    #: dossier reste ouvert 30 jours (`resume_due_at`), puis il est fermé.
+    resume_requested_at = Column(DateTime, nullable=True)
+    resume_due_at = Column(DateTime, nullable=True)
+    resume_message = Column(String(500), nullable=True)
+    #: L'engagement affiché après un renvoi : nouvelle vérification sous 48 h.
+    review_due_at = Column(DateTime, nullable=True)
     #: Le quiz des règles d'or réussi (maquette Coursiers 6).
     quiz_passed_at = Column(DateTime, nullable=True)
     #: Ville desservie où le coursier livre (configuration `honam_cities`).
@@ -417,3 +432,48 @@ class CourierOfferDismissal(Base):
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
     dismissed_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class HonamDossierItem(Base):
+    """Une pièce d'un dossier Honam, revue À PART par le support (HON-59 et
+    HON-60) : candidature coursier (SELFIE, ID, LICENSE) ou dossier de
+    pharmacie (AUTHORIZATION, ORDER_REGISTRATION).
+
+    États : PENDING (pas encore examinée), VALIDATED, REFUSED (motif pris
+    dans une liste fermée), REQUESTED (document supplémentaire demandé, avec
+    sa raison) et SUBMITTED (renvoyée par le candidat, à revérifier). Un
+    élément VALIDATED n'est jamais redemandé. La pièce refusée est supprimée
+    aussitôt (fichier et référence) ; la nouvelle l'est 30 jours après la
+    décision (`purge_at`).
+    """
+    __tablename__ = "honam_dossier_items"
+    __table_args__ = (UniqueConstraint("subject_type", "subject_id", "code", name="uq_honam_dossier_item"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    #: COURIER (subject_id = `honam_couriers.id`) | PHARMACY (subject_id =
+    #: `honam_pharmacy_applications.id`)
+    subject_type = Column(String(10), nullable=False)
+    subject_id = Column(Integer, nullable=False, index=True)
+    code = Column(String(24), nullable=False)
+    state = Column(String(10), nullable=False, default="PENDING")
+    #: Pièce demandée en plus (LICENSE, ORDER_REGISTRATION) plutôt que fournie
+    #: à l'inscription.
+    requested = Column(Boolean, nullable=False, default=False)
+    #: ILLEGIBLE | EXPIRED | NAME_MISMATCH | INCOMPLETE | OTHER
+    reason_code = Column(String(16), nullable=True)
+    message = Column(String(500), nullable=True)
+    #: La raison du document demandé, dite au candidat.
+    request_reason = Column(String(255), nullable=True)
+    media_id = Column(Integer, ForeignKey("media_assets.id", ondelete="SET NULL"), nullable=True)
+    media_back_id = Column(Integer, ForeignKey("media_assets.id", ondelete="SET NULL"), nullable=True)
+    #: Type de pièce d'identité (CNI | PASSPORT | VOTER) ; date de validité
+    #: du permis.
+    doc_type = Column(String(10), nullable=True)
+    valid_until = Column(Date, nullable=True)
+    #: Le pharmacien titulaire, tel qu'il figure sur l'attestation de l'Ordre.
+    holder_name = Column(String(120), nullable=True)
+    decided_at = Column(DateTime, nullable=True)
+    #: Suppression du fichier : 30 jours après la décision.
+    purge_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, nullable=False)

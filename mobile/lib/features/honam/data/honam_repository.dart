@@ -1,4 +1,5 @@
 import '../../../core/api/api_client.dart';
+import 'dossier_models.dart';
 import 'honam_models.dart';
 
 class HonamRepository {
@@ -183,6 +184,66 @@ class HonamRepository {
             'id_front_media_id': ?front,
             'id_back_media_id': ?back,
           },
+        )
+        as Map<String, dynamic>,
+  );
+
+  // ── Dossier à reprendre (COU-29 à COU-33, OFF-18 à OFF-22) ────────────
+
+  Future<HonamDossier> dossier(DossierAudience audience) async =>
+      HonamDossier.fromJson(
+        await _api.get(audience.path) as Map<String, dynamic>,
+      );
+
+  /// Le nouveau fichier d'un point : la pièce refusée remplacée, ou le
+  /// document demandé. [backMediaId] : le verso (permis).
+  Future<HonamDossier> dossierAttach(
+    DossierAudience audience,
+    String code, {
+    int? mediaId,
+    int? backMediaId,
+    String? docType,
+    DateTime? validUntil,
+    String? holderName,
+  }) async => HonamDossier.fromJson(
+    await _api.put(
+          '${audience.path}/items/$code',
+          body: {
+            'media_id': ?mediaId,
+            'media_back_id': ?backMediaId,
+            'doc_type': ?docType,
+            if (validUntil != null)
+              'valid_until':
+                  '${validUntil.year.toString().padLeft(4, '0')}-'
+                  '${validUntil.month.toString().padLeft(2, '0')}-'
+                  '${validUntil.day.toString().padLeft(2, '0')}',
+            if (holderName != null && holderName.trim().isNotEmpty)
+              'holder_name': holderName.trim(),
+          },
+        )
+        as Map<String, dynamic>,
+  );
+
+  /// « Pas de permis ? Livrer à vélo ou à pied » : change le moyen de
+  /// transport et retire la demande de permis.
+  Future<HonamDossier> dossierTransport(String transport) async =>
+      HonamDossier.fromJson(
+        await _api.post(
+              '${DossierAudience.courier.path}/transport',
+              body: {'transport': transport},
+            )
+            as Map<String, dynamic>,
+      );
+
+  /// Renvoyer : le serveur exige chaque point traité et la case cochée
+  /// (AC-HON-20).
+  Future<HonamDossier> dossierResubmit(
+    DossierAudience audience, {
+    required bool certified,
+  }) async => HonamDossier.fromJson(
+    await _api.post(
+          '${audience.path}/resubmit',
+          body: {'certified': certified},
         )
         as Map<String, dynamic>,
   );
