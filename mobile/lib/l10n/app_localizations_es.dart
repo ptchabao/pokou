@@ -6782,11 +6782,11 @@ class LEs extends L {
       'Comprueba el número y la red, y espera a que termine la cuenta atrás para pedir otro código. Pokou nunca te pedirá este código, ni por mensaje ni por llamada.';
 
   @override
-  String get helpQCourier => '¿Cómo ser repartidor de Honam?';
+  String get helpQCourier => '¿Cómo unirse a Win Pokou?';
 
   @override
   String get helpACourier =>
-      'En Más, toca «Ser repartidor de Honam»: identidad, zonas, monedero y reglas de oro. Honam abre ciudad por ciudad.';
+      'En Más, abre la tarjeta Win Pokou: identidad, zonas, cuenta Mobile Money y reglas de oro. Win Pokou abre ciudad por ciudad.';
 
   @override
   String get helpQScam => '¿Cómo detectar una estafa?';
@@ -9943,7 +9943,7 @@ class LEs extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.';
+      'Baba es una inteligencia artificial: solo los mensajes que le escribes se envían a su servicio de IA, con tu consentimiento. No lee tus otros chats y nunca te pedirá un código recibido por SMS.';
 
   @override
   String onbBabaReady(String name) {
@@ -17404,4 +17404,41 @@ class LEs extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'No se pudo cargar la información del mensaje.';
+
+  @override
+  String get storageSaveToGallery => 'Guardar en la galería';
+
+  @override
+  String get storageSaveToGallerySub => 'Fotos recibidas, automáticamente';
+
+  @override
+  String get privacyScreenshots => 'Capturas de pantalla';
+
+  @override
+  String get privacyScreenshotsSub =>
+      'Bloqueadas en tu foto de perfil y tus estados';
+
+  @override
+  String get aboutCopyright =>
+      '© 2026 P & ASSOCIÉS. Todos los derechos reservados.';
+
+  @override
+  String get babaConsentTitle => 'Hablar con Baba';
+
+  @override
+  String get babaConsentBody =>
+      'Baba es una inteligencia artificial. Los mensajes que le escribes se envían a su servicio de IA para que te responda. No lee tus otros chats. ¿Estás de acuerdo?';
+
+  @override
+  String get babaConsentAccept => 'Acepto';
+
+  @override
+  String get babaConsentDecline => 'Ahora no';
+
+  @override
+  String get notifLockedPhone => 'Teléfono bloqueado';
+
+  @override
+  String get notifLockedPhoneSub =>
+      'Suena y vibra hasta que respondas o rechaces';
 }

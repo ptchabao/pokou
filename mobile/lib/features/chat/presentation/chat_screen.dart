@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/mahizu/mahizu_connect_panel.dart';
 import '../../../core/mahizu/mahizu_session.dart';
+import '../../../core/settings/app_settings.dart';
 import '../../../core/widgets/baba_avatar.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../../core/widgets/verified_badge.dart';
@@ -102,11 +103,40 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Future<void> _send([String? text]) async {
     final message = text ?? _inputController.text;
     if (message.trim().isEmpty) return;
+    // Règle Apple 5.1.2 : avant la première question, Baba demande l'accord
+    // d'envoyer ce qu'on lui écrit vers son service d'IA. Refusé, rien ne
+    // part et le texte reste dans la zone de saisie.
+    if (!ref.read(appSettingsProvider).babaAiConsent) {
+      final accepted = await _askAiConsent();
+      if (accepted != true || !mounted) return;
+      await ref.read(appSettingsProvider.notifier).setBabaAiConsent(true);
+    }
     if (text == null) _inputController.clear();
     await ref
         .read(chatControllerProvider(widget.monitorId).notifier)
         .send(message);
     _scrollToBottom();
+  }
+
+  Future<bool?> _askAiConsent() {
+    final l = L.of(context);
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.babaConsentTitle),
+        content: Text(l.babaConsentBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l.babaConsentDecline),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l.babaConsentAccept),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _speak() async {
@@ -821,7 +851,7 @@ class _Composer extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: TextField(
-  contextMenuBuilder: pokouContextMenuBuilder,
+                  contextMenuBuilder: pokouContextMenuBuilder,
                   controller: controller,
                   minLines: 1,
                   maxLines: 5,

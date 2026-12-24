@@ -221,6 +221,17 @@ class _StorageSettingsScreenState extends ConsumerState<StorageSettingsScreen> {
                   _chooseAuto(wifi: true, current: settings.autoDownloadWifi),
             ),
             SettingsRow(
+              label: L.of(context).storageSaveToGallery,
+              subtitle: L.of(context).storageSaveToGallerySub,
+              trailing: SettingsSwitch(
+                value: settings.saveToGallery,
+                semanticLabel: L.of(context).storageSaveToGallery,
+                onChanged: ref
+                    .read(appSettingsProvider.notifier)
+                    .setSaveToGallery,
+              ),
+            ),
+            SettingsRow(
               label: L.of(context).storageCallSaver,
               subtitle: L.of(context).storageCallSaverSub,
               trailing: SettingsSwitch(

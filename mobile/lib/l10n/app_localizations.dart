@@ -11748,13 +11748,13 @@ abstract class L {
   /// No description provided for @helpQCourier.
   ///
   /// In fr, this message translates to:
-  /// **'Comment devenir coursier Honam ?'**
+  /// **'Comment rejoindre Win Pokou ?'**
   String get helpQCourier;
 
   /// No description provided for @helpACourier.
   ///
   /// In fr, this message translates to:
-  /// **'Dans Plus, touche « Devenir coursier Honam » : identité, zones, wallet et règles d’or. Honam ouvre ville par ville.'**
+  /// **'Dans Plus, ouvre la carte Win Pokou : identité, zones, compte Mobile Money et règles d’or. Win Pokou ouvre ville par ville.'**
   String get helpACourier;
 
   /// No description provided for @helpQScam.
@@ -16649,7 +16649,7 @@ abstract class L {
   /// No description provided for @onbBabaAiNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.'**
+  /// **'Baba est une intelligence artificielle : seuls les messages que tu lui écris sont envoyés à son service d\'IA, après ton accord. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.'**
   String get onbBabaAiNotice;
 
   /// No description provided for @onbBabaReady.
@@ -28414,6 +28414,72 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos du message.'**
   String get groupReceiptsLoadFailed;
+
+  /// No description provided for @storageSaveToGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer dans la galerie'**
+  String get storageSaveToGallery;
+
+  /// No description provided for @storageSaveToGallerySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos reçues, automatiquement'**
+  String get storageSaveToGallerySub;
+
+  /// No description provided for @privacyScreenshots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Captures d\'écran'**
+  String get privacyScreenshots;
+
+  /// No description provided for @privacyScreenshotsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquées sur ta photo de profil et tes statuts'**
+  String get privacyScreenshotsSub;
+
+  /// No description provided for @aboutCopyright.
+  ///
+  /// In fr, this message translates to:
+  /// **'© 2026 P & ASSOCIÉS. Tous droits réservés.'**
+  String get aboutCopyright;
+
+  /// No description provided for @babaConsentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parler à Baba'**
+  String get babaConsentTitle;
+
+  /// No description provided for @babaConsentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Baba est une intelligence artificielle. Les messages que tu lui écris sont envoyés à son service d\'IA pour qu\'il te réponde. Il ne lit pas tes autres discussions. Es-tu d\'accord ?'**
+  String get babaConsentBody;
+
+  /// No description provided for @babaConsentAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte'**
+  String get babaConsentAccept;
+
+  /// No description provided for @babaConsentDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas maintenant'**
+  String get babaConsentDecline;
+
+  /// No description provided for @notifLockedPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone verrouillé'**
+  String get notifLockedPhone;
+
+  /// No description provided for @notifLockedPhoneSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sonne et vibre jusqu\'à ce que tu répondes ou refuses'**
+  String get notifLockedPhoneSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -1940,8 +1940,8 @@
   "helpAProof": "Turned on by a Pokou certified holder, it keeps deleted or edited messages visible, struck through. It is always shown at the top of the chat.",
   "helpQSms": "I don't receive the SMS code",
   "helpASms": "Check the number and network, then wait for the countdown to request a new code. Pokou will never ask you for this code, by message or call.",
-  "helpQCourier": "How do I become a Honam courier?",
-  "helpACourier": "In More, tap “Become a Honam courier”: identity, zones, wallet and golden rules. Honam opens city by city.",
+  "helpQCourier": "How do I join Win Pokou?",
+  "helpACourier": "In More, open the Win Pokou card: identity, zones, Mobile Money account and golden rules. Win Pokou opens city by city.",
   "helpQScam": "How do I spot a scam?",
   "helpAScam": "Beware of anyone asking for an SMS code, your PIN or an urgent payment. Pokou never does. Block and report the contact.",
   "helpSupport": "Contact support",
@@ -2763,7 +2763,7 @@
   "onbStart": "Let's go",
   "onbAiTag": "AI",
   "onbBabaRole": "Pokou assistant",
-  "onbBabaAiNotice": "Baba is an artificial intelligence. It does not read your other chats and will never ask you for a code received by SMS.",
+  "onbBabaAiNotice": "Baba is an artificial intelligence: only the messages you write to it are sent to its AI service, with your consent. It does not read your other chats and will never ask you for a code received by SMS.",
   "onbBabaReady": "Your account is ready, {name}! I'm here to help you get started with Pokou.",
   "@onbBabaReady": {
     "placeholders": {
@@ -4773,5 +4773,16 @@
   "groupReceiptsReadBy": "Read by",
   "groupReceiptsDeliveredTo": "Delivered to",
   "groupReceiptsRemaining": "Not delivered yet",
-  "groupReceiptsLoadFailed": "Couldn't load the message info."
+  "groupReceiptsLoadFailed": "Couldn't load the message info.",
+  "storageSaveToGallery": "Save to gallery",
+  "storageSaveToGallerySub": "Received photos, automatically",
+  "privacyScreenshots": "Screenshots",
+  "privacyScreenshotsSub": "Blocked on your profile photo and your statuses",
+  "aboutCopyright": "© 2026 P & ASSOCIÉS. All rights reserved.",
+  "babaConsentTitle": "Talk to Baba",
+  "babaConsentBody": "Baba is an artificial intelligence. The messages you write to it are sent to its AI service so it can answer you. It does not read your other chats. Do you agree?",
+  "babaConsentAccept": "I agree",
+  "babaConsentDecline": "Not now",
+  "notifLockedPhone": "Locked phone",
+  "notifLockedPhoneSub": "Rings and vibrates until you answer or decline"
 }

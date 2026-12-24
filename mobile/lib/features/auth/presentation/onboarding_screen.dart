@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -486,10 +489,32 @@ class _AvatarSlotState extends ConsumerState<_AvatarSlot> {
   void initState() {
     super.initState();
     _avatar = ref.read(authControllerProvider).user?.avatar;
+    // Sur un téléphone à court de mémoire, Android peut fermer Pokou pendant
+    // que l'appareil photo ou la galerie est ouvert : la photo choisie
+    // revenait alors à un écran d'inscription neuf, sans rien en dire. On la
+    // récupère ici (Android seulement).
+    if (!kIsWeb && Platform.isAndroid) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _recoverLost());
+    }
+  }
+
+  Future<void> _recoverLost() async {
+    try {
+      final lost = await ImagePicker().retrieveLostData();
+      final file = lost.file;
+      if (lost.isEmpty || file == null || !mounted) return;
+      await _cropAndUpload(file);
+    } catch (_) {
+      // Rien à récupérer : l'écran reste tel quel.
+    }
   }
 
   Future<void> _changeAvatar() async {
     final l = L.of(context);
+    // Le clavier du champ « Nom affiché » (focus automatique) est refermé
+    // avant d'ouvrir la feuille puis le sélecteur : sinon il revenait au
+    // moment même où le sélecteur du téléphone s'ouvrait.
+    FocusManager.instance.primaryFocus?.unfocus();
     final source = await showPokouSheet<ImageSource>(
       scrollable: true,
       context: context,
@@ -520,7 +545,11 @@ class _AvatarSlotState extends ConsumerState<_AvatarSlot> {
       imageQuality: ref.read(appSettingsProvider).imageUploadQuality,
     );
     if (picked == null || !mounted) return;
+    await _cropAndUpload(picked);
+  }
 
+  Future<void> _cropAndUpload(XFile picked) async {
+    final l = L.of(context);
     final bytes = await picked.readAsBytes();
     if (!mounted) return;
     final cropped = await cropSquareImage(context, bytes);

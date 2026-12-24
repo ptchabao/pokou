@@ -405,7 +405,8 @@ class _HonamCard extends ConsumerWidget {
     final order = orders.where((o) => !o.isFinished).firstOrNull;
     const ink = Colors.white;
     return _ModuleCard(
-      color: AppColors.feedbackSuccess,
+      // Jade de Honam (maquette du 21 déc.), accordé au bleu-vert de Tinda.
+      color: const Color(0xFF1B7F6E),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -6830,11 +6830,11 @@ class LRu extends L {
       'Проверь номер и сеть, затем дождись окончания отсчёта, чтобы запросить новый код. Pokou никогда не попросит этот код ни в сообщении, ни по звонку.';
 
   @override
-  String get helpQCourier => 'Как стать курьером Honam?';
+  String get helpQCourier => 'Как присоединиться к Win Pokou?';
 
   @override
   String get helpACourier =>
-      'В разделе «Ещё» нажми «Стать курьером Honam»: личность, зоны, кошелёк и золотые правила. Honam открывается город за городом.';
+      'В разделе «Ещё» открой карточку Win Pokou: личность, зоны, счёт Mobile Money и золотые правила. Win Pokou открывается город за городом.';
 
   @override
   String get helpQScam => 'Как распознать мошенничество?';
@@ -9996,7 +9996,7 @@ class LRu extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.';
+      'Баба — искусственный интеллект: только сообщения, которые вы ей пишете, отправляются в её ИИ-сервис, с вашего согласия. Она не читает другие ваши чаты и никогда не попросит код из SMS.';
 
   @override
   String onbBabaReady(String name) {
@@ -17442,4 +17442,40 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String get storageSaveToGallery => 'Сохранять в галерею';
+
+  @override
+  String get storageSaveToGallerySub => 'Полученные фото, автоматически';
+
+  @override
+  String get privacyScreenshots => 'Скриншоты';
+
+  @override
+  String get privacyScreenshotsSub =>
+      'Заблокированы для фото профиля и статусов';
+
+  @override
+  String get aboutCopyright => '© 2026 P & ASSOCIÉS. Все права защищены.';
+
+  @override
+  String get babaConsentTitle => 'Разговор с Бабой';
+
+  @override
+  String get babaConsentBody =>
+      'Баба — искусственный интеллект. Сообщения, которые вы ей пишете, отправляются в её ИИ-сервис, чтобы она могла ответить. Она не читает другие ваши чаты. Вы согласны?';
+
+  @override
+  String get babaConsentAccept => 'Согласен';
+
+  @override
+  String get babaConsentDecline => 'Не сейчас';
+
+  @override
+  String get notifLockedPhone => 'Телефон заблокирован';
+
+  @override
+  String get notifLockedPhoneSub =>
+      'Звонит и вибрирует, пока ты не ответишь или не отклонишь';
 }

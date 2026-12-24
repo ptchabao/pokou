@@ -6753,11 +6753,11 @@ class LEn extends L {
       'Check the number and network, then wait for the countdown to request a new code. Pokou will never ask you for this code, by message or call.';
 
   @override
-  String get helpQCourier => 'How do I become a Honam courier?';
+  String get helpQCourier => 'How do I join Win Pokou?';
 
   @override
   String get helpACourier =>
-      'In More, tap “Become a Honam courier”: identity, zones, wallet and golden rules. Honam opens city by city.';
+      'In More, open the Win Pokou card: identity, zones, Mobile Money account and golden rules. Win Pokou opens city by city.';
 
   @override
   String get helpQScam => 'How do I spot a scam?';
@@ -9907,7 +9907,7 @@ class LEn extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba is an artificial intelligence. It does not read your other chats and will never ask you for a code received by SMS.';
+      'Baba is an artificial intelligence: only the messages you write to it are sent to its AI service, with your consent. It does not read your other chats and will never ask you for a code received by SMS.';
 
   @override
   String onbBabaReady(String name) {
@@ -17329,4 +17329,40 @@ class LEn extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'Couldn\'t load the message info.';
+
+  @override
+  String get storageSaveToGallery => 'Save to gallery';
+
+  @override
+  String get storageSaveToGallerySub => 'Received photos, automatically';
+
+  @override
+  String get privacyScreenshots => 'Screenshots';
+
+  @override
+  String get privacyScreenshotsSub =>
+      'Blocked on your profile photo and your statuses';
+
+  @override
+  String get aboutCopyright => '© 2026 P & ASSOCIÉS. All rights reserved.';
+
+  @override
+  String get babaConsentTitle => 'Talk to Baba';
+
+  @override
+  String get babaConsentBody =>
+      'Baba is an artificial intelligence. The messages you write to it are sent to its AI service so it can answer you. It does not read your other chats. Do you agree?';
+
+  @override
+  String get babaConsentAccept => 'I agree';
+
+  @override
+  String get babaConsentDecline => 'Not now';
+
+  @override
+  String get notifLockedPhone => 'Locked phone';
+
+  @override
+  String get notifLockedPhoneSub =>
+      'Rings and vibrates until you answer or decline';
 }

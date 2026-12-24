@@ -6744,11 +6744,11 @@ class LAr extends L {
       'تحقق من الرقم والشبكة، ثم انتظر انتهاء العد التنازلي لطلب رمز جديد. لن يطلب منك Pokou هذا الرمز أبدًا، لا برسالة ولا بمكالمة.';
 
   @override
-  String get helpQCourier => 'كيف أصبح مندوب توصيل في Honam؟';
+  String get helpQCourier => 'كيف أنضم إلى Win Pokou؟';
 
   @override
   String get helpACourier =>
-      'في «المزيد»، اضغط «كن مندوب Honam»: الهوية والمناطق والمحفظة والقواعد الذهبية. يفتح Honam مدينةً تلو الأخرى.';
+      'في «المزيد»، افتح بطاقة Win Pokou: الهوية والمناطق وحساب Mobile Money والقواعد الذهبية. يفتح Win Pokou مدينةً تلو الأخرى.';
 
   @override
   String get helpQScam => 'كيف أكتشف عملية احتيال؟';
@@ -9875,7 +9875,7 @@ class LAr extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.';
+      'بابا ذكاء اصطناعي: لا تُرسل إلى خدمة الذكاء الاصطناعي الخاصة به سوى الرسائل التي تكتبها له، وبموافقتك. لا يقرأ محادثاتك الأخرى ولن يطلب منك أبدًا رمزًا وصلك عبر الرسائل القصيرة.';
 
   @override
   String onbBabaReady(String name) {
@@ -17282,4 +17282,38 @@ class LAr extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
+
+  @override
+  String get storageSaveToGallery => 'الحفظ في المعرض';
+
+  @override
+  String get storageSaveToGallerySub => 'الصور المستلمة، تلقائيًا';
+
+  @override
+  String get privacyScreenshots => 'لقطات الشاشة';
+
+  @override
+  String get privacyScreenshotsSub => 'محظورة على صورة ملفك الشخصي وحالاتك';
+
+  @override
+  String get aboutCopyright => '© 2026 P & ASSOCIÉS. جميع الحقوق محفوظة.';
+
+  @override
+  String get babaConsentTitle => 'التحدث مع بابا';
+
+  @override
+  String get babaConsentBody =>
+      'بابا ذكاء اصطناعي. تُرسل الرسائل التي تكتبها له إلى خدمة الذكاء الاصطناعي الخاصة به ليتمكن من الرد عليك. لا يقرأ محادثاتك الأخرى. هل توافق؟';
+
+  @override
+  String get babaConsentAccept => 'أوافق';
+
+  @override
+  String get babaConsentDecline => 'ليس الآن';
+
+  @override
+  String get notifLockedPhone => 'الهاتف مقفل';
+
+  @override
+  String get notifLockedPhoneSub => 'يرنّ ويهتزّ حتى تردّ أو ترفض';
 }
