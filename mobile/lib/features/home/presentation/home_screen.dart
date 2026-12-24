@@ -401,7 +401,7 @@ class _KoryCard extends ConsumerWidget {
   }
 }
 
-/// La carte Honam (maquette p.14) : verte (#1E7A46), « Honam · Pharmacies »,
+/// La carte Honam (maquette du 21 déc.) : jade (#1B7F6E), « Honam · Pharmacies »,
 /// « Tout voir », la commande en cours s'il y en a une, et « Envoyer une
 /// ordonnance ».
 class _HonamCard extends ConsumerWidget {

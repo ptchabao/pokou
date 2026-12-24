@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokou/core/country/country_config.dart';
-import 'package:pokou/core/theme/app_colors.dart';
 import 'package:pokou/features/contacts/data/conversation_summary.dart';
 import 'package:pokou/features/contacts/presentation/discussions_controller.dart';
 import 'package:pokou/features/griot/data/griot_models.dart';
@@ -169,7 +168,7 @@ void main() {
     expect(find.textContaining('Assimé'), findsNothing);
   });
 
-  testWidgets('la carte Honam de l’accueil est verte (#1E7A46)', (
+  testWidgets('la carte Honam de l’accueil est jade (#1B7F6E, maquette du 21 déc.)', (
     tester,
   ) async {
     final container = ProviderContainer(
@@ -209,7 +208,7 @@ void main() {
       boxes.any(
         (b) =>
             b.decoration is BoxDecoration &&
-            (b.decoration as BoxDecoration).color == AppColors.feedbackSuccess,
+            (b.decoration as BoxDecoration).color == const Color(0xFF1B7F6E),
       ),
       isTrue,
     );
