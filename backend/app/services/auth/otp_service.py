@@ -177,7 +177,7 @@ def _send_whatsapp_otp(phone: str, code: str) -> None:
 #: le code a expiré sans jamais arriver. Refaire partir un SMS par le même
 #: chemin qui vient d'échouer coûte un message pour rien ; et si la personne
 #: demande WhatsApp, c'est qu'elle sait que WhatsApp lui arrive.
-OTP_CHANNELS = ("both", "sms", "whatsapp")
+OTP_CHANNELS = ("both", "sms", "whatsapp", "call")
 
 
 def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") -> int:
@@ -246,7 +246,9 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
     # affiché reste le nôtre (le renvoi est permis au bout de 50 s), mais le
     # code reste valable tant que Twilio l'accepte (10 minutes).
     if not is_review and twilio_verify.configured():
-        verify_channel = "whatsapp" if channel == "whatsapp" else "sms"
+        # « call » : Twilio Verify lit le code à voix haute (INS-2, « Recevoir
+        # le code par appel »). Sans Verify, pas d'appel possible (plus bas).
+        verify_channel = channel if channel in ("whatsapp", "call") else "sms"
         if twilio_verify.start(db, phone, verify_channel):
             db.add(PhoneOTP(
                 phone=phone,
@@ -256,7 +258,13 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
             db.commit()
             logger.info("[OTP] Code confié à Twilio Verify pour %s (canal: %s)", phone, verify_channel)
             return ttl_seconds
+        if channel == "call":
+            raise OTPInvalidError("L'appel n'est pas disponible pour le moment. Réessaie par SMS.")
         logger.warning("[OTP] Twilio Verify indisponible pour %s : code Pokou par SMS", phone)
+    elif channel == "call" and not is_review:
+        # Pas de Verify : aucune voie d'appel vocal, et ne PAS retomber sur
+        # un SMS que la personne n'a pas demandé.
+        raise OTPInvalidError("L'appel n'est pas disponible pour le moment. Réessaie par SMS.")
 
     validity = REVIEW_OTP_TTL_MINUTES * 60 if is_review else OTP_CODE_VALIDITY_SECONDS
     otp = PhoneOTP(

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -323,6 +322,17 @@ class LRu extends L {
 
   @override
   String get authCodeSentWhatsapp => 'Новый код отправлен в WhatsApp.';
+
+  @override
+  String get otpCallByPhone => 'Получить код по звонку';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'Получить код по звонку (через $time)';
+  }
+
+  @override
+  String get otpCallSent => 'Вам позвонят и продиктуют код.';
 
   @override
   String get chatsPin => 'Закрепить';
@@ -5045,6 +5055,35 @@ class LRu extends L {
   String get moreCertifiedTitle => 'Pokou certifié';
 
   @override
+  String get moreCertifiedSub =>
+      'Подтверждённое имя и режим доказательств · пробный месяц';
+
+  @override
+  String get accountEmailTitle => 'Адрес электронной почты';
+
+  @override
+  String get accountEmailSub =>
+      'Необязательно · чтобы связаться с вами при необходимости';
+
+  @override
+  String get accountEmailAdd => 'Добавить';
+
+  @override
+  String get accountEmailHint => 'your.address@example.com';
+
+  @override
+  String get accountEmailSave => 'Сохранить';
+
+  @override
+  String get accountEmailRemove => 'Удалить адрес';
+
+  @override
+  String get accountEmailSaved => 'Адрес сохранён.';
+
+  @override
+  String get accountEmailRemoved => 'Адрес удалён.';
+
+  @override
   String get moreCertifiedBody =>
       'Подтверждённая личность и режим доказательства: скоро.';
 
@@ -5285,6 +5324,9 @@ class LRu extends L {
   String get legalTerms => 'Условия использования';
 
   @override
+  String get legalSales => 'Общие условия продажи';
+
+  @override
   String get legalUnavailable => 'Документ пока недоступен.';
 
   @override
@@ -5296,7 +5338,8 @@ class LRu extends L {
   String get onbProfileTitle => 'Ваш профиль';
 
   @override
-  String get onbProfileBody => 'Это имя увидят ваши контакты.';
+  String get onbProfileBody =>
+      'Ваше имя или псевдоним, не более 25 символов. Фото необязательно.';
 
   @override
   String get onbDisplayName => 'Отображаемое имя';
@@ -6787,11 +6830,11 @@ class LRu extends L {
       'Проверь номер и сеть, затем дождись окончания отсчёта, чтобы запросить новый код. Pokou никогда не попросит этот код ни в сообщении, ни по звонку.';
 
   @override
-  String get helpQCourier => 'Как стать курьером Honam?';
+  String get helpQCourier => 'Как присоединиться к Win Pokou?';
 
   @override
   String get helpACourier =>
-      'В разделе «Ещё» нажми «Стать курьером Honam»: личность, зоны, кошелёк и золотые правила. Honam открывается город за городом.';
+      'В разделе «Ещё» открой карточку Win Pokou: личность, зоны, счёт Mobile Money и золотые правила. Win Pokou открывается город за городом.';
 
   @override
   String get helpQScam => 'Как распознать мошенничество?';
@@ -7851,7 +7894,7 @@ class LRu extends L {
 
   @override
   String get welcomeBackOrder =>
-      'Сначала чаты и режим доказательств; фото и видео — потом, при открытии каждого чата.';
+      'Сначала чаты и режим доказательств; фото и видео — потом, по Wi-Fi.';
 
   @override
   String get welcomeBackOldPhone => 'Старый телефон будет отключён.';
@@ -7870,7 +7913,7 @@ class LRu extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done из $total чатов. Фото и видео — потом, при открытии.';
+    return '$done из $total чатов. Фото и видео — потом, по Wi‑Fi.';
   }
 
   @override
@@ -9953,7 +9996,7 @@ class LRu extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.';
+      'Баба — искусственный интеллект: только сообщения, которые вы ей пишете, отправляются в её ИИ-сервис, с вашего согласия. Она не читает другие ваши чаты и никогда не попросит код из SMS.';
 
   @override
   String onbBabaReady(String name) {
@@ -14982,7 +15025,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -17398,4 +17442,40 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String get storageSaveToGallery => 'Сохранять в галерею';
+
+  @override
+  String get storageSaveToGallerySub => 'Полученные фото, автоматически';
+
+  @override
+  String get privacyScreenshots => 'Скриншоты';
+
+  @override
+  String get privacyScreenshotsSub =>
+      'Заблокированы для фото профиля и статусов';
+
+  @override
+  String get aboutCopyright => '© 2026 P & ASSOCIÉS. Все права защищены.';
+
+  @override
+  String get babaConsentTitle => 'Разговор с Бабой';
+
+  @override
+  String get babaConsentBody =>
+      'Баба — искусственный интеллект. Сообщения, которые вы ей пишете, отправляются в её ИИ-сервис, чтобы она могла ответить. Она не читает другие ваши чаты. Вы согласны?';
+
+  @override
+  String get babaConsentAccept => 'Согласен';
+
+  @override
+  String get babaConsentDecline => 'Не сейчас';
+
+  @override
+  String get notifLockedPhone => 'Телефон заблокирован';
+
+  @override
+  String get notifLockedPhoneSub =>
+      'Звонит и вибрирует, пока ты не ответишь или не отклонишь';
 }

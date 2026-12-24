@@ -11,6 +11,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../core/crypto/media_cipher.dart';
+import '../../../core/media/media_export.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/app_settings.dart';
@@ -328,13 +329,29 @@ class _ImageMessageBubbleState extends ConsumerState<ImageMessageBubble> {
         );
   }
 
-  Future<File> _resolve() => ref
-      .read(mediaRepositoryProvider)
-      .resolveLocalFile(
-        widget.media.id,
-        extension: mediaExtension(widget.media),
-        mediaKey: widget.mediaKey,
+  Future<File> _resolve({bool fresh = false}) async {
+    final file = await ref
+        .read(mediaRepositoryProvider)
+        .resolveLocalFile(
+          widget.media.id,
+          extension: mediaExtension(widget.media),
+          mediaKey: widget.mediaKey,
+        );
+    // « Enregistrer dans la galerie » : une photo qu'on vient de recevoir
+    // y est copiée ; une photo déjà sur l'appareil ne l'est pas deux fois.
+    if (fresh && ref.read(appSettingsProvider).saveToGallery) {
+      unawaited(
+        MediaExport(
+          repository: ref.read(mediaRepositoryProvider),
+        ).saveToGallery(
+          mediaAssetId: widget.media.id,
+          extension: mediaExtension(widget.media),
+          isVideo: false,
+        ),
       );
+    }
+    return file;
+  }
 
   /// Le fichier en cache s'est révélé illisible (tronqué, ou d'une version
   /// qui y rangeait le chiffré) : il est effacé et retéléchargé UNE fois.
@@ -384,7 +401,7 @@ class _ImageMessageBubbleState extends ConsumerState<ImageMessageBubble> {
     if (ref
         .read(appSettingsProvider)
         .autoDownloads(mimeType: widget.media.mimeType, onWifi: onWifi)) {
-      final fut = _resolve();
+      final fut = _resolve(fresh: true);
       fut.then((f) {
         if (mounted) setState(() => _cachedFile = f);
       });
@@ -418,7 +435,7 @@ class _ImageMessageBubbleState extends ConsumerState<ImageMessageBubble> {
       return _Placeholder(
         media: widget.media,
         onTap: () => setState(() {
-          final fut = _resolve();
+          final fut = _resolve(fresh: true);
           fut.then((f) {
             if (mounted) setState(() => _cachedFile = f);
           });

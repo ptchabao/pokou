@@ -32,14 +32,24 @@ class AccountSecurityRepository {
         body: {'current_pin': current, 'new_pin': next},
       );
 
-  Future<void> disablePin(String current) => _api.delete(
-    '/account-privacy/two-step',
-    body: {'current_pin': current},
-  );
+  Future<void> disablePin(String current) =>
+      _api.delete('/account-privacy/two-step', body: {'current_pin': current});
 
   /// Le rappel « de temps en temps » : vérifie le code sans rien changer.
   Future<void> verifyPin(String pin) =>
       _api.post('/account-privacy/two-step/verify', body: {'pin': pin});
+
+  /// L'adresse e-mail facultative (jamais utilisée pour le code PIN).
+  Future<String?> email() async =>
+      (await _api.get('/account-privacy/email')
+              as Map<String, dynamic>)['email']
+          as String?;
+
+  /// `null` ou vide : l'adresse est retirée.
+  Future<String?> setEmail(String? email) async =>
+      (await _api.put('/account-privacy/email', body: {'email': email})
+              as Map<String, dynamic>)['email']
+          as String?;
 
   /// Profil, contacts et réglages, tels que le serveur les connaît.
   Future<Map<String, dynamic>> exportData() async =>
@@ -52,4 +62,8 @@ final accountSecurityRepositoryProvider = Provider<AccountSecurityRepository>(
 
 final accountPinEnabledProvider = FutureProvider.autoDispose<bool>(
   (ref) => ref.watch(accountSecurityRepositoryProvider).pinEnabled(),
+);
+
+final accountEmailProvider = FutureProvider.autoDispose<String?>(
+  (ref) => ref.watch(accountSecurityRepositoryProvider).email(),
 );

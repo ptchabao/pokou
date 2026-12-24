@@ -711,7 +711,7 @@ async def update_current_user_info(
 #: Version des conditions d'utilisation acceptées. À changer quand le texte
 #: change : `needs_onboarding` redevient vrai et l'écran est présenté de
 #: nouveau à la prochaine connexion.
-TERMS_VERSION = "2026-10"
+TERMS_VERSION = "2026-12"
 
 
 @router.post("/me/consents", response_model=UserResponse)

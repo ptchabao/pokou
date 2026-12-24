@@ -143,6 +143,12 @@ class NotificationsSettingsScreen extends ConsumerWidget {
                 onChanged: controller.setCallVibrate,
               ),
             ),
+            // Information : l'appel entrant sonne en plein écran, téléphone
+            // verrouillé, quoi qu'on règle ici.
+            SettingsRow(
+              label: l.notifLockedPhone,
+              subtitle: l.notifLockedPhoneSub,
+            ),
           ],
         ),
         if (services.isNotEmpty) ...[

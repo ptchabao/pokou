@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -319,6 +318,17 @@ class LIt extends L {
 
   @override
   String get authCodeSentWhatsapp => 'Nuovo codice inviato su WhatsApp.';
+
+  @override
+  String get otpCallByPhone => 'Ricevi il codice con una chiamata';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'Ricevi il codice con una chiamata (tra $time)';
+  }
+
+  @override
+  String get otpCallSent => 'Riceverai una chiamata che ti leggerà il codice.';
 
   @override
   String get chatsPin => 'Fissa';
@@ -4056,7 +4066,8 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one:
+          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -4998,6 +5009,34 @@ class LIt extends L {
   String get moreCertifiedTitle => 'Pokou certificato';
 
   @override
+  String get moreCertifiedSub =>
+      'Nome verificato e modalità prova · prova di un mese';
+
+  @override
+  String get accountEmailTitle => 'Indirizzo e-mail';
+
+  @override
+  String get accountEmailSub => 'Facoltativo · per contattarti se serve';
+
+  @override
+  String get accountEmailAdd => 'Aggiungi';
+
+  @override
+  String get accountEmailHint => 'tuo.indirizzo@esempio.com';
+
+  @override
+  String get accountEmailSave => 'Salva';
+
+  @override
+  String get accountEmailRemove => 'Rimuovi l’indirizzo';
+
+  @override
+  String get accountEmailSaved => 'Indirizzo e-mail salvato.';
+
+  @override
+  String get accountEmailRemoved => 'Indirizzo e-mail rimosso.';
+
+  @override
   String get moreCertifiedBody =>
       'Identità verificata e modalità prova: in arrivo.';
 
@@ -5239,6 +5278,9 @@ class LIt extends L {
   String get legalTerms => 'Condizioni d\'uso';
 
   @override
+  String get legalSales => 'Condizioni generali di vendita';
+
+  @override
   String get legalUnavailable => 'Documento al momento non disponibile.';
 
   @override
@@ -5250,7 +5292,8 @@ class LIt extends L {
   String get onbProfileTitle => 'Il tuo profilo';
 
   @override
-  String get onbProfileBody => 'È il nome che vedranno i tuoi contatti.';
+  String get onbProfileBody =>
+      'Il tuo nome o un soprannome, al massimo 25 caratteri. La foto è facoltativa.';
 
   @override
   String get onbDisplayName => 'Nome visualizzato';
@@ -6754,11 +6797,11 @@ class LIt extends L {
       'Controlla il numero e la rete, poi attendi la fine del conto alla rovescia per richiedere un codice. Pokou non ti chiederà mai questo codice, né per messaggio né per chiamata.';
 
   @override
-  String get helpQCourier => 'Come diventare corriere Honam?';
+  String get helpQCourier => 'Come entrare in Win Pokou?';
 
   @override
   String get helpACourier =>
-      'In Altro, tocca «Diventa corriere Honam»: identità, zone, wallet e regole d\'oro. Honam apre città per città.';
+      'In Altro, apri la scheda Win Pokou: identità, zone, conto Mobile Money e regole d\'oro. Win Pokou apre città per città.';
 
   @override
   String get helpQScam => 'Come riconoscere una truffa?';
@@ -7818,7 +7861,7 @@ class LIt extends L {
 
   @override
   String get welcomeBackOrder =>
-      'Prima le chat e lo stato della modalità prova; foto e video dopo, all’apertura di ogni chat.';
+      'Prima le chat e lo stato della modalità prova; foto e video dopo, con il Wi-Fi.';
 
   @override
   String get welcomeBackOldPhone =>
@@ -7839,7 +7882,7 @@ class LIt extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done chat su $total. Foto e video dopo, all’apertura.';
+    return '$done chat su $total. Foto e video dopo, con il Wi‑Fi.';
   }
 
   @override
@@ -9920,7 +9963,7 @@ class LIt extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.';
+      'Baba è un\'intelligenza artificiale: solo i messaggi che le scrivi vengono inviati al suo servizio di IA, con il tuo consenso. Non legge le tue altre chat e non ti chiederà mai un codice ricevuto per SMS.';
 
   @override
   String onbBabaReady(String name) {
@@ -14942,7 +14985,8 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one:
+          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }
@@ -17383,4 +17427,41 @@ class LIt extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Impossibile caricare le info del messaggio.';
+
+  @override
+  String get storageSaveToGallery => 'Salva nella galleria';
+
+  @override
+  String get storageSaveToGallerySub => 'Foto ricevute, automaticamente';
+
+  @override
+  String get privacyScreenshots => 'Schermate';
+
+  @override
+  String get privacyScreenshotsSub =>
+      'Bloccate sulla tua foto del profilo e sui tuoi stati';
+
+  @override
+  String get aboutCopyright =>
+      '© 2026 P & ASSOCIÉS. Tutti i diritti riservati.';
+
+  @override
+  String get babaConsentTitle => 'Parla con Baba';
+
+  @override
+  String get babaConsentBody =>
+      'Baba è un\'intelligenza artificiale. I messaggi che le scrivi vengono inviati al suo servizio di IA per risponderti. Non legge le tue altre chat. Sei d\'accordo?';
+
+  @override
+  String get babaConsentAccept => 'Accetto';
+
+  @override
+  String get babaConsentDecline => 'Non ora';
+
+  @override
+  String get notifLockedPhone => 'Telefono bloccato';
+
+  @override
+  String get notifLockedPhoneSub =>
+      'Squilla e vibra finché non rispondi o rifiuti';
 }

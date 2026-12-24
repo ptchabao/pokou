@@ -38,6 +38,8 @@ class AppSettings {
     this.autoDownloadMobile = AutoDownload.none,
     this.autoDownloadWifi = AutoDownload.photos,
     this.callDataSaver = true,
+    this.saveToGallery = false,
+    this.babaAiConsent = false,
     this.localeCode,
     this.phoneCountryIso,
     this.themeMode = ThemeMode.system,
@@ -85,6 +87,14 @@ class AppSettings {
   /// REG-2 · Économiser les données pendant les appels : vidéo en qualité
   /// réduite, appel plus stable.
   final bool callDataSaver;
+
+  /// « Enregistrer dans la galerie » : les photos reçues et téléchargées
+  /// sont aussi copiées dans la galerie du téléphone (réglage du 11 déc.).
+  final bool saveToGallery;
+
+  /// Accord donné à Baba d'envoyer les messages qu'on lui écrit vers son
+  /// service d'IA (règle Apple 5.1.2). Demandé avant la première question.
+  final bool babaAiConsent;
 
   /// Ce média peut-il se télécharger tout seul sur ce réseau ?
   bool autoDownloads({required String mimeType, required bool onWifi}) {
@@ -140,6 +150,8 @@ class AppSettings {
     AutoDownload? autoDownloadMobile,
     AutoDownload? autoDownloadWifi,
     bool? callDataSaver,
+    bool? saveToGallery,
+    bool? babaAiConsent,
     String? localeCode,
     String? phoneCountryIso,
     ThemeMode? themeMode,
@@ -159,6 +171,8 @@ class AppSettings {
       autoDownloadMobile: autoDownloadMobile ?? this.autoDownloadMobile,
       autoDownloadWifi: autoDownloadWifi ?? this.autoDownloadWifi,
       callDataSaver: callDataSaver ?? this.callDataSaver,
+      saveToGallery: saveToGallery ?? this.saveToGallery,
+      babaAiConsent: babaAiConsent ?? this.babaAiConsent,
       // `clearLocale` explicite : sans lui, on ne pourrait jamais REVENIR à
       // la langue du téléphone, puisque passer `null` veut dire « ne change
       // pas » dans un copyWith.
@@ -183,6 +197,8 @@ class AppSettings {
     'auto_download_mobile': autoDownloadMobile.name,
     'auto_download_wifi': autoDownloadWifi.name,
     'call_data_saver': callDataSaver,
+    'save_to_gallery': saveToGallery,
+    'baba_ai_consent': babaAiConsent,
     'locale_code': localeCode,
     'phone_country_iso': phoneCountryIso,
     'theme_mode': themeMode.name,
@@ -210,6 +226,8 @@ class AppSettings {
       AutoDownload.photos,
     ),
     callDataSaver: json['call_data_saver'] as bool? ?? true,
+    saveToGallery: json['save_to_gallery'] as bool? ?? false,
+    babaAiConsent: json['baba_ai_consent'] as bool? ?? false,
     localeCode: json['locale_code'] as String?,
     phoneCountryIso: json['phone_country_iso'] as String?,
     themeMode: _themeModeFrom(json['theme_mode'] as String?),
@@ -283,6 +301,12 @@ class AppSettingsController extends StateNotifier<AppSettings> {
 
   Future<void> setCallDataSaver(bool value) =>
       _persist(state.copyWith(callDataSaver: value));
+
+  Future<void> setSaveToGallery(bool value) =>
+      _persist(state.copyWith(saveToGallery: value));
+
+  Future<void> setBabaAiConsent(bool value) =>
+      _persist(state.copyWith(babaAiConsent: value));
 
   Future<void> setThemeMode(ThemeMode value) =>
       _persist(state.copyWith(themeMode: value));

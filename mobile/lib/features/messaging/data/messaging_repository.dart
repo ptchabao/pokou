@@ -693,12 +693,22 @@ class MessagingRepository {
   /// Marque lus, EN UN SEUL APPEL, les messages de [messageIds]. Un serveur
   /// qui ne connaît pas encore la route répond 404/405 : on retombe alors
   /// sur l'ancienne, message par message.
-  Future<void> markReadBatch(List<String> messageIds) async {
+  ///
+  /// [upToMessageId] couvre aussi tout ce qui précède, même hors de la
+  /// fenêtre chargée à l'écran : sans lui, des non-lus plus anciens gardaient
+  /// leur pastille dans la liste après l'ouverture de la discussion.
+  Future<void> markReadBatch(
+    List<String> messageIds, {
+    String? upToMessageId,
+  }) async {
     if (messageIds.isEmpty) return;
     try {
       await _api.post(
         '/messages/read-batch',
-        body: {'message_ids': messageIds},
+        body: {
+          'message_ids': messageIds,
+          if (upToMessageId != null) 'up_to_message_id': upToMessageId,
+        },
       );
     } on ApiException catch (e) {
       if (e.statusCode != 404 && e.statusCode != 405) rethrow;
@@ -735,9 +745,10 @@ class MessagingRepository {
   Future<DirectProofMode> setProofMode(int contactUserId, bool enabled) async =>
       DirectProofMode.fromJson(
         await _api.put(
-          '/messages/$contactUserId/proof-mode',
-          body: {'enabled': enabled},
-        ) as Map<String, dynamic>,
+              '/messages/$contactUserId/proof-mode',
+              body: {'enabled': enabled},
+            )
+            as Map<String, dynamic>,
       );
 
   // ── Messages éphémères à deux ───────────────────────────────────────────
@@ -753,9 +764,10 @@ class MessagingRepository {
     int? seconds,
   ) async => DirectDisappearing.fromJson(
     await _api.put(
-      '/messages/$contactUserId/disappearing',
-      body: {'seconds': seconds},
-    ) as Map<String, dynamic>,
+          '/messages/$contactUserId/disappearing',
+          body: {'seconds': seconds},
+        )
+        as Map<String, dynamic>,
   );
 
   /// Pose OU remplace sa réaction (une seule par personne et par message,

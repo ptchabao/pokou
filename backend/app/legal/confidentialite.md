@@ -1,259 +1,179 @@
 # Politique de confidentialité de Pokou
 
-Dernière mise à jour : 25 novembre 2026.
+> Dernière mise à jour : 21 décembre 2026.
+> Cette politique explique quelles données Pokou collecte, pourquoi, avec qui elles sont partagées, combien de temps elles sont gardées et comment exercer tes droits. Elle couvre toute l'application : Discussions, Kory, Honam, Assimé et Baba.
+> L'essentiel : Pokou ne vend pas tes données. Pokou ne touche pas ton argent : les paiements de Kory, de Honam et d'Assimé se font directement entre les personnes, hors de Pokou. Ton ordonnance n'est transmise qu'à la pharmacie que tu choisis. Baba ne lit pas tes discussions. Ton carnet d'adresses n'est pas conservé.
 
-Cette politique explique quelles données l'application Pokou et le site
-pokou.app utilisent, pourquoi, avec qui elles sont partagées, combien de
-temps elles sont gardées et comment exercer vos droits. Elle s'applique à
-la messagerie (discussions, groupes, appels, statuts) et aux services
-Kory, HONAM et Assimé, ainsi qu'à Baba, l'assistant de l'application.
+## 1. Qui est responsable de tes données
 
-## 1. Qui est responsable de vos données
+P & Associés, société à responsabilité limitée au capital de 2 000 000 FCFA, immatriculée au RCCM de Lomé sous le numéro TG-LFW-01-2026-B12-00635, dont le siège est immeuble La Marmite du Terroir, face à Ecobank Totsi, quartier Totsi, à Lomé (« Pokou », « nous »), édite Pokou et est responsable des traitements décrits ici.
 
-Pokou, éditeur de l'application Pokou et du site pokou.app, est
-responsable du traitement de vos données.
+- Contact pour tes données : legalite@pokou.app
+- Correspondant à la protection des données : M. Tchabao Pondikpa, legalite@pokou.app
+- Représentante dans l'Union européenne : Mme Orphélia Parbey, legalite@pokou.app
 
-Pour toute question sur vos données, pour exercer vos droits ou pour
-toute aide, écrivez au support : **support@pokou.app**.
+Les pharmacies inscrites sur Honam sont responsables des ordonnances qu'elles reçoivent pour délivrer tes médicaments, au titre de leur activité de pharmacien.
 
-## 2. Les données que nous utilisons
+## 2. Les données que nous collectons
 
-### Votre compte
+Nous collectons seulement ce qui sert au module que tu utilises. Si tu n'utilises pas un module, ses données ne sont pas collectées.
 
-- Votre numéro de téléphone : il crée le compte et sert à vous connecter
-  par un code reçu par SMS.
-- Le nom affiché et, si vous le choisissez, une photo de profil et une
-  description.
-- Vos réglages : langue, thème, confidentialité, notifications, code PIN
-  (le code PIN reste sur votre téléphone).
-- Vos choix de consentement : statistiques d'usage et communications
-  marketing, deux choix distincts, refusés par défaut.
+### Compte
 
-### Vos discussions et vos appels
+Numéro de téléphone, nom affiché, photo de profil, texte « à propos », langue, réglages. Le code PIN ne reste pas sur ton téléphone. Source : toi.
 
-- **Messages privés et messages de groupe** : ils sont chiffrés de bout en
-  bout sur votre téléphone avant d'être envoyés. Nos serveurs les
-  conservent sous forme chiffrée pour les distribuer à vos
-  correspondants et à vos autres appareils, mais ne peuvent pas les lire.
-- **Photos, vidéos, notes vocales et documents** envoyés dans une
-  discussion : chiffrés sur votre téléphone avant l'envoi, comme les
-  messages.
-- **Appels audio et vidéo** : passés par notre propre serveur d'appels,
-  avec un chiffrement de bout en bout. Nous ne les enregistrons pas.
-- **Informations nécessaires à l'acheminement** : qui écrit à qui, à
-  quelle heure, l'état de distribution et de lecture, la durée des
-  appels. Elles ne sont pas chiffrées de bout en bout, car le serveur en
-  a besoin pour faire fonctionner le service.
-- **Statuts** : visibles par les personnes que vous choisissez, ils
-  disparaissent après 24 heures.
-- **Position partagée** dans une discussion : envoyée seulement quand vous
-  le décidez, chiffrée comme un message.
+### Contacts
 
-### Votre carnet d'adresses
+Numéros de ton carnet d'adresses, comparés sous une forme protégée pour retrouver les contacts déjà inscrits. Le carnet n'est pas conservé. Source : ton téléphone, si tu l'autorises.
 
-Si vous l'autorisez, l'application envoie à nos serveurs, par une
-connexion chiffrée, les numéros et les noms de votre carnet d'adresses,
-pour trouver ceux de vos contacts qui utilisent déjà Pokou. Les numéros
-qui ne correspondent à aucun compte Pokou ne sont pas conservés. Les
-contacts trouvés sont ajoutés à votre liste de contacts Pokou, avec le nom
-que vous leur avez donné. Vous pouvez refuser cette autorisation et
-ajouter vos contacts à la main.
+### Discussions
 
-### Kory (cagnottes, tontines, cotisations)
+Messages, photos, vidéos, documents, notes vocales, statuts, groupes et leurs membres, journal des appels (qui, quand, durée). Source : toi et tes contacts.
 
-- Les collectes que vous créez ou rejoignez, leurs membres, les montants
-  que vous déclarez et leur statut (annoncé, confirmé).
-- **Pokou ne touche pas votre argent** : les versements se font
-  directement d'un wallet mobile money à un autre. Nous ne connaissons
-  jamais votre solde ni vos identifiants mobile money.
+### Pokou certifié et Pro
 
-### HONAM (pharmacies et livraison)
+Nom affiché, comparé au nom du titulaire du compte Mobile Money qui paie l'abonnement ; pour Pro, nom commercial et [justificatifs] ; état de l'abonnement ; messages supprimés gardés par le mode preuve ; exports PDF. Source : toi, CashPay.
 
-- **La photo de votre ordonnance est une donnée de santé.** Elle est
-  transmise uniquement à la pharmacie que vous choisissez, pour qu'elle
-  prépare un devis.
-- Votre commande, le devis, l'adresse ou la position de livraison et le
-  numéro à joindre, partagés avec la pharmacie et avec le coursier
-  chargé de la livraison, le temps de la commande.
-- Si vous êtes coursier : votre candidature, votre zone et votre position
-  pendant les courses, pour que la pharmacie et le client suivent la
-  livraison.
+### Kory
 
-### Assimé (petites annonces)
+Collectes (nom, formule, date de fin, montants), participants (nom, prénom, numéro), engagements, contributions confirmées, journal. Source : toi, l'organisateur.
 
-- Vos annonces (photos, description, prix, quartier), visibles par les
-  autres utilisateurs.
-- Les avis laissés après une vente et les signalements d'annonces.
+### Honam, patients
 
-### Votre position
+Photo de l'ordonnance, médicaments du devis, adresse ou position de livraison, état de la commande, code de livraison. Source : toi, la pharmacie.
 
-Pokou utilise la position de votre téléphone seulement quand vous le
-demandez et après votre autorisation : pour trouver les pharmacies et les
-annonces proches, préparer une livraison, ou partager votre position dans
-une discussion. Pour afficher un nom de lieu plutôt que des coordonnées,
-nos serveurs interrogent le service de cartes OpenStreetMap, sans lui
-transmettre votre identité.
+### Honam, pharmacies
 
-### Baba, l'assistant
+Nom de la pharmacie, autorisation d'exercer, pharmacien responsable, horaires, gardes, coordonnées de facturation, commandes et crédit pharmacie. Source : la pharmacie, CashPay.
 
-Ce que vous écrivez à Baba est conservé dans votre fil avec Baba. Pour
-répondre, Baba peut faire appel à un fournisseur d'intelligence
-artificielle : votre question et vos derniers échanges avec Baba lui sont
-alors transmis, sans votre numéro. **Baba ne lit pas vos autres
-discussions** et ne vous demandera jamais un code reçu par SMS.
+### Honam, coursiers
 
-### Paiements des options payantes
+Identité, [pièce d'identité, permis, engin], [position pendant une course], courses effectuées, défauts de livraison, adhésion et packs. Source : le coursier, CashPay.
 
-Pour Pokou certifié, Kory+, les annonces mises en avant ou les
-abonnements des pharmacies, le paiement passe par un prestataire de
-paiement mobile money. Nous recevons la référence du paiement, son montant,
-son statut et, pour Pokou certifié, le nom du titulaire du wallet, afin de
-vérifier qu'il correspond au nom déclaré.
+### Assimé
 
-### Signalements
+Annonces (photos, description, prix, catégorie), quartier, mises en avant, échanges avec les acheteurs, signalements. Source : toi.
 
-Quand vous signalez un message, un compte ou une annonce, les éléments que
-vous joignez au signalement (par exemple les derniers messages de la
-discussion) sont envoyés à notre équipe de modération. Ils sont conservés
-chiffrés et ne servent qu'à traiter le signalement.
+### Baba
+
+Tes questions à Baba et ses réponses. Source : toi.
+
+### Position
+
+[Position approximative ou précise], seulement pour les pharmacies et annonces proches et les numéros d'urgence du pays. Source : ton téléphone, si tu l'autorises.
+
+### Achats
+
+Offre choisie, date, montant, état de l'abonnement, nom du titulaire et numéro du compte Mobile Money qui a payé. Jamais ton code secret. Source : CashPay, Apple, Google.
 
 ### Données techniques
 
-- Le type de téléphone, la version de l'application et un identifiant de
-  notification, pour vous envoyer les notifications.
-- Des journaux techniques (adresse IP, date, requête), conservés pour une
-  durée limitée, pour la sécurité du service et la lutte contre les abus.
+Modèle de téléphone, versions du système et de l'appli, jeton de notification, adresse IP, journaux d'erreurs. Source : ton téléphone.
 
-## 3. Pourquoi nous les utilisons
+Pokou ne te demande jamais ton code secret mobile money ni un code reçu par SMS, en dehors de l'écran de connexion.
 
-- **Faire fonctionner le service que vous demandez** (compte, messages,
-  appels, Kory, HONAM, Assimé) : c'est l'exécution du service.
-- **Transmettre votre ordonnance à la pharmacie choisie** : votre
-  consentement explicite, donné au moment de l'envoi.
-- **Sécurité, prévention de la fraude et des abus, traitement des
-  signalements** : notre intérêt légitime à protéger les utilisateurs.
-- **Statistiques d'usage et communications marketing** : votre
-  consentement, refusé par défaut.
-- **Garder les traces des paiements** : nos obligations légales et
-  comptables.
+## 3. Pourquoi nous utilisons tes données
 
-Pokou **ne vend pas vos données**, n'affiche pas de publicité ciblée et
-n'utilise pas le contenu de vos discussions pour vous faire de la
-publicité.
+Chaque usage repose sur une base prévue par la loi. « Contrat » veut dire que l'usage est nécessaire pour te fournir le service que tu as demandé en acceptant les CGU ou les CGV.
 
-## 4. Avec qui elles sont partagées
+- Créer ton compte, te connecter par code SMS, protéger ton compte : contrat.
+- Remettre tes messages, passer tes appels, afficher tes statuts, gérer tes groupes : contrat.
+- Retrouver tes contacts déjà inscrits : ton consentement (autorisation d'accès aux contacts).
+- Organiser et suivre tes collectes Kory : contrat.
+- Transmettre ton ordonnance à la pharmacie choisie et suivre ta commande : ton consentement exprès et contrat.
+- Publier et afficher tes annonces Assimé : contrat.
+- Répondre à tes questions avec Baba : contrat.
+- Vérifier ton nom, ou ton nom commercial, pour le badge : contrat.
+- Gérer les abonnements et les factures : contrat et obligation légale (comptabilité).
+- Traiter les signalements, lutter contre la fraude, les arnaques et le spam : intérêt légitime de Pokou et de ses utilisateurs.
+- Corriger les erreurs et mesurer l'usage de l'appli : intérêt légitime [ou consentement, selon l'outil retenu].
+- T'envoyer des nouvelles de Pokou : ton consentement, que tu peux retirer à tout moment.
+- Répondre à une demande d'une autorité dans les cas prévus par la loi : obligation légale.
 
-- **Les personnes avec qui vous échangez** : vos correspondants, les
-  membres de vos groupes et de vos collectes Kory, la pharmacie et le
-  coursier d'une commande HONAM, les acheteurs et vendeurs sur Assimé.
-- **Nos prestataires techniques**, uniquement pour ce qui est nécessaire :
-  - l'envoi des codes de connexion par SMS (Twilio) ;
-  - les notifications sur le téléphone (Firebase Cloud Messaging, de
-    Google, et le service de notification d'Apple), qui ne reçoivent pas
-    le contenu de vos messages ;
-  - les paiements mobile money (agrégateur de paiement et opérateurs) ;
-  - le service de noms de lieux (OpenStreetMap) ;
-  - le fournisseur d'intelligence artificielle de Baba, s'il est activé ;
-  - l'hébergeur de nos serveurs.
-- **Les autorités**, uniquement quand la loi nous y oblige. Le contenu de
-  vos messages chiffrés de bout en bout ne peut pas être fourni : nous ne
-  le possédons pas en clair.
+Nous n'utilisons ni tes messages, ni tes ordonnances, ni tes collectes pour te montrer de la publicité. Une seule décision est prise automatiquement : la suspension d'un compte coursier au troisième défaut de livraison. Le coursier peut la contester, et son recours est examiné par une personne de l'équipe.
 
-Certains de ces prestataires sont situés hors de votre pays. Nous ne leur
-transmettons que ce qui est nécessaire au service qu'ils rendent.
+## 4. Ordonnances et vérification du nom
 
-## 5. Ce que les autres utilisateurs voient
+Une ordonnance révèle ta santé. Elle est donc traitée avec des règles plus strictes que les autres données.
 
-- Votre nom, et votre photo et votre description selon vos réglages.
-- Votre numéro de téléphone : par défaut, seulement vos contacts. Vous
-  pouvez le masquer à tous, sauf aux personnes que vous autorisez. Dans
-  les groupes, il n'est jamais affiché aux autres membres.
-- Votre « vu à » et vos statuts : selon vos réglages.
-- Personne ne peut vous ajouter à un groupe sans votre accord : vous
-  recevez une invitation.
+- Ton accord d'abord. Avant ton premier envoi, Honam te demande ton accord exprès pour transmettre tes ordonnances. Sans cet accord, tu ne peux pas commander, mais le reste de Pokou fonctionne.
+- Une seule pharmacie la voit. L'ordonnance va seulement à la pharmacie que tu choisis. Le pharmacien, tenu au secret professionnel, l'utilise pour préparer et délivrer ta commande.
+- Le coursier ne la voit pas. Il reçoit [ton prénom, ton adresse de livraison et ton numéro], jamais l'ordonnance ni la liste des médicaments.
+- L'équipe Pokou n'y accède pas, sauf si tu nous le demandes pour régler un problème de commande. Baba ne la reçoit jamais.
+- Pour un proche. Si tu envoies l'ordonnance d'un enfant ou d'un proche, tu confirmes que tu as le droit d'agir pour lui.
 
-## 6. Combien de temps nous les gardons
+Tu peux retirer ton accord à tout moment dans [Réglages > Honam]. Les commandes déjà envoyées restent chez la pharmacie, qui les garde selon ses propres obligations.
 
-- **Compte** : tant que vous l'utilisez.
-- **Statuts** : 24 heures.
-- **Messages chiffrés** : sur nos serveurs, tant qu'ils servent à la
-  distribution et à la synchronisation de vos appareils. Un message
-  supprimé « pour tous » est retiré.
-- **Commandes HONAM, collectes Kory, annonces Assimé** : le temps du
-  service, puis le temps nécessaire au règlement d'un éventuel litige.
-- **Paiements** : la durée exigée par les obligations comptables.
-- **Journaux techniques** : une durée limitée, pour la sécurité.
+Pour Pokou certifié, nous comparons ton nom affiché au nom du titulaire du compte Mobile Money qui paie l'abonnement, tel que CashPay nous le transmet. Nous ne te demandons pas de pièce d'identité. Pokou ne te demande jamais ton origine, ta religion ni tes opinions.
 
-## 7. Supprimer votre compte
+## 5. Qui voit tes données
 
-Vous pouvez supprimer votre compte dans l'application (Réglages, Compte et
-sécurité) ou depuis la page web **pokou.app/compte/suppression/**, sans
-installer l'application.
+Nous ne vendons ni ne louons tes données. Elles ne sont partagées qu'avec les personnes et les prestataires ci-dessous.
 
-À la suppression :
+- Les personnes avec qui tu échanges. Tes contacts et les membres de tes groupes voient ce que tu leur envoies. Ta photo, ton « vu à » et tes statuts sont visibles selon tes réglages. Dans un groupe en mode preuve, un message supprimé reste visible, barré, pour tous les membres.
+- Les participants d'une collecte Kory. Ils voient les noms des participants, [les engagements et les contributions confirmées].
+- La pharmacie et le coursier, chacun pour sa part de la commande (voir l'article 4).
+- Les utilisateurs d'Assimé. Une annonce est visible par [tous les utilisateurs, ou ceux de ta zone], avec ton nom affiché, ton quartier et, si tu as Pokou certifié Pro, ton badge.
+- Nos prestataires techniques, liés par contrat, qui n'utilisent tes données que pour nous rendre service : hébergement : Contabo GmbH, Munich, Allemagne [région du serveur à confirmer] ; envoi des codes SMS : Twilio, Inc., San Francisco, États-Unis ; notifications : [Firebase Cloud Messaging, Google, à confirmer] ; intelligence artificielle de Baba : [nom] ; paiement des offres payantes : CashPay (SEMOA) ; suivi des erreurs : [nom].
+- Apple et Google, pour les achats faits dans leurs stores, selon leurs propres politiques.
+- Les autorités, seulement sur demande fondée sur la loi.
 
-- votre numéro, votre nom, votre photo, votre description, vos contacts,
-  vos statuts, vos appareils et vos sessions sont effacés ; vous quittez
-  vos groupes ;
-- les messages que vous avez déjà envoyés restent dans les conversations
-  de vos correspondants, qui les ont reçus, mais ne sont plus rattachés à
-  votre identité ;
-- les traces de paiement sont conservées, anonymisées, pour nos
-  obligations comptables.
+Si Pokou est un jour rachetée ou fusionnée, tu en seras informé avant que tes données passent sous la responsabilité d'une autre société.
 
-## 8. Vos droits
+## 6. Où sont stockées tes données
 
-Vous pouvez à tout moment :
+Tes données sont hébergées chez Contabo, [dans l'Union européenne, à confirmer selon la région du serveur]. Quand elles sont envoyées hors du Togo ou de la Côte d'Ivoire, c'est seulement vers un pays qui assure une protection suffisante, ou avec des garanties adaptées, après les démarches prévues auprès de l'IPDCP au Togo et de l'ARTCI en Côte d'Ivoire. Pays concernés : [le pays du serveur Contabo] et les États-Unis, d'où Twilio envoie les codes SMS. Contabo et Twilio traitent ces données pour notre compte, dans le cadre d'un accord de traitement des données.
 
-- **accéder** à vos données et en obtenir une copie ;
-- les **corriger** (la plupart directement dans l'application) ;
-- les **supprimer**, en supprimant votre compte ;
-- **retirer un consentement** (statistiques, marketing, carnet
-  d'adresses, position), dans les réglages de l'application ou de votre
-  téléphone ;
-- vous **opposer** à un usage fondé sur notre intérêt légitime.
+## 7. Combien de temps nous les gardons
 
-Écrivez à **support@pokou.app**. Nous répondons dans un délai d'un
-mois. Vous pouvez aussi saisir l'autorité de protection des données de
-votre pays : au Togo, l'Instance de protection des données à caractère
-personnel (IPDCP) ; en Côte d'Ivoire, l'Autorité de régulation des
-télécommunications/TIC (ARTCI) ; en France, la CNIL.
+Nous gardons tes données le temps nécessaire à chaque usage, puis nous les supprimons ou les rendons anonymes.
 
-## 9. Sécurité
+- Compte : tant qu'il est actif, puis effacé sous [30 jours] après sa suppression.
+- Messages et médias : [jusqu'à leur remise, ou tant que la discussion existe : à définir].
+- Statuts : [24 heures].
+- Journal des appels : [12 mois].
+- Collectes Kory et leur journal : [durée de la collecte, plus 12 mois].
+- Ordonnances : [30 jours après la livraison] chez Pokou ; la pharmacie les garde selon ses obligations.
+- Annonces Assimé : jusqu'à leur retrait, [plus 3 mois].
+- Données de vérification du badge (nom du titulaire du compte Mobile Money, justificatifs Pro) : le temps de l'abonnement, [plus 12 mois].
+- Échanges avec Baba : [6 mois].
+- Factures et preuves d'achat : [10 ans], durée de conservation comptable.
+- Signalements et sanctions : [1 an après la clôture du dossier].
+- Données techniques : [12 mois].
 
-Connexions chiffrées entre l'application et nos serveurs, chiffrement de
-bout en bout des messages, des fichiers et des appels, code PIN pour
-protéger l'accès à l'application, chiffrement des signalements sur nos
-serveurs, accès de l'équipe limité selon les rôles et journalisé. Aucune
-mesure n'est parfaite : protégez aussi votre téléphone et ne partagez
-jamais un code reçu par SMS.
+Les exports PDF du mode preuve sont [créés sur ton téléphone et restent chez toi, à confirmer].
 
-## 10. Les autorisations du téléphone
+## 8. Comment nous protégeons tes données
 
-Pokou ne demande une autorisation qu'au moment où elle sert, et
-l'application reste utilisable si vous la refusez :
+Nous prenons des mesures techniques et organisationnelles contre la perte, la modification et l'accès non autorisé : [à décrire par l'équipe technique]. Seules les personnes de l'équipe qui en ont besoin accèdent aux données, et elles sont tenues à la confidentialité.
 
-- **Contacts** : trouver vos proches déjà sur Pokou ;
-- **Appareil photo et micro** : photos, vidéos, notes vocales et appels ;
-- **Photos et fichiers** : envoyer des images et des documents ;
-- **Position** : pharmacies et annonces proches, livraison, partage de
-  position ;
-- **Notifications** : messages, appels et suivi des commandes.
+Tu participes aussi à ta sécurité : active le code PIN et ne donne jamais ton code SMS, même à quelqu'un qui se présente comme Pokou. En cas d'incident grave touchant tes données, nous te prévenons sans tarder et nous informons les autorités compétentes.
 
-## 11. Les enfants
+## 9. Tes droits
 
-Pokou n'est pas destiné aux enfants. Vous devez avoir au moins 13 ans, et
-l'âge requis par la loi de votre pays pour utiliser le service sans
-l'accord de vos parents.
+Tu peux à tout moment, dans l'application ou en écrivant à legalite@pokou.app :
 
-## 12. Le site pokou.app
+- accéder à tes données et en recevoir une copie, dans [Réglages > Compte > Mes données] ;
+- les faire corriger si elles sont inexactes ;
+- les faire effacer, notamment en supprimant ton compte dans [Réglages > Compte > Supprimer mon compte] ou depuis [adresse de la page web de suppression] ;
+- t'opposer à un usage fondé sur notre intérêt légitime, et sans avoir à te justifier aux messages de prospection ;
+- retirer ton consentement (contacts, ordonnances, position, nouvelles de Pokou), sans effet sur ce qui a été fait avant ;
+- recevoir tes données dans un format réutilisable pour les transférer ailleurs.
 
-Le site n'utilise ni cookies, ni outils de mesure d'audience, ni
-publicité. Comme tout serveur web, il enregistre des journaux techniques
-pour sa sécurité.
+Après un décès, les ayants droit peuvent demander la mise à jour ou la fermeture du compte.
 
-## 13. Modifications
+Nous répondons sous un mois et gratuitement, sauf demande manifestement abusive. Nous pouvons te demander de prouver ton identité avant de répondre. Si tu n'es pas satisfait, tu peux saisir l'Instance de protection des données à caractère personnel (IPDCP) au Togo, l'Autorité de régulation des télécommunications/TIC (ARTCI) en Côte d'Ivoire, ou l'autorité de protection des données de ton pays de résidence, comme la CNIL en France.
 
-Si cette politique change de façon importante, nous vous en informerons
-dans l'application avant que le changement s'applique. La date de mise à
-jour figure en haut de cette page.
+## 10. Mineurs
+
+Pokou est accessible à partir de [15 ans]. Kory, les commandes Honam, Assimé et les achats sont réservés aux personnes de 18 ans et plus. Si nous apprenons qu'un enfant plus jeune a créé un compte, nous le supprimons. Ce que tu as publié avant tes 18 ans peut être effacé sur simple demande.
+
+## 11. Modifications de cette politique
+
+Si nous changeons cette politique de façon importante, nous te prévenons dans l'application [30 jours] avant. La date de mise à jour figure en haut de la page.
+
+## 12. Nous contacter
+
+- E-mail : legalite@pokou.app
+- Courrier : P & Associés, immeuble La Marmite du Terroir, face à Ecobank Totsi, quartier Totsi, Lomé, Togo
+- Dans l'application : [Réglages > Aide]

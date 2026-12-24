@@ -145,6 +145,16 @@
   "authResendWhatsapp": "Renvoyer via WhatsApp",
   "authCodeSentSms": "Nouveau code envoyé par SMS.",
   "authCodeSentWhatsapp": "Nouveau code envoyé sur WhatsApp.",
+  "otpCallByPhone": "Recevoir le code par appel",
+  "otpCallByPhoneIn": "Recevoir le code par appel (dans {time})",
+  "@otpCallByPhoneIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCallSent": "Tu vas recevoir un appel qui te dira le code.",
   "chatsPin": "Épingler",
   "chatsUnpin": "Désépingler",
   "chatsArchive": "Archiver",
@@ -2215,6 +2225,15 @@
   "homeKoryEmpty": "Aucune cagnotte en cours",
   "homeSearchHint": "Rechercher une discussion",
   "moreCertifiedTitle": "Pokou certifié",
+  "moreCertifiedSub": "Nom vérifié et mode preuve · essai d’un mois",
+  "accountEmailTitle": "Adresse e-mail",
+  "accountEmailSub": "Facultative · pour te joindre en cas de besoin",
+  "accountEmailAdd": "Ajouter",
+  "accountEmailHint": "ton.adresse@exemple.com",
+  "accountEmailSave": "Enregistrer",
+  "accountEmailRemove": "Retirer l’adresse",
+  "accountEmailSaved": "Adresse e-mail enregistrée.",
+  "accountEmailRemoved": "Adresse e-mail retirée.",
   "moreCertifiedBody": "Identité vérifiée et mode preuve : bientôt disponible.",
   "moreSectionServices": "Services",
   "moreSectionSettings": "Réglages",
@@ -2356,6 +2375,7 @@
   "welcomeServiceKory": "Cagnottes & tontines",
   "legalPrivacy": "Confidentialité",
   "legalTerms": "Conditions d'utilisation",
+  "legalSales": "Conditions générales de vente",
   "legalUnavailable": "Document indisponible pour l'instant.",
   "onbStep": "Étape {step} sur 3",
   "@onbStep": {
@@ -2366,7 +2386,7 @@
     }
   },
   "onbProfileTitle": "Ton profil",
-  "onbProfileBody": "Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).",
+  "onbProfileBody": "Ton prénom ou un surnom, 25 caractères au plus. La photo est facultative.",
   "onbDisplayName": "Nom affiché",
   "onbNameRequired": "Indique un nom (2 caractères au moins).",
   "onbPhotoLater": "Tu pourras ajouter une photo plus tard, depuis ton profil.",
@@ -3322,8 +3342,8 @@
   "helpAProof": "Activé par un titulaire de Pokou certifié, il garde visibles, barrés, les messages supprimés ou modifiés. C’est toujours affiché en tête de la discussion.",
   "helpQSms": "Je ne reçois pas le code SMS",
   "helpASms": "Vérifie le numéro et le réseau, puis attends la fin du compte à rebours pour redemander un code. Pokou ne te demandera jamais ce code, ni par message ni par appel.",
-  "helpQCourier": "Comment devenir coursier Honam ?",
-  "helpACourier": "Dans Plus, touche « Devenir coursier Honam » : identité, zones, wallet et règles d’or. Honam ouvre ville par ville.",
+  "helpQCourier": "Comment rejoindre Win Pokou ?",
+  "helpACourier": "Dans Plus, ouvre la carte Win Pokou : identité, zones, compte Mobile Money et règles d’or. Win Pokou ouvre ville par ville.",
   "helpQScam": "Comment repérer une arnaque ?",
   "helpAScam": "Méfie-toi de qui demande un code reçu par SMS, ton code PIN ou un paiement urgent. Pokou ne le fait jamais. Bloque et signale le contact.",
   "helpSupport": "Écrire au support",
@@ -3661,13 +3681,13 @@
   "backupDelete": "Supprimer la sauvegarde",
   "backupFailed": "La sauvegarde n’a pas abouti. Réessaie.",
   "welcomeBackBaba": "Bon retour, {name} ! J’ai retrouvé ton compte et ta sauvegarde. Tes groupes, tes cagnottes Kory et ton badge te suivent.",
-  "welcomeBackOrder": "Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, à l’ouverture de chaque discussion.",
+  "welcomeBackOrder": "Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, en Wi-Fi.",
   "welcomeBackOldPhone": "Ton ancien téléphone sera déconnecté.",
   "welcomeBackRestore": "Restaurer",
   "welcomeBackSkip": "Continuer sans restaurer",
   "restoreWrongPassword": "Ce mot de passe ne correspond pas à la sauvegarde.",
   "restoreCardTitle": "Restauration de tes discussions",
-  "restoreCardBody": "{done} discussions sur {total}. Photos et vidéos ensuite, à l’ouverture.",
+  "restoreCardBody": "{done} discussions sur {total}. Photos et vidéos ensuite, en Wi‑Fi.",
   "restoreDone": "Tes discussions sont de retour.",
   "koryParticipantsTitle": "Participants",
   "koryStepOf": "{title} · étape {step} sur {total}",
@@ -5196,7 +5216,7 @@
   "onbStart": "C'est parti",
   "onbAiTag": "IA",
   "onbBabaRole": "Assistant de Pokou",
-  "onbBabaAiNotice": "Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.",
+  "onbBabaAiNotice": "Baba est une intelligence artificielle : seuls les messages que tu lui écris sont envoyés à son service d'IA, après ton accord. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.",
   "onbBabaReady": "Ton compte est prêt, {name} ! Je suis là pour t'aider à prendre Pokou en main.",
   "@onbBabaReady": {
     "placeholders": {
@@ -10769,5 +10789,16 @@
   "groupReceiptsReadBy": "Lu par",
   "groupReceiptsDeliveredTo": "Remis à",
   "groupReceiptsRemaining": "Pas encore remis",
-  "groupReceiptsLoadFailed": "Impossible de charger les infos du message."
+  "groupReceiptsLoadFailed": "Impossible de charger les infos du message.",
+  "storageSaveToGallery": "Enregistrer dans la galerie",
+  "storageSaveToGallerySub": "Photos reçues, automatiquement",
+  "privacyScreenshots": "Captures d'écran",
+  "privacyScreenshotsSub": "Bloquées sur ta photo de profil et tes statuts",
+  "aboutCopyright": "© 2026 P & ASSOCIÉS. Tous droits réservés.",
+  "babaConsentTitle": "Parler à Baba",
+  "babaConsentBody": "Baba est une intelligence artificielle. Les messages que tu lui écris sont envoyés à son service d'IA pour qu'il te réponde. Il ne lit pas tes autres discussions. Es-tu d'accord ?",
+  "babaConsentAccept": "J'accepte",
+  "babaConsentDecline": "Pas maintenant",
+  "notifLockedPhone": "Téléphone verrouillé",
+  "notifLockedPhoneSub": "Sonne et vibre jusqu'à ce que tu répondes ou refuses"
 }

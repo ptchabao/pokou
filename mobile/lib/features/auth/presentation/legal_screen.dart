@@ -45,6 +45,13 @@ class LegalChapter {
   /// une fois retirés les chapitres des services fermés.
   final String title;
   final List<String> lines;
+
+  /// Un titre qui commence par sa lettre (« A. Dispositions communes » des
+  /// conditions de vente) garde sa lettre ; les autres sont numérotés.
+  static final _lettered = RegExp(r'^[A-Z]\.\s');
+
+  String label(int index) =>
+      _lettered.hasMatch(title) ? title : '${index + 1}. $title';
 }
 
 /// Les modules dont un chapitre ou une ligne peut parler — retirés au
@@ -92,10 +99,11 @@ bool _mentionsModule(String text) {
 class LegalScreen extends ConsumerWidget {
   const LegalScreen({super.key, required this.name});
 
-  /// `conditions` ou `confidentialite`.
+  /// `conditions`, `ventes` ou `confidentialite`.
   final String name;
 
   bool get _terms => name == 'conditions';
+  bool get _sales => name == 'ventes';
 
   /// « 2026-10 » → « octobre 2026 ». La version EST la date de mise à
   /// jour : c'est elle qu'on accepte à l'inscription.
@@ -109,6 +117,7 @@ class LegalScreen extends ConsumerWidget {
   /// REG-12 / REG-13 : « L'essentiel », en quelques phrases et chacune avec
   /// son icône. Au lot 1, sans argent, coursier ni annonce.
   List<(IconData, String)> _essentials(L l, bool lot1) {
+    if (_sales) return const [];
     if (_terms) {
       return lot1
           ? [
@@ -145,7 +154,11 @@ class LegalScreen extends ConsumerWidget {
     final doc = ref.watch(legalDocumentProvider(name));
     final updated = updatedOn(doc.valueOrNull?.version, locale);
     return ModuleScaffold(
-      title: _terms ? l.legalTerms : l.legalPrivacy,
+      title: _sales
+          ? l.legalSales
+          : _terms
+          ? l.legalTerms
+          : l.legalPrivacy,
       subtitle: updated == null ? null : l.legalUpdatedOn(updated),
       child: doc.when(
         loading: () => const SkeletonCards(),
@@ -168,9 +181,11 @@ class LegalScreen extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
                   children: [
-                    _SectionTitle(l.legalEssentials),
-                    _Essentials(lines: _essentials(l, lot1)),
-                    const SizedBox(height: 20),
+                    if (_essentials(l, lot1).isNotEmpty) ...[
+                      _SectionTitle(l.legalEssentials),
+                      _Essentials(lines: _essentials(l, lot1)),
+                      const SizedBox(height: 20),
+                    ],
                     _SectionTitle(l.legalFullText),
                     _Card(
                       child: Column(
@@ -180,7 +195,7 @@ class LegalScreen extends ConsumerWidget {
                               Divider(height: 1, color: AppColors.border),
                             ListTile(
                               title: Text(
-                                '${i + 1}. ${parsed.chapters[i].title}',
+                                parsed.chapters[i].label(i),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
@@ -190,8 +205,7 @@ class LegalScreen extends ConsumerWidget {
                               onTap: () => Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (_) => _ChapterScreen(
-                                    title:
-                                        '${i + 1}. ${parsed.chapters[i].title}',
+                                    title: parsed.chapters[i].label(i),
                                     lines: parsed.chapters[i].lines,
                                   ),
                                 ),
@@ -278,7 +292,7 @@ class LegalScreen extends ConsumerWidget {
               pw.Padding(
                 padding: const pw.EdgeInsets.only(top: 12, bottom: 4),
                 child: pw.Text(
-                  '${i + 1}. ${chapters[i].title}',
+                  chapters[i].label(i),
                   style: pw.TextStyle(
                     fontSize: 13,
                     fontWeight: pw.FontWeight.bold,

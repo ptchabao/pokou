@@ -1163,7 +1163,7 @@ def certified_subscription_review(
         sub.status = "NAME_MISMATCH"
         _apply_badge(target, sub)
         message = f"Ton badge Pokou certifié a été retiré par l'équipe. Motif : « {note} »"
-    notify(db, [user_id], service="certified", title="Pokou certifié", body=message)
+    notify(db, [user_id], service="certified", title="Pokou certifié", body=message, route="certified")
     _audit(db, user, "certified_review", "certified_subscription", user_id,
            {"decision": body.decision, "note": note, "from": previous, "to": sub.status}, request)
     db.commit()

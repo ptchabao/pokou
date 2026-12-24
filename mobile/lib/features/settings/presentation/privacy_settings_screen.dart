@@ -197,6 +197,18 @@ class _PrivacySettingsScreenState extends ConsumerState<PrivacySettingsScreen> {
                     ),
             ),
           ),
+          // Information, pas réglage : la capture est bloquée sur la photo
+          // de profil et les statuts (FLAG_SECURE / protection iOS), sans
+          // que personne n'ait à le demander.
+          SettingsRow(
+            label: l.privacyScreenshots,
+            subtitle: l.privacyScreenshotsSub,
+            trailing: Icon(
+              Icons.lock_outline,
+              size: 20,
+              color: AppColors.feedbackSuccess,
+            ),
+          ),
         ],
       ),
       SettingsSectionTitle(l.privacyGroupsAndStrangers),

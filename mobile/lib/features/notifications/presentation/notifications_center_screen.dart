@@ -5,6 +5,12 @@ import 'package:intl/intl.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../core/widgets/pokou_bottom_nav.dart';
+import '../../../core/widgets/pokou_tab_page.dart';
+import '../../auth/presentation/auth_controller.dart';
+import '../../groups/presentation/group_conversation_screen.dart';
+import '../../home/presentation/certified_pro_screen.dart';
+import '../../home/presentation/certified_screen.dart';
 import '../../honam/presentation/honam_order_screen.dart';
 import '../../kory/presentation/kory_pot_screen.dart';
 import '../../marketplace/presentation/assime_sale_screens.dart';
@@ -30,10 +36,37 @@ final serviceNotificationsProvider =
 /// Ouvre l'écran qu'une notification de service désigne (« kory/12 »,
 /// « honam/order/34 »). Inconnu : rien — mieux vaut ne pas bouger que
 /// d'ouvrir un mauvais écran.
-void openServiceRoute(NavigatorState navigator, String? route) {
+///
+/// [service] sert aux notifications sans route précise : « Pokou certifié »
+/// ouvre l'écran du badge ; « Discussions » demande [openDiscussions] (l'onglet
+/// Discussions de la coquille) — ou, pour « groups/12 », le groupe lui-même
+/// quand [myUserId] est connu.
+void openServiceRoute(
+  NavigatorState navigator,
+  String? route, {
+  String? service,
+  VoidCallback? openDiscussions,
+  int? myUserId,
+  String? groupName,
+}) {
   final parts = (route ?? '').split('/');
   Widget? screen;
-  if (parts.length == 2 && parts[0] == 'kory') {
+  if (parts.length == 2 && parts[0] == 'groups') {
+    final id = int.tryParse(parts[1]);
+    if (id != null && myUserId != null) {
+      screen = GroupConversationScreen(
+        myUserId: myUserId,
+        groupId: id,
+        groupName: groupName ?? '',
+      );
+    }
+  } else if (parts.length == 2 &&
+      parts[0] == 'certified' &&
+      parts[1] == 'pro') {
+    screen = const CertifiedProScreen();
+  } else if (parts.length == 1 && parts[0] == 'certified') {
+    screen = const CertifiedScreen();
+  } else if (parts.length == 2 && parts[0] == 'kory') {
     final id = int.tryParse(parts[1]);
     if (id != null) screen = KoryPotScreen(potId: id);
   } else if (parts.length == 3 &&
@@ -59,6 +92,23 @@ void openServiceRoute(NavigatorState navigator, String? route) {
   } else if (route == 'support/tickets') {
     // Réponse du support : « Mes demandes », où elle se lit.
     screen = const SupportContactScreen();
+  }
+  if (screen == null && (route == null || route.isEmpty)) {
+    // Pas de route : le service dit où aller.
+    if (service == 'certified') {
+      screen = const CertifiedScreen();
+    } else if ((service == 'chats' ||
+            service == 'groups' ||
+            service == 'discussions') &&
+        openDiscussions != null) {
+      openDiscussions();
+      return;
+    }
+  }
+  if (screen == null && route != null && route.startsWith('groups/')) {
+    // Groupe sans identité connue : au moins l'onglet Discussions.
+    openDiscussions?.call();
+    return;
   }
   if (screen != null) {
     navigator.push(MaterialPageRoute(builder: (_) => screen!));
@@ -248,7 +298,15 @@ class _Tile extends ConsumerWidget {
           await ref.read(serviceNotificationsRepositoryProvider).read(n.id);
           ref.invalidate(serviceNotificationsProvider);
         }
-        if (context.mounted) openServiceRoute(Navigator.of(context), n.route);
+        if (!context.mounted) return;
+        openServiceRoute(
+          Navigator.of(context),
+          n.route,
+          service: n.service,
+          myUserId: ref.read(authControllerProvider).user?.id,
+          openDiscussions: () =>
+              openPokouTab(context, ref, PokouTab.discussions),
+        );
       },
       child: Padding(
         padding: const EdgeInsets.all(14),

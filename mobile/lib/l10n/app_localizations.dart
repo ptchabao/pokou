@@ -657,6 +657,24 @@ abstract class L {
   /// **'Nouveau code envoyé sur WhatsApp.'**
   String get authCodeSentWhatsapp;
 
+  /// No description provided for @otpCallByPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir le code par appel'**
+  String get otpCallByPhone;
+
+  /// No description provided for @otpCallByPhoneIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir le code par appel (dans {time})'**
+  String otpCallByPhoneIn(String time);
+
+  /// No description provided for @otpCallSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vas recevoir un appel qui te dira le code.'**
+  String get otpCallSent;
+
   /// No description provided for @chatsPin.
   ///
   /// In fr, this message translates to:
@@ -8733,6 +8751,60 @@ abstract class L {
   /// **'Pokou certifié'**
   String get moreCertifiedTitle;
 
+  /// No description provided for @moreCertifiedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom vérifié et mode preuve · essai d’un mois'**
+  String get moreCertifiedSub;
+
+  /// No description provided for @accountEmailTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get accountEmailTitle;
+
+  /// No description provided for @accountEmailSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultative · pour te joindre en cas de besoin'**
+  String get accountEmailSub;
+
+  /// No description provided for @accountEmailAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get accountEmailAdd;
+
+  /// No description provided for @accountEmailHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'ton.adresse@exemple.com'**
+  String get accountEmailHint;
+
+  /// No description provided for @accountEmailSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get accountEmailSave;
+
+  /// No description provided for @accountEmailRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l’adresse'**
+  String get accountEmailRemove;
+
+  /// No description provided for @accountEmailSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail enregistrée.'**
+  String get accountEmailSaved;
+
+  /// No description provided for @accountEmailRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail retirée.'**
+  String get accountEmailRemoved;
+
   /// No description provided for @moreCertifiedBody.
   ///
   /// In fr, this message translates to:
@@ -9165,6 +9237,12 @@ abstract class L {
   /// **'Conditions d\'utilisation'**
   String get legalTerms;
 
+  /// No description provided for @legalSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions générales de vente'**
+  String get legalSales;
+
   /// No description provided for @legalUnavailable.
   ///
   /// In fr, this message translates to:
@@ -9186,7 +9264,7 @@ abstract class L {
   /// No description provided for @onbProfileBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ton prénom ou un surnom, et une photo si tu veux (modifiables depuis ton profil).'**
+  /// **'Ton prénom ou un surnom, 25 caractères au plus. La photo est facultative.'**
   String get onbProfileBody;
 
   /// No description provided for @onbDisplayName.
@@ -11670,13 +11748,13 @@ abstract class L {
   /// No description provided for @helpQCourier.
   ///
   /// In fr, this message translates to:
-  /// **'Comment devenir coursier Honam ?'**
+  /// **'Comment rejoindre Win Pokou ?'**
   String get helpQCourier;
 
   /// No description provided for @helpACourier.
   ///
   /// In fr, this message translates to:
-  /// **'Dans Plus, touche « Devenir coursier Honam » : identité, zones, wallet et règles d’or. Honam ouvre ville par ville.'**
+  /// **'Dans Plus, ouvre la carte Win Pokou : identité, zones, compte Mobile Money et règles d’or. Win Pokou ouvre ville par ville.'**
   String get helpACourier;
 
   /// No description provided for @helpQScam.
@@ -13452,7 +13530,7 @@ abstract class L {
   /// No description provided for @welcomeBackOrder.
   ///
   /// In fr, this message translates to:
-  /// **'Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, à l’ouverture de chaque discussion.'**
+  /// **'Discussions et état du mode preuve d’abord ; photos et vidéos ensuite, en Wi-Fi.'**
   String get welcomeBackOrder;
 
   /// No description provided for @welcomeBackOldPhone.
@@ -13488,7 +13566,7 @@ abstract class L {
   /// No description provided for @restoreCardBody.
   ///
   /// In fr, this message translates to:
-  /// **'{done} discussions sur {total}. Photos et vidéos ensuite, à l’ouverture.'**
+  /// **'{done} discussions sur {total}. Photos et vidéos ensuite, en Wi‑Fi.'**
   String restoreCardBody(Object done, Object total);
 
   /// No description provided for @restoreDone.
@@ -16571,7 +16649,7 @@ abstract class L {
   /// No description provided for @onbBabaAiNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.'**
+  /// **'Baba est une intelligence artificielle : seuls les messages que tu lui écris sont envoyés à son service d\'IA, après ton accord. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.'**
   String get onbBabaAiNotice;
 
   /// No description provided for @onbBabaReady.
@@ -28336,6 +28414,72 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos du message.'**
   String get groupReceiptsLoadFailed;
+
+  /// No description provided for @storageSaveToGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer dans la galerie'**
+  String get storageSaveToGallery;
+
+  /// No description provided for @storageSaveToGallerySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos reçues, automatiquement'**
+  String get storageSaveToGallerySub;
+
+  /// No description provided for @privacyScreenshots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Captures d\'écran'**
+  String get privacyScreenshots;
+
+  /// No description provided for @privacyScreenshotsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquées sur ta photo de profil et tes statuts'**
+  String get privacyScreenshotsSub;
+
+  /// No description provided for @aboutCopyright.
+  ///
+  /// In fr, this message translates to:
+  /// **'© 2026 P & ASSOCIÉS. Tous droits réservés.'**
+  String get aboutCopyright;
+
+  /// No description provided for @babaConsentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parler à Baba'**
+  String get babaConsentTitle;
+
+  /// No description provided for @babaConsentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Baba est une intelligence artificielle. Les messages que tu lui écris sont envoyés à son service d\'IA pour qu\'il te réponde. Il ne lit pas tes autres discussions. Es-tu d\'accord ?'**
+  String get babaConsentBody;
+
+  /// No description provided for @babaConsentAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte'**
+  String get babaConsentAccept;
+
+  /// No description provided for @babaConsentDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas maintenant'**
+  String get babaConsentDecline;
+
+  /// No description provided for @notifLockedPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone verrouillé'**
+  String get notifLockedPhone;
+
+  /// No description provided for @notifLockedPhoneSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sonne et vibre jusqu\'à ce que tu répondes ou refuses'**
+  String get notifLockedPhoneSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

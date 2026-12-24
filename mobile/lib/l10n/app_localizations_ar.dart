@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -321,6 +320,17 @@ class LAr extends L {
 
   @override
   String get authCodeSentWhatsapp => 'تم إرسال رمز جديد عبر واتساب.';
+
+  @override
+  String get otpCallByPhone => 'استلام الرمز عبر مكالمة';
+
+  @override
+  String otpCallByPhoneIn(String time) {
+    return 'استلام الرمز عبر مكالمة (بعد $time)';
+  }
+
+  @override
+  String get otpCallSent => 'ستتلقى مكالمة تقرأ لك الرمز.';
 
   @override
   String get chatsPin => 'تثبيت';
@@ -4984,6 +4994,33 @@ class LAr extends L {
   String get moreCertifiedTitle => 'Pokou موثَّق';
 
   @override
+  String get moreCertifiedSub => 'اسم موثّق ووضع الإثبات · تجربة لمدة شهر';
+
+  @override
+  String get accountEmailTitle => 'البريد الإلكتروني';
+
+  @override
+  String get accountEmailSub => 'اختياري · للتواصل معك عند الحاجة';
+
+  @override
+  String get accountEmailAdd => 'إضافة';
+
+  @override
+  String get accountEmailHint => 'your.address@example.com';
+
+  @override
+  String get accountEmailSave => 'حفظ';
+
+  @override
+  String get accountEmailRemove => 'إزالة العنوان';
+
+  @override
+  String get accountEmailSaved => 'تم حفظ البريد الإلكتروني.';
+
+  @override
+  String get accountEmailRemoved => 'تمت إزالة البريد الإلكتروني.';
+
+  @override
   String get moreCertifiedBody => 'هوية موثَّقة ووضع الإثبات: قريبًا.';
 
   @override
@@ -5223,6 +5260,9 @@ class LAr extends L {
   String get legalTerms => 'شروط الاستخدام';
 
   @override
+  String get legalSales => 'الشروط العامة للبيع';
+
+  @override
   String get legalUnavailable => 'المستند غير متاح حاليًا.';
 
   @override
@@ -5234,7 +5274,8 @@ class LAr extends L {
   String get onbProfileTitle => 'ملفك الشخصي';
 
   @override
-  String get onbProfileBody => 'هذا هو الاسم الذي ستراه جهات اتصالك.';
+  String get onbProfileBody =>
+      'اسمك الأول أو لقب، 25 حرفًا كحد أقصى. الصورة اختيارية.';
 
   @override
   String get onbDisplayName => 'الاسم المعروض';
@@ -6703,11 +6744,11 @@ class LAr extends L {
       'تحقق من الرقم والشبكة، ثم انتظر انتهاء العد التنازلي لطلب رمز جديد. لن يطلب منك Pokou هذا الرمز أبدًا، لا برسالة ولا بمكالمة.';
 
   @override
-  String get helpQCourier => 'كيف أصبح مندوب توصيل في Honam؟';
+  String get helpQCourier => 'كيف أنضم إلى Win Pokou؟';
 
   @override
   String get helpACourier =>
-      'في «المزيد»، اضغط «كن مندوب Honam»: الهوية والمناطق والمحفظة والقواعد الذهبية. يفتح Honam مدينةً تلو الأخرى.';
+      'في «المزيد»، افتح بطاقة Win Pokou: الهوية والمناطق وحساب Mobile Money والقواعد الذهبية. يفتح Win Pokou مدينةً تلو الأخرى.';
 
   @override
   String get helpQScam => 'كيف أكتشف عملية احتيال؟';
@@ -7748,7 +7789,7 @@ class LAr extends L {
 
   @override
   String get welcomeBackOrder =>
-      'المحادثات وحالة وضع الإثبات أولًا؛ ثم الصور ومقاطع الفيديو عند فتح كل محادثة.';
+      'المحادثات وحالة وضع الإثبات أولًا؛ ثم الصور ومقاطع الفيديو عبر الواي فاي.';
 
   @override
   String get welcomeBackOldPhone => 'سيتم فصل هاتفك القديم.';
@@ -7767,7 +7808,7 @@ class LAr extends L {
 
   @override
   String restoreCardBody(Object done, Object total) {
-    return '$done من $total محادثة. الصور ومقاطع الفيديو لاحقًا عند الفتح.';
+    return '$done من $total محادثة. الصور ومقاطع الفيديو لاحقًا عبر الواي فاي.';
   }
 
   @override
@@ -9834,7 +9875,7 @@ class LAr extends L {
 
   @override
   String get onbBabaAiNotice =>
-      'Baba est une intelligence artificielle. Il ne lit pas tes autres discussions et ne te demandera jamais un code reçu par SMS.';
+      'بابا ذكاء اصطناعي: لا تُرسل إلى خدمة الذكاء الاصطناعي الخاصة به سوى الرسائل التي تكتبها له، وبموافقتك. لا يقرأ محادثاتك الأخرى ولن يطلب منك أبدًا رمزًا وصلك عبر الرسائل القصيرة.';
 
   @override
   String onbBabaReady(String name) {
@@ -14855,7 +14896,8 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one:
+          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -17240,4 +17282,38 @@ class LAr extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
+
+  @override
+  String get storageSaveToGallery => 'الحفظ في المعرض';
+
+  @override
+  String get storageSaveToGallerySub => 'الصور المستلمة، تلقائيًا';
+
+  @override
+  String get privacyScreenshots => 'لقطات الشاشة';
+
+  @override
+  String get privacyScreenshotsSub => 'محظورة على صورة ملفك الشخصي وحالاتك';
+
+  @override
+  String get aboutCopyright => '© 2026 P & ASSOCIÉS. جميع الحقوق محفوظة.';
+
+  @override
+  String get babaConsentTitle => 'التحدث مع بابا';
+
+  @override
+  String get babaConsentBody =>
+      'بابا ذكاء اصطناعي. تُرسل الرسائل التي تكتبها له إلى خدمة الذكاء الاصطناعي الخاصة به ليتمكن من الرد عليك. لا يقرأ محادثاتك الأخرى. هل توافق؟';
+
+  @override
+  String get babaConsentAccept => 'أوافق';
+
+  @override
+  String get babaConsentDecline => 'ليس الآن';
+
+  @override
+  String get notifLockedPhone => 'الهاتف مقفل';
+
+  @override
+  String get notifLockedPhoneSub => 'يرنّ ويهتزّ حتى تردّ أو ترفض';
 }

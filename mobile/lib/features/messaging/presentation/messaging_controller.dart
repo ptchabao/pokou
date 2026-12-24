@@ -425,7 +425,12 @@ class MessagingController extends StateNotifier<MessagingState> {
     // liste — ouvrir une conversation déjà lue ne doit rien coûter.
     if (unread.isEmpty) return;
     try {
-      await _repository.markReadBatch([for (final m in unread) m.id]);
+      final newest = unread.reduce(
+        (a, b) => b.createdAt.isAfter(a.createdAt) ? b : a,
+      );
+      await _repository.markReadBatch([
+        for (final m in unread) m.id,
+      ], upToMessageId: newest.id);
     } catch (_) {
       // Best-effort : un accusé perdu (hors ligne) se rejouera à la
       // prochaine ouverture de la conversation.
