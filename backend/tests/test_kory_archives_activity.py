@@ -309,3 +309,115 @@ def test_un_rappel_se_lit_dans_le_groupe(client):
     reminder = _activity(client, organizer, group_id)[-1]
     assert reminder["event"] == "reminder" and reminder["count"] == reminded["reminded"]
     assert reminder["pot_kind"] == "COTISATION"
+
+
+# ── Chantier E : prolonger et rejoindre se lisent dans la discussion ─────
+
+def test_prolonger_est_annonce_dans_la_discussion_liee(client):
+    (organizer, me), (friend, friend_id) = _signup(client, "Afi Mensah"), _signup(client, "Ama Lawson")
+    group_id = _group([me, friend_id])
+    pot = _cagnotte(client, organizer, group_id=group_id, due_at=(datetime.utcnow() + timedelta(days=2)).isoformat())
+    new_due = (datetime.utcnow() + timedelta(days=9)).isoformat()
+    response = client.post(f"/api/v1/kory/pots/{pot['id']}/extend", json={"due_at": new_due}, headers=organizer)
+    assert response.status_code == 200, response.text
+    events = _activity(client, friend, group_id)
+    assert [a["event"] for a in events] == ["created", "extended"]
+    assert events[-1]["due_at"].startswith(new_due[:10])
+
+
+def test_rejoindre_par_lien_fait_entrer_dans_la_discussion_liee(client):
+    (organizer, me), (friend, friend_id) = _signup(client, "Afi Mensah"), _signup(client, "Ama Lawson")
+    (stranger, stranger_id) = _signup(client, "Kofi Adjo")
+    group_id = _group([me, friend_id])
+    pot = _cagnotte(client, organizer, group_id=group_id)
+    preview = client.get(f"/api/v1/kory/preview/{pot['join_code']}", headers=stranger).json()
+    assert preview["joins_group"] is True and preview["group_name"] == "Les Amis de Bè"
+    assert client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=stranger).status_code == 200
+    with TestingSessionLocal() as db:
+        assert db.query(GroupMember).filter_by(group_id=group_id, user_id=stranger_id).count() == 1
+        assert db.get(Group, group_id).crypto_epoch >= 1
+    # Idempotent : un second toucher ne duplique rien.
+    client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=stranger)
+    with TestingSessionLocal() as db:
+        assert db.query(GroupMember).filter_by(group_id=group_id, user_id=stranger_id).count() == 1
+    # Un membre déjà dans le groupe n'« entre » nulle part.
+    again = client.get(f"/api/v1/kory/preview/{pot['join_code']}", headers=friend).json()
+    assert again["joins_group"] is False
+
+
+def test_un_groupe_qui_demande_l_accord_ne_s_ouvre_pas_par_un_lien_kory(client):
+    (organizer, me), (stranger, stranger_id) = _signup(client, "Afi Mensah"), _signup(client, "Kofi Adjo")
+    group_id = _group([me])
+    with TestingSessionLocal() as db:
+        db.get(Group, group_id).join_approval = True
+        db.commit()
+    pot = _cagnotte(client, organizer, group_id=group_id)
+    preview = client.get(f"/api/v1/kory/preview/{pot['join_code']}", headers=stranger).json()
+    assert preview["joins_group"] is False
+    client.post("/api/v1/kory/join", json={"code": pot["join_code"]}, headers=stranger)
+    with TestingSessionLocal() as db:
+        assert db.query(GroupMember).filter_by(group_id=group_id, user_id=stranger_id).count() == 0
+
+
+# ── Chantier E : comptes de réception par zone, relais facultatif ────────
+
+def _set_phone(user_id, phone):
+    from app.models import User
+
+    with TestingSessionLocal() as db:
+        db.get(User, user_id).phone = phone
+        db.commit()
+
+
+IBAN = "FR7630006000011234567890189"
+
+
+def test_compte_europe_wero_et_iban_du_collecteur(client):
+    (organizer, me) = _signup(client, "Edem K.")
+    pot = _cagnotte(client, organizer)
+    assert pot["reception_accounts"] == [] and pot["my_zone"] == "UEMOA"
+    r = client.post(f"/api/v1/kory/pots/{pot['id']}/accounts", json={"method": "IBAN", "identifier": "fr76 3000 6000 0112 3456 7890 189"}, headers=organizer)
+    assert r.status_code == 200, r.text
+    account = r.json()["reception_accounts"][0]
+    assert account["identifier"] == IBAN and account["masked"] == "FR76 •• 0189"
+    assert account["is_relay"] is False and account["status"] == "DECLARED"
+    bad = client.post(f"/api/v1/kory/pots/{pot['id']}/accounts", json={"method": "IBAN", "identifier": "FR7630006000011234567890188"}, headers=organizer)
+    assert bad.status_code == 422
+    bad = client.post(f"/api/v1/kory/pots/{pot['id']}/accounts", json={"method": "WERO", "identifier": "pas un identifiant"}, headers=organizer)
+    assert bad.status_code == 422
+
+
+def test_un_relais_accepte_puis_les_participants_le_voient(client):
+    (organizer, me), (relay, relay_id), (friend, friend_id) = (
+        _signup(client, "Edem K."), _signup(client, "Mawuli A."), _signup(client, "Ama L."),
+    )
+    group_id = _group([me, relay_id, friend_id])
+    pot = _cagnotte(client, organizer, group_id=group_id)
+    r = client.post(f"/api/v1/kory/pots/{pot['id']}/accounts", json={"method": "WERO", "identifier": "+33612345809", "relay_user_id": relay_id}, headers=organizer)
+    assert r.status_code == 200, r.text
+    account = r.json()["reception_accounts"][0]
+    assert account["is_relay"] and account["status"] == "PENDING" and account["holder_name"] == "Mawuli A."
+    # En attente : le relais et les gérants le voient, pas les autres membres.
+    assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=friend).json()["reception_accounts"] == []
+    assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=relay).json()["reception_accounts"][0]["is_mine"] is True
+    # Seul le titulaire répond.
+    assert client.post(f"/api/v1/kory/pots/{pot['id']}/accounts/{account['id']}/answer", json={"accept": True}, headers=friend).status_code == 404
+    ok = client.post(f"/api/v1/kory/pots/{pot['id']}/accounts/{account['id']}/answer", json={"accept": True}, headers=relay)
+    assert ok.status_code == 200 and ok.json()["reception_accounts"][0]["status"] == "ACCEPTED"
+    assert client.post(f"/api/v1/kory/pots/{pot['id']}/accounts/{account['id']}/answer", json={"accept": False}, headers=relay).status_code == 409
+    assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=friend).json()["reception_accounts"][0]["holder_name"] == "Mawuli A."
+
+
+def test_ma_zone_suit_mon_indicatif_et_seul_l_organisateur_gere(client):
+    (organizer, me), (friend, friend_id) = _signup(client, "Edem K."), _signup(client, "Ama L.")
+    _set_phone(friend_id, "+33612345678")
+    group_id = _group([me, friend_id])
+    pot = _cagnotte(client, organizer, group_id=group_id)
+    assert client.get(f"/api/v1/kory/pots/{pot['id']}", headers=friend).json()["my_zone"] == "EUROPE"
+    denied = client.post(f"/api/v1/kory/pots/{pot['id']}/accounts", json={"method": "IBAN", "identifier": IBAN}, headers=friend)
+    assert denied.status_code == 403
+    client.post(f"/api/v1/kory/pots/{pot['id']}/accounts", json={"method": "IBAN", "identifier": IBAN}, headers=organizer)
+    account = client.get(f"/api/v1/kory/pots/{pot['id']}", headers=friend).json()["reception_accounts"][0]
+    assert client.delete(f"/api/v1/kory/pots/{pot['id']}/accounts/{account['id']}", headers=friend).status_code == 403
+    gone = client.delete(f"/api/v1/kory/pots/{pot['id']}/accounts/{account['id']}", headers=organizer)
+    assert gone.status_code == 200 and gone.json()["reception_accounts"] == []

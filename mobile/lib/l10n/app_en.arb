@@ -4905,5 +4905,229 @@
   "dossierTlPharmacyEnd": "Plan invoice, then opening",
   "dossierTlPharmacyEndSub": "Sent by your sales rep, after validation",
   "dossierSentNoteCourier": "You get a notification when a decision is made. If a document is refused again, you will see it here, with the reason.",
-  "dossierSentNotePharmacy": "You get a notification when a decision is made. If a document is refused again, you will see it here, with the reason."
+  "dossierSentNotePharmacy": "You get a notification when a decision is made. If a document is refused again, you will see it here, with the reason.",
+  "koryXLinkReceivedFrom": "Link received from {name}",
+  "@koryXLinkReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXJoinChatNote": "By joining, you also enter the “{group}” chat.",
+  "@koryXJoinChatNote": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryFinishJournalNoteGroup": "Participants are told in the {group} chat. The journal keeps the date and your choice.",
+  "@koryFinishJournalNoteGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryTActExtended": "“{title}” is extended to {date}",
+  "@koryTActExtended": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXNoChatMembersNote": "With no linked chat, you add each member yourself, from your contacts or by number. People who are not on Pokou get an invitation SMS.",
+  "koryXPickContactsTitle": "Choose from my contacts",
+  "koryXPickContactsSub": "Tick the people in your phone. Those on Pokou are marked.",
+  "koryXNotInContacts": "Not in your contacts? Enter their number",
+  "koryXPlusActivatedBy": "Kory Plus, activated by each member",
+  "koryXPlusOnceOpen": "Just once, to open the tontine.",
+  "koryXPlusToActivate": "To activate to join",
+  "koryXPlusOncePerMember": "just once, by each member",
+  "koryXPlusActivatedOf": "{count} of {total} members have activated it",
+  "@koryXPlusActivatedOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusActivateTest": "Activate Kory Plus (test)",
+  "koryXPlusActive": "Activated",
+  "koryXPlusStartsWhenAll": "The tontine starts when all {total} have activated Kory Plus. Otherwise the activation stays valid for another tontine.",
+  "@koryXPlusStartsWhenAll": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusRemindMembers": "Remind the {count} members",
+  "@koryXPlusRemindMembers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurYourCurrency": "Your currency · from your number {prefix}",
+  "@koryCurYourCurrency": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurChange": "Change",
+  "koryCurTitle": "Your currency",
+  "koryCurIntro": "Pokou suggests the currency of your number. Change it if you pay from another country: the payment options follow.",
+  "koryCurFromNumber": "From your number {prefix}",
+  "@koryCurFromNumber": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurOthers": "Other currencies",
+  "koryCurEur": "Euro",
+  "koryCurEurSub": "Card, Wero or bank transfer · relay in Europe",
+  "koryCurXof": "CFA franc (XOF)",
+  "koryCurXofSub": "Togo, Côte d’Ivoire, Benin… · Mobile Money",
+  "koryCurXaf": "CFA franc (XAF)",
+  "koryCurXafSub": "Cameroon, Gabon, Congo… · Mobile Money",
+  "koryCurUsd": "US dollar",
+  "koryCurGbp": "Pound sterling",
+  "koryCurCardOrTransfer": "Card or transfer service",
+  "koryCurNote": "The pot counts in CFA francs. Between the euro and the CFA franc the rate is fixed; for other currencies the equivalent is indicative.",
+  "koryCurValidate": "Confirm",
+  "koryCurAmountToReceive": "Amount {name} receives",
+  "@koryCurAmountToReceive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalent": "≈ {amount} · fixed rate: €1 = 655.957 FCFA · excl. fees",
+  "@koryCurEquivalent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalentOther": "The equivalent in your currency is indicative: it depends on your transfer service or bank.",
+  "koryAccSimplest": "Simplest: pay the relay",
+  "koryAccOneTransfer": "one transfer",
+  "koryAccRelayEurope": "Relay in Europe · {details}",
+  "@koryAccRelayEurope": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccOrIban": "or bank transfer to their IBAN · {iban}",
+  "@koryAccOrIban": {
+    "placeholders": {
+      "iban": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccRelayExplain": "{relay} groups the payments from Europe and sends one single transfer to {collector}: fees are paid only once.",
+  "@koryAccRelayExplain": {
+    "placeholders": {
+      "relay": {
+        "type": "String"
+      },
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectlyTo": "Or directly to {name}",
+  "@koryAccDirectlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectOnlyTo": "Directly to {name}",
+  "@koryAccDirectOnlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectIntl": "With an international transfer service that delivers to {operator}. Enter {amount} to receive, and the reference.",
+  "@koryAccDirectIntl": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAcceptsAllZone": "Accepts all operators in the WAEMU zone",
+  "koryAccNoticeIntl": "Pokou does not transfer money. Only the amount received, in FCFA, is counted: {name} confirms on receipt. Your service or bank fees are at your expense.",
+  "@koryAccNoticeIntl": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccTitle": "Receiving accounts",
+  "koryAccOnePerZone": "one per zone",
+  "koryAccWestAfrica": "West Africa · Mobile Money",
+  "koryAccRelayOptional": "Relay in Europe · optional",
+  "koryAccEuropeDirect": "Europe · collector’s account",
+  "koryAccVerified": "verified",
+  "koryAccAccepted": "accepted",
+  "koryAccPending": "pending",
+  "koryAccAdd": "Add an account or a relay",
+  "koryAccSingleTransfer": "One grouped transfer to you",
+  "koryAccAddTitle": "Receiving account in Europe",
+  "koryAccMethod": "Method",
+  "koryAccIdWero": "Wero number or e-mail",
+  "koryAccIdIban": "IBAN",
+  "koryAccViaRelay": "Through a relay",
+  "koryAccRelayHint": "A relay groups the payments from Europe and sends you one transfer. They must accept.",
+  "koryAccChooseRelay": "Choose the relay",
+  "koryAccSave": "Add",
+  "koryAccRemove": "Remove this account",
+  "koryAccInvalid": "Invalid account: check the identifier you entered.",
+  "koryAccRelayInvite": "{name} asks you to be the relay in Europe: you group the payments, then send one single transfer to the collector.",
+  "@koryAccRelayInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAccept": "Accept",
+  "koryAccDecline": "Decline",
+  "koryAccRelayRole": "Relay",
+  "koryAccCopyIban": "Copy IBAN",
+  "koryHomeReassure": "Pokou never touches the money: everyone pays from their own Mobile Money.",
+  "koryHomeCreateSection": "Create",
+  "koryTileCagnotteHint": "Everyone gives what they want",
+  "koryTileCotisationHint": "Same amount every due date",
+  "koryTileTontineHint": "Everyone receives in turn",
+  "koryTileNoFees": "No fees",
+  "koryTilePlusTag": "Kory Plus"
 }

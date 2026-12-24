@@ -8862,7 +8862,7 @@ abstract class L {
   /// No description provided for @koryNoMoney.
   ///
   /// In fr, this message translates to:
-  /// **'Pokou ne touche pas l\'argent : il va directement de ton wallet à celui du collecteur.'**
+  /// **'Pokou ne touche pas l\'argent : il va directement de ton compte Mobile Money à celui du collecteur.'**
   String get koryNoMoney;
 
   /// No description provided for @koryCreate.
@@ -8982,7 +8982,7 @@ abstract class L {
   /// No description provided for @koryPayTo.
   ///
   /// In fr, this message translates to:
-  /// **'Envoie ta contribution depuis ton wallet au {phone}, puis déclare-la ici.'**
+  /// **'Envoie ta contribution depuis ton compte Mobile Money au {phone}, puis déclare-la ici.'**
   String koryPayTo(String phone);
 
   /// No description provided for @koryPerMember.
@@ -9162,7 +9162,7 @@ abstract class L {
   /// No description provided for @koryCollectorIsYou.
   ///
   /// In fr, this message translates to:
-  /// **'Tu es le collecteur : les contributions arrivent sur ton wallet, et c\'est toi qui les confirmes.'**
+  /// **'Tu es le collecteur : les contributions arrivent sur ton compte Mobile Money, et c\'est toi qui les confirmes.'**
   String get koryCollectorIsYou;
 
   /// No description provided for @koryYou.
@@ -11544,7 +11544,7 @@ abstract class L {
   /// No description provided for @koryTontineNote.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque tour, chacun envoie sa mise au wallet du bénéficiaire, qui confirme ce qu\'il a reçu. Pokou ne touche jamais l\'argent.'**
+  /// **'Chaque tour, chacun envoie sa mise au compte Mobile Money du bénéficiaire, qui confirme ce qu\'il a reçu. Pokou ne touche jamais l\'argent.'**
   String get koryTontineNote;
 
   /// No description provided for @koryRounds.
@@ -12942,7 +12942,7 @@ abstract class L {
   /// No description provided for @koryRejectReasonHint.
   ///
   /// In fr, this message translates to:
-  /// **'Ex. Rien reçu sur mon wallet à cette heure-là.'**
+  /// **'Ex. Rien reçu sur mon compte Mobile Money à cette heure-là.'**
   String get koryRejectReasonHint;
 
   /// No description provided for @koryFinishTitle.
@@ -13014,7 +13014,7 @@ abstract class L {
   /// No description provided for @koryCloseCollectSub.
   ///
   /// In fr, this message translates to:
-  /// **'Chacun reçoit ce qu’il lui reste à verser, et le lien vers son wallet'**
+  /// **'Chacun reçoit ce qu’il lui reste à verser, et le lien vers son compte Mobile Money'**
   String get koryCloseCollectSub;
 
   /// No description provided for @koryExtend.
@@ -13104,7 +13104,7 @@ abstract class L {
   /// No description provided for @koryPayFromWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Verser {amount} depuis mon wallet'**
+  /// **'Verser {amount} depuis mon compte Mobile Money'**
   String koryPayFromWallet(Object amount);
 
   /// No description provided for @koryAlreadySent.
@@ -13848,7 +13848,7 @@ abstract class L {
   /// No description provided for @koryNeverTouches.
   ///
   /// In fr, this message translates to:
-  /// **'Pokou ne touche jamais ton argent. Les contributions passent directement de wallet à wallet, sans intermédiaire.'**
+  /// **'Pokou ne touche jamais ton argent. Les contributions passent directement de compte Mobile Money à compte Mobile Money, sans intermédiaire.'**
   String get koryNeverTouches;
 
   /// No description provided for @koryMonthActivity.
@@ -14826,13 +14826,13 @@ abstract class L {
   /// No description provided for @koryXCheckWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Vérifie dans ton application de wallet ou dans le SMS de l’opérateur. Chaque réponse est horodatée dans le journal.'**
+  /// **'Vérifie dans ton application Mobile Money ou dans le SMS de l’opérateur. Chaque réponse est horodatée dans le journal.'**
   String get koryXCheckWallet;
 
   /// No description provided for @koryXCheckWalletShort.
   ///
   /// In fr, this message translates to:
-  /// **'Vérifie ton wallet, puis réponds'**
+  /// **'Vérifie ton compte Mobile Money, puis réponds'**
   String get koryXCheckWalletShort;
 
   /// No description provided for @koryXChoose.
@@ -15383,7 +15383,7 @@ abstract class L {
   /// No description provided for @koryXFreeNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Sans frais. Pokou ne touche pas l’argent : chacun verse depuis son wallet au collecteur.'**
+  /// **'Sans frais. Pokou ne touche pas l’argent : chacun verse depuis son compte Mobile Money au collecteur.'**
   String get koryXFreeNotice;
 
   /// No description provided for @koryXFromDueOf.
@@ -15455,7 +15455,7 @@ abstract class L {
   /// No description provided for @koryXJoinNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Pokou ne touche pas l’argent. Tu t’engages sur un montant, puis tu verses depuis ton wallet au collecteur et tu déclares ton versement.'**
+  /// **'Pokou ne touche pas l’argent. Tu t’engages sur un montant, puis tu verses depuis ton compte Mobile Money au collecteur et tu déclares ton versement.'**
   String get koryXJoinNotice;
 
   /// No description provided for @koryXJournalLocked.
@@ -15749,7 +15749,7 @@ abstract class L {
   /// No description provided for @koryXOnlyYouConfirm.
   ///
   /// In fr, this message translates to:
-  /// **'Vérifie dans ton application de wallet ou dans le SMS de l’opérateur. Tu es le seul à confirmer ce que tu as reçu ; chaque réponse est horodatée au journal.'**
+  /// **'Vérifie dans ton application Mobile Money ou dans le SMS de l’opérateur. Tu es le seul à confirmer ce que tu as reçu ; chaque réponse est horodatée au journal.'**
   String get koryXOnlyYouConfirm;
 
   /// No description provided for @koryXOnlyYouConfirmShort.
@@ -17603,7 +17603,7 @@ abstract class L {
   /// No description provided for @koryMqFreeNoticeDue.
   ///
   /// In fr, this message translates to:
-  /// **'Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son wallet au collecteur.'**
+  /// **'Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son compte Mobile Money au collecteur.'**
   String get koryMqFreeNoticeDue;
 
   /// No description provided for @koryMqRoundCounts.
@@ -25838,7 +25838,7 @@ abstract class L {
   /// No description provided for @koryTActNoMoney.
   ///
   /// In fr, this message translates to:
-  /// **'Wallet à wallet · Pokou ne touche pas l’argent'**
+  /// **'Compte Mobile Money à compte Mobile Money · Pokou ne touche pas l’argent'**
   String get koryTActNoMoney;
 
   /// No description provided for @msgFixViewOncePhoto.
@@ -29134,6 +29134,480 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Vous recevez une notification à la décision. Si un document est encore refusé, vous le verrez ici, avec le motif.'**
   String get dossierSentNotePharmacy;
+
+  /// No description provided for @koryXLinkReceivedFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien reçu de {name}'**
+  String koryXLinkReceivedFrom(String name);
+
+  /// No description provided for @koryXJoinChatNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'En rejoignant, tu entres aussi dans la discussion « {group} ».'**
+  String koryXJoinChatNote(String group);
+
+  /// No description provided for @koryFinishJournalNoteGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les participants sont prévenus dans la discussion {group}. Le journal garde la date et ton choix.'**
+  String koryFinishJournalNoteGroup(String group);
+
+  /// No description provided for @koryTActExtended.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » est prolongée jusqu’au {date}'**
+  String koryTActExtended(String title, String date);
+
+  /// No description provided for @koryXNoChatMembersNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans discussion liée, tu ajoutes toi-même chaque membre, depuis tes contacts ou par son numéro. Ceux qui ne sont pas sur Pokou reçoivent un SMS d’invitation.'**
+  String get koryXNoChatMembersNote;
+
+  /// No description provided for @koryXPickContactsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans mes contacts'**
+  String get koryXPickContactsTitle;
+
+  /// No description provided for @koryXPickContactsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coche les personnes de ton téléphone. Celles sur Pokou sont signalées.'**
+  String get koryXPickContactsSub;
+
+  /// No description provided for @koryXNotInContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas dans tes contacts ? Saisis son numéro'**
+  String get koryXNotInContacts;
+
+  /// No description provided for @koryXPlusActivatedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kory Plus, activé par chaque membre'**
+  String get koryXPlusActivatedBy;
+
+  /// No description provided for @koryXPlusOnceOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule fois, pour ouvrir la tontine.'**
+  String get koryXPlusOnceOpen;
+
+  /// No description provided for @koryXPlusToActivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À activer pour rejoindre'**
+  String get koryXPlusToActivate;
+
+  /// No description provided for @koryXPlusOncePerMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'une seule fois, par chaque membre'**
+  String get koryXPlusOncePerMember;
+
+  /// No description provided for @koryXPlusActivatedOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} membres sur {total} l’ont activé'**
+  String koryXPlusActivatedOf(String count, String total);
+
+  /// No description provided for @koryXPlusActivateTest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer Kory Plus (test)'**
+  String get koryXPlusActivateTest;
+
+  /// No description provided for @koryXPlusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activé'**
+  String get koryXPlusActive;
+
+  /// No description provided for @koryXPlusStartsWhenAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'La tontine démarre quand les {total} ont activé Kory Plus. Sinon, l’activation reste valable pour une autre tontine.'**
+  String koryXPlusStartsWhenAll(String total);
+
+  /// No description provided for @koryXPlusRemindMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relancer les {count} membres'**
+  String koryXPlusRemindMembers(String count);
+
+  /// No description provided for @koryCurYourCurrency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta devise · d’après ton numéro {prefix}'**
+  String koryCurYourCurrency(String prefix);
+
+  /// No description provided for @koryCurChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get koryCurChange;
+
+  /// No description provided for @koryCurTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta devise'**
+  String get koryCurTitle;
+
+  /// No description provided for @koryCurIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou te propose la devise de ton numéro. Change-la si tu paies depuis un autre pays : les moyens de paiement suivent.'**
+  String get koryCurIntro;
+
+  /// No description provided for @koryCurFromNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'D’après ton numéro {prefix}'**
+  String koryCurFromNumber(String prefix);
+
+  /// No description provided for @koryCurOthers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres devises'**
+  String get koryCurOthers;
+
+  /// No description provided for @koryCurEur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Euro'**
+  String get koryCurEur;
+
+  /// No description provided for @koryCurEurSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte, Wero ou virement · relais en Europe'**
+  String get koryCurEurSub;
+
+  /// No description provided for @koryCurXof.
+  ///
+  /// In fr, this message translates to:
+  /// **'Franc CFA (XOF)'**
+  String get koryCurXof;
+
+  /// No description provided for @koryCurXofSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Togo, Côte d’Ivoire, Bénin… · Mobile Money'**
+  String get koryCurXofSub;
+
+  /// No description provided for @koryCurXaf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Franc CFA (XAF)'**
+  String get koryCurXaf;
+
+  /// No description provided for @koryCurXafSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cameroun, Gabon, Congo… · Mobile Money'**
+  String get koryCurXafSub;
+
+  /// No description provided for @koryCurUsd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dollar américain'**
+  String get koryCurUsd;
+
+  /// No description provided for @koryCurGbp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livre sterling'**
+  String get koryCurGbp;
+
+  /// No description provided for @koryCurCardOrTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte ou service de transfert'**
+  String get koryCurCardOrTransfer;
+
+  /// No description provided for @koryCurNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cagnotte compte en franc CFA. Entre l’euro et le franc CFA, le taux est fixe ; pour les autres devises, l’équivalent est indicatif.'**
+  String get koryCurNote;
+
+  /// No description provided for @koryCurValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get koryCurValidate;
+
+  /// No description provided for @koryCurAmountToReceive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à recevoir par {name}'**
+  String koryCurAmountToReceive(String name);
+
+  /// No description provided for @koryCurEquivalent.
+  ///
+  /// In fr, this message translates to:
+  /// **'≈ {amount} · taux fixe : 1 € = 655,957 FCFA · hors frais'**
+  String koryCurEquivalent(String amount);
+
+  /// No description provided for @koryCurEquivalentOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’équivalent dans ta devise est indicatif : il dépend de ton service de transfert ou de ta banque.'**
+  String get koryCurEquivalentOther;
+
+  /// No description provided for @koryAccSimplest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le plus simple : verse au relais'**
+  String get koryAccSimplest;
+
+  /// No description provided for @koryAccOneTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'un seul transfert'**
+  String get koryAccOneTransfer;
+
+  /// No description provided for @koryAccRelayEurope.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relais en Europe · {details}'**
+  String koryAccRelayEurope(String details);
+
+  /// No description provided for @koryAccOrIban.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou virement à son IBAN · {iban}'**
+  String koryAccOrIban(String iban);
+
+  /// No description provided for @koryAccRelayExplain.
+  ///
+  /// In fr, this message translates to:
+  /// **'{relay} regroupe les versements d’Europe et envoie un seul transfert à {collector} : les frais ne sont payés qu’une fois.'**
+  String koryAccRelayExplain(String relay, String collector);
+
+  /// No description provided for @koryAccDirectlyTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ou directement à {name}'**
+  String koryAccDirectlyTo(String name);
+
+  /// No description provided for @koryAccDirectOnlyTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Directement à {name}'**
+  String koryAccDirectOnlyTo(String name);
+
+  /// No description provided for @koryAccDirectIntl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec un service de transfert international qui livre sur {operator}. Indique {amount} à recevoir et la référence.'**
+  String koryAccDirectIntl(String operator, String amount);
+
+  /// No description provided for @koryAccAcceptsAllZone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepte tous les opérateurs de la zone UEMOA'**
+  String get koryAccAcceptsAllZone;
+
+  /// No description provided for @koryAccNoticeIntl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou ne transfère pas l’argent. Seul le montant reçu, en FCFA, est compté : {name} confirme à réception. Les frais de ton service ou de ta banque restent à ta charge.'**
+  String koryAccNoticeIntl(String name);
+
+  /// No description provided for @koryAccTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes de réception'**
+  String get koryAccTitle;
+
+  /// No description provided for @koryAccOnePerZone.
+  ///
+  /// In fr, this message translates to:
+  /// **'un par zone'**
+  String get koryAccOnePerZone;
+
+  /// No description provided for @koryAccWestAfrica.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afrique de l’Ouest · Mobile Money'**
+  String get koryAccWestAfrica;
+
+  /// No description provided for @koryAccRelayOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relais en Europe · facultatif'**
+  String get koryAccRelayOptional;
+
+  /// No description provided for @koryAccEuropeDirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Europe · compte du collecteur'**
+  String get koryAccEuropeDirect;
+
+  /// No description provided for @koryAccVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'vérifié'**
+  String get koryAccVerified;
+
+  /// No description provided for @koryAccAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'a accepté'**
+  String get koryAccAccepted;
+
+  /// No description provided for @koryAccPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'en attente'**
+  String get koryAccPending;
+
+  /// No description provided for @koryAccAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un compte ou un relais'**
+  String get koryAccAdd;
+
+  /// No description provided for @koryAccSingleTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul transfert groupé vers toi'**
+  String get koryAccSingleTransfer;
+
+  /// No description provided for @koryAccAddTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte de réception en Europe'**
+  String get koryAccAddTitle;
+
+  /// No description provided for @koryAccMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get koryAccMethod;
+
+  /// No description provided for @koryAccIdWero.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro ou e-mail Wero'**
+  String get koryAccIdWero;
+
+  /// No description provided for @koryAccIdIban.
+  ///
+  /// In fr, this message translates to:
+  /// **'IBAN'**
+  String get koryAccIdIban;
+
+  /// No description provided for @koryAccViaRelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Via un relais'**
+  String get koryAccViaRelay;
+
+  /// No description provided for @koryAccRelayHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un relais regroupe les versements d’Europe et t’envoie un seul transfert. Il doit accepter.'**
+  String get koryAccRelayHint;
+
+  /// No description provided for @koryAccChooseRelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir le relais'**
+  String get koryAccChooseRelay;
+
+  /// No description provided for @koryAccSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get koryAccSave;
+
+  /// No description provided for @koryAccRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce compte'**
+  String get koryAccRemove;
+
+  /// No description provided for @koryAccInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte invalide : vérifie l’identifiant saisi.'**
+  String get koryAccInvalid;
+
+  /// No description provided for @koryAccRelayInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} te propose d’être relais en Europe : tu regroupes les versements puis tu envoies un seul transfert au collecteur.'**
+  String koryAccRelayInvite(String name);
+
+  /// No description provided for @koryAccAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get koryAccAccept;
+
+  /// No description provided for @koryAccDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get koryAccDecline;
+
+  /// No description provided for @koryAccRelayRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relais'**
+  String get koryAccRelayRole;
+
+  /// No description provided for @koryAccCopyIban.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier l’IBAN'**
+  String get koryAccCopyIban;
+
+  /// No description provided for @koryHomeReassure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou ne touche jamais l’argent : chacun verse depuis son Mobile Money.'**
+  String get koryHomeReassure;
+
+  /// No description provided for @koryHomeCreateSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get koryHomeCreateSection;
+
+  /// No description provided for @koryTileCagnotteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chacun donne ce qu’il veut'**
+  String get koryTileCagnotteHint;
+
+  /// No description provided for @koryTileCotisationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Même montant à chaque échéance'**
+  String get koryTileCotisationHint;
+
+  /// No description provided for @koryTileTontineHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chacun reçoit à son tour'**
+  String get koryTileTontineHint;
+
+  /// No description provided for @koryTileNoFees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans frais'**
+  String get koryTileNoFees;
+
+  /// No description provided for @koryTilePlusTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kory Plus'**
+  String get koryTilePlusTag;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

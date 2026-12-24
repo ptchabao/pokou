@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../groups/data/group_model.dart';
 import '../data/kory_model.dart';
 import 'kory_controller.dart';
 import 'kory_create_screen.dart';
@@ -426,6 +427,8 @@ class _MemberView extends ConsumerWidget {
                   KoryLine(
                     l.koryXCollectorLabel,
                     [pot.collectorName ?? '—', ?wallet?.shortLabel].join(' · '),
+                    // Le numéro du collecteur est vérifié par code (KORY-06).
+                    badge: const KoryVerifiedPill(),
                   ),
                   if (pot.amountPerMember != null)
                     KoryLine(
@@ -787,21 +790,45 @@ class _KoryCotisationMembersScreenState
     extends ConsumerState<KoryCotisationMembersScreen> {
   bool _everyone = true;
   bool _expanded = false;
-  bool _outsiders = false;
   late Set<int> _chosen = {
     for (final m in widget.draft.group?.members ?? const []) m.userId,
   };
   int? _deputy;
 
+  /// Ceux qu'on ajoute hors du groupe (ou, sans discussion liée, tous les
+  /// membres) : listés dès cette étape, numéros masqués (KORY-15).
+  late List<KoryOutsider> _outsiders = [...widget.draft.outsiders];
+
+  /// KOR-11 : par nom et numéro, ou depuis les contacts. Rien n'est envoyé
+  /// au serveur avant « Créer la cotisation ».
+  Future<void> _addOutsiders() async {
+    final draft = widget.draft;
+    final added = await Navigator.of(context).push<List<KoryOutsider>>(
+      MaterialPageRoute(
+        builder: (_) => KoryParticipantsScreen(
+          title: draft.title,
+          initial: _outsiders,
+          alreadyUserIds: {
+            for (final m in draft.group?.members ?? const []) m.userId,
+          },
+        ),
+      ),
+    );
+    if (added != null && mounted) setState(() => _outsiders = added);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final draft = widget.draft;
-    final group = draft.group!;
-    final me = ref.watch(authControllerProvider).user?.id;
-    final members = group.members;
-    final chosen = _everyone ? {for (final m in members) m.userId} : _chosen;
-    final count = chosen.length;
+    final group = draft.group;
+    final meUser = ref.watch(authControllerProvider).user;
+    final me = meUser?.id;
+    final members = group?.members ?? const <GroupMember>[];
+    final chosen = group == null
+        ? <int>{?me}
+        : (_everyone ? {for (final m in members) m.userId} : _chosen);
+    final count = chosen.length + _outsiders.length;
     // Moi, le co-organisateur, puis les autres ; repli « et N autres
     // membres » au-delà de quatre lignes, sauf quand on choisit.
     final ordered = [
@@ -809,7 +836,7 @@ class _KoryCotisationMembersScreenState
       ...members.where((m) => m.userId == _deputy && m.userId != me),
       ...members.where((m) => m.userId != me && m.userId != _deputy),
     ];
-    final fold = _everyone && !_expanded && ordered.length > 5;
+    final fold = group != null && _everyone && !_expanded && ordered.length > 5;
     final visible = fold ? ordered.take(4).toList() : ordered;
     final hidden = fold ? ordered.length - 4 : 0;
     return KoryPage(
@@ -822,27 +849,18 @@ class _KoryCotisationMembersScreenState
             onPressed: count < 1
                 ? null
                 : () async {
-                    draft.memberIds = chosen.toList();
+                    draft.memberIds = group == null
+                        ? const []
+                        : chosen.toList();
                     draft.deputyId = chosen.contains(_deputy) ? _deputy : null;
+                    draft.outsiders = [..._outsiders];
                     final potId = await Navigator.of(context).push<int>(
                       MaterialPageRoute(
                         builder: (_) => KoryCotisationRecapScreen(draft: draft),
                       ),
                     );
                     if (potId == null || !context.mounted) return;
-                    // « Ajouter hors du groupe » : par leur numéro, une fois
-                    // la cotisation créée (il faut son lien pour inviter).
-                    if (_outsiders) {
-                      await Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => KoryParticipantsScreen(
-                            potId: potId,
-                            title: draft.title,
-                          ),
-                        ),
-                      );
-                    }
-                    if (context.mounted) Navigator.of(context).pop(potId);
+                    Navigator.of(context).pop(potId);
                   },
           ),
         ],
@@ -850,27 +868,41 @@ class _KoryCotisationMembersScreenState
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          KoryChoice(
-            selected: _everyone,
-            title: l.koryXAllGroupMembers,
-            subtitle: l.koryXGroupPeople(members.length, group.name),
-            onTap: () => setState(() => _everyone = true),
-          ),
-          KoryChoice(
-            selected: !_everyone,
-            title: l.koryXChooseMembers,
-            subtitle: l.koryXChooseMembersSub,
-            onTap: () => setState(() => _everyone = false),
-          ),
+          // Avec une discussion liée : tous ses membres, ou un choix. Sans
+          // elle, il n'y a personne à « choisir » : on ajoute soi-même.
+          if (group != null) ...[
+            KoryChoice(
+              selected: _everyone,
+              title: l.koryXAllGroupMembers,
+              subtitle: l.koryXGroupPeople(members.length, group.name),
+              onTap: () => setState(() => _everyone = true),
+            ),
+            KoryChoice(
+              selected: !_everyone,
+              title: l.koryXChooseMembers,
+              subtitle: l.koryXChooseMembersSub,
+              onTap: () => setState(() => _everyone = false),
+            ),
+          ],
           KorySection(
             l.koryXConcernedMembers(count),
-            trailing: _outsiders ? l.koryMqOutsidersAfter : l.koryMqAddOutside,
-            onTrailing: () => setState(() => _outsiders = !_outsiders),
+            trailing: l.koryMqAddOutside,
+            onTrailing: _addOutsiders,
           ),
           KoryCard(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             child: Column(
               children: [
+                if (group == null)
+                  KoryPersonRow(
+                    name: l.koryYou,
+                    subtitle: l.koryXOrganizerCollector,
+                    trailing: KoryStatusPill(
+                      icon: Icons.fact_check_outlined,
+                      label: l.koryMqConfirms,
+                      color: AppColors.accentPrimary,
+                    ),
+                  ),
                 for (final m in visible)
                   KoryPersonRow(
                     name: m.userId == me ? l.koryYou : m.displayName,
@@ -939,12 +971,39 @@ class _KoryCotisationMembersScreenState
                       color: AppColors.textMuted,
                     ),
                   ),
+                // Hors du groupe : numéro masqué dès l'ajout, « Invité·e »
+                // tant que la personne n'est pas inscrite.
+                for (final p in _outsiders)
+                  KoryPersonRow(
+                    name: p.name,
+                    subtitle: p.onPokou
+                        ? l.koryOnPokou
+                        : koryMaskPhone(p.phone!),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (!p.onPokou)
+                          KoryStatusPill(
+                            icon: Icons.sms_outlined,
+                            label: l.koryInvitedChip,
+                            color: AppColors.securityWarning,
+                          ),
+                        IconButton(
+                          tooltip: l.koryRemoveParticipant(p.name),
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() => _outsiders.remove(p)),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
           const SizedBox(height: 12),
           KoryNotice(
-            text: _deputy == null
+            text: group == null
+                ? l.koryXNoChatMembersNote
+                : _deputy == null
                 ? l.koryXMembersNoticeAlone
                 : l.koryXMembersNoticeWith(draft.nameOf(_deputy!)),
           ),
@@ -986,7 +1045,9 @@ class _KoryCotisationRecapScreenState
     final l = L.of(context);
     final draft = widget.draft;
     final me = ref.watch(authControllerProvider).user;
-    final members = draft.group == null ? 1 : draft.memberIds.length;
+    final members =
+        (draft.group == null ? 1 : draft.memberIds.length) +
+        draft.outsiders.length;
     final amount = draft.amount ?? 0;
     final first = draft.dueAt ?? DateTime.now();
     final dues = [

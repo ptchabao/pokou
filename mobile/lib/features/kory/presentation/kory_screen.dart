@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/country/country_config.dart';
 import '../../../core/deeplink/invite_link_parser.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
@@ -42,15 +43,11 @@ class KoryScreen extends ConsumerStatefulWidget {
 class _KoryScreenState extends ConsumerState<KoryScreen> {
   KoryHomeFilter _filter = KoryHomeFilter.all;
 
-  void _openPot(int potId) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute(builder: (_) => KoryPotScreen(potId: potId)));
-
   void _showAll() => setState(() => _filter = KoryHomeFilter.all);
 
-  void _openArchives() => Navigator.of(context).push(
-    MaterialPageRoute(builder: (_) => const KoryArchivesScreen()),
-  );
+  void _openArchives() => Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => const KoryArchivesScreen()));
 
   @override
   Widget build(BuildContext context) {
@@ -59,9 +56,6 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
     final summary = ref.watch(korySummaryProvider);
     final items = pots.valueOrNull;
     final toReview = summary.valueOrNull?.toReviewCount ?? 0;
-    // Les collectes en cours, tontines en attente comprises : le compteur
-    // suit le filtre « En cours ».
-    final open = [...?items?.where((pot) => !pot.isClosed)];
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -95,11 +89,6 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
                 showAvatar: false,
                 actions: [
                   IconButton(
-                    tooltip: l.koryTArchives,
-                    icon: const Icon(Icons.inventory_2_outlined),
-                    onPressed: _openArchives,
-                  ),
-                  IconButton(
                     tooltip: l.koryTSearch,
                     icon: const Icon(Icons.search),
                     onPressed: () => Navigator.of(context).push(
@@ -107,6 +96,11 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
                         builder: (_) => const KorySearchScreen(),
                       ),
                     ),
+                  ),
+                  IconButton(
+                    tooltip: l.koryTArchives,
+                    icon: const Icon(Icons.inventory_2_outlined),
+                    onPressed: _openArchives,
                   ),
                 ],
               ),
@@ -120,26 +114,19 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
                   child: KoryTrustCard(),
                 ),
               ),
-            // Sans cagnotte, l'état vide porte seul les deux actions : le
-            // bandeau les aurait montrées en double (maquette p.111).
-            if (items == null || items.isNotEmpty)
+            // Les trois formules à créer, une phrase chacune (Kory, p.40).
+            // Sans collecte, l'état vide porte déjà « Créer une cagnotte » :
+            // les tuiles restent, elles ne se contredisent pas.
+            if (items != null && items.isNotEmpty)
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
-                  child: KoryHomeHero(
-                    monthTotal: summary.valueOrNull?.monthConfirmedTotal,
-                    monthLoading: summary.isLoading,
-                    activeCount: items == null ? null : open.length,
-                    statsLoading: items == null && pots.isLoading,
-                    collectedTotal: open.fold(
-                      0,
-                      (sum, pot) => sum + pot.confirmedTotal,
-                    ),
-                    onCreate: () => openKoryCreate(context, ref),
-                    onJoin: () => _join(context, ref),
-                    onJournal: items == null || items.isEmpty
-                        ? null
-                        : () => _openJournal(items),
+                  child: KoryCreateTiles(
+                    tontineOpen: ref
+                        .watch(currentCountryConfigProvider)
+                        .has('kory_plus'),
+                    onCreate: (kind) =>
+                        openKoryCreate(context, ref, kind: kind),
                   ),
                 ),
               ),
@@ -235,26 +222,20 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
   List<Widget> _content(L l, List<KoryPot> items) {
     // Un filtre n'est proposé que s'il a de quoi montrer.
     final filters = [
-      for (final filter in KoryHomeFilter.values)
+      for (final filter in const [
+        KoryHomeFilter.all,
+        KoryHomeFilter.cagnottes,
+        KoryHomeFilter.cotisations,
+        KoryHomeFilter.tontines,
+      ])
         if (filter == KoryHomeFilter.all || items.any(filter.matches)) filter,
     ];
     final filter = filters.contains(_filter) ? _filter : KoryHomeFilter.all;
-    final narrowed = filter != KoryHomeFilter.all;
     final shown = [
       for (final pot in items)
         if (filter.matches(pot)) pot,
     ];
     final shownOpen = shown.where((pot) => !pot.isClosed).length;
-    // « À la une » : les collectes ouvertes qui ont une échéance, la plus
-    // proche d'abord. Un filtre la replie : on cherche alors dans la liste,
-    // pas dans une vitrine.
-    final featured = narrowed
-        ? const <KoryPot>[]
-        : (items.where((pot) => pot.isOpen && pot.dueAt != null).toList()
-                ..sort((a, b) => a.dueAt!.compareTo(b.dueAt!)))
-              .take(6)
-              .toList();
-
     return [
       SliverToBoxAdapter(
         child: Padding(
@@ -266,34 +247,6 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
           ),
         ),
       ),
-      if (featured.isNotEmpty) ...[
-        SliverToBoxAdapter(child: KoryHomeSectionTitle(l.koryHomeFeatured)),
-        SliverToBoxAdapter(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            // Toutes les cartes à la hauteur de la plus haute, quelle que
-            // soit la taille du texte.
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (i, pot) in featured.indexed)
-                    Padding(
-                      padding: EdgeInsetsDirectional.only(
-                        start: i == 0 ? 0 : 12,
-                      ),
-                      child: KoryFeaturedCard(
-                        pot: pot,
-                        onTap: () => _openPot(pot.id),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
       SliverToBoxAdapter(
         // Le titre suit le filtre : « Mes tontines » sous « Tontines ».
         child: KoryHomeSectionTitle(
@@ -326,15 +279,26 @@ class _KoryScreenState extends ConsumerState<KoryScreen> {
             itemBuilder: (_, index) => KoryPotCard(pot: shown[index]),
           ),
         ),
-      // Au bout de la liste, là où l'on cherche une collecte terminée.
+      // Au bout de la liste : rejoindre par un lien, ou ouvrir un journal.
       SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: KoryActionRow(
-            icon: Icons.inventory_2_outlined,
-            title: l.koryTArchives,
-            subtitle: l.koryTArchivesHint,
-            onTap: _openArchives,
+          child: Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _join(context, ref),
+                  child: Text(l.emptyKoryJoinLink),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _openJournal(items),
+                  child: Text(l.koryJournalTab),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -691,48 +655,29 @@ class KoryTrustCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
+    final green = AppColors.feedbackSuccess;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: const BoxDecoration(
-        gradient: AppGradients.certified,
-        borderRadius: AppRadius.card,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: green.withValues(alpha: AppColors.isDark ? 0.18 : 0.10),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.koryWalletChip,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    letterSpacing: 0.8,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.brandOr,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                // Fond de marque fixe : le crème ne change pas en sombre.
-                Text(
-                  l.koryNeverTouches,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    height: 1.35,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.neutralCreme,
-                  ),
-                ),
-              ],
-            ),
+          ExcludeSemantics(
+            child: Icon(Icons.verified_user_outlined, color: green, size: 18),
           ),
-          const SizedBox(width: 12),
-          const ExcludeSemantics(
-            child: Icon(
-              Icons.verified_user_outlined,
-              color: AppColors.brandOr,
-              size: 24,
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l.koryHomeReassure,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.3,
+                fontWeight: FontWeight.w500,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
         ],

@@ -4849,5 +4849,229 @@
   "dossierTlPharmacyEnd": "Fattura della formula, poi apertura",
   "dossierTlPharmacyEndSub": "Inviata dal Suo commerciale, dopo la convalida",
   "dossierSentNoteCourier": "Ricevi una notifica alla decisione. Se un documento viene rifiutato di nuovo, lo vedrai qui, con il motivo.",
-  "dossierSentNotePharmacy": "Riceve una notifica alla decisione. Se un documento viene rifiutato di nuovo, lo vedrà qui, con il motivo."
+  "dossierSentNotePharmacy": "Riceve una notifica alla decisione. Se un documento viene rifiutato di nuovo, lo vedrà qui, con il motivo.",
+  "koryXLinkReceivedFrom": "Link ricevuto da {name}",
+  "@koryXLinkReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXJoinChatNote": "Unendoti, entri anche nella conversazione «{group}».",
+  "@koryXJoinChatNote": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryFinishJournalNoteGroup": "I partecipanti sono avvisati nella conversazione {group}. Il registro conserva la data e la tua scelta.",
+  "@koryFinishJournalNoteGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryTActExtended": "«{title}» è prorogata al {date}",
+  "@koryTActExtended": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXNoChatMembersNote": "Senza conversazione collegata, aggiungi tu ogni membro, dai contatti o dal numero. Chi non è su Pokou riceve un SMS d’invito.",
+  "koryXPickContactsTitle": "Scegli dai miei contatti",
+  "koryXPickContactsSub": "Seleziona le persone del tuo telefono. Quelle su Pokou sono segnalate.",
+  "koryXNotInContacts": "Non è nei tuoi contatti? Inserisci il numero",
+  "koryXPlusActivatedBy": "Kory Plus, attivato da ogni membro",
+  "koryXPlusOnceOpen": "Una sola volta, per aprire la tontina.",
+  "koryXPlusToActivate": "Da attivare per partecipare",
+  "koryXPlusOncePerMember": "una sola volta, da ogni membro",
+  "koryXPlusActivatedOf": "{count} membri su {total} l’hanno attivato",
+  "@koryXPlusActivatedOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusActivateTest": "Attiva Kory Plus (prova)",
+  "koryXPlusActive": "Attivato",
+  "koryXPlusStartsWhenAll": "La tontina parte quando tutti e {total} hanno attivato Kory Plus. Altrimenti l’attivazione resta valida per un’altra tontina.",
+  "@koryXPlusStartsWhenAll": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusRemindMembers": "Sollecita i {count} membri",
+  "@koryXPlusRemindMembers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurYourCurrency": "La tua valuta · dal tuo numero {prefix}",
+  "@koryCurYourCurrency": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurChange": "Cambia",
+  "koryCurTitle": "La tua valuta",
+  "koryCurIntro": "Pokou ti propone la valuta del tuo numero. Cambiala se paghi da un altro paese: i metodi di pagamento si adattano.",
+  "koryCurFromNumber": "Dal tuo numero {prefix}",
+  "@koryCurFromNumber": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurOthers": "Altre valute",
+  "koryCurEur": "Euro",
+  "koryCurEurSub": "Carta, Wero o bonifico · intermediario in Europa",
+  "koryCurXof": "Franco CFA (XOF)",
+  "koryCurXofSub": "Togo, Costa d’Avorio, Benin… · Mobile Money",
+  "koryCurXaf": "Franco CFA (XAF)",
+  "koryCurXafSub": "Camerun, Gabon, Congo… · Mobile Money",
+  "koryCurUsd": "Dollaro statunitense",
+  "koryCurGbp": "Sterlina",
+  "koryCurCardOrTransfer": "Carta o servizio di trasferimento",
+  "koryCurNote": "La raccolta conta in franchi CFA. Tra euro e franco CFA il tasso è fisso; per le altre valute l’equivalente è indicativo.",
+  "koryCurValidate": "Conferma",
+  "koryCurAmountToReceive": "Importo che riceve {name}",
+  "@koryCurAmountToReceive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalent": "≈ {amount} · tasso fisso: 1 € = 655,957 FCFA · escluse le commissioni",
+  "@koryCurEquivalent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalentOther": "L’equivalente nella tua valuta è indicativo: dipende dal tuo servizio di trasferimento o dalla tua banca.",
+  "koryAccSimplest": "Il più semplice: versa all’intermediario",
+  "koryAccOneTransfer": "un solo trasferimento",
+  "koryAccRelayEurope": "Intermediario in Europa · {details}",
+  "@koryAccRelayEurope": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccOrIban": "o bonifico al suo IBAN · {iban}",
+  "@koryAccOrIban": {
+    "placeholders": {
+      "iban": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccRelayExplain": "{relay} raccoglie i versamenti dall’Europa e invia un solo trasferimento a {collector}: le commissioni si pagano una volta sola.",
+  "@koryAccRelayExplain": {
+    "placeholders": {
+      "relay": {
+        "type": "String"
+      },
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectlyTo": "Oppure direttamente a {name}",
+  "@koryAccDirectlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectOnlyTo": "Direttamente a {name}",
+  "@koryAccDirectOnlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectIntl": "Con un servizio di trasferimento internazionale che consegna su {operator}. Indica {amount} da ricevere e il riferimento.",
+  "@koryAccDirectIntl": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAcceptsAllZone": "Accetta tutti gli operatori della zona UEMOA",
+  "koryAccNoticeIntl": "Pokou non trasferisce denaro. Conta solo l’importo ricevuto, in FCFA: {name} conferma alla ricezione. Le commissioni del tuo servizio o della tua banca sono a tuo carico.",
+  "@koryAccNoticeIntl": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccTitle": "Conti di ricezione",
+  "koryAccOnePerZone": "uno per zona",
+  "koryAccWestAfrica": "Africa Occidentale · Mobile Money",
+  "koryAccRelayOptional": "Intermediario in Europa · facoltativo",
+  "koryAccEuropeDirect": "Europa · conto del collettore",
+  "koryAccVerified": "verificato",
+  "koryAccAccepted": "ha accettato",
+  "koryAccPending": "in attesa",
+  "koryAccAdd": "Aggiungi un conto o un intermediario",
+  "koryAccSingleTransfer": "Un solo trasferimento cumulativo verso di te",
+  "koryAccAddTitle": "Conto di ricezione in Europa",
+  "koryAccMethod": "Metodo",
+  "koryAccIdWero": "Numero o e-mail Wero",
+  "koryAccIdIban": "IBAN",
+  "koryAccViaRelay": "Tramite un intermediario",
+  "koryAccRelayHint": "Un intermediario raccoglie i versamenti dall’Europa e ti invia un solo trasferimento. Deve accettare.",
+  "koryAccChooseRelay": "Scegli l’intermediario",
+  "koryAccSave": "Aggiungi",
+  "koryAccRemove": "Rimuovi questo conto",
+  "koryAccInvalid": "Conto non valido: controlla l’identificativo inserito.",
+  "koryAccRelayInvite": "{name} ti propone di fare da intermediario in Europa: raccogli i versamenti e invii un solo trasferimento al collettore.",
+  "@koryAccRelayInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAccept": "Accetta",
+  "koryAccDecline": "Rifiuta",
+  "koryAccRelayRole": "Intermediario",
+  "koryAccCopyIban": "Copia l’IBAN",
+  "koryHomeReassure": "Pokou non tocca mai il denaro: ognuno versa dal proprio Mobile Money.",
+  "koryHomeCreateSection": "Crea",
+  "koryTileCagnotteHint": "Ognuno dà quello che vuole",
+  "koryTileCotisationHint": "Stesso importo a ogni scadenza",
+  "koryTileTontineHint": "Ognuno riceve a turno",
+  "koryTileNoFees": "Senza costi",
+  "koryTilePlusTag": "Kory Plus"
 }

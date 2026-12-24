@@ -43,7 +43,7 @@ logger = logging.getLogger(__name__)
 #: application plus ancienne n'y voit qu'un message vide, sans contenu.
 KIND = "kory_activity"
 
-EVENTS = {"created", "contribution", "round", "started", "closed", "dissolved", "reminder"}
+EVENTS = {"created", "contribution", "round", "started", "closed", "extended", "dissolved", "reminder"}
 
 _KEY = "pokou_kory_activity"
 

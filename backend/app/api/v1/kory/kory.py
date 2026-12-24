@@ -26,7 +26,7 @@ from app.core.security import get_current_user
 from sqlalchemy.orm.attributes import flag_modified
 
 from app.models import Group, GroupMember, KoryArchive, KoryEntry, KoryInvite, KoryMember, KoryPot, KoryRound, User
-from app.models.kory import KoryReceiveMethod, KorySwap
+from app.models.kory import KoryReceiveMethod, KoryReceptionAccount, KorySwap
 from app.services.kory import activity as kory_activity
 from app.services.kory import cotisation as cotisation_service
 from app.services.events.outbox import record_event
@@ -599,6 +599,12 @@ def _pot_json(db: Session, pot: KoryPot, viewer_id: int, *, with_entries: bool =
     # bénéficiaire du tour — s'il en a indiqué un. Même visibilité que le
     # numéro : les seuls participants.
     data["collector_wero_id"] = _wero_id_of(db, collector)
+    # Comptes de réception par zone (Kory 6, 2b) et ma zone, pour que
+    # l'appli propose le moyen qui marche depuis mon pays.
+    data["reception_accounts"] = _reception_accounts_json(db, pot, viewer_id)
+    viewer = db.get(User, viewer_id)
+    data["my_zone"] = _zone_of_phone(viewer.phone if viewer else None)
+    data["collector_zone"] = _zone_of_phone(collector.phone if collector else None)
     if pot.kind == "TONTINE":
         data["rounds"] = _rounds_json(db, pot)
         current = next((r for r in data["rounds"] if r["status"] == "CURRENT"), None)
@@ -1032,6 +1038,201 @@ def set_archive(
     return _pot_json(db, pot, me)
 
 
+# ── Comptes de réception par zone, relais facultatif (Kory 6, 2b) ───────
+
+#: UEMOA : le numéro du collecteur, un seul compte Mobile Money, sert toute
+#: la zone (interopérabilité BCEAO). L'Europe passe par Wero ou un IBAN.
+UEMOA_COUNTRIES = frozenset({"TG", "CI", "BJ", "SN", "ML", "BF", "NE", "GW"})
+EUROPE_COUNTRIES = frozenset({
+    "FR", "BE", "DE", "ES", "IT", "PT", "NL", "LU", "CH", "GB", "IE", "AT", "FI", "GR",
+    "SE", "DK", "NO", "PL", "CZ", "RO", "HU",
+})
+MAX_RECEPTION_ACCOUNTS = 4
+
+
+def _zone_of_phone(phone: Optional[str]) -> str:
+    country = country_of_phone(phone)
+    if country in UEMOA_COUNTRIES:
+        return "UEMOA"
+    if country in EUROPE_COUNTRIES:
+        return "EUROPE"
+    return "OTHER"
+
+
+def _clean_iban(value: str) -> str:
+    """Un IBAN : lettres et chiffres, clé de contrôle (modulo 97) juste."""
+    iban = re.sub(r"\s+", "", value or "").upper()
+    if not re.fullmatch(r"[A-Z]{2}\d{2}[A-Z0-9]{11,30}", iban):
+        raise HTTPException(status_code=422, detail="IBAN invalide")
+    rearranged = iban[4:] + iban[:4]
+    digits = "".join(str(int(c, 36)) for c in rearranged)
+    if int(digits) % 97 != 1:
+        raise HTTPException(status_code=422, detail="IBAN invalide : la clé de contrôle ne correspond pas")
+    return iban
+
+
+def _mask_iban(iban: str) -> str:
+    return f"{iban[:4]} •• {iban[-4:]}"
+
+
+def _mask_wero(identifier: str) -> str:
+    if "@" in identifier:
+        local, _, domain = identifier.partition("@")
+        return f"{local[:1]}••@{domain}"
+    return _mask(identifier)
+
+
+def _reception_accounts_json(db: Session, pot: KoryPot, viewer_id: int) -> list:
+    rows = (
+        db.query(KoryReceptionAccount)
+        .filter(KoryReceptionAccount.pot_id == pot.id, KoryReceptionAccount.status != "REFUSED")
+        .order_by(KoryReceptionAccount.id)
+        .all()
+    )
+    out = []
+    for row in rows:
+        mine = row.holder_user_id == viewer_id
+        # Un relais qui n'a pas encore accepté n'est proposé qu'à lui et à
+        # ceux qui gèrent la collecte : personne n'envoie à qui ne sait pas.
+        if row.is_relay and row.status == "PENDING" and not (
+            mine or viewer_id in (pot.organizer_id, pot.collector_id)
+        ):
+            continue
+        out.append({
+            "id": row.id,
+            "zone": row.zone,
+            "method": row.method,
+            "identifier": row.identifier,
+            "masked": _mask_iban(row.identifier) if row.method == "IBAN" else _mask_wero(row.identifier),
+            "holder_user_id": row.holder_user_id,
+            "holder_name": _name(db, row.holder_user_id),
+            "is_relay": row.is_relay,
+            "status": row.status,
+            "is_mine": mine,
+            "can_remove": viewer_id in (pot.organizer_id, pot.collector_id),
+        })
+    return out
+
+
+class ReceptionAccountBody(BaseModel):
+    method: str = Field(..., pattern="^(WERO|IBAN)$")
+    identifier: str = Field(..., min_length=3, max_length=254)
+    #: Facultatif : un compte Pokou qui regroupe les versements de la zone
+    #: et envoie un seul transfert au collecteur. Absent : le compte est
+    #: celui du collecteur lui-même.
+    relay_user_id: Optional[int] = None
+
+
+def _manager_pot(db: Session, pot_id: int, me: int) -> KoryPot:
+    pot = _get_visible_pot(db, pot_id, me)
+    if me not in (pot.organizer_id, pot.collector_id):
+        raise HTTPException(status_code=403, detail="Seul l'organisateur gère les comptes de réception")
+    if pot.kind == "TONTINE":
+        raise HTTPException(status_code=409, detail="Une tontine reçoit au compte de chaque bénéficiaire")
+    if pot.status not in ("OPEN",):
+        raise HTTPException(status_code=409, detail="Cette collecte est terminée")
+    return pot
+
+
+@router.post("/pots/{pot_id}/accounts")
+def add_reception_account(
+    pot_id: int,
+    body: ReceptionAccountBody,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Ajouter un compte de réception pour l'Europe (Wero ou IBAN), tenu par
+    le collecteur ou par un relais. Le titulaire d'un relais est prévenu et
+    doit accepter."""
+    me = _me(current_user)
+    _require_kory_open(db, me)
+    pot = _manager_pot(db, pot_id, me)
+    count = db.query(KoryReceptionAccount.id).filter(
+        KoryReceptionAccount.pot_id == pot.id, KoryReceptionAccount.status != "REFUSED"
+    ).count()
+    if count >= MAX_RECEPTION_ACCOUNTS:
+        raise HTTPException(status_code=409, detail="Quatre comptes de réception au plus")
+    identifier = _clean_iban(body.identifier) if body.method == "IBAN" else _clean_wero_id(body.identifier)
+    holder_id = body.relay_user_id or pot.collector_id
+    if db.get(User, holder_id) is None:
+        raise HTTPException(status_code=404, detail="Relais introuvable")
+    is_relay = holder_id != pot.collector_id
+    if is_relay and holder_id == pot.organizer_id:
+        is_relay = False
+    row = KoryReceptionAccount(
+        pot_id=pot.id,
+        zone="EUROPE",
+        method=body.method,
+        identifier=identifier,
+        holder_user_id=holder_id,
+        is_relay=is_relay,
+        status="PENDING" if is_relay else "DECLARED",
+    )
+    db.add(row)
+    db.flush()
+    _emit(db, pot, "kory.pot.account_added", account_id=row.id, method=row.method, relay=is_relay)
+    if is_relay:
+        organizer = _name(db, me) or "L'organisateur"
+        _notify(
+            db, pot, [holder_id],
+            f"{organizer} te propose d'être relais en Europe pour « {pot.title} » : "
+            "tu regroupes les versements puis envoies un seul transfert au collecteur.",
+        )
+    db.commit()
+    return _pot_json(db, pot, me, with_entries=True)
+
+
+@router.delete("/pots/{pot_id}/accounts/{account_id}")
+def remove_reception_account(
+    pot_id: int,
+    account_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    me = _me(current_user)
+    _require_kory_open(db, me)
+    pot = _manager_pot(db, pot_id, me)
+    row = db.get(KoryReceptionAccount, account_id)
+    if row is None or row.pot_id != pot.id:
+        raise HTTPException(status_code=404, detail="Compte introuvable")
+    db.delete(row)
+    _emit(db, pot, "kory.pot.account_removed", account_id=account_id)
+    db.commit()
+    return _pot_json(db, pot, me, with_entries=True)
+
+
+class RelayAnswerBody(BaseModel):
+    accept: bool
+
+
+@router.post("/pots/{pot_id}/accounts/{account_id}/answer")
+def answer_relay(
+    pot_id: int,
+    account_id: int,
+    body: RelayAnswerBody,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Le relais accepte (ou refuse) de regrouper les versements de sa zone."""
+    me = _me(current_user)
+    _require_kory_open(db, me)
+    pot = _get_visible_pot(db, pot_id, me)
+    row = db.get(KoryReceptionAccount, account_id)
+    if row is None or row.pot_id != pot.id or row.holder_user_id != me or not row.is_relay:
+        raise HTTPException(status_code=404, detail="Compte introuvable")
+    if row.status != "PENDING":
+        raise HTTPException(status_code=409, detail="Tu as déjà répondu")
+    row.status = "ACCEPTED" if body.accept else "REFUSED"
+    _emit(db, pot, "kory.pot.relay_answered", account_id=row.id, accepted=body.accept)
+    who = _name(db, me) or "Le relais"
+    _notify(
+        db, pot, {pot.organizer_id, pot.collector_id} - {me},
+        f"{who} {'accepte' if body.accept else 'refuse'} d'être relais en Europe pour « {pot.title} ».",
+    )
+    db.commit()
+    return _pot_json(db, pot, me, with_entries=True)
+
+
 # ── Moyen de réception : Wero, pour la diaspora en France ───────────────
 #
 # Kory ne fait transiter aucun argent (BM-01) : le collecteur dit OÙ il
@@ -1139,16 +1340,51 @@ def get_pot(pot_id: int, current_user: dict = Depends(get_current_user), db: Ses
     return _pot_json(db, _get_visible_pot(db, pot_id, me), me, with_entries=True)
 
 
+def _joins_group(db: Session, pot: KoryPot, user_id: int) -> bool:
+    """KORY-15 : rejoindre fait entrer dans la discussion liée — sauf si
+    elle demande l'accord d'un administrateur (DIS-26) : un lien Kory ne
+    contourne pas cette porte."""
+    if pot.group_id is None or _is_group_member(db, pot.group_id, user_id):
+        return False
+    group = db.get(Group, pot.group_id)
+    return group is not None and not group.join_approval
+
+
 @router.post("/join")
-def join_pot(body: JoinBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+async def join_pot(body: JoinBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     me = _me(current_user)
     _require_kory_open(db, me)
     pot = db.query(KoryPot).filter(KoryPot.join_code == body.code.strip().upper()).first()
     if pot is None or pot.status != "OPEN" or pot.kind == "TONTINE":
         raise HTTPException(status_code=404, detail="Code inconnu ou cagnotte clôturée")
-    if not _can_see(db, pot, me):
-        db.add(KoryMember(pot_id=pot.id, user_id=me))
+    entered = None
+    enters_group = _joins_group(db, pot, me)
+    if enters_group or not _can_see(db, pot, me):
+        if not db.query(KoryMember.id).filter(KoryMember.pot_id == pot.id, KoryMember.user_id == me).first():
+            db.add(KoryMember(pot_id=pot.id, user_id=me))
+        if enters_group:
+            # Même geste que « rejoindre par lien » d'un groupe : une
+            # nouvelle époque de clés, puis l'annonce aux autres membres.
+            entered = db.query(Group).filter(Group.id == pot.group_id).with_for_update().first()
+            entered.crypto_epoch += 1
+            db.add(GroupMember(group_id=entered.id, user_id=me, role="MEMBER"))
         db.commit()
+    if entered is not None:
+        from app.api.v1.messaging.groups import _broadcast, _display_name, _serialize_group
+
+        db.refresh(entered)
+        joiner = db.get(User, me)
+        await _broadcast(
+            db,
+            entered.id,
+            {
+                "type": "group:member:added",
+                "group_id": entered.id,
+                "group": _serialize_group(entered),
+                "member": {"user_id": me, "display_name": _display_name(joiner), "role": "MEMBER"},
+            },
+            exclude_user_id=me,
+        )
     return _pot_json(db, pot, me, with_entries=True)
 
 
@@ -1426,6 +1662,8 @@ def extend_pot(
     pot.due_at = new_due
     pot.extended_at = now
     _emit(db, pot, "kory.pot.extended", due_at=new_due.isoformat())
+    # KOR-15 : les participants sont prévenus DANS la discussion liée.
+    kory_activity.post(db, pot, me, "extended", due_at=new_due.isoformat())
     _notify(
         db, pot, _participants(db, pot) - {me},
         f"La collecte est prolongée jusqu’au {new_due.strftime('%d/%m/%Y')}. Les engagements restent fermes.",
@@ -1611,6 +1849,7 @@ def preview_pot(code: str, current_user: dict = Depends(get_current_user), db: S
         "participants_count": len(_participants(db, pot) | {me}),
         "amounts_visible": bool(pot.amounts_visible) if pot.amounts_visible is not None else True,
         "already_member": _can_see(db, pot, me),
+        "joins_group": _joins_group(db, pot, me),
         "join_code": pot.join_code,
     }
 

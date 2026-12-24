@@ -257,3 +257,34 @@ class KoryReceiveMethod(Base):
     #: Numéro de mobile (E.164) ou adresse e-mail enregistrés chez Wero.
     wero_id = Column(String(254), nullable=True)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+
+class KoryReceptionAccount(Base):
+    """Un compte de réception d'une collecte, par zone (maquette Kory 6, 2b).
+
+    Le compte Mobile Money du collecteur sert toute la zone UEMOA et n'est
+    pas stocké ici (c'est son numéro vérifié par code). Cette table porte les
+    comptes AJOUTÉS : un identifiant Wero ou un IBAN pour l'Europe, tenu soit
+    par le collecteur lui-même, soit par un RELAIS (facultatif) qui regroupe
+    les versements de sa zone et envoie un seul transfert au collecteur.
+
+    Rien ne transite par Pokou (BM-01) : c'est une instruction de virement
+    de personne à personne, comme le numéro du collecteur. Le relais est un
+    compte Pokou : il accepte d'être relais (`status` ACCEPTED) ou refuse.
+    """
+    __tablename__ = "kory_reception_accounts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    pot_id = Column(Integer, ForeignKey("kory_pots.id", ondelete="CASCADE"), nullable=False, index=True)
+    #: EUROPE (les autres zones passent par le numéro du collecteur).
+    zone = Column(String(12), nullable=False, default="EUROPE")
+    #: WERO | IBAN
+    method = Column(String(6), nullable=False)
+    #: Numéro ou e-mail Wero ; IBAN sans espaces.
+    identifier = Column(String(254), nullable=False)
+    #: Le titulaire : le collecteur lui-même, ou le relais.
+    holder_user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    is_relay = Column(Boolean, nullable=False, default=False)
+    #: DECLARED (le collecteur, pour lui-même) | PENDING | ACCEPTED | REFUSED (relais)
+    status = Column(String(9), nullable=False, default="DECLARED")
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)

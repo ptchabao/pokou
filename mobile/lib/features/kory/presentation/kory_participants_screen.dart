@@ -4,36 +4,38 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/auth_controller.dart';
 import '../data/kory_model.dart';
+import 'kory_draft.dart';
 import 'kory_screen.dart';
 import 'kory_ui.dart';
 import 'kory_controller.dart';
 import 'kory_people_picker.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 
-/// Un participant en attente d'ajout : quelqu'un de Pokou (par son compte)
-/// ou un numéro, qui recevra un SMS d'invitation.
-class _Pending {
-  const _Pending.user(this.userId, this.name) : phone = null;
-  const _Pending.phone(this.phone, this.name) : userId = null;
-
-  final int? userId;
-  final String? phone;
-  final String name;
-
-  bool get onPokou => userId != null;
-}
-
 /// KOR-11 · Participants — étape 2 sur 3 de la création d'une cagnotte.
+///
+/// Deux emplois : après la création d'une cagnotte ([potId], les ajouts
+/// partent au serveur), ou pendant celle d'une cotisation (KOR-18 « Ajouter
+/// hors du groupe » : [potId] vide, [initial] reprend ceux déjà ajoutés et
+/// l'écran les RENVOIE à la fermeture — rien n'existe encore côté serveur).
 class KoryParticipantsScreen extends ConsumerStatefulWidget {
   const KoryParticipantsScreen({
     super.key,
-    required this.potId,
+    this.potId,
     required this.title,
+    this.initial = const [],
+    this.alreadyUserIds = const {},
   });
 
-  final int potId;
+  final int? potId;
   final String title;
+  final List<KoryOutsider> initial;
+
+  /// Déjà dans la cotisation (les membres du groupe) : pas à rajouter.
+  final Set<int> alreadyUserIds;
+
+  bool get forDraft => potId == null;
 
   @override
   ConsumerState<KoryParticipantsScreen> createState() =>
@@ -44,9 +46,14 @@ class _KoryParticipantsScreenState
     extends ConsumerState<KoryParticipantsScreen> {
   final _last = TextEditingController();
   final _first = TextEditingController();
-  final _phone = TextEditingController(text: '+228 ');
-  final List<_Pending> _pending = [];
+  late final _phone = TextEditingController(
+    text: koryDialPrefix(ref.read(authControllerProvider).user?.phone),
+  );
+  late final List<KoryOutsider> _pending = [...widget.initial];
   bool _busy = false;
+
+  String get _prefix =>
+      koryDialPrefix(ref.read(authControllerProvider).user?.phone);
 
   @override
   void dispose() {
@@ -56,18 +63,10 @@ class _KoryParticipantsScreenState
     super.dispose();
   }
 
-  /// « +228 91 •• •• 07 » dès l'ajout (KORY-15).
-  String _mask(String phone) {
-    final digits = phone.replaceAll(' ', '');
-    if (digits.length < 8) return phone;
-    return '${digits.substring(0, 4)} ${digits.substring(4, 6)} •• •• '
-        '${digits.substring(digits.length - 2)}';
-  }
-
   void _addByNumber() {
     final l = L.of(context);
     final digits = _phone.text.replaceAll(RegExp(r'[^0-9+]'), '');
-    if (digits.length < 8) {
+    if (digits.length < 8 || _pending.any((p) => p.phone == digits)) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(l.koryInvalidPhone)));
@@ -78,10 +77,12 @@ class _KoryParticipantsScreenState
       _first.text.trim(),
     ].where((p) => p.isNotEmpty).join(' ');
     setState(() {
-      _pending.add(_Pending.phone(digits, name.isEmpty ? _mask(digits) : name));
+      _pending.add(
+        KoryOutsider.phone(digits, name.isEmpty ? koryMaskPhone(digits) : name),
+      );
       _last.clear();
       _first.clear();
-      _phone.text = '+228 ';
+      _phone.text = _prefix;
     });
   }
 
@@ -93,6 +94,7 @@ class _KoryParticipantsScreenState
       MaterialPageRoute(
         builder: (_) => KoryContactsPicker(
           alreadyUserIds: {
+            ...widget.alreadyUserIds,
             ?pot?.collectorId,
             ...?pot?.participants.map((p) => p.userId).whereType<int>(),
             for (final p in _pending) ?p.userId,
@@ -106,10 +108,10 @@ class _KoryParticipantsScreenState
       for (final p in picked) {
         if (p.userId != null) {
           if (_pending.any((q) => q.userId == p.userId)) continue;
-          _pending.add(_Pending.user(p.userId!, p.name));
+          _pending.add(KoryOutsider.user(p.userId!, p.name));
         } else if (p.phone != null) {
           if (_pending.any((q) => q.phone == p.phone)) continue;
-          _pending.add(_Pending.phone(p.phone!, p.name));
+          _pending.add(KoryOutsider.phone(p.phone!, p.name));
         }
       }
     });
@@ -117,6 +119,11 @@ class _KoryParticipantsScreenState
 
   Future<void> _continue() async {
     final l = L.of(context);
+    if (widget.forDraft) {
+      Navigator.of(context).pop(List<KoryOutsider>.of(_pending));
+      return;
+    }
+    final potId = widget.potId!;
     if (_pending.isEmpty) {
       Navigator.of(context).pop();
       return;
@@ -126,7 +133,7 @@ class _KoryParticipantsScreenState
       await ref
           .read(koryRepositoryProvider)
           .addParticipants(
-            widget.potId,
+            potId,
             userIds: [
               for (final p in _pending)
                 if (p.userId != null) p.userId!,
@@ -136,7 +143,7 @@ class _KoryParticipantsScreenState
                 if (p.phone != null) (phone: p.phone!, name: p.name),
             ],
           );
-      refreshKory(ref, potId: widget.potId);
+      refreshKory(ref, potId: potId);
       if (mounted) Navigator.of(context).pop();
     } catch (_) {
       if (!mounted) return;
@@ -150,10 +157,16 @@ class _KoryParticipantsScreenState
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final pot = ref.watch(koryPotProvider(widget.potId)).valueOrNull;
+    final pot = widget.forDraft
+        ? null
+        : ref.watch(koryPotProvider(widget.potId!)).valueOrNull;
+    final me = ref.watch(authControllerProvider).user;
     // Les participants déjà là ; le collecteur en tête, même sans ligne
     // de participant côté serveur.
     final existing = [
+      // Cotisation en cours de création : le collecteur, c'est moi.
+      if (widget.forDraft)
+        KoryParticipantInfo(name: me?.fullName ?? l.koryYou, isCollector: true),
       if (pot != null &&
           pot.collectorName != null &&
           !pot.participants.any((p) => p.isCollector))
@@ -169,7 +182,9 @@ class _KoryParticipantsScreenState
           children: [
             Text(l.koryParticipantsTitle),
             Text(
-              l.koryStepOf('2', widget.title, '3'),
+              widget.forDraft
+                  ? widget.title
+                  : l.koryStepOf('2', widget.title, '3'),
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
           ],
@@ -178,6 +193,108 @@ class _KoryParticipantsScreenState
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
+          // Contacts d'abord (Kory 11, 21 déc.) : la saisie à la main vient
+          // ensuite, pour ceux qui ne sont pas dans le téléphone.
+          InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => _fromContacts(pot),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.terracottaTint,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.accentPrimary),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.groups_outlined, color: AppColors.accentPrimary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.koryXPickContactsTitle,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          l.koryXPickContactsSub,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: AppColors.accentPrimary),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l.koryAddedCount('${existing.length + _pending.length}'),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          // Ceux qui sont déjà là (la collectrice d'abord), puis les ajouts.
+          KoryCard(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: Column(
+              children: [
+                for (final p in existing)
+                  KoryPersonRow(
+                    name: p.name,
+                    subtitle: p.onPokou ? l.koryOnPokou : p.phoneMasked,
+                    trailing: p.isCollector
+                        ? KoryStatusPill(
+                            icon: Icons.account_balance_wallet_outlined,
+                            label: l.koryXCollectorLabel,
+                            color: AppColors.feedbackSuccess,
+                          )
+                        : p.onPokou
+                        ? null
+                        : _invitedPill(l),
+                  ),
+                for (final p in _pending)
+                  KoryPersonRow(
+                    name: p.name,
+                    subtitle: p.onPokou
+                        ? l.koryOnPokou
+                        : koryMaskPhone(p.phone!),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (!p.onPokou) _invitedPill(l),
+                        IconButton(
+                          tooltip: l.koryRemoveParticipant(p.name),
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() => _pending.remove(p)),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l.koryXNotInContacts,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
           KoryCard(
             child: Column(
               children: [
@@ -219,62 +336,6 @@ class _KoryParticipantsScreenState
                   icon: Icons.person_add_alt_1_outlined,
                   onPressed: _addByNumber,
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.koryAddedCount('${existing.length + _pending.length}'),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              TextButton(
-                onPressed: () => _fromContacts(pot),
-                child: Text(l.koryFromContacts),
-              ),
-            ],
-          ),
-          // Ceux qui sont déjà là (la collectrice d'abord), puis les ajouts.
-          KoryCard(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-            child: Column(
-              children: [
-                for (final p in existing)
-                  KoryPersonRow(
-                    name: p.name,
-                    subtitle: p.onPokou ? l.koryOnPokou : p.phoneMasked,
-                    trailing: p.isCollector
-                        ? KoryStatusPill(
-                            icon: Icons.account_balance_wallet_outlined,
-                            label: l.koryXCollectorLabel,
-                            color: AppColors.feedbackSuccess,
-                          )
-                        : p.onPokou
-                        ? null
-                        : _invitedPill(l),
-                  ),
-                for (final p in _pending)
-                  KoryPersonRow(
-                    name: p.name,
-                    subtitle: p.onPokou ? l.koryOnPokou : _mask(p.phone!),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (!p.onPokou) _invitedPill(l),
-                        IconButton(
-                          tooltip: l.koryRemoveParticipant(p.name),
-                          icon: const Icon(Icons.close),
-                          onPressed: () => setState(() => _pending.remove(p)),
-                        ),
-                      ],
-                    ),
-                  ),
               ],
             ),
           ),

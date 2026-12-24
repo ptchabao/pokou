@@ -17926,4 +17926,287 @@ class LRu extends L {
   @override
   String get dossierSentNotePharmacy =>
       'Вы получите уведомление о решении. Если документ снова отклонят, вы увидите это здесь с причиной.';
+
+  @override
+  String koryXLinkReceivedFrom(String name) {
+    return 'Ссылка от $name';
+  }
+
+  @override
+  String koryXJoinChatNote(String group) {
+    return 'Присоединившись, вы также попадёте в чат «$group».';
+  }
+
+  @override
+  String koryFinishJournalNoteGroup(String group) {
+    return 'Участники узнают об этом в чате $group. Журнал сохраняет дату и ваш выбор.';
+  }
+
+  @override
+  String koryTActExtended(String title, String date) {
+    return '«$title» продлена до $date';
+  }
+
+  @override
+  String get koryXNoChatMembersNote =>
+      'Без связанного чата вы добавляете каждого участника сами: из контактов или по номеру. Тем, кого нет в Pokou, придёт SMS-приглашение.';
+
+  @override
+  String get koryXPickContactsTitle => 'Выбрать из контактов';
+
+  @override
+  String get koryXPickContactsSub =>
+      'Отметьте людей из телефонной книги. Те, кто есть в Pokou, помечены.';
+
+  @override
+  String get koryXNotInContacts => 'Нет в контактах? Введите номер';
+
+  @override
+  String get koryXPlusActivatedBy =>
+      'Kory Plus, активируется каждым участником';
+
+  @override
+  String get koryXPlusOnceOpen => 'Один раз, чтобы открыть тонтину.';
+
+  @override
+  String get koryXPlusToActivate => 'Нужно активировать, чтобы вступить';
+
+  @override
+  String get koryXPlusOncePerMember => 'один раз, каждым участником';
+
+  @override
+  String koryXPlusActivatedOf(String count, String total) {
+    return '$count из $total участников активировали';
+  }
+
+  @override
+  String get koryXPlusActivateTest => 'Активировать Kory Plus (тест)';
+
+  @override
+  String get koryXPlusActive => 'Активировано';
+
+  @override
+  String koryXPlusStartsWhenAll(String total) {
+    return 'Тонтина начнётся, когда все $total активируют Kory Plus. Иначе активация останется действительной для другой тонтины.';
+  }
+
+  @override
+  String koryXPlusRemindMembers(String count) {
+    return 'Напомнить $count участникам';
+  }
+
+  @override
+  String koryCurYourCurrency(String prefix) {
+    return 'Ваша валюта · по номеру $prefix';
+  }
+
+  @override
+  String get koryCurChange => 'Изменить';
+
+  @override
+  String get koryCurTitle => 'Ваша валюта';
+
+  @override
+  String get koryCurIntro =>
+      'Pokou предлагает валюту вашего номера. Измените её, если платите из другой страны: способы оплаты подстроятся.';
+
+  @override
+  String koryCurFromNumber(String prefix) {
+    return 'По вашему номеру $prefix';
+  }
+
+  @override
+  String get koryCurOthers => 'Другие валюты';
+
+  @override
+  String get koryCurEur => 'Евро';
+
+  @override
+  String get koryCurEurSub => 'Карта, Wero или перевод · посредник в Европе';
+
+  @override
+  String get koryCurXof => 'Франк КФА (XOF)';
+
+  @override
+  String get koryCurXofSub => 'Того, Кот-д’Ивуар, Бенин… · Mobile Money';
+
+  @override
+  String get koryCurXaf => 'Франк КФА (XAF)';
+
+  @override
+  String get koryCurXafSub => 'Камерун, Габон, Конго… · Mobile Money';
+
+  @override
+  String get koryCurUsd => 'Доллар США';
+
+  @override
+  String get koryCurGbp => 'Фунт стерлингов';
+
+  @override
+  String get koryCurCardOrTransfer => 'Карта или сервис переводов';
+
+  @override
+  String get koryCurNote =>
+      'Сбор ведётся в франках КФА. Курс евро к франку КФА фиксирован; для других валют эквивалент ориентировочный.';
+
+  @override
+  String get koryCurValidate => 'Подтвердить';
+
+  @override
+  String koryCurAmountToReceive(String name) {
+    return 'Сумма к получению для $name';
+  }
+
+  @override
+  String koryCurEquivalent(String amount) {
+    return '≈ $amount · фиксированный курс: 1 € = 655,957 FCFA · без комиссий';
+  }
+
+  @override
+  String get koryCurEquivalentOther =>
+      'Эквивалент в вашей валюте ориентировочный: он зависит от сервиса переводов или банка.';
+
+  @override
+  String get koryAccSimplest => 'Проще всего: платите посреднику';
+
+  @override
+  String get koryAccOneTransfer => 'один перевод';
+
+  @override
+  String koryAccRelayEurope(String details) {
+    return 'Посредник в Европе · $details';
+  }
+
+  @override
+  String koryAccOrIban(String iban) {
+    return 'или перевод на его IBAN · $iban';
+  }
+
+  @override
+  String koryAccRelayExplain(String relay, String collector) {
+    return '$relay собирает платежи из Европы и отправляет $collector один перевод: комиссия платится один раз.';
+  }
+
+  @override
+  String koryAccDirectlyTo(String name) {
+    return 'Или напрямую $name';
+  }
+
+  @override
+  String koryAccDirectOnlyTo(String name) {
+    return 'Напрямую $name';
+  }
+
+  @override
+  String koryAccDirectIntl(String operator, String amount) {
+    return 'Через международный сервис переводов с доставкой на $operator. Укажите $amount к получению и референс.';
+  }
+
+  @override
+  String get koryAccAcceptsAllZone => 'Принимает всех операторов зоны ЮЕМОА';
+
+  @override
+  String koryAccNoticeIntl(String name) {
+    return 'Pokou не переводит деньги. Учитывается только полученная сумма в FCFA: $name подтверждает получение. Комиссии вашего сервиса или банка — за ваш счёт.';
+  }
+
+  @override
+  String get koryAccTitle => 'Счета получения';
+
+  @override
+  String get koryAccOnePerZone => 'по одному на зону';
+
+  @override
+  String get koryAccWestAfrica => 'Западная Африка · Mobile Money';
+
+  @override
+  String get koryAccRelayOptional => 'Посредник в Европе · необязательно';
+
+  @override
+  String get koryAccEuropeDirect => 'Европа · счёт сборщика';
+
+  @override
+  String get koryAccVerified => 'проверено';
+
+  @override
+  String get koryAccAccepted => 'принял';
+
+  @override
+  String get koryAccPending => 'в ожидании';
+
+  @override
+  String get koryAccAdd => 'Добавить счёт или посредника';
+
+  @override
+  String get koryAccSingleTransfer => 'Один общий перевод вам';
+
+  @override
+  String get koryAccAddTitle => 'Счёт получения в Европе';
+
+  @override
+  String get koryAccMethod => 'Способ';
+
+  @override
+  String get koryAccIdWero => 'Номер или e-mail Wero';
+
+  @override
+  String get koryAccIdIban => 'IBAN';
+
+  @override
+  String get koryAccViaRelay => 'Через посредника';
+
+  @override
+  String get koryAccRelayHint =>
+      'Посредник собирает платежи из Европы и отправляет вам один перевод. Он должен согласиться.';
+
+  @override
+  String get koryAccChooseRelay => 'Выбрать посредника';
+
+  @override
+  String get koryAccSave => 'Добавить';
+
+  @override
+  String get koryAccRemove => 'Удалить этот счёт';
+
+  @override
+  String get koryAccInvalid => 'Неверный счёт: проверьте введённые данные.';
+
+  @override
+  String koryAccRelayInvite(String name) {
+    return '$name предлагает вам стать посредником в Европе: вы собираете платежи и отправляете сборщику один перевод.';
+  }
+
+  @override
+  String get koryAccAccept => 'Принять';
+
+  @override
+  String get koryAccDecline => 'Отклонить';
+
+  @override
+  String get koryAccRelayRole => 'Посредник';
+
+  @override
+  String get koryAccCopyIban => 'Скопировать IBAN';
+
+  @override
+  String get koryHomeReassure =>
+      'Pokou никогда не прикасается к деньгам: каждый платит со своего Mobile Money.';
+
+  @override
+  String get koryHomeCreateSection => 'Создать';
+
+  @override
+  String get koryTileCagnotteHint => 'Каждый даёт, сколько хочет';
+
+  @override
+  String get koryTileCotisationHint => 'Одна и та же сумма к каждому сроку';
+
+  @override
+  String get koryTileTontineHint => 'Каждый получает по очереди';
+
+  @override
+  String get koryTileNoFees => 'Без комиссий';
+
+  @override
+  String get koryTilePlusTag => 'Kory Plus';
 }

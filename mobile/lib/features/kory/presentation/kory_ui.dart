@@ -189,6 +189,7 @@ class KoryLine extends StatelessWidget {
     this.caption,
     this.strong = false,
     this.valueColor,
+    this.badge,
   });
 
   final String label;
@@ -196,6 +197,9 @@ class KoryLine extends StatelessWidget {
   final String? caption;
   final bool strong;
   final Color? valueColor;
+
+  /// Une pastille après la valeur (« vérifié » sur le collecteur).
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -222,18 +226,29 @@ class KoryLine extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           flex: 3,
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: TextStyle(
-              color: valueColor ?? AppColors.textPrimary,
-              fontWeight: strong ? FontWeight.w700 : FontWeight.w600,
-              fontSize: strong ? 17 : 15,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
+          child: badge == null
+              ? _value()
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Flexible(child: _value()),
+                    const SizedBox(width: 6),
+                    badge!,
+                  ],
+                ),
         ),
       ],
+    ),
+  );
+
+  Widget _value() => Text(
+    value,
+    textAlign: TextAlign.end,
+    style: TextStyle(
+      color: valueColor ?? AppColors.textPrimary,
+      fontWeight: strong ? FontWeight.w700 : FontWeight.w600,
+      fontSize: strong ? 17 : 15,
+      fontFeatures: const [FontFeature.tabularFigures()],
     ),
   );
 }

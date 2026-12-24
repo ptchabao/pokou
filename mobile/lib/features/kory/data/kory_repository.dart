@@ -97,6 +97,31 @@ class KoryRepository {
     return KoryReceiveMethod.fromJson(response as Map<String, dynamic>);
   }
 
+  /// Maquette Kory 6 : un compte de réception pour l'Europe, du collecteur
+  /// ou d'un relais ([relayUserId], facultatif).
+  Future<KoryPot> addReceptionAccount(
+    int potId, {
+    required String method,
+    required String identifier,
+    int? relayUserId,
+  }) => _action(potId, 'accounts', {
+    'method': method,
+    'identifier': identifier,
+    'relay_user_id': ?relayUserId,
+  });
+
+  Future<KoryPot> removeReceptionAccount(int potId, int accountId) async {
+    final response = await _api.delete('/kory/pots/$potId/accounts/$accountId');
+    return KoryPot.fromJson(response as Map<String, dynamic>);
+  }
+
+  /// Le relais accepte ou refuse de regrouper les versements de sa zone.
+  Future<KoryPot> answerRelay(
+    int potId,
+    int accountId, {
+    required bool accept,
+  }) => _action(potId, 'accounts/$accountId/answer', {'accept': accept});
+
   Future<KoryPot> join(String code) async {
     final response = await _api.post('/kory/join', body: {'code': code});
     return KoryPot.fromJson(response as Map<String, dynamic>);

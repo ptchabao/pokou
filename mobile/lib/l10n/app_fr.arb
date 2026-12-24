@@ -2243,7 +2243,7 @@
   "korySubtitle": "Cagnottes & tontines",
   "koryMyPots": "Mes cagnottes",
   "koryMonthTotal": "Mes contributions confirmées ce mois-ci",
-  "koryNoMoney": "Pokou ne touche pas l'argent : il va directement de ton wallet à celui du collecteur.",
+  "koryNoMoney": "Pokou ne touche pas l'argent : il va directement de ton compte Mobile Money à celui du collecteur.",
   "koryCreate": "Créer une cagnotte",
   "koryJoin": "Rejoindre",
   "koryJournalTab": "Journal",
@@ -2298,7 +2298,7 @@
       }
     }
   },
-  "koryPayTo": "Envoie ta contribution depuis ton wallet au {phone}, puis déclare-la ici.",
+  "koryPayTo": "Envoie ta contribution depuis ton compte Mobile Money au {phone}, puis déclare-la ici.",
   "@koryPayTo": {
     "placeholders": {
       "phone": {
@@ -2362,7 +2362,7 @@
   "koryFieldDue": "Échéance (facultatif)",
   "koryNeedTitle": "Donne un titre (3 caractères au moins).",
   "koryNeedAmount": "Indique un montant d'au moins 100 FCFA.",
-  "koryCollectorIsYou": "Tu es le collecteur : les contributions arrivent sur ton wallet, et c'est toi qui les confirmes.",
+  "koryCollectorIsYou": "Tu es le collecteur : les contributions arrivent sur ton compte Mobile Money, et c'est toi qui les confirmes.",
   "koryYou": "Toi",
   "koryTontinePlus": "Tontine en rotation : bientôt avec Kory Plus",
   "koryDeclared": "Contribution déclarée. Le collecteur va la confirmer.",
@@ -3291,7 +3291,7 @@
   "koryRotationHint": "Glisse pour ordonner. L'ordre est fixé à l'ouverture et ne change plus.",
   "koryRemoveFromRotation": "Retirer de la tontine",
   "koryNeedRotation": "Une tontine demande au moins deux participants.",
-  "koryTontineNote": "Chaque tour, chacun envoie sa mise au wallet du bénéficiaire, qui confirme ce qu'il a reçu. Pokou ne touche jamais l'argent.",
+  "koryTontineNote": "Chaque tour, chacun envoie sa mise au compte Mobile Money du bénéficiaire, qui confirme ce qu'il a reçu. Pokou ne touche jamais l'argent.",
   "koryRounds": "Les tours",
   "koryRoundNumber": "Tour {number}",
   "@koryRoundNumber": {
@@ -3583,7 +3583,7 @@
   "koryContestedOperatorNotice": "Si tu as envoyé sur un autre numéro, seul ton opérateur peut récupérer l’argent : il ne passe jamais par Pokou.",
   "koryResubmitted": "Renvoyé au collecteur pour une nouvelle vérification.",
   "koryRejectReasonTitle": "Pourquoi ne l’as-tu pas reçu ?",
-  "koryRejectReasonHint": "Ex. Rien reçu sur mon wallet à cette heure-là.",
+  "koryRejectReasonHint": "Ex. Rien reçu sur mon compte Mobile Money à cette heure-là.",
   "koryFinishTitle": "Fin de la collecte",
   "koryFinishSubtitle": "{title} · vue du collecteur",
   "koryFinishDueNotice": "La date de fin est atteinte : à toi de clôturer ou de prolonger.",
@@ -3595,7 +3595,7 @@
   "koryDeclarationsCount": "{count, plural, =1{1 déclaration} other{{count} déclarations}}",
   "koryWhatDoYouDo": "Que fais-tu ?",
   "koryCloseCollect": "Clôturer la collecte",
-  "koryCloseCollectSub": "Chacun reçoit ce qu’il lui reste à verser, et le lien vers son wallet",
+  "koryCloseCollectSub": "Chacun reçoit ce qu’il lui reste à verser, et le lien vers son compte Mobile Money",
   "koryExtend": "Prolonger",
   "koryExtendSub": "Nouvelle date de fin : {date} · les engagements restent fermes",
   "koryFinishJournalNote": "Les participants sont prévenus par une notification. Le journal garde la date et ton choix.",
@@ -3610,7 +3610,7 @@
   "korySendTo": "Envoie à",
   "koryReferenceToGive": "Référence à indiquer {reference}",
   "koryCopyReference": "Copier la référence",
-  "koryPayFromWallet": "Verser {amount} depuis mon wallet",
+  "koryPayFromWallet": "Verser {amount} depuis mon compte Mobile Money",
   "koryAlreadySent": "J’ai déjà envoyé",
   "notifCenterTitle": "Notifications",
   "notifReadAll": "Tout lire",
@@ -3734,7 +3734,7 @@
   "babaAlwaysThere": "Toujours là pour traduire, résumer ou répondre à tes questions.",
   "koryHeadline": "Kory · Le cauris",
   "koryWalletChip": "WALLET À WALLET",
-  "koryNeverTouches": "Pokou ne touche jamais ton argent. Les contributions passent directement de wallet à wallet, sans intermédiaire.",
+  "koryNeverTouches": "Pokou ne touche jamais ton argent. Les contributions passent directement de compte Mobile Money à compte Mobile Money, sans intermédiaire.",
   "koryMonthActivity": "ACTIVITÉ DU MOIS",
   "backupDestTitle": "Où sauvegarder",
   "backupDestDrive": "Google Drive",
@@ -4128,8 +4128,8 @@
   "koryXChangeCollector": "Changer de collecteur",
   "koryXChangeCollectorSub": "Un membre de la cotisation ; tous sont prévenus",
   "koryXCheckAndCreate": "Vérifier et créer",
-  "koryXCheckWallet": "Vérifie dans ton application de wallet ou dans le SMS de l’opérateur. Chaque réponse est horodatée dans le journal.",
-  "koryXCheckWalletShort": "Vérifie ton wallet, puis réponds",
+  "koryXCheckWallet": "Vérifie dans ton application Mobile Money ou dans le SMS de l’opérateur. Chaque réponse est horodatée dans le journal.",
+  "koryXCheckWalletShort": "Vérifie ton compte Mobile Money, puis réponds",
   "koryXChoose": "Choisir",
   "koryXChooseMembers": "Choisir les membres",
   "koryXChooseMembersSub": "Par exemple, seulement les adultes du groupe",
@@ -4513,7 +4513,7 @@
     }
   },
   "koryXFixedOrder": "Ordre fixé par l’administrateur",
-  "koryXFreeNotice": "Sans frais. Pokou ne touche pas l’argent : chacun verse depuis son wallet au collecteur.",
+  "koryXFreeNotice": "Sans frais. Pokou ne touche pas l’argent : chacun verse depuis son compte Mobile Money au collecteur.",
   "koryXFromDueOf": "À partir de l’échéance du {date}",
   "@koryXFromDueOf": {
     "placeholders": {
@@ -4566,7 +4566,7 @@
   "koryXIndividualAmounts": "Montants individuels",
   "koryXInvitation": "Invitation",
   "koryXJoinAndPledge": "Rejoindre et m’engager",
-  "koryXJoinNotice": "Pokou ne touche pas l’argent. Tu t’engages sur un montant, puis tu verses depuis ton wallet au collecteur et tu déclares ton versement.",
+  "koryXJoinNotice": "Pokou ne touche pas l’argent. Tu t’engages sur un montant, puis tu verses depuis ton compte Mobile Money au collecteur et tu déclares ton versement.",
   "koryXJournalLocked": "Chaque action est horodatée et ne peut pas être effacée, même par l’organisateur.",
   "koryXKoryPlus": "Kory Plus",
   "koryXLastDue": "Dernière échéance",
@@ -4725,7 +4725,7 @@
       }
     }
   },
-  "koryXOnlyYouConfirm": "Vérifie dans ton application de wallet ou dans le SMS de l’opérateur. Tu es le seul à confirmer ce que tu as reçu ; chaque réponse est horodatée au journal.",
+  "koryXOnlyYouConfirm": "Vérifie dans ton application Mobile Money ou dans le SMS de l’opérateur. Tu es le seul à confirmer ce que tu as reçu ; chaque réponse est horodatée au journal.",
   "koryXOnlyYouConfirmShort": "C’est ta levée : toi seul confirmes",
   "koryXOpenAndInvite": "{count, plural, =1{Ouvrir et inviter 1 membre} other{Ouvrir et inviter {count} membres}}",
   "@koryXOpenAndInvite": {
@@ -5550,7 +5550,7 @@
       }
     }
   },
-  "koryMqFreeNoticeDue": "Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son wallet au collecteur.",
+  "koryMqFreeNoticeDue": "Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son compte Mobile Money au collecteur.",
   "koryMqRoundCounts": "{confirmed} confirmées · {declared} déclarées · {late} en retard",
   "@koryMqRoundCounts": {
     "placeholders": {
@@ -9891,7 +9891,7 @@
     }
   },
   "koryTActOpen": "Voir dans Kory",
-  "koryTActNoMoney": "Wallet à wallet · Pokou ne touche pas l’argent",
+  "koryTActNoMoney": "Compte Mobile Money à compte Mobile Money · Pokou ne touche pas l’argent",
   "msgFixViewOncePhoto": "Photo",
   "msgFixViewOnceVideo": "Vidéo",
   "msgFixViewOnceOpened": "Ouvert",
@@ -11095,5 +11095,229 @@
   "dossierTlPharmacyEnd": "Facture de la formule, puis ouverture",
   "dossierTlPharmacyEndSub": "Envoyée par votre commercial, après la validation",
   "dossierSentNoteCourier": "Tu reçois une notification à la décision. Si un document est encore refusé, tu le verras ici, avec le motif.",
-  "dossierSentNotePharmacy": "Vous recevez une notification à la décision. Si un document est encore refusé, vous le verrez ici, avec le motif."
+  "dossierSentNotePharmacy": "Vous recevez une notification à la décision. Si un document est encore refusé, vous le verrez ici, avec le motif.",
+  "koryXLinkReceivedFrom": "Lien reçu de {name}",
+  "@koryXLinkReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXJoinChatNote": "En rejoignant, tu entres aussi dans la discussion « {group} ».",
+  "@koryXJoinChatNote": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryFinishJournalNoteGroup": "Les participants sont prévenus dans la discussion {group}. Le journal garde la date et ton choix.",
+  "@koryFinishJournalNoteGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryTActExtended": "« {title} » est prolongée jusqu’au {date}",
+  "@koryTActExtended": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXNoChatMembersNote": "Sans discussion liée, tu ajoutes toi-même chaque membre, depuis tes contacts ou par son numéro. Ceux qui ne sont pas sur Pokou reçoivent un SMS d’invitation.",
+  "koryXPickContactsTitle": "Choisir dans mes contacts",
+  "koryXPickContactsSub": "Coche les personnes de ton téléphone. Celles sur Pokou sont signalées.",
+  "koryXNotInContacts": "Pas dans tes contacts ? Saisis son numéro",
+  "koryXPlusActivatedBy": "Kory Plus, activé par chaque membre",
+  "koryXPlusOnceOpen": "Une seule fois, pour ouvrir la tontine.",
+  "koryXPlusToActivate": "À activer pour rejoindre",
+  "koryXPlusOncePerMember": "une seule fois, par chaque membre",
+  "koryXPlusActivatedOf": "{count} membres sur {total} l’ont activé",
+  "@koryXPlusActivatedOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusActivateTest": "Activer Kory Plus (test)",
+  "koryXPlusActive": "Activé",
+  "koryXPlusStartsWhenAll": "La tontine démarre quand les {total} ont activé Kory Plus. Sinon, l’activation reste valable pour une autre tontine.",
+  "@koryXPlusStartsWhenAll": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusRemindMembers": "Relancer les {count} membres",
+  "@koryXPlusRemindMembers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurYourCurrency": "Ta devise · d’après ton numéro {prefix}",
+  "@koryCurYourCurrency": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurChange": "Changer",
+  "koryCurTitle": "Ta devise",
+  "koryCurIntro": "Pokou te propose la devise de ton numéro. Change-la si tu paies depuis un autre pays : les moyens de paiement suivent.",
+  "koryCurFromNumber": "D’après ton numéro {prefix}",
+  "@koryCurFromNumber": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurOthers": "Autres devises",
+  "koryCurEur": "Euro",
+  "koryCurEurSub": "Carte, Wero ou virement · relais en Europe",
+  "koryCurXof": "Franc CFA (XOF)",
+  "koryCurXofSub": "Togo, Côte d’Ivoire, Bénin… · Mobile Money",
+  "koryCurXaf": "Franc CFA (XAF)",
+  "koryCurXafSub": "Cameroun, Gabon, Congo… · Mobile Money",
+  "koryCurUsd": "Dollar américain",
+  "koryCurGbp": "Livre sterling",
+  "koryCurCardOrTransfer": "Carte ou service de transfert",
+  "koryCurNote": "La cagnotte compte en franc CFA. Entre l’euro et le franc CFA, le taux est fixe ; pour les autres devises, l’équivalent est indicatif.",
+  "koryCurValidate": "Valider",
+  "koryCurAmountToReceive": "Montant à recevoir par {name}",
+  "@koryCurAmountToReceive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalent": "≈ {amount} · taux fixe : 1 € = 655,957 FCFA · hors frais",
+  "@koryCurEquivalent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalentOther": "L’équivalent dans ta devise est indicatif : il dépend de ton service de transfert ou de ta banque.",
+  "koryAccSimplest": "Le plus simple : verse au relais",
+  "koryAccOneTransfer": "un seul transfert",
+  "koryAccRelayEurope": "Relais en Europe · {details}",
+  "@koryAccRelayEurope": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccOrIban": "ou virement à son IBAN · {iban}",
+  "@koryAccOrIban": {
+    "placeholders": {
+      "iban": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccRelayExplain": "{relay} regroupe les versements d’Europe et envoie un seul transfert à {collector} : les frais ne sont payés qu’une fois.",
+  "@koryAccRelayExplain": {
+    "placeholders": {
+      "relay": {
+        "type": "String"
+      },
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectlyTo": "Ou directement à {name}",
+  "@koryAccDirectlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectOnlyTo": "Directement à {name}",
+  "@koryAccDirectOnlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectIntl": "Avec un service de transfert international qui livre sur {operator}. Indique {amount} à recevoir et la référence.",
+  "@koryAccDirectIntl": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAcceptsAllZone": "Accepte tous les opérateurs de la zone UEMOA",
+  "koryAccNoticeIntl": "Pokou ne transfère pas l’argent. Seul le montant reçu, en FCFA, est compté : {name} confirme à réception. Les frais de ton service ou de ta banque restent à ta charge.",
+  "@koryAccNoticeIntl": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccTitle": "Comptes de réception",
+  "koryAccOnePerZone": "un par zone",
+  "koryAccWestAfrica": "Afrique de l’Ouest · Mobile Money",
+  "koryAccRelayOptional": "Relais en Europe · facultatif",
+  "koryAccEuropeDirect": "Europe · compte du collecteur",
+  "koryAccVerified": "vérifié",
+  "koryAccAccepted": "a accepté",
+  "koryAccPending": "en attente",
+  "koryAccAdd": "Ajouter un compte ou un relais",
+  "koryAccSingleTransfer": "Un seul transfert groupé vers toi",
+  "koryAccAddTitle": "Compte de réception en Europe",
+  "koryAccMethod": "Moyen",
+  "koryAccIdWero": "Numéro ou e-mail Wero",
+  "koryAccIdIban": "IBAN",
+  "koryAccViaRelay": "Via un relais",
+  "koryAccRelayHint": "Un relais regroupe les versements d’Europe et t’envoie un seul transfert. Il doit accepter.",
+  "koryAccChooseRelay": "Choisir le relais",
+  "koryAccSave": "Ajouter",
+  "koryAccRemove": "Retirer ce compte",
+  "koryAccInvalid": "Compte invalide : vérifie l’identifiant saisi.",
+  "koryAccRelayInvite": "{name} te propose d’être relais en Europe : tu regroupes les versements puis tu envoies un seul transfert au collecteur.",
+  "@koryAccRelayInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAccept": "Accepter",
+  "koryAccDecline": "Refuser",
+  "koryAccRelayRole": "Relais",
+  "koryAccCopyIban": "Copier l’IBAN",
+  "koryHomeReassure": "Pokou ne touche jamais l’argent : chacun verse depuis son Mobile Money.",
+  "koryHomeCreateSection": "Créer",
+  "koryTileCagnotteHint": "Chacun donne ce qu’il veut",
+  "koryTileCotisationHint": "Même montant à chaque échéance",
+  "koryTileTontineHint": "Chacun reçoit à son tour",
+  "koryTileNoFees": "Sans frais",
+  "koryTilePlusTag": "Kory Plus"
 }

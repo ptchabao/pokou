@@ -22,6 +22,9 @@ class KoryPot {
     this.collectorName,
     this.collectorPhone,
     this.collectorWeroId,
+    this.receptionAccounts = const [],
+    this.myZone = 'OTHER',
+    this.collectorZone = 'OTHER',
     this.goalAmount,
     this.amountPerMember,
     this.period,
@@ -167,6 +170,13 @@ class KoryPot {
   /// Wero (diaspora en France) : l'identifiant — numéro ou e-mail — où le
   /// collecteur reçoit aussi. Une instruction de virement, rien ne transite.
   final String? collectorWeroId;
+
+  /// Comptes de réception ajoutés par zone (Europe : Wero ou IBAN, du
+  /// collecteur ou d'un relais), et la zone de chacun — UEMOA, EUROPE ou
+  /// OTHER — déduite de l'indicatif de son numéro.
+  final List<KoryReceptionAccount> receptionAccounts;
+  final String myZone;
+  final String collectorZone;
   final int? goalAmount;
   final int? amountPerMember;
   final String? period; // WEEKLY | MONTHLY
@@ -211,6 +221,12 @@ class KoryPot {
     collectorName: json['collector_name'] as String?,
     collectorPhone: json['collector_phone'] as String?,
     collectorWeroId: json['collector_wero_id'] as String?,
+    receptionAccounts: [
+      for (final a in json['reception_accounts'] as List? ?? const [])
+        KoryReceptionAccount.fromJson(a as Map<String, dynamic>),
+    ],
+    myZone: json['my_zone'] as String? ?? 'OTHER',
+    collectorZone: json['collector_zone'] as String? ?? 'OTHER',
     goalAmount: json['goal_amount'] as int?,
     amountPerMember: json['amount_per_member'] as int?,
     period: json['period'] as String?,
@@ -801,6 +817,7 @@ class KoryPreview {
     this.participantsCount = 0,
     this.amountsVisible = true,
     this.alreadyMember = false,
+    this.joinsGroup = false,
   });
 
   final int id;
@@ -821,6 +838,9 @@ class KoryPreview {
   final bool amountsVisible;
   final bool alreadyMember;
 
+  /// Rejoindre fait aussi entrer dans la discussion liée (KORY-15).
+  final bool joinsGroup;
+
   factory KoryPreview.fromJson(Map<String, dynamic> json) => KoryPreview(
     id: json['id'] as int,
     kind: json['kind'] as String? ?? 'CAGNOTTE',
@@ -839,6 +859,7 @@ class KoryPreview {
     participantsCount: json['participants_count'] as int? ?? 0,
     amountsVisible: json['amounts_visible'] as bool? ?? true,
     alreadyMember: json['already_member'] as bool? ?? false,
+    joinsGroup: json['joins_group'] as bool? ?? false,
   );
 }
 
@@ -952,5 +973,50 @@ class KoryReceiveMethod {
       KoryReceiveMethod(
         weroAvailable: json['wero_available'] as bool? ?? false,
         weroId: json['wero_id'] as String?,
+      );
+}
+
+/// Un compte de réception ajouté pour l'Europe : Wero ou IBAN, tenu par le
+/// collecteur ou par un relais qui regroupe les versements de sa zone.
+class KoryReceptionAccount {
+  const KoryReceptionAccount({
+    required this.id,
+    required this.method,
+    required this.identifier,
+    required this.masked,
+    required this.holderName,
+    required this.isRelay,
+    required this.status,
+    required this.isMine,
+    required this.canRemove,
+    this.zone = 'EUROPE',
+  });
+
+  final int id;
+  final String zone;
+  final String method; // WERO | IBAN
+  final String identifier;
+  final String masked;
+  final String holderName;
+  final bool isRelay;
+  final String status; // DECLARED | PENDING | ACCEPTED
+  final bool isMine;
+  final bool canRemove;
+
+  bool get isIban => method == 'IBAN';
+  bool get pending => status == 'PENDING';
+
+  factory KoryReceptionAccount.fromJson(Map<String, dynamic> json) =>
+      KoryReceptionAccount(
+        id: json['id'] as int,
+        zone: json['zone'] as String? ?? 'EUROPE',
+        method: json['method'] as String? ?? 'WERO',
+        identifier: json['identifier'] as String? ?? '',
+        masked: json['masked'] as String? ?? '',
+        holderName: json['holder_name'] as String? ?? '—',
+        isRelay: json['is_relay'] as bool? ?? false,
+        status: json['status'] as String? ?? 'DECLARED',
+        isMine: json['is_mine'] as bool? ?? false,
+        canRemove: json['can_remove'] as bool? ?? false,
       );
 }

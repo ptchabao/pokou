@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../groups/data/group_model.dart';
 import '../../groups/presentation/group_controller.dart';
+import 'kory_accounts.dart';
 import 'kory_controller.dart';
 import 'kory_cotisation_screens.dart';
 import 'kory_draft.dart';
@@ -17,7 +18,6 @@ import 'kory_participants_screen.dart';
 import 'kory_pot_screen.dart';
 import 'kory_tontine_screens.dart';
 import 'kory_ui.dart';
-import 'kory_wallet.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
 /// Ouvre la création, puis la collecte créée. `groupId` la rattache au
@@ -26,9 +26,12 @@ Future<void> openKoryCreate(
   BuildContext context,
   WidgetRef ref, {
   int? groupId,
+  String kind = 'CAGNOTTE',
 }) async {
   final potId = await Navigator.of(context).push<int>(
-    MaterialPageRoute(builder: (_) => KoryCreateScreen(groupId: groupId)),
+    MaterialPageRoute(
+      builder: (_) => KoryCreateScreen(groupId: groupId, initialKind: kind),
+    ),
   );
   if (potId == null || !context.mounted) return;
   refreshKory(ref);
@@ -36,9 +39,9 @@ Future<void> openKoryCreate(
     final pot = await ref.read(koryRepositoryProvider).pot(potId);
     if (!context.mounted) return;
     // KOR-11 : les participants — sauf pour une collecte rattachée à un
-    // groupe, dont les membres participent déjà, et pour une tontine, dont
-    // les membres sont choisis à l'étape 2.
-    if (pot.groupId == null && !pot.isTontine) {
+    // groupe, dont les membres participent déjà, pour une tontine et une
+    // cotisation, dont les membres sont choisis à l'étape 2 (KOR-18, 24).
+    if (pot.groupId == null && !pot.isTontine && pot.kind == 'CAGNOTTE') {
       await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) =>
@@ -85,6 +88,44 @@ Future<int?> koryCreateFromDraft(
           deputyId: draft.deputyId,
           drawMode: tontine ? draft.drawMode : null,
         );
+    // Les membres ajoutés hors du groupe (KOR-18 → KOR-11) entrent une fois
+    // la cotisation créée : ceux de Pokou tout de suite, les autres par SMS.
+    if (cotisation && draft.outsiders.isNotEmpty) {
+      try {
+        await ref
+            .read(koryRepositoryProvider)
+            .addParticipants(
+              pot.id,
+              userIds: [
+                for (final p in draft.outsiders)
+                  if (p.userId != null) p.userId!,
+              ],
+              phones: [
+                for (final p in draft.outsiders)
+                  if (p.phone != null) (phone: p.phone!, name: p.name),
+              ],
+            );
+      } catch (_) {
+        // La cotisation existe : on le dit, elle s'ouvre quand même.
+        if (context.mounted) koryFailed(context);
+      }
+    }
+    // Les comptes de réception d'Europe (Kory 6) : après la création, car ils
+    // sont rattachés à la collecte ; un relais est prévenu et doit accepter.
+    for (final a in draft.accounts) {
+      try {
+        await ref
+            .read(koryRepositoryProvider)
+            .addReceptionAccount(
+              pot.id,
+              method: a.method,
+              identifier: a.identifier,
+              relayUserId: a.relayUserId,
+            );
+      } catch (_) {
+        if (context.mounted) koryToast(context, L.of(context).koryAccInvalid);
+      }
+    }
     refreshKory(ref);
     return pot.id;
   } catch (_) {
@@ -96,16 +137,23 @@ Future<int?> koryCreateFromDraft(
 // ── KOR-6 · Nouvelle collecte / KOR-17 · 23 : paramètres ─────────────────
 
 class KoryCreateScreen extends ConsumerStatefulWidget {
-  const KoryCreateScreen({super.key, this.groupId});
+  const KoryCreateScreen({
+    super.key,
+    this.groupId,
+    this.initialKind = 'CAGNOTTE',
+  });
 
   final int? groupId;
+
+  /// La formule déjà choisie (les trois tuiles de l'accueil Kory).
+  final String initialKind;
 
   @override
   ConsumerState<KoryCreateScreen> createState() => _KoryCreateScreenState();
 }
 
 class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
-  final _draft = KoryDraft(kind: 'CAGNOTTE');
+  late final _draft = KoryDraft(kind: widget.initialKind);
   final _title = TextEditingController();
   final _beneficiary = TextEditingController();
   final _description = TextEditingController();
@@ -240,9 +288,9 @@ class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
     } else if (d.kind == 'COTISATION') {
       potId = await Navigator.of(context).push<int>(
         MaterialPageRoute(
-          builder: (_) => d.group == null
-              ? KoryCotisationRecapScreen(draft: d)
-              : KoryCotisationMembersScreen(draft: d),
+          // Toujours l'étape « Membres » (KOR-18), discussion liée ou non :
+          // sans discussion, on y ajoute soi-même chaque membre.
+          builder: (_) => KoryCotisationMembersScreen(draft: d),
         ),
       );
     } else {
@@ -311,12 +359,17 @@ class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
     return l.koryMqDayOfMonth('${due.day}');
   }
 
+  Future<void> _addAccount() async {
+    final me = ref.read(authControllerProvider).user?.id;
+    final account = await showKoryAccountSheet(context, excludedUserIds: {?me});
+    if (account == null || !mounted) return;
+    setState(() => _draft.accounts.add(account));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final d = _draft;
-    final me = ref.watch(authControllerProvider).user;
-    final wallet = KoryWallet.of(me?.phone);
     final country = ref.watch(currentCountryConfigProvider);
     // Kory Plus (BM-13) : la tontine ne se propose que dans un pays qui l'a
     // ouverte.
@@ -347,7 +400,6 @@ class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
     final size = d.group?.members.length ?? 0;
     final tontine = d.kind == 'TONTINE';
     final cotisation = d.kind == 'COTISATION';
-    final feeHt = country.koryPlusFeeHt;
     final linkedChat = _DateRow(
       label: l.koryXLinkedChat,
       value: _loadingGroup ? '…' : (d.group?.name ?? l.koryXNoLinkedChat),
@@ -520,6 +572,14 @@ class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
                 ),
               ),
             ),
+          // Kory 6 : les comptes de réception, un par zone (cagnotte et
+          // cotisation ; une tontine reçoit au compte de chaque bénéficiaire).
+          if (!tontine)
+            KoryReceptionRows(
+              draft: d.accounts,
+              onAdd: _addAccount,
+              onRemoveDraft: (a) => setState(() => d.accounts.remove(a)),
+            ),
           const SizedBox(height: 12),
           KoryRowsCard(
             padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -543,32 +603,7 @@ class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
                     formatFcfa(stake * size),
                     caption: l.koryXLeveeCaption(size, formatFcfa(stake)),
                   ),
-              ] else
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l.koryXCollectorLabel,
-                          style: TextStyle(color: AppColors.textPrimary),
-                        ),
-                      ),
-                      Flexible(
-                        child: Text(
-                          [l.koryYou, ?wallet?.shortLabel].join(' · '),
-                          textAlign: TextAlign.end,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      const KoryVerifiedPill(),
-                    ],
-                  ),
-                ),
+              ],
               if (!tontine)
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -610,14 +645,8 @@ class _KoryCreateScreenState extends ConsumerState<KoryCreateScreen> {
           // la cagnotte et la cotisation, l'encadré du haut a tout dit.
           if (tontine) ...[
             const SizedBox(height: 12),
-            KoryNotice(
-              text: feeHt != null && feeHt > 0
-                  ? l.koryMqPlusFeeNotice(
-                      formatFcfa(feeHt),
-                      formatFcfa((feeHt * (1 + country.vatRate)).round()),
-                    )
-                  : l.koryTontineNote,
-            ),
+            // Kory Plus s'active hors de l'appli : ici, jamais de prix.
+            KoryNotice(text: l.koryTontineNote),
           ],
         ],
       ),

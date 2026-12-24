@@ -4849,5 +4849,229 @@
   "dossierTlPharmacyEnd": "فاتورة الباقة ثم الافتتاح",
   "dossierTlPharmacyEndSub": "يرسلها مندوبكم التجاري بعد التحقق",
   "dossierSentNoteCourier": "ستصلك إشعار عند صدور القرار. إذا رُفضت وثيقة مجددًا فسترى ذلك هنا مع السبب.",
-  "dossierSentNotePharmacy": "ستصلكم إشعار عند صدور القرار. إذا رُفضت وثيقة مجددًا فسترونه هنا مع السبب."
+  "dossierSentNotePharmacy": "ستصلكم إشعار عند صدور القرار. إذا رُفضت وثيقة مجددًا فسترونه هنا مع السبب.",
+  "koryXLinkReceivedFrom": "رابط وصلك من {name}",
+  "@koryXLinkReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXJoinChatNote": "بانضمامك تدخل أيضًا إلى المحادثة «{group}».",
+  "@koryXJoinChatNote": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryFinishJournalNoteGroup": "يُبلَّغ المشاركون في محادثة {group}. يحتفظ السجل بالتاريخ وباختيارك.",
+  "@koryFinishJournalNoteGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "koryTActExtended": "تم تمديد «{title}» حتى {date}",
+  "@koryTActExtended": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXNoChatMembersNote": "بلا محادثة مرتبطة تضيف كل عضو بنفسك، من جهات اتصالك أو برقمه. من ليس على Pokou يتلقى رسالة دعوة نصية.",
+  "koryXPickContactsTitle": "اختيار من جهات اتصالي",
+  "koryXPickContactsSub": "حدّد الأشخاص من هاتفك. من هم على Pokou مُعلَّمون.",
+  "koryXNotInContacts": "ليس في جهات اتصالك؟ أدخل رقمه",
+  "koryXPlusActivatedBy": "Kory Plus، يفعّله كل عضو",
+  "koryXPlusOnceOpen": "مرة واحدة فقط لفتح التونتين.",
+  "koryXPlusToActivate": "يجب تفعيله للانضمام",
+  "koryXPlusOncePerMember": "مرة واحدة، لكل عضو",
+  "koryXPlusActivatedOf": "{count} من {total} أعضاء فعّلوه",
+  "@koryXPlusActivatedOf": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusActivateTest": "تفعيل Kory Plus (تجريبي)",
+  "koryXPlusActive": "مُفعَّل",
+  "koryXPlusStartsWhenAll": "تبدأ التونتين عندما يفعّل الأعضاء الـ{total} Kory Plus. وإلا تبقى صالحة لتونتين أخرى.",
+  "@koryXPlusStartsWhenAll": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "koryXPlusRemindMembers": "تذكير الأعضاء الـ{count}",
+  "@koryXPlusRemindMembers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurYourCurrency": "عملتك · حسب رقمك {prefix}",
+  "@koryCurYourCurrency": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurChange": "تغيير",
+  "koryCurTitle": "عملتك",
+  "koryCurIntro": "يقترح Pokou عملة رقمك. غيّرها إذا كنت تدفع من بلد آخر: تتبعها وسائل الدفع.",
+  "koryCurFromNumber": "حسب رقمك {prefix}",
+  "@koryCurFromNumber": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurOthers": "عملات أخرى",
+  "koryCurEur": "اليورو",
+  "koryCurEurSub": "بطاقة أو Wero أو تحويل مصرفي · وسيط في أوروبا",
+  "koryCurXof": "فرنك CFA (XOF)",
+  "koryCurXofSub": "توغو، ساحل العاج، بنين… · Mobile Money",
+  "koryCurXaf": "فرنك CFA (XAF)",
+  "koryCurXafSub": "الكاميرون، الغابون، الكونغو… · Mobile Money",
+  "koryCurUsd": "الدولار الأمريكي",
+  "koryCurGbp": "الجنيه الإسترليني",
+  "koryCurCardOrTransfer": "بطاقة أو خدمة تحويل",
+  "koryCurNote": "يُحسب الصندوق بالفرنك CFA. سعر الصرف بين اليورو والفرنك CFA ثابت؛ أما العملات الأخرى فالمعادل تقريبي.",
+  "koryCurValidate": "تأكيد",
+  "koryCurAmountToReceive": "المبلغ الذي يستلمه {name}",
+  "@koryCurAmountToReceive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalent": "≈ {amount} · سعر ثابت: 1 € = 655,957 فرنك CFA · دون الرسوم",
+  "@koryCurEquivalent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryCurEquivalentOther": "المعادل بعملتك تقريبي: يتوقف على خدمة التحويل أو مصرفك.",
+  "koryAccSimplest": "الأبسط: ادفع للوسيط",
+  "koryAccOneTransfer": "تحويل واحد",
+  "koryAccRelayEurope": "وسيط في أوروبا · {details}",
+  "@koryAccRelayEurope": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccOrIban": "أو تحويل إلى IBAN الخاص به · {iban}",
+  "@koryAccOrIban": {
+    "placeholders": {
+      "iban": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccRelayExplain": "يجمع {relay} المدفوعات من أوروبا ويرسل تحويلًا واحدًا إلى {collector}: تُدفع الرسوم مرة واحدة فقط.",
+  "@koryAccRelayExplain": {
+    "placeholders": {
+      "relay": {
+        "type": "String"
+      },
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectlyTo": "أو مباشرة إلى {name}",
+  "@koryAccDirectlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectOnlyTo": "مباشرة إلى {name}",
+  "@koryAccDirectOnlyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccDirectIntl": "عبر خدمة تحويل دولية تسلّم إلى {operator}. أدخل {amount} للاستلام والمرجع.",
+  "@koryAccDirectIntl": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAcceptsAllZone": "يقبل جميع المشغّلين في منطقة الاتحاد الاقتصادي والنقدي لغرب إفريقيا",
+  "koryAccNoticeIntl": "لا يحوّل Pokou الأموال. يُحتسب فقط المبلغ المستلم بالفرنك CFA: يؤكد {name} الاستلام. رسوم خدمتك أو مصرفك على نفقتك.",
+  "@koryAccNoticeIntl": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccTitle": "حسابات الاستلام",
+  "koryAccOnePerZone": "واحد لكل منطقة",
+  "koryAccWestAfrica": "غرب إفريقيا · Mobile Money",
+  "koryAccRelayOptional": "وسيط في أوروبا · اختياري",
+  "koryAccEuropeDirect": "أوروبا · حساب الجامع",
+  "koryAccVerified": "تم التحقق",
+  "koryAccAccepted": "قَبِل",
+  "koryAccPending": "قيد الانتظار",
+  "koryAccAdd": "إضافة حساب أو وسيط",
+  "koryAccSingleTransfer": "تحويل واحد مجمّع إليك",
+  "koryAccAddTitle": "حساب استلام في أوروبا",
+  "koryAccMethod": "الوسيلة",
+  "koryAccIdWero": "رقم Wero أو بريده",
+  "koryAccIdIban": "IBAN",
+  "koryAccViaRelay": "عبر وسيط",
+  "koryAccRelayHint": "يجمع الوسيط المدفوعات من أوروبا ويرسل لك تحويلًا واحدًا. يجب أن يقبل.",
+  "koryAccChooseRelay": "اختيار الوسيط",
+  "koryAccSave": "إضافة",
+  "koryAccRemove": "إزالة هذا الحساب",
+  "koryAccInvalid": "حساب غير صالح: تحقق من المعرّف المُدخل.",
+  "koryAccRelayInvite": "يقترح عليك {name} أن تكون وسيطًا في أوروبا: تجمع المدفوعات ثم ترسل تحويلًا واحدًا إلى الجامع.",
+  "@koryAccRelayInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "koryAccAccept": "قبول",
+  "koryAccDecline": "رفض",
+  "koryAccRelayRole": "وسيط",
+  "koryAccCopyIban": "نسخ IBAN",
+  "koryHomeReassure": "لا يلمس Pokou المال أبدًا: يدفع كل واحد من حساب Mobile Money الخاص به.",
+  "koryHomeCreateSection": "إنشاء",
+  "koryTileCagnotteHint": "كل واحد يعطي ما يشاء",
+  "koryTileCotisationHint": "المبلغ نفسه في كل استحقاق",
+  "koryTileTontineHint": "كل واحد يستلم دوره",
+  "koryTileNoFees": "بلا رسوم",
+  "koryTilePlusTag": "Kory Plus"
 }

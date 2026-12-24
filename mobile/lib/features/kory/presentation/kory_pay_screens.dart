@@ -8,7 +8,11 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/kory_model.dart';
+import '../../auth/presentation/auth_controller.dart';
 import 'kory_controller.dart';
+import 'kory_currency.dart';
+import 'kory_draft.dart';
+import 'kory_screen.dart' show KoryStatusPill;
 import 'kory_ui.dart';
 import 'kory_wero.dart';
 import 'kory_wallet.dart';
@@ -65,17 +69,18 @@ String _recipient(KoryPot pot) => pot.collectorName ?? '—';
 
 // ── KOR-2 · Contribuer ───────────────────────────────────────────────────
 
-class KoryContributeScreen extends StatefulWidget {
+class KoryContributeScreen extends ConsumerStatefulWidget {
   const KoryContributeScreen({super.key, required this.pot, this.amount});
 
   final KoryPot pot;
   final int? amount;
 
   @override
-  State<KoryContributeScreen> createState() => _KoryContributeScreenState();
+  ConsumerState<KoryContributeScreen> createState() =>
+      _KoryContributeScreenState();
 }
 
-class _KoryContributeScreenState extends State<KoryContributeScreen> {
+class _KoryContributeScreenState extends ConsumerState<KoryContributeScreen> {
   static const _presets = [5000, 10000, 20000];
   late final _amount = TextEditingController(
     text: '${widget.amount ?? _suggested(widget.pot)}',
@@ -114,6 +119,8 @@ class _KoryContributeScreenState extends State<KoryContributeScreen> {
     final pot = widget.pot;
     final wallet = KoryWallet.of(pot.collectorPhone);
     final reference = koryReference(pot);
+    final currency = ref.watch(koryCurrencyProvider);
+    final phone = ref.watch(authControllerProvider).user?.phone;
     final presets = {..._presets, _suggested(pot)}.toList()..sort();
     return KoryPage(
       title: l.koryHomeContribute,
@@ -124,12 +131,67 @@ class _KoryContributeScreenState extends State<KoryContributeScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          // Kory 2 / 2b : la devise d'après l'indicatif, modifiable.
+          KoryCard(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 15,
+                  backgroundColor: AppColors.accentPrimary.withValues(
+                    alpha: 0.12,
+                  ),
+                  child: Text(
+                    currency.symbol,
+                    style: TextStyle(
+                      fontSize: currency.symbol.length > 1 ? 10 : 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.accentPrimary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.koryCurYourCurrency(koryDialPrefix(phone).trim()),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      Text(
+                        currency.label(l),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => KoryCurrencyScreen(subtitle: pot.title),
+                    ),
+                  ),
+                  child: Text(l.koryCurChange),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
           KoryCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l.koryXAmount,
+                  currency.isCfa
+                      ? l.koryXAmount
+                      : l.koryCurAmountToReceive(_recipient(pot)),
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
                 TextField(
@@ -149,6 +211,28 @@ class _KoryContributeScreenState extends State<KoryContributeScreen> {
                     suffixText: 'FCFA',
                   ),
                 ),
+                if (currency == KoryCurrency.eur && _value > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      l.koryCurEquivalent(koryEuros(context, _value)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  )
+                else if (!currency.isCfa)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      l.koryCurEquivalentOther,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -166,89 +250,260 @@ class _KoryContributeScreenState extends State<KoryContributeScreen> {
               ],
             ),
           ),
-          KorySection(l.korySendTo),
-          KoryCard(
-            child: Column(
-              children: [
-                KoryPersonRow(
-                  name: _recipient(pot),
-                  trailing: const KoryVerifiedPill(),
-                  subtitle: pot.isCollector && !pot.isTontine
-                      ? l.koryCollectorIsYou
-                      : wallet?.label,
-                ),
-                Divider(height: 20, color: AppColors.border),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l.koryXReferenceLabel,
-                            style: TextStyle(color: AppColors.textSecondary),
-                          ),
-                          Text(
-                            reference,
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.6,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: l.koryCopyReference,
-                      icon: const Icon(Icons.copy_outlined),
-                      onPressed: () => _copy(reference),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          // Wero (diaspora en France) : une autre façon d'envoyer au même
-          // collecteur, de banque à banque — Kory n'y touche pas non plus.
-          if (pot.collectorWeroId != null && !pot.isCollector) ...[
-            const SizedBox(height: 12),
-            KoryWeroInstruction(weroId: pot.collectorWeroId!),
-          ],
-          const SizedBox(height: 12),
-          KoryNotice(tone: KoryTone.warning, text: l.koryXNoTransferNotice),
-          const SizedBox(height: 16),
-          // Les trois chemins vers son wallet, en lignes à chevron : l'appli
-          // de l'opérateur, son menu USSD, ou le numéro à coller ailleurs.
-          if (wallet != null)
-            KoryRowsCard(
-              children: [
-                if (wallet.operator != null)
-                  KoryChevronRow(
-                    label: l.koryMqOpenOperatorApp(wallet.operator!),
-                    onTap: () async {
-                      final ok = await wallet.openApp();
-                      if (!ok && context.mounted) koryFailed(context);
-                    },
-                  ),
-                if (wallet.ussd != null)
-                  KoryChevronRow(
-                    label: l.koryMqDialUssd,
-                    trailing: l.koryMqPrefilled,
-                    onTap: () async {
-                      final ok = await wallet.dialUssd();
-                      if (!ok && context.mounted) koryFailed(context);
-                    },
-                  ),
-                KoryChevronRow(
-                  label: l.koryCopyPhone,
-                  onTap: () => _copy(wallet.phone),
-                ),
-              ],
-            ),
+          if (currency.isCfa)
+            ..._localRecipient(context, pot, wallet, reference)
+          else
+            ..._internationalRecipient(context, pot, currency, reference),
         ],
       ),
+    );
+  }
+
+  /// Franc CFA : le compte Mobile Money du collecteur, comme aujourd'hui.
+  List<Widget> _localRecipient(
+    BuildContext context,
+    KoryPot pot,
+    KoryWallet? wallet,
+    String reference,
+  ) {
+    final l = L.of(context);
+    return [
+      KorySection(l.korySendTo),
+      KoryCard(
+        child: Column(
+          children: [
+            KoryPersonRow(
+              name: _recipient(pot),
+              trailing: const KoryVerifiedPill(),
+              subtitle: pot.isCollector && !pot.isTontine
+                  ? l.koryCollectorIsYou
+                  : wallet?.label,
+            ),
+            if (pot.collectorZone == 'UEMOA' && !pot.isCollector)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l.koryAccAcceptsAllZone,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ),
+            Divider(height: 20, color: AppColors.border),
+            _ReferenceRow(reference: reference, onCopy: _copy),
+          ],
+        ),
+      ),
+      if (pot.collectorWeroId != null && !pot.isCollector) ...[
+        const SizedBox(height: 12),
+        KoryWeroInstruction(weroId: pot.collectorWeroId!),
+      ],
+      const SizedBox(height: 12),
+      KoryNotice(tone: KoryTone.warning, text: l.koryXNoTransferNotice),
+      const SizedBox(height: 16),
+      // Les trois chemins vers son compte, en lignes à chevron : l'appli
+      // de l'opérateur, son menu USSD, ou le numéro à coller ailleurs.
+      if (wallet != null)
+        KoryRowsCard(
+          children: [
+            if (wallet.operator != null)
+              KoryChevronRow(
+                label: l.koryMqOpenOperatorApp(wallet.operator!),
+                onTap: () async {
+                  final ok = await wallet.openApp();
+                  if (!ok && context.mounted) koryFailed(context);
+                },
+              ),
+            if (wallet.ussd != null)
+              KoryChevronRow(
+                label: l.koryMqDialUssd,
+                trailing: l.koryMqPrefilled,
+                onTap: () async {
+                  final ok = await wallet.dialUssd();
+                  if (!ok && context.mounted) koryFailed(context);
+                },
+              ),
+            KoryChevronRow(
+              label: l.koryCopyPhone,
+              onTap: () => _copy(wallet.phone),
+            ),
+          ],
+        ),
+    ];
+  }
+
+  /// Kory 2b : depuis l'Europe (ou une autre devise). Le relais d'abord,
+  /// s'il y en a un qui a accepté ; sinon, le compte du collecteur ; puis,
+  /// toujours, le compte Mobile Money du collecteur via un service de
+  /// transfert international. Seul le montant reçu, en FCFA, est compté.
+  List<Widget> _internationalRecipient(
+    BuildContext context,
+    KoryPot pot,
+    KoryCurrency currency,
+    String reference,
+  ) {
+    final l = L.of(context);
+    final collector = _recipient(pot);
+    final wallet = KoryWallet.of(pot.collectorPhone);
+    final europe = currency == KoryCurrency.eur;
+    final accounts = [
+      if (europe)
+        for (final a in pot.receptionAccounts)
+          if (a.status != 'PENDING') a,
+    ];
+    final relay = accounts.where((a) => a.isRelay).firstOrNull;
+    final own = accounts.where((a) => !a.isRelay).firstOrNull;
+    final first = relay ?? own;
+    final amount = formatFcfa(_value);
+    return [
+      if (first != null) ...[
+        KoryCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      relay != null
+                          ? l.koryAccSimplest
+                          : l.koryAccDirectOnlyTo(collector),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                  if (relay != null)
+                    KoryStatusPill(
+                      icon: Icons.swap_horiz,
+                      label: l.koryAccOneTransfer,
+                      color: AppColors.feedbackSuccess,
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              KoryPersonRow(
+                name: first.holderName,
+                trailing: const KoryVerifiedPill(),
+                subtitle: relay != null
+                    ? l.koryAccRelayEurope(_accountDetails(l, first))
+                    : _accountDetails(l, first),
+              ),
+              if (relay != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l.koryAccRelayExplain(first.holderName, collector),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 10),
+              _ReferenceRow(reference: reference, onCopy: _copy),
+              if (first.identifier.isNotEmpty)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: () => _copy(first.identifier),
+                    icon: const Icon(Icons.copy_outlined, size: 18),
+                    label: Text(
+                      first.isIban ? l.koryAccCopyIban : l.koryWeroCopy,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
+      KoryCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (first != null)
+              Text(
+                l.koryAccDirectlyTo(collector),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+              ),
+            KoryPersonRow(
+              name: collector,
+              trailing: const KoryVerifiedPill(),
+              subtitle: wallet?.label,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              l.koryAccDirectIntl(wallet?.operator ?? 'Mobile Money', amount),
+              style: TextStyle(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+                height: 1.35,
+              ),
+            ),
+            if (first == null) ...[
+              const SizedBox(height: 10),
+              _ReferenceRow(reference: reference, onCopy: _copy),
+            ],
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      KoryNotice(
+        tone: KoryTone.warning,
+        text: l.koryAccNoticeIntl(first?.holderName ?? collector),
+      ),
+    ];
+  }
+}
+
+/// « Wero · +33 6 •• •• 58 09 », ou « ou virement à son IBAN · FR76 •• 0042 »
+/// quand le compte est un IBAN.
+String _accountDetails(L l, KoryReceptionAccount a) =>
+    a.isIban ? l.koryAccOrIban(a.masked) : 'Wero · ${a.masked}';
+
+class _ReferenceRow extends StatelessWidget {
+  const _ReferenceRow({required this.reference, required this.onCopy});
+
+  final String reference;
+  final void Function(String) onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.koryXReferenceLabel,
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+              Text(
+                reference,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        IconButton(
+          tooltip: l.koryCopyReference,
+          icon: const Icon(Icons.copy_outlined),
+          onPressed: () => onCopy(reference),
+        ),
+      ],
     );
   }
 }
