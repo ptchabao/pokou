@@ -7,6 +7,7 @@ import 'package:pokou/features/marketplace/data/marketplace_repository.dart';
 import 'package:pokou/features/marketplace/data/product_model.dart';
 import 'package:pokou/features/marketplace/presentation/assime_sale_screens.dart';
 import 'package:pokou/features/marketplace/presentation/marketplace_controller.dart';
+import 'package:pokou/features/modules/shared/module_ui.dart';
 
 import '../../helpers/localized_harness.dart';
 
@@ -102,6 +103,11 @@ Future<_Repository> _pump(WidgetTester tester, Widget screen) async {
   return repository;
 }
 
+Finder _button(String label) => find.descendant(
+  of: find.byType(ModuleActionButton),
+  matching: find.text(label),
+);
+
 void main() {
   testWidgets('le vendeur valide la remise, saisit le code et clôt la vente', (
     tester,
@@ -110,20 +116,22 @@ void main() {
       tester,
       AssimeMarkSoldScreen(product: _product()),
     );
-    // Le message de la maquette : les deux se rencontrent.
-    expect(find.text('Vente en main propre'), findsOneWidget);
+    // Maquette Assimé 18 : le vendeur, face à l'acheteur, le choisit.
+    expect(find.textContaining('Tu es face à l’acheteur'), findsOneWidget);
 
-    await tester.tap(find.text('Commande validée et livrée'));
+    await tester.tap(_button('Commande validée et livrée'));
     await tester.pumpAndSettle();
     expect(repository.started, 1);
-    expect(find.textContaining('Demande à Ama le code'), findsOneWidget);
+    // Maquette Assimé 26.
+    expect(find.textContaining('Demande-lui le code'), findsOneWidget);
+    expect(find.text('Ama n’a pas reçu de code ?'), findsOneWidget);
 
     await tester.enterText(
       find.byKey(const ValueKey('assime-handover-code')),
       '111111',
     );
     await tester.pump();
-    await tester.tap(find.text('Clôturer la vente'));
+    await tester.tap(_button('Clôturer la vente'));
     await tester.pumpAndSettle();
     expect(find.text('Code incorrect : encore 4 essais.'), findsOneWidget);
 
@@ -132,7 +140,7 @@ void main() {
       '482913',
     );
     await tester.pump();
-    await tester.tap(find.text('Clôturer la vente'));
+    await tester.tap(_button('Clôturer la vente'));
     await tester.pumpAndSettle();
     expect(repository.codes, ['111111', '482913']);
     expect(

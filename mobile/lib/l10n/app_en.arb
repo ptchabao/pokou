@@ -4477,7 +4477,7 @@
   "koryWeroSaved": "Receiving method saved",
   "koryWeroInvalid": "Invalid Wero ID: a number (+33…) or an email address.",
   "paymentConfirmedOnReturn": "Payment confirmed.",
-  "assimeThreadsTitle": "My Assimé chats",
+  "assimeThreadsTitle": "Assimé messages",
   "assimeThreadsEmpty": "No chats yet. Contact a seller from a listing: your messages about that listing will appear here.",
   "assimeThreadYouSell": "You’re selling",
   "assimeThreadYouBuy": "You’re buying",
@@ -4789,5 +4789,108 @@
     }
   },
   "assimeNegotiableCheck": "Negotiable price",
-  "assimeAlertsDaily": "An alert sends you at most one notification a day."
+  "assimeAlertsDaily": "An alert sends you at most one notification a day.",
+  "assimeMessagesSubtitle": "Your chats about listings",
+  "assimeMessagesBuying": "Buying · {count}",
+  "@assimeMessagesBuying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesSelling": "Selling · {count}",
+  "@assimeMessagesSelling": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesNote": "Messages about a listing stay here, in Assimé: they don’t mix with your Pokou chats. Your number is never shown.",
+  "assimeMessagesSearchHint": "Item or person",
+  "assimeMessagesNoMatch": "No chat matches your search.",
+  "assimeCodeIntro": "{seller} confirmed the handover of the item. Here is your validation code:",
+  "@assimeCodeIntro": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCodeGive": "Give it to the seller only once you have the item in hand. They close the sale, then you can rate {seller}.",
+  "@assimeCodeGive": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeRateInviteCode": "Sale closed with your code: you bought this item for {price}. Rate {seller}.",
+  "@assimeRateInviteCode": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeHandoverPick": "Are you with the buyer? Choose them: they receive a validation code to give you to close the sale.",
+  "assimeCloseWith": "{product} · with {buyer}",
+  "@assimeCloseWith": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseDelivered": "Order confirmed and delivered · {time}",
+  "@assimeCloseDelivered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSent": "{buyer} has just received a validation code in your Assimé chat.",
+  "@assimeCloseSent": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseAsk": "Ask them for the {digits}-digit code and enter it: the sale closes and {buyer} is invited to rate you.",
+  "@assimeCloseAsk": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseFinalPrice": "Final price: {price}, visible only to you and the buyer.",
+  "@assimeCloseFinalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSafety": "Hand over the item in person, in a public place. Pokou never collects any payment and will never ask for your Mobile Money PIN.",
+  "assimeCloseNoCode": "{buyer} didn’t get a code?",
+  "@assimeCloseNoCode": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  }
 }

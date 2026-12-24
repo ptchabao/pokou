@@ -4421,7 +4421,7 @@
   "koryWeroSaved": "Способ получения сохранён",
   "koryWeroInvalid": "Неверный идентификатор Wero: номер (+33…) или адрес e-mail.",
   "paymentConfirmedOnReturn": "Платёж подтверждён.",
-  "assimeThreadsTitle": "Мои чаты Assimé",
+  "assimeThreadsTitle": "Сообщения Assimé",
   "assimeThreadsEmpty": "Пока нет чатов. Напишите продавцу из объявления: ваша переписка по этому объявлению появится здесь.",
   "assimeThreadYouSell": "Вы продаёте",
   "assimeThreadYouBuy": "Вы покупаете",
@@ -4733,5 +4733,108 @@
     }
   },
   "assimeNegotiableCheck": "Цена договорная",
-  "assimeAlertsDaily": "Оповещение присылает не более одного уведомления в день."
+  "assimeAlertsDaily": "Оповещение присылает не более одного уведомления в день.",
+  "assimeMessagesSubtitle": "Ваши переписки по объявлениям",
+  "assimeMessagesBuying": "Покупаю · {count}",
+  "@assimeMessagesBuying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesSelling": "Продаю · {count}",
+  "@assimeMessagesSelling": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesNote": "Сообщения по объявлению остаются здесь, в Assimé: они не смешиваются с вашими чатами Pokou. Ваш номер никогда не показывается.",
+  "assimeMessagesSearchHint": "Товар или человек",
+  "assimeMessagesNoMatch": "Ни одна переписка не соответствует поиску.",
+  "assimeCodeIntro": "{seller} подтвердил(а) передачу товара. Вот ваш код подтверждения:",
+  "@assimeCodeIntro": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCodeGive": "Назовите его продавцу, только когда товар будет у вас в руках. Продавец закроет сделку, и вы сможете оценить {seller}.",
+  "@assimeCodeGive": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeRateInviteCode": "Сделка закрыта вашим кодом: вы купили этот товар за {price}. Оцените {seller}.",
+  "@assimeRateInviteCode": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeHandoverPick": "Покупатель рядом с вами? Выберите его: он получит код подтверждения, который назовёт вам, чтобы закрыть сделку.",
+  "assimeCloseWith": "{product} · с {buyer}",
+  "@assimeCloseWith": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseDelivered": "Заказ подтверждён и передан · {time}",
+  "@assimeCloseDelivered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSent": "{buyer} только что получил(а) код подтверждения в вашем чате Assimé.",
+  "@assimeCloseSent": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseAsk": "Попросите у него код из {digits} цифр и введите его: сделка закроется, и {buyer} сможет вас оценить.",
+  "@assimeCloseAsk": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseFinalPrice": "Итоговая цена: {price}, её видите только вы и покупатель.",
+  "@assimeCloseFinalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSafety": "Передавайте товар лично, в общественном месте. Pokou не принимает никаких платежей и никогда не спросит ваш секретный код Mobile Money.",
+  "assimeCloseNoCode": "{buyer} не получил(а) код?",
+  "@assimeCloseNoCode": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  }
 }

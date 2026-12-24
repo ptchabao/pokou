@@ -178,7 +178,17 @@ void main() {
       find.byKey(const ValueKey('assime-thread-buyer-code')),
       findsOneWidget,
     );
-    expect(find.text('482913'), findsOneWidget);
+    // Maquette Assimé 27 : un chiffre par case.
+    final digits = tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byKey(const ValueKey('assime-thread-buyer-code')),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((t) => t.data)
+        .join();
+    expect(digits, '482913');
 
     repository.items = [
       _message('handover', extra: {'handover_status': 'DONE'}),
@@ -190,7 +200,10 @@ void main() {
     );
     container.invalidate(assimeThreadProvider(7));
     await tester.pumpAndSettle();
-    expect(find.text('482913'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('assime-thread-buyer-code')),
+      findsNothing,
+    );
     expect(find.textContaining('11500 FCFA'), findsOneWidget);
     expect(find.byKey(const ValueKey('assime-thread-rate')), findsOneWidget);
   });

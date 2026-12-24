@@ -26648,7 +26648,7 @@ abstract class L {
   /// No description provided for @assimeThreadsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Mes discussions Assimé'**
+  /// **'Messages Assimé'**
   String get assimeThreadsTitle;
 
   /// No description provided for @assimeThreadsEmpty.
@@ -28366,6 +28366,108 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Une alerte t’envoie au plus une notification par jour.'**
   String get assimeAlertsDaily;
+
+  /// No description provided for @assimeMessagesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes échanges sur les annonces'**
+  String get assimeMessagesSubtitle;
+
+  /// No description provided for @assimeMessagesBuying.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’achète · {count}'**
+  String assimeMessagesBuying(int count);
+
+  /// No description provided for @assimeMessagesSelling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je vends · {count}'**
+  String assimeMessagesSelling(int count);
+
+  /// No description provided for @assimeMessagesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messages liés à une annonce restent ici, dans Assimé : ils ne se mêlent pas à tes discussions Pokou. Ton numéro n’est jamais montré.'**
+  String get assimeMessagesNote;
+
+  /// No description provided for @assimeMessagesSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Article ou personne'**
+  String get assimeMessagesSearchHint;
+
+  /// No description provided for @assimeMessagesNoMatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun échange ne correspond à ta recherche.'**
+  String get assimeMessagesNoMatch;
+
+  /// No description provided for @assimeCodeIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'{seller} a validé la remise de l’article. Voici ton code de validation :'**
+  String assimeCodeIntro(String seller);
+
+  /// No description provided for @assimeCodeGive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donne-le au vendeur seulement quand tu as l’article en main. Il clôt la vente, puis tu pourras noter {seller}.'**
+  String assimeCodeGive(String seller);
+
+  /// No description provided for @assimeRateInviteCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vente clôturée avec ton code : tu as acheté cet article {price}. Note {seller}.'**
+  String assimeRateInviteCode(String price, String seller);
+
+  /// No description provided for @assimeHandoverPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es face à l’acheteur ? Choisis-le : il reçoit un code de validation à te donner pour clôturer la vente.'**
+  String get assimeHandoverPick;
+
+  /// No description provided for @assimeCloseWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'{product} · avec {buyer}'**
+  String assimeCloseWith(String product, String buyer);
+
+  /// No description provided for @assimeCloseDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande validée et livrée · {time}'**
+  String assimeCloseDelivered(String time);
+
+  /// No description provided for @assimeCloseSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{buyer} vient de recevoir un code de validation dans votre discussion Assimé.'**
+  String assimeCloseSent(String buyer);
+
+  /// No description provided for @assimeCloseAsk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande-lui le code à {digits} chiffres et saisis-le : la vente se clôt et {buyer} est invité à te noter.'**
+  String assimeCloseAsk(int digits, String buyer);
+
+  /// No description provided for @assimeCloseFinalPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix final : {price}, visible seulement de toi et de l’acheteur.'**
+  String assimeCloseFinalPrice(String price);
+
+  /// No description provided for @assimeCloseSafety.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remets l’article en main propre, dans un lieu public. Pokou n’encaisse aucun paiement et ne te demandera jamais ton code secret Mobile Money.'**
+  String get assimeCloseSafety;
+
+  /// No description provided for @assimeCloseNoCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'{buyer} n’a pas reçu de code ?'**
+  String assimeCloseNoCode(String buyer);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

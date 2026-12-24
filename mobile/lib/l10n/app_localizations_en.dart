@@ -16192,7 +16192,7 @@ class LEn extends L {
   String get paymentConfirmedOnReturn => 'Payment confirmed.';
 
   @override
-  String get assimeThreadsTitle => 'My Assimé chats';
+  String get assimeThreadsTitle => 'Assimé messages';
 
   @override
   String get assimeThreadsEmpty =>
@@ -17309,4 +17309,80 @@ class LEn extends L {
   @override
   String get assimeAlertsDaily =>
       'An alert sends you at most one notification a day.';
+
+  @override
+  String get assimeMessagesSubtitle => 'Your chats about listings';
+
+  @override
+  String assimeMessagesBuying(int count) {
+    return 'Buying · $count';
+  }
+
+  @override
+  String assimeMessagesSelling(int count) {
+    return 'Selling · $count';
+  }
+
+  @override
+  String get assimeMessagesNote =>
+      'Messages about a listing stay here, in Assimé: they don’t mix with your Pokou chats. Your number is never shown.';
+
+  @override
+  String get assimeMessagesSearchHint => 'Item or person';
+
+  @override
+  String get assimeMessagesNoMatch => 'No chat matches your search.';
+
+  @override
+  String assimeCodeIntro(String seller) {
+    return '$seller confirmed the handover of the item. Here is your validation code:';
+  }
+
+  @override
+  String assimeCodeGive(String seller) {
+    return 'Give it to the seller only once you have the item in hand. They close the sale, then you can rate $seller.';
+  }
+
+  @override
+  String assimeRateInviteCode(String price, String seller) {
+    return 'Sale closed with your code: you bought this item for $price. Rate $seller.';
+  }
+
+  @override
+  String get assimeHandoverPick =>
+      'Are you with the buyer? Choose them: they receive a validation code to give you to close the sale.';
+
+  @override
+  String assimeCloseWith(String product, String buyer) {
+    return '$product · with $buyer';
+  }
+
+  @override
+  String assimeCloseDelivered(String time) {
+    return 'Order confirmed and delivered · $time';
+  }
+
+  @override
+  String assimeCloseSent(String buyer) {
+    return '$buyer has just received a validation code in your Assimé chat.';
+  }
+
+  @override
+  String assimeCloseAsk(int digits, String buyer) {
+    return 'Ask them for the $digits-digit code and enter it: the sale closes and $buyer is invited to rate you.';
+  }
+
+  @override
+  String assimeCloseFinalPrice(String price) {
+    return 'Final price: $price, visible only to you and the buyer.';
+  }
+
+  @override
+  String get assimeCloseSafety =>
+      'Hand over the item in person, in a public place. Pokou never collects any payment and will never ask for your Mobile Money PIN.';
+
+  @override
+  String assimeCloseNoCode(String buyer) {
+    return '$buyer didn’t get a code?';
+  }
 }

@@ -4421,7 +4421,7 @@
   "koryWeroSaved": "Metodo di ricezione salvato",
   "koryWeroInvalid": "Identificativo Wero non valido: un numero (+33…) o un indirizzo e-mail.",
   "paymentConfirmedOnReturn": "Pagamento confermato.",
-  "assimeThreadsTitle": "Le mie conversazioni Assimé",
+  "assimeThreadsTitle": "Messaggi Assimé",
   "assimeThreadsEmpty": "Ancora nessuna conversazione. Contatta un venditore da un annuncio: i vostri messaggi su quell’annuncio appariranno qui.",
   "assimeThreadYouSell": "Vendi",
   "assimeThreadYouBuy": "Compri",
@@ -4733,5 +4733,108 @@
     }
   },
   "assimeNegotiableCheck": "Prezzo trattabile",
-  "assimeAlertsDaily": "Un avviso ti invia al massimo una notifica al giorno."
+  "assimeAlertsDaily": "Un avviso ti invia al massimo una notifica al giorno.",
+  "assimeMessagesSubtitle": "Le tue conversazioni sugli annunci",
+  "assimeMessagesBuying": "Compro · {count}",
+  "@assimeMessagesBuying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesSelling": "Vendo · {count}",
+  "@assimeMessagesSelling": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesNote": "I messaggi legati a un annuncio restano qui, in Assimé: non si mescolano alle tue chat Pokou. Il tuo numero non viene mai mostrato.",
+  "assimeMessagesSearchHint": "Articolo o persona",
+  "assimeMessagesNoMatch": "Nessuna conversazione corrisponde alla ricerca.",
+  "assimeCodeIntro": "{seller} ha convalidato la consegna dell’articolo. Ecco il tuo codice di convalida:",
+  "@assimeCodeIntro": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCodeGive": "Dallo al venditore solo quando hai l’articolo in mano. Chiude la vendita, poi potrai valutare {seller}.",
+  "@assimeCodeGive": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeRateInviteCode": "Vendita chiusa con il tuo codice: hai comprato questo articolo a {price}. Valuta {seller}.",
+  "@assimeRateInviteCode": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeHandoverPick": "Sei davanti all’acquirente? Sceglilo: riceve un codice di convalida da darti per chiudere la vendita.",
+  "assimeCloseWith": "{product} · con {buyer}",
+  "@assimeCloseWith": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseDelivered": "Ordine convalidato e consegnato · {time}",
+  "@assimeCloseDelivered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSent": "{buyer} ha appena ricevuto un codice di convalida nella vostra conversazione Assimé.",
+  "@assimeCloseSent": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseAsk": "Chiedigli il codice di {digits} cifre e inseriscilo: la vendita si chiude e {buyer} è invitato a valutarti.",
+  "@assimeCloseAsk": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseFinalPrice": "Prezzo finale: {price}, visibile solo a te e all’acquirente.",
+  "@assimeCloseFinalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSafety": "Consegna l’articolo di persona, in un luogo pubblico. Pokou non incassa alcun pagamento e non ti chiederà mai il codice segreto Mobile Money.",
+  "assimeCloseNoCode": "{buyer} non ha ricevuto il codice?",
+  "@assimeCloseNoCode": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  }
 }

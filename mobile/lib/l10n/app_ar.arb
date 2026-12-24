@@ -4421,7 +4421,7 @@
   "koryWeroSaved": "تم حفظ وسيلة الاستلام",
   "koryWeroInvalid": "معرّف Wero غير صالح: رقم (‎+33…) أو عنوان بريد إلكتروني.",
   "paymentConfirmedOnReturn": "تم تأكيد الدفع.",
-  "assimeThreadsTitle": "محادثاتي في Assimé",
+  "assimeThreadsTitle": "رسائل Assimé",
   "assimeThreadsEmpty": "لا توجد محادثات بعد. تواصل مع بائع من إعلان: ستظهر رسائلكما حول هذا الإعلان هنا.",
   "assimeThreadYouSell": "أنت تبيع",
   "assimeThreadYouBuy": "أنت تشتري",
@@ -4733,5 +4733,108 @@
     }
   },
   "assimeNegotiableCheck": "السعر قابل للتفاوض",
-  "assimeAlertsDaily": "يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم."
+  "assimeAlertsDaily": "يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم.",
+  "assimeMessagesSubtitle": "محادثاتك حول الإعلانات",
+  "assimeMessagesBuying": "أشتري · {count}",
+  "@assimeMessagesBuying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesSelling": "أبيع · {count}",
+  "@assimeMessagesSelling": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeMessagesNote": "تبقى الرسائل المرتبطة بإعلان هنا في Assimé: لا تختلط بمحادثاتك في Pokou. لا يُعرض رقمك أبدًا.",
+  "assimeMessagesSearchHint": "سلعة أو شخص",
+  "assimeMessagesNoMatch": "لا توجد محادثة تطابق بحثك.",
+  "assimeCodeIntro": "أكّد {seller} تسليم السلعة. هذا رمز التأكيد الخاص بك:",
+  "@assimeCodeIntro": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCodeGive": "أعطه للبائع فقط عندما تكون السلعة في يدك. يُغلق البيع، ثم يمكنك تقييم {seller}.",
+  "@assimeCodeGive": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeRateInviteCode": "أُغلق البيع برمزك: اشتريت هذه السلعة بـ {price}. قيّم {seller}.",
+  "@assimeRateInviteCode": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeHandoverPick": "هل أنت أمام المشتري؟ اختره: سيتلقى رمز تأكيد يعطيك إياه لإغلاق البيع.",
+  "assimeCloseWith": "{product} · مع {buyer}",
+  "@assimeCloseWith": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseDelivered": "تم تأكيد الطلب وتسليمه · {time}",
+  "@assimeCloseDelivered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSent": "تلقى {buyer} للتو رمز تأكيد في محادثتكما على Assimé.",
+  "@assimeCloseSent": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseAsk": "اطلب منه الرمز المكوّن من {digits} أرقام وأدخله: يُغلق البيع ويُدعى {buyer} إلى تقييمك.",
+  "@assimeCloseAsk": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseFinalPrice": "السعر النهائي: {price}، لا يراه إلا أنت والمشتري.",
+  "@assimeCloseFinalPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeCloseSafety": "سلّم السلعة يدًا بيد في مكان عام. لا تحصّل Pokou أي دفعة ولن تطلب منك أبدًا رمزك السري لـ Mobile Money.",
+  "assimeCloseNoCode": "لم يتلقَّ {buyer} رمزًا؟",
+  "@assimeCloseNoCode": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  }
 }

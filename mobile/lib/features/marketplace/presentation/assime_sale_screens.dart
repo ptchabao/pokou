@@ -212,9 +212,19 @@ class _AssimeMarkSoldScreenState extends ConsumerState<AssimeMarkSoldScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.annSoldTitle),
+            // Maquette Assimé 18 puis 26.
             Text(
-              widget.product.name,
+              handover != null
+                  ? l.assXCloseSale
+                  : (_buyer < 0 ? l.annSoldTitle : l.assXDelivered),
+            ),
+            Text(
+              handover != null
+                  ? l.assimeCloseWith(
+                      widget.product.name,
+                      handover['buyer_name'] as String? ?? '',
+                    )
+                  : widget.product.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
@@ -238,13 +248,9 @@ class _AssimeMarkSoldScreenState extends ConsumerState<AssimeMarkSoldScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
-        ModuleCallout(
-          tone: CalloutTone.blue,
-          title: l.assXInPersonTitle,
-          text: l.assXInPersonInfo,
-        ),
-        const SizedBox(height: 16),
-        Text(l.annSoldWho),
+        // Maquette Assimé 18 : « Tu es face à l'acheteur ? Choisis-le : il
+        // reçoit un code de validation à te donner pour clôturer la vente. »
+        Text(l.assimeHandoverPick),
         const SizedBox(height: 12),
         ModuleCard(
           // Un Material à elle : les RadioListTile peignent leur effet de
@@ -309,58 +315,79 @@ class _AssimeMarkSoldScreenState extends ConsumerState<AssimeMarkSoldScreen> {
     );
   }
 
-  Widget _codeStep(L l, Map<String, dynamic> handover) => ListView(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-    children: [
-      ModuleCallout(
-        tone: CalloutTone.blue,
-        title: l.assXInPersonTitle,
-        text: l.assXAskCode(
-          handover['buyer_name'] as String? ?? '',
-          '${handover['ttl_minutes'] ?? 15}',
+  /// Maquette Assimé 26 : la remise validée (heure), le code à demander,
+  /// le prix final, la consigne de sécurité ; « Afi n'a pas reçu de code ? »
+  /// en génère un nouveau.
+  Widget _codeStep(L l, Map<String, dynamic> handover) {
+    final buyer = handover['buyer_name'] as String? ?? '';
+    final created = handover['created_at'] as String?;
+    final time = created == null
+        ? null
+        : DateFormat.Hm(
+            Localizations.localeOf(context).toLanguageTag(),
+          ).format(parseServerTime(created).toLocal());
+    final finalPrice = handover['final_price'] as int?;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      children: [
+        ModuleCallout(
+          tone: CalloutTone.green,
+          title: time == null ? l.assXDelivered : l.assimeCloseDelivered(time),
+          text: l.assimeCloseSent(buyer),
         ),
-      ),
-      const SizedBox(height: 20),
-      TextField(
-        key: const ValueKey('assime-handover-code'),
-        contextMenuBuilder: pokouContextMenuBuilder,
-        controller: _code,
-        autofocus: true,
-        keyboardType: TextInputType.number,
-        maxLength: 6,
-        textAlign: TextAlign.center,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        onChanged: (_) => setState(() => _codeError = null),
-        style: const TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 8,
-          fontFeatures: [FontFeature.tabularFigures()],
-        ),
-        decoration: InputDecoration(
-          labelText: l.assXCodeLabel,
-          errorText: _codeError,
-          counterText: '',
-        ),
-      ),
-      const SizedBox(height: 12),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        children: [
-          TextButton.icon(
-            onPressed: _busy ? null : _startHandover,
-            icon: const Icon(Icons.refresh, size: 18),
-            label: Text(l.assXNewCode),
+        const SizedBox(height: 14),
+        Text(l.assimeCloseAsk(6, buyer)),
+        const SizedBox(height: 16),
+        TextField(
+          key: const ValueKey('assime-handover-code'),
+          contextMenuBuilder: pokouContextMenuBuilder,
+          controller: _code,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          maxLength: 6,
+          textAlign: TextAlign.center,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          onChanged: (_) => setState(() => _codeError = null),
+          style: const TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 8,
+            fontFeatures: [FontFeature.tabularFigures()],
           ),
-          TextButton(
-            onPressed: _busy ? null : _cancelHandover,
-            child: Text(l.assXCancelHandover),
+          decoration: InputDecoration(
+            labelText: l.assXCodeLabel,
+            errorText: _codeError,
+            counterText: '',
+          ),
+        ),
+        if (finalPrice != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            l.assimeCloseFinalPrice('$finalPrice FCFA'),
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
           ),
         ],
-      ),
-    ],
-  );
+        const SizedBox(height: 14),
+        ModuleCallout(tone: CalloutTone.amber, text: l.assimeCloseSafety),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          children: [
+            TextButton(
+              key: const ValueKey('assime-handover-new-code'),
+              onPressed: _busy ? null : _startHandover,
+              child: Text(l.assimeCloseNoCode(buyer)),
+            ),
+            TextButton(
+              onPressed: _busy ? null : _cancelHandover,
+              child: Text(l.assXCancelHandover),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 /// Ce que l'ACHETEUR voit : le code de remise à donner au vendeur, une fois
