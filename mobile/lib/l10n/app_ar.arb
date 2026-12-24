@@ -4923,5 +4923,10 @@
   "proReplacesCertifiedNoDouble": "تنتهي شارة Pokou موثّق: تحل شارة Pro محلها دون اشتراك مزدوج.",
   "proPendingKeepShort": "في الأثناء تحتفظ بشارة Pokou موثّق ومحادثاتك ووضع الإثبات.",
   "proofEphemeralStops": "تتوقف الرسائل المؤقتة في هذه المحادثة.",
-  "proofEphemeralStopsGroup": "تتوقف الرسائل المؤقتة في هذه المجموعة."
+  "proofEphemeralStopsGroup": "تتوقف الرسائل المؤقتة في هذه المجموعة.",
+  "certIdCniLong": "بطاقة الهوية",
+  "certIdVerifiedOn": "{document} · في {date}",
+  "@certIdVerifiedOn": {"placeholders": {"document": {"type": "String"}, "date": {"type": "String"}}},
+  "certDisplayShownName": "الاسم الموثّق",
+  "certDisplayShownPseudo": "هوية موثّقة"
 }

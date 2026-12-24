@@ -4923,5 +4923,10 @@
   "proReplacesCertifiedNoDouble": "Значок Pokou сертифицирован заканчивается: его заменяет значок Pro, без двойной подписки.",
   "proPendingKeepShort": "Пока вы сохраняете значок Pokou сертифицирован, чаты и режим доказательств.",
   "proofEphemeralStops": "Исчезающие сообщения в этом чате прекращаются.",
-  "proofEphemeralStopsGroup": "Исчезающие сообщения в этой группе прекращаются."
+  "proofEphemeralStopsGroup": "Исчезающие сообщения в этой группе прекращаются.",
+  "certIdCniLong": "Удостоверение личности",
+  "certIdVerifiedOn": "{document} · {date}",
+  "@certIdVerifiedOn": {"placeholders": {"document": {"type": "String"}, "date": {"type": "String"}}},
+  "certDisplayShownName": "Подтверждённое имя",
+  "certDisplayShownPseudo": "Личность подтверждена"
 }

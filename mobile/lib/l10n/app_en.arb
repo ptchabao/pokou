@@ -4979,5 +4979,10 @@
   "proReplacesCertifiedNoDouble": "Your Pokou certified badge ends: the Pro badge replaces it, with no double subscription.",
   "proPendingKeepShort": "Meanwhile you keep your Pokou certified badge, your chats and proof mode.",
   "proofEphemeralStops": "Disappearing messages stop in this chat.",
-  "proofEphemeralStopsGroup": "Disappearing messages stop in this group."
+  "proofEphemeralStopsGroup": "Disappearing messages stop in this group.",
+  "certIdCniLong": "ID card",
+  "certIdVerifiedOn": "{document} · on {date}",
+  "@certIdVerifiedOn": {"placeholders": {"document": {"type": "String"}, "date": {"type": "String"}}},
+  "certDisplayShownName": "Verified name",
+  "certDisplayShownPseudo": "Verified identity"
 }

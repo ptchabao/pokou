@@ -716,6 +716,16 @@ def erase_account(db: Session, user: User) -> dict:
     )
     calls_kept = db.query(CallLog).filter(CallLog.caller_id == user.id).count()
 
+    # Pokou certifié : la pièce d'identité (photos et nom lu) et le nom
+    # vérifié partent avec le compte.
+    from app.models.certified import CertifiedIdentity
+
+    identity = db.query(CertifiedIdentity).filter(CertifiedIdentity.user_id == user.id).first()
+    if identity is not None:
+        media_candidates = [*media_candidates, identity.front_media_id, identity.back_media_id]
+        db.delete(identity)
+    user.verified_name = None
+
     user.phone = None
     user.email = None
     user.full_name = None

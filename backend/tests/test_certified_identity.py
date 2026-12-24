@@ -245,3 +245,17 @@ def test_le_mode_preuve_arrete_les_ephemeres_a_deux(client):
     assert client.get(f"/api/v1/messages/{friend_id}/disappearing", headers=admin).json()["disappearing_seconds"] is None
     refused = client.put(f"/api/v1/messages/{friend_id}/disappearing", json={"seconds": 86400}, headers=admin)
     assert refused.status_code == 409
+
+
+def test_supprimer_son_compte_efface_la_piece_et_le_nom_verifie(client):
+    headers, user_id = _signup(client, "+22890300020", "Afi Koffi")
+    _submit(client, headers, user_id)
+    _approve(client)
+    deleted = client.request(
+        "DELETE", "/api/v1/account-privacy/account", json={"confirm_phone": "+22890300020"}, headers=headers,
+    )
+    assert deleted.status_code == 200, deleted.text
+    with TestingSessionLocal() as db:
+        assert db.query(CertifiedIdentity).filter_by(user_id=user_id).first() is None
+        assert db.get(User, user_id).verified_name is None
+        assert db.query(MediaAsset).filter_by(uploader_id=user_id).count() == 0

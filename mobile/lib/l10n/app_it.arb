@@ -4923,5 +4923,10 @@
   "proReplacesCertifiedNoDouble": "Il badge Pokou certificato termina: il badge Pro lo sostituisce, senza doppio abbonamento.",
   "proPendingKeepShort": "Nel frattempo mantieni il badge Pokou certificato, le chat e la modalità prova.",
   "proofEphemeralStops": "I messaggi temporanei si interrompono in questa chat.",
-  "proofEphemeralStopsGroup": "I messaggi temporanei si interrompono in questo gruppo."
+  "proofEphemeralStopsGroup": "I messaggi temporanei si interrompono in questo gruppo.",
+  "certIdCniLong": "Carta d'identità",
+  "certIdVerifiedOn": "{document} · il {date}",
+  "@certIdVerifiedOn": {"placeholders": {"document": {"type": "String"}, "date": {"type": "String"}}},
+  "certDisplayShownName": "Nome verificato",
+  "certDisplayShownPseudo": "Identità verificata"
 }

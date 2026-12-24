@@ -4923,5 +4923,10 @@
   "proReplacesCertifiedNoDouble": "Tu insignia Pokou certificado termina: la insignia Pro la reemplaza, sin doble suscripción.",
   "proPendingKeepShort": "Mientras tanto conservas tu insignia Pokou certificado, tus chats y el modo prueba.",
   "proofEphemeralStops": "Los mensajes temporales se detienen en esta conversación.",
-  "proofEphemeralStopsGroup": "Los mensajes temporales se detienen en este grupo."
+  "proofEphemeralStopsGroup": "Los mensajes temporales se detienen en este grupo.",
+  "certIdCniLong": "Documento de identidad",
+  "certIdVerifiedOn": "{document} · el {date}",
+  "@certIdVerifiedOn": {"placeholders": {"document": {"type": "String"}, "date": {"type": "String"}}},
+  "certDisplayShownName": "Nombre verificado",
+  "certDisplayShownPseudo": "Identidad verificada"
 }

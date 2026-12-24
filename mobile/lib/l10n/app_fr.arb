@@ -10988,5 +10988,10 @@
   "proReplacesCertifiedNoDouble": "Ton badge Pokou certifié s'arrête : le badge Pro le remplace, sans double abonnement.",
   "proPendingKeepShort": "En attendant, tu gardes ton badge Pokou certifié, tes discussions et le mode preuve.",
   "proofEphemeralStops": "Les messages éphémères s'arrêtent dans cette discussion.",
-  "proofEphemeralStopsGroup": "Les messages éphémères s'arrêtent dans ce groupe."
+  "proofEphemeralStopsGroup": "Les messages éphémères s'arrêtent dans ce groupe.",
+  "certIdCniLong": "Carte d'identité",
+  "certIdVerifiedOn": "{document} · le {date}",
+  "@certIdVerifiedOn": {"placeholders": {"document": {"type": "String"}, "date": {"type": "String"}}},
+  "certDisplayShownName": "Nom vérifié",
+  "certDisplayShownPseudo": "Identité vérifiée"
 }

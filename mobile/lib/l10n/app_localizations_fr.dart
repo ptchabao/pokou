@@ -17576,10 +17576,10 @@ class LFr extends L {
   String get certDisplayShownLabel => 'Affiché';
 
   @override
-  String get certDisplayShownName => 'Ton nom vérifié';
+  String get certDisplayShownName => 'Nom vérifié';
 
   @override
-  String get certDisplayShownPseudo => 'Ton pseudo';
+  String get certDisplayShownPseudo => 'Identité vérifiée';
 
   @override
   String get certDisplayRow => 'Nom vérifié ou pseudo';
@@ -17737,4 +17737,12 @@ class LFr extends L {
   @override
   String get proofEphemeralStopsGroup =>
       'Les messages éphémères s\'arrêtent dans ce groupe.';
+
+  @override
+  String get certIdCniLong => 'Carte d\'identité';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · le $date';
+  }
 }

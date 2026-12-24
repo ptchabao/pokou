@@ -79,3 +79,34 @@ def test_grace_then_pause_removes_badge_and_warns_once(db):
     db.refresh(user)
     assert sub.status == "PAUSED"
     assert user.is_verified is False
+
+
+def test_la_piece_d_identite_est_supprimee_30_jours_apres_la_decision(db):
+    from app.models import MediaAsset
+    from app.models.certified import CertifiedIdentity
+    from app.services.certified.reminders import purge_identity_documents
+
+    user = db.query(User).first()
+    assets = [
+        MediaAsset(uploader_id=user.id, original_filename="p.jpg", mime_type="image/jpeg",
+                   size_bytes=10, storage_path="introuvable")
+        for _ in range(2)
+    ]
+    db.add_all(assets)
+    db.commit()
+    identity = CertifiedIdentity(
+        user_id=user.id, document_type="CNI", name_read="Afi Koffi", consent_at=NOW, status="APPROVED",
+        submitted_at=NOW - timedelta(days=32), review_due_at=NOW, reviewed_at=NOW - timedelta(days=29),
+        front_media_id=assets[0].id, back_media_id=assets[1].id,
+    )
+    db.add(identity)
+    db.commit()
+    # 29 jours après la décision : la pièce est encore là.
+    assert purge_identity_documents(db, NOW) == 0
+    # Le 30e jour, les photos disparaissent ; le nom vérifié et la date restent.
+    assert purge_identity_documents(db, NOW + timedelta(days=1)) == 1
+    db.refresh(identity)
+    assert identity.front_media_id is None and identity.back_media_id is None
+    assert identity.documents_purged_at is not None and identity.name_read == "Afi Koffi"
+    assert db.query(MediaAsset).count() == 0
+    assert purge_identity_documents(db, NOW + timedelta(days=2)) == 0

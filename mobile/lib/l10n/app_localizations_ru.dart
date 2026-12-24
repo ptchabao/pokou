@@ -17582,10 +17582,10 @@ class LRu extends L {
   String get certDisplayShownLabel => 'Отображается';
 
   @override
-  String get certDisplayShownName => 'Ваше проверенное имя';
+  String get certDisplayShownName => 'Подтверждённое имя';
 
   @override
-  String get certDisplayShownPseudo => 'Ваш псевдоним';
+  String get certDisplayShownPseudo => 'Личность подтверждена';
 
   @override
   String get certDisplayRow => 'Проверенное имя или псевдоним';
@@ -17743,4 +17743,12 @@ class LRu extends L {
   @override
   String get proofEphemeralStopsGroup =>
       'Исчезающие сообщения в этой группе прекращаются.';
+
+  @override
+  String get certIdCniLong => 'Удостоверение личности';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · $date';
+  }
 }

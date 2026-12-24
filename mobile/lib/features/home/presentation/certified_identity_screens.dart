@@ -8,8 +8,10 @@ import 'package:intl/intl.dart';
 
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
 import '../../../core/time/server_time.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
+import '../../../core/widgets/verified_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../modules/shared/fixed_footer.dart';
@@ -136,19 +138,51 @@ class _CertifiedIdentityScreenState
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    Widget typeChip(String code, String label) => Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 3),
-        child: ChoiceChip(
-          label: SizedBox(
-            width: double.infinity,
-            child: Text(label, textAlign: TextAlign.center),
+    // Trois segments égaux, le choisi plein (maquette « Pokou certifié 8 ») :
+    // « Carte d'électeur » reste lisible en entier.
+    Widget typeChip(String code, String label) {
+      final selected = _type == code;
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 3),
+          child: Semantics(
+            button: true,
+            selected: selected,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => setState(() => _type = code),
+              child: Container(
+                height: 40,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: selected ? AppColors.accentPrimary : AppColors.surface,
+                  border: Border.all(
+                    color: selected
+                        ? AppColors.accentPrimary
+                        : AppColors.border,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      color: selected ? Colors.white : AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
-          selected: _type == code,
-          onSelected: (_) => setState(() => _type = code),
         ),
-      ),
-    );
+      );
+    }
+
     Widget photoTile({
       required XFile? file,
       required String add,
@@ -261,7 +295,10 @@ class _CertifiedIdentityScreenState
               controlAffinity: ListTileControlAffinity.leading,
               value: _consent,
               onChanged: (v) => setState(() => _consent = v ?? false),
-              title: Text(l.certIdConsent, style: const TextStyle(fontSize: 14)),
+              title: Text(
+                l.certIdConsent,
+                style: const TextStyle(fontSize: 14),
+              ),
             ),
             ModuleCard(
               child: Row(
@@ -433,50 +470,134 @@ class _CertifiedDisplayScreenState
         widget.status['profile_name'] as String? ??
         ref.read(authControllerProvider).user?.fullName ??
         '';
-    Widget choice(String mode, String title, String sub, String shown) =>
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: ModuleCard(
-            onTap: () => setState(() => _mode = mode),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  _mode == mode
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                  color: _mode == mode
-                      ? AppColors.accentPrimary
-                      : AppColors.textMuted,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      Text(
-                        sub,
-                        style: TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 12,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        shown,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+    final initials = verified
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .take(2)
+        .map((w) => w.characters.first.toUpperCase())
+        .join();
+    final identity = widget.status['identity'] as Map<String, dynamic>?;
+    final reviewedAt = DateTime.tryParse(
+      identity?['reviewed_at'] as String? ?? '',
+    );
+    final document = switch (identity?['document_type']) {
+      'PASSPORT' => l.certIdPassport,
+      'VOTER_CARD' => l.certIdVoter,
+      'CNI' => l.certIdCniLong,
+      _ => null,
+    };
+    Widget choice(
+      String mode,
+      String title,
+      String sub,
+      String shown,
+      String caption,
+    ) => Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Container(
+        // Le choix retenu est cerné de la couleur d'accent (maquette 9),
+        // par-dessus la carte.
+        foregroundDecoration: BoxDecoration(
+          borderRadius: AppRadius.card,
+          border: Border.all(
+            color: _mode == mode ? AppColors.accentPrimary : Colors.transparent,
+            width: 1.5,
           ),
-        );
+        ),
+        child: ModuleCard(
+          onTap: () => setState(() => _mode = mode),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                _mode == mode
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
+                color: _mode == mode
+                    ? AppColors.accentPrimary
+                    : AppColors.textMuted,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    Text(
+                      sub,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    // Ce que voient les autres : l'avatar, le nom et le badge.
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.accentPrimary.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 16,
+                            backgroundColor: AppColors.accentPrimary.withValues(
+                              alpha: 0.14,
+                            ),
+                            child: Text(
+                              initials,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.accentPrimary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        shown,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    const VerifiedBadge(size: 14),
+                                  ],
+                                ),
+                                Text(
+                                  caption,
+                                  style: TextStyle(
+                                    color: AppColors.textSecondary,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
     return ModuleScaffold(
       title: l.certDisplayTitle,
@@ -494,16 +615,26 @@ class _CertifiedDisplayScreenState
           children: [
             ModuleCallout(
               tone: CalloutTone.green,
-              text: l.certIdVerifiedLine(verified),
+              text: document != null && reviewedAt != null
+                  ? '${l.certIdVerifiedLine(verified)}\n'
+                        '${l.certIdVerifiedOn(document, DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(reviewedAt.toLocal()))}'
+                  : l.certIdVerifiedLine(verified),
             ),
             const SizedBox(height: 14),
             ModuleSectionTitle(l.certDisplayWho),
-            choice('NAME', l.certDisplayName, l.certDisplayNameSub, verified),
+            choice(
+              'NAME',
+              l.certDisplayName,
+              l.certDisplayNameSub,
+              verified,
+              l.certDisplayShownName,
+            ),
             choice(
               'PSEUDO',
               l.certDisplayPseudo,
               l.certDisplayPseudoSub(pseudo),
               pseudo,
+              l.certDisplayShownPseudo,
             ),
             const SizedBox(height: 4),
             ModuleCallout(tone: CalloutTone.beige, text: l.certDisplayNote),
@@ -581,7 +712,8 @@ class _CertifiedPauseScreenState extends ConsumerState<CertifiedPauseScreen> {
         );
     return ModuleScaffold(
       title: l.certPauseAppbar,
-      subtitle: l.certTitle +
+      subtitle:
+          l.certTitle +
           ' · ' +
           (plan?.contains('YEARLY') == true
               ? l.certYearlyLabel
@@ -635,7 +767,10 @@ class _CertifiedPauseScreenState extends ConsumerState<CertifiedPauseScreen> {
             ModuleCallout(
               tone: CalloutTone.amber,
               text: l.certPauseWarn(
-                _certDate(context, widget.status['current_period_end'] as String?),
+                _certDate(
+                  context,
+                  widget.status['current_period_end'] as String?,
+                ),
               ),
             ),
           ],

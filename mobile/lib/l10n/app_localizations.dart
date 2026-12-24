@@ -28646,13 +28646,13 @@ abstract class L {
   /// No description provided for @certDisplayShownName.
   ///
   /// In fr, this message translates to:
-  /// **'Ton nom vérifié'**
+  /// **'Nom vérifié'**
   String get certDisplayShownName;
 
   /// No description provided for @certDisplayShownPseudo.
   ///
   /// In fr, this message translates to:
-  /// **'Ton pseudo'**
+  /// **'Identité vérifiée'**
   String get certDisplayShownPseudo;
 
   /// No description provided for @certDisplayRow.
@@ -28906,6 +28906,18 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Les messages éphémères s\'arrêtent dans ce groupe.'**
   String get proofEphemeralStopsGroup;
+
+  /// No description provided for @certIdCniLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte d\'identité'**
+  String get certIdCniLong;
+
+  /// No description provided for @certIdVerifiedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{document} · le {date}'**
+  String certIdVerifiedOn(String document, String date);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -9,17 +9,23 @@ retient, pour chaque étape, l'échéance (date de fin d'essai ou de période) �
 laquelle elle correspond. Un renouvellement change l'échéance, donc rouvre
 les étapes pour la période suivante.
 """
+import logging
 from datetime import datetime, timedelta
 
 from sqlalchemy.orm import Session
 
-from app.models.certified import CertifiedSubscription
+from app.models.certified import CertifiedIdentity, CertifiedSubscription
 from app.services.notifications.inbox import notify
 
 #: Délai de grâce : doit rester celui de `certified.GRACE_DAYS`.
 GRACE_DAYS = 7
 SERVICE = "certified"
 TITLE = "Pokou certifié"
+#: La pièce d'identité est supprimée 30 jours après la décision (texte de
+#: l'écran « Vérifier ton identité ») ; doit rester `IDENTITY_RETENTION_DAYS`.
+IDENTITY_RETENTION_DAYS = 30
+
+logger = logging.getLogger(__name__)
 
 
 def _due(sub: CertifiedSubscription, now: datetime) -> list[tuple[str, datetime, str]]:
@@ -95,3 +101,42 @@ def send_due_certified_reminders(db: Session, now: datetime | None = None) -> di
             sub.reminders_sent = done
             db.commit()
     return sent
+
+
+def purge_identity_documents(db: Session, now: datetime | None = None) -> int:
+    """Supprime les photos des pièces d'identité 30 jours après la décision.
+
+    Pokou ne garde que le nom vérifié et la date : la ligne
+    `certified_identities` reste (statut, nom lu, dates), les photos (recto,
+    verso) et leur contenu stocké disparaissent. Retourne le nombre de
+    pièces purgées.
+    """
+    from app.models import MediaAsset
+    from app.services.media import media_storage
+
+    now = now or datetime.utcnow()
+    limit = now - timedelta(days=IDENTITY_RETENTION_DAYS)
+    rows = (
+        db.query(CertifiedIdentity)
+        .filter(
+            CertifiedIdentity.status.in_(("APPROVED", "REJECTED")),
+            CertifiedIdentity.reviewed_at.isnot(None),
+            CertifiedIdentity.reviewed_at <= limit,
+            CertifiedIdentity.documents_purged_at.is_(None),
+        )
+        .all()
+    )
+    for identity in rows:
+        asset_ids = [i for i in (identity.front_media_id, identity.back_media_id) if i]
+        identity.front_media_id = None
+        identity.back_media_id = None
+        identity.documents_purged_at = now
+        db.flush()
+        for asset in db.query(MediaAsset).filter(MediaAsset.id.in_(asset_ids)).all() if asset_ids else []:
+            try:
+                media_storage.delete_content(asset)
+            except Exception:
+                logger.warning("Pièce d'identité %s : contenu non supprimé", asset.id, exc_info=True)
+            db.delete(asset)
+        db.commit()
+    return len(rows)

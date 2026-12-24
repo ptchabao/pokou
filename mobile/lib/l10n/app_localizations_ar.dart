@@ -17422,10 +17422,10 @@ class LAr extends L {
   String get certDisplayShownLabel => 'المعروض';
 
   @override
-  String get certDisplayShownName => 'اسمك الموثّق';
+  String get certDisplayShownName => 'الاسم الموثّق';
 
   @override
-  String get certDisplayShownPseudo => 'اسمك المستعار';
+  String get certDisplayShownPseudo => 'هوية موثّقة';
 
   @override
   String get certDisplayRow => 'الاسم الموثّق أو المستعار';
@@ -17578,4 +17578,12 @@ class LAr extends L {
   @override
   String get proofEphemeralStopsGroup =>
       'تتوقف الرسائل المؤقتة في هذه المجموعة.';
+
+  @override
+  String get certIdCniLong => 'بطاقة الهوية';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · في $date';
+  }
 }

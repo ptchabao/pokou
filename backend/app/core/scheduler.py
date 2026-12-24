@@ -211,11 +211,16 @@ class Scheduler:
             await self._sleep_interval(1800)
 
     def _send_certified_reminders(self):
-        from app.services.certified.reminders import send_due_certified_reminders
+        from app.services.certified.reminders import purge_identity_documents, send_due_certified_reminders
 
         db = SessionLocal()
         try:
-            return send_due_certified_reminders(db)
+            sent = send_due_certified_reminders(db)
+            # Les pièces d'identité ne restent que 30 jours après la décision.
+            purged = purge_identity_documents(db)
+            if purged:
+                sent = {**sent, "identity_purged": purged}
+            return sent
         finally:
             db.close()
 

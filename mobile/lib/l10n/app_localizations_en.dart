@@ -17472,10 +17472,10 @@ class LEn extends L {
   String get certDisplayShownLabel => 'Shown';
 
   @override
-  String get certDisplayShownName => 'Your verified name';
+  String get certDisplayShownName => 'Verified name';
 
   @override
-  String get certDisplayShownPseudo => 'Your nickname';
+  String get certDisplayShownPseudo => 'Verified identity';
 
   @override
   String get certDisplayRow => 'Verified name or nickname';
@@ -17632,4 +17632,12 @@ class LEn extends L {
   @override
   String get proofEphemeralStopsGroup =>
       'Disappearing messages stop in this group.';
+
+  @override
+  String get certIdCniLong => 'ID card';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · on $date';
+  }
 }

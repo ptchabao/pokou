@@ -17570,10 +17570,10 @@ class LIt extends L {
   String get certDisplayShownLabel => 'Mostrato';
 
   @override
-  String get certDisplayShownName => 'Il tuo nome verificato';
+  String get certDisplayShownName => 'Nome verificato';
 
   @override
-  String get certDisplayShownPseudo => 'Il tuo pseudonimo';
+  String get certDisplayShownPseudo => 'Identità verificata';
 
   @override
   String get certDisplayRow => 'Nome verificato o pseudonimo';
@@ -17731,4 +17731,12 @@ class LIt extends L {
   @override
   String get proofEphemeralStopsGroup =>
       'I messaggi temporanei si interrompono in questo gruppo.';
+
+  @override
+  String get certIdCniLong => 'Carta d\'identità';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · il $date';
+  }
 }

@@ -17545,10 +17545,10 @@ class LEs extends L {
   String get certDisplayShownLabel => 'Mostrado';
 
   @override
-  String get certDisplayShownName => 'Tu nombre verificado';
+  String get certDisplayShownName => 'Nombre verificado';
 
   @override
-  String get certDisplayShownPseudo => 'Tu apodo';
+  String get certDisplayShownPseudo => 'Identidad verificada';
 
   @override
   String get certDisplayRow => 'Nombre verificado o apodo';
@@ -17706,4 +17706,12 @@ class LEs extends L {
   @override
   String get proofEphemeralStopsGroup =>
       'Los mensajes temporales se detienen en este grupo.';
+
+  @override
+  String get certIdCniLong => 'Documento de identidad';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · el $date';
+  }
 }
