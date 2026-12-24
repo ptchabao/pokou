@@ -785,25 +785,35 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                     // mauvais réseau. Le rond ne reste que pour la toute
                     // première ouverture, quand il n'y a effectivement
                     // rien à montrer.
-                    loading: () => ref
-                        .watch(cachedDiscussionsProvider)
-                        .maybeWhen(
-                          data: (cached) => cached.isEmpty
-                              ? const _DiscussionsSpinner()
-                              : _discussionList(cached, myUserId),
-                          orElse: () => const _DiscussionsSpinner(),
-                        ),
-                    error: (error, _) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: Text(
-                          error is ApiException
-                              ? error.message
-                              : L.of(context).chatsConnectFailed,
-                          style: TextStyle(color: AppColors.textSecondary),
-                        ),
-                      ),
-                    ),
+                    // « Communautés » a ses propres données : elle ne dépend
+                    // ni de l'attente ni de l'échec de la liste des
+                    // discussions (sinon la création de communauté restait
+                    // invisible tant que celle-ci chargeait).
+                    loading: () => _filter == ChatFilter.communities
+                        ? CommunitiesFilterView(myUserId: myUserId)
+                        : ref
+                              .watch(cachedDiscussionsProvider)
+                              .maybeWhen(
+                                data: (cached) => cached.isEmpty
+                                    ? const _DiscussionsSpinner()
+                                    : _discussionList(cached, myUserId),
+                                orElse: () => const _DiscussionsSpinner(),
+                              ),
+                    error: (error, _) => _filter == ChatFilter.communities
+                        ? CommunitiesFilterView(myUserId: myUserId)
+                        : Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 40),
+                            child: Center(
+                              child: Text(
+                                error is ApiException
+                                    ? error.message
+                                    : L.of(context).chatsConnectFailed,
+                                style: TextStyle(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ),
                     data: (allDiscussions) => _filter == ChatFilter.communities
                         ? CommunitiesFilterView(myUserId: myUserId)
                         : allDiscussions.isEmpty

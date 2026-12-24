@@ -1,11 +1,11 @@
 import '../../marketplace/presentation/assime_extras.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../../core/country/country_config.dart';
 import '../../../core/widgets/pokou_back_button.dart';
-import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/theme/app_radius.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -34,8 +34,24 @@ import '../../marketplace/presentation/marketplace_controller.dart';
 ///
 /// Hors lot 1, la publicité de l'emplacement « Statuts » et les chaînes
 /// restent sous la liste : elles n'ont pas d'autre porte d'entrée.
-class StatusListScreen extends ConsumerWidget {
+class StatusListScreen extends ConsumerStatefulWidget {
   const StatusListScreen({super.key});
+
+  @override
+  ConsumerState<StatusListScreen> createState() => _StatusListScreenState();
+}
+
+class _StatusListScreenState extends ConsumerState<StatusListScreen> {
+  /// La loupe (LOT-2 : « Rechercher un statut ») : un champ dans l'en-tête,
+  /// qui filtre les personnes par leur nom.
+  bool _searching = false;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<void> _openViewer(
     BuildContext context,
@@ -60,11 +76,13 @@ class StatusListScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = L.of(context);
     final myUserId = ref.watch(authControllerProvider).user?.id;
     final feedAsync = ref.watch(statusFeedProvider);
-    final lot1 = isLot1(ref.watch(currentCountryConfigProvider).modules);
+    final query = _search.text.trim().toLowerCase();
+    bool matches(StatusFeedItem item) =>
+        query.isEmpty || item.displayName.toLowerCase().contains(query);
     final audience = ref.watch(statusPrivacyProvider).valueOrNull;
 
     return Scaffold(
@@ -76,39 +94,55 @@ class StatusListScreen extends ConsumerWidget {
         top: false,
         child: Column(
           children: [
-            PokouAppBar(
-              title: l.statusFeedTitle,
-              subtitle: l.statusFeedSubtitle,
-              showStatus: false,
-              leading: Navigator.of(context).canPop()
-                  ? const PokouBackButton()
-                  : null,
-              actions: [
-                PokouAppBarAction(
-                  icon: Icons.photo_camera_outlined,
-                  tooltip: l.statusCamera,
-                  onPressed: () => _openComposer(
-                    context,
-                    ref,
-                    start: StatusComposerStart.photo,
+            if (_searching)
+              _StatusSearchBar(
+                controller: _search,
+                onChanged: (_) => setState(() {}),
+                onClose: () => setState(() {
+                  _searching = false;
+                  _search.clear();
+                }),
+              )
+            else
+              PokouAppBar(
+                title: l.statusFeedTitle,
+                subtitle: l.statusFeedSubtitle,
+                showStatus: false,
+                leading: Navigator.of(context).canPop()
+                    ? const PokouBackButton()
+                    : null,
+                actions: [
+                  PokouAppBarAction(
+                    icon: Icons.search,
+                    tooltip: l.statusSearchTooltip,
+                    onPressed: () => setState(() => _searching = true),
                   ),
-                ),
-                const SizedBox(width: 8),
-                PokouAppBarAction(
-                  icon: Icons.edit_outlined,
-                  tooltip: l.statusNewTitle,
-                  onPressed: () => _openComposer(context, ref),
-                ),
-              ],
-            ),
+                  ...[
+                    const SizedBox(width: 8),
+                    PokouAppBarAction(
+                      icon: Icons.photo_camera_outlined,
+                      tooltip: l.statusCamera,
+                      onPressed: () => _openComposer(
+                        context,
+                        ref,
+                        start: StatusComposerStart.photo,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    PokouAppBarAction(
+                      icon: Icons.edit_outlined,
+                      tooltip: l.statusNewTitle,
+                      onPressed: () => _openComposer(context, ref),
+                    ),
+                  ],
+                ],
+              ),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async {
-                  if (!lot1) {
-                    ref.invalidate(myChannelsProvider);
-                    ref.invalidate(suggestedChannelsProvider);
-                    ref.invalidate(adFeedProvider('STATUS'));
-                  }
+                  ref.invalidate(myChannelsProvider);
+                  ref.invalidate(suggestedChannelsProvider);
+                  ref.invalidate(adFeedProvider('STATUS'));
                   ref.invalidate(statusPrivacyProvider);
                   ref.invalidate(statusFeedProvider);
                   await ref.read(statusFeedProvider.future);
@@ -146,6 +180,8 @@ class StatusListScreen extends ConsumerWidget {
                         for (final item in items) {
                           if (item.userId == myUserId) {
                             mine = item;
+                          } else if (!matches(item)) {
+                            continue;
                           } else if (item.allViewed) {
                             seen.add(item);
                           } else {
@@ -155,9 +191,9 @@ class StatusListScreen extends ConsumerWidget {
                         final myStatus = mine;
                         // Une seule place sponsorisée, jamais devant les
                         // proches, et jamais au lot 1.
-                        final sponsored = lot1
-                            ? null
-                            : ref.watch(sponsoredStatusProvider).valueOrNull;
+                        final sponsored = ref
+                            .watch(sponsoredStatusProvider)
+                            .valueOrNull;
                         return [
                           _MyStatusCard(
                             mine: myStatus,
@@ -190,7 +226,23 @@ class StatusListScreen extends ConsumerWidget {
                                 onTap: () => _openViewer(context, ref, item),
                               ),
                           ],
-                          if (recent.isEmpty && seen.isEmpty)
+                          if (recent.isEmpty &&
+                              seen.isEmpty &&
+                              query.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 20,
+                                horizontal: 4,
+                              ),
+                              child: Text(
+                                l.statusSearchNone,
+                                style: TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            )
+                          else if (recent.isEmpty && seen.isEmpty)
                             Padding(
                               padding: const EdgeInsets.symmetric(
                                 vertical: 20,
@@ -219,7 +271,7 @@ class StatusListScreen extends ConsumerWidget {
                         ref.invalidate(statusPrivacyProvider);
                       },
                     ),
-                    if (!lot1) ...[
+                    ...[
                       const SizedBox(height: 24),
                       // Les publicités vendues pour l'emplacement « Statuts »,
                       // SOUS la liste : une publicité déguisée en statut d'ami
@@ -239,6 +291,66 @@ class StatusListScreen extends ConsumerWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Le champ de la loupe : remplace l'en-tête le temps de la recherche.
+class _StatusSearchBar extends StatelessWidget {
+  const _StatusSearchBar({
+    required this.controller,
+    required this.onChanged,
+    required this.onClose,
+  });
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return Material(
+      color: AppColors.surface,
+      child: SafeArea(
+        bottom: false,
+        child: SizedBox(
+          height: 64,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  tooltip: l.actionClose,
+                  onPressed: onClose,
+                ),
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    autofocus: true,
+                    onChanged: onChanged,
+                    textInputAction: TextInputAction.search,
+                    decoration: InputDecoration(
+                      hintText: l.statusSearchTooltip,
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+                if (controller.text.isNotEmpty)
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    tooltip: l.actionClear,
+                    onPressed: () {
+                      controller.clear();
+                      onChanged('');
+                    },
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );

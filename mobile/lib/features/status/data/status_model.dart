@@ -95,6 +95,7 @@ class StatusFeedItem {
     required this.statuses,
     this.avatar,
     this.isVerified = false,
+    this.badge,
   });
 
   final int userId;
@@ -104,6 +105,12 @@ class StatusFeedItem {
 
   /// Compte certifié — voir api/app/utils/identity.py.
   final bool isVerified;
+
+  /// La forme du badge : "PRO" (hexagone) ou "CERTIFIED" (rosette).
+  final String? badge;
+
+  /// Compte Pokou certifié Pro — le seul à pouvoir booster un statut.
+  bool get isPro => isVerified && badge == 'PRO';
 
   /// Au moins un statut que JE n'ai pas vu.
   ///
@@ -124,6 +131,7 @@ class StatusFeedItem {
           : MediaMeta.fromJson(json['avatar'] as Map<String, dynamic>),
       statuses: items.map(PokouStatus.fromJson).toList(),
       isVerified: json['is_verified'] as bool? ?? false,
+      badge: json['badge'] as String?,
     );
   }
 }

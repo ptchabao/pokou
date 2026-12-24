@@ -4093,9 +4093,6 @@ class LIt extends L {
   String get statusNobodySeen => 'Nessuno l\'ha ancora visto.';
 
   @override
-  String get statusBoostFailed => 'Impossibile mettere in evidenza lo stato.';
-
-  @override
   String get statusDeleteTitle => 'Eliminare questo stato?';
 
   @override
@@ -4109,9 +4106,6 @@ class LIt extends L {
   @override
   String get statusPublishFailed =>
       'Pubblicazione impossibile: controlla la connessione e riprova.';
-
-  @override
-  String get statusBoostAction => 'Metti in evidenza questo stato · 1 000 FCFA';
 
   @override
   String get modulesSubtitle => 'Aggiungi ciò che ti serve, lascia il resto';
@@ -10399,10 +10393,6 @@ class LIt extends L {
 
   @override
   String get statusReportSent => 'Statut signalé.';
-
-  @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
 
   @override
   String get changeNumberHint => 'Numéro';
@@ -18307,4 +18297,67 @@ class LIt extends L {
 
   @override
   String get messageDeletedByYou => 'Hai eliminato questo messaggio';
+
+  @override
+  String get statusForwardUnavailable =>
+      'Questo stato non può essere inoltrato.';
+
+  @override
+  String get statusSearchTooltip => 'Cerca uno stato';
+
+  @override
+  String get statusSearchNone => 'Nessuno stato corrisponde alla tua ricerca.';
+
+  @override
+  String get actionClear => 'Cancella';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count membri',
+      one: '1 membro',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tutti i $count membri',
+      one: '1 membro',
+    );
+    return 'Il tuo annuncio arriva a $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Qui scrivono solo gli amministratori. I membri reagiscono o rispondono in privato all’autore dell’annuncio.';
+
+  @override
+  String get comJoinedGroupNote => 'Sei entrato nel gruppo dalla comunità.';
+
+  @override
+  String get comReplyPrivately => 'Rispondi in privato';
+
+  @override
+  String get comAdminTag => 'admin';
+
+  @override
+  String get captureBlockedTitle => 'Screenshot bloccato';
+
+  @override
+  String get captureBlockedNote =>
+      'Gli stati sono protetti per rispettare la privacy del loro autore. Lo screenshot produce un’immagine nera.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Le foto del profilo sono protette. Lo screenshot produce un’immagine nera.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Matita: cambia il colore della foto o del video. Testo: scrivi sopra. Musica: scegli un estratto.';
 }

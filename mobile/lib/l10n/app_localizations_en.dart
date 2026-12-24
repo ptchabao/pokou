@@ -4067,9 +4067,6 @@ class LEn extends L {
   String get statusNobodySeen => 'Nobody has seen it yet.';
 
   @override
-  String get statusBoostFailed => 'Could not boost the status.';
-
-  @override
   String get statusDeleteTitle => 'Delete this status?';
 
   @override
@@ -4082,9 +4079,6 @@ class LEn extends L {
   @override
   String get statusPublishFailed =>
       'Couldn\'t publish — check your connection and try again.';
-
-  @override
-  String get statusBoostAction => 'Boost this status · 1,000 FCFA';
 
   @override
   String get modulesSubtitle => 'Add what serves you, leave the rest';
@@ -10339,10 +10333,6 @@ class LEn extends L {
 
   @override
   String get statusReportSent => 'Status reported.';
-
-  @override
-  String get statusForwardMediaUnsupported =>
-      'Forwarding a photo or video isn\'t possible yet.';
 
   @override
   String get changeNumberHint => 'Number';
@@ -18202,4 +18192,66 @@ class LEn extends L {
 
   @override
   String get messageDeletedByYou => 'You deleted this message';
+
+  @override
+  String get statusForwardUnavailable => 'This status can\'t be forwarded.';
+
+  @override
+  String get statusSearchTooltip => 'Search a status';
+
+  @override
+  String get statusSearchNone => 'No status matches your search.';
+
+  @override
+  String get actionClear => 'Clear';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'all $count members',
+      one: '1 member',
+    );
+    return 'Your announcement goes to $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Only administrators write here. Members react or reply privately to the author of the announcement.';
+
+  @override
+  String get comJoinedGroupNote => 'You joined the group from the community.';
+
+  @override
+  String get comReplyPrivately => 'Reply privately';
+
+  @override
+  String get comAdminTag => 'admin';
+
+  @override
+  String get captureBlockedTitle => 'Screenshot blocked';
+
+  @override
+  String get captureBlockedNote =>
+      'Statuses are protected to respect their author’s privacy. A screenshot gives a black image.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Profile photos are protected. A screenshot gives a black image.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Pencil: change the colour of the photo or video. Text: write over it. Music: pick a clip.';
 }

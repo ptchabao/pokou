@@ -4093,9 +4093,6 @@ class LFr extends L {
   String get statusNobodySeen => 'Personne ne l\'a encore vu.';
 
   @override
-  String get statusBoostFailed => 'Boost du statut impossible.';
-
-  @override
   String get statusDeleteTitle => 'Supprimer ce statut ?';
 
   @override
@@ -4109,9 +4106,6 @@ class LFr extends L {
   @override
   String get statusPublishFailed =>
       'Publication impossible — vérifie ta connexion et réessaie.';
-
-  @override
-  String get statusBoostAction => 'Booster ce statut · 1 000 FCFA';
 
   @override
   String get modulesSubtitle => 'Ajoute ce qui te sert, laisse le reste';
@@ -10407,10 +10401,6 @@ class LFr extends L {
 
   @override
   String get statusReportSent => 'Statut signalé.';
-
-  @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
 
   @override
   String get changeNumberHint => 'Numéro';
@@ -18309,4 +18299,68 @@ class LFr extends L {
 
   @override
   String get messageDeletedByYou => 'Tu as supprimé ce message';
+
+  @override
+  String get statusForwardUnavailable =>
+      'Ce statut ne peut pas être transféré.';
+
+  @override
+  String get statusSearchTooltip => 'Rechercher un statut';
+
+  @override
+  String get statusSearchNone => 'Aucun statut ne correspond à ta recherche.';
+
+  @override
+  String get actionClear => 'Effacer';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count membres',
+      one: '1 membre',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'aux $count membres',
+      one: 'à 1 membre',
+    );
+    return 'Ton annonce part $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Seuls les administrateurs écrivent ici. Les membres réagissent ou répondent en privé à l’auteur de l’annonce.';
+
+  @override
+  String get comJoinedGroupNote =>
+      'Tu as rejoint le groupe depuis la communauté.';
+
+  @override
+  String get comReplyPrivately => 'Répondre en privé';
+
+  @override
+  String get comAdminTag => 'admin';
+
+  @override
+  String get captureBlockedTitle => 'Capture d’écran bloquée';
+
+  @override
+  String get captureBlockedNote =>
+      'Les statuts sont protégés pour respecter la vie privée de leur auteur. La capture donne une image noire.';
+
+  @override
+  String get captureBlockedProfile =>
+      'Les photos de profil sont protégées. La capture d’écran donne une image noire.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'Crayon : change la couleur de la photo ou de la vidéo. Texte : écris par-dessus. Musique : choisis un extrait.';
 }

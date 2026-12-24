@@ -78,6 +78,7 @@ import '../../messaging/presentation/attach_sheet.dart';
 import '../../messaging/presentation/share_sheets.dart'
     show pickLocationToShare;
 import '../../messaging/presentation/forward_screen.dart';
+import '../../communities/presentation/community_detail_screen.dart';
 import '../../messaging/presentation/offline_banner.dart';
 import '../../messaging/presentation/report_sheet.dart';
 import 'group_info_screen.dart';
@@ -129,11 +130,17 @@ class GroupConversationScreen extends ConsumerStatefulWidget {
     required this.groupId,
     required this.groupName,
     this.initialMessageId,
+    this.joinedFromCommunity = false,
   });
 
   final int myUserId;
   final int groupId;
   final String groupName;
+
+  /// Ouvert juste après « Rejoindre le groupe » depuis une communauté
+  /// (COM-21 → COM-22) : le fil commence par « Tu as rejoint le groupe depuis
+  /// la communauté. »
+  final bool joinedFromCommunity;
 
   /// Ouvre le groupe à ce message (depuis « Messages importants »).
   final String? initialMessageId;
@@ -514,6 +521,26 @@ class _GroupConversationScreenState
                 _inputFocus.requestFocus();
               },
             ),
+            // COM-20 : dans Annonces, un membre répond EN PRIVÉ à l'auteur de
+            // l'annonce (si la communauté l'autorise, COM-11).
+            if (message.senderId != widget.myUserId &&
+                message.deletedAt == null &&
+                _offersPrivateReply)
+              ListTile(
+                leading: const Icon(Icons.lock_outline),
+                title: Text(_l.comReplyPrivately),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  _messageMember(
+                    message.senderId,
+                    _authorName(
+                      message.senderId,
+                      message.senderName,
+                      certifiedName: message.senderCertifiedName,
+                    ),
+                  );
+                },
+              ),
             // Un message resté chiffré n'a rien à transférer : on ne le lit
             // pas soi-même (voir Discussions · 3, audit « en groupe aussi »).
             // Une vue unique ne se transfère jamais.
@@ -1313,6 +1340,44 @@ class _GroupConversationScreenState
       if (member.userId == message.senderId) return member.avatar;
     }
     return null;
+  }
+
+  /// « Répondre en privé » : seulement dans Annonces, et si la communauté
+  /// l'autorise (« Réponses privées aux annonces », COM-11).
+  bool get _offersPrivateReply {
+    final group = ref.read(groupChatControllerProvider(widget.groupId)).group;
+    return group != null &&
+        group.isAnnouncement &&
+        group.communityPrivateReplies;
+  }
+
+  /// Ouvre l'accueil de la communauté du groupe (COM-22 → COM-19).
+  void _openCommunity(Group group) {
+    final id = group.communityId;
+    if (id == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            CommunityDetailScreen(communityId: id, myUserId: widget.myUserId),
+      ),
+    );
+  }
+
+  /// Le nom de l'auteur ; dans Annonces, « Edem K. · admin » (COM-10, COM-20).
+  String _announcerLabel(Group? group, GroupMessage message) {
+    final name = _authorName(
+      message.senderId,
+      message.senderName,
+      certifiedName: message.senderCertifiedName,
+    );
+    if (group == null || !group.isAnnouncement) return name;
+    final role = group.members
+        .where((member) => member.userId == message.senderId)
+        .map((member) => member.role)
+        .firstOrNull;
+    return role == 'OWNER' || role == 'ADMIN'
+        ? '$name · ${_l.comAdminTag}'
+        : name;
   }
 
   /// Écrire à un membre, à deux. Le serveur l'autorise : partager un
@@ -2116,7 +2181,56 @@ class _GroupConversationScreenState
                                       // Discussions · 1 — « 9 membres », et
                                       // non la liste des prénoms : elle ne
                                       // tient pas sur une ligne passé 4.
-                                      if (group != null)
+                                      if (group != null &&
+                                          group.communityId != null &&
+                                          group.communityName != null)
+                                        // COM-10 : « Communauté · N membres » sous
+                                        // Annonces. COM-22 : le nom de la
+                                        // communauté, qui ramène à son accueil.
+                                        GestureDetector(
+                                          behavior: HitTestBehavior.opaque,
+                                          onTap: group.isAnnouncement
+                                              ? null
+                                              : () => _openCommunity(group),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Flexible(
+                                                child: Text(
+                                                  group.isAnnouncement
+                                                      ? _l.comAnnouncementsHeader(
+                                                          group.communityName!,
+                                                          group.memberCount,
+                                                        )
+                                                      : group.communityName!,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: TextStyle(
+                                                    color: group.isAnnouncement
+                                                        ? AppColors
+                                                              .textSecondary
+                                                        : AppColors
+                                                              .accentPrimary,
+                                                    fontSize: 11,
+                                                    fontWeight:
+                                                        group.isAnnouncement
+                                                        ? FontWeight.w400
+                                                        : FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                              if (!group.isAnnouncement)
+                                                const Icon(
+                                                  Icons.chevron_right,
+                                                  size: 14,
+                                                  color:
+                                                      AppColors.accentPrimary,
+                                                ),
+                                            ],
+                                          ),
+                                        )
+                                      else if (group != null)
                                         Text(
                                           group.proofMode
                                               // « N membres · mode preuve
@@ -2244,6 +2358,13 @@ class _GroupConversationScreenState
                                 // début de l'historique, pas d'une page.
                                 if (index == 0 && !state.hasOlder)
                                   const GroupEncryptionNotice(),
+                                if (index == 0 &&
+                                    !state.hasOlder &&
+                                    widget.joinedFromCommunity)
+                                  _CommunityNote(
+                                    icon: Icons.group_add_outlined,
+                                    text: _l.comJoinedGroupNote,
+                                  ),
                                 if (index == 0 && state.loadingOlder)
                                   const OlderMessagesLoader(),
                                 if (needsDaySeparator)
@@ -2349,11 +2470,9 @@ class _GroupConversationScreenState
                                         ),
                                         message: message,
                                         senderAvatar: _senderAvatar(message),
-                                        senderDisplayName: _authorName(
-                                          message.senderId,
-                                          message.senderName,
-                                          certifiedName:
-                                              message.senderCertifiedName,
+                                        senderDisplayName: _announcerLabel(
+                                          group,
+                                          message,
                                         ),
                                         replySenderDisplayName:
                                             message.replyTo == null
@@ -2410,6 +2529,15 @@ class _GroupConversationScreenState
                                         },
                                       ),
                                     ),
+                                  ),
+                                // COM-10 : dire, à la fin du fil d'Annonces, qui
+                                // y écrit et ce que font les autres membres.
+                                if (index == messages.length - 1 &&
+                                    group != null &&
+                                    group.isAnnouncement)
+                                  _CommunityNote(
+                                    icon: Icons.campaign_outlined,
+                                    text: _l.comAnnouncementsSystemNote,
                                   ),
                               ],
                             );
@@ -2471,6 +2599,21 @@ class _GroupConversationScreenState
                         _GroupReplyComposerPreview(
                           message: replyingTo,
                           onClose: () => setState(() => _replyingTo = null),
+                        ),
+                      // COM-10 : l'administrateur sait à combien de personnes
+                      // part son annonce.
+                      if (group != null &&
+                          group.isAnnouncement &&
+                          group.canPost)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Text(
+                            _l.comAnnouncementReach(group.memberCount),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
                         ),
                       _composerRow(state),
                       // Les suggestions, SOUS la barre. Jamais en même temps
@@ -3469,4 +3612,45 @@ class GroupEncryptionNotice extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 8),
     child: EncryptionNotice(text: L.of(context).groupNotEncryptedNotice),
   );
+}
+
+/// Un message système du fil, au centre : une communauté qui dit ce qui se
+/// passe ici (COM-10, COM-22).
+class _CommunityNote extends StatelessWidget {
+  const _CommunityNote({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.surface.withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 14, color: AppColors.textSecondary),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.35,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

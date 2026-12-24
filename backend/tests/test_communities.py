@@ -725,3 +725,23 @@ def test_arrival_event_never_carries_a_phone_number(client):
     arrivals = [e for e in sent if e["type"] == "community:member:added"]
     assert arrivals
     assert "22898100023" not in str(arrivals)
+
+
+def test_group_detail_carries_its_community_name_and_private_replies(client):
+    """COM-22 écrit le nom de la communauté sous celui du groupe, et COM-20
+    n'offre « Répondre en privé » que si le réglage de COM-11 est actif."""
+    headers, _ = _signup(client, "+22898000091")
+    community = _create_community(client, headers, name="Parents des Flamboyants")
+    announcements = _announcement_group(community)
+    detail = client.get(f"/api/v1/groups/{announcements['id']}", headers=headers).json()
+    assert detail["community_name"] == "Parents des Flamboyants"
+    assert detail["community_private_replies"] is True
+
+    client.patch(f"/api/v1/communities/{community['id']}", json={"private_replies": False}, headers=headers)
+    detail = client.get(f"/api/v1/groups/{announcements['id']}", headers=headers).json()
+    assert detail["community_private_replies"] is False
+
+    plain = _create_group(client, headers, "Voisins")
+    detail = client.get(f"/api/v1/groups/{plain['id']}", headers=headers).json()
+    assert detail["community_name"] is None
+    assert detail["community_private_replies"] is None

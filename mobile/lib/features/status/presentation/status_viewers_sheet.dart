@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/widgets/contact_avatar.dart';
+import '../../auth/presentation/auth_controller.dart';
 import '../../messaging/presentation/day_separator.dart';
+import '../../messaging/presentation/forward_screen.dart';
 import '../data/status_model.dart';
 import 'status_controller.dart';
 import '../../../core/widgets/pokou_sheet.dart';
@@ -71,18 +73,36 @@ class _StatusViewersSheetState extends ConsumerState<StatusViewersSheet> {
     }
   }
 
-  /// Partage le statut hors de Pokou — texte ou légende, faute d'un vrai
-  /// transfert vers une discussion depuis cet écran.
+  /// Transférer le statut À L'INTÉRIEUR de Pokou (STA-6) : le même écran
+  /// « Transférer à… » que pour un message, jusqu'à 5 discussions. Un statut
+  /// texte part comme un message ; une photo ou une vidéo repart du fichier
+  /// déchiffré de l'appareil, légende comprise, avec une clé neuve.
   Future<void> _forward() async {
     final l = L.of(context);
-    final text = widget.status.textContent?.trim();
-    if (text == null || text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l.statusForwardMediaUnsupported)));
+    final status = widget.status;
+    final myUserId = ref.read(authControllerProvider).user?.id;
+    if (myUserId == null || status.contentUnavailable) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.statusForwardUnavailable)));
       return;
     }
-    await Share.share(text);
+    final text = status.textContent?.trim();
+    final media = status.media;
+    final isMedia = status.contentType != 'TEXT' && media != null;
+    if (!isMedia && (text == null || text.isEmpty)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.statusForwardUnavailable)));
+      return;
+    }
+    await openForwardScreen(
+      context,
+      payload: ForwardPayload(
+        messageType: isMedia ? status.contentType : 'TEXT',
+        text: text == null || text.isEmpty ? null : text,
+        media: isMedia ? media : null,
+      ),
+      myUserId: myUserId,
+    );
   }
 
   Future<void> _delete() async {
@@ -115,9 +135,8 @@ class _StatusViewersSheetState extends ConsumerState<StatusViewersSheet> {
     } catch (_) {
       if (mounted) {
         setState(() => _deleting = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l.statusDeleteFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.statusDeleteFailed)));
       }
     }
   }

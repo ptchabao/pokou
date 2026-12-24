@@ -90,6 +90,7 @@ class Group {
     this.canManage = false,
     this.inviteCode,
     this.communityId,
+    this.communityPrivateReplies = true,
     this.isAnnouncement = false,
     this.proofMode = false,
     this.proofModeByName,
@@ -157,6 +158,10 @@ class Group {
   /// Communauté à laquelle ce groupe appartient, s'il y en a une.
   final int? communityId;
 
+  /// Le réglage « Réponses privées aux annonces » de la communauté (COM-11) :
+  /// actif, un membre peut répondre en privé à l'auteur d'une annonce.
+  final bool communityPrivateReplies;
+
   /// Groupe d'annonces d'une communauté : seuls ses administrateurs y
   /// écrivent (voir api/app/routes/groups.py::_require_can_post).
   final bool isAnnouncement;
@@ -201,6 +206,8 @@ class Group {
       canManage: json['can_manage'] as bool? ?? false,
       inviteCode: json['invite_code'] as String?,
       communityId: json['community_id'] as int?,
+      communityPrivateReplies:
+          json['community_private_replies'] as bool? ?? true,
       isAnnouncement: json['is_announcement'] as bool? ?? false,
       proofMode: json['proof_mode'] as bool? ?? false,
       proofModeByName: json['proof_mode_by_name'] as String?,

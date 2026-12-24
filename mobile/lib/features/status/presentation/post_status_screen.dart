@@ -937,27 +937,50 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                       ),
                       const SizedBox(width: 8),
                     ],
-                    // « T » : ajouter une légende texte par-dessus le média.
-                    _GlassButton(
-                      tooltip: l.statusText,
-                      ink: Colors.white,
-                      onTap: posting ? null : _toggleMediaTextEditor,
-                      child: const Text(
-                        'T',
-                        style: TextStyle(
+                  ],
+                ),
+              ),
+              // Maquette Statuts · 8 : les outils en colonne à droite, chacun
+              // avec son nom — crayon (couleur), texte, musique.
+              Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 12, top: 4),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _RailTool(
+                        label: l.statusColorFilter,
+                        onTap: posting ? null : _toggleMediaColorBar,
+                        child: const Icon(
+                          Icons.edit_outlined,
                           color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 17,
+                          size: 20,
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Musique : une photo (ou un GIF) seulement — une vidéo
-                    // a déjà son propre son.
-                    if (_pickedContentType == 'IMAGE') ...[
-                      _GlassButton(
-                        tooltip: l.statusMusic,
-                        ink: Colors.white,
+                      _RailTool(
+                        label: l.statusText,
+                        onTap: posting ? null : _toggleMediaTextEditor,
+                        child: const Text(
+                          'T',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 17,
+                          ),
+                        ),
+                      ),
+                      _RailTool(
+                        label: l.statusGif,
+                        onTap: posting ? null : _pickGif,
+                        child: const Icon(
+                          Icons.gif_box_outlined,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                      _RailTool(
+                        label: l.statusMusic,
                         onTap: posting ? null : _pickMusic,
                         child: Icon(
                           _audio == null
@@ -967,20 +990,8 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                           size: 20,
                         ),
                       ),
-                      const SizedBox(width: 8),
                     ],
-                    // Crayon : filtre de couleur sur la photo ou la vidéo.
-                    _GlassButton(
-                      tooltip: l.statusFilters,
-                      ink: Colors.white,
-                      onTap: posting ? null : _toggleMediaColorBar,
-                      child: const Icon(
-                        Icons.edit_outlined,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
               const Spacer(),
@@ -1006,6 +1017,13 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
                   ),
                 ),
               if (_audio != null) _buildMusicBar(l),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  l.statusMediaToolsHint,
+                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                ),
+              ),
               if (!_showMediaTextEditor)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -1160,6 +1178,46 @@ class _AudienceChip extends StatelessWidget {
 }
 
 /// Un bouton rond translucide, lisible sur tous les fonds de la palette.
+/// Un outil de la colonne de droite : le bouton rond et son nom dessous.
+class _RailTool extends StatelessWidget {
+  const _RailTool({
+    required this.label,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _GlassButton(
+            tooltip: label,
+            ink: Colors.white,
+            onTap: onTap,
+            child: child,
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _GlassButton extends StatelessWidget {
   const _GlassButton({
     required this.tooltip,

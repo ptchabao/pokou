@@ -779,6 +779,13 @@ async def boost_status(status_id: str, db: Session = Depends(get_db), current_us
     if not status_row:
         raise HTTPException(status_code=404, detail="Statut introuvable")
     user = db.query(User).filter(User.id == current_user["user_id"]).first()
+    # Mettre un statut en avant est réservé aux comptes Pokou certifié Pro
+    # (hexagone) : recette « Statuts », le bouton ne doit pas être offert aux
+    # autres — et le serveur ne se fie pas au client.
+    from app.utils.identity import forme_du_badge
+
+    if forme_du_badge(user) != "PRO":
+        raise HTTPException(status_code=403, detail="Réservé aux comptes Pokou certifié Pro")
     try:
         payment = create_payment(
             db, user, kind="STATUS_BOOST", amount=STATUS_BOOST_AMOUNT,

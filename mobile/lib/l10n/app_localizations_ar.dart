@@ -4099,9 +4099,6 @@ class LAr extends L {
   String get statusNobodySeen => 'لم يشاهده أحد بعد.';
 
   @override
-  String get statusBoostFailed => 'تعذّر تعزيز الحالة.';
-
-  @override
   String get statusDeleteTitle => 'حذف هذه الحالة؟';
 
   @override
@@ -4113,9 +4110,6 @@ class LAr extends L {
   @override
   String get statusPublishFailed =>
       'تعذّر النشر — تحقّق من اتصالك وأعد المحاولة.';
-
-  @override
-  String get statusBoostAction => 'عزّز هذه الحالة · 1000 فرنك';
 
   @override
   String get modulesSubtitle => 'أضف ما يفيدك، ودع الباقي';
@@ -10311,10 +10305,6 @@ class LAr extends L {
 
   @override
   String get statusReportSent => 'Statut signalé.';
-
-  @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
 
   @override
   String get changeNumberHint => 'Numéro';
@@ -18146,4 +18136,66 @@ class LAr extends L {
 
   @override
   String get messageDeletedByYou => 'لقد حذفت هذه الرسالة';
+
+  @override
+  String get statusForwardUnavailable => 'لا يمكن إعادة توجيه هذه الحالة.';
+
+  @override
+  String get statusSearchTooltip => 'ابحث عن حالة';
+
+  @override
+  String get statusSearchNone => 'لا توجد حالة تطابق بحثك.';
+
+  @override
+  String get actionClear => 'مسح';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أعضاء',
+      one: 'عضو واحد',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'جميع الأعضاء ($count)',
+      one: 'عضو واحد',
+    );
+    return 'يصل إعلانك إلى $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'المشرفون فقط يكتبون هنا. يتفاعل الأعضاء أو يردّون على كاتب الإعلان بشكل خاص.';
+
+  @override
+  String get comJoinedGroupNote => 'انضممت إلى المجموعة من المجتمع.';
+
+  @override
+  String get comReplyPrivately => 'الرد بشكل خاص';
+
+  @override
+  String get comAdminTag => 'مشرف';
+
+  @override
+  String get captureBlockedTitle => 'لقطة الشاشة محظورة';
+
+  @override
+  String get captureBlockedNote =>
+      'الحالات محمية احترامًا لخصوصية صاحبها. تظهر لقطة الشاشة صورة سوداء.';
+
+  @override
+  String get captureBlockedProfile =>
+      'صور الملفات الشخصية محمية. تظهر لقطة الشاشة صورة سوداء.';
+
+  @override
+  String get statusMediaToolsHint =>
+      'القلم: يغيّر لون الصورة أو الفيديو. النص: اكتب فوقها. الموسيقى: اختر مقطعًا.';
 }

@@ -1881,12 +1881,10 @@
     }
   },
   "statusNobodySeen": "Personne ne l'a encore vu.",
-  "statusBoostFailed": "Boost du statut impossible.",
   "statusDeleteTitle": "Supprimer ce statut ?",
   "statusDeleteBody": "Il disparaîtra pour tous ceux qui peuvent le voir.",
   "statusDeleteFailed": "Suppression impossible — vérifie ta connexion.",
   "statusPublishFailed": "Publication impossible — vérifie ta connexion et réessaie.",
-  "statusBoostAction": "Booster ce statut · 1 000 FCFA",
   "modulesSubtitle": "Ajoute ce qui te sert, laisse le reste",
   "modulePaymentFailed": "Le paiement n'a pas pu être lancé.",
   "deeplinkFollowedChannel": "Abonné à la chaîne « {name} »",
@@ -5384,7 +5382,6 @@
   "statusLikeAction": "Aimer",
   "statusReportBody": "Signaler le statut de {name} à l'équipe Pokou ?",
   "statusReportSent": "Statut signalé.",
-  "statusForwardMediaUnsupported": "Le transfert d'une photo ou vidéo n'est pas encore possible.",
   "changeNumberHint": "Numéro",
   "changeNumberInfoLot1": "Ton compte, tes discussions et ton badge Pokou certifié te suivent. Un code est envoyé au nouveau numéro.",
   "statusExcludedCount": "{count, plural, =0{Aucun contact exclu} =1{1 contact exclu} other{{count} contacts exclus}}",
@@ -11398,5 +11395,36 @@
   "securityCodeEncryptionSub": "Messages et appels chiffrés de bout en bout. Vérifier le code de sécurité.",
   "voiceSpeedLabel": "Vitesse de lecture",
   "messageDeletedGeneric": "Ce message a été supprimé",
-  "messageDeletedByYou": "Tu as supprimé ce message"
+  "messageDeletedByYou": "Tu as supprimé ce message",
+  "statusForwardUnavailable": "Ce statut ne peut pas être transféré.",
+  "statusSearchTooltip": "Rechercher un statut",
+  "statusSearchNone": "Aucun statut ne correspond à ta recherche.",
+  "actionClear": "Effacer",
+  "comAnnouncementsHeader": "{name} · {count, plural, =1{1 membre} other{{count} membres}}",
+  "@comAnnouncementsHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAnnouncementReach": "Ton annonce part {count, plural, =1{à 1 membre} other{aux {count} membres}}",
+  "@comAnnouncementReach": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAnnouncementsSystemNote": "Seuls les administrateurs écrivent ici. Les membres réagissent ou répondent en privé à l’auteur de l’annonce.",
+  "comJoinedGroupNote": "Tu as rejoint le groupe depuis la communauté.",
+  "comReplyPrivately": "Répondre en privé",
+  "comAdminTag": "admin",
+  "captureBlockedTitle": "Capture d’écran bloquée",
+  "captureBlockedNote": "Les statuts sont protégés pour respecter la vie privée de leur auteur. La capture donne une image noire.",
+  "captureBlockedProfile": "Les photos de profil sont protégées. La capture d’écran donne une image noire.",
+  "statusMediaToolsHint": "Crayon : change la couleur de la photo ou de la vidéo. Texte : écris par-dessus. Musique : choisis un extrait."
 }
