@@ -18782,4 +18782,499 @@ class LIt extends L {
   String assimeCloseNoCode(String buyer) {
     return '$buyer non ha ricevuto il codice?';
   }
+
+  @override
+  String onbStepOf(String step, String total) {
+    return 'Passo $step di $total';
+  }
+
+  @override
+  String get ageBirthTitle => 'La tua data di nascita';
+
+  @override
+  String get ageBirthLabel => 'La tua data di nascita';
+
+  @override
+  String get ageBirthHint => 'gg / mm / aaaa';
+
+  @override
+  String get ageBirthWhy =>
+      'Pokou ti chiede la data di nascita per adattare l’app alla tua età.';
+
+  @override
+  String get ageBirthPrivacy =>
+      'Nessuno vedrà la tua data di nascita. Potrai correggerla una sola volta.';
+
+  @override
+  String get ageBirthInvalid => 'Questa data di nascita non è valida.';
+
+  @override
+  String get ageBirthRequired =>
+      'Indica la tua data di nascita per continuare.';
+
+  @override
+  String get ageBirthLocked =>
+      'La data di nascita si corregge una sola volta. Scrivi all’assistenza: la correggerà dopo aver visto il tuo documento d’identità.';
+
+  @override
+  String parTeenNoticeTitle(int age) {
+    return 'Hai $age anni';
+  }
+
+  @override
+  String get parTeenNoticeBody =>
+      'Fino ai 18 anni, un genitore ti accompagna su Pokou. Decide con te chi può scriverti e cosa condividi. Non legge mai i tuoi messaggi.';
+
+  @override
+  String get parContinueWithParent => 'Continua con un genitore';
+
+  @override
+  String ageReservedTitle(String module) {
+    return '$module si apre a 18 anni';
+  }
+
+  @override
+  String get ageReservedKoryIntro =>
+      'Cassette, quote e tontine fanno circolare denaro: sono riservate a chi ha 18 anni o più, come Assimé, Honam e Pokou certificato.';
+
+  @override
+  String ageReservedOtherIntro(String module) {
+    return '$module è riservato a chi ha 18 anni o più.';
+  }
+
+  @override
+  String get ageReservedCanTeen =>
+      'Puoi già chattare, chiamare, condividere i tuoi stati e guardare Griot.';
+
+  @override
+  String get ageReservedCanChild =>
+      'Puoi già chattare e chiamare le persone scelte dal tuo genitore.';
+
+  @override
+  String get ageReservedBack => 'Torna alle chat';
+
+  @override
+  String get ageReservedNote =>
+      'La tua data di nascita non viene mai mostrata. Un errore? Scrivi all’assistenza: la correggerà dopo aver visto il tuo documento d’identità.';
+
+  @override
+  String get griotTitle => 'Griot';
+
+  @override
+  String get griotSubtitle => 'Le nostre storie in video';
+
+  @override
+  String get griotHeroKicker => 'Le serie Pokou';
+
+  @override
+  String get griotHeroTitle =>
+      'Le nostre storie, i nostri codici, raccontati in video';
+
+  @override
+  String get griotHeroBody => 'Per tutte le età.';
+
+  @override
+  String get griotAll => 'Tutto';
+
+  @override
+  String griotEpisodeOf(String series, int number) {
+    return '$series · episodio $number';
+  }
+
+  @override
+  String griotMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get griotEmpty => 'Nessun episodio per ora.';
+
+  @override
+  String get griotLoadFailed =>
+      'Impossibile caricare Griot. Riprova tra un attimo.';
+
+  @override
+  String get griotHomeTitle => 'Griot · Le serie Pokou';
+
+  @override
+  String griotNewEpisode(String series) {
+    return 'Nuovo episodio · $series';
+  }
+
+  @override
+  String get griotPlayError => 'Impossibile riprodurre questo video.';
+
+  @override
+  String get griotWatchYoutube => 'Guarda su YouTube';
+
+  @override
+  String get parPairingTitle => 'Con il tuo genitore';
+
+  @override
+  String get parPairingStep => 'Registrazione · passo 4 di 4';
+
+  @override
+  String get parPairingIntro =>
+      'Mostra questo codice al tuo genitore. Lo scansiona con il suo telefono.';
+
+  @override
+  String get parPairingValid => 'Valido per 10 minuti';
+
+  @override
+  String get parPairingExpired => 'Questo codice non è più valido';
+
+  @override
+  String get parPairingStep1 => 'Il tuo genitore apre Pokou';
+
+  @override
+  String get parPairingStep1Sub =>
+      'Altro, poi Controllo parentale, poi Accompagna un minore';
+
+  @override
+  String get parPairingStep2 => 'Scansiona questo codice';
+
+  @override
+  String get parPairingStep2Sub =>
+      'Conferma di essere il tuo genitore e maggiorenne';
+
+  @override
+  String get parPairingStep3 => 'Sceglie un codice PIN';
+
+  @override
+  String get parPairingStep3Sub => 'Questo codice protegge le tue impostazioni';
+
+  @override
+  String get parPairingScanned => 'Il mio genitore ha scansionato';
+
+  @override
+  String get parPairingNotYet =>
+      'Il tuo genitore non ha ancora confermato. Chiedigli di scansionare questo codice.';
+
+  @override
+  String get parPairingNewCode => 'Mostra un nuovo codice';
+
+  @override
+  String get parPairingInvite =>
+      'Il mio genitore non ha Pokou: invitalo via SMS';
+
+  @override
+  String get parInviteSms =>
+      'Mi sto iscrivendo a Pokou e ho bisogno di te per attivare il mio controllo parentale. Scarica Pokou: https://pokou.app';
+
+  @override
+  String get parMoreRow => 'Controllo parentale';
+
+  @override
+  String get parMoreRowSub => 'Accompagna un minore';
+
+  @override
+  String get parHubTitle => 'Controllo parentale';
+
+  @override
+  String parHubSubtitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minori accompagnati',
+      one: '1 minore accompagnato',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get parHubSubtitleNone => 'Nessun minore accompagnato';
+
+  @override
+  String get parHubEmpty =>
+      'Accompagna un minore di 18 anni: decidi chi può scrivergli e cosa vede, e ricevi avvisi. Non leggi mai i suoi messaggi.';
+
+  @override
+  String get parHubAdd => 'Accompagna un minore';
+
+  @override
+  String get parHubPrivacy =>
+      'Vedi cosa cambia sul suo account, mai i suoi messaggi né le sue chiamate: restano cifrati end-to-end.';
+
+  @override
+  String parChildTitle(String name, int age) {
+    return '$name · $age anni';
+  }
+
+  @override
+  String parChildSince(String date) {
+    return 'Controllo attivo dal $date · fino ai 18 anni';
+  }
+
+  @override
+  String parRequestTitle(String name) {
+    return '$name chiede il tuo consenso';
+  }
+
+  @override
+  String parRequestBody(String other) {
+    return 'Ricevere i messaggi di $other, che non è tra i suoi contatti.';
+  }
+
+  @override
+  String get parRequestRefuse => 'Rifiuta';
+
+  @override
+  String get parRequestAccept => 'Accetta con il mio PIN';
+
+  @override
+  String get parAlerts => 'Avvisi';
+
+  @override
+  String get parAlertsNone => 'Niente da segnalare per ora.';
+
+  @override
+  String parAlertContact(String name, String detail) {
+    return '$name ha aggiunto $detail';
+  }
+
+  @override
+  String parAlertGroup(String name, String detail) {
+    return '$name è entrato in «$detail»';
+  }
+
+  @override
+  String parAlertName(String name, String detail) {
+    return '$name ha cambiato nome: $detail';
+  }
+
+  @override
+  String parAlertPhoto(String name) {
+    return '$name ha cambiato foto';
+  }
+
+  @override
+  String get parAlertKindContact => 'nuovo contatto';
+
+  @override
+  String get parAlertKindGroup => 'nuovo gruppo';
+
+  @override
+  String get parAlertKindProfile => 'profilo';
+
+  @override
+  String get parScanTitle => 'Accompagna un minore';
+
+  @override
+  String get parScanSubtitle => 'Controllo parentale';
+
+  @override
+  String get parScanIntro =>
+      'Scansiona il codice mostrato sul telefono di tuo figlio.';
+
+  @override
+  String get parScanManual => 'Il codice non si legge?';
+
+  @override
+  String get parScanManualHint => 'Digita il codice';
+
+  @override
+  String get parScanNoCamera =>
+      'La fotocamera non è disponibile. Digita il codice mostrato sul telefono di tuo figlio.';
+
+  @override
+  String parConfirmTitle(String name) {
+    return 'Accompagna $name';
+  }
+
+  @override
+  String parConfirmAsks(int age) {
+    return '$age anni · chiede che tu lo accompagni';
+  }
+
+  @override
+  String get parConfirmParent => 'Sono il suo genitore o rappresentante legale';
+
+  @override
+  String get parConfirmAdult => 'Ho più di 18 anni';
+
+  @override
+  String get parConfirmChecks =>
+      'Conferma di essere il suo genitore (o rappresentante legale) e maggiorenne.';
+
+  @override
+  String get parConfirmPinTitle => 'Il tuo codice PIN parentale';
+
+  @override
+  String get parPinLabel => 'Codice PIN (6 cifre)';
+
+  @override
+  String get parPinAgain => 'Conferma il tuo codice PIN';
+
+  @override
+  String parConfirmPinHelp(String name) {
+    return 'Protegge le impostazioni di $name. Per allentare un’impostazione serve questo codice; $name può sempre restringerne una da solo.';
+  }
+
+  @override
+  String get parPinSix => 'Il codice PIN ha 6 cifre.';
+
+  @override
+  String get parPinMismatch => 'I due codici PIN non coincidono.';
+
+  @override
+  String get parPinWrong => 'Codice PIN parentale errato.';
+
+  @override
+  String get parPinLocked => 'Troppi tentativi. Riprova tra qualche minuto.';
+
+  @override
+  String get parParentMustBeAdult => 'Un genitore deve avere almeno 18 anni.';
+
+  @override
+  String parSettingsTitle(String name) {
+    return 'Impostazioni di $name';
+  }
+
+  @override
+  String get parSettingsProtected => 'Protette dal tuo codice PIN';
+
+  @override
+  String get parWho => 'Chi può scrivere e chiamare';
+
+  @override
+  String get parWhoContacts => 'I suoi contatti';
+
+  @override
+  String get parWhoContactsSub => 'Gli altri aspettano il tuo consenso';
+
+  @override
+  String get parWhoApproved => 'Solo i contatti che approvo';
+
+  @override
+  String get parPrivacy => 'Privacy';
+
+  @override
+  String get parGroups => 'Gruppi';
+
+  @override
+  String get parGroupsSub => 'Solo i suoi contatti possono aggiungerlo';
+
+  @override
+  String get parProfile => 'Foto, stati e «ultimo accesso»';
+
+  @override
+  String get parProfileSub => 'Visibili ai suoi contatti';
+
+  @override
+  String get parServices => 'Servizi';
+
+  @override
+  String get parStatuses => 'Stati';
+
+  @override
+  String get parGriot => 'Griot, le nostre storie in video';
+
+  @override
+  String get parBaba => 'Baba, contenuti adatti ai giovani';
+
+  @override
+  String get parClosedNote =>
+      'Kory, Assimé, Honam e Pokou certificato restano chiusi fino ai 18 anni.';
+
+  @override
+  String get parChildRule =>
+      'Prima dei 13 anni l’account è gestito dal genitore: solo messaggi e chiamate, con i contatti che approvi. Kory, Assimé, Honam e Pokou certificato restano chiusi fino ai 18 anni.';
+
+  @override
+  String get parActivate => 'Attiva il controllo parentale';
+
+  @override
+  String get parUnlinkTitle => 'Interrompi l’accompagnamento';
+
+  @override
+  String get parUnlinkBody =>
+      'L’account di tuo figlio resterà chiuso finché un genitore non riprenderà il controllo (o fino ai 18 anni).';
+
+  @override
+  String get parUnlinkConfirm => 'Interrompi';
+
+  @override
+  String parPlusBanner(String parent) {
+    return 'Controllo parentale · con $parent';
+  }
+
+  @override
+  String get parPlusBannerSub => 'I tuoi messaggi restano privati';
+
+  @override
+  String get parPlusBannerNone => 'Controllo parentale';
+
+  @override
+  String get parPlusBannerNoneSub =>
+      'Un genitore deve accompagnarti: mostra il tuo codice';
+
+  @override
+  String get parServicesOpenAt18 =>
+      'Kory, Honam, Assimé e gli altri servizi si aprono a 18 anni.';
+
+  @override
+  String get parNoParentTitle => 'Un genitore deve accompagnarti';
+
+  @override
+  String get parNoParentBody =>
+      'Mostra il tuo codice: messaggi e chiamate si aprono quando lo scansiona.';
+
+  @override
+  String parManagedBy(String parent) {
+    return 'Account gestito da $parent';
+  }
+
+  @override
+  String get parManagedBody =>
+      'Solo i contatti scelti dal tuo genitore possono scriverti e chiamarti.';
+
+  @override
+  String get parManagedFooter =>
+      'Niente stati né altri servizi prima dei 13 anni. Griot è nella tua home se il tuo genitore lo autorizza. Una nuova persona vuole scriverti? La richiesta va al tuo genitore: accetta o rifiuta.';
+
+  @override
+  String get parPendingTitle => 'Messaggio in attesa';
+
+  @override
+  String parPendingTile(String other) {
+    return '$other ha provato a scriverti';
+  }
+
+  @override
+  String get parPendingBody =>
+      'Questa persona ha provato a scriverti. Tu e il tuo genitore avete scelto chi può farlo: potrà scriverti se il tuo genitore accetta.';
+
+  @override
+  String get parRequestScreenTitle => 'Richiesta di messaggio';
+
+  @override
+  String get parRequestUnknown => 'Numero sconosciuto';
+
+  @override
+  String get parRequestNotContact => 'non è nei tuoi contatti';
+
+  @override
+  String get parAskParent => 'Chiedi al mio genitore';
+
+  @override
+  String get parAskParentSent =>
+      'La richiesta è stata inviata al tuo genitore.';
+
+  @override
+  String get parBlockReport => 'Blocca e segnala';
+
+  @override
+  String get parRequestAdvice =>
+      'Se qualcuno ti mette a disagio, bloccalo e parlane con il tuo genitore o un adulto di fiducia.';
+
+  @override
+  String get parMineTitle => 'Il mio controllo parentale';
+
+  @override
+  String get parMineIntro =>
+      'Il tuo genitore imposta il tuo account. Vede cosa cambia (nuovo contatto, gruppo, nome, foto), mai i tuoi messaggi.';
+
+  @override
+  String get parMineLoosen =>
+      'Puoi chiudere un’impostazione da solo. Per riaprirne una, il tuo genitore deve farlo con il suo codice PIN.';
 }

@@ -13,6 +13,8 @@ import '../../contacts/presentation/contacts_controller.dart'
     show unreadCountsProvider;
 import '../../contacts/presentation/discussions_controller.dart';
 import '../../contacts/presentation/open_discussion.dart';
+import '../../griot/data/griot_providers.dart';
+import '../../griot/presentation/griot_home_card.dart';
 import '../../honam/data/honam_models.dart';
 import '../../honam/presentation/honam_controller.dart';
 import '../../honam/presentation/honam_order_screen.dart';
@@ -22,6 +24,7 @@ import '../../kory/presentation/kory_pot_screen.dart';
 import '../../../core/widgets/pokou_tab_page.dart';
 import '../../marketplace/presentation/marketplace_screen.dart';
 import '../../notifications/presentation/notifications_center_screen.dart';
+import '../../parental/application/age_gate.dart';
 import '../data/home_banner.dart';
 import 'global_search_screen.dart';
 import 'home_carousel.dart';
@@ -45,6 +48,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(currentCountryConfigProvider);
+    final minor = ref.watch(ageGateProvider).isMinor;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -54,6 +58,7 @@ class HomeScreen extends ConsumerWidget {
           ref.invalidate(countryConfigProvider);
           ref.invalidate(serviceNotificationsProvider);
           ref.invalidate(homeBannersProvider);
+          ref.invalidate(griotLatestProvider);
           if (config.has('kory')) refreshKory(ref);
         },
         child: ListView(
@@ -61,30 +66,37 @@ class HomeScreen extends ConsumerWidget {
           children: [
             // ── En-tête : le logo à gauche, la loupe et la cloche à droite.
             const _HomeHeader(),
-            // ── Le carrousel, en haut : les annonces de ma zone.
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: HomeCarousel(onOpenTab: onOpenTab),
-            ),
+            // Un mineur : ses discussions et Griot, rien d'autre — ni bannière
+            // sponsorisée, ni Kory, Honam ou Assimé (maquette p.98, écran 9).
+            if (!minor)
+              // ── Le carrousel, en haut : les annonces de ma zone.
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: HomeCarousel(onOpenTab: onOpenTab),
+              ),
             _DiscussionsCard(onSeeAll: () => onOpenTab(PokouTab.discussions)),
-            if (config.has('kory'))
+            if (!minor && config.has('kory'))
               _KoryCard(onSeeAll: () => onOpenTab(PokouTab.kory)),
-            if (config.has('honam'))
+            if (!minor && config.has('honam'))
               _HonamCard(onSeeAll: () => onOpenTab(PokouTab.honam)),
-            if (config.has('assime'))
+            if (!minor && config.has('assime'))
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: _AssimeRow(
                   onTap: () => PokouTabPage.push(
                     context,
                     tab: PokouTab.more,
-                    child: const MarketplaceScreen(),
+                    child: const AgeGated(
+                      module: AgeModule.assime,
+                      child: MarketplaceScreen(),
+                    ),
                   ),
                 ),
               ),
-            // GRIOT_CARD_SLOT : la carte Griot (ocre, dernier épisode) prend
-            // ici la place de « Découvrir Pokou » (maquette du 21 déc.) ;
-            // elle est livrée par le chantier Griot.
+            // GRIOT_CARD_SLOT — la carte Griot (dernier épisode), sous Assimé,
+            // à la place de « Découvrir Pokou ». Sur tous les accueils, mineurs
+            // compris ; absente tant qu'aucun épisode n'est publié.
+            const GriotHomeCard(),
           ],
         ),
       ),

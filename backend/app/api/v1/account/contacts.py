@@ -159,6 +159,9 @@ async def add_contact(
     db.add(contact)
     db.commit()
     db.refresh(contact)
+    from app.services.parental import service as parental_service
+
+    parental_service.alert(db, user_id, "new_contact", payload.display_name)
     return _serialize(contact)
 
 

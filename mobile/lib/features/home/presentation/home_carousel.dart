@@ -11,6 +11,7 @@ import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/widgets/pokou_tab_page.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../marketplace/presentation/marketplace_screen.dart';
+import '../../parental/application/age_gate.dart';
 import '../data/home_banner.dart';
 
 /// Le carrousel du haut de l'Accueil : les bannières de la zone de la
@@ -71,7 +72,10 @@ class _HomeCarouselState extends ConsumerState<HomeCarousel> {
         await PokouTabPage.push(
           context,
           tab: PokouTab.more,
-          child: const MarketplaceScreen(),
+          child: const AgeGated(
+            module: AgeModule.assime,
+            child: MarketplaceScreen(),
+          ),
         );
       default:
         final uri = Uri.tryParse(url);

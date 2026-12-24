@@ -23,6 +23,7 @@ ALL = {
     "certified.view", "certified.manage",
     "modules.manage",
     "banners.view", "banners.manage",
+    "griot.view", "griot.manage",
     "audit.view",
     "countries.view", "countries.manage",
     "settings.manage",
@@ -43,7 +44,8 @@ PERMISSION_CATALOG = [
     ("Assimé", [("assime.view", "Voir les annonces"), ("assime.manage", "Modérer les annonces")]),
     ("Pokou certifié", [("certified.view", "Voir les dossiers"), ("certified.manage", "Valider ou refuser les dossiers")]),
     ("Contenus", [("banners.view", "Voir les bannières"), ("banners.manage", "Gérer les bannières"),
-                  ("modules.manage", "Ouvrir ou fermer les modules")]),
+                  ("modules.manage", "Ouvrir ou fermer les modules"),
+                  ("griot.view", "Voir les séries Griot"), ("griot.manage", "Gérer les séries et épisodes Griot")]),
     ("Comptabilité", [("accounting.view", "Voir la comptabilité"),
                       ("accounting.entry", "Saisir écritures, factures et règlements (brouillons)"),
                       ("accounting.validate", "Valider (jamais ses propres saisies, sauf super-administrateur)"),
@@ -66,7 +68,7 @@ ROLE_PERMISSIONS = {
     UserRole.SUPPORT: {
         "dashboard.view", "users.view", "users.manage", "team.view",
         "reports.view", "reports.manage", "kory.view", "honam.view",
-        "assime.view", "certified.view", "banners.view", "countries.view",
+        "assime.view", "certified.view", "banners.view", "griot.view", "countries.view",
         "honam.manage", "audit.view",
     },
     UserRole.AI_OPERATOR: {
@@ -76,7 +78,7 @@ ROLE_PERMISSIONS = {
     },
     UserRole.VIEWER: {
         "dashboard.view", "users.view", "kory.view", "honam.view", "reports.view",
-        "assime.view", "certified.view", "team.view", "banners.view",
+        "assime.view", "certified.view", "team.view", "banners.view", "griot.view",
         "countries.view", "projects.view",
     },
     UserRole.USER: set(),

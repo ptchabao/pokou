@@ -357,6 +357,13 @@ def _can_access(db: Session, asset: MediaAsset, user_id: int) -> bool:
     if is_banner_image(db, asset.id):
         return True
 
+    # Vignette et vidéo d'un épisode Griot PUBLIÉ : lisibles de tous (Griot
+    # est pour tous les âges). Un brouillon reste privé.
+    from app.api.v1.griot.griot import is_griot_media
+
+    if is_griot_media(db, asset.id):
+        return True
+
     # ── Spark ─────────────────────────────────────────────────────────────────
     #
     # Trois médias, trois règles différentes, et aucune ne se déduit des

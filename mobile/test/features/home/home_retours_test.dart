@@ -5,7 +5,11 @@ import 'package:pokou/core/country/country_config.dart';
 import 'package:pokou/core/theme/app_colors.dart';
 import 'package:pokou/features/contacts/data/conversation_summary.dart';
 import 'package:pokou/features/contacts/presentation/discussions_controller.dart';
+import 'package:pokou/features/griot/data/griot_models.dart';
+import 'package:pokou/features/griot/data/griot_providers.dart';
 import 'package:pokou/features/home/data/home_banner.dart';
+import 'package:pokou/features/home/presentation/home_carousel.dart';
+import 'package:pokou/features/parental/application/age_gate.dart';
 import 'package:pokou/features/home/presentation/home_screen.dart';
 import 'package:pokou/features/honam/data/honam_models.dart';
 import 'package:pokou/features/honam/presentation/honam_controller.dart';
@@ -31,7 +35,11 @@ ConversationSummary _chat(int id, String name, String text, {int unread = 0}) =>
       },
     });
 
-Future<ProviderContainer> _pump(WidgetTester tester, {String? video}) async {
+Future<ProviderContainer> _pump(
+  WidgetTester tester, {
+  String? video,
+  List<Override> extra = const [],
+}) async {
   final container = ProviderContainer(
     overrides: [
       currentCountryConfigProvider.overrideWithValue(
@@ -55,6 +63,7 @@ Future<ProviderContainer> _pump(WidgetTester tester, {String? video}) async {
       homeBannersProvider.overrideWith(
         (ref) => Stream.value(const <HomeBanner>[]),
       ),
+      ...extra,
     ],
   );
   addTearDown(container.dispose);
@@ -95,12 +104,69 @@ void main() {
     },
   );
 
-  testWidgets('« Découvrir Pokou » apparaît quand la vidéo est réglée', (
+  testWidgets(
+    'Griot remplace « Découvrir Pokou » : carte ocre, dernier épisode',
+    (tester) async {
+      await _pump(
+        tester,
+        video: 'https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS',
+        extra: [
+          griotLatestProvider.overrideWith(
+            (ref) async => GriotEpisode.fromJson({
+              'id': 1,
+              'series_id': 1,
+              'series_title': 'Grandes figures',
+              'number': 1,
+              'title': 'La reine Abla Pokou',
+              'duration_seconds': 480,
+            }),
+          ),
+        ],
+      );
+      await tester.pump();
+      await tester.scrollUntilVisible(
+        find.text('Griot · Les séries Pokou'),
+        200,
+      );
+      expect(find.text('Griot · Les séries Pokou'), findsOneWidget);
+      expect(find.text('La reine Abla Pokou'), findsOneWidget);
+      expect(find.text('Découvrir Pokou'), findsNothing);
+    },
+  );
+
+  testWidgets('sans épisode Griot publié, aucune carte Griot', (tester) async {
+    await _pump(
+      tester,
+      extra: [griotLatestProvider.overrideWith((ref) async => null)],
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('griot-home-card')), findsNothing);
+  });
+
+  testWidgets('l’accueil d’un mineur : ses discussions et Griot, sans Assimé', (
     tester,
   ) async {
-    await _pump(tester, video: 'https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS');
-    await tester.scrollUntilVisible(find.text('Découvrir Pokou'), 200);
-    expect(find.text('Découvrir Pokou'), findsOneWidget);
+    await _pump(
+      tester,
+      extra: [
+        ageGateProvider.overrideWithValue(const AgeGate(group: AgeGroup.teen)),
+        griotLatestProvider.overrideWith(
+          (ref) async => GriotEpisode.fromJson({
+            'id': 1,
+            'series_id': 1,
+            'series_title': 'Contes',
+            'number': 3,
+            'title': 'Le lièvre et l’hyène',
+          }),
+        ),
+      ],
+    );
+    await tester.pump();
+    expect(find.text('Ama'), findsOneWidget);
+    expect(find.byKey(const Key('griot-home-card')), findsOneWidget);
+    // Pas de bannière sponsorisée ni de ligne Assimé pour un mineur.
+    expect(find.byType(HomeCarousel), findsNothing);
+    expect(find.textContaining('Assimé'), findsNothing);
   });
 
   testWidgets('la carte Honam de l’accueil est verte (#1E7A46)', (

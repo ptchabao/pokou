@@ -23,6 +23,10 @@ from app.api.v1.business import bot_api, business
 from app.api.v1.calls import calls
 from app.api.v1.certified import certified
 from app.api.v1.config import banners, country, geo, instance
+from app.api.v1.griot import griot
+from app.api.v1.parental import parental as parental_api
+from app.services.parental.service import require_adult, require_service
+from fastapi import Depends
 from app.api.v1.communities import channels, communities
 from app.api.v1.marketplace import assime, handover as assime_handover, marketplace, marketplace_admin
 from app.api.v1.marketplace import threads as assime_threads
@@ -41,6 +45,23 @@ from app.core import metrics
 API_V1_PREFIX = "/api/v1"
 
 api_router = APIRouter(prefix=API_V1_PREFIX)
+
+# Les modules réservés aux 18 ans, et les services sociaux que le parent peut
+# fermer : une dépendance par routeur, posée ici plutôt que route par route
+# (une route ajoutée plus tard est protégée d'office).
+_ADULT = [Depends(require_adult)]
+_GATES = {
+    id(kory.router): _ADULT,
+    id(certified.router): _ADULT,
+    id(honam.router): _ADULT,
+    id(marketplace.router): _ADULT,
+    id(assime_handover.router): _ADULT,
+    id(assime_threads.router): _ADULT,
+    id(assime.router): _ADULT,
+    id(status.router): [Depends(require_service("statuses"))],
+    id(baba.router): [Depends(require_service("baba"))],
+    id(groups.router): [Depends(require_service("groups"))],
+}
 
 for router in (
     # Même ordre que l'API d'origine : plusieurs routeurs sont sans préfixe,
@@ -108,6 +129,9 @@ for router in (
     geo.router,
     instance.router,
     banners.admin_router,
+    griot.router,
+    griot.admin_router,
+    parental_api.router,
     kory.router,
     certified.router,
     certified.admin_router,
@@ -122,7 +146,7 @@ for router in (
     admin_services.router,
     metrics.router,
 ):
-    api_router.include_router(router)
+    api_router.include_router(router, dependencies=_GATES.get(id(router)))
 
 public_router = APIRouter()
 public_router.include_router(wellknown.router)

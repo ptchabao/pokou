@@ -30532,6 +30532,822 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'{buyer} n’a pas reçu de code ?'**
   String assimeCloseNoCode(String buyer);
+
+  /// No description provided for @onbStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {step} sur {total}'**
+  String onbStepOf(String step, String total);
+
+  /// No description provided for @ageBirthTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta date de naissance'**
+  String get ageBirthTitle;
+
+  /// No description provided for @ageBirthLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta date de naissance'**
+  String get ageBirthLabel;
+
+  /// No description provided for @ageBirthHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'jj / mm / aaaa'**
+  String get ageBirthHint;
+
+  /// No description provided for @ageBirthWhy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou demande ta date de naissance pour adapter l’application à ton âge.'**
+  String get ageBirthWhy;
+
+  /// No description provided for @ageBirthPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta date de naissance ne sera visible par personne. Tu pourras la corriger une seule fois.'**
+  String get ageBirthPrivacy;
+
+  /// No description provided for @ageBirthInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette date de naissance n’est pas valide.'**
+  String get ageBirthInvalid;
+
+  /// No description provided for @ageBirthRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indique ta date de naissance pour continuer.'**
+  String get ageBirthRequired;
+
+  /// No description provided for @ageBirthLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date de naissance ne se corrige qu’une fois. Écris au support : il la corrige au vu de ta pièce d’identité.'**
+  String get ageBirthLocked;
+
+  /// No description provided for @parTeenNoticeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as {age} ans'**
+  String parTeenNoticeTitle(int age);
+
+  /// No description provided for @parTeenNoticeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu’à tes 18 ans, un parent t’accompagne sur Pokou. Il règle avec toi qui peut t’écrire et ce que tu partages. Il ne lit jamais tes messages.'**
+  String get parTeenNoticeBody;
+
+  /// No description provided for @parContinueWithParent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec un parent'**
+  String get parContinueWithParent;
+
+  /// No description provided for @ageReservedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{module} s’ouvre à tes 18 ans'**
+  String ageReservedTitle(String module);
+
+  /// No description provided for @ageReservedKoryIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cagnottes, cotisations et tontines font circuler de l’argent : elles sont réservées aux 18 ans et plus, comme Assimé, Honam et Pokou certifié.'**
+  String get ageReservedKoryIntro;
+
+  /// No description provided for @ageReservedOtherIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'{module} est réservé aux 18 ans et plus.'**
+  String ageReservedOtherIntro(String module);
+
+  /// No description provided for @ageReservedCanTeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu peux déjà discuter, appeler, partager tes statuts et regarder Griot.'**
+  String get ageReservedCanTeen;
+
+  /// No description provided for @ageReservedCanChild.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu peux déjà discuter et appeler avec les personnes que ton parent a choisies.'**
+  String get ageReservedCanChild;
+
+  /// No description provided for @ageReservedBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour aux discussions'**
+  String get ageReservedBack;
+
+  /// No description provided for @ageReservedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta date de naissance ne s’affiche jamais. Une erreur ? Écris au support : il la corrige au vu de ta pièce d’identité.'**
+  String get ageReservedNote;
+
+  /// No description provided for @griotTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Griot'**
+  String get griotTitle;
+
+  /// No description provided for @griotSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nos histoires en vidéo'**
+  String get griotSubtitle;
+
+  /// No description provided for @griotHeroKicker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les séries Pokou'**
+  String get griotHeroKicker;
+
+  /// No description provided for @griotHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nos histoires, nos codes, racontés en vidéo'**
+  String get griotHeroTitle;
+
+  /// No description provided for @griotHeroBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour tous les âges.'**
+  String get griotHeroBody;
+
+  /// No description provided for @griotAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get griotAll;
+
+  /// No description provided for @griotEpisodeOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{series} · épisode {number}'**
+  String griotEpisodeOf(String series, int number);
+
+  /// No description provided for @griotMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String griotMinutes(int minutes);
+
+  /// No description provided for @griotEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun épisode pour le moment.'**
+  String get griotEmpty;
+
+  /// No description provided for @griotLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger Griot. Réessaie dans un instant.'**
+  String get griotLoadFailed;
+
+  /// No description provided for @griotHomeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Griot · Les séries Pokou'**
+  String get griotHomeTitle;
+
+  /// No description provided for @griotNewEpisode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel épisode · {series}'**
+  String griotNewEpisode(String series);
+
+  /// No description provided for @griotPlayError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de lire cette vidéo.'**
+  String get griotPlayError;
+
+  /// No description provided for @griotWatchYoutube.
+  ///
+  /// In fr, this message translates to:
+  /// **'Regarder sur YouTube'**
+  String get griotWatchYoutube;
+
+  /// No description provided for @parPairingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec ton parent'**
+  String get parPairingTitle;
+
+  /// No description provided for @parPairingStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription · étape 4 sur 4'**
+  String get parPairingStep;
+
+  /// No description provided for @parPairingIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montre ce code à ton parent. Il le scanne avec son propre téléphone.'**
+  String get parPairingIntro;
+
+  /// No description provided for @parPairingValid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valable 10 minutes'**
+  String get parPairingValid;
+
+  /// No description provided for @parPairingExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code n’est plus valable'**
+  String get parPairingExpired;
+
+  /// No description provided for @parPairingStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton parent ouvre Pokou'**
+  String get parPairingStep1;
+
+  /// No description provided for @parPairingStep1Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus, puis Contrôle parental, puis Accompagner un enfant'**
+  String get parPairingStep1Sub;
+
+  /// No description provided for @parPairingStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il scanne ce code'**
+  String get parPairingStep2;
+
+  /// No description provided for @parPairingStep2Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il confirme être ton parent et majeur'**
+  String get parPairingStep2Sub;
+
+  /// No description provided for @parPairingStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il choisit un code PIN'**
+  String get parPairingStep3;
+
+  /// No description provided for @parPairingStep3Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code protège tes réglages'**
+  String get parPairingStep3Sub;
+
+  /// No description provided for @parPairingScanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon parent a scanné'**
+  String get parPairingScanned;
+
+  /// No description provided for @parPairingNotYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton parent n’a pas encore confirmé. Demande-lui de scanner ce code.'**
+  String get parPairingNotYet;
+
+  /// No description provided for @parPairingNewCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher un nouveau code'**
+  String get parPairingNewCode;
+
+  /// No description provided for @parPairingInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon parent n’a pas Pokou : l’inviter par SMS'**
+  String get parPairingInvite;
+
+  /// No description provided for @parInviteSms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je m’inscris sur Pokou et j’ai besoin de toi pour activer mon contrôle parental. Télécharge Pokou : https://pokou.app'**
+  String get parInviteSms;
+
+  /// No description provided for @parMoreRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle parental'**
+  String get parMoreRow;
+
+  /// No description provided for @parMoreRowSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagner un enfant'**
+  String get parMoreRowSub;
+
+  /// No description provided for @parHubTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle parental'**
+  String get parHubTitle;
+
+  /// No description provided for @parHubSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {count, plural, =1{1 enfant accompagné} other{{count} enfants accompagnés}}'**
+  String parHubSubtitle(String name, int count);
+
+  /// No description provided for @parHubSubtitleNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun enfant accompagné'**
+  String get parHubSubtitleNone;
+
+  /// No description provided for @parHubEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagne un enfant de moins de 18 ans : tu règles qui peut lui écrire et ce qu’il voit, et tu reçois des alertes. Tu ne lis jamais ses messages.'**
+  String get parHubEmpty;
+
+  /// No description provided for @parHubAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagner un enfant'**
+  String get parHubAdd;
+
+  /// No description provided for @parHubPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vois ce qui change sur son compte, jamais ses messages ni ses appels : ils restent chiffrés de bout en bout.'**
+  String get parHubPrivacy;
+
+  /// No description provided for @parChildTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {age} ans'**
+  String parChildTitle(String name, int age);
+
+  /// No description provided for @parChildSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle actif depuis le {date} · jusqu’à ses 18 ans'**
+  String parChildSince(String date);
+
+  /// No description provided for @parRequestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} demande ton accord'**
+  String parRequestTitle(String name);
+
+  /// No description provided for @parRequestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir les messages de {other}, qui n’est pas dans ses contacts.'**
+  String parRequestBody(String other);
+
+  /// No description provided for @parRequestRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get parRequestRefuse;
+
+  /// No description provided for @parRequestAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter avec mon PIN'**
+  String get parRequestAccept;
+
+  /// No description provided for @parAlerts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alertes'**
+  String get parAlerts;
+
+  /// No description provided for @parAlertsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à signaler pour le moment.'**
+  String get parAlertsNone;
+
+  /// No description provided for @parAlertContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a ajouté {detail}'**
+  String parAlertContact(String name, String detail);
+
+  /// No description provided for @parAlertGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a rejoint « {detail} »'**
+  String parAlertGroup(String name, String detail);
+
+  /// No description provided for @parAlertName.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a changé son nom : {detail}'**
+  String parAlertName(String name, String detail);
+
+  /// No description provided for @parAlertPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a changé sa photo'**
+  String parAlertPhoto(String name);
+
+  /// No description provided for @parAlertKindContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'nouveau contact'**
+  String get parAlertKindContact;
+
+  /// No description provided for @parAlertKindGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'nouveau groupe'**
+  String get parAlertKindGroup;
+
+  /// No description provided for @parAlertKindProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'profil'**
+  String get parAlertKindProfile;
+
+  /// No description provided for @parScanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagner un enfant'**
+  String get parScanTitle;
+
+  /// No description provided for @parScanSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle parental'**
+  String get parScanSubtitle;
+
+  /// No description provided for @parScanIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanne le code affiché sur le téléphone de ton enfant.'**
+  String get parScanIntro;
+
+  /// No description provided for @parScanManual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code ne se lit pas ?'**
+  String get parScanManual;
+
+  /// No description provided for @parScanManualHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisis le code'**
+  String get parScanManualHint;
+
+  /// No description provided for @parScanNoCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'La caméra n’est pas disponible. Saisis le code affiché sur le téléphone de ton enfant.'**
+  String get parScanNoCamera;
+
+  /// No description provided for @parConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagner {name}'**
+  String parConfirmTitle(String name);
+
+  /// No description provided for @parConfirmAsks.
+  ///
+  /// In fr, this message translates to:
+  /// **'{age} ans · demande que tu l’accompagnes'**
+  String parConfirmAsks(int age);
+
+  /// No description provided for @parConfirmParent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis son parent ou son représentant légal'**
+  String get parConfirmParent;
+
+  /// No description provided for @parConfirmAdult.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai plus de 18 ans'**
+  String get parConfirmAdult;
+
+  /// No description provided for @parConfirmChecks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirme que tu es son parent (ou représentant légal) et majeur.'**
+  String get parConfirmChecks;
+
+  /// No description provided for @parConfirmPinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton code PIN parental'**
+  String get parConfirmPinTitle;
+
+  /// No description provided for @parPinLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code PIN (6 chiffres)'**
+  String get parPinLabel;
+
+  /// No description provided for @parPinAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirme ton code PIN'**
+  String get parPinAgain;
+
+  /// No description provided for @parConfirmPinHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il protège les réglages de {name}. Pour assouplir un réglage, il faudra ce code ; {name} peut toujours en durcir un seul.'**
+  String parConfirmPinHelp(String name);
+
+  /// No description provided for @parPinSix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code PIN compte 6 chiffres.'**
+  String get parPinSix;
+
+  /// No description provided for @parPinMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux codes PIN ne sont pas identiques.'**
+  String get parPinMismatch;
+
+  /// No description provided for @parPinWrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code PIN parental incorrect.'**
+  String get parPinWrong;
+
+  /// No description provided for @parPinLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop d’essais. Réessaie dans quelques minutes.'**
+  String get parPinLocked;
+
+  /// No description provided for @parParentMustBeAdult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un parent doit avoir 18 ans ou plus.'**
+  String get parParentMustBeAdult;
+
+  /// No description provided for @parSettingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les réglages de {name}'**
+  String parSettingsTitle(String name);
+
+  /// No description provided for @parSettingsProtected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protégés par ton code PIN'**
+  String get parSettingsProtected;
+
+  /// No description provided for @parWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui peut écrire et appeler'**
+  String get parWho;
+
+  /// No description provided for @parWhoContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ses contacts'**
+  String get parWhoContacts;
+
+  /// No description provided for @parWhoContactsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les autres attendent ton accord'**
+  String get parWhoContactsSub;
+
+  /// No description provided for @parWhoApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement les contacts que j’approuve'**
+  String get parWhoApproved;
+
+  /// No description provided for @parPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confidentialité'**
+  String get parPrivacy;
+
+  /// No description provided for @parGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes'**
+  String get parGroups;
+
+  /// No description provided for @parGroupsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls ses contacts l’ajoutent'**
+  String get parGroupsSub;
+
+  /// No description provided for @parProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo, statuts et « vu à »'**
+  String get parProfile;
+
+  /// No description provided for @parProfileSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibles par ses contacts'**
+  String get parProfileSub;
+
+  /// No description provided for @parServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get parServices;
+
+  /// No description provided for @parStatuses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statuts'**
+  String get parStatuses;
+
+  /// No description provided for @parGriot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Griot, nos histoires en vidéo'**
+  String get parGriot;
+
+  /// No description provided for @parBaba.
+  ///
+  /// In fr, this message translates to:
+  /// **'Baba, contenu adapté aux jeunes'**
+  String get parBaba;
+
+  /// No description provided for @parClosedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kory, Assimé, Honam et Pokou certifié restent fermés jusqu’à ses 18 ans.'**
+  String get parClosedNote;
+
+  /// No description provided for @parChildRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant 13 ans, le compte est géré par le parent : messages et appels seulement, avec les contacts que tu approuves. Kory, Assimé, Honam et Pokou certifié restent fermés jusqu’à ses 18 ans.'**
+  String get parChildRule;
+
+  /// No description provided for @parActivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le contrôle parental'**
+  String get parActivate;
+
+  /// No description provided for @parUnlinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter l’accompagnement'**
+  String get parUnlinkTitle;
+
+  /// No description provided for @parUnlinkBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le compte de ton enfant restera fermé jusqu’à ce qu’un parent reprenne le contrôle (ou jusqu’à ses 18 ans).'**
+  String get parUnlinkBody;
+
+  /// No description provided for @parUnlinkConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get parUnlinkConfirm;
+
+  /// No description provided for @parPlusBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle parental · avec {parent}'**
+  String parPlusBanner(String parent);
+
+  /// No description provided for @parPlusBannerSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes messages restent privés'**
+  String get parPlusBannerSub;
+
+  /// No description provided for @parPlusBannerNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle parental'**
+  String get parPlusBannerNone;
+
+  /// No description provided for @parPlusBannerNoneSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un parent doit t’accompagner : affiche ton code'**
+  String get parPlusBannerNoneSub;
+
+  /// No description provided for @parServicesOpenAt18.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kory, Honam, Assimé et les autres services s’ouvrent à tes 18 ans.'**
+  String get parServicesOpenAt18;
+
+  /// No description provided for @parNoParentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un parent doit t’accompagner'**
+  String get parNoParentTitle;
+
+  /// No description provided for @parNoParentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche ton code : tes messages et tes appels s’ouvrent quand il l’a scanné.'**
+  String get parNoParentBody;
+
+  /// No description provided for @parManagedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte géré par {parent}'**
+  String parManagedBy(String parent);
+
+  /// No description provided for @parManagedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les contacts choisis par ton parent t’écrivent et t’appellent.'**
+  String get parManagedBody;
+
+  /// No description provided for @parManagedFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de statuts ni d’autres services avant 13 ans. Griot est sur ton accueil, si ton parent l’autorise. Une nouvelle personne veut t’écrire ? Ta demande part chez ton parent : il accepte ou refuse.'**
+  String get parManagedFooter;
+
+  /// No description provided for @parPendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message en attente'**
+  String get parPendingTitle;
+
+  /// No description provided for @parPendingTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'{other} a essayé de t’écrire'**
+  String parPendingTile(String other);
+
+  /// No description provided for @parPendingBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne a essayé de t’écrire. Avec ton parent, vous avez choisi qui peut le faire : elle pourra t’écrire si ton parent accepte.'**
+  String get parPendingBody;
+
+  /// No description provided for @parRequestScreenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande de message'**
+  String get parRequestScreenTitle;
+
+  /// No description provided for @parRequestUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro inconnu'**
+  String get parRequestUnknown;
+
+  /// No description provided for @parRequestNotContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'pas dans tes contacts'**
+  String get parRequestNotContact;
+
+  /// No description provided for @parAskParent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander à mon parent'**
+  String get parAskParent;
+
+  /// No description provided for @parAskParentSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'La demande est partie chez ton parent.'**
+  String get parAskParentSent;
+
+  /// No description provided for @parBlockReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer et signaler'**
+  String get parBlockReport;
+
+  /// No description provided for @parRequestAdvice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si quelqu’un te met mal à l’aise, bloque-le et parles-en à ton parent ou à un adulte de confiance.'**
+  String get parRequestAdvice;
+
+  /// No description provided for @parMineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon contrôle parental'**
+  String get parMineTitle;
+
+  /// No description provided for @parMineIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton parent règle ton compte. Il voit ce qui change (nouveau contact, groupe, nom, photo), jamais tes messages.'**
+  String get parMineIntro;
+
+  /// No description provided for @parMineLoosen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu peux fermer un réglage seul. Pour en rouvrir un, ton parent doit le faire avec son code PIN.'**
+  String get parMineLoosen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

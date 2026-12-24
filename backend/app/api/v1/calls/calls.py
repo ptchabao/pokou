@@ -436,6 +436,11 @@ async def get_call_token(
     elif payload.contact_ids:
         for contact_id in payload.contact_ids:
             _require_contact(db, user_id, contact_id)
+            # Contrôle parental : un mineur n'appelle (et n'est appelé) que
+            # par les personnes que son parent autorise.
+            from app.services.parental import service as parental_service
+
+            parental_service.require_can_interact(db, user_id, contact_id)
         room_name = livekit_service.new_room_name()
         call_type = "group" if len(payload.contact_ids) > 1 else "1:1"
         invitee_ids = list(payload.contact_ids)

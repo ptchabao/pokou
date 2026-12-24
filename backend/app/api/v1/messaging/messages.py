@@ -316,6 +316,12 @@ def _require_reachable(
         # à ne pas lui dire.
         raise HTTPException(status_code=403, detail="Vous ne pouvez pas écrire à cette personne")
 
+    # Contrôle parental : un mineur ne joint (et n'est joint) que par les
+    # personnes que son parent autorise.
+    from app.services.parental import service as parental_service
+
+    parental_service.require_can_interact(db, sender_id, recipient_id)
+
     # Un BOT d'entreprise se joint sans carnet ni numéro : c'est sa raison
     # d'être, on lui écrit après l'avoir trouvé par son lien ou l'annuaire.
     # Seulement s'il est actif — et, tant que l'entreprise n'est pas
