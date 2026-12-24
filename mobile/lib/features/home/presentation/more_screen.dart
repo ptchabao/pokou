@@ -24,6 +24,9 @@ import '../../marketplace/presentation/marketplace_screen.dart';
 import '../../modules/presentation/modules_screen.dart';
 import '../../modules/shared/module_ui.dart';
 import '../../officine/presentation/officine_entry.dart';
+import '../../parental/application/age_gate.dart';
+import '../../parental/presentation/minor_widgets.dart';
+import '../../parental/presentation/parental_hub_screen.dart';
 import '../../profile/presentation/language_screen.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../settings/presentation/about_screen.dart';
@@ -52,6 +55,9 @@ class MoreScreen extends ConsumerWidget {
     final user = ref.watch(authControllerProvider).user;
     final config = ref.watch(currentCountryConfigProvider);
     final courier = ref.watch(courierStatusProvider).valueOrNull;
+    // Un mineur ne voit ni Pokou certifié, ni Assimé, ni Honam : ces services
+    // s'ouvrent à 18 ans (maquette p.97, écran 6).
+    final minor = ref.watch(ageGateProvider).isMinor;
 
     void push(Widget screen) => Navigator.of(
       context,
@@ -119,8 +125,13 @@ class MoreScreen extends ConsumerWidget {
           ),
         ),
 
+        // Mineur : « Contrôle parental · avec Afi K. » (ou le code à montrer).
+        const MinorPlusBanner(),
+
         // Carte Pokou certifié (CRT-1)
-        if (!StorePolicy.hidesPaidFeatures && (lot1 || config.has('certified')))
+        if (!minor &&
+            !StorePolicy.hidesPaidFeatures &&
+            (lot1 || config.has('certified')))
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             // Maquette Figma `.certified-card` : carte ébène en dégradé,
@@ -142,7 +153,12 @@ class MoreScreen extends ConsumerWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(18),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const CertifiedScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => const AgeGated(
+                        module: AgeModule.certified,
+                        child: CertifiedScreen(),
+                      ),
+                    ),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -197,7 +213,7 @@ class MoreScreen extends ConsumerWidget {
           ),
 
         // COU-26 · Carte « Mode coursier » dans Plus si actif, ou proposition
-        if (!lot1 && config.has('honam'))
+        if (!minor && !lot1 && config.has('honam'))
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: ModuleCard(
@@ -284,19 +300,22 @@ class MoreScreen extends ConsumerWidget {
         // Maquette p.15 (Plus) et p.52 (Réglages du Lot 1) : des groupes sans
         // titre — services, compte, aide — et la valeur courante à droite.
         // Espace officine : seulement pour l'équipe d'une officine.
-        if (!lot1 && config.has('honam')) const OfficineEntryCard(),
+        if (!minor && !lot1 && config.has('honam')) const OfficineEntryCard(),
 
         if (!lot1)
           _Section(
             rows: [
-              if (config.has('assime'))
+              if (!minor && config.has('assime'))
                 _Row(
                   Icons.storefront_outlined,
                   l.homeAssimeTitle,
                   () => PokouTabPage.push(
                     context,
                     tab: PokouTab.more,
-                    child: const MarketplaceScreen(),
+                    child: const AgeGated(
+                      module: AgeModule.assime,
+                      child: MarketplaceScreen(),
+                    ),
                   ),
                   subtitle: l.marketSubtitle,
                   leading: const PokouModuleLogo(PokouModule.assime, size: 28),
@@ -315,6 +334,14 @@ class MoreScreen extends ConsumerWidget {
 
         _Section(
           rows: [
+            // Un adulte accompagne un enfant (scan du code, PIN, alertes).
+            if (!minor)
+              _Row(
+                Icons.family_restroom_outlined,
+                l.parMoreRow,
+                () => openParentalHub(context),
+                subtitle: l.parMoreRowSub,
+              ),
             _Row(
               Icons.lock_outline,
               l.moreAccount,
@@ -444,6 +471,7 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
           ),
+        const MinorServicesNote(),
       ],
     );
   }

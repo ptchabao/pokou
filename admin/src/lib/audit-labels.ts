@@ -78,6 +78,12 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   banner_create: "Bannière créée",
   banner_update: "Bannière modifiée",
   banner_delete: "Bannière supprimée",
+  griot_series_create: "Série Griot créée",
+  griot_series_update: "Série Griot modifiée",
+  griot_series_delete: "Série Griot supprimée",
+  griot_episode_create: "Épisode Griot créé",
+  griot_episode_update: "Épisode Griot modifié",
+  griot_episode_delete: "Épisode Griot supprimé",
   update: "Modification",
   audit_export: "Export du journal",
 }
@@ -97,6 +103,8 @@ export const AUDIT_TYPES: Record<string, string> = {
   certified_pro: "Dossier Pro",
   certified_subscription: "Abonnement certifié",
   home_banner: "Bannière",
+  griot_series: "Série Griot",
+  griot_episode: "Épisode Griot",
   app_module: "Module",
   audit_log: "Journal",
 }

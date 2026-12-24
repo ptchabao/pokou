@@ -15,6 +15,7 @@ import {
   IconFlag,
   IconHistory,
   IconLifebuoy,
+  IconMovie,
   IconPigMoney,
   IconPuzzle,
   IconSettings,
@@ -76,6 +77,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     ] },
     { title: "Modules", url: "/modules/", icon: IconPuzzle, perm: "modules.manage" },
     { title: "Bannières", url: "/banners/", icon: IconSpeakerphone, perm: "banners.view" },
+    { title: "Griot", url: "/griot/", icon: IconMovie, perm: "griot.view" },
   ] },
   { group: "Gestion", items: [
     { title: "Projets", url: "/projets/", icon: IconBriefcase, perm: "projects.view",

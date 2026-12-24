@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/country/country_config.dart';
 import '../../../core/theme/app_colors.dart';
@@ -14,6 +13,8 @@ import '../../contacts/presentation/contacts_controller.dart'
     show unreadCountsProvider;
 import '../../contacts/presentation/discussions_controller.dart';
 import '../../contacts/presentation/open_discussion.dart';
+import '../../griot/data/griot_providers.dart';
+import '../../griot/presentation/griot_home_card.dart';
 import '../../honam/data/honam_models.dart';
 import '../../honam/presentation/honam_controller.dart';
 import '../../honam/presentation/honam_order_screen.dart';
@@ -23,6 +24,7 @@ import '../../kory/presentation/kory_pot_screen.dart';
 import '../../../core/widgets/pokou_tab_page.dart';
 import '../../marketplace/presentation/marketplace_screen.dart';
 import '../../notifications/presentation/notifications_center_screen.dart';
+import '../../parental/application/age_gate.dart';
 import '../data/home_banner.dart';
 import 'global_search_screen.dart';
 import 'home_carousel.dart';
@@ -46,6 +48,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(currentCountryConfigProvider);
+    final minor = ref.watch(ageGateProvider).isMinor;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -55,6 +58,7 @@ class HomeScreen extends ConsumerWidget {
           ref.invalidate(countryConfigProvider);
           ref.invalidate(serviceNotificationsProvider);
           ref.invalidate(homeBannersProvider);
+          ref.invalidate(griotLatestProvider);
           if (config.has('kory')) refreshKory(ref);
         },
         child: ListView(
@@ -62,34 +66,37 @@ class HomeScreen extends ConsumerWidget {
           children: [
             // ── En-tête : le logo à gauche, la loupe et la cloche à droite.
             const _HomeHeader(),
-            // ── Le carrousel, en haut : les annonces de ma zone.
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: HomeCarousel(onOpenTab: onOpenTab),
-            ),
+            // Un mineur : ses discussions et Griot, rien d'autre — ni bannière
+            // sponsorisée, ni Kory, Honam ou Assimé (maquette p.98, écran 9).
+            if (!minor)
+              // ── Le carrousel, en haut : les annonces de ma zone.
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: HomeCarousel(onOpenTab: onOpenTab),
+              ),
             _DiscussionsCard(onSeeAll: () => onOpenTab(PokouTab.discussions)),
-            if (config.has('kory'))
+            if (!minor && config.has('kory'))
               _KoryCard(onSeeAll: () => onOpenTab(PokouTab.kory)),
-            if (config.has('honam'))
+            if (!minor && config.has('honam'))
               _HonamCard(onSeeAll: () => onOpenTab(PokouTab.honam)),
-            if (config.has('assime'))
+            if (!minor && config.has('assime'))
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: _AssimeRow(
                   onTap: () => PokouTabPage.push(
                     context,
                     tab: PokouTab.more,
-                    child: const MarketplaceScreen(),
+                    child: const AgeGated(
+                      module: AgeModule.assime,
+                      child: MarketplaceScreen(),
+                    ),
                   ),
                 ),
               ),
-            // « Découvrir Pokou » : la vidéo de présentation, sous Assimé.
-            // Réglée depuis la console ; tant qu'elle est vide, rien.
-            if (config.discoverVideoUrl != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: _DiscoverRow(url: config.discoverVideoUrl!),
-              ),
+            // GRIOT_CARD_SLOT — la carte Griot (dernier épisode), sous Assimé,
+            // à la place de « Découvrir Pokou ». Sur tous les accueils, mineurs
+            // compris ; absente tant qu'aucun épisode n'est publié.
+            const GriotHomeCard(),
           ],
         ),
       ),
@@ -740,60 +747,4 @@ Future<void> openHomeDiscussion(
   if (!context.mounted) return;
   ref.invalidate(discussionsProvider);
   ref.invalidate(unreadCountsProvider);
-}
-
-/// « Découvrir Pokou » (sous Assimé) : ouvre la vidéo de présentation.
-class _DiscoverRow extends StatelessWidget {
-  const _DiscoverRow({required this.url});
-
-  final String url;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return _Card(
-      onTap: () =>
-          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-      child: Row(
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: AppColors.accentPrimary.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.play_arrow_rounded,
-              color: AppColors.accentPrimaryDark,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.homeXDiscoverTitle,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                Text(
-                  l.homeXDiscoverSubtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Icon(Icons.open_in_new, size: 18, color: AppColors.textMuted),
-        ],
-      ),
-    );
-  }
 }

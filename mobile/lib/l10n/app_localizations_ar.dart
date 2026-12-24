@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14855,7 +14854,8 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one:
+          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -17240,4 +17240,487 @@ class LAr extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
+
+  @override
+  String onbStepOf(String step, String total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String get ageBirthTitle => 'تاريخ ميلادك';
+
+  @override
+  String get ageBirthLabel => 'تاريخ ميلادك';
+
+  @override
+  String get ageBirthHint => 'يوم / شهر / سنة';
+
+  @override
+  String get ageBirthWhy => 'يطلب Pokou تاريخ ميلادك لملاءمة التطبيق مع عمرك.';
+
+  @override
+  String get ageBirthPrivacy =>
+      'لن يرى أحد تاريخ ميلادك. يمكنك تصحيحه مرة واحدة فقط.';
+
+  @override
+  String get ageBirthInvalid => 'تاريخ الميلاد هذا غير صالح.';
+
+  @override
+  String get ageBirthRequired => 'أدخل تاريخ ميلادك للمتابعة.';
+
+  @override
+  String get ageBirthLocked =>
+      'لا يمكن تصحيح تاريخ الميلاد إلا مرة واحدة. راسل الدعم: سيصححه بعد الاطلاع على هويتك.';
+
+  @override
+  String parTeenNoticeTitle(int age) {
+    return 'عمرك $age سنة';
+  }
+
+  @override
+  String get parTeenNoticeBody =>
+      'حتى سن 18، يرافقك أحد والديك على Pokou. يحدد معك من يمكنه مراسلتك وما تشاركه. ولا يقرأ رسائلك أبدًا.';
+
+  @override
+  String get parContinueWithParent => 'المتابعة مع أحد الوالدين';
+
+  @override
+  String ageReservedTitle(String module) {
+    return 'يُفتح $module عند بلوغك 18 سنة';
+  }
+
+  @override
+  String get ageReservedKoryIntro =>
+      'الصناديق والاشتراكات والتونتين تتداول فيها الأموال: وهي مخصّصة لمن بلغ 18 سنة فأكثر، مثل Assimé وHonam وPokou الموثّق.';
+
+  @override
+  String ageReservedOtherIntro(String module) {
+    return '$module مخصّص لمن بلغ 18 سنة فأكثر.';
+  }
+
+  @override
+  String get ageReservedCanTeen =>
+      'يمكنك الآن المحادثة والاتصال ومشاركة حالاتك ومشاهدة Griot.';
+
+  @override
+  String get ageReservedCanChild =>
+      'يمكنك الآن المحادثة والاتصال بالأشخاص الذين اختارهم أحد والديك.';
+
+  @override
+  String get ageReservedBack => 'العودة إلى المحادثات';
+
+  @override
+  String get ageReservedNote =>
+      'لا يظهر تاريخ ميلادك أبدًا. هل من خطأ؟ راسل الدعم: سيصححه بعد الاطلاع على هويتك.';
+
+  @override
+  String get griotTitle => 'Griot';
+
+  @override
+  String get griotSubtitle => 'حكاياتنا بالفيديو';
+
+  @override
+  String get griotHeroKicker => 'مسلسلات Pokou';
+
+  @override
+  String get griotHeroTitle => 'حكاياتنا وأعرافنا، تُروى بالفيديو';
+
+  @override
+  String get griotHeroBody => 'لجميع الأعمار.';
+
+  @override
+  String get griotAll => 'الكل';
+
+  @override
+  String griotEpisodeOf(String series, int number) {
+    return '$series · الحلقة $number';
+  }
+
+  @override
+  String griotMinutes(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String get griotEmpty => 'لا توجد حلقات حاليًا.';
+
+  @override
+  String get griotLoadFailed => 'تعذّر تحميل Griot. أعد المحاولة بعد قليل.';
+
+  @override
+  String get griotHomeTitle => 'Griot · مسلسلات Pokou';
+
+  @override
+  String griotNewEpisode(String series) {
+    return 'حلقة جديدة · $series';
+  }
+
+  @override
+  String get griotPlayError => 'تعذّر تشغيل هذا الفيديو.';
+
+  @override
+  String get griotWatchYoutube => 'المشاهدة على يوتيوب';
+
+  @override
+  String get parPairingTitle => 'مع أحد والديك';
+
+  @override
+  String get parPairingStep => 'التسجيل · الخطوة 4 من 4';
+
+  @override
+  String get parPairingIntro => 'اعرض هذا الرمز على أحد والديك ليمسحه بهاتفه.';
+
+  @override
+  String get parPairingValid => 'صالح لمدة 10 دقائق';
+
+  @override
+  String get parPairingExpired => 'انتهت صلاحية هذا الرمز';
+
+  @override
+  String get parPairingStep1 => 'يفتح أحد والديك Pokou';
+
+  @override
+  String get parPairingStep1Sub => 'المزيد، ثم الرقابة الأبوية، ثم مرافقة طفل';
+
+  @override
+  String get parPairingStep2 => 'يمسح هذا الرمز';
+
+  @override
+  String get parPairingStep2Sub => 'يؤكد أنه والدك وأنه راشد';
+
+  @override
+  String get parPairingStep3 => 'يختار رمز PIN';
+
+  @override
+  String get parPairingStep3Sub => 'يحمي هذا الرمز إعداداتك';
+
+  @override
+  String get parPairingScanned => 'لقد مسح والدي الرمز';
+
+  @override
+  String get parPairingNotYet => 'لم يؤكد والدك بعد. اطلب منه مسح هذا الرمز.';
+
+  @override
+  String get parPairingNewCode => 'عرض رمز جديد';
+
+  @override
+  String get parPairingInvite => 'ليس لدى والدي Pokou: دعوته برسالة SMS';
+
+  @override
+  String get parInviteSms =>
+      'أسجّل في Pokou وأحتاجك لتفعيل الرقابة الأبوية على حسابي. نزّل Pokou: https://pokou.app';
+
+  @override
+  String get parMoreRow => 'الرقابة الأبوية';
+
+  @override
+  String get parMoreRowSub => 'مرافقة طفل';
+
+  @override
+  String get parHubTitle => 'الرقابة الأبوية';
+
+  @override
+  String parHubSubtitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أطفال مرافَقون',
+      one: 'طفل واحد مرافَق',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get parHubSubtitleNone => 'لا يوجد طفل مرافَق';
+
+  @override
+  String get parHubEmpty =>
+      'رافق طفلًا دون 18 سنة: تحدد من يمكنه مراسلته وما يراه، وتتلقى تنبيهات. ولا تقرأ رسائله أبدًا.';
+
+  @override
+  String get parHubAdd => 'مرافقة طفل';
+
+  @override
+  String get parHubPrivacy =>
+      'ترى ما يتغيّر في حسابه، ولا ترى رسائله ولا مكالماته أبدًا: تبقى مشفّرة من طرف إلى طرف.';
+
+  @override
+  String parChildTitle(String name, int age) {
+    return '$name · $age سنة';
+  }
+
+  @override
+  String parChildSince(String date) {
+    return 'الرقابة مفعّلة منذ $date · حتى بلوغه 18 سنة';
+  }
+
+  @override
+  String parRequestTitle(String name) {
+    return '$name يطلب موافقتك';
+  }
+
+  @override
+  String parRequestBody(String other) {
+    return 'استقبال رسائل من $other، وهو ليس في جهات اتصاله.';
+  }
+
+  @override
+  String get parRequestRefuse => 'رفض';
+
+  @override
+  String get parRequestAccept => 'قبول برمز PIN الخاص بي';
+
+  @override
+  String get parAlerts => 'التنبيهات';
+
+  @override
+  String get parAlertsNone => 'لا شيء للإبلاغ عنه حاليًا.';
+
+  @override
+  String parAlertContact(String name, String detail) {
+    return 'أضاف $name جهة الاتصال $detail';
+  }
+
+  @override
+  String parAlertGroup(String name, String detail) {
+    return 'انضم $name إلى «$detail»';
+  }
+
+  @override
+  String parAlertName(String name, String detail) {
+    return 'غيّر $name اسمه: $detail';
+  }
+
+  @override
+  String parAlertPhoto(String name) {
+    return 'غيّر $name صورته';
+  }
+
+  @override
+  String get parAlertKindContact => 'جهة اتصال جديدة';
+
+  @override
+  String get parAlertKindGroup => 'مجموعة جديدة';
+
+  @override
+  String get parAlertKindProfile => 'الملف الشخصي';
+
+  @override
+  String get parScanTitle => 'مرافقة طفل';
+
+  @override
+  String get parScanSubtitle => 'الرقابة الأبوية';
+
+  @override
+  String get parScanIntro => 'امسح الرمز الظاهر على هاتف طفلك.';
+
+  @override
+  String get parScanManual => 'لا يمكن قراءة الرمز؟';
+
+  @override
+  String get parScanManualHint => 'اكتب الرمز';
+
+  @override
+  String get parScanNoCamera =>
+      'الكاميرا غير متاحة. اكتب الرمز الظاهر على هاتف طفلك.';
+
+  @override
+  String parConfirmTitle(String name) {
+    return 'مرافقة $name';
+  }
+
+  @override
+  String parConfirmAsks(int age) {
+    return '$age سنة · يطلب أن ترافقه';
+  }
+
+  @override
+  String get parConfirmParent => 'أنا والده/والدته أو ممثله القانوني';
+
+  @override
+  String get parConfirmAdult => 'عمري أكثر من 18 سنة';
+
+  @override
+  String get parConfirmChecks =>
+      'أكّد أنك والده/والدته (أو ممثله القانوني) وأنك راشد.';
+
+  @override
+  String get parConfirmPinTitle => 'رمز PIN الأبوي الخاص بك';
+
+  @override
+  String get parPinLabel => 'رمز PIN (6 أرقام)';
+
+  @override
+  String get parPinAgain => 'أكّد رمز PIN';
+
+  @override
+  String parConfirmPinHelp(String name) {
+    return 'يحمي إعدادات $name. لتخفيف أي إعداد يلزم هذا الرمز؛ ويمكن لـ $name تشديد أي إعداد بمفرده.';
+  }
+
+  @override
+  String get parPinSix => 'يتكوّن رمز PIN من 6 أرقام.';
+
+  @override
+  String get parPinMismatch => 'رمزا PIN غير متطابقين.';
+
+  @override
+  String get parPinWrong => 'رمز PIN الأبوي غير صحيح.';
+
+  @override
+  String get parPinLocked => 'محاولات كثيرة. أعد المحاولة بعد بضع دقائق.';
+
+  @override
+  String get parParentMustBeAdult => 'يجب أن يكون عمر الوالد 18 سنة أو أكثر.';
+
+  @override
+  String parSettingsTitle(String name) {
+    return 'إعدادات $name';
+  }
+
+  @override
+  String get parSettingsProtected => 'محميّة برمز PIN الخاص بك';
+
+  @override
+  String get parWho => 'من يمكنه المراسلة والاتصال';
+
+  @override
+  String get parWhoContacts => 'جهات اتصاله';
+
+  @override
+  String get parWhoContactsSub => 'الآخرون ينتظرون موافقتك';
+
+  @override
+  String get parWhoApproved => 'فقط جهات الاتصال التي أوافق عليها';
+
+  @override
+  String get parPrivacy => 'الخصوصية';
+
+  @override
+  String get parGroups => 'المجموعات';
+
+  @override
+  String get parGroupsSub => 'فقط جهات اتصاله يمكنها إضافته';
+
+  @override
+  String get parProfile => 'الصورة والحالات و«آخر ظهور»';
+
+  @override
+  String get parProfileSub => 'ظاهرة لجهات اتصاله';
+
+  @override
+  String get parServices => 'الخدمات';
+
+  @override
+  String get parStatuses => 'الحالات';
+
+  @override
+  String get parGriot => 'Griot، حكاياتنا بالفيديو';
+
+  @override
+  String get parBaba => 'Baba، محتوى مناسب للشباب';
+
+  @override
+  String get parClosedNote =>
+      'تبقى Kory وAssimé وHonam وPokou الموثّق مغلقة حتى بلوغه 18 سنة.';
+
+  @override
+  String get parChildRule =>
+      'قبل سن 13، يدير الحساب أحد الوالدين: رسائل ومكالمات فقط، مع جهات الاتصال التي توافق عليها. تبقى Kory وAssimé وHonam وPokou الموثّق مغلقة حتى بلوغه 18 سنة.';
+
+  @override
+  String get parActivate => 'تفعيل الرقابة الأبوية';
+
+  @override
+  String get parUnlinkTitle => 'إيقاف المرافقة';
+
+  @override
+  String get parUnlinkBody =>
+      'سيبقى حساب طفلك مغلقًا حتى يستعيد أحد الوالدين التحكم (أو حتى بلوغه 18 سنة).';
+
+  @override
+  String get parUnlinkConfirm => 'إيقاف';
+
+  @override
+  String parPlusBanner(String parent) {
+    return 'الرقابة الأبوية · مع $parent';
+  }
+
+  @override
+  String get parPlusBannerSub => 'تبقى رسائلك خاصة';
+
+  @override
+  String get parPlusBannerNone => 'الرقابة الأبوية';
+
+  @override
+  String get parPlusBannerNoneSub => 'يجب أن يرافقك أحد والديك: اعرض رمزك';
+
+  @override
+  String get parServicesOpenAt18 =>
+      'تُفتح Kory وHonam وAssimé والخدمات الأخرى عند بلوغك 18 سنة.';
+
+  @override
+  String get parNoParentTitle => 'يجب أن يرافقك أحد والديك';
+
+  @override
+  String get parNoParentBody =>
+      'اعرض رمزك: تُفتح رسائلك ومكالماتك عندما يمسحه.';
+
+  @override
+  String parManagedBy(String parent) {
+    return 'حساب يديره $parent';
+  }
+
+  @override
+  String get parManagedBody =>
+      'فقط جهات الاتصال التي اختارها أحد والديك يمكنها مراسلتك والاتصال بك.';
+
+  @override
+  String get parManagedFooter =>
+      'لا حالات ولا خدمات أخرى قبل سن 13. يظهر Griot في صفحتك الرئيسية إذا سمح والدك. شخص جديد يريد مراسلتك؟ يذهب طلبك إلى والدك: يقبل أو يرفض.';
+
+  @override
+  String get parPendingTitle => 'رسالة في الانتظار';
+
+  @override
+  String parPendingTile(String other) {
+    return 'حاول $other مراسلتك';
+  }
+
+  @override
+  String get parPendingBody =>
+      'حاول هذا الشخص مراسلتك. اخترتَ مع والدك من يمكنه ذلك: سيتمكن من مراسلتك إذا وافق والدك.';
+
+  @override
+  String get parRequestScreenTitle => 'طلب رسالة';
+
+  @override
+  String get parRequestUnknown => 'رقم غير معروف';
+
+  @override
+  String get parRequestNotContact => 'ليس في جهات اتصالك';
+
+  @override
+  String get parAskParent => 'اسأل والدي';
+
+  @override
+  String get parAskParentSent => 'تم إرسال الطلب إلى والدك.';
+
+  @override
+  String get parBlockReport => 'حظر وإبلاغ';
+
+  @override
+  String get parRequestAdvice =>
+      'إذا أزعجك شخص ما، فاحظره وتحدّث مع والدك أو مع شخص بالغ تثق به.';
+
+  @override
+  String get parMineTitle => 'رقابتي الأبوية';
+
+  @override
+  String get parMineIntro =>
+      'يضبط والدك حسابك. يرى ما يتغيّر (جهة اتصال أو مجموعة أو اسم أو صورة)، ولا يرى رسائلك أبدًا.';
+
+  @override
+  String get parMineLoosen =>
+      'يمكنك إغلاق أي إعداد بنفسك. ولإعادة فتحه، على والدك القيام بذلك برمز PIN الخاص به.';
 }

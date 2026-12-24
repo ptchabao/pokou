@@ -116,6 +116,10 @@ async def update_my_profile(
     if not user:
         raise HTTPException(status_code=404, detail="Utilisateur introuvable")
 
+    from app.services.parental import service as parental_service
+
+    name_changed = payload.full_name is not None and payload.full_name != user.full_name
+    photo_changed = payload.avatar_media_id is not None and payload.avatar_media_id != user.avatar_media_id
     if payload.full_name is not None:
         user.full_name = payload.full_name
     if payload.about is not None:
@@ -130,6 +134,12 @@ async def update_my_profile(
 
     db.commit()
     db.refresh(user)
+    # Le parent d'un mineur est prévenu d'un changement de nom ou de photo
+    # (jamais du contenu d'un message).
+    if name_changed:
+        parental_service.alert(db, user.id, "name_changed", user.full_name)
+    if photo_changed:
+        parental_service.alert(db, user.id, "photo_changed")
     await _announce_profile_change(db, user.id)
     return _serialize(user)
 

@@ -776,6 +776,10 @@ async def accept_invitation(
         group.crypto_epoch += 1
     db.commit()
     db.refresh(group)
+    if not already_member:
+        from app.services.parental import service as parental_service
+
+        parental_service.alert(db, user_id, "new_group", group.name)
     await _broadcast(
         db,
         invitation.group_id,
@@ -1129,6 +1133,9 @@ async def join_by_invite(
     db.refresh(group)
 
     joiner = db.query(User).filter(User.id == user_id).first()
+    from app.services.parental import service as parental_service
+
+    parental_service.alert(db, user_id, "new_group", group.name)
     await _broadcast(
         db,
         group.id,

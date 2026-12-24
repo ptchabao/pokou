@@ -2,7 +2,7 @@
 from datetime import datetime
 import enum
 
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey, UniqueConstraint, Enum as SQLEnum
+from sqlalchemy import Column, Integer, String, Date, DateTime, Boolean, ForeignKey, UniqueConstraint, Enum as SQLEnum
 from sqlalchemy.types import JSON
 from sqlalchemy.orm import relationship
 
@@ -224,6 +224,13 @@ class User(Base):
     terms_accepted_at = Column(DateTime, nullable=True)
     terms_version = Column(String(16), nullable=True)
     age_confirmed_at = Column(DateTime, nullable=True)
+    #: Date de naissance, demandée à l'inscription. Sert au serveur à calculer
+    #: l'âge ; elle n'est affichée à personne, pas même à son propriétaire
+    #: (l'API ne renvoie que la tranche d'âge).
+    birth_date = Column(Date, nullable=True)
+    #: Combien de fois elle a été corrigée (une seule correction permise par
+    #: la personne ; au-delà, le support la corrige au vu de la pièce d'identité).
+    birth_date_corrections = Column(Integer, nullable=False, default=0, server_default="0")
     #: Deux choix DISTINCTS, non cochés par défaut, révocables.
     consent_analytics = Column(Boolean, default=False, nullable=False)
     consent_marketing = Column(Boolean, default=False, nullable=False)

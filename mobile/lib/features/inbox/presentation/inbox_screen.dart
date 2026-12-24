@@ -17,6 +17,7 @@ import '../../home/presentation/home_screen.dart';
 import '../../honam/presentation/honam_screen.dart';
 import '../../home/presentation/more_screen.dart';
 import '../../kory/presentation/kory_screen.dart';
+import '../../parental/application/age_gate.dart';
 import '../../status/presentation/status_list_screen.dart';
 
 /// Coquille persistante de l'app — Accueil | Discussions | Kory | Honam |
@@ -90,8 +91,16 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   Widget _build(PokouTab tab) => switch (tab) {
     PokouTab.home => HomeScreen(onOpenTab: _open),
     PokouTab.discussions => const ContactsScreen(),
-    PokouTab.kory => const KoryScreen(),
-    PokouTab.honam => const HonamScreen(),
+    // Kory et Honam s'ouvrent à 18 ans : un mineur voit l'écran « réservé »,
+    // un compte sans date de naissance la donne d'abord (AgeGated).
+    PokouTab.kory => const AgeGated(
+      module: AgeModule.kory,
+      child: KoryScreen(),
+    ),
+    PokouTab.honam => const AgeGated(
+      module: AgeModule.honam,
+      child: HonamScreen(),
+    ),
     PokouTab.more => const MoreScreen(),
     // Lot 1 (NAV-10) : les mêmes écrans que dans l'application complète,
     // portés en onglets — aucun écran n'est dupliqué (NAV-11).

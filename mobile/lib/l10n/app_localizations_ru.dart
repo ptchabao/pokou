@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14982,7 +14981,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -17398,4 +17398,495 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String onbStepOf(String step, String total) {
+    return 'Шаг $step из $total';
+  }
+
+  @override
+  String get ageBirthTitle => 'Твоя дата рождения';
+
+  @override
+  String get ageBirthLabel => 'Твоя дата рождения';
+
+  @override
+  String get ageBirthHint => 'дд / мм / гггг';
+
+  @override
+  String get ageBirthWhy =>
+      'Pokou спрашивает дату рождения, чтобы подстроить приложение под твой возраст.';
+
+  @override
+  String get ageBirthPrivacy =>
+      'Никто не увидит твою дату рождения. Исправить её можно только один раз.';
+
+  @override
+  String get ageBirthInvalid => 'Эта дата рождения недействительна.';
+
+  @override
+  String get ageBirthRequired => 'Укажи дату рождения, чтобы продолжить.';
+
+  @override
+  String get ageBirthLocked =>
+      'Дату рождения можно исправить только один раз. Напиши в поддержку: там исправят её по документу, удостоверяющему личность.';
+
+  @override
+  String parTeenNoticeTitle(int age) {
+    return 'Тебе $age';
+  }
+
+  @override
+  String get parTeenNoticeBody =>
+      'До 18 лет тебя в Pokou сопровождает родитель. Он вместе с тобой решает, кто может тебе писать и чем ты делишься. Он никогда не читает твои сообщения.';
+
+  @override
+  String get parContinueWithParent => 'Продолжить с родителем';
+
+  @override
+  String ageReservedTitle(String module) {
+    return '$module откроется в 18 лет';
+  }
+
+  @override
+  String get ageReservedKoryIntro =>
+      'Копилки, взносы и тонтины связаны с деньгами: они доступны с 18 лет, как и Assimé, Honam и Pokou с подтверждением.';
+
+  @override
+  String ageReservedOtherIntro(String module) {
+    return '$module доступен с 18 лет.';
+  }
+
+  @override
+  String get ageReservedCanTeen =>
+      'Уже сейчас ты можешь переписываться, звонить, делиться статусами и смотреть Griot.';
+
+  @override
+  String get ageReservedCanChild =>
+      'Уже сейчас ты можешь переписываться и звонить тем, кого выбрал твой родитель.';
+
+  @override
+  String get ageReservedBack => 'Вернуться к чатам';
+
+  @override
+  String get ageReservedNote =>
+      'Твоя дата рождения нигде не показывается. Ошибка? Напиши в поддержку: там исправят её по документу.';
+
+  @override
+  String get griotTitle => 'Griot';
+
+  @override
+  String get griotSubtitle => 'Наши истории на видео';
+
+  @override
+  String get griotHeroKicker => 'Сериалы Pokou';
+
+  @override
+  String get griotHeroTitle => 'Наши истории и наши обычаи — на видео';
+
+  @override
+  String get griotHeroBody => 'Для любого возраста.';
+
+  @override
+  String get griotAll => 'Все';
+
+  @override
+  String griotEpisodeOf(String series, int number) {
+    return '$series · серия $number';
+  }
+
+  @override
+  String griotMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String get griotEmpty => 'Пока нет ни одной серии.';
+
+  @override
+  String get griotLoadFailed =>
+      'Не удалось загрузить Griot. Попробуй ещё раз чуть позже.';
+
+  @override
+  String get griotHomeTitle => 'Griot · Сериалы Pokou';
+
+  @override
+  String griotNewEpisode(String series) {
+    return 'Новая серия · $series';
+  }
+
+  @override
+  String get griotPlayError => 'Не удаётся воспроизвести это видео.';
+
+  @override
+  String get griotWatchYoutube => 'Смотреть на YouTube';
+
+  @override
+  String get parPairingTitle => 'С родителем';
+
+  @override
+  String get parPairingStep => 'Регистрация · шаг 4 из 4';
+
+  @override
+  String get parPairingIntro =>
+      'Покажи этот код родителю. Он отсканирует его своим телефоном.';
+
+  @override
+  String get parPairingValid => 'Действует 10 минут';
+
+  @override
+  String get parPairingExpired => 'Срок действия кода истёк';
+
+  @override
+  String get parPairingStep1 => 'Родитель открывает Pokou';
+
+  @override
+  String get parPairingStep1Sub =>
+      'Ещё, затем Родительский контроль, затем Сопровождать ребёнка';
+
+  @override
+  String get parPairingStep2 => 'Он сканирует этот код';
+
+  @override
+  String get parPairingStep2Sub =>
+      'Подтверждает, что он твой родитель и совершеннолетний';
+
+  @override
+  String get parPairingStep3 => 'Он выбирает PIN-код';
+
+  @override
+  String get parPairingStep3Sub => 'Этот код защищает твои настройки';
+
+  @override
+  String get parPairingScanned => 'Родитель отсканировал';
+
+  @override
+  String get parPairingNotYet =>
+      'Родитель ещё не подтвердил. Попроси его отсканировать этот код.';
+
+  @override
+  String get parPairingNewCode => 'Показать новый код';
+
+  @override
+  String get parPairingInvite => 'У родителя нет Pokou: пригласить по SMS';
+
+  @override
+  String get parInviteSms =>
+      'Я регистрируюсь в Pokou, и мне нужна твоя помощь, чтобы включить родительский контроль. Скачай Pokou: https://pokou.app';
+
+  @override
+  String get parMoreRow => 'Родительский контроль';
+
+  @override
+  String get parMoreRowSub => 'Сопровождать ребёнка';
+
+  @override
+  String get parHubTitle => 'Родительский контроль';
+
+  @override
+  String parHubSubtitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'детей под опекой: $count',
+      one: '1 ребёнок под опекой',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get parHubSubtitleNone => 'Нет детей под опекой';
+
+  @override
+  String get parHubEmpty =>
+      'Сопровождай ребёнка младше 18 лет: ты решаешь, кто может ему писать и что он видит, и получаешь уведомления. Ты никогда не читаешь его сообщения.';
+
+  @override
+  String get parHubAdd => 'Сопровождать ребёнка';
+
+  @override
+  String get parHubPrivacy =>
+      'Ты видишь, что меняется в его аккаунте, но никогда не видишь сообщения и звонки: они остаются зашифрованными end-to-end.';
+
+  @override
+  String parChildTitle(String name, int age) {
+    return '$name · $age лет';
+  }
+
+  @override
+  String parChildSince(String date) {
+    return 'Контроль включён с $date · до 18 лет';
+  }
+
+  @override
+  String parRequestTitle(String name) {
+    return '$name просит твоего согласия';
+  }
+
+  @override
+  String parRequestBody(String other) {
+    return 'Получать сообщения от $other, которого нет в его контактах.';
+  }
+
+  @override
+  String get parRequestRefuse => 'Отклонить';
+
+  @override
+  String get parRequestAccept => 'Принять с моим PIN';
+
+  @override
+  String get parAlerts => 'Уведомления';
+
+  @override
+  String get parAlertsNone => 'Пока ничего нового.';
+
+  @override
+  String parAlertContact(String name, String detail) {
+    return '$name добавил(а) контакт: $detail';
+  }
+
+  @override
+  String parAlertGroup(String name, String detail) {
+    return '$name вступил(а) в группу «$detail»';
+  }
+
+  @override
+  String parAlertName(String name, String detail) {
+    return '$name сменил(а) имя: $detail';
+  }
+
+  @override
+  String parAlertPhoto(String name) {
+    return '$name сменил(а) фото';
+  }
+
+  @override
+  String get parAlertKindContact => 'новый контакт';
+
+  @override
+  String get parAlertKindGroup => 'новая группа';
+
+  @override
+  String get parAlertKindProfile => 'профиль';
+
+  @override
+  String get parScanTitle => 'Сопровождать ребёнка';
+
+  @override
+  String get parScanSubtitle => 'Родительский контроль';
+
+  @override
+  String get parScanIntro => 'Отсканируй код на телефоне ребёнка.';
+
+  @override
+  String get parScanManual => 'Код не считывается?';
+
+  @override
+  String get parScanManualHint => 'Введи код';
+
+  @override
+  String get parScanNoCamera =>
+      'Камера недоступна. Введи код с телефона ребёнка.';
+
+  @override
+  String parConfirmTitle(String name) {
+    return 'Сопровождать: $name';
+  }
+
+  @override
+  String parConfirmAsks(int age) {
+    return '$age лет · просит тебя сопровождать его';
+  }
+
+  @override
+  String get parConfirmParent => 'Я его родитель или законный представитель';
+
+  @override
+  String get parConfirmAdult => 'Мне больше 18 лет';
+
+  @override
+  String get parConfirmChecks =>
+      'Подтверди, что ты его родитель (или законный представитель) и совершеннолетний.';
+
+  @override
+  String get parConfirmPinTitle => 'Твой родительский PIN-код';
+
+  @override
+  String get parPinLabel => 'PIN-код (6 цифр)';
+
+  @override
+  String get parPinAgain => 'Подтверди PIN-код';
+
+  @override
+  String parConfirmPinHelp(String name) {
+    return 'Он защищает настройки $name. Чтобы ослабить настройку, понадобится этот код; ужесточить её $name может и сам.';
+  }
+
+  @override
+  String get parPinSix => 'PIN-код состоит из 6 цифр.';
+
+  @override
+  String get parPinMismatch => 'Два PIN-кода не совпадают.';
+
+  @override
+  String get parPinWrong => 'Неверный родительский PIN-код.';
+
+  @override
+  String get parPinLocked =>
+      'Слишком много попыток. Попробуй снова через несколько минут.';
+
+  @override
+  String get parParentMustBeAdult => 'Родителю должно быть не менее 18 лет.';
+
+  @override
+  String parSettingsTitle(String name) {
+    return 'Настройки: $name';
+  }
+
+  @override
+  String get parSettingsProtected => 'Защищены твоим PIN-кодом';
+
+  @override
+  String get parWho => 'Кто может писать и звонить';
+
+  @override
+  String get parWhoContacts => 'Его контакты';
+
+  @override
+  String get parWhoContactsSub => 'Остальные ждут твоего согласия';
+
+  @override
+  String get parWhoApproved => 'Только контакты, которые я одобрю';
+
+  @override
+  String get parPrivacy => 'Конфиденциальность';
+
+  @override
+  String get parGroups => 'Группы';
+
+  @override
+  String get parGroupsSub => 'Добавлять его могут только контакты';
+
+  @override
+  String get parProfile => 'Фото, статусы и «был(а) в сети»';
+
+  @override
+  String get parProfileSub => 'Видны его контактам';
+
+  @override
+  String get parServices => 'Сервисы';
+
+  @override
+  String get parStatuses => 'Статусы';
+
+  @override
+  String get parGriot => 'Griot, наши истории на видео';
+
+  @override
+  String get parBaba => 'Baba, контент для молодых';
+
+  @override
+  String get parClosedNote =>
+      'Kory, Assimé, Honam и Pokou с подтверждением закрыты до 18 лет.';
+
+  @override
+  String get parChildRule =>
+      'До 13 лет аккаунтом управляет родитель: только сообщения и звонки, с теми контактами, которых ты одобришь. Kory, Assimé, Honam и Pokou с подтверждением закрыты до 18 лет.';
+
+  @override
+  String get parActivate => 'Включить родительский контроль';
+
+  @override
+  String get parUnlinkTitle => 'Прекратить сопровождение';
+
+  @override
+  String get parUnlinkBody =>
+      'Аккаунт ребёнка останется закрытым, пока родитель снова не возьмёт контроль (или до 18 лет).';
+
+  @override
+  String get parUnlinkConfirm => 'Прекратить';
+
+  @override
+  String parPlusBanner(String parent) {
+    return 'Родительский контроль · с $parent';
+  }
+
+  @override
+  String get parPlusBannerSub => 'Твои сообщения остаются личными';
+
+  @override
+  String get parPlusBannerNone => 'Родительский контроль';
+
+  @override
+  String get parPlusBannerNoneSub =>
+      'Тебя должен сопровождать родитель: покажи свой код';
+
+  @override
+  String get parServicesOpenAt18 =>
+      'Kory, Honam, Assimé и другие сервисы откроются в 18 лет.';
+
+  @override
+  String get parNoParentTitle => 'Тебя должен сопровождать родитель';
+
+  @override
+  String get parNoParentBody =>
+      'Покажи свой код: сообщения и звонки откроются, когда он его отсканирует.';
+
+  @override
+  String parManagedBy(String parent) {
+    return 'Аккаунтом управляет $parent';
+  }
+
+  @override
+  String get parManagedBody =>
+      'Писать и звонить тебе могут только контакты, выбранные родителем.';
+
+  @override
+  String get parManagedFooter =>
+      'До 13 лет нет статусов и других сервисов. Griot есть на твоём главном экране, если родитель разрешит. Кто-то новый хочет тебе написать? Запрос уйдёт родителю: он примет или откажет.';
+
+  @override
+  String get parPendingTitle => 'Сообщение ожидает';
+
+  @override
+  String parPendingTile(String other) {
+    return '$other пытался(ась) тебе написать';
+  }
+
+  @override
+  String get parPendingBody =>
+      'Этот человек пытался тебе написать. Вы с родителем решили, кто может это делать: он сможет писать тебе, если родитель согласится.';
+
+  @override
+  String get parRequestScreenTitle => 'Запрос на сообщение';
+
+  @override
+  String get parRequestUnknown => 'Неизвестный номер';
+
+  @override
+  String get parRequestNotContact => 'нет в твоих контактах';
+
+  @override
+  String get parAskParent => 'Спросить у родителя';
+
+  @override
+  String get parAskParentSent => 'Запрос отправлен родителю.';
+
+  @override
+  String get parBlockReport => 'Заблокировать и пожаловаться';
+
+  @override
+  String get parRequestAdvice =>
+      'Если кто-то вызывает у тебя неловкость, заблокируй его и расскажи родителю или взрослому, которому доверяешь.';
+
+  @override
+  String get parMineTitle => 'Мой родительский контроль';
+
+  @override
+  String get parMineIntro =>
+      'Родитель настраивает твой аккаунт. Он видит, что меняется (новый контакт, группа, имя, фото), но никогда не видит твои сообщения.';
+
+  @override
+  String get parMineLoosen =>
+      'Ты можешь сам закрыть настройку. Чтобы открыть её снова, родитель должен ввести свой PIN-код.';
 }

@@ -9,6 +9,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../parental/application/age_gate.dart';
+import '../../parental/presentation/minor_widgets.dart';
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/pokou_app_bar.dart';
@@ -740,7 +742,8 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
               ),
             // APP-2 : la bande des statuts (« Mon statut », puis les statuts
             // non vus), comme le cahier et la maquette Terre de Confiance.
-            if (!lot1) const StatusStrip(),
+            if (!lot1 && !ref.watch(ageGateProvider).isChild)
+              const StatusStrip(),
             _ChatFilterRow(
               current: _filter,
               onChanged: (f) => setState(() => _filter = f),
@@ -756,6 +759,9 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                 children: [
                   // CNX-3 : la restauration en cours, sans bloquer l'écran.
                   const RestoreProgressCard(),
+                  // Un mineur : son compte géré par un parent, les demandes
+                  // de personnes inconnues en attente (maquette p.97).
+                  const MinorDiscussionsBanner(),
                   const SizedBox(height: 4),
                   // Plus de sections « Communautés » et « Groupes » au-dessus
                   // de la liste : les deux sont désormais des LIGNES de cette

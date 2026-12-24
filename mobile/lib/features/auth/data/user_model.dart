@@ -18,6 +18,9 @@ class PokouUser {
     this.isCertificationPending = false,
     this.isCertifiedSeller = false,
     this.certifiedSellerUntil,
+    this.ageGroup = 'unknown',
+    this.needsBirthDate = false,
+    this.canCorrectBirthDate = false,
   });
 
   final int id;
@@ -39,6 +42,18 @@ class PokouUser {
   /// « Vérifier mon compte ».
   final bool isCertifiedSeller;
   final DateTime? certifiedSellerUntil;
+
+  /// La tranche d'âge calculée par le serveur : `unknown` (compte ancien sans
+  /// date de naissance), `adult`, `teen` (13 à 17 ans) ou `child` (moins de
+  /// 13 ans). La date de naissance, elle, n'est jamais envoyée à l'appli.
+  final String ageGroup;
+
+  /// Vrai tant que la date de naissance manque : elle est demandée avant
+  /// d'ouvrir un module réservé aux 18 ans.
+  final bool needsBirthDate;
+
+  /// Une seule correction de la date est permise ; ensuite, le support.
+  final bool canCorrectBirthDate;
 
   factory PokouUser.fromJson(Map<String, dynamic> json) {
     final avatarJson = json['avatar'] as Map<String, dynamic>?;
@@ -63,6 +78,9 @@ class PokouUser {
       certifiedSellerUntil: tryParseServerTime(
         json['certified_seller_until'] as String? ?? '',
       ),
+      ageGroup: json['age_group'] as String? ?? 'unknown',
+      needsBirthDate: json['needs_birth_date'] as bool? ?? false,
+      canCorrectBirthDate: json['can_correct_birth_date'] as bool? ?? false,
     );
   }
 
@@ -78,6 +96,9 @@ class PokouUser {
     'is_certification_pending': isCertificationPending,
     'is_certified_seller': isCertifiedSeller,
     'certified_seller_until': certifiedSellerUntil?.toUtc().toIso8601String(),
+    'age_group': ageGroup,
+    'needs_birth_date': needsBirthDate,
+    'can_correct_birth_date': canCorrectBirthDate,
   };
 
   PokouUser copyWith({
@@ -96,6 +117,9 @@ class PokouUser {
     bool? isCertificationPending,
     bool? isCertifiedSeller,
     DateTime? certifiedSellerUntil,
+    String? ageGroup,
+    bool? needsBirthDate,
+    bool? canCorrectBirthDate,
   }) {
     return PokouUser(
       id: id ?? this.id,
@@ -114,6 +138,9 @@ class PokouUser {
           isCertificationPending ?? this.isCertificationPending,
       isCertifiedSeller: isCertifiedSeller ?? this.isCertifiedSeller,
       certifiedSellerUntil: certifiedSellerUntil ?? this.certifiedSellerUntil,
+      ageGroup: ageGroup ?? this.ageGroup,
+      needsBirthDate: needsBirthDate ?? this.needsBirthDate,
+      canCorrectBirthDate: canCorrectBirthDate ?? this.canCorrectBirthDate,
     );
   }
 

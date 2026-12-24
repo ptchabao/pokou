@@ -248,3 +248,10 @@ from app.models.projects import (  # noqa: F401,E402
     ProjectEvaluation,
     ProjectClosure,
 )
+from app.models.griot import GriotSeries, GriotEpisode  # noqa: F401,E402
+from app.models.parental import (  # noqa: F401,E402
+    ParentalLink,
+    ParentalApprovedContact,
+    ParentalRequest,
+    ParentalAlert,
+)

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/api/api_exceptions.dart';
 import '../../../core/media/image_cropper.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
@@ -19,6 +20,8 @@ import '../../contacts/data/contact_model.dart';
 import '../../contacts/presentation/new_chat_screen.dart';
 import '../../messaging/presentation/conversation_screen.dart';
 import '../../modules/shared/module_ui.dart';
+import '../../parental/application/age_gate.dart';
+import '../../parental/presentation/birth_date_screen.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../../core/widgets/baba_avatar.dart';
 import '../../contacts/presentation/contacts_controller.dart';
@@ -33,9 +36,18 @@ import '../../../core/widgets/pokou_context_menu.dart';
 /// est en vigueur.
 Future<String> routeAfterSignIn(WidgetRef ref) async {
   try {
-    final me = await ref.read(apiClientProvider).get('/auth/me');
-    final needs = (me as Map<String, dynamic>)['needs_onboarding'] as bool?;
-    return needs == true ? '/onboarding' : '/inbox';
+    final me =
+        await ref.read(apiClientProvider).get('/auth/me')
+            as Map<String, dynamic>;
+    if (me['needs_onboarding'] == true) return '/onboarding';
+    // Un mineur dont aucun parent n'a encore confirmé : le code à lui montrer
+    // avant d'entrer (le serveur ferme de toute façon ses messages et appels).
+    final group = me['age_group'] as String?;
+    if (group == 'teen' || group == 'child') {
+      final status = await ref.read(parentalRepositoryProvider).myStatus();
+      if (status.needsParent) return '/parental';
+    }
+    return '/inbox';
   } catch (_) {
     // Hors ligne juste après une connexion réussie : on n'enferme pas la
     // personne dehors. L'étape reviendra à la prochaine connexion.
@@ -72,6 +84,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool _busy = false;
   String? _error;
 
+  /// Date de naissance (jamais affichée ailleurs que dans ce champ).
+  DateTime? _birth;
+  bool _birthMissing = false;
+
   /// Mes contacts déjà inscrits sur Pokou, retrouvés après l'accord.
   List<PokouContact> _found = const [];
 
@@ -82,6 +98,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _toInbox() => context.go('/inbox');
+
+  /// L'âge saisi s'il est inférieur à 18 ans, sinon `null`.
+  int? get _minorAge {
+    final birth = _birth;
+    if (birth == null) return null;
+    final age = ageFromBirth(birth);
+    return age < 18 ? age : null;
+  }
 
   /// Baba propose de retrouver les proches (maquette 4). L'accord reste un
   /// geste explicite ; refusé, il se redemandera plus tard.
@@ -116,11 +140,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       setState(() => _error = l.onbNameRequired);
       return;
     }
+    if (_birth == null) {
+      setState(() {
+        _birthMissing = true;
+        _error = l.ageBirthRequired;
+      });
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
+      await ref.read(parentalRepositoryProvider).saveBirthDate(_birth!);
       await ref.read(profileRepositoryProvider).updateMine(fullName: name);
       // Les deux consentements facultatifs partent avec le nom : ils sont
       // horodatés côté serveur et restent modifiables dans Confidentialité.
@@ -136,11 +168,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             },
           );
       await ref.read(authControllerProvider.notifier).reloadProfile();
+      if (!mounted) return;
+      // Moins de 18 ans : un parent accompagne, avant tout le reste.
+      if (ref.read(ageGateProvider).isMinor) {
+        context.go('/parental');
+        return;
+      }
       setState(() {
         _busy = false;
         _step = _Step.contacts;
       });
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = e.code == 'birth_date_locked'
+            ? l.ageBirthLocked
+            : (e.statusCode == 422 ? l.ageBirthInvalid : l.onbFailed);
+      });
     } catch (_) {
+      if (!mounted) return;
       setState(() {
         _busy = false;
         _error = l.onbFailed;
@@ -213,12 +260,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           children: [
+            // Un mineur a une étape de plus : « Avec ton parent ».
             Text(
-              l.onbStep('3'),
+              l.onbStepOf('3', _minorAge != null ? '4' : '3'),
               style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
             const SizedBox(height: 8),
-            const AuthProgressBar(step: 3),
+            AuthProgressBar(step: 3, totalSteps: _minorAge != null ? 4 : 3),
             const SizedBox(height: 20),
             _BabaBubble(text: l.onbBabaWelcome, withOrb: true),
             const SizedBox(height: 20),
@@ -250,6 +298,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Text(
               l.onbProfileBody,
               style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+            ),
+            const SizedBox(height: 16),
+            // La date de naissance : demandée ici, jamais affichée ensuite.
+            BirthDateField(
+              value: _birth,
+              error: _birthMissing,
+              onChanged: (d) => setState(() {
+                _birth = d;
+                _birthMissing = false;
+                _error = null;
+              }),
+            ),
+            if (_minorAge != null) ...[
+              const SizedBox(height: 12),
+              MinorNotice(age: _minorAge!),
+            ],
+            const SizedBox(height: 8),
+            Text(
+              l.ageBirthPrivacy,
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
             ),
             _errorLine(),
             const SizedBox(height: 20),
@@ -301,7 +369,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
         child: ModuleActionButton(
-          label: l.onbStart,
+          label: _minorAge != null ? l.parContinueWithParent : l.onbStart,
           expanded: true,
           busy: _busy,
           onPressed: _busy ? null : _saveName,

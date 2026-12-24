@@ -700,12 +700,52 @@ async def update_current_user_info(
             detail="User not found"
         )
 
+    name_changed = False
     if "full_name" in payload:
-        user.full_name = (payload.get("full_name") or "").strip() or None
+        new_name = (payload.get("full_name") or "").strip() or None
+        name_changed = new_name != user.full_name and user.full_name is not None
+        user.full_name = new_name
+
+    if payload.get("birth_date"):
+        _set_birth_date(user, payload["birth_date"])
 
     db.commit()
     db.refresh(user)
+    if name_changed:
+        from app.services.parental import service as parental_service
+
+        parental_service.alert(db, user.id, "name_changed", user.full_name)
     return user
+
+
+def _set_birth_date(user: User, raw) -> None:
+    """Pose la date de naissance (inscription), ou la corrige UNE fois.
+
+    Jamais renvoyée par l'API : l'application ne reçoit que la tranche d'âge.
+    Au-delà de la correction permise, la date ne change plus que par le
+    support, au vu de la pièce d'identité."""
+    from datetime import date
+
+    try:
+        value = date.fromisoformat(str(raw)[:10])
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Date de naissance invalide")
+    today = date.today()
+    if value > today or value.year < today.year - 120:
+        raise HTTPException(status_code=422, detail="Date de naissance invalide")
+    if user.birth_date == value:
+        return
+    if user.birth_date is not None:
+        if (user.birth_date_corrections or 0) >= 1:
+            raise HTTPException(
+                status_code=403,
+                detail={
+                    "code": "birth_date_locked",
+                    "message": "La date de naissance ne se corrige qu'une fois. Écris au support : il la corrige au vu de ta pièce d'identité.",
+                },
+            )
+        user.birth_date_corrections = (user.birth_date_corrections or 0) + 1
+    user.birth_date = value
 
 
 #: Version des conditions d'utilisation acceptées. À changer quand le texte

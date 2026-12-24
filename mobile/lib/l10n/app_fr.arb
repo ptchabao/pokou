@@ -10769,5 +10769,323 @@
   "groupReceiptsReadBy": "Lu par",
   "groupReceiptsDeliveredTo": "Remis à",
   "groupReceiptsRemaining": "Pas encore remis",
-  "groupReceiptsLoadFailed": "Impossible de charger les infos du message."
+  "groupReceiptsLoadFailed": "Impossible de charger les infos du message.",
+  "onbStepOf": "Étape {step} sur {total}",
+  "@onbStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ageBirthTitle": "Ta date de naissance",
+  "ageBirthLabel": "Ta date de naissance",
+  "ageBirthHint": "jj / mm / aaaa",
+  "ageBirthWhy": "Pokou demande ta date de naissance pour adapter l’application à ton âge.",
+  "ageBirthPrivacy": "Ta date de naissance ne sera visible par personne. Tu pourras la corriger une seule fois.",
+  "ageBirthInvalid": "Cette date de naissance n’est pas valide.",
+  "ageBirthRequired": "Indique ta date de naissance pour continuer.",
+  "ageBirthLocked": "La date de naissance ne se corrige qu’une fois. Écris au support : il la corrige au vu de ta pièce d’identité.",
+  "parTeenNoticeTitle": "Tu as {age} ans",
+  "@parTeenNoticeTitle": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "parTeenNoticeBody": "Jusqu’à tes 18 ans, un parent t’accompagne sur Pokou. Il règle avec toi qui peut t’écrire et ce que tu partages. Il ne lit jamais tes messages.",
+  "parContinueWithParent": "Continuer avec un parent",
+  "ageReservedTitle": "{module} s’ouvre à tes 18 ans",
+  "@ageReservedTitle": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReservedKoryIntro": "Cagnottes, cotisations et tontines font circuler de l’argent : elles sont réservées aux 18 ans et plus, comme Assimé, Honam et Pokou certifié.",
+  "ageReservedOtherIntro": "{module} est réservé aux 18 ans et plus.",
+  "@ageReservedOtherIntro": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReservedCanTeen": "Tu peux déjà discuter, appeler, partager tes statuts et regarder Griot.",
+  "ageReservedCanChild": "Tu peux déjà discuter et appeler avec les personnes que ton parent a choisies.",
+  "ageReservedBack": "Retour aux discussions",
+  "ageReservedNote": "Ta date de naissance ne s’affiche jamais. Une erreur ? Écris au support : il la corrige au vu de ta pièce d’identité.",
+  "griotTitle": "Griot",
+  "griotSubtitle": "Nos histoires en vidéo",
+  "griotHeroKicker": "Les séries Pokou",
+  "griotHeroTitle": "Nos histoires, nos codes, racontés en vidéo",
+  "griotHeroBody": "Pour tous les âges.",
+  "griotAll": "Tout",
+  "griotEpisodeOf": "{series} · épisode {number}",
+  "@griotEpisodeOf": {
+    "placeholders": {
+      "series": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "griotMinutes": "{minutes} min",
+  "@griotMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "griotEmpty": "Aucun épisode pour le moment.",
+  "griotLoadFailed": "Impossible de charger Griot. Réessaie dans un instant.",
+  "griotHomeTitle": "Griot · Les séries Pokou",
+  "griotNewEpisode": "Nouvel épisode · {series}",
+  "@griotNewEpisode": {
+    "placeholders": {
+      "series": {
+        "type": "String"
+      }
+    }
+  },
+  "griotPlayError": "Impossible de lire cette vidéo.",
+  "griotWatchYoutube": "Regarder sur YouTube",
+  "parPairingTitle": "Avec ton parent",
+  "parPairingStep": "Inscription · étape 4 sur 4",
+  "parPairingIntro": "Montre ce code à ton parent. Il le scanne avec son propre téléphone.",
+  "parPairingValid": "Valable 10 minutes",
+  "parPairingExpired": "Ce code n’est plus valable",
+  "parPairingStep1": "Ton parent ouvre Pokou",
+  "parPairingStep1Sub": "Plus, puis Contrôle parental, puis Accompagner un enfant",
+  "parPairingStep2": "Il scanne ce code",
+  "parPairingStep2Sub": "Il confirme être ton parent et majeur",
+  "parPairingStep3": "Il choisit un code PIN",
+  "parPairingStep3Sub": "Ce code protège tes réglages",
+  "parPairingScanned": "Mon parent a scanné",
+  "parPairingNotYet": "Ton parent n’a pas encore confirmé. Demande-lui de scanner ce code.",
+  "parPairingNewCode": "Afficher un nouveau code",
+  "parPairingInvite": "Mon parent n’a pas Pokou : l’inviter par SMS",
+  "parInviteSms": "Je m’inscris sur Pokou et j’ai besoin de toi pour activer mon contrôle parental. Télécharge Pokou : https://pokou.app",
+  "parMoreRow": "Contrôle parental",
+  "parMoreRowSub": "Accompagner un enfant",
+  "parHubTitle": "Contrôle parental",
+  "parHubSubtitle": "{name} · {count, plural, =1{1 enfant accompagné} other{{count} enfants accompagnés}}",
+  "@parHubSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parHubSubtitleNone": "Aucun enfant accompagné",
+  "parHubEmpty": "Accompagne un enfant de moins de 18 ans : tu règles qui peut lui écrire et ce qu’il voit, et tu reçois des alertes. Tu ne lis jamais ses messages.",
+  "parHubAdd": "Accompagner un enfant",
+  "parHubPrivacy": "Tu vois ce qui change sur son compte, jamais ses messages ni ses appels : ils restent chiffrés de bout en bout.",
+  "parChildTitle": "{name} · {age} ans",
+  "@parChildTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "parChildSince": "Contrôle actif depuis le {date} · jusqu’à ses 18 ans",
+  "@parChildSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "parRequestTitle": "{name} demande ton accord",
+  "@parRequestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parRequestBody": "Recevoir les messages de {other}, qui n’est pas dans ses contacts.",
+  "@parRequestBody": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "parRequestRefuse": "Refuser",
+  "parRequestAccept": "Accepter avec mon PIN",
+  "parAlerts": "Alertes",
+  "parAlertsNone": "Rien à signaler pour le moment.",
+  "parAlertContact": "{name} a ajouté {detail}",
+  "@parAlertContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "parAlertGroup": "{name} a rejoint « {detail} »",
+  "@parAlertGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "parAlertName": "{name} a changé son nom : {detail}",
+  "@parAlertName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "parAlertPhoto": "{name} a changé sa photo",
+  "@parAlertPhoto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parAlertKindContact": "nouveau contact",
+  "parAlertKindGroup": "nouveau groupe",
+  "parAlertKindProfile": "profil",
+  "parScanTitle": "Accompagner un enfant",
+  "parScanSubtitle": "Contrôle parental",
+  "parScanIntro": "Scanne le code affiché sur le téléphone de ton enfant.",
+  "parScanManual": "Le code ne se lit pas ?",
+  "parScanManualHint": "Saisis le code",
+  "parScanNoCamera": "La caméra n’est pas disponible. Saisis le code affiché sur le téléphone de ton enfant.",
+  "parConfirmTitle": "Accompagner {name}",
+  "@parConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parConfirmAsks": "{age} ans · demande que tu l’accompagnes",
+  "@parConfirmAsks": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "parConfirmParent": "Je suis son parent ou son représentant légal",
+  "parConfirmAdult": "J’ai plus de 18 ans",
+  "parConfirmChecks": "Confirme que tu es son parent (ou représentant légal) et majeur.",
+  "parConfirmPinTitle": "Ton code PIN parental",
+  "parPinLabel": "Code PIN (6 chiffres)",
+  "parPinAgain": "Confirme ton code PIN",
+  "parConfirmPinHelp": "Il protège les réglages de {name}. Pour assouplir un réglage, il faudra ce code ; {name} peut toujours en durcir un seul.",
+  "@parConfirmPinHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parPinSix": "Le code PIN compte 6 chiffres.",
+  "parPinMismatch": "Les deux codes PIN ne sont pas identiques.",
+  "parPinWrong": "Code PIN parental incorrect.",
+  "parPinLocked": "Trop d’essais. Réessaie dans quelques minutes.",
+  "parParentMustBeAdult": "Un parent doit avoir 18 ans ou plus.",
+  "parSettingsTitle": "Les réglages de {name}",
+  "@parSettingsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parSettingsProtected": "Protégés par ton code PIN",
+  "parWho": "Qui peut écrire et appeler",
+  "parWhoContacts": "Ses contacts",
+  "parWhoContactsSub": "Les autres attendent ton accord",
+  "parWhoApproved": "Seulement les contacts que j’approuve",
+  "parPrivacy": "Confidentialité",
+  "parGroups": "Groupes",
+  "parGroupsSub": "Seuls ses contacts l’ajoutent",
+  "parProfile": "Photo, statuts et « vu à »",
+  "parProfileSub": "Visibles par ses contacts",
+  "parServices": "Services",
+  "parStatuses": "Statuts",
+  "parGriot": "Griot, nos histoires en vidéo",
+  "parBaba": "Baba, contenu adapté aux jeunes",
+  "parClosedNote": "Kory, Assimé, Honam et Pokou certifié restent fermés jusqu’à ses 18 ans.",
+  "parChildRule": "Avant 13 ans, le compte est géré par le parent : messages et appels seulement, avec les contacts que tu approuves. Kory, Assimé, Honam et Pokou certifié restent fermés jusqu’à ses 18 ans.",
+  "parActivate": "Activer le contrôle parental",
+  "parUnlinkTitle": "Arrêter l’accompagnement",
+  "parUnlinkBody": "Le compte de ton enfant restera fermé jusqu’à ce qu’un parent reprenne le contrôle (ou jusqu’à ses 18 ans).",
+  "parUnlinkConfirm": "Arrêter",
+  "parPlusBanner": "Contrôle parental · avec {parent}",
+  "@parPlusBanner": {
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "parPlusBannerSub": "Tes messages restent privés",
+  "parPlusBannerNone": "Contrôle parental",
+  "parPlusBannerNoneSub": "Un parent doit t’accompagner : affiche ton code",
+  "parServicesOpenAt18": "Kory, Honam, Assimé et les autres services s’ouvrent à tes 18 ans.",
+  "parNoParentTitle": "Un parent doit t’accompagner",
+  "parNoParentBody": "Affiche ton code : tes messages et tes appels s’ouvrent quand il l’a scanné.",
+  "parManagedBy": "Compte géré par {parent}",
+  "@parManagedBy": {
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "parManagedBody": "Seuls les contacts choisis par ton parent t’écrivent et t’appellent.",
+  "parManagedFooter": "Pas de statuts ni d’autres services avant 13 ans. Griot est sur ton accueil, si ton parent l’autorise. Une nouvelle personne veut t’écrire ? Ta demande part chez ton parent : il accepte ou refuse.",
+  "parPendingTitle": "Message en attente",
+  "parPendingTile": "{other} a essayé de t’écrire",
+  "@parPendingTile": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "parPendingBody": "Cette personne a essayé de t’écrire. Avec ton parent, vous avez choisi qui peut le faire : elle pourra t’écrire si ton parent accepte.",
+  "parRequestScreenTitle": "Demande de message",
+  "parRequestUnknown": "Numéro inconnu",
+  "parRequestNotContact": "pas dans tes contacts",
+  "parAskParent": "Demander à mon parent",
+  "parAskParentSent": "La demande est partie chez ton parent.",
+  "parBlockReport": "Bloquer et signaler",
+  "parRequestAdvice": "Si quelqu’un te met mal à l’aise, bloque-le et parles-en à ton parent ou à un adulte de confiance.",
+  "parMineTitle": "Mon contrôle parental",
+  "parMineIntro": "Ton parent règle ton compte. Il voit ce qui change (nouveau contact, groupe, nom, photo), jamais tes messages.",
+  "parMineLoosen": "Tu peux fermer un réglage seul. Pour en rouvrir un, ton parent doit le faire avec son code PIN."
 }
