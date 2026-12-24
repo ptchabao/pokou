@@ -20,6 +20,7 @@ import 'courier_join_screen.dart' show CourierOfferPrompt;
 import 'honam_controller.dart';
 import 'honam_order_messages.dart';
 import 'honam_pay_screen.dart';
+import 'honam_search_screen.dart';
 import 'honam_send_screen.dart' show currentPosition, honamPharmacyLine;
 import 'honam_tracking.dart';
 import 'honam_ui.dart';
@@ -45,7 +46,7 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
   /// pas choisi, le réglage d'économie de données décide alors.
   bool? _showMap;
 
-  /// Produit manquant : le choix en cours (KEEP | CANCEL).
+  /// Produit manquant : le choix en cours (KEEP | CANCEL | ELSE).
   String? _missingChoice;
 
   /// Ordonnance refusée : l'autre pharmacie choisie.
@@ -89,6 +90,33 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
     final created = await _run('resend', body: {'pharmacy_id': pharmacy.id});
     if (created == null || !mounted) return;
     Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => HonamOrderScreen(orderId: created.id)),
+    );
+  }
+
+  /// Valide le choix ; « ailleurs » ouvre ensuite la recherche des autres
+  /// pharmacies, et la même ordonnance part vers celle choisie.
+  Future<void> _validateMissing(HonamOrder order) async {
+    final choice = _missingChoice;
+    final done = await _run('missing-choice', body: {'choice': choice});
+    if (done == null || choice != 'ELSE' || !mounted) return;
+    await _searchElsewhere(order);
+  }
+
+  Future<void> _searchElsewhere(HonamOrder order) async {
+    final picked = await Navigator.of(context).push<Pharmacy>(
+      MaterialPageRoute(
+        builder: (_) => HonamPharmacySearchScreen(
+          latitude: order.deliveryLatitude,
+          longitude: order.deliveryLongitude,
+          excludeId: order.pharmacy?.id,
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    final created = await _run('resend', body: {'pharmacy_id': picked.id});
+    if (created == null || !mounted) return;
+    Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => HonamOrderScreen(orderId: created.id)),
     );
   }
@@ -295,6 +323,20 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
             : l.honamPLandmark(order.deliveryLandmark!),
       ),
     );
+    // Le produit manquant reste à chercher ailleurs (Honam patient 9).
+    final elsewhere = order.missingChoice == 'ELSE' && !order.isFinished
+        ? [
+            KoryCard(
+              padding: EdgeInsets.zero,
+              child: HonamLinkRow(
+                icon: Icons.search,
+                title: l.honamPMissingElse,
+                onTap: () => _searchElsewhere(order),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ]
+        : const <Widget>[];
     final refund = order.refundDue > 0
         ? [
             const SizedBox(height: 12),
@@ -394,6 +436,7 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
             ),
           ],
           const SizedBox(height: 12),
+          ...elsewhere,
           write,
         ];
       case 'ACCEPTED' || 'PAID' || 'READY':
@@ -402,6 +445,7 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
           const SizedBox(height: 12),
           KoryNotice(tone: KoryTone.success, text: l.honamPCodeLater),
           const SizedBox(height: 12),
+          ...elsewhere,
           write,
         ];
       default:
@@ -438,6 +482,7 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
           const SizedBox(height: 12),
           address,
           const SizedBox(height: 8),
+          ...elsewhere,
           write,
         ];
     }
@@ -459,8 +504,7 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
             busy: _busy,
             onPressed: _missingChoice == null
                 ? null
-                : () =>
-                      _run('missing-choice', body: {'choice': _missingChoice}),
+                : () => _validateMissing(order),
           ),
         ],
       ),
@@ -503,6 +547,16 @@ class _HonamOrderScreenState extends ConsumerState<HonamOrderScreen> {
             title: l.honamCancelAll,
             subtitle: l.honamPCancelAllBody(formatFcfa(total)),
             onTap: () => setState(() => _missingChoice = 'CANCEL'),
+          ),
+          // Honam patient 6 : recevoir le reste et chercher le produit dans
+          // une autre pharmacie (Honam patient 9).
+          KoryChoice(
+            selected: _missingChoice == 'ELSE',
+            title: l.honamPMissingElse,
+            subtitle: l.honamPMissingElseBody(
+              formatFcfa(order.missingAmount ?? 0),
+            ),
+            onTap: () => setState(() => _missingChoice = 'ELSE'),
           ),
           KoryNotice(
             icon: Icons.info_outline,

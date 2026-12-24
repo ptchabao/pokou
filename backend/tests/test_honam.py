@@ -255,7 +255,7 @@ def test_produit_manquant_tout_annuler_rembourse_tout(client):
     assert cancelled["status"] == "CANCELLED" and cancelled["refund_due"] == 4000
 
 
-def test_periode_de_lancement_sans_pack(client):
+def test_periode_de_lancement_adhesion_offerte(client):
     with TestingSessionLocal() as db:
         db.query(SystemSetting).filter(SystemSetting.key == "country.TG").update({"value": (
             '{"modules": ["discussions", "honam"], "honam_launch_until": "%s"}'
@@ -268,6 +268,13 @@ def test_periode_de_lancement_sans_pack(client):
     with TestingSessionLocal() as db:
         courier = db.query(CourierProfile).one()
         courier.status = "ENDED"  # ni essai ni adhésion
+        db.commit()
+        # Ville qui ouvre (21 déc.) : l'adhésion est offerte, mais sans course
+        # restante il faut un pack.
+        ok, reason = rules.courier_can_accept(db, courier)
+        assert ok is False and "pack" in reason
+        db.add(CourierLedgerEntry(courier_id=courier.id, kind="TRIAL", rides=5, pack="TRIAL",
+                                  period_end=datetime.utcnow() + timedelta(days=30)))
         db.commit()
         assert rules.courier_can_accept(db, courier) == (True, None)
 

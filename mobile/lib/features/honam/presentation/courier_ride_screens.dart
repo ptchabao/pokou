@@ -143,9 +143,8 @@ Future<bool> acceptRide(
 ) async {
   final l = L.of(context);
   if (status != null &&
-      status.status == 'MEMBER' &&
+      (status.status == 'MEMBER' || status.launchPeriod) &&
       !status.unlimited &&
-      !status.launchPeriod &&
       status.ridesLeft <= 0) {
     await showPackExhaustedSheet(context, ref, status, order);
     return false;

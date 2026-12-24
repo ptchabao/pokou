@@ -9348,7 +9348,7 @@ abstract class L {
   /// No description provided for @honamIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Une pharmacie proche t\'envoie un devis. Tu la paies depuis ton compte Mobile Money, puis un coursier te la livre.'**
+  /// **'Une pharmacie proche t\'envoie un devis. Tu la paies depuis ton wallet, puis un coursier te la livre.'**
   String get honamIntro;
 
   /// No description provided for @honamSend.
@@ -9558,7 +9558,7 @@ abstract class L {
   /// No description provided for @honamPayTo.
   ///
   /// In fr, this message translates to:
-  /// **'Envoie {amount} depuis ton compte Mobile Money au {phone} (la pharmacie), puis confirme.'**
+  /// **'Envoie {amount} depuis ton wallet au {phone} (la pharmacie), puis confirme.'**
   String honamPayTo(String amount, String phone);
 
   /// No description provided for @honamDeclarePaid.
@@ -9996,7 +9996,7 @@ abstract class L {
   /// No description provided for @honamWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro du compte Mobile Money qui reçoit le prix des courses'**
+  /// **'Numéro du wallet qui reçoit le prix des courses'**
   String get honamWallet;
 
   /// No description provided for @honamRules.
@@ -10020,7 +10020,7 @@ abstract class L {
   /// No description provided for @honamLaunch.
   ///
   /// In fr, this message translates to:
-  /// **'Période de lancement : tu livres sans adhésion ni pack.'**
+  /// **'Ville qui ouvre : 2 mois d’adhésion offerts et 5 courses gratuites, puis ton pack.'**
   String get honamLaunch;
 
   /// No description provided for @honamQueenLocked.
@@ -14250,7 +14250,7 @@ abstract class L {
   /// No description provided for @honamUiHelpAccepted.
   ///
   /// In fr, this message translates to:
-  /// **'Envoie le montant depuis ton compte Mobile Money, puis confirme ton paiement.'**
+  /// **'Envoie le montant depuis ton wallet, puis confirme ton paiement.'**
   String get honamUiHelpAccepted;
 
   /// No description provided for @honamUiHeadPaid.
@@ -17885,7 +17885,7 @@ abstract class L {
   /// No description provided for @offiWalletNotVerified.
   ///
   /// In fr, this message translates to:
-  /// **'Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.'**
+  /// **'Les patients ne vous voient pas encore : votre wallet doit être vérifié par l’équipe Pokou.'**
   String get offiWalletNotVerified;
 
   /// No description provided for @offiRenewToShow.
@@ -18107,7 +18107,7 @@ abstract class L {
   /// No description provided for @offiAwaitedOnWallet.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} attendus sur votre compte Mobile Money'**
+  /// **'{amount} attendus sur votre wallet'**
   String offiAwaitedOnWallet(String amount);
 
   /// No description provided for @offiPaidAt.
@@ -18581,7 +18581,7 @@ abstract class L {
   /// No description provided for @offiOnYourWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Sur votre compte Mobile Money · {wallet}'**
+  /// **'Sur votre wallet · {wallet}'**
   String offiOnYourWallet(String wallet);
 
   /// No description provided for @offiPending.
@@ -18653,7 +18653,7 @@ abstract class L {
   /// No description provided for @offiConfirmPaymentBody.
   ///
   /// In fr, this message translates to:
-  /// **'Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.'**
+  /// **'Confirmez-vous avoir reçu {amount} sur votre wallet ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.'**
   String offiConfirmPaymentBody(String amount);
 
   /// No description provided for @offiConfirmPaymentYes.
@@ -19156,7 +19156,7 @@ abstract class L {
   /// No description provided for @offiByYourWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Votre pharmacie, sur son compte Mobile Money'**
+  /// **'Votre pharmacie, sur son wallet'**
   String get offiByYourWallet;
 
   /// No description provided for @offiSealedNote.
@@ -19336,7 +19336,7 @@ abstract class L {
   /// No description provided for @offiPayCourierOn.
   ///
   /// In fr, this message translates to:
-  /// **'Payez {courier} sur son compte Mobile Money :'**
+  /// **'Payez {courier} sur son wallet :'**
   String offiPayCourierOn(String courier);
 
   /// No description provided for @offiNoFeeOnPayment.
@@ -19960,7 +19960,7 @@ abstract class L {
   /// No description provided for @offiReceivingWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Compte Mobile Money de réception'**
+  /// **'Wallet de réception'**
   String get offiReceivingWallet;
 
   /// No description provided for @offiWalletVerified.
@@ -19996,7 +19996,7 @@ abstract class L {
   /// No description provided for @offiTeamNote.
   ///
   /// In fr, this message translates to:
-  /// **'Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.'**
+  /// **'Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.'**
   String get offiTeamNote;
 
   /// No description provided for @courierTransportMoto.
@@ -20242,7 +20242,7 @@ abstract class L {
   /// No description provided for @honamPOnItsWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Sur son application de compte Mobile Money'**
+  /// **'Sur son application de wallet'**
   String get honamPOnItsWallet;
 
   /// No description provided for @honamPOrderOf.
@@ -20278,7 +20278,7 @@ abstract class L {
   /// No description provided for @honamPPayDirectly.
   ///
   /// In fr, this message translates to:
-  /// **'Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.'**
+  /// **'Tu paies la pharmacie directement depuis ton wallet. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.'**
   String get honamPPayDirectly;
 
   /// No description provided for @honamPPayTitle.
@@ -20650,7 +20650,7 @@ abstract class L {
   /// No description provided for @courierAfterHandover.
   ///
   /// In fr, this message translates to:
-  /// **'Après la remise : la course est décomptée de ton essai ou de ton pack, et {pharmacy} te paie {amount} sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.'**
+  /// **'Après la remise : la course est décomptée de ton essai ou de ton pack, et {pharmacy} te paie {amount} sur ton wallet. Tu confirmes la réception dans le mode coursier.'**
   String courierAfterHandover(String pharmacy, String amount);
 
   /// No description provided for @courierAfternoon.
@@ -20728,7 +20728,7 @@ abstract class L {
   /// No description provided for @courierBecome.
   ///
   /// In fr, this message translates to:
-  /// **'Je deviens coursier'**
+  /// **'Je rejoins Win Pokou'**
   String get courierBecome;
 
   /// No description provided for @courierBefore.
@@ -20932,7 +20932,7 @@ abstract class L {
   /// No description provided for @courierEarningsNote.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque pharmacie te paie la course sur ton compte Mobile Money {wallet}. Un paiement en retard se signale depuis la course.'**
+  /// **'Chaque pharmacie te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.'**
   String courierEarningsNote(String wallet);
 
   /// No description provided for @courierEarningsTitle.
@@ -21010,7 +21010,7 @@ abstract class L {
   /// No description provided for @courierFromPerMonth.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} TTC par mois'**
+  /// **'{amount} par mois'**
   String courierFromPerMonth(String amount);
 
   /// No description provided for @courierFront.
@@ -21088,7 +21088,7 @@ abstract class L {
   /// No description provided for @courierIdNameNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.'**
+  /// **'Le nom de ta pièce doit être celui du titulaire de ton wallet.'**
   String get courierIdNameNotice;
 
   /// No description provided for @courierIdPrivacy.
@@ -21154,7 +21154,7 @@ abstract class L {
   /// No description provided for @courierItemWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Compte Mobile Money'**
+  /// **'Wallet'**
   String get courierItemWallet;
 
   /// No description provided for @courierItinerary.
@@ -21178,7 +21178,7 @@ abstract class L {
   /// No description provided for @courierLaunchCaption.
   ///
   /// In fr, this message translates to:
-  /// **'Pendant le lancement : sans adhésion ni pack, puis Win Pokou'**
+  /// **'5 courses gratuites et 2 mois d’adhésion offerts : tu ne paies que ton pack'**
   String get courierLaunchCaption;
 
   /// No description provided for @courierLaunchLine.
@@ -21196,7 +21196,7 @@ abstract class L {
   /// No description provided for @courierMembershipAndPack.
   ///
   /// In fr, this message translates to:
-  /// **'Adhésion et pack {pack}, TTC'**
+  /// **'Adhésion et pack {pack}'**
   String courierMembershipAndPack(String pack);
 
   /// No description provided for @courierMembershipAndPackOf.
@@ -21262,13 +21262,13 @@ abstract class L {
   /// No description provided for @courierNeedPhone.
   ///
   /// In fr, this message translates to:
-  /// **'Un smartphone et un compte Mobile Money mobile money'**
+  /// **'Un smartphone et un wallet mobile money'**
   String get courierNeedPhone;
 
   /// No description provided for @courierNeedVehicle.
   ///
   /// In fr, this message translates to:
-  /// **'Une moto, un vélo, ou tes pieds pour les courses proches'**
+  /// **'Le permis A pour la moto, B pour la voiture ; sinon, un vélo ou tes pieds pour les courses proches'**
   String get courierNeedVehicle;
 
   /// No description provided for @courierNetForYou.
@@ -21358,7 +21358,7 @@ abstract class L {
   /// No description provided for @courierOfferTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Livre pour Honam'**
+  /// **'Rejoins Win Pokou'**
   String get courierOfferTitle;
 
   /// No description provided for @courierOriginalToReturn.
@@ -21424,19 +21424,19 @@ abstract class L {
   /// No description provided for @courierPaidByPharmacy.
   ///
   /// In fr, this message translates to:
-  /// **'versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi'**
+  /// **'versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi'**
   String get courierPaidByPharmacy;
 
   /// No description provided for @courierPaidByPharmacyShort.
   ///
   /// In fr, this message translates to:
-  /// **'payés par la pharmacie sur ton compte Mobile Money'**
+  /// **'payés par la pharmacie sur ton wallet'**
   String get courierPaidByPharmacyShort;
 
   /// No description provided for @courierPaidOnYourWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Payée par la pharmacie sur ton compte Mobile Money.'**
+  /// **'Payée par la pharmacie sur ton wallet.'**
   String get courierPaidOnYourWallet;
 
   /// No description provided for @courierPaidRides.
@@ -21694,7 +21694,7 @@ abstract class L {
   /// No description provided for @courierRule2Body.
   ///
   /// In fr, this message translates to:
-  /// **'La pharmacie te paie la course sur ton compte Mobile Money.'**
+  /// **'La pharmacie te paie la course sur ton wallet.'**
   String get courierRule2Body;
 
   /// No description provided for @courierRule3.
@@ -21922,7 +21922,7 @@ abstract class L {
   /// No description provided for @courierThenWinPokou.
   ///
   /// In fr, this message translates to:
-  /// **'Ensuite, Win Pokou'**
+  /// **'Ensuite, l’adhésion Win Pokou'**
   String get courierThenWinPokou;
 
   /// No description provided for @courierThenWinPokouCaption.
@@ -22120,25 +22120,25 @@ abstract class L {
   /// No description provided for @courierWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Compte Mobile Money'**
+  /// **'Wallet'**
   String get courierWallet;
 
   /// No description provided for @courierWalletLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Compte Mobile Money {wallet}'**
+  /// **'Wallet {wallet}'**
   String courierWalletLabel(String wallet);
 
   /// No description provided for @courierWalletNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.'**
+  /// **'Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.'**
   String get courierWalletNotice;
 
   /// No description provided for @courierWalletNumber.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro du compte Mobile Money'**
+  /// **'Numéro du wallet'**
   String get courierWalletNumber;
 
   /// No description provided for @courierWalletVerified.
@@ -22192,7 +22192,7 @@ abstract class L {
   /// No description provided for @courierYouNeed.
   ///
   /// In fr, this message translates to:
-  /// **'Il te faut'**
+  /// **'Il faut'**
   String get courierYouNeed;
 
   /// No description provided for @courierYourCode.
@@ -22270,7 +22270,7 @@ abstract class L {
   /// No description provided for @courierLaunchShort.
   ///
   /// In fr, this message translates to:
-  /// **'Période de lancement · sans pack'**
+  /// **'Lancement · adhésion offerte'**
   String get courierLaunchShort;
 
   /// No description provided for @courierTrialRidesLeftShort.
@@ -24532,7 +24532,7 @@ abstract class L {
   /// No description provided for @courierInviteNeeds.
   ///
   /// In fr, this message translates to:
-  /// **'Il te faut 18 ans ou plus, une pièce d’identité, un smartphone et un compte Mobile Money mobile money. Une moto, un vélo, ou tes pieds pour les courses proches.'**
+  /// **'Il te faut 18 ans ou plus, une pièce d’identité, un smartphone et un wallet mobile money. Une moto, un vélo, ou tes pieds pour les courses proches.'**
   String get courierInviteNeeds;
 
   /// No description provided for @courierInviteTrialCaption.
@@ -24628,7 +24628,7 @@ abstract class L {
   /// No description provided for @officineRegWallet.
   ///
   /// In fr, this message translates to:
-  /// **'Compte Mobile Money de réception'**
+  /// **'Wallet de réception'**
   String get officineRegWallet;
 
   /// No description provided for @officineRegWalletHint.
@@ -24754,7 +24754,7 @@ abstract class L {
   /// No description provided for @officineRegPendingText.
   ///
   /// In fr, this message translates to:
-  /// **'Le support de Pokou vérifie votre autorisation et votre compte Mobile Money sous {hours} h. Vous recevez une notification dès la décision.'**
+  /// **'Le support de Pokou vérifie votre autorisation et votre wallet sous {hours} h. Vous recevez une notification dès la décision.'**
   String officineRegPendingText(int hours);
 
   /// No description provided for @officineRegStepSent.
@@ -25154,19 +25154,19 @@ abstract class L {
   /// No description provided for @officineAccountWalletTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Changer de compte Mobile Money de réception'**
+  /// **'Changer de wallet de réception'**
   String get officineAccountWalletTitle;
 
   /// No description provided for @officineAccountWalletBody.
   ///
   /// In fr, this message translates to:
-  /// **'Le nouveau numéro doit être au nom de la pharmacie. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le compte Mobile Money actuel.'**
+  /// **'Le nouveau numéro doit être au nom de la pharmacie. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le wallet actuel.'**
   String get officineAccountWalletBody;
 
   /// No description provided for @officineAccountWalletPending.
   ///
   /// In fr, this message translates to:
-  /// **'Nouveau compte Mobile Money en vérification : {phone}'**
+  /// **'Nouveau wallet en vérification : {phone}'**
   String officineAccountWalletPending(String phone);
 
   /// No description provided for @officineAccountWalletName.
@@ -31930,6 +31930,78 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'{document} · le {date}'**
   String certIdVerifiedOn(String document, String date);
+
+  /// No description provided for @hnxEmergencyMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres numéros du pays'**
+  String get hnxEmergencyMore;
+
+  /// No description provided for @hnxEmergencyWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou n’est pas un service d’urgence : appelle directement les secours. L’appel part de ton téléphone, sans passer par Pokou.'**
+  String get hnxEmergencyWarning;
+
+  /// No description provided for @hnxEmergencyByPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'D’après ton numéro'**
+  String get hnxEmergencyByPhone;
+
+  /// No description provided for @hnxEmergencyByPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détecté par ta position · {place}'**
+  String hnxEmergencyByPosition(String place);
+
+  /// No description provided for @hnxEmergencyChosen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisi par toi'**
+  String get hnxEmergencyChosen;
+
+  /// No description provided for @hnxEmergencyPickCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis le pays'**
+  String get hnxEmergencyPickCountry;
+
+  /// No description provided for @honamCurrencyEur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Euro'**
+  String get honamCurrencyEur;
+
+  /// No description provided for @honamCurrencyXof.
+  ///
+  /// In fr, this message translates to:
+  /// **'Franc CFA'**
+  String get honamCurrencyXof;
+
+  /// No description provided for @honamPlaceSearching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche du lieu…'**
+  String get honamPlaceSearching;
+
+  /// No description provided for @courierEarnRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{min} à {max}'**
+  String courierEarnRange(String min, String max);
+
+  /// No description provided for @courierEarnCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'par course selon la distance, versés sur ton compte Mobile Money, quand tu veux, près de chez toi'**
+  String get courierEarnCaption;
+
+  /// No description provided for @courierOffered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offert'**
+  String get courierOffered;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

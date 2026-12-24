@@ -14,6 +14,7 @@ import '../../kory/presentation/kory_controller.dart' show formatFcfa;
 import '../data/honam_models.dart';
 import 'courier_join_screen.dart' show CourierOfferPrompt;
 import 'honam_controller.dart';
+import 'honam_emergency_screen.dart';
 import 'honam_order_screen.dart';
 import 'honam_orders_screen.dart';
 import 'honam_send_screen.dart';
@@ -35,6 +36,9 @@ class HonamScreen extends ConsumerStatefulWidget {
 }
 
 class _HonamScreenState extends ConsumerState<HonamScreen> {
+  // AGE_GATE: Honam est réservé aux 18 ans et plus (décision du 7 déc.) ;
+  // le contrôle d'âge du chantier G s'appellera ici, avant d'ouvrir l'envoi
+  // d'une ordonnance (et l'onglet affichera « s'ouvre à 18 ans » aux mineurs).
   void _openSend() => Navigator.of(
     context,
   ).push(MaterialPageRoute(builder: (_) => const HonamSendScreen()));
@@ -538,53 +542,35 @@ class _Emergency extends ConsumerWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final service in info.services)
+                  for (final service in info.services.take(2))
                     _EmergencyButton(
                       label: _label(l, service.key ?? ''),
                       number: service.number,
                     ),
                 ],
               ),
-              // Les alternatives (« 170 (ou 110, 111) »), touchables aussi.
-              for (final service in info.services)
-                if (service.alternatives.isNotEmpty || service.note != null)
-                  _EmergencyAlternatives(
-                    label: _label(l, service.key ?? ''),
-                    service: service,
-                  ),
             ],
-            if (info != null && info.others.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              Text(
-                l.hnxEmergencyOthers,
-                style: TextStyle(
+            // Honam patient 10 : tous les numéros du pays, et un autre pays.
+            const SizedBox(height: 6),
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: danger,
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(48, 40),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const HonamEmergencyScreen()),
+              ),
+              child: Text(
+                l.hnxEmergencyMore,
+                style: const TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                  decoration: TextDecoration.underline,
                 ),
               ),
-              for (final other in info.others) _EmergencyOther(service: other),
-            ],
-            if (info != null && info.lowReliability) ...[
-              const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.warning_amber_rounded, size: 18, color: danger),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l.hnxEmergencyLowReliability,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        height: 1.35,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ],
         ),
       ),
@@ -634,102 +620,6 @@ class _EmergencyButton extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// « Police · aussi : 110, 111 » — chaque alternative s'appelle d'un geste.
-class _EmergencyAlternatives extends StatelessWidget {
-  const _EmergencyAlternatives({required this.label, required this.service});
-
-  final String label;
-  final EmergencyNumber service;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final soft = TextStyle(fontSize: 12.5, color: AppColors.textSecondary);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 4,
-        children: [
-          Text(
-            [label, if (service.note != null) service.note!].join(' · '),
-            style: soft.copyWith(fontWeight: FontWeight.w600),
-          ),
-          if (service.alternatives.isNotEmpty)
-            Text(l.hnxEmergencyAlternatives(''), style: soft),
-          for (final number in service.alternatives)
-            InkWell(
-              onTap: () => _call(number),
-              borderRadius: BorderRadius.circular(6),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-                child: Text(
-                  number,
-                  semanticsLabel: l.hnxEmergencyCall(number),
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.feedbackDanger,
-                    decoration: TextDecoration.underline,
-                    decorationColor: AppColors.feedbackDanger,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Un autre service (« Protection civile (ANPC) : 170 »), tel que la liste
-/// de référence le nomme.
-class _EmergencyOther extends StatelessWidget {
-  const _EmergencyOther({required this.service});
-
-  final EmergencyNumber service;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final numbers = [service.number, ...service.alternatives];
-    return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              [
-                service.label ?? '',
-                if (service.note != null) service.note!,
-              ].where((part) => part.isNotEmpty).join(' · '),
-              style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
-            ),
-          ),
-          for (final number in numbers)
-            TextButton.icon(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.feedbackDanger,
-                minimumSize: const Size(48, 40),
-                visualDensity: VisualDensity.compact,
-              ),
-              onPressed: () => _call(number),
-              icon: const Icon(Icons.call, size: 16),
-              label: Text(
-                number,
-                semanticsLabel: l.hnxEmergencyCall(number),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: [FontFeature.tabularFigures()],
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }
 
 /// Les officines autour de la personne — sans jamais demander la position :

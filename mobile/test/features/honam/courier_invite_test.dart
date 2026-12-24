@@ -188,6 +188,6 @@ void main() {
     expect(find.text('5 courses d’essai offertes'), findsOneWidget);
     expect(find.text('Des premières courses simples'), findsOneWidget);
     expect(find.text('Kodjo t’a recommandé'), findsOneWidget);
-    expect(find.text('Je deviens coursier'), findsOneWidget);
+    expect(find.text('Je rejoins Win Pokou'), findsOneWidget);
   });
 }

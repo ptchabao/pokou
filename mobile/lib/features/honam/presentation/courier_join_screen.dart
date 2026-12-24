@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -147,8 +148,10 @@ class _CourierOfferScreenState extends ConsumerState<CourierOfferScreen> {
 
   Widget _body(L l, CourierOffer offer) {
     // Prix inconnu : on ne montre ni « 0 FCFA » ni une estimation fausse.
-    final knownPrice = offer.deliveryPrice;
+    final tiers = offer.deliveryTiers;
+    final knownPrice = tiers.isNotEmpty ? tiers.first : offer.deliveryPrice;
     final price = knownPrice ?? 0;
+    final maxPrice = tiers.isEmpty ? price : tiers.last;
     final rides = _ridesPerMonth.round();
     // Le pack qui couvre ce rythme : le premier qui a assez de courses.
     final pack =
@@ -156,9 +159,10 @@ class _CourierOfferScreenState extends ConsumerState<CourierOfferScreen> {
             .where((p) => p.rides == null || p.rides! >= rides)
             .firstOrNull ??
         offer.packs.lastOrNull;
-    final cost = offer.launchPeriod || pack == null
+    // Ville qui ouvre : l'adhésion est offerte, le pack reste à payer.
+    final cost = pack == null
         ? 0
-        : offer.membershipPriceTtc + pack.priceTtc;
+        : (offer.launchPeriod ? 0 : offer.membershipPriceTtc) + pack.priceTtc;
     final green = AppColors.feedbackSuccess;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -188,7 +192,14 @@ class _CourierOfferScreenState extends ConsumerState<CourierOfferScreen> {
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               Text(
-                knownPrice == null ? '—' : l.courierPerRide(formatFcfa(price)),
+                knownPrice == null
+                    ? '—'
+                    : maxPrice > price
+                    ? l.courierEarnRange(
+                        NumberFormat.decimalPattern('fr').format(price),
+                        formatFcfa(maxPrice),
+                      )
+                    : formatFcfa(price),
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 26,
@@ -197,7 +208,7 @@ class _CourierOfferScreenState extends ConsumerState<CourierOfferScreen> {
                 ),
               ),
               Text(
-                l.courierPaidByPharmacy,
+                l.courierEarnCaption,
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
             ],
@@ -246,7 +257,7 @@ class _CourierOfferScreenState extends ConsumerState<CourierOfferScreen> {
                   onChanged: (v) => setState(() => _ridesPerMonth = v),
                 ),
                 KoryLine(l.courierRides, formatFcfa(price * rides)),
-                if (pack != null && !offer.launchPeriod)
+                if (pack != null)
                   KoryLine(
                     l.courierMembershipAndPack(pack.label),
                     '−${formatFcfa(cost)}',
@@ -304,7 +315,7 @@ class _CourierOfferScreenState extends ConsumerState<CourierOfferScreen> {
         ),
         KoryLine(
           l.courierLaunchLine,
-          l.courierFree,
+          l.courierOffered,
           caption: l.courierLaunchCaption,
         ),
       ],

@@ -12,6 +12,38 @@ class HonamRepository {
     await _api.get('/honam/config') as Map<String, dynamic>,
   );
 
+  /// Les numéros d'urgence d'un pays choisi (Honam patient 10, « Changer »).
+  /// Sans [country] : le pays du numéro de la personne.
+  Future<EmergencyInfo> emergencyFor(String? country) async =>
+      EmergencyInfo.fromConfig({
+        'emergency':
+            await _api.get(
+                  country == null
+                      ? '/honam/emergency'
+                      : '/honam/emergency?country=$country',
+                )
+                as Map<String, dynamic>,
+      });
+
+  /// Les pays où Honam est ouvert et dont on connaît les numéros d'urgence.
+  Future<List<({String code, String name})>> emergencyCountries() async {
+    final json =
+        await _api.get('/honam/emergency/countries') as Map<String, dynamic>;
+    return [
+      for (final c in (json['items'] as List? ?? const []))
+        (
+          code: (c as Map)['code'] as String,
+          name: c['name'] as String? ?? c['code'] as String,
+        ),
+    ];
+  }
+
+  /// Payer depuis l'étranger (Honam patient 4b) : le montant à faire
+  /// recevoir, et sa contre-valeur dans la devise de la personne.
+  Future<HonamAbroad> abroad(int orderId) async => HonamAbroad.fromJson(
+    await _api.get('/honam/orders/$orderId/abroad') as Map<String, dynamic>,
+  );
+
   /// Efface la candidature coursier en attente (« Recommencer »). Le
   /// serveur refuse (409) pour un coursier déjà validé.
   Future<void> restartCourierApplication() =>

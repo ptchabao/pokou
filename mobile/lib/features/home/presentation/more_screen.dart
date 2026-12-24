@@ -270,9 +270,9 @@ class MoreScreen extends ConsumerWidget {
                                     courier.available
                                         ? l.courierAvailable
                                         : l.courierUnavailable,
-                                  if (courier.launchPeriod)
-                                    l.courierLaunchShort
-                                  else if (courier.unlimited)
+                                  // Même au lancement (adhésion offerte),
+                                  // les courses restantes se décomptent.
+                                  if (courier.unlimited)
                                     l.honamUnlimited
                                   else if (courier.status == 'TRIAL')
                                     l.courierTrialRidesLeftShort(

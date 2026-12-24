@@ -16,6 +16,7 @@ import '../data/honam_models.dart';
 import '../data/prescription_sharpness.dart';
 import 'honam_controller.dart';
 import 'honam_order_screen.dart';
+import 'honam_search_screen.dart';
 import 'honam_ui.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 import '../../../core/location/pokou_location.dart';
@@ -82,6 +83,11 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
   XFile? _photo;
   bool _sharp = true;
   Position? _position;
+
+  /// Honam patient 1b : les pharmacies autour d'une autre adresse (un
+  /// proche dans une autre ville ou un autre pays).
+  bool _other = false;
+  HonamPlace? _place;
   List<Pharmacy> _pharmacies = const [];
   int? _pharmacyId;
   String _address = '';
@@ -114,10 +120,24 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
     } catch (_) {
       _position = null;
     }
+    await _loadPharmacies();
+  }
+
+  double? get _lat => _other ? _place?.lat : _position?.latitude;
+  double? get _lng => _other ? _place?.lng : _position?.longitude;
+
+  /// Du plus proche au plus loin, autour de ma position ou de l'autre
+  /// adresse (dans le pays de cette adresse).
+  Future<void> _loadPharmacies() async {
+    setState(() => _loading = true);
     try {
       final items = await ref
           .read(honamRepositoryProvider)
-          .pharmacies(lat: _position?.latitude, lng: _position?.longitude);
+          .pharmacies(
+            lat: _lat,
+            lng: _lng,
+            country: _other ? _place?.countryCode : null,
+          );
       if (!mounted) return;
       setState(() {
         _pharmacies = items;
@@ -128,6 +148,50 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
     } catch (_) {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Future<void> _useMyPosition() async {
+    if (!_other) return;
+    setState(() => _other = false);
+    await _loadPharmacies();
+  }
+
+  Future<void> _useOtherAddress({bool change = false}) async {
+    if (_other && !change) return;
+    final place = await showPokouSheet<HonamPlace>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
+      builder: (_) => const _PlaceSheet(),
+    );
+    if (place == null || !mounted) return;
+    setState(() {
+      _place = place;
+      _other = true;
+    });
+    await _loadPharmacies();
+  }
+
+  /// « Chercher » : la recherche manuelle (Honam patient 9).
+  Future<void> _openSearch() async {
+    final picked = await Navigator.of(context).push<Pharmacy>(
+      MaterialPageRoute(
+        builder: (_) => HonamPharmacySearchScreen(
+          latitude: _lat,
+          longitude: _lng,
+          place: _other ? _place?.label : null,
+          country: _other ? _place?.countryCode : null,
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      if (!_pharmacies.any((p) => p.id == picked.id)) {
+        _pharmacies = [picked, ..._pharmacies];
+      }
+      _pharmacyId = picked.id;
+    });
   }
 
   @override
@@ -235,8 +299,8 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
             prescriptionMediaId: upload.id,
             address: _address.trim(),
             landmark: _landmark.trim(),
-            lat: _position?.latitude,
-            lng: _position?.longitude,
+            lat: _lat,
+            lng: _lng,
             note: _note.text.trim(),
           );
       ref.invalidate(honamOrdersProvider);
@@ -272,7 +336,103 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           _PhotoCard(photo: _photo, sharp: _sharp, onPick: _choosePhoto),
-          KorySection(l.honamUiPharmacy),
+          KorySection(
+            _other ? l.honamNearAddress : l.honamUiPharmacy,
+            trailing: l.honamSearchAction,
+            onTrailing: _openSearch,
+          ),
+          Row(
+            children: [
+              for (final (other, icon, label) in [
+                (false, Icons.my_location, l.honamMyPosition),
+                (true, Icons.search, l.honamAnotherAddress),
+              ]) ...[
+                if (other) const SizedBox(width: 8),
+                Expanded(
+                  child: _other == other
+                      ? FilledButton.icon(
+                          onPressed: other
+                              ? () => _useOtherAddress(change: true)
+                              : null,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.textPrimary,
+                            foregroundColor: AppColors.surface,
+                            disabledBackgroundColor: AppColors.textPrimary,
+                            disabledForegroundColor: AppColors.surface,
+                          ),
+                          icon: Icon(icon, size: 18),
+                          label: Text(label),
+                        )
+                      : OutlinedButton.icon(
+                          onPressed: other ? _useOtherAddress : _useMyPosition,
+                          icon: Icon(icon, size: 18),
+                          label: Text(label),
+                        ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (_other && _place != null) ...[
+            KoryCard(
+              borderColor: AppColors.accentPrimary,
+              padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.location_on_outlined,
+                    color: AppColors.accentPrimaryDark,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _place!.label,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          l.honamPlaceTitle,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => _useOtherAddress(change: true),
+                    child: Text(l.honamChange),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                l.honamRelativeHint,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ] else if (_position != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                l.honamSortedFromPosition,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
           if (_loading)
             const Center(
               child: Padding(
@@ -495,6 +655,129 @@ class _AddressSheetState extends State<_AddressSheet> {
                 _landmark.text.trim(),
               )),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Honam patient 1b : l'adresse ou le quartier d'un proche, cherché par le
+/// serveur (géocodage), pour trier les pharmacies autour de ce lieu.
+class _PlaceSheet extends ConsumerStatefulWidget {
+  const _PlaceSheet();
+
+  @override
+  ConsumerState<_PlaceSheet> createState() => _PlaceSheetState();
+}
+
+class _PlaceSheetState extends ConsumerState<_PlaceSheet> {
+  final _query = TextEditingController();
+  List<HonamPlace>? _results;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  Future<void> _search() async {
+    final text = _query.text.trim();
+    if (text.length < 2 || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final results = await ref
+          .read(honamRepositoryProvider)
+          .searchPlaces(text);
+      if (mounted) setState(() => _results = results);
+    } catch (_) {
+      if (mounted) koryToast(context, L.of(context).honamFailed);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final results = _results;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        16 + MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.honamPlaceTitle,
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              contextMenuBuilder: pokouContextMenuBuilder,
+              controller: _query,
+              autofocus: true,
+              maxLength: 120,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _search(),
+              decoration: InputDecoration(
+                hintText: l.honamPlaceHint,
+                counterText: '',
+                suffixIcon: IconButton(
+                  tooltip: l.honamSearchAction,
+                  icon: const Icon(Icons.search),
+                  onPressed: _search,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (_busy)
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  l.honamPlaceSearching,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
+              )
+            else if (results != null && results.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  l.honamPlaceNone,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
+              )
+            else if (results != null)
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 280),
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final place in results)
+                      ListTile(
+                        leading: const Icon(Icons.location_on_outlined),
+                        title: Text(place.label),
+                        subtitle: place.countryCode == null
+                            ? null
+                            : Text(place.countryCode!),
+                        onTap: () => Navigator.pop(context, place),
+                      ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),

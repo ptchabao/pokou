@@ -148,6 +148,12 @@ DELIVERY_TIERS = {
 }
 
 
+def delivery_tiers(country: Optional[str]) -> list[int]:
+    """Les prix des tranches du pays, du plus court au plus long (ce que le
+    coursier gagne par course, Coursiers 1)."""
+    return [price for _, price in DELIVERY_TIERS.get((country or "").upper(), DELIVERY_TIERS["default"])]
+
+
 def delivery_price_for(country: Optional[str], distance: Optional[float], fallback: Optional[int] = None) -> Optional[int]:
     """Le prix de la course selon la distance officine -> adresse. Sans
     distance connue, la première tranche. Au-delà de la dernière tranche, le
@@ -316,8 +322,9 @@ def carry_over_credit(db: Session, courier: CourierProfile, now: Optional[dateti
 
 
 def launch_active(db: Session, country: str, now: Optional[datetime] = None) -> bool:
-    """Les deux premiers mois de Honam dans le pays : les coursiers livrent
-    sans adhésion ni pack. Fixé par l'équipe (`honam_launch_until` dans la
+    """Les deux premiers mois de Honam dans le pays (« ville qui ouvre ») :
+    l'adhésion Win Pokou est offerte ; les 5 courses d'essai sont gratuites,
+    ensuite le coursier prend un pack (maquette du 21 déc.). Fixé par l'équipe (`honam_launch_until` dans la
     configuration du pays), jamais déduit."""
     until = country_config(db, country).get("honam_launch_until")
     if not until:
@@ -336,7 +343,8 @@ def refresh_courier(db: Session, courier: CourierProfile, now: Optional[datetime
 
 def courier_can_accept(db: Session, courier: CourierProfile) -> tuple[bool, Optional[str]]:
     """BM-03 : essai en cours, ou adhésion Win Pokou active, ET au moins une
-    course dans le pack — sauf pendant la période de lancement."""
+    course dans le pack. Pendant le lancement, l'adhésion est offerte mais
+    les courses se décomptent toujours (5 gratuites, puis le pack)."""
     status = refresh_courier(db, courier)
     if status == "SUSPENDED":
         return False, "Compte coursier suspendu"
@@ -346,9 +354,7 @@ def courier_can_accept(db: Session, courier: CourierProfile) -> tuple[bool, Opti
         # Candidature refusée par l'équipe : pas de course, même pendant
         # la période de lancement.
         return False, "Candidature non retenue"
-    if launch_active(db, courier.country):
-        return True, None
-    if status == "ENDED":
+    if status == "ENDED" and not launch_active(db, courier.country):
         return False, "Adhésion Win Pokou nécessaire"
     if rides_left(db, courier) <= 0:
         return False, "Plus de course dans votre pack : passez au pack supérieur"
@@ -367,12 +373,8 @@ def start_trial(db: Session, courier: CourierProfile) -> None:
 
 def record_ride(db: Session, courier: CourierProfile, order: HonamOrder) -> None:
     """BM-04 : une course n'est décomptée qu'à la remise validée par le code.
-    Pendant le lancement, elle est inscrite au registre sans être décomptée.
-    Une adhésion expirée entre-temps ne change rien : on ne coupe jamais une
+    Pendant le lancement aussi (seule l'adhésion y est offerte). Une adhésion expirée entre-temps ne change rien : on ne coupe jamais une
     course en cours."""
-    if launch_active(db, courier.country):
-        db.add(CourierLedgerEntry(courier_id=courier.id, kind="LAUNCH", rides=0, order_id=order.id))
-        return
     db.add(CourierLedgerEntry(
         courier_id=courier.id, kind="RIDE", rides=-1, order_id=order.id,
         period_end=courier.pack_until or courier.trial_ends_at,
