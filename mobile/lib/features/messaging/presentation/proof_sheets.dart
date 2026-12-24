@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../kory/presentation/kory_controller.dart' show formatFcfa;
+import '../../../core/platform/store_policy.dart';
 import '../../modules/shared/module_ui.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
@@ -166,7 +166,6 @@ enum ProofDisableReservedAction { pay, keep }
 Future<ProofDisableReservedAction> showProofDisableReservedSheet(
   BuildContext context, {
   required String trialOrBadgeLabel,
-  required Map<String, dynamic>? plan,
 }) async {
   final l = L.of(context);
   final choice = await showPokouSheet<ProofDisableReservedAction>(
@@ -207,41 +206,16 @@ Future<ProofDisableReservedAction> showProofDisableReservedSheet(
                 ],
               ),
             ),
-            if (plan != null) ...[
-              const SizedBox(height: 10),
-              ModuleCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      plan['label'] as String,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    Text(
-                      l.certPlanPrice(
-                        formatFcfa(plan['price_ht'] as int),
-                        formatFcfa(plan['price_ttc'] as int),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l.proofReservedNote,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
             const SizedBox(height: 16),
-            ModuleActionButton(
-              label: l.certPayAndShowBadge,
-              onPressed: () =>
-                  Navigator.pop(sheetContext, ProofDisableReservedAction.pay),
-            ),
-            const SizedBox(height: 6),
+            // Android : le statut seulement, aucun bouton de paiement.
+            if (StorePolicy.buysInApp) ...[
+              ModuleActionButton(
+                label: l.certPayAndShowBadge,
+                onPressed: () =>
+                    Navigator.pop(sheetContext, ProofDisableReservedAction.pay),
+              ),
+              const SizedBox(height: 6),
+            ],
             Center(
               child: TextButton(
                 onPressed: () => Navigator.pop(
@@ -380,10 +354,9 @@ void showProofLearnMoreSheet(BuildContext context) {
 }
 
 /// « L'autre a la main » : l'offre inférieure a voulu changer le mode
-/// preuve. On l'informe, et on l'invite à passer à l'offre de l'autre en
-/// ne payant que la différence (calculée par le serveur, voir
-/// certified.py::upgrade_offer). Sur iPhone, les achats sont masqués
-/// (StorePolicy) : l'explication seule, sans prix ni bouton.
+/// preuve. On l'informe, et sur iPhone on l'invite à passer à l'offre de
+/// l'autre par l'achat intégré (le prix est celui de l'App Store). Sur
+/// Android : l'explication seule, ni prix ni bouton de paiement.
 enum ProofUpgradeChoice { upgrade, leave }
 
 Future<ProofUpgradeChoice> showProofUpgradeSheet(
@@ -424,16 +397,6 @@ Future<ProofUpgradeChoice> showProofUpgradeSheet(
             const SizedBox(height: 10),
             Text(l.proofLowerTierBody(otherName)),
             if (offer != null) ...[
-              const SizedBox(height: 12),
-              ModuleCard(
-                child: Text(
-                  l.proofUpgradeDifference(
-                    offer['label'] as String? ?? '',
-                    formatFcfa(offer['price_ttc'] as int? ?? 0),
-                  ),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
               const SizedBox(height: 16),
               ModuleActionButton(
                 label: l.proofUpgradeAction,

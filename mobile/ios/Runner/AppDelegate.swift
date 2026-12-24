@@ -1,4 +1,5 @@
 import Flutter
+import StoreKit
 import UIKit
 
 @main
@@ -25,5 +26,78 @@ import UIKit
     }
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if placeholder { window = nil }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouStoreKit") {
+      PokouStoreKit.register(messenger: registrar.messenger())
+    }
+  }
+}
+
+/// Achats intégrés (StoreKit 2) pour Dart : produits, achat, restauration.
+///
+/// Dart reçoit la transaction SIGNÉE (JWS) : c'est le serveur qui la
+/// vérifie (backend/app/services/certified/app_store.py), l'application ne
+/// décide jamais seule qu'un achat est valable.
+enum PokouStoreKit {
+  static func register(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "pokou/storekit", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard #available(iOS 15.0, *) else {
+        result(FlutterError(code: "unavailable", message: "iOS 15 requis", details: nil))
+        return
+      }
+      let ids = (call.arguments as? [String: Any])?["ids"] as? [String] ?? []
+      let productId = (call.arguments as? [String: Any])?["id"] as? String
+      Task {
+        switch call.method {
+        case "products":
+          do {
+            let products = try await Product.products(for: ids)
+            result(products.map { ["id": $0.id, "displayPrice": $0.displayPrice, "price": ($0.price as NSDecimalNumber).doubleValue] })
+          } catch {
+            result(FlutterError(code: "products", message: error.localizedDescription, details: nil))
+          }
+        case "purchase":
+          guard let productId = productId else {
+            result(FlutterError(code: "args", message: "id manquant", details: nil))
+            return
+          }
+          do {
+            guard let product = try await Product.products(for: [productId]).first else {
+              result(FlutterError(code: "unknown_product", message: productId, details: nil))
+              return
+            }
+            switch try await product.purchase() {
+            case .success(let verification):
+              let jws = verification.jwsRepresentation
+              if case .verified(let transaction) = verification {
+                await transaction.finish()
+              }
+              result(["status": "purchased", "signed": jws])
+            case .pending:
+              result(["status": "pending"])
+            case .userCancelled:
+              result(["status": "cancelled"])
+            @unknown default:
+              result(["status": "cancelled"])
+            }
+          } catch {
+            result(FlutterError(code: "purchase", message: error.localizedDescription, details: nil))
+          }
+        case "restore":
+          do {
+            try await AppStore.sync()
+            var signed: [String] = []
+            for await entitlement in Transaction.currentEntitlements {
+              signed.append(entitlement.jwsRepresentation)
+            }
+            result(signed)
+          } catch {
+            result(FlutterError(code: "restore", message: error.localizedDescription, details: nil))
+          }
+        default:
+          result(FlutterMethodNotImplemented)
+        }
+      }
+    }
   }
 }

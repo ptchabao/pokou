@@ -19253,4 +19253,357 @@ class LEs extends L {
   @override
   String get parMineLoosen =>
       'Puedes cerrar un ajuste por tu cuenta. Para reabrir uno, tu padre o madre debe hacerlo con su código PIN.';
+
+  @override
+  String get proofKeptLead => 'Mensaje borrado, sigue visible:';
+
+  @override
+  String proofDeletedByAuthorAt(String time) {
+    return 'Borrado por su autor a las $time';
+  }
+
+  @override
+  String proofReadySubtitlePages(String name, String pages, String size) {
+    return '$name · $pages páginas · $size KB';
+  }
+
+  @override
+  String get proRecentStatus => 'Estado reciente';
+
+  @override
+  String welcomeBackBadgeActive(String badge) {
+    return 'insignia $badge activa';
+  }
+
+  @override
+  String get badgeCertifiedLabel => 'Pokou certificado';
+
+  @override
+  String get certPitchIdentity =>
+      'Tu identidad verificada y el registro de lo que te escriben.';
+
+  @override
+  String get certAdvIdentityTitle => 'Una identidad verificada';
+
+  @override
+  String get certAdvIdentityBody =>
+      'Pokou verifica tu documento de identidad. Luego muestras tu nombre verificado, o tu apodo con la insignia.';
+
+  @override
+  String get certOfferFooter =>
+      'La prueba empieza con la verificación de tu documento de identidad. La insignia aparece cuando tu suscripción está activa.';
+
+  @override
+  String get certOfferFooterIos =>
+      'Tras verificar tu documento, confirmas la prueba con la App Store. Cancelable en los ajustes del iPhone, al menos 24 h antes del fin del periodo.';
+
+  @override
+  String get certAfterTrial => 'Tras la prueba de un mes';
+
+  @override
+  String certPricePerMonth(String price) {
+    return '$price al mes';
+  }
+
+  @override
+  String certPricePerYear(String price) {
+    return '$price al año';
+  }
+
+  @override
+  String certSubscribeIos(String price) {
+    return 'Suscribirse · $price';
+  }
+
+  @override
+  String get certRestorePurchases => 'Restaurar mis compras';
+
+  @override
+  String get certPurchaseFailed => 'La compra no se completó.';
+
+  @override
+  String get certPurchasePending => 'Compra pendiente de aprobación.';
+
+  @override
+  String get certStoreUnavailable => 'La App Store no está disponible ahora.';
+
+  @override
+  String get certIdTitle => 'Verificar tu identidad';
+
+  @override
+  String get certIdSubtitle => 'Pokou certificado · antes de la prueba';
+
+  @override
+  String get certIdIntro =>
+      'Elige tu documento y fotografíalo. Sin selfie: el documento basta.';
+
+  @override
+  String get certIdCni => 'DNI';
+
+  @override
+  String get certIdPassport => 'Pasaporte';
+
+  @override
+  String get certIdVoter => 'Tarjeta de elector';
+
+  @override
+  String get certIdFrontAdd => 'Fotografiar el anverso';
+
+  @override
+  String get certIdFrontDone => 'Anverso · legible';
+
+  @override
+  String get certIdBackAdd => 'Fotografiar el reverso';
+
+  @override
+  String get certIdBackDone => 'Reverso · legible';
+
+  @override
+  String get certIdNameLabel => 'Nombre leído en tu documento';
+
+  @override
+  String get certIdNameHint =>
+      '¿Un error de lectura? Repite la foto del anverso.';
+
+  @override
+  String get certIdConsent =>
+      'Acepto que Pokou verifique mi documento para certificar mi identidad.';
+
+  @override
+  String get certIdPrivacy =>
+      'Tu documento solo sirve para esta verificación. Se cifra y se elimina 30 días después de la decisión; Pokou solo conserva tu nombre verificado y la fecha.';
+
+  @override
+  String get certIdSend => 'Enviar mi documento';
+
+  @override
+  String get certIdPendingTitle => 'Verificación en curso';
+
+  @override
+  String certIdPendingBody(String hours) {
+    return 'El soporte verifica tu documento en $hours h. Recibes una notificación al decidirse, y entonces empieza tu prueba de un mes.';
+  }
+
+  @override
+  String get certIdRejectedTitle => 'Documento por reenviar';
+
+  @override
+  String certIdRejectedBody(String note) {
+    return 'No se pudo verificar tu documento: «$note».';
+  }
+
+  @override
+  String get certIdResend => 'Enviar otro documento';
+
+  @override
+  String get certIdChoose => 'Hacer una foto';
+
+  @override
+  String get certIdFromGallery => 'Elegir de la galería';
+
+  @override
+  String get certDisplayTitle => 'Nombre verificado o apodo';
+
+  @override
+  String get certDisplaySubtitle => 'Pokou certificado · lo que ven los demás';
+
+  @override
+  String certIdVerifiedLine(String name) {
+    return 'Identidad verificada: $name';
+  }
+
+  @override
+  String get certDisplayWho => 'Lo que ven tus contactos y grupos';
+
+  @override
+  String get certDisplayName => 'Mi nombre verificado';
+
+  @override
+  String get certDisplayNameSub => 'Tu nombre, tal como figura en tu documento';
+
+  @override
+  String get certDisplayPseudo => 'Mi apodo';
+
+  @override
+  String certDisplayPseudoSub(String name) {
+    return '$name · editable en tu perfil';
+  }
+
+  @override
+  String get certDisplayNote =>
+      'Con tu apodo, todos saben que tu identidad está verificada sin ver tu nombre. La exportación fechada del modo prueba siempre lleva tu nombre verificado. Con Pro, el nombre comercial y «Gestionado por» siguen visibles.';
+
+  @override
+  String get certDisplayShownLabel => 'Mostrado';
+
+  @override
+  String get certDisplayShownName => 'Nombre verificado';
+
+  @override
+  String get certDisplayShownPseudo => 'Identidad verificada';
+
+  @override
+  String get certDisplayRow => 'Nombre verificado o apodo';
+
+  @override
+  String get certDisplayRowSub => 'Elige lo que ven los demás';
+
+  @override
+  String get certBadgeActiveBodyId =>
+      'Tus contactos ven tu insignia de identidad verificada.';
+
+  @override
+  String get certIdentityVerifiedSub => 'Identidad verificada · documento';
+
+  @override
+  String get certActiveUntilLabel => 'Activo hasta el';
+
+  @override
+  String get certPauseRow => 'Poner mi certificación en pausa';
+
+  @override
+  String certPauseRowSub(String date) {
+    return 'Reactivable hasta el $date';
+  }
+
+  @override
+  String get certPauseAppbar => 'Poner en pausa';
+
+  @override
+  String get certPauseHeading => '¿Poner tu certificación en pausa?';
+
+  @override
+  String get certPauseSub =>
+      'La reactivas cuando quieras, hasta el fin de tu suscripción.';
+
+  @override
+  String get certPauseDuring => 'Durante la pausa, se oculta';
+
+  @override
+  String get certPauseHideBadge => 'Tu insignia de identidad verificada';
+
+  @override
+  String get certPauseHideProof =>
+      'El modo prueba de los nuevos mensajes y la exportación fechada';
+
+  @override
+  String certPauseWarn(String date) {
+    return 'La pausa no prolonga tu suscripción: termina el $date, en pausa o no.';
+  }
+
+  @override
+  String get certPauseAction => 'Poner en pausa';
+
+  @override
+  String get certHeldAppbarSub => 'En pausa';
+
+  @override
+  String get certHeldTitle => 'Tu certificación está en pausa';
+
+  @override
+  String certHeldSince(String date) {
+    return 'Desde el $date. Tus contactos ya no ven tu insignia.';
+  }
+
+  @override
+  String get certHeldUntil => 'Suscripción hasta el';
+
+  @override
+  String get certHeldReactivable => 'Reactivable aún';
+
+  @override
+  String certHeldDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+      zero: 'menos de un día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get certHeldPausedLabel => 'En pausa';
+
+  @override
+  String certHeldNote(String date) {
+    return 'Después del $date, la pausa termina con tu suscripción. Pokou certificado Pro se pone en pausa igual: insignia Pro y perfil Pro ocultos.';
+  }
+
+  @override
+  String get certHeldResume => 'Reactivar mi certificación';
+
+  @override
+  String get certStoppedTitle => 'Insignia detenida';
+
+  @override
+  String certStoppedBody(String due, String since, String days) {
+    return 'Tu suscripción no se renovó el $due. Tu insignia está oculta desde el $since, tras $days días de gracia.';
+  }
+
+  @override
+  String get certStoppedStopped => 'Lo que se detiene';
+
+  @override
+  String get certStoppedBadge => 'La insignia de identidad verificada';
+
+  @override
+  String get certStoppedNote =>
+      'Tu insignia vuelve a mostrarse en cuanto se renueva tu suscripción.';
+
+  @override
+  String get certUnderstood => 'Entendido';
+
+  @override
+  String get certWithBadge => 'Con tu insignia';
+
+  @override
+  String get certWithoutBadge => 'Sin insignia';
+
+  @override
+  String get certWithBadgeShown =>
+      'Tu insignia se muestra, con tu nombre verificado por tu documento de identidad';
+
+  @override
+  String get certNoPurchaseHere =>
+      'Tu suscripción se gestiona fuera de la aplicación.';
+
+  @override
+  String get proStepActivateTitle =>
+      'Tu suscripción se activa y tu insignia se muestra';
+
+  @override
+  String get proStepActivateBody => 'Nada que pagar antes de la validación';
+
+  @override
+  String get proStepActivateBadge => 'Activación e insignia Pro';
+
+  @override
+  String get proNameShownAfterActivation =>
+      'Tu nombre comercial se muestra al activarse';
+
+  @override
+  String get proReplacesCertifiedNoDouble =>
+      'Tu insignia Pokou certificado termina: la insignia Pro la reemplaza, sin doble suscripción.';
+
+  @override
+  String get proPendingKeepShort =>
+      'Mientras tanto conservas tu insignia Pokou certificado, tus chats y el modo prueba.';
+
+  @override
+  String get proofEphemeralStops =>
+      'Los mensajes temporales se detienen en esta conversación.';
+
+  @override
+  String get proofEphemeralStopsGroup =>
+      'Los mensajes temporales se detienen en este grupo.';
+
+  @override
+  String get certIdCniLong => 'Documento de identidad';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · el $date';
+  }
 }

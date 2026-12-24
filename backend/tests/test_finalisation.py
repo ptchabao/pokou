@@ -128,7 +128,18 @@ def test_mode_preuve_a_deux(client):
     refused = client.put(f"/api/v1/messages/{b_id}/proof-mode", json={"enabled": True}, headers=a)
     assert refused.status_code == 403
 
-    client.post("/api/v1/certified/trial", headers=a)
+    # L'essai commence à la validation de la pièce d'identité : on la pose
+    # vérifiée directement.
+    from app.models.certified import CertifiedIdentity
+
+    with TestingSessionLocal() as db:
+        now = datetime.utcnow()
+        db.add(CertifiedIdentity(
+            user_id=a_id, document_type="CNI", name_read="Nom Test", consent_at=now,
+            status="APPROVED", submitted_at=now, review_due_at=now, reviewed_at=now,
+        ))
+        db.commit()
+    assert client.post("/api/v1/certified/trial", headers=a).status_code == 200
     on = client.put(f"/api/v1/messages/{b_id}/proof-mode", json={"enabled": True}, headers=a).json()
     assert on["enabled"] and on["can_disable"]
     assert on["notice"]["payload"] == {"kind": "proof_mode", "enabled": True}

@@ -1,5 +1,3 @@
-import '../../../core/platform/store_policy.dart';
-
 import 'dart:async';
 
 import '../../../core/widgets/keyboard_height.dart';
@@ -93,7 +91,6 @@ import '../../stickers/presentation/sticker_suggestion_bar.dart';
 import '../../stickers/presentation/trailing_emoji.dart';
 import '../../messaging/presentation/call_event_row.dart';
 import '../../messaging/presentation/pending_media_bubble.dart';
-import '../../home/presentation/certified_pay_screen.dart';
 import '../../messaging/presentation/proof_export_screens.dart';
 import '../../messaging/presentation/proof_sheets.dart';
 import '../../messaging/presentation/proof_widgets.dart';
@@ -835,11 +832,10 @@ class _GroupConversationScreenState
                 onPressed: () => Navigator.pop(dialogContext, false),
                 child: Text(_l.actionCancel),
               ),
-              if (!StorePolicy.hidesPaidFeatures)
-                FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  child: Text(_l.certTitle),
-                ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(_l.certTitle),
+              ),
             ],
           ),
         );
@@ -861,16 +857,8 @@ class _GroupConversationScreenState
   Future<void> _showDisableReserved() async {
     final api = ref.read(apiClientProvider);
     Map<String, dynamic> status;
-    List<Map<String, dynamic>> plans;
     try {
-      final results = await Future.wait([
-        api.get('/certified/me'),
-        api.get('/certified/offer'),
-      ]);
-      status = results[0] as Map<String, dynamic>;
-      plans =
-          (((results[1] as Map<String, dynamic>)['plans'] as List?) ?? const [])
-              .cast<Map<String, dynamic>>();
+      status = await api.get('/certified/me') as Map<String, dynamic>;
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(
@@ -880,25 +868,17 @@ class _GroupConversationScreenState
       return;
     }
     if (!mounted) return;
-    final plan = plans
-        .where((p) => !(p['code'] as String).startsWith('PRO'))
-        .where((p) => p['code'] == status['plan'])
-        .firstOrNull;
     final choice = await showProofDisableReservedSheet(
       context,
       trialOrBadgeLabel: status['status'] == 'TRIAL'
           ? _l.proofReservedTrial
           : _l.proofReservedPaidBadge,
-      plan:
-          plan ??
-          plans
-              .where((p) => !(p['code'] as String).startsWith('PRO'))
-              .firstOrNull,
     );
-    if (choice == ProofDisableReservedAction.pay && mounted && plan != null) {
+    // Android : le statut seulement ; l'achat n'existe que sur iPhone.
+    if (choice == ProofDisableReservedAction.pay && mounted) {
       await Navigator.of(
         context,
-      ).push(MaterialPageRoute(builder: (_) => CertifiedPayScreen(plan: plan)));
+      ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
     }
   }
 
@@ -2418,6 +2398,8 @@ class _GroupConversationScreenState
                                           message.senderCertifiedName,
                                     ),
                                     content: message.content,
+                                    deletedAt: message.deletedAt,
+                                    sentAt: message.createdAt,
                                     isMine: message.senderId == widget.myUserId,
                                   )
                                 else if (message.originalContent != null)

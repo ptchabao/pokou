@@ -5649,5 +5649,236 @@
   "parRequestAdvice": "إذا أزعجك شخص ما، فاحظره وتحدّث مع والدك أو مع شخص بالغ تثق به.",
   "parMineTitle": "رقابتي الأبوية",
   "parMineIntro": "يضبط والدك حسابك. يرى ما يتغيّر (جهة اتصال أو مجموعة أو اسم أو صورة)، ولا يرى رسائلك أبدًا.",
-  "parMineLoosen": "يمكنك إغلاق أي إعداد بنفسك. ولإعادة فتحه، على والدك القيام بذلك برمز PIN الخاص به."
+  "parMineLoosen": "يمكنك إغلاق أي إعداد بنفسك. ولإعادة فتحه، على والدك القيام بذلك برمز PIN الخاص به.",
+  "proofKeptLead": "رسالة محذوفة، بقيت ظاهرة:",
+  "proofDeletedByAuthorAt": "حذفها كاتبها في {time}",
+  "@proofDeletedByAuthorAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "proofReadySubtitlePages": "{name} · {pages} صفحات · {size} ك.ب",
+  "@proofReadySubtitlePages": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "proRecentStatus": "حالة حديثة",
+  "welcomeBackBadgeActive": "شارة {badge} مفعّلة",
+  "@welcomeBackBadgeActive": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeCertifiedLabel": "Pokou موثّق",
+  "certPitchIdentity": "هويتك الموثّقة، وأثر ما يُكتب إليك.",
+  "certAdvIdentityTitle": "هوية موثّقة",
+  "certAdvIdentityBody": "يتحقق Pokou من وثيقة هويتك. ثم تُظهر اسمك الموثّق أو اسمك المستعار مع الشارة.",
+  "certOfferFooter": "تبدأ التجربة بالتحقق من وثيقة هويتك. تظهر الشارة عند تفعيل اشتراكك.",
+  "certOfferFooterIos": "بعد التحقق من وثيقتك تؤكد التجربة عبر App Store. يمكن الإلغاء من إعدادات الآيفون قبل 24 ساعة على الأقل من نهاية الفترة.",
+  "certAfterTrial": "بعد التجربة لمدة شهر",
+  "certPricePerMonth": "{price} شهريًا",
+  "@certPricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certPricePerYear": "{price} سنويًا",
+  "@certPricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certSubscribeIos": "اشترك · {price}",
+  "@certSubscribeIos": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certRestorePurchases": "استعادة مشترياتي",
+  "certPurchaseFailed": "لم تكتمل عملية الشراء.",
+  "certPurchasePending": "الشراء بانتظار الموافقة.",
+  "certStoreUnavailable": "App Store غير متاح حاليًا.",
+  "certIdTitle": "التحقق من هويتك",
+  "certIdSubtitle": "Pokou موثّق · قبل التجربة",
+  "certIdIntro": "اختر وثيقتك وصوّرها. لا حاجة لصورة شخصية: الوثيقة تكفي.",
+  "certIdCni": "بطاقة الهوية",
+  "certIdPassport": "جواز السفر",
+  "certIdVoter": "بطاقة الناخب",
+  "certIdFrontAdd": "تصوير الوجه الأمامي",
+  "certIdFrontDone": "الوجه الأمامي · واضح",
+  "certIdBackAdd": "تصوير الوجه الخلفي",
+  "certIdBackDone": "الوجه الخلفي · واضح",
+  "certIdNameLabel": "الاسم المقروء في وثيقتك",
+  "certIdNameHint": "خطأ في القراءة؟ أعد تصوير الوجه الأمامي.",
+  "certIdConsent": "أوافق على أن يتحقق Pokou من وثيقتي لتوثيق هويتي.",
+  "certIdPrivacy": "تُستخدم وثيقتك لهذا التحقق فقط. تُشفَّر وتُحذف بعد 30 يومًا من القرار؛ يحتفظ Pokou باسمك الموثّق والتاريخ فقط.",
+  "certIdSend": "إرسال وثيقتي",
+  "certIdPendingTitle": "التحقق جارٍ",
+  "certIdPendingBody": "يتحقق الدعم من وثيقتك خلال {hours} ساعة. تصلك إشعار فور القرار، وتبدأ تجربتك لمدة شهر عندها.",
+  "@certIdPendingBody": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdRejectedTitle": "وثيقة يجب إعادة إرسالها",
+  "certIdRejectedBody": "تعذّر التحقق من وثيقتك: «{note}».",
+  "@certIdRejectedBody": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdResend": "إرسال وثيقة أخرى",
+  "certIdChoose": "التقاط صورة",
+  "certIdFromGallery": "اختيار من المعرض",
+  "certDisplayTitle": "الاسم الموثّق أو المستعار",
+  "certDisplaySubtitle": "Pokou موثّق · ما يراه الآخرون",
+  "certIdVerifiedLine": "الهوية موثّقة: {name}",
+  "@certIdVerifiedLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayWho": "ما يراه جهات اتصالك ومجموعاتك",
+  "certDisplayName": "اسمي الموثّق",
+  "certDisplayNameSub": "اسمك كما يظهر في وثيقتك",
+  "certDisplayPseudo": "اسمي المستعار",
+  "certDisplayPseudoSub": "{name} · قابل للتعديل في ملفك",
+  "@certDisplayPseudoSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayNote": "باسمك المستعار يعرف الجميع أن هويتك موثّقة دون رؤية اسمك. يحمل تصدير وضع الإثبات المؤرَّخ دائمًا اسمك الموثّق. مع Pro يبقى الاسم التجاري و«يديره» ظاهرين.",
+  "certDisplayShownLabel": "المعروض",
+  "certDisplayShownName": "الاسم الموثّق",
+  "certDisplayShownPseudo": "هوية موثّقة",
+  "certDisplayRow": "الاسم الموثّق أو المستعار",
+  "certDisplayRowSub": "اختر ما يراه الآخرون",
+  "certBadgeActiveBodyId": "يرى جهات اتصالك شارة الهوية الموثّقة.",
+  "certIdentityVerifiedSub": "الهوية موثّقة · الوثيقة",
+  "certActiveUntilLabel": "فعّال حتى",
+  "certPauseRow": "إيقاف توثيقي مؤقتًا",
+  "certPauseRowSub": "يمكن إعادة تفعيله حتى {date}",
+  "@certPauseRowSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAppbar": "إيقاف مؤقت",
+  "certPauseHeading": "إيقاف توثيقك مؤقتًا؟",
+  "certPauseSub": "تعيد تفعيله متى شئت حتى نهاية اشتراكك.",
+  "certPauseDuring": "خلال الإيقاف يُخفى",
+  "certPauseHideBadge": "شارة هويتك الموثّقة",
+  "certPauseHideProof": "وضع الإثبات للرسائل الجديدة والتصدير المؤرَّخ",
+  "certPauseWarn": "لا يمدّد الإيقاف اشتراكك: ينتهي في {date}، موقوفًا أم لا.",
+  "@certPauseWarn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAction": "إيقاف مؤقت",
+  "certHeldAppbarSub": "متوقف مؤقتًا",
+  "certHeldTitle": "توثيقك متوقف مؤقتًا",
+  "certHeldSince": "منذ {date}. لم يعد جهات اتصالك ترون شارتك.",
+  "@certHeldSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldUntil": "الاشتراك حتى",
+  "certHeldReactivable": "يمكن إعادة التفعيل خلال",
+  "certHeldDays": "{days, plural, =0{أقل من يوم} =1{يوم واحد} =2{يومان} few{{days} أيام} many{{days} يومًا} other{{days} يوم}}",
+  "@certHeldDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "certHeldPausedLabel": "متوقف مؤقتًا",
+  "certHeldNote": "بعد {date} ينتهي الإيقاف مع اشتراكك. يتوقف Pokou موثّق Pro بالطريقة نفسها: تُخفى شارة Pro وملف Pro.",
+  "@certHeldNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldResume": "إعادة تفعيل توثيقي",
+  "certStoppedTitle": "الشارة متوقفة",
+  "certStoppedBody": "لم يُجدَّد اشتراكك في {due}. شارتك مخفية منذ {since} بعد {days} أيام سماح.",
+  "@certStoppedBody": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "certStoppedStopped": "ما توقف",
+  "certStoppedBadge": "شارة الهوية الموثّقة",
+  "certStoppedNote": "تظهر شارتك من جديد فور تجديد اشتراكك.",
+  "certUnderstood": "فهمت",
+  "certWithBadge": "مع شارتك",
+  "certWithoutBadge": "بدون الشارة",
+  "certWithBadgeShown": "تظهر شارتك مع اسمك الموثّق بوثيقة هويتك",
+  "certNoPurchaseHere": "يُدار اشتراكك خارج التطبيق.",
+  "proStepActivateTitle": "يُفعَّل اشتراكك وتظهر شارتك",
+  "proStepActivateBody": "لا شيء يُدفع قبل التحقق",
+  "proStepActivateBadge": "التفعيل وشارة Pro",
+  "proNameShownAfterActivation": "يظهر اسمك التجاري فور التفعيل",
+  "proReplacesCertifiedNoDouble": "تنتهي شارة Pokou موثّق: تحل شارة Pro محلها دون اشتراك مزدوج.",
+  "proPendingKeepShort": "في الأثناء تحتفظ بشارة Pokou موثّق ومحادثاتك ووضع الإثبات.",
+  "proofEphemeralStops": "تتوقف الرسائل المؤقتة في هذه المحادثة.",
+  "proofEphemeralStopsGroup": "تتوقف الرسائل المؤقتة في هذه المجموعة.",
+  "certIdCniLong": "بطاقة الهوية",
+  "certIdVerifiedOn": "{document} · في {date}",
+  "@certIdVerifiedOn": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

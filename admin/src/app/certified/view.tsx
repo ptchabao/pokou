@@ -32,16 +32,34 @@ type Subscription = {
   wallet_holder_name: string | null; badge_visible: boolean; trial_ends_at: string | null
   current_period_end: string | null; first_paid_at: string | null; updated_at: string | null
 }
+type Identity = {
+  id: number; user_id: number; phone: string | null; profile_name: string | null; name_read: string
+  document_type: string; front_media_id: number | null; back_media_id: number | null
+  submitted_at: string; review_due_at: string; overdue: boolean
+}
 type Decision = "APPROVE" | "CORRECTION" | "REJECT"
 
 const PLANS: Record<string, string> = {
-  PARTICULIER_MONTHLY: "Particulier, mensuel", PARTICULIER_YEARLY: "Particulier, annuel", PRO_MONTHLY: "Pro, mensuel",
+  PARTICULIER_MONTHLY: "Particulier, mensuel", PARTICULIER_YEARLY: "Particulier, annuel", PRO_MONTHLY: "Pro, mensuel", PRO_YEARLY: "Pro, annuel",
 }
+const DOCUMENTS: Record<string, string> = { CNI: "Carte d'identité", PASSPORT: "Passeport", VOTER_CARD: "Carte d'électeur" }
 const DECISIONS: Record<Decision, string> = { APPROVE: "Approuvé", CORRECTION: "À corriger", REJECT: "Refusé" }
 const PRO_DIALOG: Record<Decision, { title: string; confirm: string }> = {
   APPROVE: { title: "Approuver ce dossier Pro ?", confirm: "Approuver" },
   CORRECTION: { title: "Demander une correction ?", confirm: "Envoyer" },
   REJECT: { title: "Refuser ce dossier ?", confirm: "Refuser" },
+}
+const ID_DIALOG: Record<"APPROVE" | "REJECT", { title: string; description: string; confirm: string }> = {
+  APPROVE: {
+    title: "Valider cette pièce d'identité ?",
+    description: "Le nom lu devient le nom vérifié et l'essai d'un mois commence. La pièce est supprimée 30 jours après la décision.",
+    confirm: "Valider",
+  },
+  REJECT: {
+    title: "Refuser cette pièce ?",
+    description: "La personne reçoit ce message : dis-lui précisément ce qui ne va pas (pièce illisible, nom différent…).",
+    confirm: "Refuser",
+  },
 }
 const SUB_DIALOG: Record<Decision, { title: string; description: string; confirm: string }> = {
   APPROVE: {
@@ -83,8 +101,12 @@ export function CertifiedView({ tab }: { tab: string }) {
   if (sstatus !== "all") sp.set("status", sstatus)
   const subs = useApi<Paged<Subscription>>(tab === "subscriptions" ? `/admin/certified/subscriptions?${sp}` : null)
 
+  const identities = useApi<{ items: Identity[] }>(tab === "identities" ? "/admin/certified/identity/pending" : null)
+
   const [pending, setPending] = React.useState<
-    { kind: "pro"; id: number; decision: Decision } | { kind: "sub"; s: Subscription; decision: Decision } | null
+    { kind: "pro"; id: number; decision: Decision } |
+    { kind: "identity"; id: number; decision: "APPROVE" | "REJECT" } |
+    { kind: "activate"; id: number; plan: "PRO_MONTHLY" | "PRO_YEARLY" } | { kind: "sub"; s: Subscription; decision: Decision } | null
   >(null)
 
   async function showDocument(id: number | null) {
@@ -93,6 +115,14 @@ export function CertifiedView({ tab }: { tab: string }) {
   }
 
   function proActions(a: Application) {
+    if (manage && a.status === "APPROVED") {
+      return (
+        <div className="flex flex-wrap justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+          <Button size="sm" variant="outline" onClick={() => setPending({ kind: "activate", id: a.id, plan: "PRO_MONTHLY" })}>Activer · mensuel</Button>
+          <Button size="sm" onClick={() => setPending({ kind: "activate", id: a.id, plan: "PRO_YEARLY" })}>Activer · annuel</Button>
+        </div>
+      )
+    }
     if (!manage || a.status !== "PENDING") return null
     return (
       <div className="flex flex-wrap justify-end gap-2" onClick={(e) => e.stopPropagation()}>
@@ -104,13 +134,17 @@ export function CertifiedView({ tab }: { tab: string }) {
   }
 
   const dialog = !pending ? null
+    : pending.kind === "identity" ? { ...ID_DIALOG[pending.decision], optional: pending.decision === "APPROVE" }
+    : pending.kind === "activate"
+      ? { title: "Activer le badge Pro ?", confirm: "Activer", optional: true,
+          description: "À faire une fois la facture du commercial réglée : le Pro ne se paie jamais dans l'application. La formule choisie court à partir d'aujourd'hui ; le badge Pokou certifié est remplacé et la personne est prévenue." }
     : pending.kind === "pro"
       ? { ...PRO_DIALOG[pending.decision], optional: pending.decision === "APPROVE",
-          description: pending.decision === "APPROVE" ? "La personne pourra souscrire la formule Pro." : "La personne reçoit ce message : dis-lui précisément ce qui ne va pas." }
+          description: pending.decision === "APPROVE" ? "Le dossier est validé ; la personne est prévenue. Active ensuite le badge Pro une fois la facture réglée." : "La personne reçoit ce message : dis-lui précisément ce qui ne va pas." }
       : { ...SUB_DIALOG[pending.decision], optional: false }
 
   return (
-    <ConsoleShell title={`Pokou certifié · ${({pro: "Dossiers Pro", subscriptions: "Abonnements"} as Record<string, string>)[tab] ?? ""}`} permission="certified.view">
+    <ConsoleShell title={`Pokou certifié · ${({pro: "Dossiers Pro", identities: "Pièces d'identité", subscriptions: "Abonnements"} as Record<string, string>)[tab] ?? ""}`} permission="certified.view">
       <Tabs value={tab}>
 
         <TabsContent value="pro" className="flex flex-col gap-3">
@@ -142,6 +176,39 @@ export function CertifiedView({ tab }: { tab: string }) {
               ) },
               { header: "Statut", cell: (a) => <StatusBadge status={a.status} /> },
               { header: "", className: "text-right", cell: proActions },
+            ]} />
+        </TabsContent>
+
+        <TabsContent value="identities" className="flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">
+            Pièce d&apos;identité envoyée pour Pokou certifié, sans selfie. Réponse promise sous 48 h ; le plus proche de son échéance en premier.
+          </p>
+          {identities.error && <p className="text-sm text-destructive">{identities.error}</p>}
+          <SimpleTable rows={identities.data?.items ?? null} empty="Aucune pièce à examiner." illustration="certified"
+            columns={[
+              { header: "Personne", cell: (i) => (
+                <div className="flex flex-col"><span className="font-medium">{i.profile_name ?? "—"}</span>
+                  <span className="text-xs text-muted-foreground">{i.phone}</span></div>
+              ) },
+              { header: "Nom lu sur la pièce", cell: (i) => i.name_read },
+              { header: "Pièce", cell: (i) => (
+                <div className="flex flex-col items-start">
+                  <span>{DOCUMENTS[i.document_type] ?? i.document_type}</span>
+                  <span className="flex gap-2">
+                    <Button size="sm" variant="link" className="h-auto px-0" onClick={() => showDocument(i.front_media_id)}>Recto</Button>
+                    {i.back_media_id && <Button size="sm" variant="link" className="h-auto px-0" onClick={() => showDocument(i.back_media_id)}>Verso</Button>}
+                  </span>
+                </div>
+              ) },
+              { header: "Échéance", cell: (i) => (
+                <div className="flex items-center gap-2">{when(i.review_due_at)}{i.overdue && <Badge variant="destructive">En retard</Badge>}</div>
+              ) },
+              { header: "", className: "text-right", cell: (i) => manage ? (
+                <div className="flex flex-wrap justify-end gap-2">
+                  <Button size="sm" variant="ghost" onClick={() => setPending({ kind: "identity", id: i.id, decision: "REJECT" })}>Refuser</Button>
+                  <Button size="sm" onClick={() => setPending({ kind: "identity", id: i.id, decision: "APPROVE" })}>Valider</Button>
+                </div>
+              ) : null },
             ]} />
         </TabsContent>
 
@@ -230,11 +297,17 @@ export function CertifiedView({ tab }: { tab: string }) {
       </Sheet>
 
       <ReasonDialog open={pending !== null} onOpenChange={(o) => !o && setPending(null)}
-        optional={dialog?.optional} destructive={pending?.decision === "REJECT"}
+        optional={dialog?.optional} destructive={pending !== null && "decision" in pending && pending.decision === "REJECT"}
         title={dialog?.title ?? ""} description={dialog?.description} confirm={dialog?.confirm ?? ""}
         onConfirm={async (note) => {
           if (!pending) return
-          if (pending.kind === "pro") {
+          if (pending.kind === "identity") {
+            await act(`/admin/certified/identity/${pending.id}/review`, { body: { decision: pending.decision, note: note || null } }, "Décision enregistrée")
+            identities.reload()
+          } else if (pending.kind === "activate") {
+            await act(`/admin/certified/pro/${pending.id}/activate`, { body: { plan: pending.plan } }, "Badge Pro activé")
+            applications.reload(); application.reload()
+          } else if (pending.kind === "pro") {
             await act(`/admin/certified/pro/${pending.id}/review`, { body: { decision: pending.decision, note: note || null } }, "Décision enregistrée")
             applications.reload(); application.reload()
           } else {

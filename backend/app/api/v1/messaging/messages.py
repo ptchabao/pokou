@@ -1261,6 +1261,12 @@ async def set_disappearing(
             detail="Durée invalide : 86400 (24 h), 604800 (7 jours) ou 7776000 (90 jours)",
         )
     contact = _require_contact(db, current_user["user_id"], contact_user_id)
+    if payload.seconds is not None and proof_mode_row(db, current_user["user_id"], contact_user_id) is not None:
+        # Mode preuve et messages éphémères ne cohabitent plus (décision du 7 déc.).
+        raise HTTPException(
+            status_code=409,
+            detail="Le mode preuve est actif : les messages éphémères sont arrêtés dans cette discussion",
+        )
     contact.disappearing_seconds = payload.seconds
     db.commit()
     return _disappearing_json(db, current_user["user_id"], contact_user_id, contact)
@@ -1438,6 +1444,12 @@ async def set_proof_mode(
         low, high = sorted((me, contact_user_id))
         row = DirectProofMode(user_low_id=low, user_high_id=high, enabled_by=me)
         db.add(row)
+        # Activer le mode preuve arrête les messages éphémères, des deux côtés
+        # (chacun est prévenu par le message système et l'écran d'activation).
+        db.query(Contact).filter(
+            ((Contact.owner_user_id == me) & (Contact.contact_user_id == contact_user_id))
+            | ((Contact.owner_user_id == contact_user_id) & (Contact.contact_user_id == me))
+        ).update({Contact.disappearing_seconds: None}, synchronize_session=False)
     else:
         db.delete(row)
         row = None

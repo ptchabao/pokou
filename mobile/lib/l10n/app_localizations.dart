@@ -31348,6 +31348,588 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Tu peux fermer un réglage seul. Pour en rouvrir un, ton parent doit le faire avec son code PIN.'**
   String get parMineLoosen;
+
+  /// No description provided for @proofKeptLead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message supprimé, resté visible :'**
+  String get proofKeptLead;
+
+  /// No description provided for @proofDeletedByAuthorAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimé par son auteur à {time}'**
+  String proofDeletedByAuthorAt(String time);
+
+  /// No description provided for @proofReadySubtitlePages.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {pages} pages · {size} Ko'**
+  String proofReadySubtitlePages(String name, String pages, String size);
+
+  /// No description provided for @proRecentStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut récent'**
+  String get proRecentStatus;
+
+  /// No description provided for @welcomeBackBadgeActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'badge {badge} actif'**
+  String welcomeBackBadgeActive(String badge);
+
+  /// No description provided for @badgeCertifiedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié'**
+  String get badgeCertifiedLabel;
+
+  /// No description provided for @certPitchIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton identité vérifiée, et la trace de ce qu\'on t\'écrit.'**
+  String get certPitchIdentity;
+
+  /// No description provided for @certAdvIdentityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une identité vérifiée'**
+  String get certAdvIdentityTitle;
+
+  /// No description provided for @certAdvIdentityBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou vérifie ta pièce d\'identité. Tu montres ensuite ton nom vérifié, ou ton pseudo avec le badge.'**
+  String get certAdvIdentityBody;
+
+  /// No description provided for @certOfferFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'essai commence par la vérification de ta pièce d\'identité. Le badge s\'affiche quand ton abonnement est activé.'**
+  String get certOfferFooter;
+
+  /// No description provided for @certOfferFooterIos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après la vérification de ta pièce, tu confirmes l\'essai avec l\'App Store. Résiliable dans les réglages de l\'iPhone, au moins 24 h avant la fin de la période.'**
+  String get certOfferFooterIos;
+
+  /// No description provided for @certAfterTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après l\'essai d\'un mois'**
+  String get certAfterTrial;
+
+  /// No description provided for @certPricePerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par mois'**
+  String certPricePerMonth(String price);
+
+  /// No description provided for @certPricePerYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par an'**
+  String certPricePerYear(String price);
+
+  /// No description provided for @certSubscribeIos.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'abonner · {price}'**
+  String certSubscribeIos(String price);
+
+  /// No description provided for @certRestorePurchases.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer mes achats'**
+  String get certRestorePurchases;
+
+  /// No description provided for @certPurchaseFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'achat n\'a pas abouti.'**
+  String get certPurchaseFailed;
+
+  /// No description provided for @certPurchasePending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achat en attente d\'approbation.'**
+  String get certPurchasePending;
+
+  /// No description provided for @certStoreUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'App Store n\'est pas disponible pour le moment.'**
+  String get certStoreUnavailable;
+
+  /// No description provided for @certIdTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier ton identité'**
+  String get certIdTitle;
+
+  /// No description provided for @certIdSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié · avant l\'essai'**
+  String get certIdSubtitle;
+
+  /// No description provided for @certIdIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis ta pièce et photographie-la. Pas de selfie : la pièce suffit.'**
+  String get certIdIntro;
+
+  /// No description provided for @certIdCni.
+  ///
+  /// In fr, this message translates to:
+  /// **'CNI'**
+  String get certIdCni;
+
+  /// No description provided for @certIdPassport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passeport'**
+  String get certIdPassport;
+
+  /// No description provided for @certIdVoter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte d\'électeur'**
+  String get certIdVoter;
+
+  /// No description provided for @certIdFrontAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographier le recto'**
+  String get certIdFrontAdd;
+
+  /// No description provided for @certIdFrontDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recto · lisible'**
+  String get certIdFrontDone;
+
+  /// No description provided for @certIdBackAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographier le verso'**
+  String get certIdBackAdd;
+
+  /// No description provided for @certIdBackDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verso · lisible'**
+  String get certIdBackDone;
+
+  /// No description provided for @certIdNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom lu sur ta pièce'**
+  String get certIdNameLabel;
+
+  /// No description provided for @certIdNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur de lecture ? Reprends la photo du recto.'**
+  String get certIdNameHint;
+
+  /// No description provided for @certIdConsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte que Pokou vérifie ma pièce pour certifier mon identité.'**
+  String get certIdConsent;
+
+  /// No description provided for @certIdPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta pièce sert seulement à cette vérification. Elle est chiffrée et supprimée 30 jours après la décision ; Pokou ne garde que ton nom vérifié et la date.'**
+  String get certIdPrivacy;
+
+  /// No description provided for @certIdSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer ma pièce'**
+  String get certIdSend;
+
+  /// No description provided for @certIdPendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification en cours'**
+  String get certIdPendingTitle;
+
+  /// No description provided for @certIdPendingBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le support vérifie ta pièce sous {hours} h. Tu reçois une notification dès la décision, et ton essai d\'un mois commence alors.'**
+  String certIdPendingBody(String hours);
+
+  /// No description provided for @certIdRejectedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce à renvoyer'**
+  String get certIdRejectedTitle;
+
+  /// No description provided for @certIdRejectedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta pièce n\'a pas pu être vérifiée : « {note} ».'**
+  String certIdRejectedBody(String note);
+
+  /// No description provided for @certIdResend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer une autre pièce'**
+  String get certIdResend;
+
+  /// No description provided for @certIdChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get certIdChoose;
+
+  /// No description provided for @certIdFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans la galerie'**
+  String get certIdFromGallery;
+
+  /// No description provided for @certDisplayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom vérifié ou pseudo'**
+  String get certDisplayTitle;
+
+  /// No description provided for @certDisplaySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié · ce que voient les autres'**
+  String get certDisplaySubtitle;
+
+  /// No description provided for @certIdVerifiedLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité vérifiée : {name}'**
+  String certIdVerifiedLine(String name);
+
+  /// No description provided for @certDisplayWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que voient tes contacts et tes groupes'**
+  String get certDisplayWho;
+
+  /// No description provided for @certDisplayName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon nom vérifié'**
+  String get certDisplayName;
+
+  /// No description provided for @certDisplayNameSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton nom, tel qu\'il figure sur ta pièce'**
+  String get certDisplayNameSub;
+
+  /// No description provided for @certDisplayPseudo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon pseudo'**
+  String get certDisplayPseudo;
+
+  /// No description provided for @certDisplayPseudoSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · modifiable dans ton profil'**
+  String certDisplayPseudoSub(String name);
+
+  /// No description provided for @certDisplayNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec ton pseudo, chacun sait que ton identité est vérifiée, sans voir ton nom. L\'export daté du mode preuve porte toujours ton nom vérifié. Avec le Pro, le nom commercial et « Géré par » restent affichés.'**
+  String get certDisplayNote;
+
+  /// No description provided for @certDisplayShownLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiché'**
+  String get certDisplayShownLabel;
+
+  /// No description provided for @certDisplayShownName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom vérifié'**
+  String get certDisplayShownName;
+
+  /// No description provided for @certDisplayShownPseudo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité vérifiée'**
+  String get certDisplayShownPseudo;
+
+  /// No description provided for @certDisplayRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom vérifié ou pseudo'**
+  String get certDisplayRow;
+
+  /// No description provided for @certDisplayRowSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis ce que voient les autres'**
+  String get certDisplayRowSub;
+
+  /// No description provided for @certBadgeActiveBodyId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes contacts voient ton badge d\'identité vérifiée.'**
+  String get certBadgeActiveBodyId;
+
+  /// No description provided for @certIdentityVerifiedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité vérifiée · carte d\'identité'**
+  String get certIdentityVerifiedSub;
+
+  /// No description provided for @certActiveUntilLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif jusqu\'au'**
+  String get certActiveUntilLabel;
+
+  /// No description provided for @certPauseRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre ma certification en pause'**
+  String get certPauseRow;
+
+  /// No description provided for @certPauseRowSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactivable jusqu\'au {date}'**
+  String certPauseRowSub(String date);
+
+  /// No description provided for @certPauseAppbar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get certPauseAppbar;
+
+  /// No description provided for @certPauseHeading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre ta certification en pause ?'**
+  String get certPauseHeading;
+
+  /// No description provided for @certPauseSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu la réactives quand tu veux, jusqu\'à la fin de ton abonnement.'**
+  String get certPauseSub;
+
+  /// No description provided for @certPauseDuring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pendant la pause, on masque'**
+  String get certPauseDuring;
+
+  /// No description provided for @certPauseHideBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge d\'identité vérifiée'**
+  String get certPauseHideBadge;
+
+  /// No description provided for @certPauseHideProof.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mode preuve des nouveaux messages et l\'export daté'**
+  String get certPauseHideProof;
+
+  /// No description provided for @certPauseWarn.
+  ///
+  /// In fr, this message translates to:
+  /// **'La pause ne prolonge pas ton abonnement : il se termine le {date}, en pause ou non.'**
+  String certPauseWarn(String date);
+
+  /// No description provided for @certPauseAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get certPauseAction;
+
+  /// No description provided for @certHeldAppbarSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get certHeldAppbarSub;
+
+  /// No description provided for @certHeldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta certification est en pause'**
+  String get certHeldTitle;
+
+  /// No description provided for @certHeldSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis le {date}. Tes contacts ne voient plus ton badge.'**
+  String certHeldSince(String date);
+
+  /// No description provided for @certHeldUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement jusqu\'au'**
+  String get certHeldUntil;
+
+  /// No description provided for @certHeldReactivable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactivable encore'**
+  String get certHeldReactivable;
+
+  /// No description provided for @certHeldDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =0{moins d\'un jour} =1{1 jour} other{{days} jours}}'**
+  String certHeldDays(int days);
+
+  /// No description provided for @certHeldPausedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get certHeldPausedLabel;
+
+  /// No description provided for @certHeldNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après le {date}, la pause s\'arrête avec ton abonnement. Pokou certifié Pro se met en pause de la même façon : badge Pro et profil Pro masqués.'**
+  String certHeldNote(String date);
+
+  /// No description provided for @certHeldResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver ma certification'**
+  String get certHeldResume;
+
+  /// No description provided for @certStoppedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badge arrêté'**
+  String get certStoppedTitle;
+
+  /// No description provided for @certStoppedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton abonnement n\'a pas été renouvelé le {due}. Ton badge est masqué depuis le {since}, après {days} jours de grâce.'**
+  String certStoppedBody(String due, String since, String days);
+
+  /// No description provided for @certStoppedStopped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui est arrêté'**
+  String get certStoppedStopped;
+
+  /// No description provided for @certStoppedBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le badge d\'identité vérifiée'**
+  String get certStoppedBadge;
+
+  /// No description provided for @certStoppedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge s\'affiche de nouveau dès que ton abonnement est renouvelé.'**
+  String get certStoppedNote;
+
+  /// No description provided for @certUnderstood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compris'**
+  String get certUnderstood;
+
+  /// No description provided for @certWithBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec ton badge'**
+  String get certWithBadge;
+
+  /// No description provided for @certWithoutBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans badge'**
+  String get certWithoutBadge;
+
+  /// No description provided for @certWithBadgeShown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge s\'affiche, avec ton nom vérifié par ta pièce d\'identité'**
+  String get certWithBadgeShown;
+
+  /// No description provided for @certNoPurchaseHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton abonnement se gère hors de l\'application.'**
+  String get certNoPurchaseHere;
+
+  /// No description provided for @proStepActivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton abonnement s\'active, ton badge s\'affiche'**
+  String get proStepActivateTitle;
+
+  /// No description provided for @proStepActivateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à régler avant la validation'**
+  String get proStepActivateBody;
+
+  /// No description provided for @proStepActivateBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activation et badge Pro'**
+  String get proStepActivateBadge;
+
+  /// No description provided for @proNameShownAfterActivation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton nom commercial s\'affiche dès l\'activation'**
+  String get proNameShownAfterActivation;
+
+  /// No description provided for @proReplacesCertifiedNoDouble.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge Pokou certifié s\'arrête : le badge Pro le remplace, sans double abonnement.'**
+  String get proReplacesCertifiedNoDouble;
+
+  /// No description provided for @proPendingKeepShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attendant, tu gardes ton badge Pokou certifié, tes discussions et le mode preuve.'**
+  String get proPendingKeepShort;
+
+  /// No description provided for @proofEphemeralStops.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messages éphémères s\'arrêtent dans cette discussion.'**
+  String get proofEphemeralStops;
+
+  /// No description provided for @proofEphemeralStopsGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messages éphémères s\'arrêtent dans ce groupe.'**
+  String get proofEphemeralStopsGroup;
+
+  /// No description provided for @certIdCniLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte d\'identité'**
+  String get certIdCniLong;
+
+  /// No description provided for @certIdVerifiedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{document} · le {date}'**
+  String certIdVerifiedOn(String document, String date);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

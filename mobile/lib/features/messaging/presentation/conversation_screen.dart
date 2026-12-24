@@ -113,7 +113,6 @@ import 'proof_sheets.dart';
 import 'disappearing_sheet.dart';
 import 'proof_widgets.dart';
 import '../../auth/presentation/auth_controller.dart';
-import '../../home/presentation/certified_pay_screen.dart';
 import '../../home/presentation/certified_screen.dart';
 import 'poll_bubble.dart';
 import 'view_once.dart';
@@ -1685,11 +1684,10 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                 onPressed: () => Navigator.pop(dialogContext, false),
                 child: Text(_l.actionCancel),
               ),
-              if (!StorePolicy.hidesPaidFeatures)
-                FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  child: Text(_l.certTitle),
-                ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(_l.certTitle),
+              ),
             ],
           ),
         );
@@ -1720,14 +1718,14 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       context,
       otherName: widget.contactName,
       upgrade: _proof.upgrade,
-      purchasesHidden: StorePolicy.hidesPaidFeatures,
+      purchasesHidden: !StorePolicy.buysInApp,
     );
     if (!mounted) return;
     final offer = _proof.upgrade;
     if (choice == ProofUpgradeChoice.upgrade && offer != null) {
-      await Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => CertifiedPayScreen(plan: offer)),
-      );
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
       if (mounted) await _reloadProof();
       return;
     }
@@ -2418,6 +2416,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                                 ? message.originalContent
                                                 : null,
                                             editedAt: message.editedAt,
+                                            deletedAt: message.deletedAt,
+                                            sentAt: message.createdAt,
                                             isMine:
                                                 message.senderId ==
                                                 widget.myUserId,

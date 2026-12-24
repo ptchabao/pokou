@@ -897,6 +897,11 @@ async def update_group(
         # portent leur échéance, figée à l'envoi. Sinon activer la
         # disparition effacerait rétroactivement des mois de conversation, et
         # la désactiver ressusciterait des messages déjà disparus des écrans.
+        if seconds is not None and group.proof_mode:
+            raise HTTPException(
+                status_code=409,
+                detail="Le mode preuve est actif : les messages éphémères sont arrêtés dans ce groupe",
+            )
         group.disappearing_seconds = seconds
 
     db.commit()
@@ -1832,6 +1837,9 @@ async def set_proof_mode(
                 status_code=403,
                 detail="Seule la personne qui l'a activé, ou un administrateur au badge payant, peut le désactiver",
             )
+    if body.enabled:
+        # Le mode preuve arrête les messages éphémères du groupe.
+        group.disappearing_seconds = None
     group.proof_mode = body.enabled
     group.proof_mode_since = datetime.utcnow() if body.enabled else None
     group.proof_mode_by = user_id if body.enabled else None

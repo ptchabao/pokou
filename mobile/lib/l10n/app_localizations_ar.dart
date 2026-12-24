@@ -19096,4 +19096,350 @@ class LAr extends L {
   @override
   String get parMineLoosen =>
       'يمكنك إغلاق أي إعداد بنفسك. ولإعادة فتحه، على والدك القيام بذلك برمز PIN الخاص به.';
+
+  @override
+  String get proofKeptLead => 'رسالة محذوفة، بقيت ظاهرة:';
+
+  @override
+  String proofDeletedByAuthorAt(String time) {
+    return 'حذفها كاتبها في $time';
+  }
+
+  @override
+  String proofReadySubtitlePages(String name, String pages, String size) {
+    return '$name · $pages صفحات · $size ك.ب';
+  }
+
+  @override
+  String get proRecentStatus => 'حالة حديثة';
+
+  @override
+  String welcomeBackBadgeActive(String badge) {
+    return 'شارة $badge مفعّلة';
+  }
+
+  @override
+  String get badgeCertifiedLabel => 'Pokou موثّق';
+
+  @override
+  String get certPitchIdentity => 'هويتك الموثّقة، وأثر ما يُكتب إليك.';
+
+  @override
+  String get certAdvIdentityTitle => 'هوية موثّقة';
+
+  @override
+  String get certAdvIdentityBody =>
+      'يتحقق Pokou من وثيقة هويتك. ثم تُظهر اسمك الموثّق أو اسمك المستعار مع الشارة.';
+
+  @override
+  String get certOfferFooter =>
+      'تبدأ التجربة بالتحقق من وثيقة هويتك. تظهر الشارة عند تفعيل اشتراكك.';
+
+  @override
+  String get certOfferFooterIos =>
+      'بعد التحقق من وثيقتك تؤكد التجربة عبر App Store. يمكن الإلغاء من إعدادات الآيفون قبل 24 ساعة على الأقل من نهاية الفترة.';
+
+  @override
+  String get certAfterTrial => 'بعد التجربة لمدة شهر';
+
+  @override
+  String certPricePerMonth(String price) {
+    return '$price شهريًا';
+  }
+
+  @override
+  String certPricePerYear(String price) {
+    return '$price سنويًا';
+  }
+
+  @override
+  String certSubscribeIos(String price) {
+    return 'اشترك · $price';
+  }
+
+  @override
+  String get certRestorePurchases => 'استعادة مشترياتي';
+
+  @override
+  String get certPurchaseFailed => 'لم تكتمل عملية الشراء.';
+
+  @override
+  String get certPurchasePending => 'الشراء بانتظار الموافقة.';
+
+  @override
+  String get certStoreUnavailable => 'App Store غير متاح حاليًا.';
+
+  @override
+  String get certIdTitle => 'التحقق من هويتك';
+
+  @override
+  String get certIdSubtitle => 'Pokou موثّق · قبل التجربة';
+
+  @override
+  String get certIdIntro =>
+      'اختر وثيقتك وصوّرها. لا حاجة لصورة شخصية: الوثيقة تكفي.';
+
+  @override
+  String get certIdCni => 'بطاقة الهوية';
+
+  @override
+  String get certIdPassport => 'جواز السفر';
+
+  @override
+  String get certIdVoter => 'بطاقة الناخب';
+
+  @override
+  String get certIdFrontAdd => 'تصوير الوجه الأمامي';
+
+  @override
+  String get certIdFrontDone => 'الوجه الأمامي · واضح';
+
+  @override
+  String get certIdBackAdd => 'تصوير الوجه الخلفي';
+
+  @override
+  String get certIdBackDone => 'الوجه الخلفي · واضح';
+
+  @override
+  String get certIdNameLabel => 'الاسم المقروء في وثيقتك';
+
+  @override
+  String get certIdNameHint => 'خطأ في القراءة؟ أعد تصوير الوجه الأمامي.';
+
+  @override
+  String get certIdConsent =>
+      'أوافق على أن يتحقق Pokou من وثيقتي لتوثيق هويتي.';
+
+  @override
+  String get certIdPrivacy =>
+      'تُستخدم وثيقتك لهذا التحقق فقط. تُشفَّر وتُحذف بعد 30 يومًا من القرار؛ يحتفظ Pokou باسمك الموثّق والتاريخ فقط.';
+
+  @override
+  String get certIdSend => 'إرسال وثيقتي';
+
+  @override
+  String get certIdPendingTitle => 'التحقق جارٍ';
+
+  @override
+  String certIdPendingBody(String hours) {
+    return 'يتحقق الدعم من وثيقتك خلال $hours ساعة. تصلك إشعار فور القرار، وتبدأ تجربتك لمدة شهر عندها.';
+  }
+
+  @override
+  String get certIdRejectedTitle => 'وثيقة يجب إعادة إرسالها';
+
+  @override
+  String certIdRejectedBody(String note) {
+    return 'تعذّر التحقق من وثيقتك: «$note».';
+  }
+
+  @override
+  String get certIdResend => 'إرسال وثيقة أخرى';
+
+  @override
+  String get certIdChoose => 'التقاط صورة';
+
+  @override
+  String get certIdFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get certDisplayTitle => 'الاسم الموثّق أو المستعار';
+
+  @override
+  String get certDisplaySubtitle => 'Pokou موثّق · ما يراه الآخرون';
+
+  @override
+  String certIdVerifiedLine(String name) {
+    return 'الهوية موثّقة: $name';
+  }
+
+  @override
+  String get certDisplayWho => 'ما يراه جهات اتصالك ومجموعاتك';
+
+  @override
+  String get certDisplayName => 'اسمي الموثّق';
+
+  @override
+  String get certDisplayNameSub => 'اسمك كما يظهر في وثيقتك';
+
+  @override
+  String get certDisplayPseudo => 'اسمي المستعار';
+
+  @override
+  String certDisplayPseudoSub(String name) {
+    return '$name · قابل للتعديل في ملفك';
+  }
+
+  @override
+  String get certDisplayNote =>
+      'باسمك المستعار يعرف الجميع أن هويتك موثّقة دون رؤية اسمك. يحمل تصدير وضع الإثبات المؤرَّخ دائمًا اسمك الموثّق. مع Pro يبقى الاسم التجاري و«يديره» ظاهرين.';
+
+  @override
+  String get certDisplayShownLabel => 'المعروض';
+
+  @override
+  String get certDisplayShownName => 'الاسم الموثّق';
+
+  @override
+  String get certDisplayShownPseudo => 'هوية موثّقة';
+
+  @override
+  String get certDisplayRow => 'الاسم الموثّق أو المستعار';
+
+  @override
+  String get certDisplayRowSub => 'اختر ما يراه الآخرون';
+
+  @override
+  String get certBadgeActiveBodyId => 'يرى جهات اتصالك شارة الهوية الموثّقة.';
+
+  @override
+  String get certIdentityVerifiedSub => 'الهوية موثّقة · الوثيقة';
+
+  @override
+  String get certActiveUntilLabel => 'فعّال حتى';
+
+  @override
+  String get certPauseRow => 'إيقاف توثيقي مؤقتًا';
+
+  @override
+  String certPauseRowSub(String date) {
+    return 'يمكن إعادة تفعيله حتى $date';
+  }
+
+  @override
+  String get certPauseAppbar => 'إيقاف مؤقت';
+
+  @override
+  String get certPauseHeading => 'إيقاف توثيقك مؤقتًا؟';
+
+  @override
+  String get certPauseSub => 'تعيد تفعيله متى شئت حتى نهاية اشتراكك.';
+
+  @override
+  String get certPauseDuring => 'خلال الإيقاف يُخفى';
+
+  @override
+  String get certPauseHideBadge => 'شارة هويتك الموثّقة';
+
+  @override
+  String get certPauseHideProof =>
+      'وضع الإثبات للرسائل الجديدة والتصدير المؤرَّخ';
+
+  @override
+  String certPauseWarn(String date) {
+    return 'لا يمدّد الإيقاف اشتراكك: ينتهي في $date، موقوفًا أم لا.';
+  }
+
+  @override
+  String get certPauseAction => 'إيقاف مؤقت';
+
+  @override
+  String get certHeldAppbarSub => 'متوقف مؤقتًا';
+
+  @override
+  String get certHeldTitle => 'توثيقك متوقف مؤقتًا';
+
+  @override
+  String certHeldSince(String date) {
+    return 'منذ $date. لم يعد جهات اتصالك ترون شارتك.';
+  }
+
+  @override
+  String get certHeldUntil => 'الاشتراك حتى';
+
+  @override
+  String get certHeldReactivable => 'يمكن إعادة التفعيل خلال';
+
+  @override
+  String certHeldDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: 'أقل من يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get certHeldPausedLabel => 'متوقف مؤقتًا';
+
+  @override
+  String certHeldNote(String date) {
+    return 'بعد $date ينتهي الإيقاف مع اشتراكك. يتوقف Pokou موثّق Pro بالطريقة نفسها: تُخفى شارة Pro وملف Pro.';
+  }
+
+  @override
+  String get certHeldResume => 'إعادة تفعيل توثيقي';
+
+  @override
+  String get certStoppedTitle => 'الشارة متوقفة';
+
+  @override
+  String certStoppedBody(String due, String since, String days) {
+    return 'لم يُجدَّد اشتراكك في $due. شارتك مخفية منذ $since بعد $days أيام سماح.';
+  }
+
+  @override
+  String get certStoppedStopped => 'ما توقف';
+
+  @override
+  String get certStoppedBadge => 'شارة الهوية الموثّقة';
+
+  @override
+  String get certStoppedNote => 'تظهر شارتك من جديد فور تجديد اشتراكك.';
+
+  @override
+  String get certUnderstood => 'فهمت';
+
+  @override
+  String get certWithBadge => 'مع شارتك';
+
+  @override
+  String get certWithoutBadge => 'بدون الشارة';
+
+  @override
+  String get certWithBadgeShown => 'تظهر شارتك مع اسمك الموثّق بوثيقة هويتك';
+
+  @override
+  String get certNoPurchaseHere => 'يُدار اشتراكك خارج التطبيق.';
+
+  @override
+  String get proStepActivateTitle => 'يُفعَّل اشتراكك وتظهر شارتك';
+
+  @override
+  String get proStepActivateBody => 'لا شيء يُدفع قبل التحقق';
+
+  @override
+  String get proStepActivateBadge => 'التفعيل وشارة Pro';
+
+  @override
+  String get proNameShownAfterActivation => 'يظهر اسمك التجاري فور التفعيل';
+
+  @override
+  String get proReplacesCertifiedNoDouble =>
+      'تنتهي شارة Pokou موثّق: تحل شارة Pro محلها دون اشتراك مزدوج.';
+
+  @override
+  String get proPendingKeepShort =>
+      'في الأثناء تحتفظ بشارة Pokou موثّق ومحادثاتك ووضع الإثبات.';
+
+  @override
+  String get proofEphemeralStops => 'تتوقف الرسائل المؤقتة في هذه المحادثة.';
+
+  @override
+  String get proofEphemeralStopsGroup =>
+      'تتوقف الرسائل المؤقتة في هذه المجموعة.';
+
+  @override
+  String get certIdCniLong => 'بطاقة الهوية';
+
+  @override
+  String certIdVerifiedOn(String document, String date) {
+    return '$document · في $date';
+  }
 }

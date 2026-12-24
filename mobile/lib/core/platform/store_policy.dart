@@ -30,7 +30,9 @@ abstract final class StorePolicy {
   static bool get _ios => debugIsIOS ?? (!kIsWeb && Platform.isIOS);
 
   /// Modules de pays masqués sur iPhone.
-  static const iosHiddenCountryModules = {'honam', 'kory_plus', 'certified'};
+  // Pokou certifié n'est plus masqué : il s'achète par l'achat intégré
+  // (StorePurchaseService).
+  static const iosHiddenCountryModules = {'honam', 'kory_plus'};
 
   /// Modules du catalogue (Plus › Modules) qui se paient : masqués sur
   /// iPhone.
@@ -42,6 +44,13 @@ abstract final class StorePolicy {
     'hype_train',
     'streak_lock',
   };
+
+  /// Les options se paient-elles DANS l'application (achat intégré) ?
+  ///
+  /// Oui sur iPhone (Apple l'impose) ; non sur Android : l'application n'y
+  /// montre que le statut, ni prix ni bouton de paiement, les options
+  /// s'achètent sur pokou.app (décision du 20 déc. 2026).
+  static bool get buysInApp => _ios;
 
   /// Les fonctions numériques payantes sont-elles masquées ici ?
   static bool get hidesPaidFeatures => _ios;

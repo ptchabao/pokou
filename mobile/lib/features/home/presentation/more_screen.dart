@@ -1,4 +1,3 @@
-import '../../../core/platform/store_policy.dart';
 import 'package:flutter/material.dart';
 import '../../settings/presentation/account_security_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -130,9 +129,7 @@ class MoreScreen extends ConsumerWidget {
         const MinorPlusBanner(),
 
         // Carte Pokou certifié (CRT-1)
-        if (!minor &&
-            !StorePolicy.hidesPaidFeatures &&
-            (lot1 || config.has('certified')))
+        if (!minor && (lot1 || config.has('certified')))
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             // Maquette Figma `.certified-card` : carte ébène en dégradé,

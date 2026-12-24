@@ -1089,7 +1089,7 @@ def certified_application_detail(
 @router.get("/certified/subscriptions")
 def certified_subscriptions(
     q: Optional[str] = Query(None, max_length=80),
-    status: Optional[str] = Query(None, pattern="^(TRIAL|ACTIVE|NAME_MISMATCH|PAUSED|EXPIRED)$"),
+    status: Optional[str] = Query(None, pattern="^(TRIAL|ACTIVE|NAME_MISMATCH|ON_HOLD|PAUSED|EXPIRED)$"),
     plan: Optional[str] = Query(None, max_length=24),
     page: int = Query(1, ge=1),
     size: int = Query(25, ge=1, le=100),

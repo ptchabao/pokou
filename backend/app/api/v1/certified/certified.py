@@ -32,7 +32,7 @@ from app.core.permissions import require_permission_claims
 from app.core.rbac import require_admin_role
 from app.core.security import get_current_user
 from app.models import (
-    CertifiedProApplication, CertifiedSubscription, MarketplacePayment, MediaAsset, Pharmacy, PharmacyStaff, User,
+    CertifiedIdentity, CertifiedProApplication, CertifiedSubscription, MarketplacePayment, MediaAsset, Pharmacy, PharmacyStaff, User,
     UserRole,
 )
 from app.services.events.outbox import record_event
@@ -47,12 +47,15 @@ PAYMENT_KIND = "CERTIFIED_SUBSCRIPTION"
 TRIAL_DAYS = 30
 #: Le support répond à un dossier Pro sous 48 h (maquette Pro 3).
 PRO_REVIEW_HOURS = 48
-PRO_PLANS = {"PRO_MONTHLY"}
+PRO_PLANS = {"PRO_MONTHLY", "PRO_YEARLY"}
 
 PLANS = {
     "PARTICULIER_MONTHLY": {"label": "Particulier, mensuel", "price_ht": 500, "days": 30},
     "PARTICULIER_YEARLY": {"label": "Particulier, annuel", "price_ht": 5000, "days": 365},
-    "PRO_MONTHLY": {"label": "Pro, mensuel", "price_ht": 2500, "days": 30},
+    # Pro : 3 500 FCFA par mois ou 35 000 par an (décision du 17 déc.),
+    # facturé par le commercial — jamais payé dans l'application.
+    "PRO_MONTHLY": {"label": "Pro, mensuel", "price_ht": 3500, "days": 30},
+    "PRO_YEARLY": {"label": "Pro, annuel", "price_ht": 35000, "days": 365},
 }
 
 
@@ -126,8 +129,10 @@ def names_match(profile_name: Optional[str], wallet_name: Optional[str]) -> bool
 
 
 def _ttc(db: Session, user: User, price_ht: int) -> tuple[float, int]:
-    rate = country_config(db, country_of_phone(user.phone)).get("vat_rate") or 0
-    return rate, int(round(price_ht * (1 + rate)))
+    """Aucune TVA (décision du 21 déc.) : P & Associés ne la collecte pas, le
+    prix est le prix. Les champs `vat_rate` et `price_ttc` restent dans les
+    réponses pour les anciennes versions de l'application."""
+    return 0, int(price_ht)
 
 
 def _user(db: Session, user_id: int) -> User:
@@ -151,6 +156,9 @@ def refresh_status(sub: CertifiedSubscription, now: Optional[datetime] = None) -
     now = now or datetime.utcnow()
     if sub.status == "TRIAL" and sub.trial_ends_at and sub.trial_ends_at < now:
         sub.status = "EXPIRED"
+    elif sub.status == "ON_HOLD" and sub.current_period_end and sub.current_period_end < now:
+        # La pause ne prolonge pas l'abonnement : il se termine à sa date.
+        sub.status = "PAUSED"
     elif (
         sub.status in ("ACTIVE", "NAME_MISMATCH")
         and sub.current_period_end
@@ -212,11 +220,18 @@ def _status_json(db: Session, user: User, sub: Optional[CertifiedSubscription]) 
         # mode preuve d'un groupe en tant qu'administrateur.
         "paid": bool(sub and sub.first_paid_at and sub.status in ("ACTIVE", "NAME_MISMATCH")),
         "trial_available": sub is None,
+        "identity_required": sub is None and not _identity_approved(db, user.id),
         # Écran « 3. Badge actif » : qui a vérifié le nom, et le montant du
         # prochain paiement (sa date est `current_period_end`).
         "wallet_operator": sub.wallet_operator if sub else None,
         "plan_price_ttc": _ttc(db, user, PLANS[sub.plan]["price_ht"])[1] if sub and sub.plan in PLANS else None,
         "invoice_available": _last_payment(db, user.id) is not None,
+        # Pause volontaire, nom vérifié ou pseudo, pièce d'identité.
+        "on_hold": bool(sub and sub.status == "ON_HOLD"),
+        "held_at": sub.held_at.isoformat() if sub and sub.held_at else None,
+        "badge_display": user.badge_display or "NAME",
+        "verified_name": user.verified_name,
+        "identity": _identity_json(_identity(db, user.id)),
     }
 
 
@@ -289,6 +304,9 @@ def start_trial(current_user: dict = Depends(get_current_user), db: Session = De
     user = _user(db, current_user["user_id"])
     if _subscription(db, user.id) is not None:
         raise HTTPException(status_code=409, detail="L'essai a déjà été utilisé")
+    if not _identity_approved(db, user.id):
+        # L'essai commence par la vérification de la pièce (maquette 1).
+        raise HTTPException(status_code=409, detail="Vérifie d'abord ton identité : l'essai commence à la validation de ta pièce")
     sub = CertifiedSubscription(
         user_id=user.id, status="TRIAL",
         trial_ends_at=datetime.utcnow() + timedelta(days=TRIAL_DAYS),
@@ -476,7 +494,11 @@ def apply_confirmed_payment(db: Session, payment) -> dict | None:
     # Le nom saisi à l'écran « Vérifier et payer » l'emporte sur celui du
     # profil, et ne devient le nom affiché qu'une fois vérifié.
     declared = metadata.get("declared_name") or (user.full_name if user else None)
-    if names_match(declared, sub.wallet_holder_name):
+    if _identity_approved(db, payment.user_id):
+        # La pièce d'identité a vérifié le nom : le compte Mobile Money qui
+        # paie peut porter un autre nom (il est rattaché au profil).
+        sub.status = "ACTIVE"
+    elif names_match(declared, sub.wallet_holder_name):
         sub.status = "ACTIVE"
         if user is not None and declared:
             user.full_name = declared
@@ -704,10 +726,357 @@ def pro_review(
     db.add(AuditLog(user_id=current_user["user_id"], action="certified_pro_review", entity_type="certified_pro",
                     entity_id=application.id, changes={"decision": decision, "note": application.review_note}))
     messages = {
-        "APPROVE": "Ton dossier Pro est validé : tu peux souscrire la formule Pro.",
+        "APPROVE": "Ton dossier Pro est validé. Ton badge Pro s'active dès que ton abonnement est réglé auprès de ton commercial.",
         "CORRECTION": f"Ton justificatif Pro est à corriger : {application.review_note}",
         "REJECT": f"Ton dossier Pro n'a pas été retenu. Motif : « {application.review_note} »",
     }
     notify(db, [application.user_id], service="certified", title="Pokou certifié Pro", body=messages[decision], route="certified/pro")
+    db.commit()
+    return _pro_json(application)
+
+
+# ── Pièce d'identité, nom vérifié ou pseudo, pause (maquette du 21 déc.) ──
+
+#: Les pièces acceptées (maquette « Vérifier ton identité ») : CNI, passeport,
+#: carte d'électeur. Une pièce suffit, sans selfie.
+IDENTITY_DOCUMENTS = {"CNI", "PASSPORT", "VOTER_CARD"}
+IDENTITY_REVIEW_HOURS = 48
+#: La pièce est supprimée 30 jours après la décision ; Pokou garde le nom
+#: vérifié et la date.
+IDENTITY_RETENTION_DAYS = 30
+
+
+def _identity(db: Session, user_id: int) -> Optional[CertifiedIdentity]:
+    return db.query(CertifiedIdentity).filter(CertifiedIdentity.user_id == user_id).first()
+
+
+def _identity_approved(db: Session, user_id: int) -> bool:
+    identity = _identity(db, user_id)
+    return identity is not None and identity.status == "APPROVED"
+
+
+def _identity_json(identity: Optional[CertifiedIdentity]) -> dict:
+    if identity is None:
+        return {"status": "NONE", "review_hours": IDENTITY_REVIEW_HOURS}
+    return {
+        "status": identity.status,
+        "document_type": identity.document_type,
+        "submitted_at": identity.submitted_at.isoformat(),
+        "review_due_at": identity.review_due_at.isoformat(),
+        "reviewed_at": identity.reviewed_at.isoformat() if identity.reviewed_at else None,
+        "review_note": identity.review_note if identity.status == "REJECTED" else None,
+        "review_hours": IDENTITY_REVIEW_HOURS,
+    }
+
+
+class IdentityBody(BaseModel):
+    document_type: str = Field(..., max_length=12)
+    front_media_id: int
+    back_media_id: Optional[int] = None
+    #: « Nom lu sur ta pièce ».
+    name: str = Field(..., min_length=2, max_length=160)
+    #: « J'accepte que Pokou vérifie ma pièce pour certifier mon identité. »
+    consent: bool
+
+
+@router.get("/identity")
+def identity_status(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    user = _user(db, current_user["user_id"])
+    return _identity_json(_identity(db, user.id))
+
+
+@router.post("/identity")
+def identity_submit(body: IdentityBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Envoyer (ou renvoyer, après un refus) la pièce d'identité."""
+    user = _user(db, current_user["user_id"])
+    document_type = body.document_type.strip().upper()
+    if document_type not in IDENTITY_DOCUMENTS:
+        raise HTTPException(status_code=422, detail="Pièce inconnue : CNI, passeport ou carte d'électeur")
+    if not body.consent:
+        raise HTTPException(status_code=422, detail="Ton accord est nécessaire pour vérifier la pièce")
+    identity = _identity(db, user.id)
+    if identity is not None and identity.status in ("PENDING", "APPROVED"):
+        raise HTTPException(status_code=409, detail="Ta pièce est déjà en cours de vérification ou vérifiée")
+    media_ids = [body.front_media_id] + ([body.back_media_id] if body.back_media_id else [])
+    found = {
+        m.id for m in db.query(MediaAsset).filter(MediaAsset.id.in_(media_ids), MediaAsset.uploader_id == user.id).all()
+    }
+    if found != set(media_ids):
+        raise HTTPException(status_code=404, detail="Photo de la pièce introuvable")
+    now = datetime.utcnow()
+    if identity is None:
+        identity = CertifiedIdentity(user_id=user.id)
+        db.add(identity)
+    identity.document_type = document_type
+    identity.front_media_id = body.front_media_id
+    identity.back_media_id = body.back_media_id
+    identity.name_read = body.name.strip()
+    identity.consent_at = now
+    identity.status = "PENDING"
+    identity.review_note = None
+    identity.submitted_at = now
+    identity.review_due_at = now + timedelta(hours=IDENTITY_REVIEW_HOURS)
+    identity.reviewed_at = None
+    identity.documents_purged_at = None
+    db.flush()
+    record_event(db, "analytics.events", "certified.identity.submitted", {"user_id": user.id}, key=f"user-{user.id}")
+    db.commit()
+    return _identity_json(identity)
+
+
+class DisplayBody(BaseModel):
+    #: NAME : le nom vérifié ; PSEUDO : le nom du profil (identité vérifiée).
+    mode: str
+
+
+@router.post("/display")
+def set_display(body: DisplayBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """« Nom vérifié ou pseudo » : ce que les autres voient avec le badge."""
+    user = _user(db, current_user["user_id"])
+    mode = body.mode.strip().upper()
+    if mode not in ("NAME", "PSEUDO"):
+        raise HTTPException(status_code=422, detail="Choix inconnu : NAME ou PSEUDO")
+    if not user.verified_name:
+        raise HTTPException(status_code=409, detail="Ton identité n'est pas encore vérifiée")
+    user.badge_display = mode
+    db.commit()
+    return _status_json(db, user, _subscription(db, user.id))
+
+
+@router.post("/pause")
+def pause_certification(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Pause volontaire : le badge et le mode preuve des nouveaux messages
+    s'arrêtent, l'abonnement n'est PAS prolongé. Réactivable jusqu'à sa fin."""
+    user = _user(db, current_user["user_id"])
+    sub = _subscription(db, user.id)
+    if sub is None or refresh_status(sub) not in ("ACTIVE", "NAME_MISMATCH"):
+        raise HTTPException(status_code=409, detail="Seul un abonnement en cours se met en pause")
+    sub.status = "ON_HOLD"
+    sub.held_at = datetime.utcnow()
+    _apply_badge(user, sub)
+    db.commit()
+    return _status_json(db, user, sub)
+
+
+@router.post("/resume")
+def resume_certification(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    user = _user(db, current_user["user_id"])
+    sub = _subscription(db, user.id)
+    if sub is None or refresh_status(sub) != "ON_HOLD":
+        raise HTTPException(status_code=409, detail="Ta certification n'est pas en pause")
+    sub.status = "ACTIVE"
+    sub.held_at = None
+    _apply_badge(user, sub)
+    db.commit()
+    return _status_json(db, user, sub)
+
+
+# ── Achat intégré iPhone ────────────────────────────────────────────────
+
+
+class AppStoreBody(BaseModel):
+    #: La transaction signée (JWS) que StoreKit 2 remet à l'application.
+    signed_transaction: str = Field(..., min_length=20, max_length=20000)
+
+
+def _iap_products() -> dict[str, str]:
+    from app.core.config import get_settings
+
+    settings = get_settings()
+
+    return {
+        settings.iap_product_certified_monthly: "PARTICULIER_MONTHLY",
+        settings.iap_product_certified_yearly: "PARTICULIER_YEARLY",
+    }
+
+
+@router.get("/app-store/products")
+def app_store_products(current_user: dict = Depends(get_current_user)):
+    """Les identifiants des produits App Store Connect, pour l'iPhone."""
+    return {"products": [{"product_id": pid, "plan": plan} for pid, plan in _iap_products().items()]}
+
+
+@router.post("/app-store/verify")
+def app_store_verify(body: AppStoreBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Accorde l'abonnement après vérification de la signature d'Apple."""
+    from app.core.config import get_settings
+
+    settings = get_settings()
+    from app.services.certified.app_store import InvalidTransaction, verify_signed_transaction
+
+    user = _user(db, current_user["user_id"])
+    products = _iap_products()
+    try:
+        tx = verify_signed_transaction(
+            body.signed_transaction, bundle_id=settings.apple_bundle_id, products=products.keys(),
+        )
+    except InvalidTransaction as exc:
+        raise HTTPException(status_code=422, detail=f"Achat non vérifié : {exc}")
+    if not _identity_approved(db, user.id):
+        raise HTTPException(status_code=409, detail="Vérifie d'abord ton identité")
+    if tx.get("revocationDate"):
+        # Remboursé par Apple ou retiré du partage familial.
+        raise HTTPException(status_code=422, detail="Achat non vérifié : cet achat a été annulé par Apple")
+    plan_code = products[tx["productId"]]
+    plan = PLANS[plan_code]
+    transaction_id = str(tx.get("originalTransactionId") or tx.get("transactionId"))[:64]
+    other = (
+        db.query(CertifiedSubscription)
+        .filter(
+            CertifiedSubscription.app_store_original_transaction_id == transaction_id,
+            CertifiedSubscription.user_id != user.id,
+        )
+        .first()
+    )
+    if other is not None:
+        # Un abonnement App Store ne certifie qu'un seul compte Pokou.
+        raise HTTPException(status_code=409, detail="Cet achat App Store est déjà rattaché à un autre compte Pokou")
+    expires_ms = tx.get("expiresDate")
+    now = datetime.utcnow()
+    sub = _subscription(db, user.id)
+    if sub is None:
+        sub = CertifiedSubscription(user_id=user.id)
+        db.add(sub)
+    end = datetime.utcfromtimestamp(int(expires_ms) / 1000) if expires_ms else now + timedelta(days=plan["days"])
+    if end <= now:
+        raise HTTPException(status_code=422, detail="Cet abonnement est déjà échu")
+    sub.plan = plan_code
+    sub.current_period_end = max(end, sub.current_period_end or end)
+    sub.first_paid_at = sub.first_paid_at or now
+    sub.wallet_operator = "App Store"
+    sub.app_store_original_transaction_id = transaction_id
+    sub.status = "ACTIVE"
+    sub.held_at = None
+    _apply_badge(user, sub)
+    record_event(
+        db, "analytics.events", "certified.subscription.paid",
+        {"user_id": user.id, "plan": plan_code, "status": sub.status, "source": "app_store", "transaction": transaction_id,
+         "environment": tx.get("environment")},
+        key=f"user-{user.id}",
+    )
+    db.commit()
+    return _status_json(db, user, sub)
+
+
+# ── Console : pièces d'identité et activation du Pro ────────────────────
+
+
+class IdentityReviewBody(BaseModel):
+    decision: str  # APPROVE|REJECT
+    note: Optional[str] = Field(None, max_length=500)
+    #: Le nom lu sur la pièce, si le support le corrige.
+    name: Optional[str] = Field(None, max_length=160)
+
+
+@admin_router.get("/identity/pending")
+def identity_pending(current_user: dict = Depends(require_permission_claims("certified.view")), db: Session = Depends(get_db)):
+    rows = (
+        db.query(CertifiedIdentity).filter(CertifiedIdentity.status == "PENDING")
+        .order_by(CertifiedIdentity.review_due_at).all()
+    )
+    now = datetime.utcnow()
+    people = {u.id: u for u in db.query(User).filter(User.id.in_([r.user_id for r in rows])).all()} if rows else {}
+    return {"items": [{
+        "id": r.id, "user_id": r.user_id, "phone": people[r.user_id].phone if r.user_id in people else None,
+        "profile_name": people[r.user_id].full_name if r.user_id in people else None,
+        "name_read": r.name_read, "document_type": r.document_type,
+        "front_media_id": r.front_media_id, "back_media_id": r.back_media_id,
+        "submitted_at": r.submitted_at.isoformat(), "review_due_at": r.review_due_at.isoformat(),
+        "overdue": r.review_due_at < now,
+    } for r in rows]}
+
+
+@admin_router.post("/identity/{identity_id}/review")
+def identity_review(
+    identity_id: int, body: IdentityReviewBody,
+    current_user: dict = Depends(require_permission_claims("certified.manage")), db: Session = Depends(get_db),
+):
+    from app.models import AuditLog
+    from app.services.notifications.inbox import notify
+
+    identity = db.query(CertifiedIdentity).filter(CertifiedIdentity.id == identity_id).first()
+    if identity is None or identity.status != "PENDING":
+        raise HTTPException(status_code=404, detail="Pièce introuvable")
+    decision = body.decision.upper()
+    if decision not in ("APPROVE", "REJECT"):
+        raise HTTPException(status_code=422, detail="Décision inconnue")
+    note = (body.note or "").strip() or None
+    if decision == "REJECT" and not note:
+        raise HTTPException(status_code=422, detail="Dis à la personne ce qui ne va pas (pièce illisible, nom différent…)")
+    now = datetime.utcnow()
+    user = db.query(User).filter(User.id == identity.user_id).first()
+    identity.status = "APPROVED" if decision == "APPROVE" else "REJECTED"
+    identity.review_note = note
+    identity.reviewed_at = now
+    identity.reviewer_id = current_user["user_id"]
+    if body.name and body.name.strip():
+        identity.name_read = body.name.strip()
+    if decision == "APPROVE" and user is not None:
+        user.verified_name = identity.name_read
+        sub = _subscription(db, user.id)
+        if sub is None:
+            # L'essai commence à la validation de la pièce.
+            sub = CertifiedSubscription(
+                user_id=user.id, status="TRIAL", trial_ends_at=now + timedelta(days=TRIAL_DAYS),
+            )
+            db.add(sub)
+            message = f"Ton identité est vérifiée. Ton essai d'un mois commence : le mode preuve est ouvert."
+        else:
+            if sub.status == "NAME_MISMATCH":
+                sub.status = "ACTIVE"
+            message = "Ton identité est vérifiée : ton badge Pokou certifié affiche ton nom vérifié."
+        db.flush()
+        _apply_badge(user, sub)
+    elif decision == "APPROVE":
+        message = "Ton identité est vérifiée."
+    else:
+        message = f"Ta pièce d'identité n'a pas pu être vérifiée : {note}. Tu peux en envoyer une autre."
+    db.add(AuditLog(user_id=current_user["user_id"], action="certified_identity_review", entity_type="certified_identity",
+                    entity_id=identity.id, changes={"decision": decision, "note": note}))
+    notify(db, [identity.user_id], service="certified", title="Pokou certifié", body=message, route="certified")
+    db.commit()
+    return _identity_json(identity)
+
+
+class ProActivateBody(BaseModel):
+    plan: str = "PRO_MONTHLY"
+
+
+@admin_router.post("/pro/{application_id}/activate")
+def pro_activate(
+    application_id: int, body: ProActivateBody,
+    current_user: dict = Depends(require_permission_claims("certified.manage")), db: Session = Depends(get_db),
+):
+    """Active le badge Pro une fois la facture du commercial réglée : le Pro
+    ne se paie jamais dans l'application (décision du 20 déc.)."""
+    from app.models import AuditLog
+    from app.services.notifications.inbox import notify
+
+    application = db.query(CertifiedProApplication).filter(CertifiedProApplication.id == application_id).first()
+    if application is None or application.status != "APPROVED":
+        raise HTTPException(status_code=404, detail="Dossier validé introuvable")
+    if body.plan not in PRO_PLANS:
+        raise HTTPException(status_code=422, detail="Formule Pro inconnue")
+    user = db.query(User).filter(User.id == application.user_id).first()
+    plan = PLANS[body.plan]
+    now = datetime.utcnow()
+    sub = _subscription(db, application.user_id)
+    if sub is None:
+        sub = CertifiedSubscription(user_id=application.user_id)
+        db.add(sub)
+    sub.plan = body.plan
+    sub.status = "ACTIVE"
+    sub.held_at = None
+    start = sub.current_period_end if sub.current_period_end and sub.current_period_end > now else now
+    sub.current_period_end = start + timedelta(days=plan["days"])
+    sub.first_paid_at = sub.first_paid_at or now
+    if application.pro_since is None:
+        application.pro_since = now
+    if user is not None:
+        _apply_badge(user, sub)
+    db.add(AuditLog(user_id=current_user["user_id"], action="certified_pro_activate", entity_type="certified_pro",
+                    entity_id=application.id, changes={"plan": body.plan}))
+    notify(db, [application.user_id], service="certified", title="Pokou certifié Pro",
+           body="Ton badge Pro est activé : ton nom commercial s'affiche.", route="certified")
     db.commit()
     return _pro_json(application)

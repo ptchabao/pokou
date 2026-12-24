@@ -37,6 +37,17 @@ class CertifiedSubscription(Base):
     #: expiration ne retire que ce qu'elle a posé : une certification
     #: accordée par l'équipe survit à la fin de l'abonnement.
     badge_granted = Column(Boolean, default=False, nullable=False)
+    #: Les rappels déjà envoyés : {étape: échéance}, pour ne les envoyer
+    #: qu'une fois par échéance (voir services/certified/reminders.py).
+    reminders_sent = Column(JSON, nullable=True)
+    #: Pause volontaire (maquette « Mettre en pause ») : le badge et le mode
+    #: preuve des nouveaux messages s'arrêtent, l'abonnement continue de
+    #: courir ; réactivable jusqu'à `current_period_end`. Statut ON_HOLD.
+    held_at = Column(DateTime, nullable=True)
+    #: Achat intégré iPhone : l'identifiant d'origine de la transaction
+    #: Apple (`originalTransactionId`). Un même achat ne certifie qu'un seul
+    #: compte Pokou (pas de rejeu d'un reçu sur un autre compte).
+    app_store_original_transaction_id = Column(String(64), nullable=True, index=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
@@ -82,3 +93,32 @@ class CertifiedProApplication(Base):
     review_due_at = Column(DateTime, nullable=False)
     reviewed_at = Column(DateTime, nullable=True)
     reviewer_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class CertifiedIdentity(Base):
+    """La pièce d'identité qui vérifie le nom (maquette « Pokou certifié 8 »).
+
+    Sans selfie : la pièce suffit. Le support compare le nom lu sur la pièce
+    au nom saisi ; la pièce est chiffrée et supprimée 30 jours après la
+    décision (voir services/certified/reminders.py::purge_identity_documents).
+    Pokou ne garde que le nom vérifié et la date.
+    """
+    __tablename__ = "certified_identities"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
+    #: CNI | PASSPORT | VOTER_CARD
+    document_type = Column(String(12), nullable=False)
+    front_media_id = Column(Integer, ForeignKey("media_assets.id", ondelete="SET NULL"), nullable=True)
+    back_media_id = Column(Integer, ForeignKey("media_assets.id", ondelete="SET NULL"), nullable=True)
+    #: « Nom lu sur ta pièce », corrigeable par la personne.
+    name_read = Column(String(160), nullable=False)
+    consent_at = Column(DateTime, nullable=False)
+    #: PENDING | APPROVED | REJECTED
+    status = Column(String(10), nullable=False, default="PENDING", index=True)
+    review_note = Column(String(500), nullable=True)
+    submitted_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    review_due_at = Column(DateTime, nullable=False)
+    reviewed_at = Column(DateTime, nullable=True)
+    reviewer_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    documents_purged_at = Column(DateTime, nullable=True)

@@ -5705,5 +5705,236 @@
   "parRequestAdvice": "If someone makes you uncomfortable, block them and talk to your parent or a trusted adult.",
   "parMineTitle": "My parental control",
   "parMineIntro": "Your parent sets up your account. They see what changes (new contact, group, name, photo), never your messages.",
-  "parMineLoosen": "You can close a setting on your own. To reopen one, your parent must do it with their PIN code."
+  "parMineLoosen": "You can close a setting on your own. To reopen one, your parent must do it with their PIN code.",
+  "proofKeptLead": "Deleted message, still visible:",
+  "proofDeletedByAuthorAt": "Deleted by its author at {time}",
+  "@proofDeletedByAuthorAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "proofReadySubtitlePages": "{name} · {pages} pages · {size} KB",
+  "@proofReadySubtitlePages": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "proRecentStatus": "Recent status",
+  "welcomeBackBadgeActive": "{badge} badge active",
+  "@welcomeBackBadgeActive": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeCertifiedLabel": "Pokou certified",
+  "certPitchIdentity": "Your verified identity, and a record of what people write to you.",
+  "certAdvIdentityTitle": "A verified identity",
+  "certAdvIdentityBody": "Pokou checks your ID document. You then show your verified name, or your nickname with the badge.",
+  "certOfferFooter": "The trial starts with the check of your ID document. The badge appears once your subscription is active.",
+  "certOfferFooterIos": "After your ID check, you confirm the trial with the App Store. Cancel in iPhone settings at least 24 h before the period ends.",
+  "certAfterTrial": "After the one-month trial",
+  "certPricePerMonth": "{price} per month",
+  "@certPricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certPricePerYear": "{price} per year",
+  "@certPricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certSubscribeIos": "Subscribe · {price}",
+  "@certSubscribeIos": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certRestorePurchases": "Restore my purchases",
+  "certPurchaseFailed": "The purchase did not go through.",
+  "certPurchasePending": "Purchase waiting for approval.",
+  "certStoreUnavailable": "The App Store is not available right now.",
+  "certIdTitle": "Verify your identity",
+  "certIdSubtitle": "Pokou certified · before the trial",
+  "certIdIntro": "Choose your document and photograph it. No selfie: the document is enough.",
+  "certIdCni": "ID card",
+  "certIdPassport": "Passport",
+  "certIdVoter": "Voter card",
+  "certIdFrontAdd": "Photograph the front",
+  "certIdFrontDone": "Front · readable",
+  "certIdBackAdd": "Photograph the back",
+  "certIdBackDone": "Back · readable",
+  "certIdNameLabel": "Name read on your document",
+  "certIdNameHint": "A reading error? Retake the photo of the front.",
+  "certIdConsent": "I agree that Pokou checks my document to certify my identity.",
+  "certIdPrivacy": "Your document is only used for this check. It is encrypted and deleted 30 days after the decision; Pokou only keeps your verified name and the date.",
+  "certIdSend": "Send my document",
+  "certIdPendingTitle": "Check in progress",
+  "certIdPendingBody": "Support checks your document within {hours} h. You get a notification as soon as it is decided, and your one-month trial then begins.",
+  "@certIdPendingBody": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdRejectedTitle": "Document to resend",
+  "certIdRejectedBody": "Your document could not be verified: “{note}”.",
+  "@certIdRejectedBody": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdResend": "Send another document",
+  "certIdChoose": "Take a photo",
+  "certIdFromGallery": "Choose from gallery",
+  "certDisplayTitle": "Verified name or nickname",
+  "certDisplaySubtitle": "Pokou certified · what others see",
+  "certIdVerifiedLine": "Identity verified: {name}",
+  "@certIdVerifiedLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayWho": "What your contacts and groups see",
+  "certDisplayName": "My verified name",
+  "certDisplayNameSub": "Your name, as it appears on your document",
+  "certDisplayPseudo": "My nickname",
+  "certDisplayPseudoSub": "{name} · editable in your profile",
+  "@certDisplayPseudoSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayNote": "With your nickname, everyone knows your identity is verified without seeing your name. The dated proof-mode export always carries your verified name. With Pro, the business name and “Managed by” stay displayed.",
+  "certDisplayShownLabel": "Shown",
+  "certDisplayShownName": "Verified name",
+  "certDisplayShownPseudo": "Verified identity",
+  "certDisplayRow": "Verified name or nickname",
+  "certDisplayRowSub": "Choose what others see",
+  "certBadgeActiveBodyId": "Your contacts see your verified-identity badge.",
+  "certIdentityVerifiedSub": "Identity verified · ID card",
+  "certActiveUntilLabel": "Active until",
+  "certPauseRow": "Pause my certification",
+  "certPauseRowSub": "Can be resumed until {date}",
+  "@certPauseRowSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAppbar": "Pause",
+  "certPauseHeading": "Pause your certification?",
+  "certPauseSub": "You can resume it whenever you like, until your subscription ends.",
+  "certPauseDuring": "During the pause, hidden",
+  "certPauseHideBadge": "Your verified-identity badge",
+  "certPauseHideProof": "Proof mode for new messages and the dated export",
+  "certPauseWarn": "The pause does not extend your subscription: it ends on {date}, paused or not.",
+  "@certPauseWarn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAction": "Pause",
+  "certHeldAppbarSub": "Paused",
+  "certHeldTitle": "Your certification is paused",
+  "certHeldSince": "Since {date}. Your contacts no longer see your badge.",
+  "@certHeldSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldUntil": "Subscription until",
+  "certHeldReactivable": "Can still be resumed for",
+  "certHeldDays": "{days, plural, =0{less than a day} =1{1 day} other{{days} days}}",
+  "@certHeldDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "certHeldPausedLabel": "Paused",
+  "certHeldNote": "After {date}, the pause ends with your subscription. Pokou certified Pro pauses the same way: Pro badge and Pro profile hidden.",
+  "@certHeldNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldResume": "Resume my certification",
+  "certStoppedTitle": "Badge stopped",
+  "certStoppedBody": "Your subscription was not renewed on {due}. Your badge has been hidden since {since}, after {days} days of grace.",
+  "@certStoppedBody": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "certStoppedStopped": "What is stopped",
+  "certStoppedBadge": "The verified-identity badge",
+  "certStoppedNote": "Your badge shows again as soon as your subscription is renewed.",
+  "certUnderstood": "Got it",
+  "certWithBadge": "With your badge",
+  "certWithoutBadge": "Without the badge",
+  "certWithBadgeShown": "Your badge shows, with your name verified by your ID document",
+  "certNoPurchaseHere": "Your subscription is managed outside the app.",
+  "proStepActivateTitle": "Your subscription is activated and your badge shows",
+  "proStepActivateBody": "Nothing to pay before the validation",
+  "proStepActivateBadge": "Activation and Pro badge",
+  "proNameShownAfterActivation": "Your business name shows as soon as it is activated",
+  "proReplacesCertifiedNoDouble": "Your Pokou certified badge ends: the Pro badge replaces it, with no double subscription.",
+  "proPendingKeepShort": "Meanwhile you keep your Pokou certified badge, your chats and proof mode.",
+  "proofEphemeralStops": "Disappearing messages stop in this chat.",
+  "proofEphemeralStopsGroup": "Disappearing messages stop in this group.",
+  "certIdCniLong": "ID card",
+  "certIdVerifiedOn": "{document} · on {date}",
+  "@certIdVerifiedOn": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

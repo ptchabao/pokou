@@ -176,6 +176,7 @@ from app.models.events import (  # noqa: F401
 from app.models.certified import (  # noqa: F401
     CertifiedSubscription,
     CertifiedProApplication,
+    CertifiedIdentity,
 )
 from app.models.honam import (  # noqa: F401
     Pharmacy,

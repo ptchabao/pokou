@@ -8,6 +8,7 @@ import '../../../core/sharing/invite_sharing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../../core/widgets/pokou_back_button.dart';
+import '../../../core/widgets/verified_badge.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../communities/presentation/communities_section.dart';
 import '../../groups/presentation/create_group_screen.dart';
@@ -283,6 +284,8 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
                         ? contact.about!
                         : L.of(context).contactAvailable,
                     avatar: contact.avatar,
+                    isVerified: contact.isVerified,
+                    isPro: contact.isProBadge,
                     onTap: () => _openConversation(
                       userId: contact.contactUserId!,
                       name: contact.displayName,
@@ -465,12 +468,18 @@ class _ContactRow extends StatelessWidget {
     required this.subtitle,
     required this.avatar,
     required this.onTap,
+    this.isVerified = false,
+    this.isPro = false,
   });
 
   final String name;
   final String subtitle;
   final MediaMeta? avatar;
   final VoidCallback onTap;
+
+  /// Le badge Pokou certifié (rosette) ou Pro (hexagone) à côté du nom.
+  final bool isVerified;
+  final bool isPro;
 
   @override
   Widget build(BuildContext context) {
@@ -479,8 +488,10 @@ class _ContactRow extends StatelessWidget {
       dense: true,
       visualDensity: const VisualDensity(vertical: -1),
       leading: ContactAvatar(avatar: avatar, displayName: name, size: 40),
-      title: Text(
-        name,
+      title: VerifiedName(
+        name: name,
+        isVerified: isVerified,
+        isPro: isPro,
         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
       ),
       subtitle: Text(
