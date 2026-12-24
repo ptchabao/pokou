@@ -15,6 +15,7 @@ from app.models import (
     UserRole,
 )
 from app.services.honam import dossier as honam_dossier
+from app.services.honam.rules import LICENCE_FOR_TRANSPORT
 from tests.helpers import console_bearer
 from tests.test_honam import (  # noqa: F401  (fixtures réutilisées)
     TestingSessionLocal,
@@ -36,7 +37,7 @@ def _team(client):
 
 
 def _courier_dossier(client, transport="MOTO"):
-    """Une candidature complète : selfie, pièce recto-verso, zones, wallet."""
+    """Une candidature complète : selfie, pièce recto-verso, permis, zones, wallet."""
     headers, uid = _signup(client)
     body = {
         "zones": "Bè, Tokoin", "wallet_phone": "+22890777777", "accept_rules": True,
@@ -45,6 +46,11 @@ def _courier_dossier(client, transport="MOTO"):
         "id_front_media_id": _prescription(client, headers),
         "id_back_media_id": _prescription(client, headers),
     }
+    # Maquette du 21 déc. : permis A (moto) ou B (voiture) dès l'étape 1.
+    needed = LICENCE_FOR_TRANSPORT.get(transport)
+    if needed:
+        body["licence_class"] = needed
+        body["licence_media_id"] = _prescription(client, headers)
     assert client.post("/api/v1/honam/courier/join", json=body, headers=headers).status_code == 200
     return headers, uid
 
