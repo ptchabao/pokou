@@ -1,5 +1,3 @@
-import '../../../core/platform/store_policy.dart';
-
 import 'dart:async';
 
 import '../../../core/widgets/keyboard_height.dart';
@@ -91,7 +89,6 @@ import '../../stickers/presentation/sticker_suggestion_bar.dart';
 import '../../stickers/presentation/trailing_emoji.dart';
 import '../../messaging/presentation/call_event_row.dart';
 import '../../messaging/presentation/pending_media_bubble.dart';
-import '../../home/presentation/certified_pay_screen.dart';
 import '../../messaging/presentation/proof_export_screens.dart';
 import '../../messaging/presentation/proof_sheets.dart';
 import '../../messaging/presentation/proof_widgets.dart';
@@ -243,8 +240,9 @@ class _GroupConversationScreenState
     // Groupe supprimé, ou moi retiré, pendant que l'écran est ouvert : il
     // se ferme en le disant.
     ref.listenManual(
-      groupChatControllerProvider(widget.groupId)
-          .select((state) => state.closed),
+      groupChatControllerProvider(
+        widget.groupId,
+      ).select((state) => state.closed),
       (_, closed) {
         if (closed == null || !mounted) return;
         final l = L.of(context);
@@ -475,8 +473,9 @@ class _GroupConversationScreenState
       );
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.convReactionFailed)));
       }
     }
   }
@@ -710,8 +709,9 @@ class _GroupConversationScreenState
           .editMessage(message.id, edited);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.convEditFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.convEditFailed)));
     }
   }
 
@@ -767,8 +767,9 @@ class _GroupConversationScreenState
       _patches.remove(message.id);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
     }
   }
 
@@ -803,21 +804,22 @@ class _GroupConversationScreenState
                 onPressed: () => Navigator.pop(dialogContext, false),
                 child: Text(_l.actionCancel),
               ),
-              if (!StorePolicy.hidesPaidFeatures)
-                FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  child: Text(_l.certTitle),
-                ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(_l.certTitle),
+              ),
             ],
           ),
         );
         if (open == true && mounted) {
-          await Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
         }
       } else {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.message)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error.message)));
       }
     }
   }
@@ -827,43 +829,28 @@ class _GroupConversationScreenState
   Future<void> _showDisableReserved() async {
     final api = ref.read(apiClientProvider);
     Map<String, dynamic> status;
-    List<Map<String, dynamic>> plans;
     try {
-      final results = await Future.wait([
-        api.get('/certified/me'),
-        api.get('/certified/offer'),
-      ]);
-      status = results[0] as Map<String, dynamic>;
-      plans =
-          (((results[1] as Map<String, dynamic>)['plans'] as List?) ?? const [])
-              .cast<Map<String, dynamic>>();
+      status = await api.get('/certified/me') as Map<String, dynamic>;
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.honamFailed)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.honamFailed)));
       }
       return;
     }
     if (!mounted) return;
-    final plan = plans
-        .where((p) => !(p['code'] as String).startsWith('PRO'))
-        .where((p) => p['code'] == status['plan'])
-        .firstOrNull;
     final choice = await showProofDisableReservedSheet(
       context,
       trialOrBadgeLabel: status['status'] == 'TRIAL'
           ? _l.proofReservedTrial
           : _l.proofReservedPaidBadge,
-      plan:
-          plan ??
-          plans
-              .where((p) => !(p['code'] as String).startsWith('PRO'))
-              .firstOrNull,
     );
-    if (choice == ProofDisableReservedAction.pay && mounted && plan != null) {
+    // Android : le statut seulement ; l'achat n'existe que sur iPhone.
+    if (choice == ProofDisableReservedAction.pay && mounted) {
       await Navigator.of(
         context,
-      ).push(MaterialPageRoute(builder: (_) => CertifiedPayScreen(plan: plan)));
+      ).push(MaterialPageRoute(builder: (_) => const CertifiedScreen()));
     }
   }
 
@@ -1177,8 +1164,9 @@ class _GroupConversationScreenState
   Future<bool> _ensurePermission(Permission permission) async {
     final status = await permission.request();
     if (!status.isGranted && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.convPermissionDenied)));
     }
     return status.isGranted;
   }
@@ -1517,8 +1505,9 @@ class _GroupConversationScreenState
     } catch (_) {
       if (!mounted) return;
       setState(() => _startingCall = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.contactCallFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.contactCallFailed)));
     }
   }
 
@@ -1818,20 +1807,23 @@ class _GroupConversationScreenState
     } else if (action == 'copy') {
       await Clipboard.setData(ClipboardData(text: link));
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.groupLinkCopied)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.groupLinkCopied)));
       }
     } else if (action == 'rotate') {
       await controller.createInviteLink();
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.groupNewLinkCreated)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.groupNewLinkCreated)));
       }
     } else if (action == 'revoke') {
       await controller.revokeInviteLink();
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_l.groupLinkDisabled)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_l.groupLinkDisabled)));
       }
     }
   }
@@ -1849,8 +1841,9 @@ class _GroupConversationScreenState
         .toList();
     if (!mounted) return;
     if (candidates.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.groupAllContactsIn)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.groupAllContactsIn)));
       return;
     }
 
@@ -1925,8 +1918,9 @@ class _GroupConversationScreenState
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_l.groupAddFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.groupAddFailed)));
     }
   }
 
@@ -2271,6 +2265,8 @@ class _GroupConversationScreenState
                                           message.senderCertifiedName,
                                     ),
                                     content: message.content,
+                                    deletedAt: message.deletedAt,
+                                    sentAt: message.createdAt,
                                     isMine: message.senderId == widget.myUserId,
                                   )
                                 else if (message.originalContent != null)

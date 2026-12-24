@@ -67,6 +67,26 @@ def _signup(client, phone, name=None):
     return headers, body["user"]["id"]
 
 
+def _trial(client, headers):
+    """L'essai commence à la validation de la pièce d'identité : on pose la
+    pièce vérifiée directement, puis on démarre l'essai."""
+    from app.models.certified import CertifiedIdentity
+
+    me = client.get("/api/v1/auth/me", headers=headers).json()
+    db = TestingSessionLocal()
+    try:
+        if db.query(CertifiedIdentity).filter(CertifiedIdentity.user_id == me["id"]).first() is None:
+            now = datetime.utcnow()
+            db.add(CertifiedIdentity(
+                user_id=me["id"], document_type="CNI", name_read=me.get("full_name") or "Nom Test",
+                consent_at=now, status="APPROVED", submitted_at=now, review_due_at=now, reviewed_at=now,
+            ))
+            db.commit()
+    finally:
+        db.close()
+    return client.post("/api/v1/certified/trial", headers=headers)
+
+
 def _pay(client, headers, payer_name, plan="PARTICULIER_MONTHLY"):
     payment = client.post("/api/v1/certified/subscribe", json={"plan": plan}, headers=headers).json()
     with TestingSessionLocal() as db:
@@ -87,18 +107,19 @@ def test_offre_affiche_ht_et_ttc(client):
     headers, _ = _signup(client, "+22890200001")
     plans = {p["code"]: p for p in client.get("/api/v1/certified/offer", headers=headers).json()["plans"]}
     assert plans["PARTICULIER_MONTHLY"]["price_ht"] == 500
-    assert plans["PARTICULIER_MONTHLY"]["price_ttc"] == 590
+    assert plans["PARTICULIER_MONTHLY"]["price_ttc"] == 500  # aucune TVA
     assert plans["PARTICULIER_YEARLY"]["price_ht"] == 5000
-    assert plans["PRO_MONTHLY"]["price_ht"] == 2500
+    assert plans["PRO_MONTHLY"]["price_ht"] == 3500
+    assert plans["PRO_YEARLY"]["price_ht"] == 35000
 
 
 def test_essai_ouvre_le_mode_preuve_sans_badge(client):
     headers, _ = _signup(client, "+22890200002", "Afi Mensah")
-    status = client.post("/api/v1/certified/trial", headers=headers).json()
+    status = _trial(client, headers).json()
     assert status["status"] == "TRIAL"
     assert status["proof_mode_allowed"] is True
     assert status["badge_visible"] is False
-    assert client.post("/api/v1/certified/trial", headers=headers).status_code == 409
+    assert _trial(client, headers).status_code == 409
 
 
 def test_paiement_avec_noms_concordants_allume_le_badge(client):
@@ -146,7 +167,7 @@ def test_le_nom_saisi_devient_le_nom_affiche_une_fois_verifie(client):
     assert status["profile_name"] == "Afi Koffi"
     # Écran « Badge actif » : l'opérateur qui a vérifié, le prochain paiement.
     assert status["wallet_operator"] == "Mixx by Yas"
-    assert status["plan_price_ttc"] == 590 and status["current_period_end"] is not None
+    assert status["plan_price_ttc"] == 500 and status["current_period_end"] is not None
     # La forme du badge accompagne `is_verified` : la rosette.
     profile = client.get("/api/v1/users/me/profile", headers=headers).json()
     assert profile["is_verified"] is True and profile["badge"] == "CERTIFIED"
@@ -186,7 +207,7 @@ def test_facture_du_dernier_paiement(client):
 
 def test_le_groupe_dit_qui_a_active_le_mode_preuve(client):
     admin, member, group_id = _group_with_member(client)
-    client.post("/api/v1/certified/trial", headers=member)
+    _trial(client, member)
     group = client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": True}, headers=member).json()
     member_id = client.get("/api/v1/auth/me", headers=member).json()["id"]
     assert group["proof_mode_by"] == member_id and group["proof_mode_by_name"] == "Membre"
@@ -198,7 +219,7 @@ def test_le_groupe_dit_qui_a_active_le_mode_preuve(client):
 
 def test_export_options_periode_et_inclure_les_medias(client):
     admin, member, group_id = _group_with_member(client)
-    client.post("/api/v1/certified/trial", headers=admin)
+    _trial(client, admin)
     client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": True}, headers=admin)
     admin_id = _admin_id(client, admin)
     _send_encrypted(client, group_id, member, admin_id, "Texte")
@@ -250,7 +271,7 @@ def test_mode_preuve_reserve_aux_certifies(client):
     admin, _, group_id = _group_with_member(client)
     refused = client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": True}, headers=admin)
     assert refused.status_code == 403
-    client.post("/api/v1/certified/trial", headers=admin)
+    _trial(client, admin)
     ok = client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": True}, headers=admin)
     assert ok.status_code == 200 and ok.json()["proof_mode"] is True
 
@@ -282,7 +303,7 @@ def _admin_id(client, headers):
 
 def test_en_mode_preuve_un_message_supprime_reste_visible(client):
     admin, member, group_id = _group_with_member(client)
-    client.post("/api/v1/certified/trial", headers=admin)
+    _trial(client, admin)
     client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": True}, headers=admin)
     sent = _send_encrypted(client, group_id, member, _admin_id(client, admin), "Je paie demain (chiffré)")
 
@@ -310,10 +331,10 @@ def test_hors_mode_preuve_la_suppression_efface(client):
 def test_tout_titulaire_active_desactivation_reservee(client):
     admin, member, group_id = _group_with_member(client)
     # Un membre NON administrateur, en essai, peut activer.
-    client.post("/api/v1/certified/trial", headers=member)
+    _trial(client, member)
     assert client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": True}, headers=member).status_code == 200
     # Un administrateur en essai ne peut pas couper ce qu'un autre a activé.
-    client.post("/api/v1/certified/trial", headers=admin)
+    _trial(client, admin)
     refused = client.post(f"/api/v1/groups/{group_id}/proof-mode", json={"enabled": False}, headers=admin)
     assert refused.status_code == 403
     # La personne qui l'a activé, si.

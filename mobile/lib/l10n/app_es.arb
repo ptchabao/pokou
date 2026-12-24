@@ -4704,5 +4704,224 @@
   "groupReceiptsReadBy": "Leído por",
   "groupReceiptsDeliveredTo": "Entregado a",
   "groupReceiptsRemaining": "Aún sin entregar",
-  "groupReceiptsLoadFailed": "No se pudo cargar la información del mensaje."
+  "groupReceiptsLoadFailed": "No se pudo cargar la información del mensaje.",
+  "proofKeptLead": "Mensaje borrado, sigue visible:",
+  "proofDeletedByAuthorAt": "Borrado por su autor a las {time}",
+  "@proofDeletedByAuthorAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "proofReadySubtitlePages": "{name} · {pages} páginas · {size} KB",
+  "@proofReadySubtitlePages": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "proRecentStatus": "Estado reciente",
+  "welcomeBackBadgeActive": "insignia {badge} activa",
+  "@welcomeBackBadgeActive": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeCertifiedLabel": "Pokou certificado",
+  "certPitchIdentity": "Tu identidad verificada y el registro de lo que te escriben.",
+  "certAdvIdentityTitle": "Una identidad verificada",
+  "certAdvIdentityBody": "Pokou verifica tu documento de identidad. Luego muestras tu nombre verificado, o tu apodo con la insignia.",
+  "certOfferFooter": "La prueba empieza con la verificación de tu documento de identidad. La insignia aparece cuando tu suscripción está activa.",
+  "certOfferFooterIos": "Tras verificar tu documento, confirmas la prueba con la App Store. Cancelable en los ajustes del iPhone, al menos 24 h antes del fin del periodo.",
+  "certAfterTrial": "Tras la prueba de un mes",
+  "certPricePerMonth": "{price} al mes",
+  "@certPricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certPricePerYear": "{price} al año",
+  "@certPricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certSubscribeIos": "Suscribirse · {price}",
+  "@certSubscribeIos": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certRestorePurchases": "Restaurar mis compras",
+  "certPurchaseFailed": "La compra no se completó.",
+  "certPurchasePending": "Compra pendiente de aprobación.",
+  "certStoreUnavailable": "La App Store no está disponible ahora.",
+  "certIdTitle": "Verificar tu identidad",
+  "certIdSubtitle": "Pokou certificado · antes de la prueba",
+  "certIdIntro": "Elige tu documento y fotografíalo. Sin selfie: el documento basta.",
+  "certIdCni": "DNI",
+  "certIdPassport": "Pasaporte",
+  "certIdVoter": "Tarjeta de elector",
+  "certIdFrontAdd": "Fotografiar el anverso",
+  "certIdFrontDone": "Anverso · legible",
+  "certIdBackAdd": "Fotografiar el reverso",
+  "certIdBackDone": "Reverso · legible",
+  "certIdNameLabel": "Nombre leído en tu documento",
+  "certIdNameHint": "¿Un error de lectura? Repite la foto del anverso.",
+  "certIdConsent": "Acepto que Pokou verifique mi documento para certificar mi identidad.",
+  "certIdPrivacy": "Tu documento solo sirve para esta verificación. Se cifra y se elimina 30 días después de la decisión; Pokou solo conserva tu nombre verificado y la fecha.",
+  "certIdSend": "Enviar mi documento",
+  "certIdPendingTitle": "Verificación en curso",
+  "certIdPendingBody": "El soporte verifica tu documento en {hours} h. Recibes una notificación al decidirse, y entonces empieza tu prueba de un mes.",
+  "@certIdPendingBody": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdRejectedTitle": "Documento por reenviar",
+  "certIdRejectedBody": "No se pudo verificar tu documento: «{note}».",
+  "@certIdRejectedBody": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdResend": "Enviar otro documento",
+  "certIdChoose": "Hacer una foto",
+  "certIdFromGallery": "Elegir de la galería",
+  "certDisplayTitle": "Nombre verificado o apodo",
+  "certDisplaySubtitle": "Pokou certificado · lo que ven los demás",
+  "certIdVerifiedLine": "Identidad verificada: {name}",
+  "@certIdVerifiedLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayWho": "Lo que ven tus contactos y grupos",
+  "certDisplayName": "Mi nombre verificado",
+  "certDisplayNameSub": "Tu nombre, tal como figura en tu documento",
+  "certDisplayPseudo": "Mi apodo",
+  "certDisplayPseudoSub": "{name} · editable en tu perfil",
+  "@certDisplayPseudoSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayNote": "Con tu apodo, todos saben que tu identidad está verificada sin ver tu nombre. La exportación fechada del modo prueba siempre lleva tu nombre verificado. Con Pro, el nombre comercial y «Gestionado por» siguen visibles.",
+  "certDisplayShownLabel": "Mostrado",
+  "certDisplayShownName": "Tu nombre verificado",
+  "certDisplayShownPseudo": "Tu apodo",
+  "certDisplayRow": "Nombre verificado o apodo",
+  "certDisplayRowSub": "Elige lo que ven los demás",
+  "certBadgeActiveBodyId": "Tus contactos ven tu insignia de identidad verificada.",
+  "certIdentityVerifiedSub": "Identidad verificada · documento",
+  "certActiveUntilLabel": "Activo hasta el",
+  "certPauseRow": "Poner mi certificación en pausa",
+  "certPauseRowSub": "Reactivable hasta el {date}",
+  "@certPauseRowSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAppbar": "Poner en pausa",
+  "certPauseHeading": "¿Poner tu certificación en pausa?",
+  "certPauseSub": "La reactivas cuando quieras, hasta el fin de tu suscripción.",
+  "certPauseDuring": "Durante la pausa, se oculta",
+  "certPauseHideBadge": "Tu insignia de identidad verificada",
+  "certPauseHideProof": "El modo prueba de los nuevos mensajes y la exportación fechada",
+  "certPauseWarn": "La pausa no prolonga tu suscripción: termina el {date}, en pausa o no.",
+  "@certPauseWarn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAction": "Poner en pausa",
+  "certHeldAppbarSub": "En pausa",
+  "certHeldTitle": "Tu certificación está en pausa",
+  "certHeldSince": "Desde el {date}. Tus contactos ya no ven tu insignia.",
+  "@certHeldSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldUntil": "Suscripción hasta el",
+  "certHeldReactivable": "Reactivable aún",
+  "certHeldDays": "{days, plural, =0{menos de un día} =1{1 día} other{{days} días}}",
+  "@certHeldDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "certHeldPausedLabel": "En pausa",
+  "certHeldNote": "Después del {date}, la pausa termina con tu suscripción. Pokou certificado Pro se pone en pausa igual: insignia Pro y perfil Pro ocultos.",
+  "@certHeldNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldResume": "Reactivar mi certificación",
+  "certStoppedTitle": "Insignia detenida",
+  "certStoppedBody": "Tu suscripción no se renovó el {due}. Tu insignia está oculta desde el {since}, tras {days} días de gracia.",
+  "@certStoppedBody": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "certStoppedStopped": "Lo que se detiene",
+  "certStoppedBadge": "La insignia de identidad verificada",
+  "certStoppedNote": "Tu insignia vuelve a mostrarse en cuanto se renueva tu suscripción.",
+  "certUnderstood": "Entendido",
+  "certWithBadge": "Con tu insignia",
+  "certWithoutBadge": "Sin insignia",
+  "certWithBadgeShown": "Tu insignia se muestra, con tu nombre verificado por tu documento de identidad",
+  "certNoPurchaseHere": "Tu suscripción se gestiona fuera de la aplicación.",
+  "proStepActivateTitle": "Tu suscripción se activa y tu insignia se muestra",
+  "proStepActivateBody": "Nada que pagar antes de la validación",
+  "proStepActivateBadge": "Activación e insignia Pro",
+  "proNameShownAfterActivation": "Tu nombre comercial se muestra al activarse",
+  "proReplacesCertifiedNoDouble": "Tu insignia Pokou certificado termina: la insignia Pro la reemplaza, sin doble suscripción.",
+  "proPendingKeepShort": "Mientras tanto conservas tu insignia Pokou certificado, tus chats y el modo prueba.",
+  "proofEphemeralStops": "Los mensajes temporales se detienen en esta conversación.",
+  "proofEphemeralStopsGroup": "Los mensajes temporales se detienen en este grupo."
 }

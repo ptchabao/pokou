@@ -61,6 +61,7 @@ class Scheduler:
             asyncio.create_task(self._pharmacy_subscription_reminders_loop()),
             asyncio.create_task(self._status_purge_loop()),
             asyncio.create_task(self._kory_reminders_loop()),
+            asyncio.create_task(self._certified_reminders_loop()),
             asyncio.create_task(self._sync_events_purge_loop()),
         ]
 
@@ -193,6 +194,28 @@ class Scheduler:
         db = SessionLocal()
         try:
             return send_due_reminders(db)
+        finally:
+            db.close()
+
+    async def _certified_reminders_loop(self):
+        """Pokou certifié : fin d'essai à J-3, renouvellement à J-7 et J-1,
+        badge en pause (CERT-03, CERT-18) — une fois par échéance."""
+        await self._sleep_interval(150)
+        while not self.stop_event.is_set():
+            try:
+                sent = await asyncio.to_thread(self._send_certified_reminders)
+                if sent:
+                    logger.info("[CERTIFIED] rappels envoyés : %s", sent)
+            except Exception as exc:
+                logger.error("Certified reminders error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(1800)
+
+    def _send_certified_reminders(self):
+        from app.services.certified.reminders import send_due_certified_reminders
+
+        db = SessionLocal()
+        try:
+            return send_due_certified_reminders(db)
         finally:
             db.close()
 

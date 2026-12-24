@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
@@ -99,6 +100,8 @@ class ProofKeptMessage extends StatelessWidget {
     required this.isMine,
     this.original,
     this.editedAt,
+    this.deletedAt,
+    this.sentAt,
   });
 
   final String author;
@@ -108,6 +111,13 @@ class ProofKeptMessage extends StatelessWidget {
   /// Renseigné pour un message MODIFIÉ (et non supprimé) en mode preuve.
   final String? original;
   final DateTime? editedAt;
+
+  /// L'heure de la suppression : « Supprimé par son auteur à 14 h 32 »
+  /// (maquette 5 et 5b). Absente, on retombe sur le libellé sans heure.
+  final DateTime? deletedAt;
+
+  /// L'heure d'envoi du message, en bas de la bulle (« 14:31 »).
+  final DateTime? sentAt;
 
   bool get _edited => original != null;
 
@@ -136,6 +146,11 @@ class ProofKeptMessage extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),
+              ),
+            if (!_edited)
+              Text(
+                L.of(context).proofKeptLead,
+                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
               ),
             if (content != null)
               Text(
@@ -168,7 +183,13 @@ class ProofKeptMessage extends StatelessWidget {
                   child: Text(
                     _edited
                         ? '${L.of(context).convEdited} · ${TimeOfDay.fromDateTime(editedAt!.toLocal()).format(context)}'
-                        : L.of(context).deletedKept,
+                        : deletedAt == null
+                        ? L.of(context).deletedKept
+                        : L
+                              .of(context)
+                              .proofDeletedByAuthorAt(
+                                proofClockTime(context, deletedAt!),
+                              ),
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -177,11 +198,29 @@ class ProofKeptMessage extends StatelessWidget {
                 ),
               ],
             ),
+            if (sentAt != null)
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  TimeOfDay.fromDateTime(sentAt!.toLocal()).format(context),
+                  style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                ),
+              ),
           ],
         ),
       ),
     );
   }
+}
+
+/// « 14 h 32 » en français (maquette), l'heure locale de la langue sinon.
+String proofClockTime(BuildContext context, DateTime at) {
+  final local = at.toLocal();
+  final locale = Localizations.localeOf(context);
+  if (locale.languageCode == 'fr') {
+    return '${local.hour} h ${local.minute.toString().padLeft(2, '0')}';
+  }
+  return DateFormat.Hm(locale.toLanguageTag()).format(local);
 }
 
 /// Le message système du mode preuve : au centre, comme un appel terminé —

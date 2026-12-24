@@ -195,6 +195,11 @@ class User(Base):
     # certified.py::_apply_badge), pour que les listes n'aient pas à relire
     # l'abonnement de chaque personne.
     is_pro_badge = Column(Boolean, default=False, nullable=False)
+    # Le nom lu sur la pièce d'identité, une fois vérifié (maquette « Nom
+    # vérifié ou pseudo »), et ce que le badge montre : « NAME » (le nom
+    # vérifié) ou « PSEUDO » (le nom du profil, identité vérifiée quand même).
+    verified_name = Column(String(160), nullable=True)
+    badge_display = Column(String(8), nullable=False, default="NAME", server_default="NAME")
     # Compte d'un bot Pokou Business (voir models/pokou_business.py::Bot) :
     # ni téléphone ni mot de passe, il ne se connecte jamais — il ne fait
     # que porter le nom et les conversations du bot.

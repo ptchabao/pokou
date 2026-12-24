@@ -15,6 +15,7 @@ class PokouUser {
     this.sharedMedia = const [],
     this.sharedLinks = const [],
     this.isVerified = false,
+    this.badge,
     this.isCertificationPending = false,
     this.isCertifiedSeller = false,
     this.certifiedSellerUntil,
@@ -32,6 +33,9 @@ class PokouUser {
   final List<Map<String, dynamic>> sharedMedia;
   final List<String> sharedLinks;
   final bool isVerified;
+
+  /// La forme du badge : "PRO" (hexagone) ou "CERTIFIED" (rosette).
+  final String? badge;
   final bool isCertificationPending;
 
   /// Vendeur vérifié du Marché — distinct de [isVerified], le ✓ d'identité.
@@ -57,6 +61,7 @@ class PokouUser {
           .cast<Map<String, dynamic>>(),
       sharedLinks: ((json['shared_links'] as List?) ?? const []).cast<String>(),
       isVerified: json['is_verified'] as bool? ?? false,
+      badge: json['badge'] as String?,
       isCertificationPending:
           json['is_certification_pending'] as bool? ?? false,
       isCertifiedSeller: json['is_certified_seller'] as bool? ?? false,
@@ -75,6 +80,7 @@ class PokouUser {
     'plan': plan,
     'avatar_media_id': avatarMediaId,
     'is_verified': isVerified,
+    'badge': badge,
     'is_certification_pending': isCertificationPending,
     'is_certified_seller': isCertifiedSeller,
     'certified_seller_until': certifiedSellerUntil?.toUtc().toIso8601String(),
@@ -93,6 +99,7 @@ class PokouUser {
     List<Map<String, dynamic>>? sharedMedia,
     List<String>? sharedLinks,
     bool? isVerified,
+    String? badge,
     bool? isCertificationPending,
     bool? isCertifiedSeller,
     DateTime? certifiedSellerUntil,
@@ -110,12 +117,15 @@ class PokouUser {
       sharedMedia: sharedMedia ?? this.sharedMedia,
       sharedLinks: sharedLinks ?? this.sharedLinks,
       isVerified: isVerified ?? this.isVerified,
+      badge: badge ?? this.badge,
       isCertificationPending:
           isCertificationPending ?? this.isCertificationPending,
       isCertifiedSeller: isCertifiedSeller ?? this.isCertifiedSeller,
       certifiedSellerUntil: certifiedSellerUntil ?? this.certifiedSellerUntil,
     );
   }
+
+  bool get isProBadge => badge == 'PRO';
 
   String get displayName => fullName ?? phone ?? email ?? 'Utilisateur';
 }

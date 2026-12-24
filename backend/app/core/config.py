@@ -29,6 +29,12 @@ class Settings(BaseSettings):
     # redémarrage — la panne la plus longue à diagnostiquer de toutes.
     db_connect_timeout: int = 10
 
+    # Achat intégré iPhone (StoreKit 2) : l'identifiant de l'application et les
+    # produits créés dans App Store Connect (voir services/certified/app_store.py).
+    apple_bundle_id: str = "com.pokou.pokou"
+    iap_product_certified_monthly: str = "com.pokou.certified.monthly"
+    iap_product_certified_yearly: str = "com.pokou.certified.yearly"
+
     # Security
     secret_key: str = WEAK_DEFAULT_SECRET_KEY
     algorithm: str = "HS256"

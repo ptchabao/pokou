@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14982,7 +14981,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -17398,4 +17398,349 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String get proofKeptLead => 'Удалённое сообщение, остаётся видимым:';
+
+  @override
+  String proofDeletedByAuthorAt(String time) {
+    return 'Удалено автором в $time';
+  }
+
+  @override
+  String proofReadySubtitlePages(String name, String pages, String size) {
+    return '$name · стр.: $pages · $size КБ';
+  }
+
+  @override
+  String get proRecentStatus => 'Недавний статус';
+
+  @override
+  String welcomeBackBadgeActive(String badge) {
+    return 'значок «$badge» активен';
+  }
+
+  @override
+  String get badgeCertifiedLabel => 'Pokou сертифицирован';
+
+  @override
+  String get certPitchIdentity =>
+      'Ваша подтверждённая личность и след того, что вам пишут.';
+
+  @override
+  String get certAdvIdentityTitle => 'Подтверждённая личность';
+
+  @override
+  String get certAdvIdentityBody =>
+      'Pokou проверяет ваш документ. Затем вы показываете проверенное имя или псевдоним со значком.';
+
+  @override
+  String get certOfferFooter =>
+      'Пробный период начинается с проверки документа. Значок появляется, когда подписка активна.';
+
+  @override
+  String get certOfferFooterIos =>
+      'После проверки документа вы подтверждаете пробный период в App Store. Отмена в настройках iPhone, не позднее чем за 24 ч до конца периода.';
+
+  @override
+  String get certAfterTrial => 'После пробного месяца';
+
+  @override
+  String certPricePerMonth(String price) {
+    return '$price в месяц';
+  }
+
+  @override
+  String certPricePerYear(String price) {
+    return '$price в год';
+  }
+
+  @override
+  String certSubscribeIos(String price) {
+    return 'Подписаться · $price';
+  }
+
+  @override
+  String get certRestorePurchases => 'Восстановить покупки';
+
+  @override
+  String get certPurchaseFailed => 'Покупка не удалась.';
+
+  @override
+  String get certPurchasePending => 'Покупка ожидает одобрения.';
+
+  @override
+  String get certStoreUnavailable => 'App Store сейчас недоступен.';
+
+  @override
+  String get certIdTitle => 'Подтвердить личность';
+
+  @override
+  String get certIdSubtitle => 'Pokou сертифицирован · до пробного периода';
+
+  @override
+  String get certIdIntro =>
+      'Выберите документ и сфотографируйте его. Селфи не нужно: достаточно документа.';
+
+  @override
+  String get certIdCni => 'ID-карта';
+
+  @override
+  String get certIdPassport => 'Паспорт';
+
+  @override
+  String get certIdVoter => 'Карта избирателя';
+
+  @override
+  String get certIdFrontAdd => 'Сфотографировать лицевую сторону';
+
+  @override
+  String get certIdFrontDone => 'Лицевая сторона · читается';
+
+  @override
+  String get certIdBackAdd => 'Сфотографировать оборот';
+
+  @override
+  String get certIdBackDone => 'Оборот · читается';
+
+  @override
+  String get certIdNameLabel => 'Имя, прочитанное в документе';
+
+  @override
+  String get certIdNameHint =>
+      'Ошибка распознавания? Переснимите лицевую сторону.';
+
+  @override
+  String get certIdConsent =>
+      'Я согласен(на), чтобы Pokou проверил(а) мой документ для подтверждения личности.';
+
+  @override
+  String get certIdPrivacy =>
+      'Документ нужен только для этой проверки. Он зашифрован и удаляется через 30 дней после решения; Pokou хранит только проверенное имя и дату.';
+
+  @override
+  String get certIdSend => 'Отправить документ';
+
+  @override
+  String get certIdPendingTitle => 'Идёт проверка';
+
+  @override
+  String certIdPendingBody(String hours) {
+    return 'Поддержка проверит документ в течение $hours ч. Вы получите уведомление о решении, и тогда начнётся пробный месяц.';
+  }
+
+  @override
+  String get certIdRejectedTitle => 'Документ нужно отправить заново';
+
+  @override
+  String certIdRejectedBody(String note) {
+    return 'Не удалось проверить документ: «$note».';
+  }
+
+  @override
+  String get certIdResend => 'Отправить другой документ';
+
+  @override
+  String get certIdChoose => 'Сделать фото';
+
+  @override
+  String get certIdFromGallery => 'Выбрать из галереи';
+
+  @override
+  String get certDisplayTitle => 'Проверенное имя или псевдоним';
+
+  @override
+  String get certDisplaySubtitle => 'Pokou сертифицирован · что видят другие';
+
+  @override
+  String certIdVerifiedLine(String name) {
+    return 'Личность подтверждена: $name';
+  }
+
+  @override
+  String get certDisplayWho => 'Что видят ваши контакты и группы';
+
+  @override
+  String get certDisplayName => 'Моё проверенное имя';
+
+  @override
+  String get certDisplayNameSub => 'Ваше имя, как в документе';
+
+  @override
+  String get certDisplayPseudo => 'Мой псевдоним';
+
+  @override
+  String certDisplayPseudoSub(String name) {
+    return '$name · можно изменить в профиле';
+  }
+
+  @override
+  String get certDisplayNote =>
+      'С псевдонимом все знают, что личность подтверждена, но не видят имени. Экспорт режима доказательств всегда содержит проверенное имя. С Pro остаются коммерческое название и «Управляет».';
+
+  @override
+  String get certDisplayShownLabel => 'Отображается';
+
+  @override
+  String get certDisplayShownName => 'Ваше проверенное имя';
+
+  @override
+  String get certDisplayShownPseudo => 'Ваш псевдоним';
+
+  @override
+  String get certDisplayRow => 'Проверенное имя или псевдоним';
+
+  @override
+  String get certDisplayRowSub => 'Выберите, что видят другие';
+
+  @override
+  String get certBadgeActiveBodyId =>
+      'Ваши контакты видят значок подтверждённой личности.';
+
+  @override
+  String get certIdentityVerifiedSub => 'Личность подтверждена · документ';
+
+  @override
+  String get certActiveUntilLabel => 'Активно до';
+
+  @override
+  String get certPauseRow => 'Приостановить сертификацию';
+
+  @override
+  String certPauseRowSub(String date) {
+    return 'Можно возобновить до $date';
+  }
+
+  @override
+  String get certPauseAppbar => 'Приостановить';
+
+  @override
+  String get certPauseHeading => 'Приостановить сертификацию?';
+
+  @override
+  String get certPauseSub =>
+      'Вы можете возобновить её в любой момент до конца подписки.';
+
+  @override
+  String get certPauseDuring => 'Во время паузы скрыто';
+
+  @override
+  String get certPauseHideBadge => 'Ваш значок подтверждённой личности';
+
+  @override
+  String get certPauseHideProof =>
+      'Режим доказательств для новых сообщений и экспорт с датами';
+
+  @override
+  String certPauseWarn(String date) {
+    return 'Пауза не продлевает подписку: она заканчивается $date, на паузе или нет.';
+  }
+
+  @override
+  String get certPauseAction => 'Приостановить';
+
+  @override
+  String get certHeldAppbarSub => 'На паузе';
+
+  @override
+  String get certHeldTitle => 'Ваша сертификация на паузе';
+
+  @override
+  String certHeldSince(String date) {
+    return 'С $date. Ваши контакты больше не видят значок.';
+  }
+
+  @override
+  String get certHeldUntil => 'Подписка до';
+
+  @override
+  String get certHeldReactivable => 'Можно возобновить ещё';
+
+  @override
+  String certHeldDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '1 день',
+      zero: 'меньше дня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get certHeldPausedLabel => 'На паузе';
+
+  @override
+  String certHeldNote(String date) {
+    return 'После $date пауза заканчивается вместе с подпиской. Pokou сертифицирован Pro приостанавливается так же: значок и профиль Pro скрыты.';
+  }
+
+  @override
+  String get certHeldResume => 'Возобновить сертификацию';
+
+  @override
+  String get certStoppedTitle => 'Значок остановлен';
+
+  @override
+  String certStoppedBody(String due, String since, String days) {
+    return 'Подписка не была продлена $due. Значок скрыт с $since, после $days дней отсрочки.';
+  }
+
+  @override
+  String get certStoppedStopped => 'Что остановлено';
+
+  @override
+  String get certStoppedBadge => 'Значок подтверждённой личности';
+
+  @override
+  String get certStoppedNote =>
+      'Значок снова появится, как только подписка будет продлена.';
+
+  @override
+  String get certUnderstood => 'Понятно';
+
+  @override
+  String get certWithBadge => 'С вашим значком';
+
+  @override
+  String get certWithoutBadge => 'Без значка';
+
+  @override
+  String get certWithBadgeShown =>
+      'Ваш значок отображается, имя подтверждено документом';
+
+  @override
+  String get certNoPurchaseHere => 'Подпиской управляют вне приложения.';
+
+  @override
+  String get proStepActivateTitle => 'Подписка активируется, значок появляется';
+
+  @override
+  String get proStepActivateBody => 'Ничего платить до проверки не нужно';
+
+  @override
+  String get proStepActivateBadge => 'Активация и значок Pro';
+
+  @override
+  String get proNameShownAfterActivation =>
+      'Коммерческое название появится после активации';
+
+  @override
+  String get proReplacesCertifiedNoDouble =>
+      'Значок Pokou сертифицирован заканчивается: его заменяет значок Pro, без двойной подписки.';
+
+  @override
+  String get proPendingKeepShort =>
+      'Пока вы сохраняете значок Pokou сертифицирован, чаты и режим доказательств.';
+
+  @override
+  String get proofEphemeralStops =>
+      'Исчезающие сообщения в этом чате прекращаются.';
+
+  @override
+  String get proofEphemeralStopsGroup =>
+      'Исчезающие сообщения в этой группе прекращаются.';
 }

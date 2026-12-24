@@ -72,6 +72,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     ] },
     { title: "Pokou certifié", url: "/certified/", icon: IconCertificate, perm: "certified.view", items: [
       { title: "Dossiers Pro", url: "/certified/" },
+      { title: "Pièces d'identité", url: "/certified/identites/" },
       { title: "Abonnements", url: "/certified/abonnements/" },
     ] },
     { title: "Modules", url: "/modules/", icon: IconPuzzle, perm: "modules.manage" },

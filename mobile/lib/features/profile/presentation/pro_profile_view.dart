@@ -12,6 +12,8 @@ import '../../../core/widgets/verified_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../contacts/data/conversations_repository.dart' show ReportedMessage;
+import '../../status/presentation/status_controller.dart';
+import '../../status/presentation/story_viewer_screen.dart';
 import '../../messaging/presentation/report_sheet.dart';
 import '../data/contact_profile_model.dart';
 
@@ -54,7 +56,19 @@ class ProProfileView extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          Row(children: [const PokouBackButton(), const SizedBox(width: 6), Text(l.proProfileTitle, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))]),
+          Row(
+            children: [
+              const PokouBackButton(),
+              const SizedBox(width: 6),
+              Text(
+                l.proProfileTitle,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
           Center(
             child: IdentityAvatar(
@@ -73,7 +87,10 @@ class ProProfileView extends ConsumerWidget {
                 child: Text(
                   displayName,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),
@@ -89,16 +106,55 @@ class ProProfileView extends ConsumerWidget {
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
               ),
             ),
+          if (badge['seller_rating'] != null &&
+              ((badge['seller_review_count'] as num?) ?? 0) > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.star_rounded,
+                    size: 18,
+                    color: Color(0xFFE0A21B),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    NumberFormat(
+                      '0.0',
+                      locale,
+                    ).format(badge['seller_rating'] as num),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  Text(
+                    ' · ${l.assimeRatedSales((badge['seller_review_count'] as num).toInt())}',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           if (badge['activity'] != null) ...[
             const SizedBox(height: 10),
             Center(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceElevated,
                   borderRadius: BorderRadius.circular(999),
                 ),
-                child: Text(badge['activity'] as String, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                child: Text(
+                  badge['activity'] as String,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ),
             ),
           ],
@@ -106,14 +162,23 @@ class ProProfileView extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _ProAction(icon: Icons.arrow_forward, label: l.mediaMessage, onTap: onMessage),
+              _ProAction(
+                icon: Icons.arrow_forward,
+                label: l.mediaMessage,
+                onTap: onMessage,
+              ),
               const SizedBox(width: 24),
-              _ProAction(icon: Icons.call_outlined, label: l.contactCall, onTap: () => onCall(video: false)),
+              _ProAction(
+                icon: Icons.call_outlined,
+                label: l.contactCall,
+                onTap: () => onCall(video: false),
+              ),
               const SizedBox(width: 24),
               _ProAction(
                 icon: Icons.share_outlined,
                 label: l.actionShare,
-                onTap: () => Share.share('$displayName — ${profile.phone ?? ''}'.trim()),
+                onTap: () =>
+                    Share.share('$displayName — ${profile.phone ?? ''}'.trim()),
               ),
             ],
           ),
@@ -137,10 +202,15 @@ class ProProfileView extends ConsumerWidget {
             const SizedBox(height: 10),
             _ProCard(
               icon: Icons.verified_outlined,
-              title: l.proSinceDate(DateFormat.yMMMM(locale).format(parseServerTime(proSince))),
-              subtitle: documentType != null ? l.proDocumentVerifiedBySupport(documentType) : null,
+              title: l.proSinceDate(
+                DateFormat.yMMMM(locale).format(parseServerTime(proSince)),
+              ),
+              subtitle: documentType != null
+                  ? l.proDocumentVerifiedBySupport(documentType)
+                  : null,
             ),
           ],
+          ..._recentStatus(context, ref, l),
           const SizedBox(height: 18),
           _ReportRow(userId: userId, name: displayName),
         ],
@@ -148,15 +218,59 @@ class ProProfileView extends ConsumerWidget {
     );
   }
 
+  /// « Statut récent » (maquette Pro 5) : le dernier statut de ce
+  /// professionnel que CE téléphone a pu ouvrir. Les statuts sont chiffrés de
+  /// bout en bout : le serveur n'en sait rien, c'est le fil local qui le dit.
+  List<Widget> _recentStatus(BuildContext context, WidgetRef ref, L l) {
+    final feed = ref.watch(statusFeedProvider).valueOrNull;
+    final item = feed?.where((i) => i.userId == userId).firstOrNull;
+    if (item == null || item.statuses.isEmpty) return const [];
+    final latest = item.statuses.reduce(
+      (a, b) => a.createdAt.isAfter(b.createdAt) ? a : b,
+    );
+    final text = (latest.textContent ?? '').trim();
+    final preview = text.isNotEmpty
+        ? text
+        : latest.contentType == 'VIDEO'
+        ? l.mediaVideo
+        : l.mediaPhoto;
+    return [
+      const SizedBox(height: 10),
+      InkWell(
+        borderRadius: AppRadius.card,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => StoryViewerScreen(
+              item: item,
+              initialIndex: item.statuses.indexOf(latest),
+            ),
+          ),
+        ),
+        child: _ProCard(
+          icon: Icons.circle_outlined,
+          title: l.proRecentStatus,
+          subtitle: preview,
+          trailing: Icon(Icons.chevron_right, color: AppColors.textMuted),
+        ),
+      ),
+    ];
+  }
+
   static String _hoursLabel(L l, String locale, Map<String, dynamic> hours) {
-    final days = (hours['days'] as List).cast<num>().map((d) => d.toInt()).toList()..sort();
+    final days =
+        (hours['days'] as List).cast<num>().map((d) => d.toInt()).toList()
+          ..sort();
     const names = ['', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'];
     final span = days.isEmpty
         ? ''
         : days.length > 1 && _isConsecutive(days)
-            ? '${names[days.first]} au ${names[days.last]}'
-            : days.map((d) => names[d]).join(', ');
-    return l.proHoursLine(span, hours['open'] as String, hours['close'] as String);
+        ? '${names[days.first]} au ${names[days.last]}'
+        : days.map((d) => names[d]).join(', ');
+    return l.proHoursLine(
+      span,
+      hours['open'] as String,
+      hours['close'] as String,
+    );
   }
 
   static bool _isConsecutive(List<int> days) {
@@ -168,7 +282,11 @@ class ProProfileView extends ConsumerWidget {
 }
 
 class _ProAction extends StatelessWidget {
-  const _ProAction({required this.icon, required this.label, required this.onTap});
+  const _ProAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -185,19 +303,30 @@ class _ProAction extends StatelessWidget {
           child: Container(
             width: 50,
             height: 50,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.surfaceElevated),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.surfaceElevated,
+            ),
             child: Icon(icon, color: AppColors.accentPrimaryDark),
           ),
         ),
         const SizedBox(height: 6),
-        Text(label, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+        Text(
+          label,
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+        ),
       ],
     );
   }
 }
 
 class _ProCard extends StatelessWidget {
-  const _ProCard({required this.icon, required this.title, this.subtitle, this.trailing});
+  const _ProCard({
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+  });
 
   final IconData icon;
   final String title;
@@ -208,7 +337,11 @@ class _ProCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: AppRadius.card, border: Border.all(color: AppColors.border)),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.border),
+      ),
       child: Row(
         children: [
           Icon(icon, size: 20, color: AppColors.textSecondary),
@@ -217,11 +350,20 @@ class _ProCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 if (subtitle != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text(subtitle!, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    child: Text(
+                      subtitle!,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -243,16 +385,22 @@ class _OpenPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final days = (hours['days'] as List).cast<num>().map((d) => d.toInt()).toSet();
+    final days = (hours['days'] as List)
+        .cast<num>()
+        .map((d) => d.toInt())
+        .toSet();
     final weekday = now.weekday; // 1 = lundi … 7 = dimanche, même convention
     final open = _parse(hours['open'] as String);
     final close = _parse(hours['close'] as String);
     final minutesNow = now.hour * 60 + now.minute;
-    final isOpen = days.contains(weekday) && minutesNow >= open && minutesNow < close;
+    final isOpen =
+        days.contains(weekday) && minutesNow >= open && minutesNow < close;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: isOpen ? AppColors.feedbackSuccess.withValues(alpha: 0.15) : AppColors.surfaceElevated,
+        color: isOpen
+            ? AppColors.feedbackSuccess.withValues(alpha: 0.15)
+            : AppColors.surfaceElevated,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -284,8 +432,15 @@ class _ReportRow extends ConsumerWidget {
     final l = L.of(context);
     return TextButton.icon(
       onPressed: () => _report(context, ref),
-      icon: const Icon(Icons.flag_outlined, color: AppColors.feedbackDanger, size: 18),
-      label: Text(l.contactReport(name), style: const TextStyle(color: AppColors.feedbackDanger)),
+      icon: const Icon(
+        Icons.flag_outlined,
+        color: AppColors.feedbackDanger,
+        size: 18,
+      ),
+      label: Text(
+        l.contactReport(name),
+        style: const TextStyle(color: AppColors.feedbackDanger),
+      ),
     );
   }
 

@@ -57,6 +57,10 @@ def nom_certifie(user) -> Optional[str]:
     imposer, et l'appelant retombe sur le carnet ou le numéro."""
     if user is None or not est_certifie(user):
         return None
+    if getattr(user, "badge_display", "NAME") != "PSEUDO":
+        verifie = (getattr(user, "verified_name", None) or "").strip()
+        if verifie:
+            return verifie
     nom = (getattr(user, "full_name", None) or "").strip()
     return nom or None
 

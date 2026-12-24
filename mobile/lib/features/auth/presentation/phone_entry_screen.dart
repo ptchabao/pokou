@@ -257,11 +257,10 @@ class _PhoneEntryScreenState extends ConsumerState<PhoneEntryScreen> {
                               icon: Icons.donut_large_outlined,
                               label: L.of(context).welcomeServiceStatus,
                             ),
-                            if (!StorePolicy.hidesPaidFeatures)
-                              _Service(
-                                icon: Icons.verified_outlined,
-                                label: L.of(context).welcomeServiceProof,
-                              ),
+                            _Service(
+                              icon: Icons.verified_outlined,
+                              label: L.of(context).welcomeServiceProof,
+                            ),
                           ] else ...[
                             _Service(
                               icon: Icons.savings_outlined,

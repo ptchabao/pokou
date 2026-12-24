@@ -10,6 +10,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/baba_avatar.dart';
 import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/widgets/pokou_tab_page.dart';
+import '../../../core/widgets/verified_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../modules/shared/module_ui.dart';
@@ -52,7 +53,7 @@ Future<String?> _askPassword(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
-  contextMenuBuilder: pokouContextMenuBuilder,
+              contextMenuBuilder: pokouContextMenuBuilder,
               controller: first,
               obscureText: true,
               autofocus: true,
@@ -60,7 +61,7 @@ Future<String?> _askPassword(
             ),
             if (confirm)
               TextField(
-  contextMenuBuilder: pokouContextMenuBuilder,
+                contextMenuBuilder: pokouContextMenuBuilder,
                 controller: second,
                 obscureText: true,
                 decoration: InputDecoration(labelText: l.backupPasswordConfirm),
@@ -507,12 +508,17 @@ class _WelcomeBackScreenState extends ConsumerState<WelcomeBackScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        user?.fullName ?? '',
+                      VerifiedName(
+                        name: user?.fullName ?? '',
+                        isVerified: user?.isVerified ?? false,
+                        isPro: user?.isProBadge ?? false,
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       Text(
-                        masked,
+                        // « +228 •• •• 00 00 · badge Pokou certifié actif »
+                        user?.isVerified == true
+                            ? '$masked · ${l.welcomeBackBadgeActive(user!.isProBadge ? l.badgeProLabel : l.badgeCertifiedLabel)}'
+                            : masked,
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
                     ],

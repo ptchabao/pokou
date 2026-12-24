@@ -11,11 +11,12 @@ void main() {
     modules: {'discussions', 'kory', 'kory_plus', 'honam', 'assime', 'certified'},
   );
 
-  test('sur iPhone : HONAM, Kory+ et Pokou certifié masqués', () {
+  test('sur iPhone : HONAM et Kory+ masqués, Pokou certifié ouvert (achat intégré)', () {
     StorePolicy.debugIsIOS = true;
     expect(togo.has('honam'), isFalse);
     expect(togo.has('kory_plus'), isFalse);
-    expect(togo.has('certified'), isFalse);
+    expect(togo.has('certified'), isTrue);
+    expect(StorePolicy.buysInApp, isTrue);
     expect(togo.has('kory'), isTrue);
     expect(togo.has('assime'), isTrue);
     expect(togo.allModules, contains('honam'));
@@ -26,6 +27,7 @@ void main() {
     StorePolicy.debugIsIOS = false;
     expect(togo.modules, togo.allModules);
     expect(StorePolicy.hidesPaidFeatures, isFalse);
+    expect(StorePolicy.buysInApp, isFalse);
   });
 
   test('sur iPhone : les modules payants sortent du catalogue', () {

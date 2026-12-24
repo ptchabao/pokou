@@ -4704,5 +4704,224 @@
   "groupReceiptsReadBy": "Прочитали",
   "groupReceiptsDeliveredTo": "Доставлено",
   "groupReceiptsRemaining": "Ещё не доставлено",
-  "groupReceiptsLoadFailed": "Не удалось загрузить информацию о сообщении."
+  "groupReceiptsLoadFailed": "Не удалось загрузить информацию о сообщении.",
+  "proofKeptLead": "Удалённое сообщение, остаётся видимым:",
+  "proofDeletedByAuthorAt": "Удалено автором в {time}",
+  "@proofDeletedByAuthorAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "proofReadySubtitlePages": "{name} · стр.: {pages} · {size} КБ",
+  "@proofReadySubtitlePages": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "proRecentStatus": "Недавний статус",
+  "welcomeBackBadgeActive": "значок «{badge}» активен",
+  "@welcomeBackBadgeActive": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeCertifiedLabel": "Pokou сертифицирован",
+  "certPitchIdentity": "Ваша подтверждённая личность и след того, что вам пишут.",
+  "certAdvIdentityTitle": "Подтверждённая личность",
+  "certAdvIdentityBody": "Pokou проверяет ваш документ. Затем вы показываете проверенное имя или псевдоним со значком.",
+  "certOfferFooter": "Пробный период начинается с проверки документа. Значок появляется, когда подписка активна.",
+  "certOfferFooterIos": "После проверки документа вы подтверждаете пробный период в App Store. Отмена в настройках iPhone, не позднее чем за 24 ч до конца периода.",
+  "certAfterTrial": "После пробного месяца",
+  "certPricePerMonth": "{price} в месяц",
+  "@certPricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certPricePerYear": "{price} в год",
+  "@certPricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certSubscribeIos": "Подписаться · {price}",
+  "@certSubscribeIos": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "certRestorePurchases": "Восстановить покупки",
+  "certPurchaseFailed": "Покупка не удалась.",
+  "certPurchasePending": "Покупка ожидает одобрения.",
+  "certStoreUnavailable": "App Store сейчас недоступен.",
+  "certIdTitle": "Подтвердить личность",
+  "certIdSubtitle": "Pokou сертифицирован · до пробного периода",
+  "certIdIntro": "Выберите документ и сфотографируйте его. Селфи не нужно: достаточно документа.",
+  "certIdCni": "ID-карта",
+  "certIdPassport": "Паспорт",
+  "certIdVoter": "Карта избирателя",
+  "certIdFrontAdd": "Сфотографировать лицевую сторону",
+  "certIdFrontDone": "Лицевая сторона · читается",
+  "certIdBackAdd": "Сфотографировать оборот",
+  "certIdBackDone": "Оборот · читается",
+  "certIdNameLabel": "Имя, прочитанное в документе",
+  "certIdNameHint": "Ошибка распознавания? Переснимите лицевую сторону.",
+  "certIdConsent": "Я согласен(на), чтобы Pokou проверил(а) мой документ для подтверждения личности.",
+  "certIdPrivacy": "Документ нужен только для этой проверки. Он зашифрован и удаляется через 30 дней после решения; Pokou хранит только проверенное имя и дату.",
+  "certIdSend": "Отправить документ",
+  "certIdPendingTitle": "Идёт проверка",
+  "certIdPendingBody": "Поддержка проверит документ в течение {hours} ч. Вы получите уведомление о решении, и тогда начнётся пробный месяц.",
+  "@certIdPendingBody": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdRejectedTitle": "Документ нужно отправить заново",
+  "certIdRejectedBody": "Не удалось проверить документ: «{note}».",
+  "@certIdRejectedBody": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "certIdResend": "Отправить другой документ",
+  "certIdChoose": "Сделать фото",
+  "certIdFromGallery": "Выбрать из галереи",
+  "certDisplayTitle": "Проверенное имя или псевдоним",
+  "certDisplaySubtitle": "Pokou сертифицирован · что видят другие",
+  "certIdVerifiedLine": "Личность подтверждена: {name}",
+  "@certIdVerifiedLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayWho": "Что видят ваши контакты и группы",
+  "certDisplayName": "Моё проверенное имя",
+  "certDisplayNameSub": "Ваше имя, как в документе",
+  "certDisplayPseudo": "Мой псевдоним",
+  "certDisplayPseudoSub": "{name} · можно изменить в профиле",
+  "@certDisplayPseudoSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certDisplayNote": "С псевдонимом все знают, что личность подтверждена, но не видят имени. Экспорт режима доказательств всегда содержит проверенное имя. С Pro остаются коммерческое название и «Управляет».",
+  "certDisplayShownLabel": "Отображается",
+  "certDisplayShownName": "Ваше проверенное имя",
+  "certDisplayShownPseudo": "Ваш псевдоним",
+  "certDisplayRow": "Проверенное имя или псевдоним",
+  "certDisplayRowSub": "Выберите, что видят другие",
+  "certBadgeActiveBodyId": "Ваши контакты видят значок подтверждённой личности.",
+  "certIdentityVerifiedSub": "Личность подтверждена · документ",
+  "certActiveUntilLabel": "Активно до",
+  "certPauseRow": "Приостановить сертификацию",
+  "certPauseRowSub": "Можно возобновить до {date}",
+  "@certPauseRowSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAppbar": "Приостановить",
+  "certPauseHeading": "Приостановить сертификацию?",
+  "certPauseSub": "Вы можете возобновить её в любой момент до конца подписки.",
+  "certPauseDuring": "Во время паузы скрыто",
+  "certPauseHideBadge": "Ваш значок подтверждённой личности",
+  "certPauseHideProof": "Режим доказательств для новых сообщений и экспорт с датами",
+  "certPauseWarn": "Пауза не продлевает подписку: она заканчивается {date}, на паузе или нет.",
+  "@certPauseWarn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certPauseAction": "Приостановить",
+  "certHeldAppbarSub": "На паузе",
+  "certHeldTitle": "Ваша сертификация на паузе",
+  "certHeldSince": "С {date}. Ваши контакты больше не видят значок.",
+  "@certHeldSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldUntil": "Подписка до",
+  "certHeldReactivable": "Можно возобновить ещё",
+  "certHeldDays": "{days, plural, =0{меньше дня} =1{1 день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "@certHeldDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "certHeldPausedLabel": "На паузе",
+  "certHeldNote": "После {date} пауза заканчивается вместе с подпиской. Pokou сертифицирован Pro приостанавливается так же: значок и профиль Pro скрыты.",
+  "@certHeldNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certHeldResume": "Возобновить сертификацию",
+  "certStoppedTitle": "Значок остановлен",
+  "certStoppedBody": "Подписка не была продлена {due}. Значок скрыт с {since}, после {days} дней отсрочки.",
+  "@certStoppedBody": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "certStoppedStopped": "Что остановлено",
+  "certStoppedBadge": "Значок подтверждённой личности",
+  "certStoppedNote": "Значок снова появится, как только подписка будет продлена.",
+  "certUnderstood": "Понятно",
+  "certWithBadge": "С вашим значком",
+  "certWithoutBadge": "Без значка",
+  "certWithBadgeShown": "Ваш значок отображается, имя подтверждено документом",
+  "certNoPurchaseHere": "Подпиской управляют вне приложения.",
+  "proStepActivateTitle": "Подписка активируется, значок появляется",
+  "proStepActivateBody": "Ничего платить до проверки не нужно",
+  "proStepActivateBadge": "Активация и значок Pro",
+  "proNameShownAfterActivation": "Коммерческое название появится после активации",
+  "proReplacesCertifiedNoDouble": "Значок Pokou сертифицирован заканчивается: его заменяет значок Pro, без двойной подписки.",
+  "proPendingKeepShort": "Пока вы сохраняете значок Pokou сертифицирован, чаты и режим доказательств.",
+  "proofEphemeralStops": "Исчезающие сообщения в этом чате прекращаются.",
+  "proofEphemeralStopsGroup": "Исчезающие сообщения в этой группе прекращаются."
 }

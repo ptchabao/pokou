@@ -16,17 +16,13 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
-import '../../honam/presentation/honam_controller.dart' show openPayment;
-import '../../kory/presentation/kory_controller.dart' show formatFcfa;
 import '../../modules/shared/module_ui.dart';
-import 'certified_pay_screen.dart';
 
 final _proProvider =
     FutureProvider.autoDispose<
       ({
         Map<String, dynamic> application,
         Map<String, dynamic> profile,
-        Map<String, dynamic>? plan,
         Map<String, dynamic> status,
       })
     >((ref) async {
@@ -34,21 +30,14 @@ final _proProvider =
       final me = ref.watch(authControllerProvider).user?.id;
       final results = await Future.wait([
         api.get('/certified/pro/me'),
-        api.get('/certified/offer'),
         api.get('/certified/me'),
         if (me != null) api.get('/certified/profile/$me'),
       ]);
-      final plans = ((results[1] as Map<String, dynamic>)['plans'] as List)
-          .cast<Map<String, dynamic>>();
       return (
         application: results[0] as Map<String, dynamic>,
-        // Le prix Pro vient de l'API, jamais d'une constante de l'app.
-        plan: plans
-            .where((p) => (p['code'] as String).startsWith('PRO'))
-            .firstOrNull,
-        status: results[2] as Map<String, dynamic>,
-        profile: results.length > 3
-            ? results[3] as Map<String, dynamic>
+        status: results[1] as Map<String, dynamic>,
+        profile: results.length > 2
+            ? results[2] as Map<String, dynamic>
             : const <String, dynamic>{},
       );
     });
@@ -113,15 +102,6 @@ class _CertifiedProScreenState extends ConsumerState<CertifiedProScreen> {
         if (data.profile['badge'] == 'PRO') {
           return _ProActiveScreen(profile: data.profile);
         }
-        // Payé, mais les noms diffèrent : la seule issue est de corriger le
-        // nom — et non de repayer (l'écran « Payer » revenait en boucle).
-        if (data.status['status'] == 'NAME_MISMATCH' && data.plan != null) {
-          return CertifiedPayScreen(
-            plan: data.plan!,
-            nameMismatch: true,
-            onResolved: refresh,
-          );
-        }
         return switch (status) {
           'PENDING' => _ProPendingScreen(application: application),
           'CORRECTION' => _ProCorrectionScreen(
@@ -130,15 +110,9 @@ class _CertifiedProScreenState extends ConsumerState<CertifiedProScreen> {
           ),
           'APPROVED' => _ProValidatedScreen(
             application: application,
-            plan: data.plan,
             replacesCertified: data.profile['badge'] == 'CERTIFIED',
-            onPaid: refresh,
           ),
-          _ => _ProOfferScreen(
-            application: application,
-            plan: data.plan,
-            onSent: refresh,
-          ),
+          _ => _ProOfferScreen(application: application, onSent: refresh),
         };
       },
     );
@@ -153,14 +127,9 @@ String _proDate(BuildContext context, String? iso) => iso == null
 
 /// « Pro · 1. Offre » (maquette 30, lot 1 p. 69).
 class _ProOfferScreen extends ConsumerWidget {
-  const _ProOfferScreen({
-    required this.application,
-    required this.plan,
-    required this.onSent,
-  });
+  const _ProOfferScreen({required this.application, required this.onSent});
 
   final Map<String, dynamic> application;
-  final Map<String, dynamic>? plan;
   final VoidCallback onSent;
 
   @override
@@ -224,10 +193,6 @@ class _ProOfferScreen extends ConsumerWidget {
                 ],
               ),
             ),
-          if (plan != null) ...[
-            const SizedBox(height: 8),
-            _ProPriceCard(plan: plan!),
-          ],
           ModuleSectionTitle(l.proHowItWorks),
           _ProStep(
             number: 1,
@@ -241,8 +206,8 @@ class _ProOfferScreen extends ConsumerWidget {
           ),
           _ProStep(
             number: 3,
-            title: l.proStepPayTitle,
-            subtitle: l.proStepPayBody,
+            title: l.proStepActivateTitle,
+            subtitle: l.proStepActivateBody,
           ),
           const SizedBox(height: 20),
           ModuleActionButton(
@@ -255,45 +220,6 @@ class _ProOfferScreen extends ConsumerWidget {
               );
               if (sent == true) onSent();
             },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProPriceCard extends StatelessWidget {
-  const _ProPriceCard({required this.plan});
-
-  final Map<String, dynamic> plan;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return ModuleCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '${formatFcfa(plan['price_ht'] as int)} HT',
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                TextSpan(
-                  text: ' ${l.proPerMonth}',
-                  style: TextStyle(color: AppColors.textSecondary),
-                ),
-              ],
-            ),
-          ),
-          Text(
-            l.proPriceTtcCancel(formatFcfa(plan['price_ttc'] as int)),
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ],
       ),
@@ -627,7 +553,7 @@ class _ProPendingScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          ModuleCallout(tone: CalloutTone.beige, text: l.proPendingKeep),
+          ModuleCallout(tone: CalloutTone.beige, text: l.proPendingKeepShort),
           const SizedBox(height: 20),
           ModuleActionButton(
             label: l.actionDone,
@@ -765,15 +691,11 @@ class _ProCorrectionScreenState extends ConsumerState<_ProCorrectionScreen> {
 class _ProValidatedScreen extends ConsumerWidget {
   const _ProValidatedScreen({
     required this.application,
-    required this.plan,
     required this.replacesCertified,
-    required this.onPaid,
   });
 
   final Map<String, dynamic> application;
-  final Map<String, dynamic>? plan;
   final bool replacesCertified;
-  final VoidCallback onPaid;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -817,43 +739,24 @@ class _ProValidatedScreen extends ConsumerWidget {
                 ),
                 _ProStep(
                   waiting: true,
-                  title: l.proStepPayBadge,
-                  subtitle: l.proNameShownAfterPayment,
+                  title: l.proStepActivateBadge,
+                  subtitle: l.proNameShownAfterActivation,
                 ),
               ],
             ),
           ),
-          if (plan != null) ...[
-            const SizedBox(height: 10),
-            _ProPriceCard(plan: plan!),
-          ],
           if (replacesCertified) ...[
             const SizedBox(height: 10),
             ModuleCallout(
               tone: CalloutTone.beige,
-              text: l.proReplacesCertified,
+              text: l.proReplacesCertifiedNoDouble,
             ),
           ],
           const SizedBox(height: 20),
-          if (plan != null)
-            ModuleActionButton(
-              label: l.proPayTtc(formatFcfa(plan!['price_ttc'] as int)),
-              onPressed: () async {
-                final simulated = await openPayment(
-                  context,
-                  ref
-                      .read(apiClientProvider)
-                      .post(
-                        '/certified/subscribe',
-                        body: {'plan': plan!['code']},
-                      ),
-                );
-                if (simulated) {
-                  ref.read(authControllerProvider.notifier).reloadProfile();
-                }
-                onPaid();
-              },
-            ),
+          ModuleActionButton(
+            label: l.actionDone,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
         ],
       ),
     );

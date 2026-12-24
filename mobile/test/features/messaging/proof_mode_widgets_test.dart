@@ -61,6 +61,9 @@ void main() {
   testWidgets('« PDF prêt » affiche l\'empreinte SHA-256 du fichier reçu', (tester) async {
     const bytes = [37, 80, 68, 70, 45, 49];
     final expected = sha256.convert(bytes).toString();
+    // L'aperçu de la page pousse l'empreinte hors de l'écran : écran haut.
+    await tester.binding.setSurfaceSize(const Size(800, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     late Directory dir;
     // Lecture de fichier réelle : hors de l'horloge simulée du test.
     await tester.runAsync(() async {
