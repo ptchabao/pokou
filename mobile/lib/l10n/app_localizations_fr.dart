@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4057,7 +4056,8 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one:
+          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -10366,10 +10366,6 @@ class LFr extends L {
   String get statusReportSent => 'Statut signalé.';
 
   @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
-
-  @override
   String get changeNumberHint => 'Numéro';
 
   @override
@@ -14949,7 +14945,8 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one:
+          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }
@@ -17390,4 +17387,57 @@ class LFr extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Impossible de charger les infos du message.';
+
+  @override
+  String get statusForwardUnavailable =>
+      'Ce statut ne peut pas être transféré.';
+
+  @override
+  String get statusSearchTooltip => 'Rechercher un statut';
+
+  @override
+  String get statusSearchNone => 'Aucun statut ne correspond à ta recherche.';
+
+  @override
+  String get actionClear => 'Effacer';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count membres',
+      one: '1 membre',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'aux $count membres',
+      one: 'à 1 membre',
+    );
+    return 'Ton annonce part $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Seuls les administrateurs écrivent ici. Les membres réagissent ou répondent en privé à l’auteur de l’annonce.';
+
+  @override
+  String get comJoinedGroupNote =>
+      'Tu as rejoint le groupe depuis la communauté.';
+
+  @override
+  String get comReplyPrivately => 'Répondre en privé';
+
+  @override
+  String get comAdminTag => 'admin';
+
+  @override
+  String get captureBlockedNote =>
+      'Les captures d’écran des statuts sont bloquées pour protéger la vie privée.';
 }

@@ -27,8 +27,7 @@ class CommunitiesFilterView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final communities = ref.watch(myCommunitiesProvider);
-    final discussions =
-        ref.watch(discussionsProvider).valueOrNull ?? const [];
+    final discussions = ref.watch(discussionsProvider).valueOrNull ?? const [];
     final byGroup = {
       for (final d in discussions)
         if (d.kind == 'group' && d.id != null) d.id!: d,
@@ -39,14 +38,22 @@ class CommunitiesFilterView extends ConsumerWidget {
         padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(child: CircularProgressIndicator()),
       ),
-      error: (_, _) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 40),
-        child: Center(
-          child: Text(
-            l.communityUnavailable,
-            style: TextStyle(color: AppColors.textSecondary),
+      // Même en cas d'échec de la liste, « Nouvelle communauté » reste
+      // à portée : la création ne doit jamais devenir invisible.
+      error: (_, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _NewCommunityRow(myUserId: myUserId),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 40),
+            child: Center(
+              child: Text(
+                l.communityUnavailable,
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
       data: (items) {
         final active = items.where((c) => c.isActive).toList();
@@ -169,15 +176,15 @@ class _CommunityCard extends StatelessWidget {
     final announcements = community.announcements;
     // Mes groupes, les plus récemment actifs d'abord ; deux au plus, le
     // reste derrière « Voir les N groupes ».
-    final mine =
-        community.topicGroups.where((g) => g.isMember).toList()..sort((a, b) {
-          final da = byGroup[a.id]?.lastMessage?.createdAt;
-          final db = byGroup[b.id]?.lastMessage?.createdAt;
-          if (da == null && db == null) return 0;
-          if (da == null) return 1;
-          if (db == null) return -1;
-          return db.compareTo(da);
-        });
+    final mine = community.topicGroups.where((g) => g.isMember).toList()
+      ..sort((a, b) {
+        final da = byGroup[a.id]?.lastMessage?.createdAt;
+        final db = byGroup[b.id]?.lastMessage?.createdAt;
+        if (da == null && db == null) return 0;
+        if (da == null) return 1;
+        if (db == null) return -1;
+        return db.compareTo(da);
+      });
     final shown = mine.take(2).toList();
     final topicCount = community.topicGroupCount;
     return CommunityCard(

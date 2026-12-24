@@ -5364,7 +5364,6 @@
   "statusLikeAction": "Aimer",
   "statusReportBody": "Signaler le statut de {name} à l'équipe Pokou ?",
   "statusReportSent": "Statut signalé.",
-  "statusForwardMediaUnsupported": "Le transfert d'une photo ou vidéo n'est pas encore possible.",
   "changeNumberHint": "Numéro",
   "changeNumberInfoLot1": "Ton compte, tes discussions et ton badge Pokou certifié te suivent. Un code est envoyé au nouveau numéro.",
   "statusExcludedCount": "{count, plural, =0{Aucun contact exclu} =1{1 contact exclu} other{{count} contacts exclus}}",
@@ -10769,5 +10768,33 @@
   "groupReceiptsReadBy": "Lu par",
   "groupReceiptsDeliveredTo": "Remis à",
   "groupReceiptsRemaining": "Pas encore remis",
-  "groupReceiptsLoadFailed": "Impossible de charger les infos du message."
+  "groupReceiptsLoadFailed": "Impossible de charger les infos du message.",
+  "statusForwardUnavailable": "Ce statut ne peut pas être transféré.",
+  "statusSearchTooltip": "Rechercher un statut",
+  "statusSearchNone": "Aucun statut ne correspond à ta recherche.",
+  "actionClear": "Effacer",
+  "comAnnouncementsHeader": "{name} · {count, plural, =1{1 membre} other{{count} membres}}",
+  "@comAnnouncementsHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAnnouncementReach": "Ton annonce part {count, plural, =1{à 1 membre} other{aux {count} membres}}",
+  "@comAnnouncementReach": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comAnnouncementsSystemNote": "Seuls les administrateurs écrivent ici. Les membres réagissent ou répondent en privé à l’auteur de l’annonce.",
+  "comJoinedGroupNote": "Tu as rejoint le groupe depuis la communauté.",
+  "comReplyPrivately": "Répondre en privé",
+  "comAdminTag": "admin",
+  "captureBlockedNote": "Les captures d’écran des statuts sont bloquées pour protéger la vie privée."
 }

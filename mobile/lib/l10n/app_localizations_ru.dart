@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -10391,10 +10390,6 @@ class LRu extends L {
   String get statusReportSent => 'Statut signalé.';
 
   @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
-
-  @override
   String get changeNumberHint => 'Numéro';
 
   @override
@@ -14982,7 +14977,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -17398,4 +17394,57 @@ class LRu extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Не удалось загрузить информацию о сообщении.';
+
+  @override
+  String get statusForwardUnavailable => 'Этот статус нельзя переслать.';
+
+  @override
+  String get statusSearchTooltip => 'Найти статус';
+
+  @override
+  String get statusSearchNone => 'Нет статусов, подходящих под запрос.';
+
+  @override
+  String get actionClear => 'Очистить';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count участников',
+      few: '$count участника',
+      one: '$count участник',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'все $count участников',
+      few: '$count участника',
+      one: '$count участник',
+    );
+    return 'Ваше объявление получат $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Здесь пишут только администраторы. Участники реагируют или отвечают автору объявления лично.';
+
+  @override
+  String get comJoinedGroupNote => 'Вы вступили в группу из сообщества.';
+
+  @override
+  String get comReplyPrivately => 'Ответить лично';
+
+  @override
+  String get comAdminTag => 'админ';
+
+  @override
+  String get captureBlockedNote =>
+      'Снимки экрана статусов заблокированы для защиты конфиденциальности.';
 }

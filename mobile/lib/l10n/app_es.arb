@@ -2847,7 +2847,6 @@
   "statusLikeAction": "Aimer",
   "statusReportBody": "Signaler le statut de {name} à l'équipe Pokou ?",
   "statusReportSent": "Statut signalé.",
-  "statusForwardMediaUnsupported": "Le transfert d'une photo ou vidéo n'est pas encore possible.",
   "changeNumberHint": "Numéro",
   "changeNumberInfoLot1": "Ton compte, tes discussions et ton badge Pokou certifié te suivent. Un code est envoyé au nouveau numéro.",
   "statusExcludedCount": "{count, plural, =0{Aucun contact exclu} =1{1 contact exclu} other{{count} contacts exclus}}",
@@ -4704,5 +4703,16 @@
   "groupReceiptsReadBy": "Leído por",
   "groupReceiptsDeliveredTo": "Entregado a",
   "groupReceiptsRemaining": "Aún sin entregar",
-  "groupReceiptsLoadFailed": "No se pudo cargar la información del mensaje."
+  "groupReceiptsLoadFailed": "No se pudo cargar la información del mensaje.",
+  "statusForwardUnavailable": "Este estado no se puede reenviar.",
+  "statusSearchTooltip": "Buscar un estado",
+  "statusSearchNone": "Ningún estado coincide con tu búsqueda.",
+  "actionClear": "Borrar",
+  "comAnnouncementsHeader": "{name} · {count, plural, =1{1 miembro} other{{count} miembros}}",
+  "comAnnouncementReach": "Tu anuncio llega a {count, plural, =1{1 miembro} other{los {count} miembros}}",
+  "comAnnouncementsSystemNote": "Solo los administradores escriben aquí. Los miembros reaccionan o responden en privado al autor del anuncio.",
+  "comJoinedGroupNote": "Te uniste al grupo desde la comunidad.",
+  "comReplyPrivately": "Responder en privado",
+  "comAdminTag": "admin",
+  "captureBlockedNote": "Las capturas de pantalla de los estados están bloqueadas para proteger la privacidad."
 }

@@ -1,18 +1,17 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 
 import '../../../core/platform/secure_screen.dart';
 
 import '../../../l10n/app_localizations.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:video_player/video_player.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/country/country_config.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
-import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -82,6 +81,16 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     // Pas de capture d'écran d'un statut pendant qu'on le regarde
     // (FLAG_SECURE sur Android, le canal de la vue unique).
     unawaited(SecureScreen.acquire());
+    // Android bloque la capture : on le dit, une fois, au lieu de laisser
+    // croire à un bogue quand l'image sort noire.
+    if (Platform.isAndroid) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(L.of(context).captureBlockedNote)),
+        );
+      });
+    }
     _index = widget.item.statuses.isEmpty
         ? 0
         : widget.initialIndex.clamp(0, widget.item.statuses.length - 1);
@@ -331,24 +340,6 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     if (mounted) _controller.forward();
   }
 
-  Future<void> _boostCurrent() async {
-    try {
-      final result = await ref
-          .read(statusRepositoryProvider)
-          .boost(widget.item.statuses[_index].id);
-      final url = result['payment_url'] as String?;
-      if (url != null && url.isNotEmpty && mounted) {
-        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).statusBoostFailed)),
-        );
-      }
-    }
-  }
-
   /// La légende d'un statut photo, vidéo ou GIF — `null` sinon. Dessinée
   /// par l'écran, et non par le média : c'est ce qui la place au-dessus des
   /// commandes du bas (et l'affiche enfin sous une vidéo).
@@ -462,20 +453,6 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                     children: [
                       if (_captionOf(status) case final caption?)
                         _StoryCaption(text: caption, style: status.textStyle),
-                      if (mine &&
-                          !isLot1(
-                            ref.watch(currentCountryConfigProvider).modules,
-                          ))
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Center(
-                            child: FilledButton.icon(
-                              onPressed: _boostCurrent,
-                              icon: const Icon(Icons.trending_up, size: 16),
-                              label: Text(L.of(context).statusBoostAction),
-                            ),
-                          ),
-                        ),
                       if (mine)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),

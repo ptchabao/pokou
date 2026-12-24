@@ -2847,7 +2847,6 @@
   "statusLikeAction": "Aimer",
   "statusReportBody": "Signaler le statut de {name} à l'équipe Pokou ?",
   "statusReportSent": "Statut signalé.",
-  "statusForwardMediaUnsupported": "Le transfert d'une photo ou vidéo n'est pas encore possible.",
   "changeNumberHint": "Numéro",
   "changeNumberInfoLot1": "Ton compte, tes discussions et ton badge Pokou certifié te suivent. Un code est envoyé au nouveau numéro.",
   "statusExcludedCount": "{count, plural, =0{Aucun contact exclu} =1{1 contact exclu} other{{count} contacts exclus}}",
@@ -4704,5 +4703,16 @@
   "groupReceiptsReadBy": "قرأها",
   "groupReceiptsDeliveredTo": "تم التسليم إلى",
   "groupReceiptsRemaining": "لم تُسلَّم بعد",
-  "groupReceiptsLoadFailed": "تعذّر تحميل معلومات الرسالة."
+  "groupReceiptsLoadFailed": "تعذّر تحميل معلومات الرسالة.",
+  "statusForwardUnavailable": "لا يمكن إعادة توجيه هذه الحالة.",
+  "statusSearchTooltip": "ابحث عن حالة",
+  "statusSearchNone": "لا توجد حالة تطابق بحثك.",
+  "actionClear": "مسح",
+  "comAnnouncementsHeader": "{name} · {count, plural, =1{عضو واحد} other{{count} أعضاء}}",
+  "comAnnouncementReach": "يصل إعلانك إلى {count, plural, =1{عضو واحد} other{جميع الأعضاء ({count})}}",
+  "comAnnouncementsSystemNote": "المشرفون فقط يكتبون هنا. يتفاعل الأعضاء أو يردّون على كاتب الإعلان بشكل خاص.",
+  "comJoinedGroupNote": "انضممت إلى المجموعة من المجتمع.",
+  "comReplyPrivately": "الرد بشكل خاص",
+  "comAdminTag": "مشرف",
+  "captureBlockedNote": "لقطات الشاشة للحالات محظورة لحماية الخصوصية."
 }

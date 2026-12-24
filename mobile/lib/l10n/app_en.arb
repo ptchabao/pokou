@@ -2918,7 +2918,6 @@
   "statusLikeAction": "Like",
   "statusReportBody": "Report {name}'s status to the Pokou team?",
   "statusReportSent": "Status reported.",
-  "statusForwardMediaUnsupported": "Forwarding a photo or video isn't possible yet.",
   "changeNumberHint": "Number",
   "changeNumberInfoLot1": "Your account, your chats and your Pokou certified badge follow you. A code is sent to the new number.",
   "statusExcludedCount": "{count, plural, =0{No contact excluded} =1{1 contact excluded} other{{count} contacts excluded}}",
@@ -4760,5 +4759,16 @@
   "groupReceiptsReadBy": "Read by",
   "groupReceiptsDeliveredTo": "Delivered to",
   "groupReceiptsRemaining": "Not delivered yet",
-  "groupReceiptsLoadFailed": "Couldn't load the message info."
+  "groupReceiptsLoadFailed": "Couldn't load the message info.",
+  "statusForwardUnavailable": "This status can't be forwarded.",
+  "statusSearchTooltip": "Search a status",
+  "statusSearchNone": "No status matches your search.",
+  "actionClear": "Clear",
+  "comAnnouncementsHeader": "{name} · {count, plural, =1{1 member} other{{count} members}}",
+  "comAnnouncementReach": "Your announcement goes to {count, plural, =1{1 member} other{all {count} members}}",
+  "comAnnouncementsSystemNote": "Only administrators write here. Members react or reply privately to the author of the announcement.",
+  "comJoinedGroupNote": "You joined the group from the community.",
+  "comReplyPrivately": "Reply privately",
+  "comAdminTag": "admin",
+  "captureBlockedNote": "Screenshots of statuses are blocked to protect privacy."
 }

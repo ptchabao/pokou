@@ -227,6 +227,14 @@ def _serialize_group(
         "created_at": group.created_at.isoformat(),
         "member_count": len(group.members),
         "community_id": group.community_id,
+        # Le nom de la communauté sous celui du groupe (COM-22), et son
+        # réglage « Réponses privées aux annonces » (COM-11) : la feuille
+        # d'un message d'Annonces n'offre « Répondre en privé » que s'il est
+        # actif.
+        "community_name": group.community.name if group.community else None,
+        "community_private_replies": (
+            bool(group.community.private_replies) if group.community else None
+        ),
         # Le client affiche une zone de saisie en lecture seule pour un
         # non-admin dans les annonces, au lieu de le laisser écrire puis
         # échouer à l'envoi.

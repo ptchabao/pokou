@@ -43,8 +43,7 @@ class CommunityDetailScreen extends ConsumerWidget {
     final l = L.of(context);
     final async = ref.watch(communityDetailProvider(communityId));
     final community = async.valueOrNull;
-    final discussions =
-        ref.watch(discussionsProvider).valueOrNull ?? const [];
+    final discussions = ref.watch(discussionsProvider).valueOrNull ?? const [];
     final byGroup = {
       for (final d in discussions)
         if (d.kind == 'group' && d.id != null) d.id!: d,
@@ -260,17 +259,15 @@ class _AdminActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    void push(Widget screen) => Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => screen));
+    void push(Widget screen) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
     return Row(
       children: [
         Expanded(
           child: CommunityActionBox(
             icon: Icons.person_add_alt_outlined,
             label: l.comInvite,
-            onTap: () =>
-                push(CommunityLinkScreen(communityId: community.id)),
+            onTap: () => push(CommunityLinkScreen(communityId: community.id)),
           ),
         ),
         const SizedBox(width: 8),
@@ -353,6 +350,7 @@ Future<void> showCommunityGroupSheet(
           myUserId: myUserId,
           groupId: group.id,
           groupName: group.name,
+          joinedFromCommunity: true,
         ),
       ),
     );

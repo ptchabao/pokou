@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4056,7 +4055,8 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one:
+          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -10358,10 +10358,6 @@ class LIt extends L {
   String get statusReportSent => 'Statut signalé.';
 
   @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
-
-  @override
   String get changeNumberHint => 'Numéro';
 
   @override
@@ -14942,7 +14938,8 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one:
+          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }
@@ -17383,4 +17380,56 @@ class LIt extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'Impossibile caricare le info del messaggio.';
+
+  @override
+  String get statusForwardUnavailable =>
+      'Questo stato non può essere inoltrato.';
+
+  @override
+  String get statusSearchTooltip => 'Cerca uno stato';
+
+  @override
+  String get statusSearchNone => 'Nessuno stato corrisponde alla tua ricerca.';
+
+  @override
+  String get actionClear => 'Cancella';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count membri',
+      one: '1 membro',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tutti i $count membri',
+      one: '1 membro',
+    );
+    return 'Il tuo annuncio arriva a $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Qui scrivono solo gli amministratori. I membri reagiscono o rispondono in privato all’autore dell’annuncio.';
+
+  @override
+  String get comJoinedGroupNote => 'Sei entrato nel gruppo dalla comunità.';
+
+  @override
+  String get comReplyPrivately => 'Rispondi in privato';
+
+  @override
+  String get comAdminTag => 'admin';
+
+  @override
+  String get captureBlockedNote =>
+      'Gli screenshot degli stati sono bloccati per proteggere la privacy.';
 }

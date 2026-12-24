@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -10272,10 +10271,6 @@ class LAr extends L {
   String get statusReportSent => 'Statut signalé.';
 
   @override
-  String get statusForwardMediaUnsupported =>
-      'Le transfert d\'une photo ou vidéo n\'est pas encore possible.';
-
-  @override
   String get changeNumberHint => 'Numéro';
 
   @override
@@ -14855,7 +14850,8 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one:
+          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -17240,4 +17236,55 @@ class LAr extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'تعذّر تحميل معلومات الرسالة.';
+
+  @override
+  String get statusForwardUnavailable => 'لا يمكن إعادة توجيه هذه الحالة.';
+
+  @override
+  String get statusSearchTooltip => 'ابحث عن حالة';
+
+  @override
+  String get statusSearchNone => 'لا توجد حالة تطابق بحثك.';
+
+  @override
+  String get actionClear => 'مسح';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أعضاء',
+      one: 'عضو واحد',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'جميع الأعضاء ($count)',
+      one: 'عضو واحد',
+    );
+    return 'يصل إعلانك إلى $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'المشرفون فقط يكتبون هنا. يتفاعل الأعضاء أو يردّون على كاتب الإعلان بشكل خاص.';
+
+  @override
+  String get comJoinedGroupNote => 'انضممت إلى المجموعة من المجتمع.';
+
+  @override
+  String get comReplyPrivately => 'الرد بشكل خاص';
+
+  @override
+  String get comAdminTag => 'مشرف';
+
+  @override
+  String get captureBlockedNote =>
+      'لقطات الشاشة للحالات محظورة لحماية الخصوصية.';
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -10300,10 +10299,6 @@ class LEn extends L {
   String get statusReportSent => 'Status reported.';
 
   @override
-  String get statusForwardMediaUnsupported =>
-      'Forwarding a photo or video isn\'t possible yet.';
-
-  @override
   String get changeNumberHint => 'Number';
 
   @override
@@ -14866,7 +14861,8 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one:
+          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -17287,4 +17283,55 @@ class LEn extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'Couldn\'t load the message info.';
+
+  @override
+  String get statusForwardUnavailable => 'This status can\'t be forwarded.';
+
+  @override
+  String get statusSearchTooltip => 'Search a status';
+
+  @override
+  String get statusSearchNone => 'No status matches your search.';
+
+  @override
+  String get actionClear => 'Clear';
+
+  @override
+  String comAnnouncementsHeader(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String comAnnouncementReach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'all $count members',
+      one: '1 member',
+    );
+    return 'Your announcement goes to $_temp0';
+  }
+
+  @override
+  String get comAnnouncementsSystemNote =>
+      'Only administrators write here. Members react or reply privately to the author of the announcement.';
+
+  @override
+  String get comJoinedGroupNote => 'You joined the group from the community.';
+
+  @override
+  String get comReplyPrivately => 'Reply privately';
+
+  @override
+  String get comAdminTag => 'admin';
+
+  @override
+  String get captureBlockedNote =>
+      'Screenshots of statuses are blocked to protect privacy.';
 }

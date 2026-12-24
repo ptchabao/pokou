@@ -17282,12 +17282,6 @@ abstract class L {
   /// **'Statut signalé.'**
   String get statusReportSent;
 
-  /// No description provided for @statusForwardMediaUnsupported.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le transfert d\'une photo ou vidéo n\'est pas encore possible.'**
-  String get statusForwardMediaUnsupported;
-
   /// No description provided for @changeNumberHint.
   ///
   /// In fr, this message translates to:
@@ -28336,6 +28330,72 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos du message.'**
   String get groupReceiptsLoadFailed;
+
+  /// No description provided for @statusForwardUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce statut ne peut pas être transféré.'**
+  String get statusForwardUnavailable;
+
+  /// No description provided for @statusSearchTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un statut'**
+  String get statusSearchTooltip;
+
+  /// No description provided for @statusSearchNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun statut ne correspond à ta recherche.'**
+  String get statusSearchNone;
+
+  /// No description provided for @actionClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get actionClear;
+
+  /// No description provided for @comAnnouncementsHeader.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {count, plural, =1{1 membre} other{{count} membres}}'**
+  String comAnnouncementsHeader(String name, int count);
+
+  /// No description provided for @comAnnouncementReach.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton annonce part {count, plural, =1{à 1 membre} other{aux {count} membres}}'**
+  String comAnnouncementReach(int count);
+
+  /// No description provided for @comAnnouncementsSystemNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les administrateurs écrivent ici. Les membres réagissent ou répondent en privé à l’auteur de l’annonce.'**
+  String get comAnnouncementsSystemNote;
+
+  /// No description provided for @comJoinedGroupNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as rejoint le groupe depuis la communauté.'**
+  String get comJoinedGroupNote;
+
+  /// No description provided for @comReplyPrivately.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre en privé'**
+  String get comReplyPrivately;
+
+  /// No description provided for @comAdminTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'admin'**
+  String get comAdminTag;
+
+  /// No description provided for @captureBlockedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les captures d’écran des statuts sont bloquées pour protéger la vie privée.'**
+  String get captureBlockedNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
