@@ -2763,7 +2763,7 @@
   "emptyAssimeAlertDone": "Alerte créée : tu seras prévenu dès qu'une annonce correspond.",
   "emptyAssimeWholeCountry": "Chercher dans tout le {country}",
   "emptyAssimeEverywhere": "Chercher partout",
-  "emptyAssimeAlertNote": "L'alerte te prévient dès qu'une nouvelle annonce correspond.",
+  "emptyAssimeAlertNote": "L’avviso ti invia al massimo una notifica al giorno.",
   "lot1SoonTitle": "Bientôt : Kory, Honam, Assimé",
   "lot1SoonBody": "Cagnottes, pharmacie et petites annonces arrivent ville par ville.",
   "lot1SoonNotify": "Me prévenir",
@@ -5163,5 +5163,34 @@
   "captureBlockedTitle": "Screenshot bloccato",
   "captureBlockedNote": "Gli stati sono protetti per rispettare la privacy del loro autore. Lo screenshot produce un’immagine nera.",
   "captureBlockedProfile": "Le foto del profilo sono protette. Lo screenshot produce un’immagine nera.",
-  "statusMediaToolsHint": "Matita: cambia il colore della foto o del video. Testo: scrivi sopra. Musica: scegli un estratto."
+  "statusMediaToolsHint": "Matita: cambia il colore della foto o del video. Testo: scrivi sopra. Musica: scegli un estratto.",
+  "annSoldDiscussionExcerpt": "Conversazione del {date} · «{extrait}»",
+  "@annSoldDiscussionExcerpt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "extrait": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeReviewsSubPro": "Venditrice Pro · {count} vendite valutate",
+  "@assimeReviewsSubPro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeReviewsSubPrivate": "Privato · {count} vendite valutate",
+  "@assimeReviewsSubPrivate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeNegotiableCheck": "Prezzo trattabile",
+  "assimeAlertsDaily": "Un avviso ti invia al massimo una notifica al giorno."
 }

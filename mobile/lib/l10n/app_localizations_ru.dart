@@ -10087,7 +10087,7 @@ class LRu extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'L\'alerte te prévient dès qu\'une nouvelle annonce correspond.';
+      'Оповещение присылает не более одного уведомления в день.';
 
   @override
   String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
@@ -18382,4 +18382,26 @@ class LRu extends L {
   @override
   String get statusMediaToolsHint =>
       'Карандаш: меняет цвет фото или видео. Текст: пишите поверх. Музыка: выберите фрагмент.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'Чат от $date · «$extrait»';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'Продавец Pro · оценено продаж: $count';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'Частное лицо · оценено продаж: $count';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'Цена договорная';
+
+  @override
+  String get assimeAlertsDaily =>
+      'Оповещение присылает не более одного уведомления в день.';
 }

@@ -2250,10 +2250,6 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                                     product.id,
                                   ),
                           ),
-                          // Assimé 19 : l'acheteur d'une vente confirmée avant
-                          // les fils Assimé est invité à la noter.
-                          if (!isSeller)
-                            AssimeRateInvitationCard(productId: product.id),
                         ],
                         // Au-dessus du fil, et non dans un menu : une
                         // alerte de sécurité qu'il faut aller chercher n'est
@@ -2312,9 +2308,22 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                               : ListView.builder(
                                   controller: _scrollController,
                                   padding: const EdgeInsets.all(16),
-                                  itemCount: state.messages.length,
+                                  // Assimé 24 : l'invitation à noter vient À LA
+                                  // SUITE des messages, dans le fil (« Aujourd'hui
+                                  // · Boutique Mensah a indiqué que tu as acheté… »),
+                                  // et non épinglée en haut. Elle se tait tant que
+                                  // le vendeur n'a pas confirmé la vente.
+                                  itemCount:
+                                      state.messages.length +
+                                      (product != null && !isSeller ? 1 : 0),
                                   itemBuilder: (context, index) {
                                     final messages = state.messages;
+                                    if (index == messages.length) {
+                                      return AssimeRateInvitationCard(
+                                        productId: product!.id,
+                                        padding: const EdgeInsets.only(top: 8),
+                                      );
+                                    }
                                     final rawMessage = messages[index];
                                     // Superposition des mises à jour temps réel non
                                     // portées par MessagingController — voir

@@ -529,22 +529,16 @@ class _AssimeThreadScreenState extends ConsumerState<AssimeThreadScreen> {
     }
     return Scaffold(
       backgroundColor: AppColors.background,
+      // Maquette du 21 déc. : plus de bandeau épinglé — l'article et son
+      // prix passent SOUS LE NOM de l'autre personne, dans l'en-tête.
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(thread?.otherName ?? l.assimeThreadsTitle),
-            if (thread != null)
-              Text(
-                thread.isSeller ? l.assimeThreadYouSell : l.assimeThreadYouBuy,
-                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-              ),
-          ],
-        ),
+        toolbarHeight: 64,
+        title: thread == null
+            ? Text(l.assimeThreadsTitle)
+            : _ThreadTitle(thread: thread),
       ),
       body: Column(
         children: [
-          if (thread != null) _ProductHeader(thread: thread),
           if (thread != null && thread.isSeller) _sellerActions(l, thread),
           Expanded(child: messages),
           // Assimé 4 : à chaque nouveau fil, les conseils « Avant
@@ -686,10 +680,10 @@ class _AssimeThreadScreenState extends ConsumerState<AssimeThreadScreen> {
   }
 }
 
-/// L'annonce en tête du fil, compacte (maquette Assimé 4 et 19) : photo,
-/// nom, prix · Assimé, « Voir ».
-class _ProductHeader extends StatelessWidget {
-  const _ProductHeader({required this.thread});
+/// L'en-tête du fil : le nom de l'autre personne, et dessous la miniature de
+/// l'article avec « nom · prix » (touchable : ouvre la fiche).
+class _ThreadTitle extends StatelessWidget {
+  const _ThreadTitle({required this.thread});
 
   final AssimeThread thread;
 
@@ -697,52 +691,45 @@ class _ProductHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final product = thread.product;
-    final status = thread.sale.isSold
+    final detail = thread.sale.isSold
         ? l.assimeThreadSoldBadge
-        : (!thread.productAvailable ? l.assimeThreadUnavailable : 'Assimé');
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        children: [
-          _ProductThumb(product: product, size: 44),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  product.name,
+        : (!thread.productAvailable
+              ? l.assimeThreadUnavailable
+              : '${product.name} · ${product.price} ${product.currency}');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(thread.otherName, maxLines: 1, overflow: TextOverflow.ellipsis),
+        const SizedBox(height: 2),
+        InkWell(
+          onTap: thread.productAvailable
+              ? () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ProductDetailScreen(product: product),
+                  ),
+                )
+              : null,
+          child: Row(
+            children: [
+              _ProductThumb(product: product, size: 18),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  detail,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                Text(
-                  '${product.price} ${product.currency} · $status',
                   style: TextStyle(
                     fontSize: 12,
+                    fontWeight: FontWeight.w400,
                     color: AppColors.textSecondary,
                   ),
                 ),
-              ],
-            ),
-          ),
-          if (thread.productAvailable)
-            TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => ProductDetailScreen(product: product),
-                ),
               ),
-              child: Text(l.assimeSee),
-            ),
-        ],
-      ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -901,16 +888,6 @@ class _MessageTile extends StatelessWidget {
           style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
         )
       else ...[
-        InkWell(
-          onTap: onRate,
-          child: Row(
-            children: [
-              for (var i = 0; i < 5; i++)
-                Icon(Icons.star_border, color: AppColors.brandOr),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
         ModuleActionButton(
           key: const ValueKey('assime-thread-rate'),
           label: l.annRateTitle,

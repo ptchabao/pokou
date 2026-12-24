@@ -114,7 +114,8 @@ void main() {
   ) async {
     final repository = _Repository(seller: false);
     await _pump(tester, repository);
-    expect(find.text('Pagne wax 6 yards'), findsOneWidget);
+    // 21 déc. : l’article et son prix sous le nom du vendeur, plus de bandeau.
+    expect(find.textContaining('Pagne wax 6 yards'), findsOneWidget);
     expect(find.text('Avant d’acheter'), findsOneWidget);
     expect(
       find.text('Ton numéro n’est pas montré au vendeur.'),

@@ -2763,7 +2763,7 @@
   "emptyAssimeAlertDone": "Alerte créée : tu seras prévenu dès qu'une annonce correspond.",
   "emptyAssimeWholeCountry": "Chercher dans tout le {country}",
   "emptyAssimeEverywhere": "Chercher partout",
-  "emptyAssimeAlertNote": "L'alerte te prévient dès qu'une nouvelle annonce correspond.",
+  "emptyAssimeAlertNote": "Оповещение присылает не более одного уведомления в день.",
   "lot1SoonTitle": "Bientôt : Kory, Honam, Assimé",
   "lot1SoonBody": "Cagnottes, pharmacie et petites annonces arrivent ville par ville.",
   "lot1SoonNotify": "Me prévenir",
@@ -5163,5 +5163,34 @@
   "captureBlockedTitle": "Снимок экрана заблокирован",
   "captureBlockedNote": "Статусы защищены ради конфиденциальности их автора. Снимок экрана получается чёрным.",
   "captureBlockedProfile": "Фото профиля защищены. Снимок экрана получается чёрным.",
-  "statusMediaToolsHint": "Карандаш: меняет цвет фото или видео. Текст: пишите поверх. Музыка: выберите фрагмент."
+  "statusMediaToolsHint": "Карандаш: меняет цвет фото или видео. Текст: пишите поверх. Музыка: выберите фрагмент.",
+  "annSoldDiscussionExcerpt": "Чат от {date} · «{extrait}»",
+  "@annSoldDiscussionExcerpt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "extrait": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeReviewsSubPro": "Продавец Pro · оценено продаж: {count}",
+  "@assimeReviewsSubPro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeReviewsSubPrivate": "Частное лицо · оценено продаж: {count}",
+  "@assimeReviewsSubPrivate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeNegotiableCheck": "Цена договорная",
+  "assimeAlertsDaily": "Оповещение присылает не более одного уведомления в день."
 }

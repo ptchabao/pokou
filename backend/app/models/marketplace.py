@@ -53,6 +53,9 @@ class MarketplaceProduct(Base):
     #: Assimé 7 et 9 : en ligne 30 jours, puis l'annonce expire ; le vendeur
     #: la renouvelle. Vide = annonce antérieure, traitée comme en ligne.
     expires_at = Column(DateTime, nullable=True, index=True)
+    #: ASM-10 : le rappel « expire dans 3 jours » part UNE fois par échéance —
+    #: la date de l'échéance qu'il a prévenue (un renouvellement la change).
+    expiry_reminded_for = Column(DateTime, nullable=True)
     #: Assimé 9 : vues de la fiche et discussions ouvertes. Visibles du seul
     #: vendeur.
     views_count = Column(Integer, nullable=False, default=0)
@@ -208,6 +211,8 @@ class MarketplaceAlert(Base):
     matches_count = Column(Integer, default=0, nullable=False)
     #: Assimé 12 : « Alerte coupée » — gardée, mais sans notification.
     paused = Column(Boolean, default=False, nullable=False)
+    #: ASM-13 : au plus une notification par jour et par alerte.
+    last_notified_at = Column(DateTime, nullable=True)
 
 
 class MarketplaceReport(Base):

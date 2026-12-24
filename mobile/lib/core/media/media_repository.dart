@@ -379,7 +379,14 @@ class MediaRepository {
       final ext = filename.contains('.')
           ? filename.split('.').last
           : mimeType.split('/').last;
-      await memoriserDansCache(result.id, bytes: bytes, extension: ext);
+      // Le cache n'est qu'un confort : le fichier est DÉJÀ sur le serveur.
+      // Une erreur d'écriture locale (disque plein, dossier temporaire
+      // indisponible) rendait un envoi réussi comme un échec — la photo
+      // d'une annonce « n'arrivait pas à se téléverser » alors qu'elle y
+      // était.
+      try {
+        await memoriserDansCache(result.id, bytes: bytes, extension: ext);
+      } catch (_) {}
     }
     return result;
   }

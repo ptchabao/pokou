@@ -2763,7 +2763,7 @@
   "emptyAssimeAlertDone": "Alerte créée : tu seras prévenu dès qu'une annonce correspond.",
   "emptyAssimeWholeCountry": "Chercher dans tout le {country}",
   "emptyAssimeEverywhere": "Chercher partout",
-  "emptyAssimeAlertNote": "L'alerte te prévient dès qu'une nouvelle annonce correspond.",
+  "emptyAssimeAlertNote": "يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم.",
   "lot1SoonTitle": "Bientôt : Kory, Honam, Assimé",
   "lot1SoonBody": "Cagnottes, pharmacie et petites annonces arrivent ville par ville.",
   "lot1SoonNotify": "Me prévenir",
@@ -5163,5 +5163,34 @@
   "captureBlockedTitle": "لقطة الشاشة محظورة",
   "captureBlockedNote": "الحالات محمية احترامًا لخصوصية صاحبها. تظهر لقطة الشاشة صورة سوداء.",
   "captureBlockedProfile": "صور الملفات الشخصية محمية. تظهر لقطة الشاشة صورة سوداء.",
-  "statusMediaToolsHint": "القلم: يغيّر لون الصورة أو الفيديو. النص: اكتب فوقها. الموسيقى: اختر مقطعًا."
+  "statusMediaToolsHint": "القلم: يغيّر لون الصورة أو الفيديو. النص: اكتب فوقها. الموسيقى: اختر مقطعًا.",
+  "annSoldDiscussionExcerpt": "محادثة {date} · «{extrait}»",
+  "@annSoldDiscussionExcerpt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "extrait": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeReviewsSubPro": "بائعة محترفة · {count} عملية بيع مقيَّمة",
+  "@assimeReviewsSubPro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeReviewsSubPrivate": "فرد · {count} عملية بيع مقيَّمة",
+  "@assimeReviewsSubPrivate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeNegotiableCheck": "السعر قابل للتفاوض",
+  "assimeAlertsDaily": "يرسل لك التنبيه إشعارًا واحدًا على الأكثر في اليوم."
 }

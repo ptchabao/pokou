@@ -1,4 +1,3 @@
-import '../../../core/platform/store_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -149,11 +148,9 @@ class _MyCatalogScreenState extends ConsumerState<MyCatalogScreen>
                         for (final p in visible) ...[
                           _ListingRow(
                             product: p,
-                            boosting: boostingProductIds.contains(p.id),
                             onEdit: () => editProduct(context, ref, product: p),
                             onMarkSold: () => _markSold(p),
                             onRenew: () => _renew(p),
-                            onBoost: () => boostProduct(context, ref, p),
                           ),
                           const SizedBox(height: 10),
                         ],
@@ -194,19 +191,15 @@ class _MyCatalogScreenState extends ConsumerState<MyCatalogScreen>
 class _ListingRow extends StatelessWidget {
   const _ListingRow({
     required this.product,
-    required this.boosting,
     required this.onEdit,
     required this.onMarkSold,
     required this.onRenew,
-    required this.onBoost,
   });
 
   final MarketplaceProduct product;
-  final bool boosting;
   final VoidCallback onEdit;
   final VoidCallback onMarkSold;
   final VoidCallback onRenew;
-  final VoidCallback onBoost;
 
   @override
   Widget build(BuildContext context) {
@@ -349,21 +342,7 @@ class _ListingRow extends StatelessWidget {
                   _RowAction(label: l.assimeRenew, filled: true, onTap: onRenew)
                 else
                   _RowAction(label: l.assimeMarkSold, onTap: onMarkSold),
-                if (tab == _Tab.online &&
-                    boostEnd == null &&
-                    product.isActive &&
-                    !StorePolicy.hidesPaidFeatures)
-                  _RowAction(
-                    label: l.assimePromote,
-                    onTap: boosting ? null : onBoost,
-                  )
-                else
-                  _RowAction(label: l.conversationEdit, onTap: onEdit),
-                if (tab == _Tab.online &&
-                    boostEnd == null &&
-                    product.isActive &&
-                    !StorePolicy.hidesPaidFeatures)
-                  _RowAction(label: l.conversationEdit, onTap: onEdit),
+                _RowAction(label: l.conversationEdit, onTap: onEdit),
               ],
             ),
           ],

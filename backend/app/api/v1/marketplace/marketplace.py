@@ -74,6 +74,15 @@ MEDICINE_WORDS = (
     "amoxicilline", "ibuprofène", "ibuprofene", "antibiotique", "efferalgan",
 )
 
+#: Décision du 21 déc. : Assimé refuse les annonces de kilos (bagages de
+#: voyageurs). Le renvoi se fera vers Tinda ; faute de Tinda, le refus dit
+#: simplement que ce n'est pas ici.
+KILO_WORDS = (
+    "kilos de bagage", "kilo de bagage", "kilos bagage", "kilos disponibles",
+    "kilos dispo", "kilos voyage", "kg de bagage", "kg bagage", "kg disponibles",
+    "excédent de bagage", "excedent de bagage", "bagage voyageur", "transport de colis",
+)
+
 
 class ProductPayload(BaseModel):
     name: str = Field(..., min_length=1, max_length=255)
@@ -600,9 +609,33 @@ def _refuse_medicines(category: Optional[str], name: Optional[str] = None) -> No
         )
 
 
+# AGE_GATE: Assimé (publier, contacter un vendeur) — branchement du chantier G.
+def require_adult_for_assime(db: Session, user_id: int) -> None:
+    """POINT D'ACCROCHE : Assimé est réservé aux 18 ans et plus (décision du
+    21 déc.). Le contrôle d'âge (date de naissance, contrôle parental) est
+    fourni par le chantier G ; il se branche ICI, et nulle part ailleurs,
+    pour publier comme pour contacter un vendeur. Sans lui, aucun refus."""
+    return None
+
+
+def _refuse_kilos(category: Optional[str], name: Optional[str] = None, description: Optional[str] = None) -> None:
+    """Assimé refuse les annonces de kilos : la vente de kilos entre
+    voyageurs n'a pas sa place ici."""
+    text = f"{name or ''} {description or ''}".lower()
+    if (category or "").upper() in {"KILOS", "KILO", "BAGAGES"} or any(word in text for word in KILO_WORDS):
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "kilos_refused",
+                "message": "Assimé n'accepte pas les annonces de kilos de bagages. Publie plutôt un article à vendre.",
+            },
+        )
+
+
 @router.post("")
 async def create_product(payload: ProductPayload, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     user_id = current_user["user_id"]
+    require_adult_for_assime(db, user_id)
     if payload.image_media_id is not None:
         _require_own_media(db, payload.image_media_id, user_id)
     currency = marketplace_config_service.code_devise(db, payload.currency)
@@ -611,6 +644,7 @@ async def create_product(payload: ProductPayload, db: Session = Depends(get_db),
     fields["currency"] = currency
     fields["category"] = marketplace_config_service.slug_categorie(db, payload.category)
     _refuse_medicines(fields["category"], payload.name)
+    _refuse_kilos(fields["category"], payload.name, payload.description)
     item = MarketplaceProduct(
         seller_id=user_id, expires_at=datetime.utcnow() + timedelta(days=LISTING_DAYS), **fields
     )
@@ -669,6 +703,7 @@ async def update_product(product_id: int, payload: ProductPayload, db: Session =
     updates = payload.model_dump(exclude={"gallery_media_ids"}, exclude_unset=True)
     if payload.category is not None or "name" in payload.model_fields_set:
         _refuse_medicines(payload.category, payload.name)
+        _refuse_kilos(payload.category, payload.name, payload.description)
     if payload.category is None:
         updates.pop("category", None)
     else:
@@ -1279,7 +1314,7 @@ async def buyer_candidates(
     # annonce : ce sont eux, désormais, qui la demandent. Les discussions
     # Pokou d'avant restent proposées ensuite.
     thread_rows = (
-        db.query(AssimeThread.buyer_id, AssimeThread.last_message_at)
+        db.query(AssimeThread.buyer_id, AssimeThread.last_message_at, AssimeThread.id)
         .filter(
             AssimeThread.product_id == product.id,
             db.query(AssimeMessage.id).filter(AssimeMessage.thread_id == AssimeThread.id).exists(),
@@ -1290,14 +1325,38 @@ async def buyer_candidates(
     )
     items = []
     seen = set()
-    for user_id, last_at in list(thread_rows) + list(rows):
+    ordered = [(row[0], row[1], row[2]) for row in thread_rows] + [(row[0], row[1], None) for row in rows]
+    for user_id, last_at, thread_id in ordered:
         if user_id in seen:
             continue
         seen.add(user_id)
         user = db.query(User).filter(User.id == user_id).first()
         if user is None or user.id == me:
             continue
-        items.append({"user_id": user.id, "name": user.full_name or "Pokou", "last_message_at": last_at.isoformat()})
+        # ANN-18 : « Discussion du 3 nov. · « Je passe à 11 h » » — le dernier
+        # message texte de l'acheteur dans le fil Assimé de cette annonce
+        # (ces fils ne sont pas chiffrés de bout en bout, voir AssimeThread).
+        # Les anciennes discussions Pokou, elles, le sont : pas d'extrait.
+        excerpt = None
+        if thread_id is not None:
+            last = (
+                db.query(AssimeMessage.body)
+                .filter(
+                    AssimeMessage.thread_id == thread_id,
+                    AssimeMessage.kind == "text",
+                    AssimeMessage.sender_id == user.id,
+                )
+                .order_by(AssimeMessage.created_at.desc(), AssimeMessage.id.desc())
+                .first()
+            )
+            if last and (last[0] or "").strip():
+                excerpt = last[0].strip()[:80]
+        items.append({
+            "user_id": user.id,
+            "name": user.full_name or "Pokou",
+            "last_message_at": last_at.isoformat(),
+            "last_message": excerpt,
+        })
     return {"items": items[:10]}
 
 

@@ -10054,7 +10054,7 @@ class LIt extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'L\'alerte te prévient dès qu\'une nouvelle annonce correspond.';
+      'L’avviso ti invia al massimo una notifica al giorno.';
 
   @override
   String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
@@ -18360,4 +18360,26 @@ class LIt extends L {
   @override
   String get statusMediaToolsHint =>
       'Matita: cambia il colore della foto o del video. Testo: scrivi sopra. Musica: scegli un estratto.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'Conversazione del $date · «$extrait»';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'Venditrice Pro · $count vendite valutate';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'Privato · $count vendite valutate';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'Prezzo trattabile';
+
+  @override
+  String get assimeAlertsDaily =>
+      'Un avviso ti invia al massimo una notifica al giorno.';
 }

@@ -360,6 +360,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                               sellerId: _product.sellerId,
                               sellerName:
                                   seller?.sellerName ?? _product.sellerName,
+                              isPro: seller?.isPro ?? _product.sellerIsPro,
                             ),
                           ),
                         ),

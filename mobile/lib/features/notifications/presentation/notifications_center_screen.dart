@@ -15,6 +15,7 @@ import '../../honam/presentation/honam_order_screen.dart';
 import '../../kory/presentation/kory_pot_screen.dart';
 import '../../marketplace/presentation/assime_sale_screens.dart';
 import '../../marketplace/presentation/assime_threads.dart';
+import '../../marketplace/presentation/my_catalog_screen.dart';
 import '../../settings/presentation/support_screens.dart';
 import '../data/service_notification.dart';
 import '../../../core/widgets/pokou_illustration.dart';
@@ -69,6 +70,9 @@ void openServiceRoute(
   } else if (parts.length == 2 && parts[0] == 'kory') {
     final id = int.tryParse(parts[1]);
     if (id != null) screen = KoryPotScreen(potId: id);
+  } else if (route == 'assime/mine') {
+    // Rappel d'expiration (ASM-10) : « Mes annonces », où l'on renouvelle.
+    screen = const MyCatalogScreen();
   } else if (parts.length == 3 &&
       parts[0] == 'assime' &&
       parts[1] == 'review') {

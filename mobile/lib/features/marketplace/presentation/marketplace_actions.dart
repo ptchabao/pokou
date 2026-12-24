@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/product_model.dart';
 import '../../modules/shared/module_ui.dart';
-import 'assime_promote.dart';
 import 'assime_sale_screens.dart';
 import 'marketplace_controller.dart';
 import 'product_editor.dart';
@@ -105,7 +103,7 @@ class _DeleteSheetState extends State<_DeleteSheet> {
 }
 
 /// Les trois gestes qu'un vendeur pose sur sa propre annonce : la modifier,
-/// la retirer, la booster.
+/// la retirer.
 ///
 /// Ils vivaient dans l'état de l'écran du marché. La page « Mon catalogue »
 /// pose exactement les mêmes, sur les mêmes produits, avec les mêmes
@@ -113,15 +111,9 @@ class _DeleteSheetState extends State<_DeleteSheet> {
 /// l'un des deux écrans oublie d'invalider, et affiche un prix périmé après
 /// modification.
 ///
-/// C'est un `mixin` et non trois fonctions libres parce que le boost a besoin
-/// d'un état local : le temps que le paiement Mobile Money aboutisse, le
-/// bouton doit rester désarmé sur CE produit-là, et lui seul.
+/// La mise en avant ne s'achète plus dans l'appli (maquette du 21 déc.) :
+/// elle se prend sur pokou.app, l'appli n'en montre que le statut.
 mixin MarketplaceActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  /// Les produits dont le paiement de boost est en cours. Un `Set` et non un
-  /// booléen : le vendeur peut lancer un second boost pendant que le premier
-  /// attend sa confirmation, et seul le bouton concerné doit se figer.
-  final Set<int> boostingProductIds = {};
-
   /// Retirer une de ses annonces.
   ///
   /// Le geste n'existait NULLE PART : le dépôt savait appeler la route, et
@@ -231,63 +223,5 @@ mixin MarketplaceActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     if (saved == null) return;
     ref.read(marketplaceProductsProvider.notifier).invalidate();
     ref.invalidate(myProductsProvider);
-  }
-
-  Future<void> boostProduct(
-    BuildContext context,
-    WidgetRef ref,
-    MarketplaceProduct product,
-  ) async {
-    if (boostingProductIds.contains(product.id)) return;
-    // 3 jours : en tête des résultats ; 7 jours : résultats et bande des
-    // statuts (maquette Assimé 10).
-    final days = await Navigator.of(context).push<int>(
-      MaterialPageRoute(builder: (_) => AssimePromoteScreen(product: product)),
-    );
-    if (days == null || !mounted) return;
-    setState(() => boostingProductIds.add(product.id));
-    try {
-      final payment = await ref
-          .read(marketplaceRepositoryProvider)
-          .boostProduct(product.id, days: days);
-      final paymentId = payment['payment_id'] as int?;
-      final paymentUrl = payment['payment_url'] as String?;
-      if (paymentId == null || paymentUrl == null || paymentUrl.isEmpty) {
-        throw StateError(L.of(context).marketPaymentUnavailable);
-      }
-      final launched = await launchUrl(
-        Uri.parse(paymentUrl),
-        mode: LaunchMode.externalApplication,
-      );
-      if (!launched) throw StateError(L.of(context).marketCheckoutUnreachable);
-
-      var status = 'pending';
-      for (var attempt = 0; attempt < 30 && status == 'pending'; attempt++) {
-        await Future<void>.delayed(const Duration(seconds: 2));
-        if (!mounted) return;
-        status = await ref
-            .read(marketplaceRepositoryProvider)
-            .marketplacePaymentStatus(paymentId);
-      }
-      if (!mounted) return;
-      if (status == 'confirmed') {
-        ref.read(marketplaceProductsProvider.notifier).invalidate();
-        ref.invalidate(myProductsProvider);
-        ScaffoldMessenger.of(
-          this.context,
-        ).showSnackBar(SnackBar(content: Text(L.of(context).marketBoostDone)));
-      } else {
-        ScaffoldMessenger.of(this.context).showSnackBar(
-          SnackBar(content: Text(L.of(context).marketBoostPending)),
-        );
-      }
-    } catch (_) {
-      if (context.mounted)
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(L.of(context).marketBoostFailed)),
-        );
-    } finally {
-      if (mounted) setState(() => boostingProductIds.remove(product.id));
-    }
   }
 }

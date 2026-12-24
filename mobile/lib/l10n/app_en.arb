@@ -2827,7 +2827,7 @@
     }
   },
   "emptyAssimeEverywhere": "Search everywhere",
-  "emptyAssimeAlertNote": "The alert lets you know as soon as a new ad matches.",
+  "emptyAssimeAlertNote": "The alert sends you at most one notification a day.",
   "lot1SoonTitle": "Coming soon: Kory, Honam, Assimé",
   "lot1SoonBody": "Group funds, pharmacy and classified ads are arriving city by city.",
   "lot1SoonNotify": "Notify me",
@@ -5219,5 +5219,34 @@
   "captureBlockedTitle": "Screenshot blocked",
   "captureBlockedNote": "Statuses are protected to respect their author’s privacy. A screenshot gives a black image.",
   "captureBlockedProfile": "Profile photos are protected. A screenshot gives a black image.",
-  "statusMediaToolsHint": "Pencil: change the colour of the photo or video. Text: write over it. Music: pick a clip."
+  "statusMediaToolsHint": "Pencil: change the colour of the photo or video. Text: write over it. Music: pick a clip.",
+  "annSoldDiscussionExcerpt": "Chat of {date} · “{extrait}”",
+  "@annSoldDiscussionExcerpt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "extrait": {
+        "type": "String"
+      }
+    }
+  },
+  "assimeReviewsSubPro": "Pro seller · {count} rated sales",
+  "@assimeReviewsSubPro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeReviewsSubPrivate": "Private seller · {count} rated sales",
+  "@assimeReviewsSubPrivate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assimeNegotiableCheck": "Negotiable price",
+  "assimeAlertsDaily": "An alert sends you at most one notification a day."
 }

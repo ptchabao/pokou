@@ -63,6 +63,7 @@ class Scheduler:
             asyncio.create_task(self._kory_reminders_loop()),
             asyncio.create_task(self._sync_events_purge_loop()),
             asyncio.create_task(self._honam_dossier_loop()),
+            asyncio.create_task(self._assime_expiry_reminders_loop()),
         ]
 
     async def stop(self):
@@ -194,6 +195,28 @@ class Scheduler:
         db = SessionLocal()
         try:
             return send_due_reminders(db)
+        finally:
+            db.close()
+
+    async def _assime_expiry_reminders_loop(self):
+        """Assimé : rappel « expire dans 3 jours » (ASM-10), une fois par
+        échéance — vérifié toutes les heures."""
+        await self._sleep_interval(300)
+        while not self.stop_event.is_set():
+            try:
+                sent = await asyncio.to_thread(self._send_assime_expiry_reminders)
+                if sent:
+                    logger.info("[ASSIME] rappels d'expiration envoyés : %d", sent)
+            except Exception as exc:
+                logger.error("Assimé expiry reminders error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(3600)
+
+    def _send_assime_expiry_reminders(self) -> int:
+        from app.services.marketplace.listing_reminders import send_due_expiry_reminders
+
+        db = SessionLocal()
+        try:
+            return send_due_expiry_reminders(db)
         finally:
             db.close()
 

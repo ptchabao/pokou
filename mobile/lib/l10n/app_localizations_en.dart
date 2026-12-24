@@ -9998,7 +9998,7 @@ class LEn extends L {
 
   @override
   String get emptyAssimeAlertNote =>
-      'The alert lets you know as soon as a new ad matches.';
+      'The alert sends you at most one notification a day.';
 
   @override
   String get lot1SoonTitle => 'Coming soon: Kory, Honam, Assimé';
@@ -18254,4 +18254,26 @@ class LEn extends L {
   @override
   String get statusMediaToolsHint =>
       'Pencil: change the colour of the photo or video. Text: write over it. Music: pick a clip.';
+
+  @override
+  String annSoldDiscussionExcerpt(String date, String extrait) {
+    return 'Chat of $date · “$extrait”';
+  }
+
+  @override
+  String assimeReviewsSubPro(int count) {
+    return 'Pro seller · $count rated sales';
+  }
+
+  @override
+  String assimeReviewsSubPrivate(int count) {
+    return 'Private seller · $count rated sales';
+  }
+
+  @override
+  String get assimeNegotiableCheck => 'Negotiable price';
+
+  @override
+  String get assimeAlertsDaily =>
+      'An alert sends you at most one notification a day.';
 }
