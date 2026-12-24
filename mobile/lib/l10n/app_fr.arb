@@ -1960,7 +1960,6 @@
   "channelSuggestedBody": "Tu n'en suis aucune pour l'instant. En voici quelques-unes.",
   "channelSuggestedNone": "Aucune chaîne à proposer pour le moment.",
   "channelFollowed": "Abonné à « {name} »",
-  "channelFollowFailed": "Abonnement impossible — vérifie ta connexion.",
   "@channelFollowed": {
     "placeholders": {
       "name": {
@@ -1968,6 +1967,7 @@
       }
     }
   },
+  "channelFollowFailed": "Abonnement impossible — vérifie ta connexion.",
   "certifyTitle": "Chaîne certifiée",
   "certifyWhyTitle": "Un badge, et la tête des suggestions",
   "certifyWhyBody": "Les chaînes certifiées apparaissent en premier à qui cherche quoi suivre, et le badge se voit sur chacune de tes publications.",
@@ -3393,6 +3393,13 @@
   "helpNoResult": "Aucune question ne correspond. Demande à Baba.",
   "aboutTitle": "À propos de Pokou",
   "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "aboutTagline": "La super app panafricaine",
   "aboutIntro": "Pokou réunit tes échanges, ta communauté et tes services du quotidien dans une seule application. Tu peux discuter, cotiser à plusieurs, te faire livrer tes médicaments, vendre et acheter près de chez toi.\n\nPokou est née de nos cultures africaines et s'adresse à tous les peuples du monde. Elle est faite pour tout le monde.",
   "aboutNamesTitle": "Le sens de nos noms",
@@ -3436,16 +3443,7 @@
   "otpTitle": "Saisis le code",
   "pinForgot": "Code PIN oublié ?",
   "pinTitle": "Ton code PIN",
-  "@aboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "statusReplyHint": "Répondre à {name}…",
-  "statusReplyQuote": "↩ En réponse à ton statut",
-  "statusReplySent": "Réponse envoyée en privé.",
   "@statusReplyHint": {
     "placeholders": {
       "name": {
@@ -3453,6 +3451,8 @@
       }
     }
   },
+  "statusReplyQuote": "↩ En réponse à ton statut",
+  "statusReplySent": "Réponse envoyée en privé.",
   "changeNumberTitle": "Changer de numéro",
   "changeNumberOld": "Ancien numéro",
   "changeNumberNew": "Nouveau numéro",
@@ -3483,8 +3483,6 @@
   },
   "groupDelete": "Supprimer le groupe",
   "groupDeleteTitle": "Supprimer « {name} » ?",
-  "groupDeleteBody": "Le groupe disparaît pour tous ses membres, avec ses messages. Cette action est définitive.",
-  "groupDeleteFailed": "Suppression impossible — réessaie.",
   "@groupDeleteTitle": {
     "placeholders": {
       "name": {
@@ -3492,6 +3490,8 @@
       }
     }
   },
+  "groupDeleteBody": "Le groupe disparaît pour tous ses membres, avec ses messages. Cette action est définitive.",
+  "groupDeleteFailed": "Suppression impossible — réessaie.",
   "groupManageTitle": "Gérer le groupe",
   "groupManageSubtitle": "Autorisations, nouveaux membres, messages éphémères",
   "groupPermissions": "Autorisations",
@@ -10783,9 +10783,21 @@
   "dmDisappearingFailed": "Impossible de modifier les messages éphémères.",
   "presenceOnlineNow": "en ligne",
   "presenceLastSeenToday": "vu aujourd'hui à {time}",
-  "@presenceLastSeenToday": {"placeholders": {"time": {"type": "String"}}},
+  "@presenceLastSeenToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "presenceLastSeenOn": "vu le {date}",
-  "@presenceLastSeenOn": {"placeholders": {"date": {"type": "String"}}},
+  "@presenceLastSeenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "groupReceiptsReadBy": "Lu par",
   "groupReceiptsDeliveredTo": "Remis à",
   "groupReceiptsRemaining": "Pas encore remis",
@@ -10800,5 +10812,288 @@
   "babaConsentAccept": "J'accepte",
   "babaConsentDecline": "Pas maintenant",
   "notifLockedPhone": "Téléphone verrouillé",
-  "notifLockedPhoneSub": "Sonne et vibre jusqu'à ce que tu répondes ou refuses"
+  "notifLockedPhoneSub": "Sonne et vibre jusqu'à ce que tu répondes ou refuses",
+  "dossierCardCourier": "Ta candidature Win Pokou",
+  "dossierCardPharmacy": "{name} sur Honam",
+  "@dossierCardPharmacy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierCardPoints": "Dossier à reprendre · {count, plural, =1{1 point} other{{count} points}}",
+  "@dossierCardPoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierTitleCourier": "Ton dossier à reprendre",
+  "dossierTitlePharmacy": "Votre dossier à reprendre",
+  "dossierSubCourier": "Candidature Win Pokou",
+  "dossierSubPharmacy": "Référencement de {name}",
+  "@dossierSubPharmacy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierIntroCourier": "Le support a vérifié ta candidature le {reviewed}. Reprends {count, plural, =1{ce point} other{ces {count} points}} avant le {due} pour activer ton mode coursier.",
+  "@dossierIntroCourier": {
+    "placeholders": {
+      "reviewed": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierIntroPharmacy": "Le support a vérifié votre dossier le {reviewed}. Reprenez {count, plural, =1{ce point} other{ces {count} points}} avant le {due} pour ouvrir votre pharmacie sur Honam.",
+  "@dossierIntroPharmacy": {
+    "placeholders": {
+      "reviewed": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierPieceId": "Pièce d’identité",
+  "dossierPieceSelfie": "Selfie",
+  "dossierPieceLicense": "Permis de conduire",
+  "dossierPieceAuthorization": "Autorisation d’ouverture",
+  "dossierPieceOrder": "Inscription à l’Ordre",
+  "dossierRefusedF": "Refusée",
+  "dossierRefusedM": "Refusé",
+  "dossierRequested": "Demandé",
+  "dossierReplace": "Remplacer",
+  "dossierAdd": "Ajouter",
+  "dossierSupportFrom": "Support Honam · {date}",
+  "@dossierSupportFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierAlreadyValidated": "Déjà validé",
+  "dossierStart": "Commencer",
+  "dossierOkNameAddress": "{name} · {address}",
+  "@dossierOkNameAddress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierOkLicense": "N° d’autorisation d’exercice",
+  "dossierOkWallet": "Compte Mobile Money {wallet}",
+  "@dossierOkWallet": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierOkPlan": "Formule {plan}",
+  "@dossierOkPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierStepOf": "Dossier à reprendre · {index} sur {total}",
+  "@dossierStepOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierReplaceTitleCourier": "Remplacer ta pièce",
+  "dossierSelfieTitle": "Reprendre ton selfie",
+  "dossierLicenseTitle": "Ton permis de conduire",
+  "dossierBannerRefusedF": "Pièce refusée : {reason}",
+  "@dossierBannerRefusedF": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierBannerRefusedM": "Document refusé : {reason}",
+  "@dossierBannerRefusedM": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierReasonIllegible": "illisible",
+  "dossierReasonExpiredF": "expirée",
+  "dossierReasonExpiredM": "expiré",
+  "dossierReasonNameMismatch": "nom différent du titulaire du compte Mobile Money",
+  "dossierReasonIncompleteF": "incomplète",
+  "dossierReasonIncompleteM": "incomplet",
+  "dossierReasonOther": "autre motif",
+  "dossierSentenceCourierIllegible": "Ta pièce est illisible. Envoie une photo nette.",
+  "dossierSentenceCourierExpired": "Ta pièce a expiré. Envoie une pièce en cours de validité.",
+  "dossierSentenceCourierNameMismatch": "Le nom ne correspond pas au titulaire de ton compte Mobile Money.",
+  "dossierSentenceCourierIncomplete": "La pièce est incomplète : les quatre coins doivent être visibles.",
+  "dossierSentenceCourierOther": "Le support te précise le motif ci-dessous.",
+  "dossierSentencePharmacyIllegible": "Document illisible : envoyez une photo nette ou le PDF.",
+  "dossierSentencePharmacyExpired": "Document expiré : envoyez un document en cours de validité.",
+  "dossierSentencePharmacyNameMismatch": "Le nom ne correspond pas au titulaire du compte Mobile Money de la pharmacie.",
+  "dossierSentencePharmacyIncomplete": "Document incomplet : le document entier, cachet et signature compris, doit être visible.",
+  "dossierSentencePharmacyOther": "Le support vous précise le motif ci-dessous.",
+  "dossierIdTip1": "Pièce en cours de validité",
+  "dossierIdTip2": "Les quatre coins visibles, sans reflet",
+  "dossierIdTip3": "Le même nom que le titulaire de ton compte Mobile Money",
+  "dossierCourierDeleteNote": "La pièce refusée est supprimée. La nouvelle est chiffrée et supprimée 30 jours après la décision.",
+  "dossierTakePhoto": "Prendre en photo",
+  "dossierReadable": "Lisible",
+  "dossierCapturedReadable": "{piece} · lisible",
+  "@dossierCapturedReadable": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierSelfieTip1": "Ton visage entier, de face",
+  "dossierSelfieTip2": "Bonne lumière, sans lunettes ni casque",
+  "dossierWhyTitle": "Pourquoi ce document ?",
+  "dossierPhotoFront": "Photographier le recto",
+  "dossierPhotoBack": "Photographier le verso",
+  "dossierFrontReadable": "Recto · lisible",
+  "dossierBackReadable": "Verso · lisible",
+  "dossierValidUntil": "Valable jusqu’au",
+  "dossierValidUntilHint": "La date inscrite sur ton permis",
+  "dossierLicenseTip1": "Permis à ton nom, en cours de validité",
+  "dossierLicenseTip2": "Catégorie A visible",
+  "dossierNoLicense": "Pas de permis ? Livrer à vélo ou à pied",
+  "dossierTransportTitle": "Livrer à vélo ou à pied ?",
+  "dossierTransportBody": "Choisis ton moyen de transport. La demande de permis est retirée et les courses proposées s’adaptent.",
+  "dossierPhotograph": "Photographier",
+  "dossierChoosePdf": "Choisir un PDF",
+  "dossierFileAdded": "{name} · ajouté aujourd’hui",
+  "@dossierFileAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierAuthTip1": "Le document entier, cachet et signature visibles",
+  "dossierAuthTip2": "Le numéro de l’arrêté identique à celui de votre dossier",
+  "dossierAuthTip3": "Une photo à plat, sans reflet, ou le PDF reçu du ministère",
+  "dossierPharmacyDeleteNote": "Le document refusé est supprimé. Le nouveau sert seulement à la vérification de votre pharmacie.",
+  "dossierHolder": "Pharmacien titulaire",
+  "dossierHolderHint": "Tel qu’il figure sur l’attestation",
+  "dossierOrderAccepted": "Document accepté : l’attestation d’inscription au tableau de l’Ordre de l’année en cours, ou la carte professionnelle.",
+  "dossierReviewTitle": "Vérifier et renvoyer",
+  "dossierReviewIntroCourier": "Vérifie tes changements avant de renvoyer ton dossier au support.",
+  "dossierReviewIntroPharmacy": "Vérifiez vos changements avant de renvoyer le dossier au support.",
+  "dossierToReverify": "À revérifier · {count}",
+  "@dossierToReverify": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierNew": "Nouveau",
+  "dossierToProvide": "À fournir",
+  "dossierModify": "Modifier",
+  "dossierValidatedUnchanged": "Déjà validé, inchangé",
+  "dossierCertifyCourier": "Je certifie que ces documents sont les miens et en cours de validité",
+  "dossierCertifyPharmacy": "Je certifie que ces documents sont authentiques et à jour",
+  "dossierResendCourier": "Renvoyer mon dossier",
+  "dossierResendPharmacy": "Renvoyer le dossier",
+  "dossierLineLicense": "Catégorie A · valable jusqu’en {year}",
+  "@dossierLineLicense": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierSentTitle": "Dossier renvoyé",
+  "dossierSentIntroCourier": "{count, plural, =1{Le support revérifie seulement le document que tu as changé, sous {hours} h.} other{Le support revérifie seulement les {count} documents que tu as changés, sous {hours} h.}}",
+  "@dossierSentIntroCourier": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierSentIntroPharmacy": "{count, plural, =1{Le support revérifie seulement le document que vous avez changé, sous {hours} h.} other{Le support revérifie seulement les {count} documents que vous avez changés, sous {hours} h.}}",
+  "@dossierSentIntroPharmacy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierTlSentCourier": "Candidature envoyée",
+  "dossierTlSentPharmacy": "Dossier envoyé",
+  "dossierTlResume": "Dossier à reprendre",
+  "dossierTlResumeSub": "{date} · {count, plural, =1{1 point} other{{count} points}}",
+  "@dossierTlResumeSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dossierTodayAt": "Aujourd’hui, {time}",
+  "@dossierTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierTlRecheck": "Nouvelle vérification",
+  "dossierTlRecheckSub": "Au plus tard le {date}",
+  "@dossierTlRecheckSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dossierTlCourierEnd": "Mode coursier activé",
+  "dossierTlCourierEndSub": "Tu passes « Disponible » quand tu veux",
+  "dossierTlPharmacyEnd": "Facture de la formule, puis ouverture",
+  "dossierTlPharmacyEndSub": "Envoyée par votre commercial, après la validation",
+  "dossierSentNoteCourier": "Tu reçois une notification à la décision. Si un document est encore refusé, tu le verras ici, avec le motif.",
+  "dossierSentNotePharmacy": "Vous recevez une notification à la décision. Si un document est encore refusé, vous le verrez ici, avec le motif."
 }

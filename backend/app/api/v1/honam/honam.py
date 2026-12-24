@@ -33,6 +33,7 @@ from app.models import (
     CourierWalletCheck,
     HonamOrder,
     HonamOrderEvent,
+    HonamDossierItem,
     HonamOrderMessage,
     HonamWaitlistEntry,
     Pharmacy,
@@ -43,6 +44,7 @@ from app.models import (
     UserRole,
 )
 from app.services.honam import emergency as honam_emergency
+from app.services.honam import dossier as honam_dossier
 from app.services.honam import rules
 from app.services.honam import channels as honam_channels
 from app.services.honam.order_notifications import notify_order_message, notify_order_state_changed
@@ -265,6 +267,43 @@ class PharmacyRegistrationBody(BaseModel):
     plan: str = Field(..., pattern="^(WETRI|EPE)$")
     latitude: Optional[float] = Field(None, ge=-90, le=90)
     longitude: Optional[float] = Field(None, ge=-180, le=180)
+
+
+class DossierItemBody(BaseModel):
+    """Le nouveau fichier d'un point à reprendre (COU-30, COU-31, OFF-19,
+    OFF-20) : la photo, déjà téléversée, et le verso quand la pièce en a un."""
+    media_id: Optional[int] = None
+    media_back_id: Optional[int] = None
+    doc_type: Optional[str] = Field(None, pattern="^(CNI|PASSPORT|VOTER)$")
+    valid_until: Optional[date] = None
+    #: Le pharmacien titulaire, tel qu'il figure sur l'attestation (OFF-20).
+    holder_name: Optional[str] = Field(None, max_length=120)
+
+
+class DossierResubmitBody(BaseModel):
+    #: La case « Je certifie que ces documents sont… » (AC-HON-20).
+    certified: bool = False
+
+
+class DossierTransportBody(BaseModel):
+    #: « Pas de permis ? Livrer à vélo ou à pied » (COU-31).
+    transport: str = Field(..., pattern="^(VELO|PIED)$")
+
+
+class DossierDecisionBody(BaseModel):
+    code: str = Field(..., pattern="^[A-Z_]{2,24}$")
+    decision: str = Field(..., pattern="^(VALIDATE|REFUSE|REQUEST)$")
+    #: ILLEGIBLE | EXPIRED | NAME_MISMATCH | INCOMPLETE | OTHER (liste fermée)
+    reason_code: Optional[str] = Field(None, max_length=16)
+    message: Optional[str] = Field(None, max_length=500)
+    #: Pour un document demandé : pourquoi.
+    request_reason: Optional[str] = Field(None, max_length=255)
+
+
+class DossierReviewBody(BaseModel):
+    items: List[DossierDecisionBody] = Field(..., min_length=1, max_length=8)
+    #: Le message du support, facultatif, montré en tête du dossier à reprendre.
+    message: Optional[str] = Field(None, max_length=500)
 
 
 class RegistrationReviewBody(BaseModel):
@@ -1560,6 +1599,8 @@ def _registration_json(db: Session, user: User, application: Optional[PharmacyAp
     """L'état du dossier et les prix de la formule (écran 2/3). L'arrêté
     lui-même ne repart jamais vers l'application."""
     country = application.country if application else (country_of_phone(user.phone) or "TG")
+    if application is not None:
+        honam_dossier.close_if_expired(db, honam_dossier.PHARMACY, application)
     prices = rules.pharmacy_prices(db, country)
     has_pharmacy = db.query(PharmacyStaff.id).filter(PharmacyStaff.user_id == user.id).first() is not None
     data = {
@@ -1584,6 +1625,7 @@ def _registration_json(db: Session, user: User, application: Optional[PharmacyAp
         "review_due_at": application.review_due_at.isoformat(),
         "reviewed_at": _iso(application.reviewed_at),
         "pharmacy_id": application.pharmacy_id,
+        "dossier": honam_dossier.dossier_json(db, honam_dossier.PHARMACY, application),
     }
 
 
@@ -1610,7 +1652,7 @@ def submit_pharmacy_registration(
     if not rules.pharmacy_prices(db, country).get(body.plan):
         raise HTTPException(status_code=409, detail="Honam n'accueille pas encore de pharmacie dans votre pays")
     application = db.query(PharmacyApplication).filter(PharmacyApplication.user_id == user.id).first()
-    if application is not None and application.status in ("PENDING", "APPROVED"):
+    if application is not None and application.status in ("PENDING", "TO_RESUME", "APPROVED"):
         raise HTTPException(status_code=409, detail="Un dossier est déjà en cours ou validé")
     wallet = normalize_e164(body.wallet_phone, country)
     if wallet is None:
@@ -1639,8 +1681,60 @@ def submit_pharmacy_registration(
     application.review_due_at = now + timedelta(hours=REGISTRATION_REVIEW_HOURS)
     application.reviewed_at = None
     application.reviewer_id = None
+    # Un dossier refusé en bloc puis renvoyé repart de zéro : plus de pièce
+    # signalée, et la nouvelle autorisation passe en vérification.
+    application.resume_requested_at = application.resume_due_at = application.resume_message = None
+    db.flush()
+    db.query(HonamDossierItem).filter(
+        HonamDossierItem.subject_type == honam_dossier.PHARMACY, HonamDossierItem.subject_id == application.id,
+    ).delete(synchronize_session=False)
     db.commit()
     return _registration_json(db, user, application)
+
+
+def _pharmacy_application(db: Session, user: User) -> PharmacyApplication:
+    application = db.query(PharmacyApplication).filter(PharmacyApplication.user_id == user.id).first()
+    if application is None:
+        raise HTTPException(status_code=404, detail="Aucun dossier")
+    return application
+
+
+@router.get("/pharmacy/dossier")
+def pharmacy_dossier(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """OFF-18 : point par point, ce que le support refuse ou demande."""
+    user = _user(db, current_user)
+    application = _pharmacy_application(db, user)
+    data = honam_dossier.dossier_json(db, honam_dossier.PHARMACY, application)
+    db.commit()
+    return {**data, "status": application.status, "name": application.name}
+
+
+@router.put("/pharmacy/dossier/items/{code}")
+def pharmacy_dossier_item(
+    code: str, body: DossierItemBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """OFF-19 et OFF-20 : le nouveau document, ou celui qui est demandé."""
+    user = _user(db, current_user)
+    application = _pharmacy_application(db, user)
+    honam_dossier.attach(
+        db, honam_dossier.PHARMACY, application, code.upper(), _check_media(db, user, body.media_id), None,
+        holder_name=body.holder_name,
+    )
+    db.commit()
+    return honam_dossier.dossier_json(db, honam_dossier.PHARMACY, application)
+
+
+@router.post("/pharmacy/dossier/resubmit")
+def pharmacy_dossier_resubmit(
+    body: DossierResubmitBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """OFF-21 et OFF-22 : renvoyer le dossier. Seuls les documents changés
+    sont revérifiés, sous 48 h ; aucun paiement avant la validation."""
+    user = _user(db, current_user)
+    application = _pharmacy_application(db, user)
+    honam_dossier.resubmit(db, honam_dossier.PHARMACY, application, body.certified)
+    db.commit()
+    return {**honam_dossier.dossier_json(db, honam_dossier.PHARMACY, application), "status": application.status}
 
 
 # ── Coursier ────────────────────────────────────────────────────────────
@@ -1648,6 +1742,7 @@ def submit_pharmacy_registration(
 
 def _courier_json(db: Session, courier: CourierProfile) -> dict:
     rules.refresh_courier_status(courier)
+    honam_dossier.close_if_expired(db, honam_dossier.COURIER, courier)
     country = courier.country
     vat = rules.pharmacy_prices(db, country)["vat_rate"]
     return {
@@ -1688,6 +1783,9 @@ def _courier_json(db: Session, courier: CourierProfile) -> dict:
         "rules_accepted": courier.rules_accepted_at is not None,
         "incomplete_item": courier.incomplete_item if courier.status == "INCOMPLETE" else None,
         "incomplete_reason": courier.incomplete_reason if courier.status == "INCOMPLETE" else None,
+        # COU-28 à COU-33 : les points à reprendre, pièce par pièce.
+        "dossier": honam_dossier.dossier_json(db, honam_dossier.COURIER, courier)
+        if courier.resume_requested_at is not None else None,
         "applied_at": courier.created_at.isoformat(),
         "validated_at": courier.validated_at.isoformat() if courier.validated_at else None,
         "welcomed": courier.welcomed_at is not None,
@@ -2020,6 +2118,8 @@ def courier_identity(body: IdentityBody, current_user: dict = Depends(get_curren
     courier = _courier(db, user)
     if courier.status not in ("INCOMPLETE", "PENDING"):
         raise HTTPException(status_code=409, detail="Aucune pièce à reprendre")
+    if courier.status == "INCOMPLETE" and courier.resume_requested_at is not None:
+        raise HTTPException(status_code=409, detail="Reprends ton dossier point par point")
     courier.selfie_media_id = _check_media(db, user, body.selfie_media_id) or courier.selfie_media_id
     courier.id_front_media_id = _check_media(db, user, body.id_front_media_id) or courier.id_front_media_id
     courier.id_back_media_id = _check_media(db, user, body.id_back_media_id) or courier.id_back_media_id
@@ -2028,6 +2128,58 @@ def courier_identity(body: IdentityBody, current_user: dict = Depends(get_curren
     courier.incomplete_reason = None
     db.commit()
     return _courier_json(db, courier)
+
+
+@router.get("/courier/dossier")
+def courier_dossier(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """COU-29 : point par point, ce que le support refuse ou demande."""
+    user = _user(db, current_user)
+    courier = _courier(db, user)
+    data = honam_dossier.dossier_json(db, honam_dossier.COURIER, courier)
+    db.commit()
+    return {**data, "status": courier.status, "transport": courier.transport}
+
+
+@router.put("/courier/dossier/items/{code}")
+def courier_dossier_item(
+    code: str, body: DossierItemBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """COU-30 et COU-31 : la nouvelle pièce, ou le document demandé."""
+    user = _user(db, current_user)
+    courier = _courier(db, user)
+    honam_dossier.attach(
+        db, honam_dossier.COURIER, courier, code.upper(),
+        _check_media(db, user, body.media_id), _check_media(db, user, body.media_back_id),
+        doc_type=body.doc_type, valid_until=body.valid_until,
+    )
+    db.commit()
+    return honam_dossier.dossier_json(db, honam_dossier.COURIER, courier)
+
+
+@router.post("/courier/dossier/transport")
+def courier_dossier_transport(
+    body: DossierTransportBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """« Pas de permis ? Livrer à vélo ou à pied » : change le moyen de
+    transport et retire la demande de permis."""
+    user = _user(db, current_user)
+    courier = _courier(db, user)
+    honam_dossier.change_transport(db, courier, body.transport)
+    db.commit()
+    return {**honam_dossier.dossier_json(db, honam_dossier.COURIER, courier), "transport": courier.transport}
+
+
+@router.post("/courier/dossier/resubmit")
+def courier_dossier_resubmit(
+    body: DossierResubmitBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """COU-32 et COU-33 : renvoyer le dossier ; seuls les documents changés
+    sont revérifiés, sous 48 h."""
+    user = _user(db, current_user)
+    courier = _courier(db, user)
+    honam_dossier.resubmit(db, honam_dossier.COURIER, courier, body.certified)
+    db.commit()
+    return {**honam_dossier.dossier_json(db, honam_dossier.COURIER, courier), "status": courier.status}
 
 
 @router.post("/courier/availability")
@@ -2819,6 +2971,114 @@ def review_pharmacy_application(
     notify(db, [application.user_id], service="honam", title=application.name, body=message)
     db.commit()
     return _application_admin_json(db, application)
+
+
+def _dossier_kind(kind: str) -> str:
+    if kind.upper() not in (honam_dossier.COURIER, honam_dossier.PHARMACY):
+        raise HTTPException(status_code=404, detail="Dossier introuvable")
+    return kind.upper()
+
+
+def _dossier_owner(db: Session, kind: str, row) -> tuple:
+    """(titre, numéro d'utilisateur) du dossier."""
+    if kind == honam_dossier.COURIER:
+        return _name(db, row.user_id), row.user_id
+    return row.name, row.user_id
+
+
+@admin_router.get("/dossiers")
+def admin_dossiers(
+    scope: str = Query("to_resume", pattern="^(to_resume|resubmitted|pending|history)$"),
+    current_user: dict = Depends(require_permission_claims("honam.view")), db: Session = Depends(get_db),
+):
+    """La revue pièce par pièce : les dossiers « à reprendre » avec leur
+    échéance, les dossiers renvoyés (seul ce qui a changé), ceux en attente
+    (toute soumission, pharmacie ou coursier, remonte ici) et l'historique
+    des dossiers traités."""
+    rows = []
+    for kind, model, resume in (
+        (honam_dossier.COURIER, CourierProfile, "INCOMPLETE"),
+        (honam_dossier.PHARMACY, PharmacyApplication, "TO_RESUME"),
+    ):
+        query = db.query(model)
+        if scope == "to_resume":
+            query = query.filter(model.status == resume)
+        elif scope == "history":
+            if kind == honam_dossier.COURIER:
+                query = query.filter(model.status.in_(("REJECTED", "TRIAL", "MEMBER", "ENDED", "SUSPENDED")))
+            else:
+                query = query.filter(model.status.in_(("APPROVED", "REJECTED")))
+        else:
+            query = query.filter(model.status == "PENDING")
+        for row in query.limit(200).all():
+            if kind == honam_dossier.COURIER and scope == "to_resume" and row.resume_requested_at is None:
+                continue
+            items = honam_dossier.ensure_items(db, kind, row)
+            changed = [i.code for i in items if i.state == "SUBMITTED"]
+            if scope == "resubmitted" and not changed:
+                continue
+            title, user_id = _dossier_owner(db, kind, row)
+            due = row.resume_due_at if scope == "to_resume" else row.review_due_at
+            rows.append({
+                "kind": kind, "key": row.user_id if kind == honam_dossier.COURIER else row.id,
+                "title": title, "phone": _phone(db, user_id), "country": row.country,
+                "status": row.status, "points": len([i for i in items if i.state in honam_dossier.OPEN_STATES]),
+                "changed": changed, "due_at": _iso(due),
+                "overdue": bool(due and scope != "history" and due < datetime.utcnow()),
+                "decided_at": _iso(row.reviewed_at if kind == honam_dossier.PHARMACY else row.validated_at),
+            })
+    db.commit()
+    rows.sort(key=lambda r: (r["due_at"] is None, r["due_at"] or ""))
+    return {"items": rows}
+
+
+@admin_router.get("/dossiers/{kind}/{key}")
+def admin_dossier(
+    kind: str, key: int, current_user: dict = Depends(require_permission_claims("honam.view")),
+    db: Session = Depends(get_db),
+):
+    kind = _dossier_kind(kind)
+    row = honam_dossier.get_row(db, kind, key)
+    title, user_id = _dossier_owner(db, kind, row)
+    data = honam_dossier.admin_dossier_json(db, kind, row)
+    db.commit()
+    extra = {"transport": row.transport, "id_doc_type": row.id_doc_type} if kind == honam_dossier.COURIER else {
+        "license_number": row.license_number, "address": row.address}
+    return {**data, **extra, "key": key, "title": title, "phone": _phone(db, user_id)}
+
+
+@admin_router.post("/dossiers/{kind}/{key}/review")
+def admin_dossier_review(
+    kind: str, key: int, body: DossierReviewBody,
+    current_user: dict = Depends(require_permission_claims("honam.manage")), db: Session = Depends(get_db),
+):
+    """La revue du support, pièce par pièce : validée, refusée avec un motif
+    de la liste fermée, ou document supplémentaire demandé. Si au moins un
+    point est à reprendre, le dossier passe « à reprendre » 30 jours et le
+    candidat est prévenu. Une pièce déjà validée ne se redemande pas."""
+    from app.models import AuditLog
+    from app.services.notifications.inbox import notify
+
+    kind = _dossier_kind(kind)
+    row = honam_dossier.get_row(db, kind, key)
+    decisions = [d.model_dump() for d in body.items]
+    outcome = honam_dossier.review(db, kind, row, decisions, body.message)
+    title, user_id = _dossier_owner(db, kind, row)
+    db.add(AuditLog(user_id=current_user["user_id"], action="honam_dossier_review", entity_type="honam_dossier",
+                    entity_id=row.id, changes={"kind": kind, "items": [
+                        {k: v for k, v in d.items() if v is not None} for d in decisions]}))
+    if outcome["to_resume"]:
+        due = row.resume_due_at.strftime("%d/%m/%Y")
+        n = outcome["points"]
+        if kind == honam_dossier.COURIER:
+            notify(db, [user_id], service="honam", title="Mode coursier",
+                   body=f"Ton dossier est à reprendre : {n} point{'s' if n > 1 else ''}. Réponds avant le {due}.")
+        else:
+            notify(db, [user_id], service="honam", title=row.name,
+                   body=f"Votre dossier est à reprendre : {n} point{'s' if n > 1 else ''}. Répondez avant le {due}.")
+    db.commit()
+    data = honam_dossier.admin_dossier_json(db, kind, row)
+    return {**data, "key": key, "title": title, "to_resume": outcome["to_resume"]}
 
 
 @admin_router.post("/pharmacies/{pharmacy_id}/verify-wallet")

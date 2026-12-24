@@ -1,4 +1,5 @@
 import '../../../core/time/server_time.dart';
+import '../../honam/data/dossier_models.dart';
 import '../../honam/data/honam_models.dart' show QuoteItem, TimelineStep;
 
 /// L'espace officine, côté application : ce que lit l'équipe d'une officine
@@ -540,10 +541,16 @@ class OfficineRegistration {
     this.reviewNote,
     this.submittedAt,
     this.reviewDueAt,
+    this.dossier,
   });
 
-  /// NONE (rien envoyé) | PENDING (vérification en cours) | APPROVED
-  /// (l'officine existe) | REJECTED (motif dans [reviewNote]).
+  /// Dossier à reprendre (OFF-17 à OFF-22) : les points signalés par le
+  /// support, pièce par pièce.
+  final HonamDossier? dossier;
+
+  /// NONE (rien envoyé) | PENDING (vérification en cours) | TO_RESUME
+  /// (pièces à reprendre) | APPROVED (l'officine existe) | REJECTED (motif
+  /// dans [reviewNote]).
   final String status;
 
   /// Le compte appartient déjà à l'équipe d'une officine.
@@ -570,6 +577,9 @@ class OfficineRegistration {
   bool get pending => status == 'PENDING';
   bool get rejected => status == 'REJECTED';
 
+  /// Le support a refusé une pièce ou en demande une autre.
+  bool get toResume => status == 'TO_RESUME' && (dossier?.open ?? false);
+
   /// On peut (r)envoyer un dossier : rien d'envoyé, ou un refus.
   bool get canApply => !hasPharmacy && (status == 'NONE' || rejected);
 
@@ -595,6 +605,9 @@ class OfficineRegistration {
       reviewNote: json['review_note'] as String?,
       submittedAt: _at(json['submitted_at']),
       reviewDueAt: _at(json['review_due_at']),
+      dossier: json['dossier'] == null
+          ? null
+          : HonamDossier.fromJson(json['dossier'] as Map<String, dynamic>),
     );
   }
 }

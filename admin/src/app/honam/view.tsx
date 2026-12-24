@@ -20,6 +20,7 @@ import { fcfa, when } from "@/lib/api"
 import { AUDIT_ACTIONS } from "@/lib/audit-labels"
 import { StatusBadge } from "@/lib/labels"
 import type { Paged } from "@/lib/types"
+import { DossiersPanel } from "./dossiers"
 
 type Order = {
   id: number; status: string; pharmacy: string | null; pharmacy_id: number; patient: string | null
@@ -180,7 +181,7 @@ export function HonamView({ tab }: { tab: string }) {
   }
 
   return (
-    <ConsoleShell title={`Honam · ${({orders: "Commandes", pharmacies: "Pharmacies", couriers: "Coursiers", waitlist: "Liste d'attente"} as Record<string, string>)[tab] ?? ""}`} permission="honam.view"
+    <ConsoleShell title={`Honam · ${({orders: "Commandes", pharmacies: "Pharmacies", couriers: "Coursiers", dossiers: "Dossiers", waitlist: "Liste d'attente"} as Record<string, string>)[tab] ?? ""}`} permission="honam.view"
       actions={manage && tab === "pharmacies" ? (
         <Button size="sm" onClick={() => setCreating({ ...EMPTY_PHARMACY })}><IconPlus className="size-4" />Nouvelle pharmacie</Button>
       ) : undefined}>
@@ -287,6 +288,10 @@ export function HonamView({ tab }: { tab: string }) {
               ) },
               { header: "", className: "text-right", cell: courierActions },
             ]} />
+        </TabsContent>
+
+        <TabsContent value="dossiers">
+          <DossiersPanel />
         </TabsContent>
 
         <TabsContent value="waitlist" className="flex flex-col gap-3">

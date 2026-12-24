@@ -115,6 +115,26 @@ def _can_access(db: Session, asset: MediaAsset, user_id: int) -> bool:
         viewer = db.query(User).filter(User.id == user_id).first()
         return viewer is not None and viewer.role in _TEAM_ROLES
 
+    # Les pièces d'un dossier Honam (selfie, pièce d'identité, permis,
+    # autorisation d'ouverture, inscription à l'Ordre) : le support qui les
+    # revoit pièce par pièce (honam.view), et personne d'autre.
+    from app.models.honam import CourierProfile, HonamDossierItem, PharmacyApplication
+
+    if (
+        db.query(HonamDossierItem.id)
+        .filter((HonamDossierItem.media_id == asset.id) | (HonamDossierItem.media_back_id == asset.id))
+        .first()
+        or db.query(CourierProfile.id)
+        .filter((CourierProfile.selfie_media_id == asset.id) | (CourierProfile.id_front_media_id == asset.id)
+                | (CourierProfile.id_back_media_id == asset.id))
+        .first()
+        or db.query(PharmacyApplication.id).filter(PharmacyApplication.authorization_media_id == asset.id).first()
+    ):
+        from app.core.permissions import permissions_of
+
+        viewer = db.query(User).filter(User.id == user_id).first()
+        return viewer is not None and "honam.view" in permissions_of(viewer)
+
     # Capture du SMS jointe à une contribution Kory contestée (KOR-5) : celui
     # qui doit la confirmer — le collecteur, ou le bénéficiaire du tour —,
     # et personne d'autre dans le groupe.

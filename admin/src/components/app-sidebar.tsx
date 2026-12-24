@@ -60,6 +60,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { title: "Commandes", url: "/honam/" },
       { title: "Pharmacies", url: "/honam/officines/" },
       { title: "Coursiers", url: "/honam/coursiers/" },
+      { title: "Dossiers", url: "/honam/dossiers/" },
       { title: "Liste d'attente", url: "/honam/liste-attente/", perm: "honam.manage" },
     ] },
     { title: "Assimé", url: "/assime/", icon: IconBuildingStore, perm: "assime.view", items: [

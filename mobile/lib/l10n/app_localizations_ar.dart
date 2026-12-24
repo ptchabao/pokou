@@ -17316,4 +17316,432 @@ class LAr extends L {
 
   @override
   String get notifLockedPhoneSub => 'يرنّ ويهتزّ حتى تردّ أو ترفض';
+
+  @override
+  String get dossierCardCourier => 'طلبك في Win Pokou';
+
+  @override
+  String dossierCardPharmacy(String name) {
+    return '$name على هونام';
+  }
+
+  @override
+  String dossierCardPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نقاط',
+      two: 'نقطتان',
+      one: 'نقطة واحدة',
+    );
+    return 'ملف للاستكمال · $_temp0';
+  }
+
+  @override
+  String get dossierTitleCourier => 'ملفك الذي يحتاج إلى استكمال';
+
+  @override
+  String get dossierTitlePharmacy => 'ملفكم الذي يحتاج إلى استكمال';
+
+  @override
+  String get dossierSubCourier => 'طلب الانضمام إلى Win Pokou';
+
+  @override
+  String dossierSubPharmacy(String name) {
+    return 'إدراج $name';
+  }
+
+  @override
+  String dossierIntroCourier(String reviewed, String due, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هذه النقاط الـ$count',
+      one: 'هذه النقطة',
+    );
+    return 'راجع الدعم طلبك في $reviewed. أكمل $_temp0 قبل $due لتفعيل وضع المندوب.';
+  }
+
+  @override
+  String dossierIntroPharmacy(String reviewed, String due, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هذه النقاط الـ$count',
+      one: 'هذه النقطة',
+    );
+    return 'راجع الدعم ملفكم في $reviewed. أكملوا $_temp0 قبل $due لفتح صيدليتكم على هونام.';
+  }
+
+  @override
+  String get dossierPieceId => 'وثيقة الهوية';
+
+  @override
+  String get dossierPieceSelfie => 'صورة سيلفي';
+
+  @override
+  String get dossierPieceLicense => 'رخصة القيادة';
+
+  @override
+  String get dossierPieceAuthorization => 'ترخيص الفتح';
+
+  @override
+  String get dossierPieceOrder => 'التسجيل في النقابة';
+
+  @override
+  String get dossierRefusedF => 'مرفوضة';
+
+  @override
+  String get dossierRefusedM => 'مرفوض';
+
+  @override
+  String get dossierRequested => 'مطلوب';
+
+  @override
+  String get dossierReplace => 'استبدال';
+
+  @override
+  String get dossierAdd => 'إضافة';
+
+  @override
+  String dossierSupportFrom(String date) {
+    return 'دعم هونام · $date';
+  }
+
+  @override
+  String get dossierAlreadyValidated => 'تم التحقق منه';
+
+  @override
+  String get dossierStart => 'ابدأ';
+
+  @override
+  String dossierOkNameAddress(String name, String address) {
+    return '$name · $address';
+  }
+
+  @override
+  String get dossierOkLicense => 'رقم ترخيص المزاولة';
+
+  @override
+  String dossierOkWallet(String wallet) {
+    return 'حساب موبايل ماني $wallet';
+  }
+
+  @override
+  String dossierOkPlan(String plan) {
+    return 'باقة $plan';
+  }
+
+  @override
+  String dossierStepOf(int index, int total) {
+    return 'ملف للاستكمال · $index من $total';
+  }
+
+  @override
+  String get dossierReplaceTitleCourier => 'استبدل وثيقتك';
+
+  @override
+  String get dossierSelfieTitle => 'أعد التقاط صورتك';
+
+  @override
+  String get dossierLicenseTitle => 'رخصة قيادتك';
+
+  @override
+  String dossierBannerRefusedF(String reason) {
+    return 'وثيقة مرفوضة: $reason';
+  }
+
+  @override
+  String dossierBannerRefusedM(String reason) {
+    return 'وثيقة مرفوضة: $reason';
+  }
+
+  @override
+  String get dossierReasonIllegible => 'غير مقروء';
+
+  @override
+  String get dossierReasonExpiredF => 'منتهية الصلاحية';
+
+  @override
+  String get dossierReasonExpiredM => 'منتهي الصلاحية';
+
+  @override
+  String get dossierReasonNameMismatch =>
+      'الاسم يختلف عن صاحب حساب موبايل ماني';
+
+  @override
+  String get dossierReasonIncompleteF => 'غير مكتملة';
+
+  @override
+  String get dossierReasonIncompleteM => 'غير مكتمل';
+
+  @override
+  String get dossierReasonOther => 'سبب آخر';
+
+  @override
+  String get dossierSentenceCourierIllegible =>
+      'وثيقتك غير مقروءة. أرسل صورة واضحة.';
+
+  @override
+  String get dossierSentenceCourierExpired =>
+      'انتهت صلاحية وثيقتك. أرسل وثيقة سارية.';
+
+  @override
+  String get dossierSentenceCourierNameMismatch =>
+      'الاسم لا يطابق صاحب حساب موبايل ماني الخاص بك.';
+
+  @override
+  String get dossierSentenceCourierIncomplete =>
+      'الوثيقة غير مكتملة: يجب أن تظهر الزوايا الأربع.';
+
+  @override
+  String get dossierSentenceCourierOther => 'يوضح لك الدعم السبب أدناه.';
+
+  @override
+  String get dossierSentencePharmacyIllegible =>
+      'وثيقة غير مقروءة: أرسلوا صورة واضحة أو ملف PDF.';
+
+  @override
+  String get dossierSentencePharmacyExpired =>
+      'وثيقة منتهية الصلاحية: أرسلوا وثيقة سارية.';
+
+  @override
+  String get dossierSentencePharmacyNameMismatch =>
+      'الاسم لا يطابق صاحب حساب موبايل ماني الخاص بالصيدلية.';
+
+  @override
+  String get dossierSentencePharmacyIncomplete =>
+      'وثيقة غير مكتملة: يجب أن تظهر الوثيقة كاملة بالختم والتوقيع.';
+
+  @override
+  String get dossierSentencePharmacyOther => 'يوضح لكم الدعم السبب أدناه.';
+
+  @override
+  String get dossierIdTip1 => 'وثيقة سارية الصلاحية';
+
+  @override
+  String get dossierIdTip2 => 'الزوايا الأربع ظاهرة، دون انعكاس';
+
+  @override
+  String get dossierIdTip3 => 'نفس اسم صاحب حساب موبايل ماني الخاص بك';
+
+  @override
+  String get dossierCourierDeleteNote =>
+      'تُحذف الوثيقة المرفوضة. أما الجديدة فتُشفَّر وتُحذف بعد 30 يومًا من القرار.';
+
+  @override
+  String get dossierTakePhoto => 'التقاط صورة';
+
+  @override
+  String get dossierReadable => 'مقروء';
+
+  @override
+  String dossierCapturedReadable(String piece) {
+    return '$piece · مقروء';
+  }
+
+  @override
+  String get dossierSelfieTip1 => 'وجهك كاملًا من الأمام';
+
+  @override
+  String get dossierSelfieTip2 => 'إضاءة جيدة دون نظارات أو خوذة';
+
+  @override
+  String get dossierWhyTitle => 'لماذا هذه الوثيقة؟';
+
+  @override
+  String get dossierPhotoFront => 'تصوير الوجه الأمامي';
+
+  @override
+  String get dossierPhotoBack => 'تصوير الوجه الخلفي';
+
+  @override
+  String get dossierFrontReadable => 'الوجه الأمامي · مقروء';
+
+  @override
+  String get dossierBackReadable => 'الوجه الخلفي · مقروء';
+
+  @override
+  String get dossierValidUntil => 'صالح حتى';
+
+  @override
+  String get dossierValidUntilHint => 'التاريخ المكتوب على رخصتك';
+
+  @override
+  String get dossierLicenseTip1 => 'رخصة باسمك وسارية الصلاحية';
+
+  @override
+  String get dossierLicenseTip2 => 'الفئة A ظاهرة';
+
+  @override
+  String get dossierNoLicense => 'لا رخصة؟ وصّل بالدراجة أو سيرًا على الأقدام';
+
+  @override
+  String get dossierTransportTitle => 'التوصيل بالدراجة أو سيرًا؟';
+
+  @override
+  String get dossierTransportBody =>
+      'اختر وسيلة تنقلك. يُسحب طلب الرخصة وتتكيّف الطلبات المقترحة.';
+
+  @override
+  String get dossierPhotograph => 'تصوير';
+
+  @override
+  String get dossierChoosePdf => 'اختيار ملف PDF';
+
+  @override
+  String dossierFileAdded(String name) {
+    return '$name · أُضيف اليوم';
+  }
+
+  @override
+  String get dossierAuthTip1 => 'الوثيقة كاملة مع الختم والتوقيع ظاهرين';
+
+  @override
+  String get dossierAuthTip2 => 'رقم القرار مطابق لما في ملفكم';
+
+  @override
+  String get dossierAuthTip3 =>
+      'صورة مسطّحة دون انعكاس، أو ملف PDF الصادر عن الوزارة';
+
+  @override
+  String get dossierPharmacyDeleteNote =>
+      'تُحذف الوثيقة المرفوضة. تُستخدم الجديدة فقط للتحقق من صيدليتكم.';
+
+  @override
+  String get dossierHolder => 'الصيدلي المالك';
+
+  @override
+  String get dossierHolderHint => 'كما يظهر في الشهادة';
+
+  @override
+  String get dossierOrderAccepted =>
+      'الوثيقة المقبولة: شهادة التسجيل في جدول النقابة للسنة الجارية أو البطاقة المهنية.';
+
+  @override
+  String get dossierReviewTitle => 'المراجعة وإعادة الإرسال';
+
+  @override
+  String get dossierReviewIntroCourier =>
+      'راجع تغييراتك قبل إعادة إرسال ملفك إلى الدعم.';
+
+  @override
+  String get dossierReviewIntroPharmacy =>
+      'راجعوا تغييراتكم قبل إعادة إرسال الملف إلى الدعم.';
+
+  @override
+  String dossierToReverify(int count) {
+    return 'للمراجعة من جديد · $count';
+  }
+
+  @override
+  String get dossierNew => 'جديد';
+
+  @override
+  String get dossierToProvide => 'مطلوب تقديمه';
+
+  @override
+  String get dossierModify => 'تعديل';
+
+  @override
+  String get dossierValidatedUnchanged => 'تم التحقق منه ولم يتغير';
+
+  @override
+  String get dossierCertifyCourier =>
+      'أشهد أن هذه الوثائق تخصني وأنها سارية الصلاحية';
+
+  @override
+  String get dossierCertifyPharmacy => 'أشهد أن هذه الوثائق أصلية ومحدّثة';
+
+  @override
+  String get dossierResendCourier => 'إعادة إرسال ملفي';
+
+  @override
+  String get dossierResendPharmacy => 'إعادة إرسال الملف';
+
+  @override
+  String dossierLineLicense(String year) {
+    return 'الفئة A · صالح حتى $year';
+  }
+
+  @override
+  String get dossierSentTitle => 'تمت إعادة إرسال الملف';
+
+  @override
+  String dossierSentIntroCourier(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'سيعيد الدعم فحص الوثائق الـ$count التي غيّرتها فقط، خلال $hours ساعة.',
+      one: 'سيعيد الدعم فحص الوثيقة التي غيّرتها فقط، خلال $hours ساعة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dossierSentIntroPharmacy(int count, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'سيعيد الدعم فحص الوثائق الـ$count التي غيّرتموها فقط، خلال $hours ساعة.',
+      one: 'سيعيد الدعم فحص الوثيقة التي غيّرتموها فقط، خلال $hours ساعة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dossierTlSentCourier => 'تم إرسال الطلب';
+
+  @override
+  String get dossierTlSentPharmacy => 'تم إرسال الملف';
+
+  @override
+  String get dossierTlResume => 'ملف للاستكمال';
+
+  @override
+  String dossierTlResumeSub(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نقاط',
+      two: 'نقطتان',
+      one: 'نقطة واحدة',
+    );
+    return '$date · $_temp0';
+  }
+
+  @override
+  String dossierTodayAt(String time) {
+    return 'اليوم، $time';
+  }
+
+  @override
+  String get dossierTlRecheck => 'تحقق جديد';
+
+  @override
+  String dossierTlRecheckSub(String date) {
+    return 'في موعد أقصاه $date';
+  }
+
+  @override
+  String get dossierTlCourierEnd => 'تفعيل وضع المندوب';
+
+  @override
+  String get dossierTlCourierEndSub => 'تنتقل إلى «متاح» متى شئت';
+
+  @override
+  String get dossierTlPharmacyEnd => 'فاتورة الباقة ثم الافتتاح';
+
+  @override
+  String get dossierTlPharmacyEndSub => 'يرسلها مندوبكم التجاري بعد التحقق';
+
+  @override
+  String get dossierSentNoteCourier =>
+      'ستصلك إشعار عند صدور القرار. إذا رُفضت وثيقة مجددًا فسترى ذلك هنا مع السبب.';
+
+  @override
+  String get dossierSentNotePharmacy =>
+      'ستصلكم إشعار عند صدور القرار. إذا رُفضت وثيقة مجددًا فسترونه هنا مع السبب.';
 }

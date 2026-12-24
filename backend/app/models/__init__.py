@@ -190,6 +190,7 @@ from app.models.honam import (  # noqa: F401
     CourierDefault,
     CourierWalletCheck,
     CourierOfferDismissal,
+    HonamDossierItem,
 )
 from app.models.baba import (  # noqa: F401
     BabaMessage,

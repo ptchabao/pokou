@@ -62,6 +62,7 @@ class Scheduler:
             asyncio.create_task(self._status_purge_loop()),
             asyncio.create_task(self._kory_reminders_loop()),
             asyncio.create_task(self._sync_events_purge_loop()),
+            asyncio.create_task(self._honam_dossier_loop()),
         ]
 
     async def stop(self):
@@ -261,6 +262,32 @@ class Scheduler:
                 logger.error("Status purge error: %s", str(exc), exc_info=True)
 
             await self._sleep_interval(3600)
+
+    async def _honam_dossier_loop(self):
+        """Dossiers Honam (HON-59, HON-60) : ferme ceux restés 30 jours sans
+        réponse du candidat, et supprime les pièces dont la décision date de
+        30 jours. Une fois par jour."""
+        await self._sleep_interval(1800)
+        while not self.stop_event.is_set():
+            try:
+                closed, purged = await asyncio.to_thread(self._run_honam_dossiers)
+                if closed or purged:
+                    logger.info("[HONAM_DOSSIERS] %d dossier(s) fermé(s), %d pièce(s) supprimée(s)", closed, purged)
+            except Exception as exc:
+                logger.error("Honam dossiers error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(24 * 3600)
+
+    def _run_honam_dossiers(self) -> tuple:
+        from app.services.honam import dossier
+
+        db = SessionLocal()
+        try:
+            closed = dossier.close_expired(db)
+            purged = dossier.purge_due(db)
+            db.commit()
+            return closed, purged
+        finally:
+            db.close()
 
     #: Intervalle entre deux purges des évènements de synchronisation.
     SYNC_PURGE_INTERVAL_SECONDS = 6 * 3600

@@ -1,4 +1,5 @@
 import '../../../core/time/server_time.dart';
+import 'dossier_models.dart';
 
 /// HONAM, côté application : l'annuaire, les commandes du patient et le
 /// mode coursier. Les noms de médicaments ne sortent jamais du détail d'une
@@ -347,7 +348,12 @@ class CourierStatus {
     this.monthPaidRides = 0,
     this.originalsToReturn = const [],
     this.unacknowledgedDefault,
+    this.dossier,
   });
+
+  /// Dossier à reprendre (COU-28 à COU-33) : les points signalés par le
+  /// support, pièce par pièce. `null` tant que rien n'a été signalé.
+  final HonamDossier? dossier;
 
   /// Disponible : il reçoit les courses (maquettes Coursiers 8, 26, 27).
   final bool available;
@@ -450,6 +456,9 @@ class CourierStatus {
           dueAt: tryParseServerTime(o['due_at']),
         ),
     ],
+    dossier: json['dossier'] == null
+        ? null
+        : HonamDossier.fromJson(json['dossier'] as Map<String, dynamic>),
     unacknowledgedDefault: json['unacknowledged_default'] == null
         ? null
         : CourierDefault.fromJson(

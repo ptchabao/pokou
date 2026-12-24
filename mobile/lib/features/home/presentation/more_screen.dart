@@ -19,6 +19,7 @@ import '../../auth/presentation/auth_controller.dart';
 import '../../broadcasts/presentation/broadcast_lists_screen.dart';
 import '../../calls/presentation/call_log_screen.dart';
 import '../../honam/presentation/courier_screen.dart';
+import '../../honam/presentation/dossier_screens.dart';
 import '../../honam/presentation/honam_controller.dart';
 import '../../marketplace/presentation/marketplace_screen.dart';
 import '../../modules/presentation/modules_screen.dart';
@@ -196,8 +197,23 @@ class MoreScreen extends ConsumerWidget {
             ),
           ),
 
+        // COU-28 · Le support a refusé une pièce ou demandé un document : la
+        // carte passe en orange et ouvre le dossier à reprendre.
+        if (!lot1 &&
+            config.has('honam') &&
+            courier != null &&
+            (courier.dossier?.open ?? false))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: DossierResumeCard(
+              title: l.dossierCardCourier,
+              points: courier.dossier!.points,
+              icon: Icons.delivery_dining,
+              onTap: () => openDossier(context, courierDossierSubject(courier)),
+            ),
+          )
         // COU-26 · Carte « Mode coursier » dans Plus si actif, ou proposition
-        if (!lot1 && config.has('honam'))
+        else if (!lot1 && config.has('honam'))
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: ModuleCard(
