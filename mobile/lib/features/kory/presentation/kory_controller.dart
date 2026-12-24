@@ -34,6 +34,13 @@ final koryPotProvider = FutureProvider.autoDispose.family<KoryPot, int>((
   return ref.watch(koryRepositoryProvider).pot(potId);
 });
 
+// AGE_GATE: point d'accroche du chantier G.
+/// POINT D'ACCROCHE (chantier G) : Kory est réservé aux 18 ans et plus.
+/// Le contrôle d'âge et l'écran « Kory réservé » viennent du chantier G, qui
+/// remplace ce fournisseur (`true` : accès permis) ; l'entrée de Kory
+/// (onglet, liens d'invitation) doit lire `koryAgeAllowedProvider`.
+final koryAgeAllowedProvider = Provider<bool>((ref) => true);
+
 /// Mon moyen de réception (Wero, pour les comptes en France).
 final koryReceiveMethodProvider = FutureProvider.autoDispose<KoryReceiveMethod>(
   (ref) {

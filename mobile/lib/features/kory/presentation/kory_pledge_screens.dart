@@ -955,9 +955,11 @@ class _KoryFinishScreenState extends ConsumerState<KoryFinishScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            // La maquette dit « prévenus dans la discussion » : Pokou ne
-            // poste pas encore dans les discussions, il notifie chacun.
-            l.koryFinishJournalNote,
+            // Prévenus dans la discussion liée (un message de Kory dans son
+            // fil), et par une notification à chacun.
+            pot.groupName == null
+                ? l.koryFinishJournalNote
+                : l.koryFinishJournalNoteGroup(pot.groupName!),
             style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
         ],

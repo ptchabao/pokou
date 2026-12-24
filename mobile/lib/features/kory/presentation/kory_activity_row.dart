@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
@@ -43,6 +44,12 @@ String koryActivityText(L l, Map<String, dynamic> payload) {
       name('beneficiary_name'),
     ),
     'closed' => l.koryTActClosed(title),
+    'extended' => l.koryTActExtended(title, switch (DateTime.tryParse(
+      '${payload['due_at'] ?? ''}',
+    )) {
+      final due? => DateFormat.yMMMd(l.localeName).format(due),
+      _ => '—',
+    }),
     'dissolved' => l.koryTActDissolved(title),
     'reminder' => l.koryTActReminder(name('actor_name'), title),
     _ => title,
@@ -67,6 +74,7 @@ class KoryActivityRow extends StatelessWidget {
       'contribution' => Icons.check_circle_outline,
       'round' || 'started' => Icons.autorenew,
       'closed' || 'dissolved' => Icons.lock_outline,
+      'extended' => Icons.event_repeat_outlined,
       'reminder' => Icons.notifications_none,
       _ => Icons.savings_outlined,
     };

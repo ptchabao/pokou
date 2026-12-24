@@ -25,9 +25,11 @@ import 'package:pokou/features/kory/data/kory_model.dart';
 import 'package:pokou/features/kory/presentation/kory_controller.dart';
 import 'package:pokou/features/kory/presentation/kory_cotisation_screens.dart';
 import 'package:pokou/features/kory/presentation/kory_create_screen.dart';
+import 'package:pokou/features/kory/presentation/kory_currency.dart';
 import 'package:pokou/features/kory/presentation/kory_draft.dart';
 import 'package:pokou/features/kory/presentation/kory_invite_screen.dart';
 import 'package:pokou/features/kory/presentation/kory_journal_screen.dart';
+import 'package:pokou/features/kory/presentation/kory_participants_screen.dart';
 import 'package:pokou/features/kory/presentation/kory_pay_screens.dart';
 import 'package:pokou/features/kory/presentation/kory_pot_screen.dart';
 import 'package:pokou/features/kory/presentation/kory_review_screen.dart';
@@ -539,6 +541,39 @@ List<Override> _over() => [
       modules: {'discussions', 'kory', 'kory_plus', 'honam'},
     ),
   ),
+  koryCurrencyProvider.overrideWithValue(KoryCurrency.eur),
+  koryPotProvider(12).overrideWith(
+    (ref) async => _p({
+      ..._cagnotte(collector: true),
+      'id': 12,
+      'reception_accounts': [
+        {
+          'id': 1,
+          'zone': 'EUROPE',
+          'method': 'WERO',
+          'identifier': '+33612345809',
+          'masked': '+33 6 •• •• 58 09',
+          'holder_name': 'Mawuli A.',
+          'is_relay': true,
+          'status': 'ACCEPTED',
+          'is_mine': false,
+          'can_remove': true,
+        },
+        {
+          'id': 2,
+          'zone': 'EUROPE',
+          'method': 'IBAN',
+          'identifier': 'FR7630006000011234567890189',
+          'masked': 'FR76 •• 0189',
+          'holder_name': 'Edem K.',
+          'is_relay': false,
+          'status': 'DECLARED',
+          'is_mine': true,
+          'can_remove': true,
+        },
+      ],
+    }),
+  ),
   koryPotProvider(1).overrideWith((ref) async => _p(_cagnotte())),
   koryPotProvider(
     11,
@@ -627,6 +662,36 @@ void main() {
       () => KoryContributeScreen(pot: cagnotte, amount: 8000),
       height: 1000,
     );
+    // Kory 2b : depuis l'Europe, relais d'abord, puis le compte du collecteur.
+    final europePot = _p({
+      ..._cagnotte(),
+      'my_zone': 'EUROPE',
+      'collector_zone': 'UEMOA',
+      'reception_accounts': [
+        {
+          'id': 1,
+          'zone': 'EUROPE',
+          'method': 'WERO',
+          'identifier': '+33612345809',
+          'masked': '+33 6 •• •• 58 09',
+          'holder_name': 'Mawuli A.',
+          'is_relay': true,
+          'status': 'ACCEPTED',
+          'is_mine': false,
+          'can_remove': false,
+        },
+      ],
+    });
+    await shot(
+      'k02b_europe',
+      () => KoryContributeScreen(pot: europePot, amount: 10000),
+      height: 1300,
+    );
+    await shot(
+      'k02c_devise',
+      () => const KoryCurrencyScreen(subtitle: 'Anniversaire de Papa'),
+      height: 1000,
+    );
     await shot(
       'k03_declarer',
       () => KoryDeclareScreen(pot: cagnotte, amount: 10000),
@@ -644,10 +709,43 @@ void main() {
       height: 1000,
     );
     await shot('k06_creer', () => const KoryCreateScreen(), height: 1200);
+    await shot('k06_comptes', () => KoryPotScreen(potId: 12), height: 1500);
     await shot(
       'k18_membres',
       () => KoryCotisationMembersScreen(draft: _draft('COTISATION')),
       height: 1100,
+    );
+    // KOR-18 : invités hors du groupe, listés dès cette étape ; et sans
+    // discussion liée, l'étape reste là.
+    await shot(
+      'k18_membres_hors_groupe',
+      () => KoryCotisationMembersScreen(
+        draft: _draft('COTISATION')
+          ..outsiders = const [
+            KoryOutsider.phone('+22891000007', 'Mensah Yawa'),
+            KoryOutsider.phone('+22899000052', 'Tetteh Komi'),
+          ],
+      ),
+      height: 1100,
+    );
+    await shot(
+      'k18_membres_sans_discussion',
+      () => KoryCotisationMembersScreen(
+        draft: _draft('COTISATION')
+          ..group = null
+          ..outsiders = const [
+            KoryOutsider.phone('+22891000007', 'Mensah Yawa'),
+          ],
+      ),
+      height: 900,
+    );
+    await shot(
+      'k11_participants_brouillon',
+      () => const KoryParticipantsScreen(
+        title: 'Cotisation des Amis de Bè',
+        initial: [KoryOutsider.phone('+22891000007', 'Mensah Yawa')],
+      ),
+      height: 900,
     );
     await shot(
       'k19_recap',

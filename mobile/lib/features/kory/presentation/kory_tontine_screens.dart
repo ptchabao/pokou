@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
@@ -110,6 +111,8 @@ class _PlusFeeCard extends StatelessWidget {
 
   final KoryPot pot;
   final KoryPlusFee fee;
+
+  /// L'invitation (KOR-25) : « À activer pour rejoindre » en grand.
   final bool ttcFirst;
 
   @override
@@ -117,6 +120,8 @@ class _PlusFeeCard extends StatelessWidget {
     final l = L.of(context);
     final invited = pot.members.where((m) => !m.declined).toList();
     final paid = invited.where((m) => m.feePaid).length;
+    // Dans l'appli : le statut seulement, jamais de prix ni de paiement
+    // (Kory Plus s'achète hors de l'appli).
     return KoryCard(
       color: AppColors.securityWarning.withValues(
         alpha: AppColors.isDark ? 0.16 : 0.08,
@@ -126,7 +131,7 @@ class _PlusFeeCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l.koryXPlusFeeTitle,
+            ttcFirst ? 'Kory Plus' : l.koryXPlusActivatedBy,
             style: ttcFirst
                 ? TextStyle(fontSize: 13, color: AppColors.textSecondary)
                 : TextStyle(
@@ -136,25 +141,22 @@ class _PlusFeeCard extends StatelessWidget {
           ),
           if (ttcFirst) ...[
             Text(
-              l.koryMqTtc(formatFcfa(fee.amountTtc)),
+              l.koryXPlusToActivate,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 24,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
             Text(
-              l.koryMqFeeHtOnce(formatFcfa(fee.amountHt)),
+              l.koryXPlusOncePerMember,
               style: TextStyle(color: AppColors.textSecondary, height: 1.35),
             ),
           ] else ...[
             const SizedBox(height: 4),
             Text(
-              l.koryXPlusFeeBody(
-                formatFcfa(fee.amountHt),
-                formatFcfa(fee.amountTtc),
-              ),
+              l.koryXPlusOnceOpen,
               style: TextStyle(color: AppColors.textSecondary, height: 1.35),
             ),
           ],
@@ -163,7 +165,7 @@ class _PlusFeeCard extends StatelessWidget {
             KoryProgressBar(value: paid / invited.length),
             const SizedBox(height: 6),
             Text(
-              l.koryXPlusFeePaidOf('$paid', '${invited.length}'),
+              l.koryXPlusActivatedOf('$paid', '${invited.length}'),
               style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),
           ],
@@ -434,13 +436,64 @@ class _KoryTontineMembersScreenState
 // ── La tontine : en attente (KOR-8, 25), en cours (KOR-7), terminée ─────
 // ── La tontine : en attente (KOR-8, 25), en cours (KOR-7), terminée ─────
 
-class KoryTontineScreen extends ConsumerWidget {
+class KoryTontineScreen extends ConsumerStatefulWidget {
   const KoryTontineScreen({super.key, required this.pot});
 
   final KoryPot pot;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<KoryTontineScreen> createState() => _KoryTontineScreenState();
+}
+
+class _KoryTontineScreenState extends ConsumerState<KoryTontineScreen> {
+  static const _storage = FlutterSecureStorage();
+
+  /// Le tirage ne s'annonce qu'une fois par ouverture de cette page.
+  bool _announced = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _announceDraw();
+  }
+
+  @override
+  void didUpdateWidget(KoryTontineScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // La tontine vient de démarrer pendant qu'on regardait « en attente ».
+    if (oldWidget.pot.isPending && !widget.pot.isPending) _announceDraw();
+  }
+
+  /// KOR-26 : à son démarrage, chacun voit le tirage et le calendrier des
+  /// tours, sans avoir à les chercher — une seule fois par tontine et par
+  /// appareil. Une tontine démarrée depuis plus d'une semaine n'est pas
+  /// « annoncée » à quelqu'un qui l'ouvre pour la première fois.
+  Future<void> _announceDraw() async {
+    final pot = widget.pot;
+    final drawn = pot.drawnAt;
+    if (_announced ||
+        pot.isPending ||
+        drawn == null ||
+        DateTime.now().difference(drawn).inDays > 7) {
+      return;
+    }
+    _announced = true;
+    final key = 'kory_draw_seen_${pot.id}';
+    try {
+      if (await _storage.read(key: key) != null) return;
+      await _storage.write(key: key, value: '1');
+    } catch (_) {
+      return; // coffre indisponible : mieux vaut ne pas répéter l'écran
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => KoryTontineDrawScreen(potId: pot.id)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pot = widget.pot;
     if (pot.isPending) {
       final me = _me(ref);
       final mine = pot.members.where((m) => m.userId == me).firstOrNull;
@@ -457,7 +510,7 @@ Widget _memberPill(L l, KoryMemberInfo m, {bool feeDue = false}) {
     return m.feePaid
         ? KoryStatusPill(
             icon: Icons.check_circle,
-            label: l.koryXFeePaid,
+            label: l.koryXPlusActive,
             color: AppColors.feedbackSuccess,
           )
         : KoryStatusPill(
@@ -531,20 +584,7 @@ class _AcceptedCard extends StatelessWidget {
                   : null,
               muted: m.declined,
               trailing: feeDue && !m.declined
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          formatFcfa(fee!.amountTtc),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        _memberPill(l, m, feeDue: true),
-                      ],
-                    )
+                  ? _memberPill(l, m, feeDue: true)
                   : _memberPill(l, m),
             ),
         ],
@@ -680,7 +720,6 @@ class _PendingAdminViewState extends ConsumerState<_PendingAdminView> {
     final l = L.of(context);
     final pot = widget.pot;
     final repo = ref.read(koryRepositoryProvider);
-    final me = _me(ref);
     final fee = pot.plusFee;
     final feeDue = fee != null && fee.isDue;
     final invited = pot.members.where((m) => !m.declined).toList();
@@ -688,8 +727,6 @@ class _PendingAdminViewState extends ConsumerState<_PendingAdminView> {
     final waiting = invited
         .where((m) => feeDue ? !(m.feePaid && m.accepted) : !m.accepted)
         .length;
-    final unpaid = feeDue ? invited.where((m) => !m.feePaid).toList() : [];
-    final othersUnpaid = unpaid.where((m) => m.userId != me).length;
     final declined = pot.members.where((m) => m.declined).length;
     final accepted = pot.members.where((m) => m.accepted).length;
     final canStart = waiting == 0 && declined > 0 && accepted >= 2;
@@ -726,33 +763,19 @@ class _PendingAdminViewState extends ConsumerState<_PendingAdminView> {
                 );
                 if (mounted) setState(() => _busy = false);
               },
-            )
-          else if (othersUnpaid > 0)
-            // « Payer pour les 3 restants · 3 540 FCFA TTC »
+            ),
+          // Environnement de test seulement : activation fictive.
+          if (!canStart && feeDue && fee.testMode && !fee.iPaid)
             KoryButton(
-              label: l.koryMqPayForRemaining(
-                unpaid.length,
-                formatFcfa(fee!.amountTtc * unpaid.length),
-              ),
-              busy: _busy,
-              onPressed: () => _pay(forOthers: true),
-            )
-          else if (feeDue && !fee.iPaid)
-            KoryButton(
-              label: l.koryXPayMyFee(formatFcfa(fee.amountTtc)),
+              label: l.koryXPlusActivateTest,
               busy: _busy,
               onPressed: () => _pay(forOthers: false),
             ),
-          // Ses seuls frais, quand d'autres restent à payer.
-          if (!canStart && othersUnpaid > 0 && !fee!.iPaid)
-            TextButton(
-              onPressed: _busy ? null : () => _pay(forOthers: false),
-              child: Text(l.koryXPayMyFee(formatFcfa(fee.amountTtc))),
-            ),
-          if (waiting > 0)
-            TextButton(
-              onPressed: _busy ? null : _remind,
-              child: Text(l.koryXRemindMembers(waiting)),
+          if (waiting > 0 && !canStart)
+            KoryButton(
+              label: l.koryXPlusRemindMembers('$waiting'),
+              busy: _busy,
+              onPressed: _remind,
             ),
         ],
       ),
@@ -787,7 +810,7 @@ class _PendingAdminViewState extends ConsumerState<_PendingAdminView> {
               text: declined > 0
                   ? l.koryXSomeoneDeclined
                   : feeDue
-                  ? l.koryMqStartsWhenAllPaid
+                  ? l.koryXPlusStartsWhenAll('${invited.length}')
                   : l.koryXStartsWhenAllAccept,
             ),
           ],
@@ -868,19 +891,24 @@ class _InvitationViewState extends ConsumerState<_InvitationView> {
           ? null
           : KoryFooter(
               children: [
-                KoryButton(
-                  label: mustPay
-                      ? l.koryMqPayTtcByCashPay(formatFcfa(fee.amountTtc))
-                      : l.koryXAcceptInvite,
-                  busy: _busy,
-                  onPressed: mustPay
-                      ? () async {
-                          setState(() => _busy = true);
-                          await _payPlusFee(context, ref, pot);
-                          if (mounted) setState(() => _busy = false);
-                        }
-                      : () => _answer(true),
-                ),
+                // « À activer pour rejoindre » : l'appli n'affiche que le
+                // statut ; seul un environnement de test active ici.
+                if (!mustPay)
+                  KoryButton(
+                    label: l.koryXAcceptInvite,
+                    busy: _busy,
+                    onPressed: () => _answer(true),
+                  )
+                else if (fee.testMode)
+                  KoryButton(
+                    label: l.koryXPlusActivateTest,
+                    busy: _busy,
+                    onPressed: () async {
+                      setState(() => _busy = true);
+                      await _payPlusFee(context, ref, pot);
+                      if (mounted) setState(() => _busy = false);
+                    },
+                  ),
                 TextButton(
                   onPressed: _busy ? null : () => _answer(false),
                   child: Text(l.koryXDeclineInvite),
@@ -925,7 +953,11 @@ class _InvitationViewState extends ConsumerState<_InvitationView> {
           else if (member != null && member.declined)
             KoryNotice(tone: KoryTone.danger, text: l.koryXYouDeclined)
           else if (feeDue)
-            KoryNotice(text: l.koryMqStartsWhenAllPaid)
+            KoryNotice(
+              text: l.koryXPlusStartsWhenAll(
+                '${pot.members.where((m) => !m.declined).length}',
+              ),
+            )
           else if (member != null && member.accepted)
             KoryNotice(tone: KoryTone.success, text: l.koryXYouAccepted)
           else

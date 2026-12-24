@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14866,7 +14865,8 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one:
+          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -17287,4 +17287,287 @@ class LEn extends L {
 
   @override
   String get groupReceiptsLoadFailed => 'Couldn\'t load the message info.';
+
+  @override
+  String koryXLinkReceivedFrom(String name) {
+    return 'Link received from $name';
+  }
+
+  @override
+  String koryXJoinChatNote(String group) {
+    return 'By joining, you also enter the “$group” chat.';
+  }
+
+  @override
+  String koryFinishJournalNoteGroup(String group) {
+    return 'Participants are told in the $group chat. The journal keeps the date and your choice.';
+  }
+
+  @override
+  String koryTActExtended(String title, String date) {
+    return '“$title” is extended to $date';
+  }
+
+  @override
+  String get koryXNoChatMembersNote =>
+      'With no linked chat, you add each member yourself, from your contacts or by number. People who are not on Pokou get an invitation SMS.';
+
+  @override
+  String get koryXPickContactsTitle => 'Choose from my contacts';
+
+  @override
+  String get koryXPickContactsSub =>
+      'Tick the people in your phone. Those on Pokou are marked.';
+
+  @override
+  String get koryXNotInContacts => 'Not in your contacts? Enter their number';
+
+  @override
+  String get koryXPlusActivatedBy => 'Kory Plus, activated by each member';
+
+  @override
+  String get koryXPlusOnceOpen => 'Just once, to open the tontine.';
+
+  @override
+  String get koryXPlusToActivate => 'To activate to join';
+
+  @override
+  String get koryXPlusOncePerMember => 'just once, by each member';
+
+  @override
+  String koryXPlusActivatedOf(String count, String total) {
+    return '$count of $total members have activated it';
+  }
+
+  @override
+  String get koryXPlusActivateTest => 'Activate Kory Plus (test)';
+
+  @override
+  String get koryXPlusActive => 'Activated';
+
+  @override
+  String koryXPlusStartsWhenAll(String total) {
+    return 'The tontine starts when all $total have activated Kory Plus. Otherwise the activation stays valid for another tontine.';
+  }
+
+  @override
+  String koryXPlusRemindMembers(String count) {
+    return 'Remind the $count members';
+  }
+
+  @override
+  String koryCurYourCurrency(String prefix) {
+    return 'Your currency · from your number $prefix';
+  }
+
+  @override
+  String get koryCurChange => 'Change';
+
+  @override
+  String get koryCurTitle => 'Your currency';
+
+  @override
+  String get koryCurIntro =>
+      'Pokou suggests the currency of your number. Change it if you pay from another country: the payment options follow.';
+
+  @override
+  String koryCurFromNumber(String prefix) {
+    return 'From your number $prefix';
+  }
+
+  @override
+  String get koryCurOthers => 'Other currencies';
+
+  @override
+  String get koryCurEur => 'Euro';
+
+  @override
+  String get koryCurEurSub => 'Card, Wero or bank transfer · relay in Europe';
+
+  @override
+  String get koryCurXof => 'CFA franc (XOF)';
+
+  @override
+  String get koryCurXofSub => 'Togo, Côte d’Ivoire, Benin… · Mobile Money';
+
+  @override
+  String get koryCurXaf => 'CFA franc (XAF)';
+
+  @override
+  String get koryCurXafSub => 'Cameroon, Gabon, Congo… · Mobile Money';
+
+  @override
+  String get koryCurUsd => 'US dollar';
+
+  @override
+  String get koryCurGbp => 'Pound sterling';
+
+  @override
+  String get koryCurCardOrTransfer => 'Card or transfer service';
+
+  @override
+  String get koryCurNote =>
+      'The pot counts in CFA francs. Between the euro and the CFA franc the rate is fixed; for other currencies the equivalent is indicative.';
+
+  @override
+  String get koryCurValidate => 'Confirm';
+
+  @override
+  String koryCurAmountToReceive(String name) {
+    return 'Amount $name receives';
+  }
+
+  @override
+  String koryCurEquivalent(String amount) {
+    return '≈ $amount · fixed rate: €1 = 655.957 FCFA · excl. fees';
+  }
+
+  @override
+  String get koryCurEquivalentOther =>
+      'The equivalent in your currency is indicative: it depends on your transfer service or bank.';
+
+  @override
+  String get koryAccSimplest => 'Simplest: pay the relay';
+
+  @override
+  String get koryAccOneTransfer => 'one transfer';
+
+  @override
+  String koryAccRelayEurope(String details) {
+    return 'Relay in Europe · $details';
+  }
+
+  @override
+  String koryAccOrIban(String iban) {
+    return 'or bank transfer to their IBAN · $iban';
+  }
+
+  @override
+  String koryAccRelayExplain(String relay, String collector) {
+    return '$relay groups the payments from Europe and sends one single transfer to $collector: fees are paid only once.';
+  }
+
+  @override
+  String koryAccDirectlyTo(String name) {
+    return 'Or directly to $name';
+  }
+
+  @override
+  String koryAccDirectOnlyTo(String name) {
+    return 'Directly to $name';
+  }
+
+  @override
+  String koryAccDirectIntl(String operator, String amount) {
+    return 'With an international transfer service that delivers to $operator. Enter $amount to receive, and the reference.';
+  }
+
+  @override
+  String get koryAccAcceptsAllZone => 'Accepts all operators in the WAEMU zone';
+
+  @override
+  String koryAccNoticeIntl(String name) {
+    return 'Pokou does not transfer money. Only the amount received, in FCFA, is counted: $name confirms on receipt. Your service or bank fees are at your expense.';
+  }
+
+  @override
+  String get koryAccTitle => 'Receiving accounts';
+
+  @override
+  String get koryAccOnePerZone => 'one per zone';
+
+  @override
+  String get koryAccWestAfrica => 'West Africa · Mobile Money';
+
+  @override
+  String get koryAccRelayOptional => 'Relay in Europe · optional';
+
+  @override
+  String get koryAccEuropeDirect => 'Europe · collector’s account';
+
+  @override
+  String get koryAccVerified => 'verified';
+
+  @override
+  String get koryAccAccepted => 'accepted';
+
+  @override
+  String get koryAccPending => 'pending';
+
+  @override
+  String get koryAccAdd => 'Add an account or a relay';
+
+  @override
+  String get koryAccSingleTransfer => 'One grouped transfer to you';
+
+  @override
+  String get koryAccAddTitle => 'Receiving account in Europe';
+
+  @override
+  String get koryAccMethod => 'Method';
+
+  @override
+  String get koryAccIdWero => 'Wero number or e-mail';
+
+  @override
+  String get koryAccIdIban => 'IBAN';
+
+  @override
+  String get koryAccViaRelay => 'Through a relay';
+
+  @override
+  String get koryAccRelayHint =>
+      'A relay groups the payments from Europe and sends you one transfer. They must accept.';
+
+  @override
+  String get koryAccChooseRelay => 'Choose the relay';
+
+  @override
+  String get koryAccSave => 'Add';
+
+  @override
+  String get koryAccRemove => 'Remove this account';
+
+  @override
+  String get koryAccInvalid =>
+      'Invalid account: check the identifier you entered.';
+
+  @override
+  String koryAccRelayInvite(String name) {
+    return '$name asks you to be the relay in Europe: you group the payments, then send one single transfer to the collector.';
+  }
+
+  @override
+  String get koryAccAccept => 'Accept';
+
+  @override
+  String get koryAccDecline => 'Decline';
+
+  @override
+  String get koryAccRelayRole => 'Relay';
+
+  @override
+  String get koryAccCopyIban => 'Copy IBAN';
+
+  @override
+  String get koryHomeReassure =>
+      'Pokou never touches the money: everyone pays from their own Mobile Money.';
+
+  @override
+  String get koryHomeCreateSection => 'Create';
+
+  @override
+  String get koryTileCagnotteHint => 'Everyone gives what they want';
+
+  @override
+  String get koryTileCotisationHint => 'Same amount every due date';
+
+  @override
+  String get koryTileTontineHint => 'Everyone receives in turn';
+
+  @override
+  String get koryTileNoFees => 'No fees';
+
+  @override
+  String get koryTilePlusTag => 'Kory Plus';
 }

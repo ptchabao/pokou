@@ -87,7 +87,7 @@ class _KoryInviteScreenState extends ConsumerState<KoryInviteScreen> {
       title: l.koryXInvitation,
       subtitle: preview.organizerName == null
           ? null
-          : l.koryXLinkFrom(preview.organizerName!),
+          : l.koryXLinkReceivedFrom(preview.organizerName!),
       footer: KoryFooter(
         children: [
           KoryButton(
@@ -222,6 +222,14 @@ class _KoryInviteScreenState extends ConsumerState<KoryInviteScreen> {
           ],
           const SizedBox(height: 12),
           KoryNotice(text: l.koryXJoinNotice),
+          // KORY-15 : rejoindre fait entrer dans la discussion liée.
+          if (preview.joinsGroup && preview.groupName != null) ...[
+            const SizedBox(height: 10),
+            KoryNotice(
+              icon: Icons.forum_outlined,
+              text: l.koryXJoinChatNote(preview.groupName!),
+            ),
+          ],
         ],
       ),
     );

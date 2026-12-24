@@ -6,7 +6,9 @@ import '../../../core/deeplink/invite_link_parser.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_illustration.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/auth_controller.dart';
 import '../data/kory_model.dart';
+import 'kory_accounts.dart';
 import 'kory_controller.dart';
 import 'kory_cotisation_screens.dart';
 import 'kory_home_widgets.dart';
@@ -142,6 +144,40 @@ class _CagnotteView extends ConsumerWidget {
 
   final KoryPot pot;
 
+  Future<void> _run(
+    BuildContext context,
+    Future<KoryPot> Function() action,
+    WidgetRef ref,
+  ) async {
+    try {
+      await action();
+      refreshKory(ref, potId: pot.id);
+    } catch (_) {
+      if (context.mounted) koryFailed(context);
+    }
+  }
+
+  Future<void> _addAccount(BuildContext context, WidgetRef ref) async {
+    final account = await showKoryAccountSheet(
+      context,
+      excludedUserIds: {?ref.read(authControllerProvider).user?.id},
+    );
+    if (account == null || !context.mounted) return;
+    try {
+      await ref
+          .read(koryRepositoryProvider)
+          .addReceptionAccount(
+            pot.id,
+            method: account.method,
+            identifier: account.identifier,
+            relayUserId: account.relayUserId,
+          );
+      refreshKory(ref, potId: pot.id);
+    } catch (_) {
+      if (context.mounted) koryToast(context, L.of(context).koryAccInvalid);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
@@ -255,6 +291,28 @@ class _CagnotteView extends ConsumerWidget {
               ),
             // Le collecteur en France peut recevoir aussi via Wero.
             if (pot.isCollector && pot.isOpen) const KoryWeroSetupRow(),
+            // Kory 6 : les comptes de réception ajoutés (Europe, relais).
+            if ((manager && pot.isOpen) || pot.receptionAccounts.isNotEmpty)
+              KoryReceptionRows(
+                accounts: pot.receptionAccounts,
+                onAdd: manager && pot.isOpen
+                    ? () => _addAccount(context, ref)
+                    : null,
+                onRemove: (a) => _run(
+                  context,
+                  () => ref
+                      .read(koryRepositoryProvider)
+                      .removeReceptionAccount(pot.id, a.id),
+                  ref,
+                ),
+                onAnswer: (a, accept) => _run(
+                  context,
+                  () => ref
+                      .read(koryRepositoryProvider)
+                      .answerRelay(pot.id, a.id, accept: accept),
+                  ref,
+                ),
+              ),
             if (pot.isCollector && pending > 0) ...[
               const SizedBox(height: 10),
               KoryActionRow(

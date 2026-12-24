@@ -1247,3 +1247,157 @@ class _PotCardSkeleton extends StatelessWidget {
     ),
   );
 }
+
+// ── Les trois formules à créer (accueil Kory, p.40) ──────────────────────
+
+/// « Créer » : Cagnotte, Cotisation, Tontine Plus, une phrase courte
+/// chacune. Chaque tuile ouvre la création déjà réglée sur sa formule.
+class KoryCreateTiles extends StatelessWidget {
+  const KoryCreateTiles({
+    super.key,
+    required this.onCreate,
+    this.tontineOpen = true,
+  });
+
+  final void Function(String kind) onCreate;
+  final bool tontineOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final tiles = [
+      (
+        'CAGNOTTE',
+        Icons.card_giftcard_outlined,
+        l.koryKindCagnotte,
+        l.koryTileCagnotteHint,
+        l.koryTileNoFees,
+        AppColors.terracottaTint,
+        AppColors.onTerracottaTint,
+      ),
+      (
+        'COTISATION',
+        Icons.event_repeat_outlined,
+        l.koryKindCotisation,
+        l.koryTileCotisationHint,
+        l.koryTileNoFees,
+        AppColors.brandOr.withValues(alpha: 0.22),
+        AppColors.securityWarning,
+      ),
+      if (tontineOpen)
+        (
+          'TONTINE',
+          Icons.autorenew,
+          l.koryXTontinePlus,
+          l.koryTileTontineHint,
+          l.koryTilePlusTag,
+          AppColors.brandOr.withValues(alpha: 0.22),
+          AppColors.securityWarning,
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l.koryHomeCreateSection,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, t) in tiles.indexed)
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : 8),
+                    child: Semantics(
+                      button: true,
+                      label: '${t.$3}. ${t.$4}. ${t.$5}',
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () => onCreate(t.$1),
+                        child: Ink(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppColors.surface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: t.$6,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Icon(t.$2, size: 18, color: t.$7),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                t.$3,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Expanded(
+                                child: Text(
+                                  t.$4,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    height: 1.3,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: t.$1 == 'TONTINE'
+                                      ? AppColors.brandOr.withValues(
+                                          alpha: 0.22,
+                                        )
+                                      : AppColors.feedbackSuccess.withValues(
+                                          alpha: 0.12,
+                                        ),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  t.$5,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: t.$1 == 'TONTINE'
+                                        ? AppColors.securityWarning
+                                        : AppColors.feedbackSuccess,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

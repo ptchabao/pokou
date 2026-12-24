@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4048,7 +4047,8 @@ class LEs extends L {
       locale: localeName,
       other:
           '$count mensajes retenidos por el Modo Escudo: desliza hacia abajo para verlos',
-      one: '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
+      one:
+          '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
     );
     return '$_temp0';
   }
@@ -14922,7 +14922,8 @@ class LEs extends L {
       locale: localeName,
       other:
           'Recibes $count carreras gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
-      one: 'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
+      one:
+          'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
     );
     return '$_temp0';
   }
@@ -17360,4 +17361,291 @@ class LEs extends L {
   @override
   String get groupReceiptsLoadFailed =>
       'No se pudo cargar la información del mensaje.';
+
+  @override
+  String koryXLinkReceivedFrom(String name) {
+    return 'Enlace recibido de $name';
+  }
+
+  @override
+  String koryXJoinChatNote(String group) {
+    return 'Al unirte, entras también en la conversación «$group».';
+  }
+
+  @override
+  String koryFinishJournalNoteGroup(String group) {
+    return 'Los participantes reciben el aviso en la conversación $group. El diario guarda la fecha y tu elección.';
+  }
+
+  @override
+  String koryTActExtended(String title, String date) {
+    return '«$title» se prolonga hasta el $date';
+  }
+
+  @override
+  String get koryXNoChatMembersNote =>
+      'Sin conversación vinculada, añades tú a cada miembro, desde tus contactos o por su número. Quienes no están en Pokou reciben un SMS de invitación.';
+
+  @override
+  String get koryXPickContactsTitle => 'Elegir en mis contactos';
+
+  @override
+  String get koryXPickContactsSub =>
+      'Marca a las personas de tu teléfono. Las que están en Pokou aparecen señaladas.';
+
+  @override
+  String get koryXNotInContacts =>
+      '¿No está en tus contactos? Escribe su número';
+
+  @override
+  String get koryXPlusActivatedBy => 'Kory Plus, activado por cada miembro';
+
+  @override
+  String get koryXPlusOnceOpen => 'Una sola vez, para abrir la tontina.';
+
+  @override
+  String get koryXPlusToActivate => 'Por activar para unirte';
+
+  @override
+  String get koryXPlusOncePerMember => 'una sola vez, por cada miembro';
+
+  @override
+  String koryXPlusActivatedOf(String count, String total) {
+    return '$count de $total miembros lo han activado';
+  }
+
+  @override
+  String get koryXPlusActivateTest => 'Activar Kory Plus (prueba)';
+
+  @override
+  String get koryXPlusActive => 'Activado';
+
+  @override
+  String koryXPlusStartsWhenAll(String total) {
+    return 'La tontina empieza cuando los $total han activado Kory Plus. Si no, la activación sigue vigente para otra tontina.';
+  }
+
+  @override
+  String koryXPlusRemindMembers(String count) {
+    return 'Recordar a los $count miembros';
+  }
+
+  @override
+  String koryCurYourCurrency(String prefix) {
+    return 'Tu moneda · según tu número $prefix';
+  }
+
+  @override
+  String get koryCurChange => 'Cambiar';
+
+  @override
+  String get koryCurTitle => 'Tu moneda';
+
+  @override
+  String get koryCurIntro =>
+      'Pokou te propone la moneda de tu número. Cámbiala si pagas desde otro país: los medios de pago se adaptan.';
+
+  @override
+  String koryCurFromNumber(String prefix) {
+    return 'Según tu número $prefix';
+  }
+
+  @override
+  String get koryCurOthers => 'Otras monedas';
+
+  @override
+  String get koryCurEur => 'Euro';
+
+  @override
+  String get koryCurEurSub =>
+      'Tarjeta, Wero o transferencia · relevo en Europa';
+
+  @override
+  String get koryCurXof => 'Franco CFA (XOF)';
+
+  @override
+  String get koryCurXofSub => 'Togo, Costa de Marfil, Benín… · Mobile Money';
+
+  @override
+  String get koryCurXaf => 'Franco CFA (XAF)';
+
+  @override
+  String get koryCurXafSub => 'Camerún, Gabón, Congo… · Mobile Money';
+
+  @override
+  String get koryCurUsd => 'Dólar estadounidense';
+
+  @override
+  String get koryCurGbp => 'Libra esterlina';
+
+  @override
+  String get koryCurCardOrTransfer => 'Tarjeta o servicio de transferencia';
+
+  @override
+  String get koryCurNote =>
+      'La colecta cuenta en francos CFA. Entre el euro y el franco CFA la tasa es fija; para otras monedas, la equivalencia es indicativa.';
+
+  @override
+  String get koryCurValidate => 'Confirmar';
+
+  @override
+  String koryCurAmountToReceive(String name) {
+    return 'Importe que recibe $name';
+  }
+
+  @override
+  String koryCurEquivalent(String amount) {
+    return '≈ $amount · tasa fija: 1 € = 655,957 FCFA · sin comisiones';
+  }
+
+  @override
+  String get koryCurEquivalentOther =>
+      'La equivalencia en tu moneda es indicativa: depende de tu servicio de transferencia o de tu banco.';
+
+  @override
+  String get koryAccSimplest => 'Lo más simple: paga al relevo';
+
+  @override
+  String get koryAccOneTransfer => 'una sola transferencia';
+
+  @override
+  String koryAccRelayEurope(String details) {
+    return 'Relevo en Europa · $details';
+  }
+
+  @override
+  String koryAccOrIban(String iban) {
+    return 'o transferencia a su IBAN · $iban';
+  }
+
+  @override
+  String koryAccRelayExplain(String relay, String collector) {
+    return '$relay agrupa los pagos de Europa y envía una sola transferencia a $collector: las comisiones se pagan una sola vez.';
+  }
+
+  @override
+  String koryAccDirectlyTo(String name) {
+    return 'O directamente a $name';
+  }
+
+  @override
+  String koryAccDirectOnlyTo(String name) {
+    return 'Directamente a $name';
+  }
+
+  @override
+  String koryAccDirectIntl(String operator, String amount) {
+    return 'Con un servicio de transferencia internacional que entrega en $operator. Indica $amount a recibir y la referencia.';
+  }
+
+  @override
+  String get koryAccAcceptsAllZone =>
+      'Acepta todos los operadores de la zona UEMOA';
+
+  @override
+  String koryAccNoticeIntl(String name) {
+    return 'Pokou no transfiere dinero. Solo cuenta el importe recibido, en FCFA: $name lo confirma al recibirlo. Las comisiones de tu servicio o banco corren por tu cuenta.';
+  }
+
+  @override
+  String get koryAccTitle => 'Cuentas de recepción';
+
+  @override
+  String get koryAccOnePerZone => 'uno por zona';
+
+  @override
+  String get koryAccWestAfrica => 'África Occidental · Mobile Money';
+
+  @override
+  String get koryAccRelayOptional => 'Relevo en Europa · opcional';
+
+  @override
+  String get koryAccEuropeDirect => 'Europa · cuenta del colector';
+
+  @override
+  String get koryAccVerified => 'verificado';
+
+  @override
+  String get koryAccAccepted => 'aceptó';
+
+  @override
+  String get koryAccPending => 'pendiente';
+
+  @override
+  String get koryAccAdd => 'Añadir una cuenta o un relevo';
+
+  @override
+  String get koryAccSingleTransfer =>
+      'Una sola transferencia agrupada hacia ti';
+
+  @override
+  String get koryAccAddTitle => 'Cuenta de recepción en Europa';
+
+  @override
+  String get koryAccMethod => 'Medio';
+
+  @override
+  String get koryAccIdWero => 'Número o correo de Wero';
+
+  @override
+  String get koryAccIdIban => 'IBAN';
+
+  @override
+  String get koryAccViaRelay => 'A través de un relevo';
+
+  @override
+  String get koryAccRelayHint =>
+      'Un relevo agrupa los pagos de Europa y te envía una sola transferencia. Debe aceptar.';
+
+  @override
+  String get koryAccChooseRelay => 'Elegir el relevo';
+
+  @override
+  String get koryAccSave => 'Añadir';
+
+  @override
+  String get koryAccRemove => 'Quitar esta cuenta';
+
+  @override
+  String get koryAccInvalid =>
+      'Cuenta no válida: revisa el identificador introducido.';
+
+  @override
+  String koryAccRelayInvite(String name) {
+    return '$name te propone ser relevo en Europa: agrupas los pagos y envías una sola transferencia al colector.';
+  }
+
+  @override
+  String get koryAccAccept => 'Aceptar';
+
+  @override
+  String get koryAccDecline => 'Rechazar';
+
+  @override
+  String get koryAccRelayRole => 'Relevo';
+
+  @override
+  String get koryAccCopyIban => 'Copiar el IBAN';
+
+  @override
+  String get koryHomeReassure =>
+      'Pokou nunca toca el dinero: cada uno paga desde su Mobile Money.';
+
+  @override
+  String get koryHomeCreateSection => 'Crear';
+
+  @override
+  String get koryTileCagnotteHint => 'Cada uno da lo que quiere';
+
+  @override
+  String get koryTileCotisationHint => 'El mismo importe en cada vencimiento';
+
+  @override
+  String get koryTileTontineHint => 'Cada uno recibe a su turno';
+
+  @override
+  String get koryTileNoFees => 'Sin comisiones';
+
+  @override
+  String get koryTilePlusTag => 'Kory Plus';
 }
