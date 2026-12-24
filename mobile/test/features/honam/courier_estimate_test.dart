@@ -18,6 +18,7 @@ const _togo = CourierOffer(
   membershipPriceTtc: 1180,
   giftRides: 2,
   deliveryPrice: 1000,
+  deliveryTiers: [1000, 1500],
   packs: [
     (code: 'ABLAVI', label: 'ABLAVI 1er', rides: 5, priceTtc: 590),
     (code: 'POKOU_VI', label: 'Pokou Vi', rides: 10, priceTtc: 1062),
@@ -27,7 +28,7 @@ const _togo = CourierOffer(
 );
 
 void main() {
-  testWidgets('Tu gagnes 1 000 F par course, et un net positif', (
+  testWidgets('Tu gagnes 1 000 à 1 500 F par course, et un net positif', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -45,12 +46,17 @@ void main() {
         .widgetList<Text>(find.byType(Text))
         .map((t) => t.data ?? '')
         .toList();
+    // Course par tranches (21 déc.) : de la première à la dernière tranche.
     expect(
       texts.any(
-        (t) => t.contains('1') && t.contains('000') && t.contains('par course'),
+        (t) => t.contains('1') && t.contains('000 à 1') && t.contains('500'),
       ),
       isTrue,
-      reason: 'le prix d\'une course est affiché',
+      reason: 'le gain par course est affiché',
+    );
+    expect(
+      texts.any((t) => t.startsWith('par course selon la distance')),
+      isTrue,
     );
     final netLabel = find.text('Net pour toi');
     expect(netLabel, findsOneWidget);

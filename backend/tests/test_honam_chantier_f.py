@@ -118,6 +118,17 @@ def test_produit_manquant_chercher_ailleurs(client):
                        json={"choice": "ELSEWHERE"}, headers=patient).json()
     # Le reste est livré, le manquant remboursé, la recherche ailleurs est ouverte.
     assert done["status"] != "CANCELLED" and done["refund_due"] == 1800 and done["missing_choice"] == "ELSE"
+    # Honam patient 9 : la même ordonnance part vers une autre pharmacie, avec
+    # le produit manquant en note ; pas vers la même pharmacie.
+    other_pharmacist, other_pid = _signup(client)
+    other_id = _pharmacy(other_pid)
+    same = client.post(f"/api/v1/honam/orders/{order['id']}/resend", json={"pharmacy_id": pharmacy_id}, headers=patient)
+    assert same.status_code == 422
+    new = client.post(f"/api/v1/honam/orders/{order['id']}/resend", json={"pharmacy_id": other_id}, headers=patient)
+    assert new.status_code == 201 and new.json()["status"] == "SUBMITTED"
+    assert "amoxicilline" in (new.json().get("note") or new.json().get("patient_note") or "")
+    # La première commande continue.
+    assert client.get(f"/api/v1/honam/orders/{order['id']}", headers=patient).json()["status"] == "PAID"
 
 
 def test_annuaire_recherche_pays_et_tri(client):

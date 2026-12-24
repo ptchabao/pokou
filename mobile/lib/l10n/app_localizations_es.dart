@@ -5678,7 +5678,7 @@ class LEs extends L {
 
   @override
   String get honamLaunch =>
-      'Periodo de lanzamiento: entregas sin membresía ni paquete.';
+      'Ciudad que abre: 2 meses de adhesión regalados y 5 trayectos gratis, después tu paquete.';
 
   @override
   String get honamQueenLocked =>
@@ -10733,7 +10733,7 @@ class LEs extends L {
 
   @override
   String get offiWalletNotVerified =>
-      'Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.';
+      'Les patients ne vous voient pas encore : votre wallet doit être vérifié par l’équipe Pokou.';
 
   @override
   String get offiRenewToShow =>
@@ -10859,7 +10859,7 @@ class LEs extends L {
 
   @override
   String offiAwaitedOnWallet(String amount) {
-    return '$amount attendus sur votre compte Mobile Money';
+    return '$amount attendus sur votre wallet';
   }
 
   @override
@@ -11166,7 +11166,7 @@ class LEs extends L {
 
   @override
   String offiOnYourWallet(String wallet) {
-    return 'Sur votre compte Mobile Money · $wallet';
+    return 'Sur votre wallet · $wallet';
   }
 
   @override
@@ -11209,7 +11209,7 @@ class LEs extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Confirmez-vous avoir reçu $amount sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
+    return 'Confirmez-vous avoir reçu $amount sur votre wallet ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
   }
 
   @override
@@ -11540,7 +11540,7 @@ class LEs extends L {
   String get offiBy => 'Par';
 
   @override
-  String get offiByYourWallet => 'Votre pharmacie, sur son compte Mobile Money';
+  String get offiByYourWallet => 'Votre pharmacie, sur son wallet';
 
   @override
   String offiSealedNote(String patient) {
@@ -11658,7 +11658,7 @@ class LEs extends L {
 
   @override
   String offiPayCourierOn(String courier) {
-    return 'Payez $courier sur son compte Mobile Money :';
+    return 'Payez $courier sur son wallet :';
   }
 
   @override
@@ -12032,7 +12032,7 @@ class LEs extends L {
   String get offiCounterPhone => 'Téléphone du comptoir';
 
   @override
-  String get offiReceivingWallet => 'Compte Mobile Money de réception';
+  String get offiReceivingWallet => 'Wallet de réception';
 
   @override
   String get offiWalletVerified => 'vérifié';
@@ -12054,7 +12054,7 @@ class LEs extends L {
 
   @override
   String get offiTeamNote =>
-      'Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.';
+      'Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.';
 
   @override
   String get courierTransportMoto => 'moto';
@@ -12210,7 +12210,7 @@ class LEs extends L {
   }
 
   @override
-  String get honamPOnItsWallet => 'Sur son application de compte Mobile Money';
+  String get honamPOnItsWallet => 'Sur son application de wallet';
 
   @override
   String honamPOrderOf(String pharmacy) {
@@ -12236,7 +12236,7 @@ class LEs extends L {
 
   @override
   String get honamPPayDirectly =>
-      'Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
+      'Tu paies la pharmacie directement depuis ton wallet. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
 
   @override
   String get honamPPayTitle => 'Payer la pharmacie';
@@ -12470,7 +12470,7 @@ class LEs extends L {
 
   @override
   String courierAfterHandover(String pharmacy, String amount) {
-    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.';
+    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton wallet. Tu confirmes la réception dans le mode coursier.';
   }
 
   @override
@@ -12518,7 +12518,7 @@ class LEs extends L {
       'Tu étais dans une autre section : tu y reviens après ta réponse.';
 
   @override
-  String get courierBecome => 'Je deviens coursier';
+  String get courierBecome => 'Me uno a Win Pokou';
 
   @override
   String courierBefore(String when) {
@@ -12644,7 +12644,7 @@ class LEs extends L {
 
   @override
   String courierEarningsNote(String wallet) {
-    return 'Chaque pharmacie te paie la course sur ton compte Mobile Money $wallet. Un paiement en retard se signale depuis la course.';
+    return 'Chaque pharmacie te paie la course sur ton wallet $wallet. Un paiement en retard se signale depuis la course.';
   }
 
   @override
@@ -12689,7 +12689,7 @@ class LEs extends L {
 
   @override
   String courierFromPerMonth(String amount) {
-    return '$amount TTC par mois';
+    return '$amount al mes';
   }
 
   @override
@@ -12734,7 +12734,7 @@ class LEs extends L {
 
   @override
   String get courierIdNameNotice =>
-      'Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.';
+      'Le nom de ta pièce doit être celui du titulaire de ton wallet.';
 
   @override
   String get courierIdPrivacy =>
@@ -12778,7 +12778,7 @@ class LEs extends L {
   String get courierItemSelfie => 'Selfie';
 
   @override
-  String get courierItemWallet => 'Compte Mobile Money';
+  String get courierItemWallet => 'Wallet';
 
   @override
   String get courierItinerary => 'Itinéraire';
@@ -12795,7 +12795,7 @@ class LEs extends L {
 
   @override
   String get courierLaunchCaption =>
-      'Pendant le lancement : sans adhésion ni pack, puis Win Pokou';
+      '5 trayectos gratis y 2 meses de adhesión regalados: solo pagas tu paquete';
 
   @override
   String get courierLaunchLine => 'Si Honam vient d’ouvrir dans ta ville';
@@ -12805,7 +12805,7 @@ class LEs extends L {
 
   @override
   String courierMembershipAndPack(String pack) {
-    return 'Adhésion et pack $pack, TTC';
+    return 'Adhesión y paquete $pack';
   }
 
   @override
@@ -12846,12 +12846,11 @@ class LEs extends L {
   String get courierNeedAge => '18 ans ou plus, une pièce d’identité';
 
   @override
-  String get courierNeedPhone =>
-      'Un smartphone et un compte Mobile Money mobile money';
+  String get courierNeedPhone => 'Un smartphone et un wallet mobile money';
 
   @override
   String get courierNeedVehicle =>
-      'Une moto, un vélo, ou tes pieds pour les courses proches';
+      'El carnet A para la moto, B para el coche; si no, una bicicleta o tus pies para los trayectos cercanos';
 
   @override
   String get courierNetForYou => 'Net pour toi';
@@ -12907,7 +12906,7 @@ class LEs extends L {
   }
 
   @override
-  String get courierOfferTitle => 'Livre pour Honam';
+  String get courierOfferTitle => 'Únete a Win Pokou';
 
   @override
   String get courierOriginalToReturn => 'Original à rapporter';
@@ -12954,15 +12953,15 @@ class LEs extends L {
 
   @override
   String get courierPaidByPharmacy =>
-      'versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi';
+      'versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi';
 
   @override
   String get courierPaidByPharmacyShort =>
-      'payés par la pharmacie sur ton compte Mobile Money';
+      'payés par la pharmacie sur ton wallet';
 
   @override
   String get courierPaidOnYourWallet =>
-      'Payée par la pharmacie sur ton compte Mobile Money.';
+      'Payée par la pharmacie sur ton wallet.';
 
   @override
   String courierPaidRides(int count) {
@@ -13135,7 +13134,7 @@ class LEs extends L {
 
   @override
   String get courierRule2Body =>
-      'La pharmacie te paie la course sur ton compte Mobile Money.';
+      'La pharmacie te paie la course sur ton wallet.';
 
   @override
   String get courierRule3 => 'Le code vient du patient';
@@ -13262,7 +13261,7 @@ class LEs extends L {
   String get courierThePatient => 'le patient';
 
   @override
-  String get courierThenWinPokou => 'Ensuite, Win Pokou';
+  String get courierThenWinPokou => 'Después, la adhesión Win Pokou';
 
   @override
   String get courierThenWinPokouCaption => 'Plus un pack de courses, au choix';
@@ -13383,19 +13382,19 @@ class LEs extends L {
   String get courierWaitlistJoined => 'Tu seras prévenu';
 
   @override
-  String get courierWallet => 'Compte Mobile Money';
+  String get courierWallet => 'Wallet';
 
   @override
   String courierWalletLabel(String wallet) {
-    return 'Compte Mobile Money $wallet';
+    return 'Wallet $wallet';
   }
 
   @override
   String get courierWalletNotice =>
-      'Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.';
+      'Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.';
 
   @override
-  String get courierWalletNumber => 'Numéro du compte Mobile Money';
+  String get courierWalletNumber => 'Numéro du wallet';
 
   @override
   String get courierWalletVerified => 'Numéro vérifié par SMS.';
@@ -13426,7 +13425,7 @@ class LEs extends L {
   String get courierYouEarn => 'Tu gagnes';
 
   @override
-  String get courierYouNeed => 'Il te faut';
+  String get courierYouNeed => 'Necesitas';
 
   @override
   String get courierYourCode => 'Ton code';
@@ -13470,7 +13469,7 @@ class LEs extends L {
   String get courierOfferSubtitle => 'Payé à chaque course, près de chez toi';
 
   @override
-  String get courierLaunchShort => 'Période de lancement · sans pack';
+  String get courierLaunchShort => 'Lanzamiento · adhesión regalada';
 
   @override
   String courierTrialRidesLeftShort(int count) {
@@ -14999,7 +14998,7 @@ class LEs extends L {
   String get officineRegLicenseHint => 'Tal como figura en la resolución';
 
   @override
-  String get officineRegWallet => 'Compte Mobile Money de cobro';
+  String get officineRegWallet => 'Wallet de cobro';
 
   @override
   String get officineRegWalletHint => 'Número de mobile money';
@@ -15077,7 +15076,7 @@ class LEs extends L {
 
   @override
   String officineRegPendingText(int hours) {
-    return 'El soporte de Pokou verifica su autorización y su compte Mobile Money en $hours h. Recibirá una notificación en cuanto se decida.';
+    return 'El soporte de Pokou verifica su autorización y su wallet en $hours h. Recibirá una notificación en cuanto se decida.';
   }
 
   @override
@@ -17682,4 +17681,46 @@ class LEs extends L {
 
   @override
   String get courierPackSpentTitle => 'Pack agotado';
+
+  @override
+  String get hnxEmergencyMore => 'Otros números del país';
+
+  @override
+  String get hnxEmergencyWarning =>
+      'Pokou no es un servicio de emergencias: llama directamente a los servicios de socorro. La llamada sale de tu teléfono, sin pasar por Pokou.';
+
+  @override
+  String get hnxEmergencyByPhone => 'Según tu número';
+
+  @override
+  String hnxEmergencyByPosition(String place) {
+    return 'Detectado por tu ubicación · $place';
+  }
+
+  @override
+  String get hnxEmergencyChosen => 'Elegido por ti';
+
+  @override
+  String get hnxEmergencyPickCountry => 'Elige el país';
+
+  @override
+  String get honamCurrencyEur => 'Euro';
+
+  @override
+  String get honamCurrencyXof => 'Franco CFA';
+
+  @override
+  String get honamPlaceSearching => 'Buscando el lugar…';
+
+  @override
+  String courierEarnRange(String min, String max) {
+    return '$min a $max';
+  }
+
+  @override
+  String get courierEarnCaption =>
+      'por trayecto según la distancia, pagados en tu cuenta Mobile Money, cuando quieras, cerca de ti';
+
+  @override
+  String get courierOffered => 'Regalado';
 }

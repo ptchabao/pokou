@@ -305,6 +305,38 @@ class HonamPlace {
   );
 }
 
+/// Honam patient 4b : ce que la pharmacie doit recevoir (FCFA) et, pour
+/// une personne en zone euro, le même montant en euros à la parité fixe.
+class HonamAbroad {
+  const HonamAbroad({
+    required this.amount,
+    required this.currency,
+    this.amountLocal,
+    this.dial,
+    this.payToPhone,
+    this.pharmacyName,
+    this.abroad = false,
+  });
+
+  final int amount;
+  final String currency;
+  final double? amountLocal;
+  final String? dial;
+  final String? payToPhone;
+  final String? pharmacyName;
+  final bool abroad;
+
+  factory HonamAbroad.fromJson(Map<String, dynamic> json) => HonamAbroad(
+    amount: json['amount'] as int? ?? 0,
+    currency: json['currency'] as String? ?? 'XOF',
+    amountLocal: (json['amount_local'] as num?)?.toDouble(),
+    dial: json['dial'] as String?,
+    payToPhone: json['pay_to_phone'] as String?,
+    pharmacyName: json['pharmacy_name'] as String?,
+    abroad: json['abroad'] as bool? ?? false,
+  );
+}
+
 class CourierPack {
   const CourierPack({
     required this.code,
@@ -535,6 +567,7 @@ class CourierOffer {
     required this.giftRides,
     this.deliveryPrice,
     this.launchPeriod = false,
+    this.deliveryTiers = const [],
     this.inviterName,
     this.inviterCode,
     this.inviterVerified = false,
@@ -562,13 +595,25 @@ class CourierOffer {
   /// La portée des courses par moyen de transport, en km.
   final Map<String, double> transports;
 
+  /// Le prix de chaque tranche de distance (1 000, 1 500 FCFA au Togo) :
+  /// ce qu'une course rapporte, de la plus courte à la plus longue.
+  final List<int> deliveryTiers;
+
   factory CourierOffer.fromJson(Map<String, dynamic> json) => CourierOffer(
     honamOpen: json['honam_open'] as bool? ?? false,
     servedCities: _strings(json['served_cities']),
     deliveryPrice: json['delivery_price'] as int?,
     launchPeriod: json['launch_period'] as bool? ?? false,
     trialRides: json['trial_rides'] as int? ?? 5,
-    membershipPriceTtc: json['membership_price_ttc'] as int? ?? 0,
+    // Aucune TVA affichée (21 déc.) : le montant hors taxe d'avant, sans
+    // mention ; l'ancien champ TTC seulement face à un serveur plus ancien.
+    membershipPriceTtc:
+        json['membership_price_ht'] as int? ??
+        json['membership_price_ttc'] as int? ??
+        0,
+    deliveryTiers: [
+      for (final t in (json['delivery_tiers'] as List? ?? const [])) t as int,
+    ],
     giftRides: json['referral_gift_rides'] as int? ?? 0,
     packs: [
       for (final p in (json['packs'] as List? ?? const []))
@@ -576,7 +621,7 @@ class CourierOffer {
           code: (p as Map)['code'] as String,
           label: p['label'] as String,
           rides: p['rides'] as int?,
-          priceTtc: p['price_ttc'] as int? ?? 0,
+          priceTtc: p['price_ht'] as int? ?? p['price_ttc'] as int? ?? 0,
         ),
     ],
     inviterName: (json['inviter'] as Map?)?['name'] as String?,
@@ -770,12 +815,16 @@ class EmergencyNumber {
 class EmergencyInfo {
   const EmergencyInfo({
     this.country,
+    this.countryName,
     this.services = const [],
     this.others = const [],
     this.reliability,
   });
 
   final String? country;
+
+  /// Le nom du pays tel que la liste de référence l'écrit (« Togo »).
+  final String? countryName;
   final List<EmergencyNumber> services;
   final List<EmergencyNumber> others;
 
@@ -792,6 +841,7 @@ class EmergencyInfo {
     if (emergency is Map<String, dynamic>) {
       return EmergencyInfo(
         country: emergency['country'] as String?,
+        countryName: emergency['country_name'] as String?,
         reliability: emergency['reliability'] as String?,
         services: [
           for (final s in (emergency['services'] as List? ?? const []))

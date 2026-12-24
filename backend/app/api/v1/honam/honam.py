@@ -873,18 +873,27 @@ def resend_to_other_pharmacy(
     current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
 ):
     """Après un refus ou un devis expiré : la même ordonnance, une autre
-    pharmacie — sans reprendre la photo."""
+    pharmacie — sans reprendre la photo. Aussi quand un produit manque et
+    que la patiente a choisi de le chercher ailleurs (Honam patient 6 et 9) :
+    la commande en cours continue, la nouvelle porte le produit manquant."""
     user = _user(db, current_user)
     previous = _patient_order(db, order_id, user.id)
-    if previous.status not in ("REJECTED", "EXPIRED", "CANCELLED"):
+    elsewhere = previous.missing_choice == "ELSE"
+    if previous.status not in ("REJECTED", "EXPIRED", "CANCELLED") and not elsewhere:
         raise HTTPException(status_code=409, detail="Cette commande est encore en cours")
+    if elsewhere and body.pharmacy_id == previous.pharmacy_id:
+        raise HTTPException(status_code=422, detail="Choisis une autre pharmacie")
+    note = previous.patient_note
+    if elsewhere:
+        missing = (previous.missing_reason or "").strip()
+        note = (f"Produit manquant ailleurs : {missing}" if missing else "Produit manquant ailleurs")[:500]
     order = _create_order(db, user, OrderCreate(
         pharmacy_id=body.pharmacy_id,
         prescription_media_id=previous.prescription_media_id,
         delivery_address=previous.delivery_address,
         delivery_latitude=previous.delivery_latitude,
         delivery_longitude=previous.delivery_longitude,
-        note=previous.patient_note,
+        note=note,
         landmark=previous.delivery_landmark,
     ))
     db.commit()
@@ -2030,6 +2039,7 @@ def courier_offer(code: Optional[str] = None, current_user: dict = Depends(get_c
         "honam_open": bool(user and module_open(db, user.phone, "honam")),
         "served_cities": rules.served_cities(db, country),
         "delivery_price": prices["delivery_price"],
+        "delivery_tiers": rules.delivery_tiers(country),
         "launch_period": rules.launch_active(db, country),
         "trial_rides": rules.COURIER_TRIAL_RIDES,
         "membership_price_ht": rules.COURIER_MEMBERSHIP_HT,

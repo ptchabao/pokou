@@ -674,14 +674,17 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                 ),
               ),
             const SizedBox(height: 10),
-            if (status.launchPeriod)
-              KoryNotice(tone: KoryTone.success, text: l.honamLaunch)
-            else if (status.unlimited)
+            // Ville qui ouvre : l'adhésion est offerte, les courses se
+            // décomptent quand même (essai, puis pack).
+            if (status.launchPeriod) ...[
+              KoryNotice(tone: KoryTone.success, text: l.honamLaunch),
+              const SizedBox(height: 8),
+            ],
+            if (status.unlimited)
               KoryNotice(tone: KoryTone.success, text: l.honamUnlimited)
             else if (status.packRides != null)
               _PackBar(status: status),
-            if (status.status == 'MEMBER' &&
-                !status.launchPeriod &&
+            if ((status.status == 'MEMBER' || status.launchPeriod) &&
                 status.ridesLeft <= 0) ...[
               const SizedBox(height: 10),
               KoryCard(
