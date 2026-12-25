@@ -1948,22 +1948,9 @@ def _month_summary(db: Session, courier: CourierProfile, month: Optional[str] = 
 
 
 def _originals_to_return(db: Session, courier: CourierProfile) -> list:
-    """Maquette Coursiers 8 : les ordonnances originales récupérées chez le
-    patient et pas encore rendues à la pharmacie."""
-    return []  # retour de l'ordonnance originale retiré (maquette du 21 déc.)
-    rows = db.query(HonamOrder).filter(
-        HonamOrder.courier_id == courier.user_id,
-        HonamOrder.original_required.is_(True),
-        HonamOrder.original_collected_at.isnot(None),
-        HonamOrder.original_returned_at.is_(None),
-    ).order_by(HonamOrder.delivered_at).limit(10).all()
-    items = []
-    for order in rows:
-        pharmacy = db.query(Pharmacy).filter(Pharmacy.id == order.pharmacy_id).first()
-        due = (order.delivered_at or order.original_collected_at) + timedelta(hours=rules.ORIGINAL_RETURN_HOURS)
-        items.append({"order_id": order.id, "pharmacy_name": pharmacy.name if pharmacy else None,
-                      "due_at": due.isoformat()})
-    return items
+    """Le retour de l'ordonnance originale est retiré (maquette du 21 déc.) :
+    la liste reste vide, le champ est gardé pour les versions déjà installées."""
+    return []
 
 
 def _last_unacknowledged_default(db: Session, courier: CourierProfile) -> Optional[CourierDefault]:
