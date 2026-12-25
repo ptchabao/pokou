@@ -5909,5 +5909,93 @@
     }
   },
   "courierEarnCaption": "за поездку в зависимости от расстояния, на ваш счёт Mobile Money, когда хотите, рядом с домом",
-  "courierOffered": "В подарок"
+  "courierOffered": "В подарок",
+  "offiPricePerMonth": "{amount} в месяц",
+  "@offiPricePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchPerMonth": "{amount} в месяц · стартовое предложение",
+  "@offiPriceLaunchPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThen": "{months, plural, one{В течение {months} месяца} few{В течение {months} месяцев} many{В течение {months} месяцев} other{В течение {months} месяца}}, затем {amount} в месяц",
+  "@offiPriceWetriThen": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenFrom": "{months, plural, one{В течение {months} месяца} few{В течение {months} месяцев} many{В течение {months} месяцев} other{В течение {months} месяца}}, затем {amount} в месяц с {date}",
+  "@offiPriceWetriThenFrom": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenShort": "{months, plural, one{в течение {months} месяца} few{в течение {months} месяцев} many{в течение {months} месяцев} other{в течение {months} месяца}}, затем {amount} в месяц",
+  "@offiPriceWetriThenShort": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPricePerYear": "{amount} в год",
+  "@offiPricePerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThen": "{amount} за первые 12 месяцев, затем {after} в год при продлении",
+  "@offiPriceEpeThen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceFirstYear": "{amount} за первый год",
+  "@offiPriceFirstYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThenShort": "за первые 12 месяцев, затем {after} в год при продлении",
+  "@offiPriceEpeThenShort": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchNote": "Стартовое предложение только для аптек, имеющих законное разрешение на работу, при первой подписке в течение 90 дней после официального запуска Honam. Никаких платежей в приложении: после проверки ваш менеджер по продажам пришлёт вам счёт."
 }

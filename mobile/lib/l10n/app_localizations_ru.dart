@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -15014,8 +15015,7 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one:
-          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -19688,4 +19688,77 @@ class LRu extends L {
 
   @override
   String get courierOffered => 'В подарок';
+
+  @override
+  String offiPricePerMonth(String amount) {
+    return '$amount в месяц';
+  }
+
+  @override
+  String offiPriceLaunchPerMonth(String amount) {
+    return '$amount в месяц · стартовое предложение';
+  }
+
+  @override
+  String offiPriceWetriThen(int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'В течение $months месяца',
+      many: 'В течение $months месяцев',
+      few: 'В течение $months месяцев',
+      one: 'В течение $months месяца',
+    );
+    return '$_temp0, затем $amount в месяц';
+  }
+
+  @override
+  String offiPriceWetriThenFrom(int months, String amount, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'В течение $months месяца',
+      many: 'В течение $months месяцев',
+      few: 'В течение $months месяцев',
+      one: 'В течение $months месяца',
+    );
+    return '$_temp0, затем $amount в месяц с $date';
+  }
+
+  @override
+  String offiPriceWetriThenShort(int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'в течение $months месяца',
+      many: 'в течение $months месяцев',
+      few: 'в течение $months месяцев',
+      one: 'в течение $months месяца',
+    );
+    return '$_temp0, затем $amount в месяц';
+  }
+
+  @override
+  String offiPricePerYear(String amount) {
+    return '$amount в год';
+  }
+
+  @override
+  String offiPriceEpeThen(String amount, String after) {
+    return '$amount за первые 12 месяцев, затем $after в год при продлении';
+  }
+
+  @override
+  String offiPriceFirstYear(String amount) {
+    return '$amount за первый год';
+  }
+
+  @override
+  String offiPriceEpeThenShort(String after) {
+    return 'за первые 12 месяцев, затем $after в год при продлении';
+  }
+
+  @override
+  String get offiPriceLaunchNote =>
+      'Стартовое предложение только для аптек, имеющих законное разрешение на работу, при первой подписке в течение 90 дней после официального запуска Honam. Никаких платежей в приложении: после проверки ваш менеджер по продажам пришлёт вам счёт.';
 }

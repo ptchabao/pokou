@@ -12354,5 +12354,93 @@
     }
   },
   "courierEarnCaption": "par course selon la distance, versés sur ton compte Mobile Money, quand tu veux, près de chez toi",
-  "courierOffered": "Offert"
+  "courierOffered": "Offert",
+  "offiPricePerMonth": "{amount} par mois",
+  "@offiPricePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchPerMonth": "{amount} par mois · offre de lancement",
+  "@offiPriceLaunchPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThen": "{months, plural, =1{Pendant 1 mois} other{Pendant {months} mois}}, puis {amount} par mois",
+  "@offiPriceWetriThen": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenFrom": "{months, plural, =1{Pendant 1 mois} other{Pendant {months} mois}}, puis {amount} par mois à partir du {date}",
+  "@offiPriceWetriThenFrom": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenShort": "{months, plural, =1{pendant 1 mois} other{pendant {months} mois}}, puis {amount} par mois",
+  "@offiPriceWetriThenShort": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPricePerYear": "{amount} par an",
+  "@offiPricePerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThen": "{amount} pour les 12 premiers mois, puis {after} par an au renouvellement",
+  "@offiPriceEpeThen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceFirstYear": "{amount} la 1re année",
+  "@offiPriceFirstYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThenShort": "pour les 12 premiers mois, puis {after} par an au renouvellement",
+  "@offiPriceEpeThenShort": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchNote": "Offre de lancement réservée aux pharmacies légalement autorisées à exercer, pour une première souscription dans les 90 jours suivant le lancement officiel de Honam. Aucun paiement dans l’application : après la vérification, votre commercial vous envoie la facture."
 }

@@ -5965,5 +5965,93 @@
     }
   },
   "courierEarnCaption": "per ride depending on distance, paid to your Mobile Money account, whenever you want, near you",
-  "courierOffered": "Offered"
+  "courierOffered": "Offered",
+  "offiPricePerMonth": "{amount} per month",
+  "@offiPricePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchPerMonth": "{amount} per month · launch offer",
+  "@offiPriceLaunchPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThen": "{months, plural, =1{For 1 month} other{For {months} months}}, then {amount} per month",
+  "@offiPriceWetriThen": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenFrom": "{months, plural, =1{For 1 month} other{For {months} months}}, then {amount} per month from {date}",
+  "@offiPriceWetriThenFrom": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenShort": "{months, plural, =1{for 1 month} other{for {months} months}}, then {amount} per month",
+  "@offiPriceWetriThenShort": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPricePerYear": "{amount} per year",
+  "@offiPricePerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThen": "{amount} for the first 12 months, then {after} per year on renewal",
+  "@offiPriceEpeThen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceFirstYear": "{amount} the first year",
+  "@offiPriceFirstYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThenShort": "for the first 12 months, then {after} per year on renewal",
+  "@offiPriceEpeThenShort": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchNote": "Launch offer reserved for pharmacies legally authorised to operate, for a first subscription within 90 days of Honam’s official launch. No payment in the app: after the verification, your sales representative sends you the invoice."
 }

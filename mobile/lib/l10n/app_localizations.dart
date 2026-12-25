@@ -32002,6 +32002,66 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Offert'**
   String get courierOffered;
+
+  /// No description provided for @offiPricePerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par mois'**
+  String offiPricePerMonth(String amount);
+
+  /// No description provided for @offiPriceLaunchPerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par mois · offre de lancement'**
+  String offiPriceLaunchPerMonth(String amount);
+
+  /// No description provided for @offiPriceWetriThen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{months, plural, =1{Pendant 1 mois} other{Pendant {months} mois}}, puis {amount} par mois'**
+  String offiPriceWetriThen(int months, String amount);
+
+  /// No description provided for @offiPriceWetriThenFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'{months, plural, =1{Pendant 1 mois} other{Pendant {months} mois}}, puis {amount} par mois à partir du {date}'**
+  String offiPriceWetriThenFrom(int months, String amount, String date);
+
+  /// No description provided for @offiPriceWetriThenShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'{months, plural, =1{pendant 1 mois} other{pendant {months} mois}}, puis {amount} par mois'**
+  String offiPriceWetriThenShort(int months, String amount);
+
+  /// No description provided for @offiPricePerYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par an'**
+  String offiPricePerYear(String amount);
+
+  /// No description provided for @offiPriceEpeThen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} pour les 12 premiers mois, puis {after} par an au renouvellement'**
+  String offiPriceEpeThen(String amount, String after);
+
+  /// No description provided for @offiPriceFirstYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} la 1re année'**
+  String offiPriceFirstYear(String amount);
+
+  /// No description provided for @offiPriceEpeThenShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'pour les 12 premiers mois, puis {after} par an au renouvellement'**
+  String offiPriceEpeThenShort(String after);
+
+  /// No description provided for @offiPriceLaunchNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre de lancement réservée aux pharmacies légalement autorisées à exercer, pour une première souscription dans les 90 jours suivant le lancement officiel de Honam. Aucun paiement dans l’application : après la vérification, votre commercial vous envoie la facture.'**
+  String get offiPriceLaunchNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

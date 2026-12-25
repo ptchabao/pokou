@@ -392,6 +392,14 @@ class _OfficineRegistrationPlanScreenState
   Widget build(BuildContext context) {
     final l = L.of(context);
     final registration = ref.watch(officineRegistrationProvider).valueOrNull;
+    // Les montants, à titre d'information (maquette du 21 déc., Pharmacie
+    // 15) : la facture vient du commercial, rien ne se paie ici. Un montant
+    // que le pays n'a pas fixé ne s'affiche pas.
+    final wetri = registration?.pricesHt['WETRI'];
+    final epe = registration?.pricesHt['EPE'];
+    final wetriAfter = registration?.pricesAfterHt['WETRI'];
+    final epeAfter = registration?.pricesAfterHt['EPE'];
+    final months = registration?.launchMonths;
 
     return OfficinePage(
       title: l.officineRegPlanTitle,
@@ -406,17 +414,30 @@ class _OfficineRegistrationPlanScreenState
           selected: _plan == 'WETRI',
           onTap: () => setState(() => _plan = 'WETRI'),
           title: l.offiPlanWetri,
-          // Les montants des formules ne s'affichent pas côté pharmacie :
-          // la facture est envoyée par le commercial (21 déc.).
-          price: l.officineRegPerMonth,
-          caption: '',
+          trailing: Text(
+            l.officineRegPerMonth,
+            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+          ),
+          price: wetri == null
+              ? l.officineRegPerMonth
+              : l.offiPricePerMonth(fcfa(wetri)),
+          caption: wetri != null && wetriAfter != null && months != null
+              ? l.offiPriceWetriThenShort(months, fcfa(wetriAfter))
+              : '',
         ),
         _PlanCard(
           selected: _plan == 'EPE',
           onTap: () => setState(() => _plan = 'EPE'),
           title: l.offiPlanEpe,
-          price: l.officineRegPerYear,
-          caption: '',
+          trailing: OfficineTag(l.officineRegPerYear),
+          price: epe == null
+              ? l.officineRegPerYear
+              : epeAfter != null
+              ? l.offiPriceFirstYear(fcfa(epe))
+              : l.offiPricePerYear(fcfa(epe)),
+          caption: epe != null && epeAfter != null
+              ? l.offiPriceEpeThenShort(fcfa(epeAfter))
+              : '',
         ),
         ModuleCard(
           child: Column(
@@ -445,13 +466,18 @@ class _OfficineRegistrationPlanScreenState
             ],
           ),
         ),
-        OfficineNote(l.offiInvoiceBySales),
+        OfficineNote(
+          months != null && (wetri != null || epe != null)
+              ? l.offiPriceLaunchNote
+              : l.offiInvoiceBySales,
+        ),
       ],
     );
   }
 }
 
-/// Une formule : le bouton radio, son nom, son prix HT en grand et le TTC.
+/// Une formule : le bouton radio, son nom, son étiquette (« au mois »,
+/// « à l'année »), son montant en grand et la suite après le lancement.
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.selected,
@@ -459,6 +485,7 @@ class _PlanCard extends StatelessWidget {
     required this.title,
     required this.price,
     required this.caption,
+    this.trailing,
   });
 
   final bool selected;
@@ -466,6 +493,7 @@ class _PlanCard extends StatelessWidget {
   final String title;
   final String price;
   final String caption;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -511,6 +539,7 @@ class _PlanCard extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
+                  ?trailing,
                 ],
               ),
               const SizedBox(height: 6),

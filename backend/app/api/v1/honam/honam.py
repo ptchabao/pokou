@@ -1032,6 +1032,7 @@ def pharmacy_dashboard(current_user: dict = Depends(get_current_user), db: Sessi
         .group_by(HonamOrder.status).all()
     )
     prices = rules.pharmacy_prices(db, pharmacy.country)
+    launch_ends_on = rules.pharmacy_launch_ends_on(db, pharmacy, prices["launch_months"])
     staff = db.query(PharmacyStaff).filter(PharmacyStaff.user_id == current_user["user_id"]).first()
     phones_count = db.query(func.count(PharmacyStaff.id)).filter(PharmacyStaff.pharmacy_id == pharmacy.id).scalar()
     db.commit()
@@ -1051,6 +1052,12 @@ def pharmacy_dashboard(current_user: dict = Depends(get_current_user), db: Sessi
             "plan": pharmacy.subscription_plan,
             "until": pharmacy.subscription_until.isoformat() if pharmacy.subscription_until else None,
             "prices_ht": {"WETRI": prices["WETRI"], "EPE": prices["EPE"]},
+            # Après l'offre de lancement, à titre d'information (la facture
+            # vient du commercial) : `None` quand le prix n'est pas fixé.
+            "prices_after_ht": prices["after"],
+            "launch_months": prices["launch_months"],
+            # Fin de l'offre Wétri, si un premier paiement Wétri la date.
+            "launch_ends_on": launch_ends_on.isoformat() if launch_ends_on else None,
             "vat_rate": prices["vat_rate"],
         },
         "credit": {
@@ -1686,6 +1693,8 @@ def _registration_json(db: Session, user: User, application: Optional[PharmacyAp
         "status": application.status if application else "NONE",
         "has_pharmacy": has_pharmacy,
         "prices_ht": {"WETRI": prices["WETRI"], "EPE": prices["EPE"]},
+        "prices_after_ht": prices["after"],
+        "launch_months": prices["launch_months"],
         "vat_rate": prices["vat_rate"],
         "review_hours": REGISTRATION_REVIEW_HOURS,
     }
