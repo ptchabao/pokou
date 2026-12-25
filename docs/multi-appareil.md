@@ -1638,6 +1638,10 @@ enum LinkScanError { invalidCode, expired, alreadyUsed, tooManyDevices, notPrima
 > construction sur `package:cryptography` (Apache-2.0), en chantier séparé
 > lancé tout de suite, sans attendre l'étape 3. Le lancement des étapes 0 et 1
 > attend la relecture de ce document par le propriétaire.
+>
+> **Mise à jour (question 8).** Remplacement fait : construction `gsk2`, format
+> 1.42 relu et écrit en salle blanche, dépendance retirée. Une clé par appareil
+> est prévue dans le format (champ `device`). Voir `docs/e2ee-group-messages.md`.
 
 1. **Déconnecter les compagnons si le téléphone est inactif depuis 14 jours ?**
    Recommandation : **oui**. Seul le téléphone re-signe la liste et la garde

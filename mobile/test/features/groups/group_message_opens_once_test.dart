@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:libsignal_protocol_dart/libsignal_protocol_dart.dart';
 import 'package:pokou/core/api/api_client.dart';
 import 'package:pokou/core/crypto/e2ee_service.dart';
 import 'package:pokou/core/crypto/group_sender_keys.dart';
@@ -47,14 +46,14 @@ void main() {
     await PokouMessageStore.createSchema(db);
     store = PokouMessageStore(database: db);
     final api = ApiClient(baseUrl: 'https://unused');
-    receiverKeys = GroupSenderKeys(store: InMemorySenderKeyStore());
+    receiverKeys = GroupSenderKeys(store: InMemoryGroupKeyStorage());
     receiver = GroupRepository(
       apiClient: api,
       e2ee: E2EEService(apiClient: api),
       senderKeys: receiverKeys,
       store: store,
     );
-    senderKeys = GroupSenderKeys(store: InMemorySenderKeyStore());
+    senderKeys = GroupSenderKeys(store: InMemoryGroupKeyStorage());
     await receiverKeys.acceptDistribution(
       groupId: groupId,
       epoch: epoch,
@@ -91,6 +90,7 @@ void main() {
           epoch: epoch,
           senderId: sender,
           plaintext: '{"content":"$text"}',
+          format: GroupKeyFormat.gsk2,
         ),
         'created_at': '2026-11-11T16:45:18',
       });

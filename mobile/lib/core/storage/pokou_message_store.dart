@@ -1742,7 +1742,7 @@ class PokouMessageStore {
 
   /// Le pendant de [_keepOpened] pour les groupes.
   ///
-  /// Une clé d'expéditeur (Signal sender key) ne déchiffre un message
+  /// Une clé d'expéditeur (gsk2.dart) ne déchiffre un message
   /// qu'UNE fois. Le moteur de synchronisation rangeait chaque
   /// `group:message:new` tel quel, CHIFFRÉ, en remplaçant la ligne — et
   /// quand la conversation ouverte l'avait déjà déchiffré une seconde plus

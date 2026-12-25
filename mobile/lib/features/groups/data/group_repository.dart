@@ -129,6 +129,7 @@ class GroupRepository {
       epoch: group.cryptoEpoch,
       senderId: senderId,
       plaintext: plaintext,
+      format: await formatFor(group, senderId),
     );
     return (epoch: group.cryptoEpoch, ciphertext: ciphertext);
   }
@@ -163,21 +164,34 @@ class GroupRepository {
   /// Un membre qui ne peut pas la recevoir (application trop ancienne, clés
   /// non publiées, réseau) est sauté au lieu de bloquer l'envoi : il la
   /// recevra au prochain envoi.
+  ///
+  /// S'y ajoutent ceux qui tiennent peut-être une clé PLUS ANCIENNE de moi
+  /// pour cette époque, que le serveur compte pourtant comme servis : celle
+  /// donnée par la 1.42 avant la mise à jour, ou par une installation
+  /// précédente (voir GroupSenderKeys.recipientsToRefresh).
   Future<void> _ensureSenderKeyDistributed(Group group, int senderId) async {
-    final status = await _api.get(
-      '/groups/${group.id}/sender-key-distributions/status'
-      '?epoch=${group.cryptoEpoch}',
-    ) as Map<String, dynamic>;
-    final missing = [
-      for (final id in (status['missing'] as List? ?? const []))
-        if (id is int && id != senderId) id,
-    ];
-    if (missing.isEmpty) return;
+    // Créée d'abord, même si personne ne manque : c'est elle qui chiffre.
     final distribution = await _senderKeys.createDistribution(
       groupId: group.id,
       epoch: group.cryptoEpoch,
       senderId: senderId,
     );
+    final status = await _api.get(
+      '/groups/${group.id}/sender-key-distributions/status'
+      '?epoch=${group.cryptoEpoch}',
+    ) as Map<String, dynamic>;
+    final refresh = await _senderKeys.recipientsToRefresh(
+      groupId: group.id,
+      epoch: group.cryptoEpoch,
+      senderId: senderId,
+      memberIds: group.members.map((m) => m.userId),
+    );
+    final missing = {
+      for (final id in (status['missing'] as List? ?? const []))
+        if (id is int && id != senderId) id,
+      ...refresh,
+    }.toList()..sort();
+    if (missing.isEmpty) return;
     final sealed = <Map<String, dynamic>>[];
     for (final recipientId in missing) {
       try {
@@ -221,6 +235,45 @@ class GroupRepository {
       '/groups/${group.id}/sender-key-distributions',
       body: {'epoch': group.cryptoEpoch, 'distributions': sealed},
     );
+    await _senderKeys.markRefreshed(
+      groupId: group.id,
+      epoch: group.cryptoEpoch,
+      senderId: senderId,
+      recipientIds: [for (final item in sealed) item['recipient_id'] as int],
+    );
+  }
+
+  /// Groupes et époques où tous les membres lisent `gsk2` : une fois vu,
+  /// inutile de redemander (une époque ne change pas de membres).
+  static final Set<String> _gsk2Ready = {};
+
+  /// Le format dans lequel écrire à [group] : `gsk2` si TOUS les autres
+  /// membres capables de lire un message de groupe l'annoncent, sinon le
+  /// format 1.42, que toutes les versions lisent.
+  ///
+  /// Un membre sans aucune capacité de groupe (version antérieure aux
+  /// groupes chiffrés, clés non publiées) ne peut lire ni l'un ni l'autre :
+  /// il ne retient pas le groupe dans l'ancien format. Une capacité
+  /// INCONNUE (réseau, erreur) vaut « 1.42 » : dans le doute, on écrit ce
+  /// que tout le monde lit.
+  Future<GroupKeyFormat> formatFor(Group group, int senderId) async {
+    final key = '${group.id}_${group.cryptoEpoch}';
+    if (_gsk2Ready.contains(key)) return GroupKeyFormat.gsk2;
+    for (final member in group.members) {
+      if (member.userId == senderId) continue;
+      final Set<String> capabilities;
+      try {
+        capabilities = (await _e2ee.peerCrypto(member.userId)).capabilities;
+      } catch (_) {
+        return GroupKeyFormat.legacy;
+      }
+      if (capabilities.contains(E2EEService.groupCapability) &&
+          !capabilities.contains(E2EEService.groupGsk2Capability)) {
+        return GroupKeyFormat.legacy;
+      }
+    }
+    _gsk2Ready.add(key);
+    return GroupKeyFormat.gsk2;
   }
 
   Future<GroupMessage> _sendEncrypted({
@@ -240,6 +293,7 @@ class GroupRepository {
       epoch: group.cryptoEpoch,
       senderId: senderId,
       plaintext: jsonEncode(body),
+      format: await formatFor(group, senderId),
     );
     final response = await _api.post(
       '/groups/${group.id}/messages',
@@ -381,7 +435,7 @@ class GroupRepository {
       reportUndecryptable('group', message.id);
       return message;
     }
-    // The Signal receive chain has advanced. Persist cleartext into SQLCipher
+    // The sender-key receive chain has advanced. Persist cleartext into SQLCipher
     // before allowing another incoming message to consume the next key.
     await _store.saveGroup([resolved]);
     if (mediaKey != null && message.mediaAssetId != null) {
@@ -924,6 +978,7 @@ class GroupRepository {
       epoch: group.cryptoEpoch,
       senderId: senderId,
       plaintext: jsonEncode({'content': content}),
+      format: await formatFor(group, senderId),
     );
     final response = await _api.patch(
       '/groups/${group.id}/messages/${original.id}',

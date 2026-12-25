@@ -16,7 +16,9 @@ import 'package:cryptography/cryptography.dart';
 /// Parce qu'elles sont toutes sous GPL-3.0 ou AGPL-3.0 en Dart
 /// (`libsignal_protocol_dart`, `libsignal_dart`), ce qui obligerait à publier
 /// le code source de Pokou entière. Le choix n'est donc pas « maison contre
-/// éprouvé » mais « maison contre ouvrir tout le produit ».
+/// éprouvé » mais « maison contre ouvrir tout le produit ». Les groupes
+/// aussi en sont sortis : leurs clés d'expéditeur sont `gsk2` (gsk2.dart),
+/// et test/core/crypto/no_gpl_crypto_test.dart empêche toute rechute.
 ///
 /// Ce que cet assemblage donne, et ce qu'il ne donne pas — à lire avant de
 /// promettre quoi que ce soit à un utilisateur :

@@ -172,6 +172,7 @@ class E2EEStore {
   static const accountKeyPrefixes = [
     'e2ee_',
     'signal_sender_key_',
+    'signal_group_',
     'pokou_group_call_keys_v1',
     'pokou_calls_seen_at',
   ];
