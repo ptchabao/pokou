@@ -1187,6 +1187,8 @@
   "shieldCallFrom": "مكالمة من {name}",
   "shieldCallHeld": "في الانتظار — وضع الدرع",
   "statusViewersUnavailable": "قائمة المشاهدات غير متاحة.",
+  "statusRewrapPending": "نُشرت هذه الحالة قبل أن تغيّر هاتفك. ستظهر فور أن يفتح {name} تطبيق Pokou.",
+  "statusRewrapUnavailable": "لم تعد هذه الحالة متاحة على هذا الهاتف.",
   "statusSeenBy": "شاهده {count}",
   "statusNobodySeen": "لم يشاهده أحد بعد.",
   "statusDeleteTitle": "حذف هذه الحالة؟",

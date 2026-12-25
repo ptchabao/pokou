@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4099,6 +4100,15 @@ class LEn extends L {
 
   @override
   String get statusViewersUnavailable => 'Viewer list unavailable.';
+
+  @override
+  String statusRewrapPending(String name) {
+    return 'This status was posted before you changed phones. It will appear as soon as $name opens Pokou.';
+  }
+
+  @override
+  String get statusRewrapUnavailable =>
+      'This status is no longer available on this phone.';
 
   @override
   String statusSeenBy(int count) {
@@ -14942,8 +14952,7 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one:
-          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }

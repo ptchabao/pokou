@@ -1187,6 +1187,8 @@
   "shieldCallFrom": "Звонок от {name}",
   "shieldCallHeld": "Удержан — режим «Щит»",
   "statusViewersUnavailable": "Список просмотров недоступен.",
+  "statusRewrapPending": "Этот статус был опубликован до того, как вы сменили телефон. Он появится, как только {name} откроет Pokou.",
+  "statusRewrapUnavailable": "Этот статус больше недоступен на этом телефоне.",
   "statusSeenBy": "Просмотрели: {count}",
   "statusNobodySeen": "Пока никто не посмотрел.",
   "statusDeleteTitle": "Удалить этот статус?",

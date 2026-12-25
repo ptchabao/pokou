@@ -12,7 +12,17 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.database import get_db
-from app.models import Contact, MarketplaceBoost, MediaAsset, Status, StatusContentType, StatusRecipient, StatusView, User
+from app.models import (
+    Contact,
+    MarketplaceBoost,
+    MediaAsset,
+    Status,
+    StatusContentType,
+    StatusRecipient,
+    StatusRewrapRequest,
+    StatusView,
+    User,
+)
 from app.api.v1.messaging.ws import manager
 from app.services.privacy import status_privacy_service
 from app.utils.identity import est_certifie, forme_du_badge, nom_affiche, nom_sans_numero
@@ -141,6 +151,7 @@ def _serialize_status(
     view_count: int,
     encrypted_content: Optional[StatusRecipient] = None,
     liked_by_me: bool = False,
+    rewrap: Optional[str] = None,
 ) -> dict:
     return {
         "id": status.id,
@@ -168,6 +179,9 @@ def _serialize_status(
         "viewed_by_me": viewed_by_me,
         "liked_by_me": liked_by_me,
         "view_count": view_count,
+        # Où en est MA demande de ré-enveloppe de ce statut (PENDING,
+        # DELIVERED, UNAVAILABLE), nul sans demande — voir status_rewrap.py.
+        "rewrap": rewrap,
     }
 
 
@@ -372,6 +386,17 @@ async def get_feed(db: Session = Depends(get_db), current_user: dict = Depends(g
     liked_by_me_ids = {
         v.status_id for v in views if v.viewer_id == user_id and v.liked_at is not None
     }
+    my_rewraps = (
+        {
+            row.status_id: row.state
+            for row in db.query(StatusRewrapRequest).filter(
+                StatusRewrapRequest.status_id.in_(status_ids),
+                StatusRewrapRequest.requester_id == user_id,
+            )
+        }
+        if status_ids
+        else {}
+    )
     view_counts: dict[str, int] = {}
     for v in views:
         view_counts[v.status_id] = view_counts.get(v.status_id, 0) + 1
@@ -385,6 +410,7 @@ async def get_feed(db: Session = Depends(get_db), current_user: dict = Depends(g
                 view_count=view_counts.get(status_row.id, 0),
                 encrypted_content=recipient_content.get(status_row.id),
                 liked_by_me=status_row.id in liked_by_me_ids,
+                rewrap=my_rewraps.get(status_row.id),
             )
         )
 

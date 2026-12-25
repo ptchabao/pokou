@@ -8,6 +8,23 @@ import 'package:pokou/core/crypto/group_sender_keys.dart';
 import 'package:pokou/core/storage/pokou_message_store.dart';
 import 'package:pokou/features/groups/data/group_repository.dart';
 import 'package:pokou/features/messaging/data/messaging_repository.dart';
+import 'package:pokou/features/status/data/status_rewrap.dart';
+
+/// Retient ce que la file des reçus de nouvel essai lui confie.
+class _StatusRewraps extends StatusRewrapWorker {
+  _StatusRewraps(ApiClient api)
+    : super(api: api, crypto: _NoCrypto(), me: () => 7);
+
+  final received = <dynamic>[];
+
+  @override
+  Future<void> fulfillAll(List<dynamic> items) async => received.addAll(items);
+}
+
+class _NoCrypto implements StatusRewrapCrypto {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 /// Un serveur de re-livraisons qui ne sort pas de la machine.
 class _FakeApi extends ApiClient {
@@ -48,6 +65,7 @@ void main() {
   late PokouMessageStore store;
   late _FakeApi api;
   late E2EERetryWorker worker;
+  late _StatusRewraps statusRewraps;
 
   setUp(() async {
     db = await databaseFactoryFfi.openDatabase(
@@ -58,6 +76,7 @@ void main() {
     store = PokouMessageStore(database: db);
     api = _FakeApi();
     final e2ee = E2EEService(apiClient: api);
+    statusRewraps = _StatusRewraps(api);
     worker = E2EERetryWorker(
       api: api,
       store: store,
@@ -70,6 +89,7 @@ void main() {
         store: store,
       ),
       me: () => 7,
+      statusRewraps: statusRewraps,
     );
   });
 
@@ -78,6 +98,22 @@ void main() {
     store.dispose();
     await db.close();
   });
+
+  test(
+    'les statuts à ré-envelopper passent par la même file et le même réveil',
+    () async {
+      api.retries = {
+        'to_fulfill': [],
+        'to_open': [],
+        'status_rewraps': [
+          {'id': 'sr1', 'status_id': 's1', 'requester_id': 9},
+        ],
+      };
+      await worker.process();
+      expect(statusRewraps.received, hasLength(1));
+      expect((statusRewraps.received.single as Map)['id'], 'sr1');
+    },
+  );
 
   test('une demande partie hors ligne repart au retour du réseau', () async {
     api.failure = Exception('hors ligne');

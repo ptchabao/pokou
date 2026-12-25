@@ -1187,6 +1187,8 @@
   "shieldCallFrom": "Call from {name}",
   "shieldCallHeld": "On hold — Shield Mode",
   "statusViewersUnavailable": "Viewer list unavailable.",
+  "statusRewrapPending": "This status was posted before you changed phones. It will appear as soon as {name} opens Pokou.",
+  "statusRewrapUnavailable": "This status is no longer available on this phone.",
   "statusSeenBy": "Seen by {count}",
   "statusNobodySeen": "Nobody has seen it yet.",
   "statusDeleteTitle": "Delete this status?",

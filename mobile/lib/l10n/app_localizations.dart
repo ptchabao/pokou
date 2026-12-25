@@ -7227,6 +7227,18 @@ abstract class L {
   /// **'Liste des vues indisponible.'**
   String get statusViewersUnavailable;
 
+  /// No description provided for @statusRewrapPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce statut a été publié avant ton changement de téléphone. Il s\'affichera dès que {name} ouvrira Pokou.'**
+  String statusRewrapPending(String name);
+
+  /// No description provided for @statusRewrapUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce statut n\'est plus disponible sur ce téléphone.'**
+  String get statusRewrapUnavailable;
+
   /// No description provided for @statusSeenBy.
   ///
   /// In fr, this message translates to:

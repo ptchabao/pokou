@@ -402,6 +402,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                 // première.
                 key: ValueKey(status.id),
                 status: status,
+                authorName: widget.item.displayName,
                 onVideoReady: (duration) => _onVideoReady(status.id, duration),
               ),
             ),
@@ -758,14 +759,69 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
   }
 }
 
+/// Un statut qui ne s'ouvre pas sur ce téléphone, dit en clair sur le fond
+/// noir de la visionneuse : en attente que l'auteur le ré-enveloppe (publié
+/// avant notre changement de téléphone), ou plus disponible du tout. Le
+/// cadenas seul ne disait rien.
+class StatusLockedNotice extends StatelessWidget {
+  const StatusLockedNotice({
+    super.key,
+    required this.pending,
+    required this.authorName,
+  });
+
+  final bool pending;
+  final String authorName;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final name = authorName.trim().isEmpty
+        ? l.statusViewerFallback
+        : authorName.trim();
+    return ColoredBox(
+      color: Colors.black,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 36),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                pending ? Icons.phonelink_lock_outlined : Icons.lock_outline,
+                color: Colors.white70,
+                size: 42,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                pending
+                    ? l.statusRewrapPending(name)
+                    : l.statusRewrapUnavailable,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  height: 1.4,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _StoryContent extends ConsumerWidget {
   const _StoryContent({
     super.key,
     required this.status,
+    required this.authorName,
     required this.onVideoReady,
   });
 
   final PokouStatus status;
+  final String authorName;
 
   /// La durée réelle de la vidéo, ou `null` si elle n'a pas pu être lue.
   final ValueChanged<Duration?> onVideoReady;
@@ -773,11 +829,9 @@ class _StoryContent extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (status.contentUnavailable) {
-      return const ColoredBox(
-        color: Colors.black,
-        child: Center(
-          child: Icon(Icons.lock_outline, color: Colors.white70, size: 42),
-        ),
+      return StatusLockedNotice(
+        pending: status.rewrapPending,
+        authorName: authorName,
       );
     }
     if (status.contentType == 'TEXT') {

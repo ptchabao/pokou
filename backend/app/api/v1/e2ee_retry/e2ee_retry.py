@@ -162,9 +162,14 @@ async def my_retries(db: Session = Depends(get_db), current_user: dict = Depends
         # forcément en cache, un échec de déchiffrement n'y étant pas rangé.
         item["message"] = _message_for(db, r, me)
         to_open.append(item)
+    from app.api.v1.media.status_rewrap import pending_for_author
+
     return {
         "to_fulfill": [_item(r) for r in rows if r.sender_id == me and r.status == "PENDING"],
         "to_open": to_open,
+        # Les statuts à ré-envelopper pour un contact qui a changé de
+        # téléphone : même file, même réveil (voir status_rewrap.py).
+        "status_rewraps": pending_for_author(db, me),
     }
 
 

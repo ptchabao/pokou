@@ -179,6 +179,7 @@ abstract final class StatusKeyBox {
       throw const StatusKeyBoxException(
         'enveloppe de clé refusée (identité de l\'auteur ou du destinataire '
         'changée depuis la publication ?)',
+        envelopeRefused: true,
       );
     }
   }
@@ -202,8 +203,13 @@ abstract final class StatusKeyBox {
 /// Un statut sk1 qui ne s'ouvre pas — le message dit POURQUOI, pour le
 /// journal (voir StatusRepository._openStatus).
 class StatusKeyBoxException implements Exception {
-  const StatusKeyBoxException(this.message);
+  const StatusKeyBoxException(this.message, {this.envelopeRefused = false});
   final String message;
+
+  /// L'enveloppe est bien formée mais ne s'ouvre pas avec nos clés : l'une
+  /// des deux identités a changé depuis la publication. C'est le cas que
+  /// répare une demande de ré-enveloppe (voir status_rewrap.dart).
+  final bool envelopeRefused;
   @override
   String toString() => 'StatusKeyBoxException: $message';
 }

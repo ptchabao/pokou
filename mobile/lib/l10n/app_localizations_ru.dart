@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4164,6 +4165,15 @@ class LRu extends L {
 
   @override
   String get statusViewersUnavailable => 'Список просмотров недоступен.';
+
+  @override
+  String statusRewrapPending(String name) {
+    return 'Этот статус был опубликован до того, как вы сменили телефон. Он появится, как только $name откроет Pokou.';
+  }
+
+  @override
+  String get statusRewrapUnavailable =>
+      'Этот статус больше недоступен на этом телефоне.';
 
   @override
   String statusSeenBy(int count) {
@@ -15104,8 +15114,7 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one:
-          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
