@@ -32146,6 +32146,852 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Offre de lancement réservée aux pharmacies légalement autorisées à exercer, pour une première souscription dans les 90 jours suivant le lancement officiel de Honam. Aucun paiement dans l’application : après la vérification, votre commercial vous envoie la facture.'**
   String get offiPriceLaunchNote;
+
+  /// No description provided for @deskNavCommunities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Communautés'**
+  String get deskNavCommunities;
+
+  /// No description provided for @deskNavMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médias'**
+  String get deskNavMedia;
+
+  /// No description provided for @deskNavStarred.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get deskNavStarred;
+
+  /// No description provided for @deskYourCommunities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes communautés'**
+  String get deskYourCommunities;
+
+  /// No description provided for @deskYouMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options du compte'**
+  String get deskYouMenu;
+
+  /// No description provided for @deskMenuTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get deskMenuTheme;
+
+  /// No description provided for @deskThemeSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comme l\'ordinateur'**
+  String get deskThemeSystem;
+
+  /// No description provided for @deskThemeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get deskThemeLight;
+
+  /// No description provided for @deskThemeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get deskThemeDark;
+
+  /// No description provided for @deskMenuShortcuts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourcis clavier'**
+  String get deskMenuShortcuts;
+
+  /// No description provided for @deskMenuLogout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter cet ordinateur'**
+  String get deskMenuLogout;
+
+  /// No description provided for @deskCollapseSidebar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduire la barre latérale'**
+  String get deskCollapseSidebar;
+
+  /// No description provided for @deskExpandSidebar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplier la barre latérale'**
+  String get deskExpandSidebar;
+
+  /// No description provided for @deskNewChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle discussion'**
+  String get deskNewChat;
+
+  /// No description provided for @deskChatsMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get deskChatsMenu;
+
+  /// No description provided for @deskSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander à Baba ou rechercher'**
+  String get deskSearchHint;
+
+  /// No description provided for @deskAskBaba.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander à Baba : « {query} »'**
+  String deskAskBaba(Object query);
+
+  /// No description provided for @deskFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get deskFilterAll;
+
+  /// No description provided for @deskFilterUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lues'**
+  String get deskFilterUnread;
+
+  /// No description provided for @deskFilterFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get deskFilterFavorites;
+
+  /// No description provided for @deskFilterGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes'**
+  String get deskFilterGroups;
+
+  /// No description provided for @deskNoResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune discussion ne correspond à « {query} ».'**
+  String deskNoResults(Object query);
+
+  /// No description provided for @deskChatsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune discussion pour l\'instant.'**
+  String get deskChatsEmpty;
+
+  /// No description provided for @deskChatsError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les discussions.'**
+  String get deskChatsError;
+
+  /// No description provided for @deskMissedVoiceCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel vocal manqué'**
+  String get deskMissedVoiceCall;
+
+  /// No description provided for @deskPinned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épinglée'**
+  String get deskPinned;
+
+  /// No description provided for @deskMuted.
+  ///
+  /// In fr, this message translates to:
+  /// **'En sourdine'**
+  String get deskMuted;
+
+  /// No description provided for @deskChatOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options de la discussion'**
+  String get deskChatOptions;
+
+  /// No description provided for @deskActionOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get deskActionOpen;
+
+  /// No description provided for @deskActionPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épingler'**
+  String get deskActionPin;
+
+  /// No description provided for @deskActionUnpin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désépingler'**
+  String get deskActionUnpin;
+
+  /// No description provided for @deskActionMarkRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme lue'**
+  String get deskActionMarkRead;
+
+  /// No description provided for @deskActionMarkUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme non lue'**
+  String get deskActionMarkUnread;
+
+  /// No description provided for @deskActionMute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en sourdine'**
+  String get deskActionMute;
+
+  /// No description provided for @deskActionUnmute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver les notifications'**
+  String get deskActionUnmute;
+
+  /// No description provided for @deskActionFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get deskActionFavorite;
+
+  /// No description provided for @deskActionUnfavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get deskActionUnfavorite;
+
+  /// No description provided for @deskActionArchive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver'**
+  String get deskActionArchive;
+
+  /// No description provided for @deskEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou pour ordinateur'**
+  String get deskEmptyTitle;
+
+  /// No description provided for @deskEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoie et reçois des messages sans sortir ton téléphone. Choisis une discussion à gauche pour commencer.'**
+  String get deskEmptyBody;
+
+  /// No description provided for @deskEncrypted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes messages personnels sont chiffrés de bout en bout'**
+  String get deskEncrypted;
+
+  /// No description provided for @deskVoiceCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel vocal'**
+  String get deskVoiceCall;
+
+  /// No description provided for @deskVideoCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel vidéo'**
+  String get deskVideoCall;
+
+  /// No description provided for @deskSearchInChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher dans la discussion'**
+  String get deskSearchInChat;
+
+  /// No description provided for @deskChatMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Menu de la discussion'**
+  String get deskChatMenu;
+
+  /// No description provided for @deskCloseChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la discussion'**
+  String get deskCloseChat;
+
+  /// No description provided for @deskComposerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris un message'**
+  String get deskComposerHint;
+
+  /// No description provided for @deskAttach.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joindre'**
+  String get deskAttach;
+
+  /// No description provided for @deskEmoji.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emoji'**
+  String get deskEmoji;
+
+  /// No description provided for @deskVoiceNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message vocal'**
+  String get deskVoiceNote;
+
+  /// No description provided for @deskSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get deskSend;
+
+  /// No description provided for @deskAttachPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos et vidéos'**
+  String get deskAttachPhoto;
+
+  /// No description provided for @deskAttachDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document'**
+  String get deskAttachDocument;
+
+  /// No description provided for @deskAttachContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact'**
+  String get deskAttachContact;
+
+  /// No description provided for @deskAttachPoll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sondage'**
+  String get deskAttachPoll;
+
+  /// No description provided for @deskMsgReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get deskMsgReply;
+
+  /// No description provided for @deskMsgCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get deskMsgCopy;
+
+  /// No description provided for @deskMsgReact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réagir'**
+  String get deskMsgReact;
+
+  /// No description provided for @deskMsgForward.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transférer'**
+  String get deskMsgForward;
+
+  /// No description provided for @deskMsgStar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme important'**
+  String get deskMsgStar;
+
+  /// No description provided for @deskMsgMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options du message'**
+  String get deskMsgMenu;
+
+  /// No description provided for @deskCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copié'**
+  String get deskCopied;
+
+  /// No description provided for @deskReplyingTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse à {name}'**
+  String deskReplyingTo(Object name);
+
+  /// No description provided for @deskYouLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toi'**
+  String get deskYouLabel;
+
+  /// No description provided for @deskDemoBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'DÉMO'**
+  String get deskDemoBadge;
+
+  /// No description provided for @deskDemoBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode démo — données fictives, rien n\'est envoyé.'**
+  String get deskDemoBanner;
+
+  /// No description provided for @deskNotInDemo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas disponible en mode démo.'**
+  String get deskNotInDemo;
+
+  /// No description provided for @deskComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt sur ordinateur.'**
+  String get deskComingSoon;
+
+  /// No description provided for @deskSelectItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un élément dans la liste.'**
+  String get deskSelectItem;
+
+  /// No description provided for @deskMyStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon statut'**
+  String get deskMyStatus;
+
+  /// No description provided for @deskStatusAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche pour ajouter un statut'**
+  String get deskStatusAdd;
+
+  /// No description provided for @deskStatusRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récents'**
+  String get deskStatusRecent;
+
+  /// No description provided for @deskStatusViewed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà vus'**
+  String get deskStatusViewed;
+
+  /// No description provided for @deskStatusOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un statut pour l\'afficher ici.'**
+  String get deskStatusOpen;
+
+  /// No description provided for @deskCallsRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récents'**
+  String get deskCallsRecent;
+
+  /// No description provided for @deskCallIncoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrant'**
+  String get deskCallIncoming;
+
+  /// No description provided for @deskCallOutgoing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortant'**
+  String get deskCallOutgoing;
+
+  /// No description provided for @deskCallMissed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manqué'**
+  String get deskCallMissed;
+
+  /// No description provided for @deskCallsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les appels depuis l\'ordinateur passent par ton micro et ta caméra.'**
+  String get deskCallsHint;
+
+  /// No description provided for @deskMediaPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos et vidéos'**
+  String get deskMediaPhotos;
+
+  /// No description provided for @deskMediaDocs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents'**
+  String get deskMediaDocs;
+
+  /// No description provided for @deskMediaLinks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liens'**
+  String get deskMediaLinks;
+
+  /// No description provided for @deskCommunityGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes : {count}'**
+  String deskCommunityGroups(int count);
+
+  /// No description provided for @deskBabaIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pose une question à Baba : résumer une discussion, traduire, écrire un message…'**
+  String get deskBabaIntro;
+
+  /// No description provided for @deskBabaHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande à Baba'**
+  String get deskBabaHint;
+
+  /// No description provided for @deskBabaDemoAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse de démonstration : en vrai, Baba répondrait ici à « {query} ».'**
+  String deskBabaDemoAnswer(Object query);
+
+  /// No description provided for @deskNewChatSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher un contact'**
+  String get deskNewChatSearch;
+
+  /// No description provided for @deskShortcutSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le message'**
+  String get deskShortcutSend;
+
+  /// No description provided for @deskShortcutNewline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller à la ligne'**
+  String get deskShortcutNewline;
+
+  /// No description provided for @deskShortcutSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get deskShortcutSearch;
+
+  /// No description provided for @deskShortcutNewChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle discussion'**
+  String get deskShortcutNewChat;
+
+  /// No description provided for @deskShortcutClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get deskShortcutClose;
+
+  /// No description provided for @deskKeyEnter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrée'**
+  String get deskKeyEnter;
+
+  /// No description provided for @deskKeyShift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maj'**
+  String get deskKeyShift;
+
+  /// No description provided for @deskKeyEscape.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échap'**
+  String get deskKeyEscape;
+
+  /// No description provided for @deskLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilise Pokou sur ton ordinateur'**
+  String get deskLinkTitle;
+
+  /// No description provided for @deskLinkStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre Pokou sur ton téléphone'**
+  String get deskLinkStep1;
+
+  /// No description provided for @deskLinkStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Va dans Réglages > Appareils connectés'**
+  String get deskLinkStep2;
+
+  /// No description provided for @deskLinkStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche « Connecter un appareil »'**
+  String get deskLinkStep3;
+
+  /// No description provided for @deskLinkStep4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanne ce code avec ton téléphone'**
+  String get deskLinkStep4;
+
+  /// No description provided for @deskLinkStayConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rester connecté'**
+  String get deskLinkStayConnected;
+
+  /// No description provided for @deskLinkStayConnectedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet ordinateur reste associé après sa fermeture.'**
+  String get deskLinkStayConnectedHint;
+
+  /// No description provided for @deskLinkHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Besoin d\'aide pour te connecter ?'**
+  String get deskLinkHelp;
+
+  /// No description provided for @deskLinkHelpBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code change toutes les 25 secondes. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.'**
+  String get deskLinkHelpBody;
+
+  /// No description provided for @deskLinkRefreshIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau code dans {seconds} s'**
+  String deskLinkRefreshIn(int seconds);
+
+  /// No description provided for @deskLinkScanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code scanné'**
+  String get deskLinkScanned;
+
+  /// No description provided for @deskLinkAwaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirme sur ton téléphone pour connecter cet ordinateur.'**
+  String get deskLinkAwaiting;
+
+  /// No description provided for @deskLinkLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté'**
+  String get deskLinkLinked;
+
+  /// No description provided for @deskLinkExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code a expiré.'**
+  String get deskLinkExpired;
+
+  /// No description provided for @deskLinkReload.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clique pour recharger le code'**
+  String get deskLinkReload;
+
+  /// No description provided for @deskLinkUnavailableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible'**
+  String get deskLinkUnavailableTitle;
+
+  /// No description provided for @deskLinkUnavailableBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'association d\'un ordinateur à ton compte n\'est pas encore ouverte. Pour protéger tes messages chiffrés, Pokou ne te connecte pas ici par SMS : ton téléphone ne pourrait plus les lire.'**
+  String get deskLinkUnavailableBody;
+
+  /// No description provided for @deskLinkRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion a été refusée sur le téléphone.'**
+  String get deskLinkRejected;
+
+  /// No description provided for @deskLinkNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible. Vérifie ta connexion Internet.'**
+  String get deskLinkNetwork;
+
+  /// No description provided for @deskLinkFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion a échoué.'**
+  String get deskLinkFailed;
+
+  /// No description provided for @deskLinkSimulateScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Simuler un scan (développement)'**
+  String get deskLinkSimulateScan;
+
+  /// No description provided for @deskLinkOpenDemo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la démo'**
+  String get deskLinkOpenDemo;
+
+  /// No description provided for @deskLinkQrLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code QR pour connecter cet ordinateur'**
+  String get deskLinkQrLabel;
+
+  /// No description provided for @linkedDevicesConnect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecter un appareil'**
+  String get linkedDevicesConnect;
+
+  /// No description provided for @linkedDevicesIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilise Pokou sur ton ordinateur : ouvre Pokou sur l\'ordinateur, puis scanne le code affiché.'**
+  String get linkedDevicesIntro;
+
+  /// No description provided for @linkedDevicesComputers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordinateurs associés'**
+  String get linkedDevicesComputers;
+
+  /// No description provided for @linkedDevicesNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun ordinateur associé.'**
+  String get linkedDevicesNone;
+
+  /// No description provided for @linkedDevicesNotReadyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore disponible'**
+  String get linkedDevicesNotReadyTitle;
+
+  /// No description provided for @linkedDevicesNotReadyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'association d\'un ordinateur arrive bientôt. D\'ici là, tes messages restent chiffrés et lisibles sur ce téléphone.'**
+  String get linkedDevicesNotReadyBody;
+
+  /// No description provided for @linkedDevicesPushRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareils qui reçoivent les notifications'**
+  String get linkedDevicesPushRow;
+
+  /// No description provided for @linkedDevicesLastActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif le {date}'**
+  String linkedDevicesLastActive(Object date);
+
+  /// No description provided for @linkedDevicesUnlink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter'**
+  String get linkedDevicesUnlink;
+
+  /// No description provided for @linkedDevicesUnlinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter cet appareil ?'**
+  String get linkedDevicesUnlinkTitle;
+
+  /// No description provided for @linkedDevicesUnlinkBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou se fermera sur « {device} ». Tu pourras le reconnecter en scannant un nouveau code.'**
+  String linkedDevicesUnlinkBody(Object device);
+
+  /// No description provided for @linkedDevicesUnlinkFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de déconnecter cet appareil.'**
+  String get linkedDevicesUnlinkFailed;
+
+  /// No description provided for @linkedDevicesScanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner le code'**
+  String get linkedDevicesScanTitle;
+
+  /// No description provided for @linkedDevicesScanIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vise le code affiché sur l\'écran de ton ordinateur.'**
+  String get linkedDevicesScanIntro;
+
+  /// No description provided for @linkedDevicesScanNoCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caméra indisponible. Autorise l\'accès à la caméra dans les réglages du téléphone.'**
+  String get linkedDevicesScanNoCamera;
+
+  /// No description provided for @linkedDevicesNotAPokouCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce n\'est pas un code de connexion Pokou.'**
+  String get linkedDevicesNotAPokouCode;
+
+  /// No description provided for @linkedDevicesConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecter cet appareil ?'**
+  String get linkedDevicesConfirmTitle;
+
+  /// No description provided for @linkedDevicesConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {device} » pourra lire et envoyer des messages en ton nom. Ne scanne qu\'un code affiché sur TON ordinateur.'**
+  String linkedDevicesConfirmBody(Object device);
+
+  /// No description provided for @linkedDevicesConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecter'**
+  String get linkedDevicesConfirm;
+
+  /// No description provided for @linkedDevicesLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareil connecté.'**
+  String get linkedDevicesLinked;
+
+  /// No description provided for @linkedDevicesExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code a expiré. Recharge-le sur l\'ordinateur.'**
+  String get linkedDevicesExpired;
+
+  /// No description provided for @linkedDevicesFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion a échoué. Réessaie.'**
+  String get linkedDevicesFailed;
+
+  /// No description provided for @linkedDevicesDevNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Service d\'association factice (développement) : rien n\'est envoyé au serveur.'**
+  String get linkedDevicesDevNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

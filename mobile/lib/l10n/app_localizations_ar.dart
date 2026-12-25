@@ -19621,4 +19621,458 @@ class LAr extends L {
   @override
   String get offiPriceLaunchNote =>
       'عرض الإطلاق مخصص للصيدليات المرخّص لها قانونياً بمزاولة النشاط، عند أول اشتراك خلال 90 يوماً من الإطلاق الرسمي لـ Honam. لا دفع داخل التطبيق: بعد التحقق، يرسل إليكم مندوبكم التجاري الفاتورة.';
+
+  @override
+  String get deskNavCommunities => 'المجتمعات';
+
+  @override
+  String get deskNavMedia => 'الوسائط';
+
+  @override
+  String get deskNavStarred => 'المميّزة';
+
+  @override
+  String get deskYourCommunities => 'مجتمعاتك';
+
+  @override
+  String get deskYouMenu => 'خيارات الحساب';
+
+  @override
+  String get deskMenuTheme => 'المظهر';
+
+  @override
+  String get deskThemeSystem => 'مثل الحاسوب';
+
+  @override
+  String get deskThemeLight => 'فاتح';
+
+  @override
+  String get deskThemeDark => 'داكن';
+
+  @override
+  String get deskMenuShortcuts => 'اختصارات لوحة المفاتيح';
+
+  @override
+  String get deskMenuLogout => 'تسجيل الخروج من هذا الحاسوب';
+
+  @override
+  String get deskCollapseSidebar => 'طيّ الشريط الجانبي';
+
+  @override
+  String get deskExpandSidebar => 'توسيع الشريط الجانبي';
+
+  @override
+  String get deskNewChat => 'دردشة جديدة';
+
+  @override
+  String get deskChatsMenu => 'خيارات أخرى';
+
+  @override
+  String get deskSearchHint => 'اسأل بابا أو ابحث';
+
+  @override
+  String deskAskBaba(Object query) {
+    return 'اسأل بابا: «$query»';
+  }
+
+  @override
+  String get deskFilterAll => 'الكل';
+
+  @override
+  String get deskFilterUnread => 'غير المقروءة';
+
+  @override
+  String get deskFilterFavorites => 'المفضّلة';
+
+  @override
+  String get deskFilterGroups => 'المجموعات';
+
+  @override
+  String deskNoResults(Object query) {
+    return 'لا توجد دردشة تطابق «$query».';
+  }
+
+  @override
+  String get deskChatsEmpty => 'لا توجد دردشات بعد.';
+
+  @override
+  String get deskChatsError => 'تعذّر تحميل الدردشات.';
+
+  @override
+  String get deskMissedVoiceCall => 'مكالمة صوتية فائتة';
+
+  @override
+  String get deskPinned => 'مثبّتة';
+
+  @override
+  String get deskMuted => 'مكتومة';
+
+  @override
+  String get deskChatOptions => 'خيارات الدردشة';
+
+  @override
+  String get deskActionOpen => 'فتح';
+
+  @override
+  String get deskActionPin => 'تثبيت';
+
+  @override
+  String get deskActionUnpin => 'إلغاء التثبيت';
+
+  @override
+  String get deskActionMarkRead => 'تعليم كمقروءة';
+
+  @override
+  String get deskActionMarkUnread => 'تعليم كغير مقروءة';
+
+  @override
+  String get deskActionMute => 'كتم';
+
+  @override
+  String get deskActionUnmute => 'إلغاء الكتم';
+
+  @override
+  String get deskActionFavorite => 'إضافة إلى المفضّلة';
+
+  @override
+  String get deskActionUnfavorite => 'إزالة من المفضّلة';
+
+  @override
+  String get deskActionArchive => 'أرشفة';
+
+  @override
+  String get deskEmptyTitle => 'Pokou للحاسوب';
+
+  @override
+  String get deskEmptyBody =>
+      'أرسل الرسائل واستقبلها دون أن تُخرج هاتفك. اختر دردشة على اليسار للبدء.';
+
+  @override
+  String get deskEncrypted => 'رسائلك الشخصية مشفّرة من طرف إلى طرف';
+
+  @override
+  String get deskVoiceCall => 'مكالمة صوتية';
+
+  @override
+  String get deskVideoCall => 'مكالمة فيديو';
+
+  @override
+  String get deskSearchInChat => 'البحث في الدردشة';
+
+  @override
+  String get deskChatMenu => 'قائمة الدردشة';
+
+  @override
+  String get deskCloseChat => 'إغلاق الدردشة';
+
+  @override
+  String get deskComposerHint => 'اكتب رسالة';
+
+  @override
+  String get deskAttach => 'إرفاق';
+
+  @override
+  String get deskEmoji => 'رموز تعبيرية';
+
+  @override
+  String get deskVoiceNote => 'رسالة صوتية';
+
+  @override
+  String get deskSend => 'إرسال';
+
+  @override
+  String get deskAttachPhoto => 'الصور ومقاطع الفيديو';
+
+  @override
+  String get deskAttachDocument => 'مستند';
+
+  @override
+  String get deskAttachContact => 'جهة اتصال';
+
+  @override
+  String get deskAttachPoll => 'استطلاع';
+
+  @override
+  String get deskMsgReply => 'رد';
+
+  @override
+  String get deskMsgCopy => 'نسخ';
+
+  @override
+  String get deskMsgReact => 'تفاعل';
+
+  @override
+  String get deskMsgForward => 'إعادة توجيه';
+
+  @override
+  String get deskMsgStar => 'تمييز بنجمة';
+
+  @override
+  String get deskMsgMenu => 'خيارات الرسالة';
+
+  @override
+  String get deskCopied => 'تم النسخ';
+
+  @override
+  String deskReplyingTo(Object name) {
+    return 'رد على $name';
+  }
+
+  @override
+  String get deskYouLabel => 'أنت';
+
+  @override
+  String get deskDemoBadge => 'عرض تجريبي';
+
+  @override
+  String get deskDemoBanner =>
+      'وضع العرض التجريبي — بيانات وهمية، ولا يُرسل أي شيء.';
+
+  @override
+  String get deskNotInDemo => 'غير متاح في وضع العرض التجريبي.';
+
+  @override
+  String get deskComingSoon => 'قريبًا على الحاسوب.';
+
+  @override
+  String get deskSelectItem => 'اختر عنصرًا من القائمة.';
+
+  @override
+  String get deskMyStatus => 'حالتي';
+
+  @override
+  String get deskStatusAdd => 'انقر لإضافة حالة';
+
+  @override
+  String get deskStatusRecent => 'الحديثة';
+
+  @override
+  String get deskStatusViewed => 'تمت مشاهدتها';
+
+  @override
+  String get deskStatusOpen => 'اختر حالة لعرضها هنا.';
+
+  @override
+  String get deskCallsRecent => 'الحديثة';
+
+  @override
+  String get deskCallIncoming => 'واردة';
+
+  @override
+  String get deskCallOutgoing => 'صادرة';
+
+  @override
+  String get deskCallMissed => 'فائتة';
+
+  @override
+  String get deskCallsHint =>
+      'تستخدم المكالمات من الحاسوب الميكروفون والكاميرا الخاصين به.';
+
+  @override
+  String get deskMediaPhotos => 'الصور ومقاطع الفيديو';
+
+  @override
+  String get deskMediaDocs => 'المستندات';
+
+  @override
+  String get deskMediaLinks => 'الروابط';
+
+  @override
+  String deskCommunityGroups(int count) {
+    return 'المجموعات: $count';
+  }
+
+  @override
+  String get deskBabaIntro =>
+      'اطرح سؤالًا على بابا: تلخيص دردشة، ترجمة، كتابة رسالة…';
+
+  @override
+  String get deskBabaHint => 'اسأل بابا';
+
+  @override
+  String deskBabaDemoAnswer(Object query) {
+    return 'إجابة تجريبية: في الواقع، سيجيب بابا هنا عن «$query».';
+  }
+
+  @override
+  String get deskNewChatSearch => 'ابحث عن جهة اتصال';
+
+  @override
+  String get deskShortcutSend => 'إرسال الرسالة';
+
+  @override
+  String get deskShortcutNewline => 'سطر جديد';
+
+  @override
+  String get deskShortcutSearch => 'بحث';
+
+  @override
+  String get deskShortcutNewChat => 'دردشة جديدة';
+
+  @override
+  String get deskShortcutClose => 'إغلاق';
+
+  @override
+  String get deskKeyEnter => 'Enter';
+
+  @override
+  String get deskKeyShift => 'Shift';
+
+  @override
+  String get deskKeyEscape => 'Esc';
+
+  @override
+  String get deskLinkTitle => 'استخدم Pokou على حاسوبك';
+
+  @override
+  String get deskLinkStep1 => 'افتح Pokou على هاتفك';
+
+  @override
+  String get deskLinkStep2 => 'انتقل إلى الإعدادات > الأجهزة المرتبطة';
+
+  @override
+  String get deskLinkStep3 => 'اضغط «ربط جهاز»';
+
+  @override
+  String get deskLinkStep4 => 'امسح هذا الرمز بهاتفك';
+
+  @override
+  String get deskLinkStayConnected => 'البقاء متصلًا';
+
+  @override
+  String get deskLinkStayConnectedHint =>
+      'يظل هذا الحاسوب مرتبطًا بعد إغلاق التطبيق.';
+
+  @override
+  String get deskLinkHelp => 'هل تحتاج إلى مساعدة لتسجيل الدخول؟';
+
+  @override
+  String get deskLinkHelpBody =>
+      'يتغيّر الرمز كل 25 ثانية. يجب أن يكون هاتفك متصلًا بالإنترنت. يمكنك فصل هذا الحاسوب في أي وقت من هاتفك، في الإعدادات > الأجهزة المرتبطة.';
+
+  @override
+  String deskLinkRefreshIn(int seconds) {
+    return 'رمز جديد خلال $seconds ث';
+  }
+
+  @override
+  String get deskLinkScanned => 'تم مسح الرمز';
+
+  @override
+  String get deskLinkAwaiting => 'أكّد على هاتفك لربط هذا الحاسوب.';
+
+  @override
+  String get deskLinkLinked => 'تم الربط';
+
+  @override
+  String get deskLinkExpired => 'انتهت صلاحية الرمز.';
+
+  @override
+  String get deskLinkReload => 'انقر لإعادة تحميل الرمز';
+
+  @override
+  String get deskLinkUnavailableTitle => 'قريبًا';
+
+  @override
+  String get deskLinkUnavailableBody =>
+      'ربط حاسوب بحسابك غير متاح بعد. لحماية رسائلك المشفّرة، لا يسجّل Pokou دخولك هنا عبر الرسائل القصيرة: لن يتمكن هاتفك من قراءتها بعد ذلك.';
+
+  @override
+  String get deskLinkRejected => 'تم رفض الربط على الهاتف.';
+
+  @override
+  String get deskLinkNetwork => 'تعذّر الاتصال. تحقّق من اتصالك بالإنترنت.';
+
+  @override
+  String get deskLinkFailed => 'فشل الربط.';
+
+  @override
+  String get deskLinkSimulateScan => 'محاكاة المسح (للتطوير)';
+
+  @override
+  String get deskLinkOpenDemo => 'فتح العرض التجريبي';
+
+  @override
+  String get deskLinkQrLabel => 'رمز QR لربط هذا الحاسوب';
+
+  @override
+  String get linkedDevicesConnect => 'ربط جهاز';
+
+  @override
+  String get linkedDevicesIntro =>
+      'استخدم Pokou على حاسوبك: افتح Pokou على الحاسوب، ثم امسح الرمز الظاهر.';
+
+  @override
+  String get linkedDevicesComputers => 'الحواسيب المرتبطة';
+
+  @override
+  String get linkedDevicesNone => 'لا توجد حواسيب مرتبطة.';
+
+  @override
+  String get linkedDevicesNotReadyTitle => 'غير متاح بعد';
+
+  @override
+  String get linkedDevicesNotReadyBody =>
+      'ربط الحاسوب قادم قريبًا. حتى ذلك الحين، تبقى رسائلك مشفّرة ومقروءة على هذا الهاتف.';
+
+  @override
+  String get linkedDevicesPushRow => 'الأجهزة التي تتلقى الإشعارات';
+
+  @override
+  String linkedDevicesLastActive(Object date) {
+    return 'نشط في $date';
+  }
+
+  @override
+  String get linkedDevicesUnlink => 'فصل';
+
+  @override
+  String get linkedDevicesUnlinkTitle => 'فصل هذا الجهاز؟';
+
+  @override
+  String linkedDevicesUnlinkBody(Object device) {
+    return 'سيُغلَق Pokou على «$device». يمكنك ربطه من جديد بمسح رمز جديد.';
+  }
+
+  @override
+  String get linkedDevicesUnlinkFailed => 'تعذّر فصل هذا الجهاز.';
+
+  @override
+  String get linkedDevicesScanTitle => 'امسح الرمز';
+
+  @override
+  String get linkedDevicesScanIntro =>
+      'وجّه الكاميرا إلى الرمز الظاهر على شاشة حاسوبك.';
+
+  @override
+  String get linkedDevicesScanNoCamera =>
+      'الكاميرا غير متاحة. اسمح بالوصول إلى الكاميرا من إعدادات الهاتف.';
+
+  @override
+  String get linkedDevicesNotAPokouCode => 'هذا ليس رمز ربط من Pokou.';
+
+  @override
+  String get linkedDevicesConfirmTitle => 'ربط هذا الجهاز؟';
+
+  @override
+  String linkedDevicesConfirmBody(Object device) {
+    return 'سيتمكن «$device» من قراءة الرسائل وإرسالها باسمك. لا تمسح إلا رمزًا ظاهرًا على حاسوبك أنت.';
+  }
+
+  @override
+  String get linkedDevicesConfirm => 'ربط';
+
+  @override
+  String get linkedDevicesLinked => 'تم ربط الجهاز.';
+
+  @override
+  String get linkedDevicesExpired =>
+      'انتهت صلاحية هذا الرمز. أعد تحميله على الحاسوب.';
+
+  @override
+  String get linkedDevicesFailed => 'فشل الربط. حاول مرة أخرى.';
+
+  @override
+  String get linkedDevicesDevNote =>
+      'خدمة ربط وهمية (للتطوير): لا يُرسل أي شيء إلى الخادم.';
 }

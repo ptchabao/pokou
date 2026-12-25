@@ -19860,4 +19860,461 @@ class LRu extends L {
   @override
   String get offiPriceLaunchNote =>
       'Стартовое предложение только для аптек, имеющих законное разрешение на работу, при первой подписке в течение 90 дней после официального запуска Honam. Никаких платежей в приложении: после проверки ваш менеджер по продажам пришлёт вам счёт.';
+
+  @override
+  String get deskNavCommunities => 'Сообщества';
+
+  @override
+  String get deskNavMedia => 'Медиа';
+
+  @override
+  String get deskNavStarred => 'Избранное';
+
+  @override
+  String get deskYourCommunities => 'Твои сообщества';
+
+  @override
+  String get deskYouMenu => 'Параметры аккаунта';
+
+  @override
+  String get deskMenuTheme => 'Тема';
+
+  @override
+  String get deskThemeSystem => 'Как на компьютере';
+
+  @override
+  String get deskThemeLight => 'Светлая';
+
+  @override
+  String get deskThemeDark => 'Тёмная';
+
+  @override
+  String get deskMenuShortcuts => 'Сочетания клавиш';
+
+  @override
+  String get deskMenuLogout => 'Выйти на этом компьютере';
+
+  @override
+  String get deskCollapseSidebar => 'Свернуть боковую панель';
+
+  @override
+  String get deskExpandSidebar => 'Развернуть боковую панель';
+
+  @override
+  String get deskNewChat => 'Новый чат';
+
+  @override
+  String get deskChatsMenu => 'Другие параметры';
+
+  @override
+  String get deskSearchHint => 'Спросить Бабу или найти';
+
+  @override
+  String deskAskBaba(Object query) {
+    return 'Спросить Бабу: «$query»';
+  }
+
+  @override
+  String get deskFilterAll => 'Все';
+
+  @override
+  String get deskFilterUnread => 'Непрочитанные';
+
+  @override
+  String get deskFilterFavorites => 'Избранные';
+
+  @override
+  String get deskFilterGroups => 'Группы';
+
+  @override
+  String deskNoResults(Object query) {
+    return 'Нет чатов по запросу «$query».';
+  }
+
+  @override
+  String get deskChatsEmpty => 'Чатов пока нет.';
+
+  @override
+  String get deskChatsError => 'Не удалось загрузить чаты.';
+
+  @override
+  String get deskMissedVoiceCall => 'Пропущенный голосовой звонок';
+
+  @override
+  String get deskPinned => 'Закреплён';
+
+  @override
+  String get deskMuted => 'Без звука';
+
+  @override
+  String get deskChatOptions => 'Параметры чата';
+
+  @override
+  String get deskActionOpen => 'Открыть';
+
+  @override
+  String get deskActionPin => 'Закрепить';
+
+  @override
+  String get deskActionUnpin => 'Открепить';
+
+  @override
+  String get deskActionMarkRead => 'Отметить как прочитанный';
+
+  @override
+  String get deskActionMarkUnread => 'Отметить как непрочитанный';
+
+  @override
+  String get deskActionMute => 'Отключить звук';
+
+  @override
+  String get deskActionUnmute => 'Включить звук';
+
+  @override
+  String get deskActionFavorite => 'Добавить в избранные';
+
+  @override
+  String get deskActionUnfavorite => 'Убрать из избранных';
+
+  @override
+  String get deskActionArchive => 'Архивировать';
+
+  @override
+  String get deskEmptyTitle => 'Pokou для компьютера';
+
+  @override
+  String get deskEmptyBody =>
+      'Отправляй и получай сообщения, не доставая телефон. Выбери чат слева, чтобы начать.';
+
+  @override
+  String get deskEncrypted =>
+      'Твои личные сообщения защищены сквозным шифрованием';
+
+  @override
+  String get deskVoiceCall => 'Голосовой звонок';
+
+  @override
+  String get deskVideoCall => 'Видеозвонок';
+
+  @override
+  String get deskSearchInChat => 'Поиск в чате';
+
+  @override
+  String get deskChatMenu => 'Меню чата';
+
+  @override
+  String get deskCloseChat => 'Закрыть чат';
+
+  @override
+  String get deskComposerHint => 'Напиши сообщение';
+
+  @override
+  String get deskAttach => 'Прикрепить';
+
+  @override
+  String get deskEmoji => 'Эмодзи';
+
+  @override
+  String get deskVoiceNote => 'Голосовое сообщение';
+
+  @override
+  String get deskSend => 'Отправить';
+
+  @override
+  String get deskAttachPhoto => 'Фото и видео';
+
+  @override
+  String get deskAttachDocument => 'Документ';
+
+  @override
+  String get deskAttachContact => 'Контакт';
+
+  @override
+  String get deskAttachPoll => 'Опрос';
+
+  @override
+  String get deskMsgReply => 'Ответить';
+
+  @override
+  String get deskMsgCopy => 'Копировать';
+
+  @override
+  String get deskMsgReact => 'Отреагировать';
+
+  @override
+  String get deskMsgForward => 'Переслать';
+
+  @override
+  String get deskMsgStar => 'Отметить как важное';
+
+  @override
+  String get deskMsgMenu => 'Параметры сообщения';
+
+  @override
+  String get deskCopied => 'Скопировано';
+
+  @override
+  String deskReplyingTo(Object name) {
+    return 'Ответ для $name';
+  }
+
+  @override
+  String get deskYouLabel => 'Ты';
+
+  @override
+  String get deskDemoBadge => 'ДЕМО';
+
+  @override
+  String get deskDemoBanner =>
+      'Демо-режим: вымышленные данные, ничего не отправляется.';
+
+  @override
+  String get deskNotInDemo => 'Недоступно в демо-режиме.';
+
+  @override
+  String get deskComingSoon => 'Скоро на компьютере.';
+
+  @override
+  String get deskSelectItem => 'Выбери элемент в списке.';
+
+  @override
+  String get deskMyStatus => 'Мой статус';
+
+  @override
+  String get deskStatusAdd => 'Нажми, чтобы добавить статус';
+
+  @override
+  String get deskStatusRecent => 'Недавние';
+
+  @override
+  String get deskStatusViewed => 'Просмотренные';
+
+  @override
+  String get deskStatusOpen => 'Выбери статус, чтобы посмотреть его здесь.';
+
+  @override
+  String get deskCallsRecent => 'Недавние';
+
+  @override
+  String get deskCallIncoming => 'Входящий';
+
+  @override
+  String get deskCallOutgoing => 'Исходящий';
+
+  @override
+  String get deskCallMissed => 'Пропущенный';
+
+  @override
+  String get deskCallsHint =>
+      'Звонки с компьютера используют его микрофон и камеру.';
+
+  @override
+  String get deskMediaPhotos => 'Фото и видео';
+
+  @override
+  String get deskMediaDocs => 'Документы';
+
+  @override
+  String get deskMediaLinks => 'Ссылки';
+
+  @override
+  String deskCommunityGroups(int count) {
+    return 'Групп: $count';
+  }
+
+  @override
+  String get deskBabaIntro =>
+      'Задай вопрос Бабе: пересказать чат, перевести, написать сообщение…';
+
+  @override
+  String get deskBabaHint => 'Спроси Бабу';
+
+  @override
+  String deskBabaDemoAnswer(Object query) {
+    return 'Демо-ответ: на самом деле здесь Баба ответил бы на «$query».';
+  }
+
+  @override
+  String get deskNewChatSearch => 'Найти контакт';
+
+  @override
+  String get deskShortcutSend => 'Отправить сообщение';
+
+  @override
+  String get deskShortcutNewline => 'Новая строка';
+
+  @override
+  String get deskShortcutSearch => 'Поиск';
+
+  @override
+  String get deskShortcutNewChat => 'Новый чат';
+
+  @override
+  String get deskShortcutClose => 'Закрыть';
+
+  @override
+  String get deskKeyEnter => 'Enter';
+
+  @override
+  String get deskKeyShift => 'Shift';
+
+  @override
+  String get deskKeyEscape => 'Esc';
+
+  @override
+  String get deskLinkTitle => 'Используй Pokou на компьютере';
+
+  @override
+  String get deskLinkStep1 => 'Открой Pokou на телефоне';
+
+  @override
+  String get deskLinkStep2 => 'Перейди в Настройки > Связанные устройства';
+
+  @override
+  String get deskLinkStep3 => 'Нажми «Привязать устройство»';
+
+  @override
+  String get deskLinkStep4 => 'Отсканируй этот код телефоном';
+
+  @override
+  String get deskLinkStayConnected => 'Оставаться в системе';
+
+  @override
+  String get deskLinkStayConnectedHint =>
+      'Компьютер останется привязанным после закрытия приложения.';
+
+  @override
+  String get deskLinkHelp => 'Нужна помощь со входом?';
+
+  @override
+  String get deskLinkHelpBody =>
+      'Код меняется каждые 25 секунд. Телефон должен быть подключён к интернету. Отвязать этот компьютер можно в любой момент с телефона: Настройки > Связанные устройства.';
+
+  @override
+  String deskLinkRefreshIn(int seconds) {
+    return 'Новый код через $seconds с';
+  }
+
+  @override
+  String get deskLinkScanned => 'Код отсканирован';
+
+  @override
+  String get deskLinkAwaiting =>
+      'Подтверди на телефоне, чтобы привязать этот компьютер.';
+
+  @override
+  String get deskLinkLinked => 'Привязано';
+
+  @override
+  String get deskLinkExpired => 'Срок действия кода истёк.';
+
+  @override
+  String get deskLinkReload => 'Нажми, чтобы обновить код';
+
+  @override
+  String get deskLinkUnavailableTitle => 'Скоро';
+
+  @override
+  String get deskLinkUnavailableBody =>
+      'Привязка компьютера к аккаунту пока недоступна. Чтобы защитить твои зашифрованные сообщения, Pokou не выполняет вход здесь по SMS: иначе телефон больше не смог бы их прочитать.';
+
+  @override
+  String get deskLinkRejected => 'Привязка отклонена на телефоне.';
+
+  @override
+  String get deskLinkNetwork =>
+      'Не удалось подключиться. Проверь подключение к интернету.';
+
+  @override
+  String get deskLinkFailed => 'Не удалось привязать.';
+
+  @override
+  String get deskLinkSimulateScan => 'Имитировать сканирование (разработка)';
+
+  @override
+  String get deskLinkOpenDemo => 'Открыть демо';
+
+  @override
+  String get deskLinkQrLabel => 'QR-код для привязки этого компьютера';
+
+  @override
+  String get linkedDevicesConnect => 'Привязать устройство';
+
+  @override
+  String get linkedDevicesIntro =>
+      'Пользуйся Pokou на компьютере: открой там Pokou и отсканируй показанный код.';
+
+  @override
+  String get linkedDevicesComputers => 'Привязанные компьютеры';
+
+  @override
+  String get linkedDevicesNone => 'Нет привязанных компьютеров.';
+
+  @override
+  String get linkedDevicesNotReadyTitle => 'Пока недоступно';
+
+  @override
+  String get linkedDevicesNotReadyBody =>
+      'Привязка компьютера скоро появится. А пока твои сообщения остаются зашифрованными и доступными на этом телефоне.';
+
+  @override
+  String get linkedDevicesPushRow => 'Устройства, получающие уведомления';
+
+  @override
+  String linkedDevicesLastActive(Object date) {
+    return 'Активность: $date';
+  }
+
+  @override
+  String get linkedDevicesUnlink => 'Отвязать';
+
+  @override
+  String get linkedDevicesUnlinkTitle => 'Отвязать это устройство?';
+
+  @override
+  String linkedDevicesUnlinkBody(Object device) {
+    return 'Pokou закроется на «$device». Его можно снова привязать, отсканировав новый код.';
+  }
+
+  @override
+  String get linkedDevicesUnlinkFailed => 'Не удалось отвязать это устройство.';
+
+  @override
+  String get linkedDevicesScanTitle => 'Сканировать код';
+
+  @override
+  String get linkedDevicesScanIntro =>
+      'Наведи камеру на код на экране компьютера.';
+
+  @override
+  String get linkedDevicesScanNoCamera =>
+      'Камера недоступна. Разреши доступ к камере в настройках телефона.';
+
+  @override
+  String get linkedDevicesNotAPokouCode => 'Это не код привязки Pokou.';
+
+  @override
+  String get linkedDevicesConfirmTitle => 'Привязать это устройство?';
+
+  @override
+  String linkedDevicesConfirmBody(Object device) {
+    return '«$device» сможет читать и отправлять сообщения от твоего имени. Сканируй только код на ТВОЁМ компьютере.';
+  }
+
+  @override
+  String get linkedDevicesConfirm => 'Привязать';
+
+  @override
+  String get linkedDevicesLinked => 'Устройство привязано.';
+
+  @override
+  String get linkedDevicesExpired =>
+      'Срок действия кода истёк. Обнови его на компьютере.';
+
+  @override
+  String get linkedDevicesFailed => 'Не удалось привязать. Попробуй ещё раз.';
+
+  @override
+  String get linkedDevicesDevNote =>
+      'Фиктивная служба привязки (разработка): на сервер ничего не отправляется.';
 }

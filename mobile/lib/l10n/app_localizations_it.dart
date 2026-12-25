@@ -19800,4 +19800,464 @@ class LIt extends L {
   @override
   String get offiPriceLaunchNote =>
       'Offerta di lancio riservata alle farmacie legalmente autorizzate a esercitare, per una prima sottoscrizione entro 90 giorni dal lancio ufficiale di Honam. Nessun pagamento nell’app: dopo la verifica, il suo commerciale le invia la fattura.';
+
+  @override
+  String get deskNavCommunities => 'Community';
+
+  @override
+  String get deskNavMedia => 'Media';
+
+  @override
+  String get deskNavStarred => 'Preferiti';
+
+  @override
+  String get deskYourCommunities => 'Le tue community';
+
+  @override
+  String get deskYouMenu => 'Opzioni dell\'account';
+
+  @override
+  String get deskMenuTheme => 'Tema';
+
+  @override
+  String get deskThemeSystem => 'Come il computer';
+
+  @override
+  String get deskThemeLight => 'Chiaro';
+
+  @override
+  String get deskThemeDark => 'Scuro';
+
+  @override
+  String get deskMenuShortcuts => 'Scorciatoie da tastiera';
+
+  @override
+  String get deskMenuLogout => 'Disconnetti questo computer';
+
+  @override
+  String get deskCollapseSidebar => 'Comprimi la barra laterale';
+
+  @override
+  String get deskExpandSidebar => 'Espandi la barra laterale';
+
+  @override
+  String get deskNewChat => 'Nuova chat';
+
+  @override
+  String get deskChatsMenu => 'Altre opzioni';
+
+  @override
+  String get deskSearchHint => 'Chiedi a Baba o cerca';
+
+  @override
+  String deskAskBaba(Object query) {
+    return 'Chiedi a Baba: «$query»';
+  }
+
+  @override
+  String get deskFilterAll => 'Tutte';
+
+  @override
+  String get deskFilterUnread => 'Da leggere';
+
+  @override
+  String get deskFilterFavorites => 'Preferiti';
+
+  @override
+  String get deskFilterGroups => 'Gruppi';
+
+  @override
+  String deskNoResults(Object query) {
+    return 'Nessuna chat corrisponde a «$query».';
+  }
+
+  @override
+  String get deskChatsEmpty => 'Ancora nessuna chat.';
+
+  @override
+  String get deskChatsError => 'Impossibile caricare le chat.';
+
+  @override
+  String get deskMissedVoiceCall => 'Chiamata vocale persa';
+
+  @override
+  String get deskPinned => 'Fissata';
+
+  @override
+  String get deskMuted => 'Silenziata';
+
+  @override
+  String get deskChatOptions => 'Opzioni della chat';
+
+  @override
+  String get deskActionOpen => 'Apri';
+
+  @override
+  String get deskActionPin => 'Fissa';
+
+  @override
+  String get deskActionUnpin => 'Rimuovi dai fissati';
+
+  @override
+  String get deskActionMarkRead => 'Segna come letta';
+
+  @override
+  String get deskActionMarkUnread => 'Segna come da leggere';
+
+  @override
+  String get deskActionMute => 'Silenzia';
+
+  @override
+  String get deskActionUnmute => 'Riattiva notifiche';
+
+  @override
+  String get deskActionFavorite => 'Aggiungi ai preferiti';
+
+  @override
+  String get deskActionUnfavorite => 'Rimuovi dai preferiti';
+
+  @override
+  String get deskActionArchive => 'Archivia';
+
+  @override
+  String get deskEmptyTitle => 'Pokou per computer';
+
+  @override
+  String get deskEmptyBody =>
+      'Invia e ricevi messaggi senza prendere il telefono. Scegli una chat a sinistra per iniziare.';
+
+  @override
+  String get deskEncrypted =>
+      'I tuoi messaggi personali sono crittografati end-to-end';
+
+  @override
+  String get deskVoiceCall => 'Chiamata vocale';
+
+  @override
+  String get deskVideoCall => 'Videochiamata';
+
+  @override
+  String get deskSearchInChat => 'Cerca nella chat';
+
+  @override
+  String get deskChatMenu => 'Menu della chat';
+
+  @override
+  String get deskCloseChat => 'Chiudi chat';
+
+  @override
+  String get deskComposerHint => 'Scrivi un messaggio';
+
+  @override
+  String get deskAttach => 'Allega';
+
+  @override
+  String get deskEmoji => 'Emoji';
+
+  @override
+  String get deskVoiceNote => 'Messaggio vocale';
+
+  @override
+  String get deskSend => 'Invia';
+
+  @override
+  String get deskAttachPhoto => 'Foto e video';
+
+  @override
+  String get deskAttachDocument => 'Documento';
+
+  @override
+  String get deskAttachContact => 'Contatto';
+
+  @override
+  String get deskAttachPoll => 'Sondaggio';
+
+  @override
+  String get deskMsgReply => 'Rispondi';
+
+  @override
+  String get deskMsgCopy => 'Copia';
+
+  @override
+  String get deskMsgReact => 'Reagisci';
+
+  @override
+  String get deskMsgForward => 'Inoltra';
+
+  @override
+  String get deskMsgStar => 'Aggiungi a importanti';
+
+  @override
+  String get deskMsgMenu => 'Opzioni del messaggio';
+
+  @override
+  String get deskCopied => 'Copiato';
+
+  @override
+  String deskReplyingTo(Object name) {
+    return 'In risposta a $name';
+  }
+
+  @override
+  String get deskYouLabel => 'Tu';
+
+  @override
+  String get deskDemoBadge => 'DEMO';
+
+  @override
+  String get deskDemoBanner =>
+      'Modalità demo: dati fittizi, non viene inviato nulla.';
+
+  @override
+  String get deskNotInDemo => 'Non disponibile in modalità demo.';
+
+  @override
+  String get deskComingSoon => 'Presto su computer.';
+
+  @override
+  String get deskSelectItem => 'Scegli un elemento dall\'elenco.';
+
+  @override
+  String get deskMyStatus => 'Il mio stato';
+
+  @override
+  String get deskStatusAdd => 'Fai clic per aggiungere uno stato';
+
+  @override
+  String get deskStatusRecent => 'Recenti';
+
+  @override
+  String get deskStatusViewed => 'Visti';
+
+  @override
+  String get deskStatusOpen => 'Scegli uno stato per vederlo qui.';
+
+  @override
+  String get deskCallsRecent => 'Recenti';
+
+  @override
+  String get deskCallIncoming => 'In arrivo';
+
+  @override
+  String get deskCallOutgoing => 'In uscita';
+
+  @override
+  String get deskCallMissed => 'Persa';
+
+  @override
+  String get deskCallsHint =>
+      'Le chiamate dal computer usano il suo microfono e la sua fotocamera.';
+
+  @override
+  String get deskMediaPhotos => 'Foto e video';
+
+  @override
+  String get deskMediaDocs => 'Documenti';
+
+  @override
+  String get deskMediaLinks => 'Link';
+
+  @override
+  String deskCommunityGroups(int count) {
+    return 'Gruppi: $count';
+  }
+
+  @override
+  String get deskBabaIntro =>
+      'Fai una domanda a Baba: riassumere una chat, tradurre, scrivere un messaggio…';
+
+  @override
+  String get deskBabaHint => 'Chiedi a Baba';
+
+  @override
+  String deskBabaDemoAnswer(Object query) {
+    return 'Risposta dimostrativa: davvero, Baba risponderebbe qui a «$query».';
+  }
+
+  @override
+  String get deskNewChatSearch => 'Cerca un contatto';
+
+  @override
+  String get deskShortcutSend => 'Invia il messaggio';
+
+  @override
+  String get deskShortcutNewline => 'A capo';
+
+  @override
+  String get deskShortcutSearch => 'Cerca';
+
+  @override
+  String get deskShortcutNewChat => 'Nuova chat';
+
+  @override
+  String get deskShortcutClose => 'Chiudi';
+
+  @override
+  String get deskKeyEnter => 'Invio';
+
+  @override
+  String get deskKeyShift => 'Maiusc';
+
+  @override
+  String get deskKeyEscape => 'Esc';
+
+  @override
+  String get deskLinkTitle => 'Usa Pokou sul tuo computer';
+
+  @override
+  String get deskLinkStep1 => 'Apri Pokou sul telefono';
+
+  @override
+  String get deskLinkStep2 => 'Vai in Impostazioni > Dispositivi collegati';
+
+  @override
+  String get deskLinkStep3 => 'Tocca «Collega un dispositivo»';
+
+  @override
+  String get deskLinkStep4 => 'Scansiona questo codice con il telefono';
+
+  @override
+  String get deskLinkStayConnected => 'Resta connesso';
+
+  @override
+  String get deskLinkStayConnectedHint =>
+      'Questo computer resta collegato anche dopo la chiusura.';
+
+  @override
+  String get deskLinkHelp => 'Serve aiuto per collegarti?';
+
+  @override
+  String get deskLinkHelpBody =>
+      'Il codice cambia ogni 25 secondi. Il telefono deve essere connesso a internet. Puoi disconnettere questo computer in qualsiasi momento dal telefono, in Impostazioni > Dispositivi collegati.';
+
+  @override
+  String deskLinkRefreshIn(int seconds) {
+    return 'Nuovo codice tra $seconds s';
+  }
+
+  @override
+  String get deskLinkScanned => 'Codice scansionato';
+
+  @override
+  String get deskLinkAwaiting =>
+      'Conferma sul telefono per collegare questo computer.';
+
+  @override
+  String get deskLinkLinked => 'Collegato';
+
+  @override
+  String get deskLinkExpired => 'Il codice è scaduto.';
+
+  @override
+  String get deskLinkReload => 'Fai clic per ricaricare il codice';
+
+  @override
+  String get deskLinkUnavailableTitle => 'Presto disponibile';
+
+  @override
+  String get deskLinkUnavailableBody =>
+      'Il collegamento di un computer al tuo account non è ancora disponibile. Per proteggere i tuoi messaggi crittografati, Pokou non ti fa accedere qui via SMS: il telefono non potrebbe più leggerli.';
+
+  @override
+  String get deskLinkRejected =>
+      'Il collegamento è stato rifiutato sul telefono.';
+
+  @override
+  String get deskLinkNetwork =>
+      'Connessione impossibile. Controlla la connessione a internet.';
+
+  @override
+  String get deskLinkFailed => 'Collegamento non riuscito.';
+
+  @override
+  String get deskLinkSimulateScan => 'Simula una scansione (sviluppo)';
+
+  @override
+  String get deskLinkOpenDemo => 'Apri la demo';
+
+  @override
+  String get deskLinkQrLabel => 'Codice QR per collegare questo computer';
+
+  @override
+  String get linkedDevicesConnect => 'Collega un dispositivo';
+
+  @override
+  String get linkedDevicesIntro =>
+      'Usa Pokou sul computer: apri Pokou sul computer, poi scansiona il codice mostrato.';
+
+  @override
+  String get linkedDevicesComputers => 'Computer collegati';
+
+  @override
+  String get linkedDevicesNone => 'Nessun computer collegato.';
+
+  @override
+  String get linkedDevicesNotReadyTitle => 'Non ancora disponibile';
+
+  @override
+  String get linkedDevicesNotReadyBody =>
+      'Il collegamento di un computer arriverà presto. Nel frattempo, i tuoi messaggi restano crittografati e leggibili su questo telefono.';
+
+  @override
+  String get linkedDevicesPushRow => 'Dispositivi che ricevono le notifiche';
+
+  @override
+  String linkedDevicesLastActive(Object date) {
+    return 'Attivo il $date';
+  }
+
+  @override
+  String get linkedDevicesUnlink => 'Disconnetti';
+
+  @override
+  String get linkedDevicesUnlinkTitle => 'Disconnettere questo dispositivo?';
+
+  @override
+  String linkedDevicesUnlinkBody(Object device) {
+    return 'Pokou si chiuderà su «$device». Potrai ricollegarlo scansionando un nuovo codice.';
+  }
+
+  @override
+  String get linkedDevicesUnlinkFailed =>
+      'Impossibile disconnettere questo dispositivo.';
+
+  @override
+  String get linkedDevicesScanTitle => 'Scansiona il codice';
+
+  @override
+  String get linkedDevicesScanIntro =>
+      'Inquadra il codice mostrato sullo schermo del computer.';
+
+  @override
+  String get linkedDevicesScanNoCamera =>
+      'Fotocamera non disponibile. Consenti l\'accesso alla fotocamera nelle impostazioni del telefono.';
+
+  @override
+  String get linkedDevicesNotAPokouCode =>
+      'Questo non è un codice di collegamento Pokou.';
+
+  @override
+  String get linkedDevicesConfirmTitle => 'Collegare questo dispositivo?';
+
+  @override
+  String linkedDevicesConfirmBody(Object device) {
+    return '«$device» potrà leggere e inviare messaggi a tuo nome. Scansiona solo un codice mostrato sul TUO computer.';
+  }
+
+  @override
+  String get linkedDevicesConfirm => 'Collega';
+
+  @override
+  String get linkedDevicesLinked => 'Dispositivo collegato.';
+
+  @override
+  String get linkedDevicesExpired =>
+      'Questo codice è scaduto. Ricaricalo sul computer.';
+
+  @override
+  String get linkedDevicesFailed => 'Collegamento non riuscito. Riprova.';
+
+  @override
+  String get linkedDevicesDevNote =>
+      'Servizio di collegamento fittizio (sviluppo): non viene inviato nulla al server.';
 }

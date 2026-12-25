@@ -19679,4 +19679,458 @@ class LEn extends L {
   @override
   String get offiPriceLaunchNote =>
       'Launch offer reserved for pharmacies legally authorised to operate, for a first subscription within 90 days of Honam’s official launch. No payment in the app: after the verification, your sales representative sends you the invoice.';
+
+  @override
+  String get deskNavCommunities => 'Communities';
+
+  @override
+  String get deskNavMedia => 'Media';
+
+  @override
+  String get deskNavStarred => 'Starred';
+
+  @override
+  String get deskYourCommunities => 'Your communities';
+
+  @override
+  String get deskYouMenu => 'Account options';
+
+  @override
+  String get deskMenuTheme => 'Theme';
+
+  @override
+  String get deskThemeSystem => 'Match computer';
+
+  @override
+  String get deskThemeLight => 'Light';
+
+  @override
+  String get deskThemeDark => 'Dark';
+
+  @override
+  String get deskMenuShortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get deskMenuLogout => 'Log out of this computer';
+
+  @override
+  String get deskCollapseSidebar => 'Collapse sidebar';
+
+  @override
+  String get deskExpandSidebar => 'Expand sidebar';
+
+  @override
+  String get deskNewChat => 'New chat';
+
+  @override
+  String get deskChatsMenu => 'More options';
+
+  @override
+  String get deskSearchHint => 'Ask Baba or search';
+
+  @override
+  String deskAskBaba(Object query) {
+    return 'Ask Baba: “$query”';
+  }
+
+  @override
+  String get deskFilterAll => 'All';
+
+  @override
+  String get deskFilterUnread => 'Unread';
+
+  @override
+  String get deskFilterFavorites => 'Favourites';
+
+  @override
+  String get deskFilterGroups => 'Groups';
+
+  @override
+  String deskNoResults(Object query) {
+    return 'No chats match “$query”.';
+  }
+
+  @override
+  String get deskChatsEmpty => 'No chats yet.';
+
+  @override
+  String get deskChatsError => 'Couldn\'t load chats.';
+
+  @override
+  String get deskMissedVoiceCall => 'Missed voice call';
+
+  @override
+  String get deskPinned => 'Pinned';
+
+  @override
+  String get deskMuted => 'Muted';
+
+  @override
+  String get deskChatOptions => 'Chat options';
+
+  @override
+  String get deskActionOpen => 'Open';
+
+  @override
+  String get deskActionPin => 'Pin';
+
+  @override
+  String get deskActionUnpin => 'Unpin';
+
+  @override
+  String get deskActionMarkRead => 'Mark as read';
+
+  @override
+  String get deskActionMarkUnread => 'Mark as unread';
+
+  @override
+  String get deskActionMute => 'Mute';
+
+  @override
+  String get deskActionUnmute => 'Unmute';
+
+  @override
+  String get deskActionFavorite => 'Add to favourites';
+
+  @override
+  String get deskActionUnfavorite => 'Remove from favourites';
+
+  @override
+  String get deskActionArchive => 'Archive';
+
+  @override
+  String get deskEmptyTitle => 'Pokou for computer';
+
+  @override
+  String get deskEmptyBody =>
+      'Send and receive messages without picking up your phone. Choose a chat on the left to begin.';
+
+  @override
+  String get deskEncrypted => 'Your personal messages are end-to-end encrypted';
+
+  @override
+  String get deskVoiceCall => 'Voice call';
+
+  @override
+  String get deskVideoCall => 'Video call';
+
+  @override
+  String get deskSearchInChat => 'Search in chat';
+
+  @override
+  String get deskChatMenu => 'Chat menu';
+
+  @override
+  String get deskCloseChat => 'Close chat';
+
+  @override
+  String get deskComposerHint => 'Type a message';
+
+  @override
+  String get deskAttach => 'Attach';
+
+  @override
+  String get deskEmoji => 'Emoji';
+
+  @override
+  String get deskVoiceNote => 'Voice message';
+
+  @override
+  String get deskSend => 'Send';
+
+  @override
+  String get deskAttachPhoto => 'Photos & videos';
+
+  @override
+  String get deskAttachDocument => 'Document';
+
+  @override
+  String get deskAttachContact => 'Contact';
+
+  @override
+  String get deskAttachPoll => 'Poll';
+
+  @override
+  String get deskMsgReply => 'Reply';
+
+  @override
+  String get deskMsgCopy => 'Copy';
+
+  @override
+  String get deskMsgReact => 'React';
+
+  @override
+  String get deskMsgForward => 'Forward';
+
+  @override
+  String get deskMsgStar => 'Star';
+
+  @override
+  String get deskMsgMenu => 'Message options';
+
+  @override
+  String get deskCopied => 'Copied';
+
+  @override
+  String deskReplyingTo(Object name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get deskYouLabel => 'You';
+
+  @override
+  String get deskDemoBadge => 'DEMO';
+
+  @override
+  String get deskDemoBanner => 'Demo mode — sample data, nothing is sent.';
+
+  @override
+  String get deskNotInDemo => 'Not available in demo mode.';
+
+  @override
+  String get deskComingSoon => 'Coming soon to computer.';
+
+  @override
+  String get deskSelectItem => 'Choose an item from the list.';
+
+  @override
+  String get deskMyStatus => 'My status';
+
+  @override
+  String get deskStatusAdd => 'Click to add a status';
+
+  @override
+  String get deskStatusRecent => 'Recent';
+
+  @override
+  String get deskStatusViewed => 'Viewed';
+
+  @override
+  String get deskStatusOpen => 'Choose a status to view it here.';
+
+  @override
+  String get deskCallsRecent => 'Recent';
+
+  @override
+  String get deskCallIncoming => 'Incoming';
+
+  @override
+  String get deskCallOutgoing => 'Outgoing';
+
+  @override
+  String get deskCallMissed => 'Missed';
+
+  @override
+  String get deskCallsHint =>
+      'Calls from your computer use its microphone and camera.';
+
+  @override
+  String get deskMediaPhotos => 'Photos & videos';
+
+  @override
+  String get deskMediaDocs => 'Documents';
+
+  @override
+  String get deskMediaLinks => 'Links';
+
+  @override
+  String deskCommunityGroups(int count) {
+    return 'Groups: $count';
+  }
+
+  @override
+  String get deskBabaIntro =>
+      'Ask Baba a question: summarise a chat, translate, draft a message…';
+
+  @override
+  String get deskBabaHint => 'Ask Baba';
+
+  @override
+  String deskBabaDemoAnswer(Object query) {
+    return 'Demo answer: for real, Baba would answer “$query” here.';
+  }
+
+  @override
+  String get deskNewChatSearch => 'Search contacts';
+
+  @override
+  String get deskShortcutSend => 'Send message';
+
+  @override
+  String get deskShortcutNewline => 'New line';
+
+  @override
+  String get deskShortcutSearch => 'Search';
+
+  @override
+  String get deskShortcutNewChat => 'New chat';
+
+  @override
+  String get deskShortcutClose => 'Close';
+
+  @override
+  String get deskKeyEnter => 'Enter';
+
+  @override
+  String get deskKeyShift => 'Shift';
+
+  @override
+  String get deskKeyEscape => 'Esc';
+
+  @override
+  String get deskLinkTitle => 'Use Pokou on your computer';
+
+  @override
+  String get deskLinkStep1 => 'Open Pokou on your phone';
+
+  @override
+  String get deskLinkStep2 => 'Go to Settings > Linked devices';
+
+  @override
+  String get deskLinkStep3 => 'Tap “Link a device”';
+
+  @override
+  String get deskLinkStep4 => 'Scan this code with your phone';
+
+  @override
+  String get deskLinkStayConnected => 'Stay logged in';
+
+  @override
+  String get deskLinkStayConnectedHint =>
+      'This computer stays linked after you close the app.';
+
+  @override
+  String get deskLinkHelp => 'Need help logging in?';
+
+  @override
+  String get deskLinkHelpBody =>
+      'The code changes every 25 seconds. Your phone must be connected to the internet. You can log this computer out at any time from your phone, in Settings > Linked devices.';
+
+  @override
+  String deskLinkRefreshIn(int seconds) {
+    return 'New code in $seconds s';
+  }
+
+  @override
+  String get deskLinkScanned => 'Code scanned';
+
+  @override
+  String get deskLinkAwaiting => 'Confirm on your phone to link this computer.';
+
+  @override
+  String get deskLinkLinked => 'Linked';
+
+  @override
+  String get deskLinkExpired => 'The code has expired.';
+
+  @override
+  String get deskLinkReload => 'Click to reload the code';
+
+  @override
+  String get deskLinkUnavailableTitle => 'Coming soon';
+
+  @override
+  String get deskLinkUnavailableBody =>
+      'Linking a computer to your account isn\'t open yet. To protect your encrypted messages, Pokou doesn\'t log you in here by SMS: your phone would no longer be able to read them.';
+
+  @override
+  String get deskLinkRejected => 'The link was declined on the phone.';
+
+  @override
+  String get deskLinkNetwork =>
+      'Couldn\'t connect. Check your internet connection.';
+
+  @override
+  String get deskLinkFailed => 'Linking failed.';
+
+  @override
+  String get deskLinkSimulateScan => 'Simulate a scan (development)';
+
+  @override
+  String get deskLinkOpenDemo => 'Open the demo';
+
+  @override
+  String get deskLinkQrLabel => 'QR code to link this computer';
+
+  @override
+  String get linkedDevicesConnect => 'Link a device';
+
+  @override
+  String get linkedDevicesIntro =>
+      'Use Pokou on your computer: open Pokou on the computer, then scan the code it shows.';
+
+  @override
+  String get linkedDevicesComputers => 'Linked computers';
+
+  @override
+  String get linkedDevicesNone => 'No linked computers.';
+
+  @override
+  String get linkedDevicesNotReadyTitle => 'Not available yet';
+
+  @override
+  String get linkedDevicesNotReadyBody =>
+      'Linking a computer is coming soon. Until then, your messages stay encrypted and readable on this phone.';
+
+  @override
+  String get linkedDevicesPushRow => 'Devices that receive notifications';
+
+  @override
+  String linkedDevicesLastActive(Object date) {
+    return 'Active $date';
+  }
+
+  @override
+  String get linkedDevicesUnlink => 'Log out';
+
+  @override
+  String get linkedDevicesUnlinkTitle => 'Log out this device?';
+
+  @override
+  String linkedDevicesUnlinkBody(Object device) {
+    return 'Pokou will close on “$device”. You can link it again by scanning a new code.';
+  }
+
+  @override
+  String get linkedDevicesUnlinkFailed => 'Couldn\'t log out this device.';
+
+  @override
+  String get linkedDevicesScanTitle => 'Scan the code';
+
+  @override
+  String get linkedDevicesScanIntro =>
+      'Point your phone at the code on your computer screen.';
+
+  @override
+  String get linkedDevicesScanNoCamera =>
+      'Camera unavailable. Allow camera access in your phone settings.';
+
+  @override
+  String get linkedDevicesNotAPokouCode => 'This isn\'t a Pokou link code.';
+
+  @override
+  String get linkedDevicesConfirmTitle => 'Link this device?';
+
+  @override
+  String linkedDevicesConfirmBody(Object device) {
+    return '“$device” will be able to read and send messages as you. Only scan a code shown on YOUR computer.';
+  }
+
+  @override
+  String get linkedDevicesConfirm => 'Link';
+
+  @override
+  String get linkedDevicesLinked => 'Device linked.';
+
+  @override
+  String get linkedDevicesExpired =>
+      'This code has expired. Reload it on the computer.';
+
+  @override
+  String get linkedDevicesFailed => 'Linking failed. Try again.';
+
+  @override
+  String get linkedDevicesDevNote =>
+      'Fake linking service (development): nothing is sent to the server.';
 }

@@ -12,6 +12,7 @@ import 'core/crypto/e2ee_retry_service.dart';
 import 'core/crypto/e2ee_service.dart';
 import 'core/deeplink/deep_link_service.dart';
 import 'core/media/media_repository.dart';
+import 'core/platform/desktop_platform.dart';
 import 'core/push/push_service.dart';
 import 'core/router/app_router.dart';
 import 'core/security/app_lock.dart';
@@ -23,6 +24,7 @@ import 'core/sync/live_refresh.dart';
 import 'core/sync/pokou_sync_engine.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/brightness_repaint.dart';
 import 'features/calls/presentation/call_controller.dart';
 import 'features/calls/presentation/native_call_gate.dart';
 import 'features/channels/presentation/channel_controller.dart';
@@ -35,10 +37,19 @@ import 'features/settings/presentation/account_pin_reminder.dart';
 import 'features/communities/presentation/community_controller.dart';
 import 'features/calls/presentation/ongoing_call_banner.dart';
 import 'features/modules/verses/verse_controller.dart';
+import 'desktop/desktop_main.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // macOS, Windows, Linux : la version ordinateur, sa propre coquille en
+  // trois colonnes (voir lib/desktop/). Ni Firebase, ni barres système, ni
+  // aucun des services du téléphone : Android et iOS ne passent jamais par
+  // ici, et gardent exactement leur démarrage.
+  if (isDesktopPlatform) {
+    await runDesktopApp();
+    return;
+  }
   // Sans ceci, Android peint ses propres barres système (souvent teintées
   // par l'accent Material You du téléphone, pas par le thème de l'app) —
   // edge-to-edge + icônes sombres pour rester cohérent avec le fond clair.
@@ -176,7 +187,7 @@ class PokouApp extends ConsumerWidget {
       ThemeMode.system => MediaQuery.platformBrightnessOf(context),
     };
     AppColors.applyBrightness(brightness);
-    _repaintTreeOnBrightnessChange(brightness);
+    repaintTreeOnBrightnessChange(brightness);
     // Les icônes des barres système suivent, elles aussi. Elles étaient
     // fixées en SOMBRE une fois pour toutes dans `main()` — ce qui donnait,
     // en mode sombre, des icônes noires sur une barre noire : invisibles.
@@ -245,29 +256,4 @@ class PokouApp extends ConsumerWidget {
       ),
     );
   }
-}
-
-Brightness? _lastBrightness;
-
-/// Au changement clair/sombre EN COURS d'utilisation (réglage Apparence, ou
-/// bascule automatique du téléphone au coucher du soleil), force tout
-/// l'arbre à se reconstruire.
-///
-/// `AppColors` est lu sans `BuildContext` : un widget `const`, ou un onglet
-/// gardé en vie, ne dépend de rien qui change et ne se reconstruisait donc
-/// pas. Il gardait ses surfaces claires sous un texte devenu clair — cartes
-/// blanches au texte invisible dans « Plus », en-tête blanc dans Honam —
-/// jusqu'au redémarrage de l'application.
-void _repaintTreeOnBrightnessChange(Brightness brightness) {
-  final previous = _lastBrightness;
-  _lastBrightness = brightness;
-  if (previous == null || previous == brightness) return;
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    void visit(Element element) {
-      element.markNeedsBuild();
-      element.visitChildren(visit);
-    }
-
-    WidgetsBinding.instance.rootElement?.visitChildren(visit);
-  });
 }
