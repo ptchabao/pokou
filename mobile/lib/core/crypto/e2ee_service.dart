@@ -33,8 +33,9 @@ import 'e2ee_store.dart';
 /// - ❌ **pas de sécurité post-compromission** : qui vole l'état d'une
 ///   session lit ce qui suit jusqu'à la prochaine session. Le vrai protocole
 ///   Signal ajoute un second cliquet pour ça ;
-/// - ✅ les messages de groupe utilisent Signal Sender Keys, avec rotation
-///   d'époque après chaque changement d'appartenance ;
+/// - ✅ les messages de groupe utilisent des clés d'expéditeur (`gsk2`,
+///   voir gsk2.dart), avec rotation d'époque après chaque changement
+///   d'appartenance ;
 /// - ❌ les chaînes et les statuts ne sont PAS chiffrés. Ne pas laisser croire
 ///   le contraire ;
 /// - ❌ l'assistant Baba ne l'est pas non plus, et ne peut pas l'être : il
@@ -62,6 +63,10 @@ class E2EEService {
   static const callCapability = 'call-v1';
   static const groupCapability = 'group-sender-key-v1';
 
+  /// Lit les messages de groupe `gsk2` (voir gsk2.dart). Un expéditeur
+  /// n'émet `gsk2` dans un groupe que si tous les membres l'annoncent.
+  static const groupGsk2Capability = 'group-sender-key-v2';
+
   /// Statuts au format « une clé par statut » (voir status_key_box.dart).
   /// Un contact sans cette capacité reçoit encore l'ancien format.
   static const statusKeyCapability = 'status-key-v1';
@@ -69,6 +74,7 @@ class E2EEService {
     mediaCapability,
     callCapability,
     groupCapability,
+    groupGsk2Capability,
     statusKeyCapability,
   ];
 

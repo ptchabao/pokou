@@ -110,7 +110,7 @@ class MediaSender {
   /// La même chose dans un groupe.
   ///
   /// Bytes and metadata are encrypted before upload; the media key is then
-  /// protected by the group's Signal Sender Key.
+  /// protected by the group's sender key (gsk2.dart).
   Future<bool> envoyerGroupe(GroupMessage enAttente) {
     final fichier = enAttente.pendingMedia;
     if (fichier == null) return Future.value(false);

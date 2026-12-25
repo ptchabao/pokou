@@ -58,8 +58,9 @@ dependencies:
   # Primitives du chiffrement individuel et des pièces jointes — X25519,
   # Ed25519, AES-GCM, HKDF, HMAC (Apache-2.0).
   cryptography: ^2.9.0
-  # Signal Sender Keys pour les messages de groupe (GPL-3.0).
-  libsignal_protocol_dart: ^0.8.2
+  # PAS de `libsignal_protocol_dart` (GPL-3.0) : les clés d'expéditeur des
+  # groupes sont `gsk2`, sur `cryptography` (voir docs/e2ee-group-messages.md
+  # et test/core/crypto/no_gpl_crypto_test.dart).
   # Empreinte SHA-1 pour nommer les fichiers du cache d'apercu de lien.
   crypto: ^3.0.0
   # Local chat history persistence (offline-first "memory")

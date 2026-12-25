@@ -3470,8 +3470,8 @@ class _GroupMessageTextState extends State<_GroupMessageText> {
 
 /// Ce que le fil d'un groupe dit du chiffrement — en tête, une fois.
 ///
-/// Les groupes sont chiffrés de bout en bout par clés d'expéditeur (Signal
-/// sender keys) : le serveur refuse tout message en clair et ne stocke que
+/// Les groupes sont chiffrés de bout en bout par clés d'expéditeur (gsk2,
+/// voir core/crypto/gsk2.dart) : le serveur refuse tout message en clair et ne stocke que
 /// du chiffré. Les clés changent à chaque arrivée ou départ (crypto_epoch).
 class GroupEncryptionNotice extends StatelessWidget {
   const GroupEncryptionNotice({super.key});

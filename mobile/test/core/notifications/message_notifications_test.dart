@@ -7,7 +7,6 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:libsignal_protocol_dart/libsignal_protocol_dart.dart';
 import 'package:pokou/core/api/api_client.dart';
 import 'package:pokou/core/crypto/e2ee_service.dart';
 import 'package:pokou/core/crypto/group_sender_keys.dart';
@@ -179,7 +178,7 @@ void main() {
       groups: GroupRepository(
         apiClient: api,
         e2ee: E2EEService(apiClient: api),
-        senderKeys: GroupSenderKeys(store: InMemorySenderKeyStore()),
+        senderKeys: GroupSenderKeys(store: InMemoryGroupKeyStorage()),
         store: groupStore,
       ),
       groupStore: groupStore,
