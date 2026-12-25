@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -3099,6 +3100,48 @@ class LEs extends L {
   String get addContactAction => 'Añadir';
 
   @override
+  String get addContactFirstName => 'Nombre';
+
+  @override
+  String get addContactLastName => 'Apellidos';
+
+  @override
+  String get addContactPhone => 'Número de teléfono';
+
+  @override
+  String get addContactPhoneLocked =>
+      'El número de este chat. No se puede cambiar.';
+
+  @override
+  String get addContactSaveToPhone => 'Guardar también en este teléfono';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'El contacto aparecerá en la aplicación Contactos de tu teléfono.';
+
+  @override
+  String get addContactNameRequired =>
+      'Escribe al menos un nombre o un apellido.';
+
+  @override
+  String get addContactInvalidPhone => 'Este número no parece válido.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'Contacto guardado en Pokou, pero no en tu teléfono: Pokou no tiene acceso a tus contactos. Puedes permitirlo en Ajustes.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'Contacto guardado en Pokou, pero tu teléfono no ha podido añadirlo a sus contactos.';
+
+  @override
+  String get addContactOpenSettings => 'Ajustes';
+
+  @override
+  String get addContactPhoneHidden =>
+      'Esta persona ha ocultado su número: no puedes guardarla en tus contactos. Aun así, puedes responderle.';
+
+  @override
   String get joinLinkTitle => 'Unirse con un enlace';
 
   @override
@@ -4058,8 +4101,7 @@ class LEs extends L {
       locale: localeName,
       other:
           '$count mensajes retenidos por el Modo Escudo: desliza hacia abajo para verlos',
-      one:
-          '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
+      one: '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
     );
     return '$_temp0';
   }
@@ -14952,8 +14994,7 @@ class LEs extends L {
       locale: localeName,
       other:
           'Recibes $count carreras gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
-      one:
-          'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
+      one: 'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
     );
     return '$_temp0';
   }

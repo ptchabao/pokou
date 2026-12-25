@@ -39,7 +39,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Pokou a besoin de l'appareil photo pour envoyer des photos et vidéos dans vos conversations.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Pokou utilise vos contacts pour retrouver les personnes déjà sur Pokou, comme WhatsApp et Telegram.</string>
+	<string>Pokou utilise vos contacts pour retrouver les personnes déjà sur Pokou, comme WhatsApp et Telegram, et pour y enregistrer celles que vous ajoutez.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Pokou utilise votre position pour afficher les produits et les pharmacies les plus proches et, en mode coursier, pour que le patient suive sa livraison pendant la course.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

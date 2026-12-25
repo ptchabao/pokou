@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -3107,6 +3108,47 @@ class LIt extends L {
   String get addContactAction => 'Aggiungi';
 
   @override
+  String get addContactFirstName => 'Nome';
+
+  @override
+  String get addContactLastName => 'Cognome';
+
+  @override
+  String get addContactPhone => 'Numero di telefono';
+
+  @override
+  String get addContactPhoneLocked =>
+      'Il numero di questa chat. Non può essere modificato.';
+
+  @override
+  String get addContactSaveToPhone => 'Salva anche su questo telefono';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'Il contatto comparirà nell\'app Contatti del tuo telefono.';
+
+  @override
+  String get addContactNameRequired => 'Inserisci almeno un nome o un cognome.';
+
+  @override
+  String get addContactInvalidPhone => 'Questo numero non sembra valido.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'Contatto salvato su Pokou, ma non sul tuo telefono: Pokou non ha accesso ai tuoi contatti. Puoi consentirlo nelle Impostazioni.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'Contatto salvato su Pokou, ma il tuo telefono non è riuscito ad aggiungerlo ai suoi contatti.';
+
+  @override
+  String get addContactOpenSettings => 'Impostazioni';
+
+  @override
+  String get addContactPhoneHidden =>
+      'Questa persona ha nascosto il suo numero: non puoi salvarla nei tuoi contatti. Puoi comunque risponderle.';
+
+  @override
   String get joinLinkTitle => 'Unisciti tramite link';
 
   @override
@@ -4066,8 +4108,7 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one:
-          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -14985,8 +15026,7 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one:
-          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }

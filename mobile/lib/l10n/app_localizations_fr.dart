@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -3103,6 +3104,47 @@ class LFr extends L {
   String get addContactAction => 'Ajouter';
 
   @override
+  String get addContactFirstName => 'Prénom';
+
+  @override
+  String get addContactLastName => 'Nom';
+
+  @override
+  String get addContactPhone => 'Numéro de téléphone';
+
+  @override
+  String get addContactPhoneLocked =>
+      'Le numéro de cette discussion. Il ne peut pas être modifié.';
+
+  @override
+  String get addContactSaveToPhone => 'Enregistrer aussi sur ce téléphone';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'Le contact apparaîtra dans l\'application Contacts de ton téléphone.';
+
+  @override
+  String get addContactNameRequired => 'Indique au moins un prénom ou un nom.';
+
+  @override
+  String get addContactInvalidPhone => 'Ce numéro ne semble pas valide.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'Contact enregistré sur Pokou, mais pas sur ton téléphone : Pokou n\'a pas accès à tes contacts. Tu peux l\'autoriser dans les réglages.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'Contact enregistré sur Pokou, mais ton téléphone n\'a pas pu l\'ajouter à ses contacts.';
+
+  @override
+  String get addContactOpenSettings => 'Réglages';
+
+  @override
+  String get addContactPhoneHidden =>
+      'Cette personne a masqué son numéro : tu ne peux pas l\'enregistrer dans tes contacts. Tu peux quand même lui répondre.';
+
+  @override
   String get joinLinkTitle => 'Rejoindre par lien';
 
   @override
@@ -4067,8 +4109,7 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one:
-          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -14982,8 +15023,7 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one:
-          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }

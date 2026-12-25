@@ -5529,6 +5529,78 @@ abstract class L {
   /// **'Ajouter'**
   String get addContactAction;
 
+  /// No description provided for @addContactFirstName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get addContactFirstName;
+
+  /// No description provided for @addContactLastName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get addContactLastName;
+
+  /// No description provided for @addContactPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de téléphone'**
+  String get addContactPhone;
+
+  /// No description provided for @addContactPhoneLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le numéro de cette discussion. Il ne peut pas être modifié.'**
+  String get addContactPhoneLocked;
+
+  /// No description provided for @addContactSaveToPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer aussi sur ce téléphone'**
+  String get addContactSaveToPhone;
+
+  /// No description provided for @addContactSaveToPhoneHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contact apparaîtra dans l\'application Contacts de ton téléphone.'**
+  String get addContactSaveToPhoneHint;
+
+  /// No description provided for @addContactNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indique au moins un prénom ou un nom.'**
+  String get addContactNameRequired;
+
+  /// No description provided for @addContactInvalidPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce numéro ne semble pas valide.'**
+  String get addContactInvalidPhone;
+
+  /// No description provided for @addContactPhoneDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact enregistré sur Pokou, mais pas sur ton téléphone : Pokou n\'a pas accès à tes contacts. Tu peux l\'autoriser dans les réglages.'**
+  String get addContactPhoneDenied;
+
+  /// No description provided for @addContactPhoneFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact enregistré sur Pokou, mais ton téléphone n\'a pas pu l\'ajouter à ses contacts.'**
+  String get addContactPhoneFailed;
+
+  /// No description provided for @addContactOpenSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get addContactOpenSettings;
+
+  /// No description provided for @addContactPhoneHidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne a masqué son numéro : tu ne peux pas l\'enregistrer dans tes contacts. Tu peux quand même lui répondre.'**
+  String get addContactPhoneHidden;
+
   /// No description provided for @joinLinkTitle.
   ///
   /// In fr, this message translates to:

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -3088,6 +3089,48 @@ class LEn extends L {
 
   @override
   String get addContactAction => 'Add';
+
+  @override
+  String get addContactFirstName => 'First name';
+
+  @override
+  String get addContactLastName => 'Last name';
+
+  @override
+  String get addContactPhone => 'Phone number';
+
+  @override
+  String get addContactPhoneLocked =>
+      'The number from this chat. It can\'t be changed.';
+
+  @override
+  String get addContactSaveToPhone => 'Also save to this phone';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'The contact will appear in your phone\'s Contacts app.';
+
+  @override
+  String get addContactNameRequired =>
+      'Enter at least a first name or a last name.';
+
+  @override
+  String get addContactInvalidPhone => 'This number doesn\'t look valid.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'Contact saved on Pokou, but not on your phone: Pokou doesn\'t have access to your contacts. You can allow it in Settings.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'Contact saved on Pokou, but your phone couldn\'t add it to its contacts.';
+
+  @override
+  String get addContactOpenSettings => 'Settings';
+
+  @override
+  String get addContactPhoneHidden =>
+      'This person has hidden their number, so you can\'t save them to your contacts. You can still reply to them.';
 
   @override
   String get joinLinkTitle => 'Join by link';
@@ -14900,8 +14943,7 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one:
-          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
