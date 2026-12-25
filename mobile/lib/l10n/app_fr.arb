@@ -1872,6 +1872,15 @@
   "shieldCallFrom": "Appel de {name}",
   "shieldCallHeld": "En attente — Mode Bouclier",
   "statusViewersUnavailable": "Liste des vues indisponible.",
+  "statusRewrapPending": "Ce statut a été publié avant ton changement de téléphone. Il s'affichera dès que {name} ouvrira Pokou.",
+  "@statusRewrapPending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusRewrapUnavailable": "Ce statut n'est plus disponible sur ce téléphone.",
   "statusSeenBy": "Vu par {count}",
   "@statusSeenBy": {
     "placeholders": {

@@ -25,6 +25,19 @@ class _MemoryStore extends PokouMessageStore {
     values[scope] = items;
   }
 
+  final Map<String, String> retry = {};
+
+  @override
+  Future<String?> retryStateOf(String kind, String messageId) async =>
+      retry['$kind:$messageId'];
+
+  @override
+  Future<void> setRetryState(
+    String kind,
+    String messageId,
+    String state,
+  ) async => retry['$kind:$messageId'] = state;
+
   @override
   Future<void> updateCachedConversations(
     String scope,
@@ -113,6 +126,9 @@ class _Api extends ApiClient {
     bool authenticated = true,
     Duration timeout = const Duration(seconds: 20),
   }) async {
+    // La demande de ré-enveloppe d'un appareil qui a changé d'identité
+    // (voir status_rewrap_test.dart) ne remplace pas le statut publié.
+    if (path.startsWith('/status/rewraps')) return {'items': []};
     server.posted = body;
     return {
       'id': 's1',
@@ -356,6 +372,8 @@ void main() {
       final reinstalled = await E2EEPrimitives.generateExchangeKeyPair();
       final feed = await repo(server, 2, reinstalled).getFeed();
       expect(feed.single.statuses.single.contentUnavailable, isTrue);
+      // Et l'écran dit qu'il attend l'auteur, au lieu d'un cadenas muet.
+      expect(feed.single.statuses.single.rewrapPending, isTrue);
     });
   });
 }

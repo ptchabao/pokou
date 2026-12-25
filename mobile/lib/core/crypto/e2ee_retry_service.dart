@@ -11,6 +11,7 @@ import '../../features/groups/presentation/group_controller.dart';
 import '../../features/messaging/data/direct_message_model.dart';
 import '../../features/messaging/data/messaging_repository.dart';
 import '../../features/messaging/presentation/messaging_controller.dart';
+import '../../features/status/data/status_rewrap.dart';
 import '../api/api_client.dart';
 import '../api/api_exceptions.dart';
 import '../providers.dart';
@@ -59,12 +60,20 @@ class E2EERetryWorker {
     required MessagingRepository messaging,
     required GroupRepository groups,
     required int? Function() me,
+    StatusRewrapWorker? statusRewraps,
   }) : _api = api,
        _store = store,
        _e2ee = e2ee,
        _messaging = messaging,
        _groups = groups,
-       _me = me;
+       _me = me,
+       _statusRewraps =
+           statusRewraps ??
+           StatusRewrapWorker(
+             api: api,
+             crypto: E2EEStatusRewrapCrypto(e2ee),
+             me: me,
+           );
 
   final ApiClient _api;
   final PokouMessageStore _store;
@@ -72,6 +81,10 @@ class E2EERetryWorker {
   final MessagingRepository _messaging;
   final GroupRepository _groups;
   final int? Function() _me;
+
+  /// Les statuts à ré-envelopper pour un contact qui a changé de téléphone :
+  /// même file (`status_rewraps` dans GET /e2ee/retries), même réveil.
+  final StatusRewrapWorker _statusRewraps;
 
   final Set<String> _asked = {};
   bool _running = false;
@@ -158,6 +171,10 @@ class E2EERetryWorker {
           try {
             await _open(item as Map<String, dynamic>);
           } catch (_) {}
+        }
+        final rewraps = response['status_rewraps'];
+        if (rewraps is List && rewraps.isNotEmpty) {
+          await _statusRewraps.fulfillAll(rewraps);
         }
       } while (_again);
     } catch (_) {

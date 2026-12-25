@@ -1175,6 +1175,8 @@
   "shieldCallFrom": "Chiamata da {name}",
   "shieldCallHeld": "In attesa — Modalità Scudo",
   "statusViewersUnavailable": "Elenco delle visualizzazioni non disponibile.",
+  "statusRewrapPending": "Questo stato è stato pubblicato prima che cambiassi telefono. Apparirà non appena {name} aprirà Pokou.",
+  "statusRewrapUnavailable": "Questo stato non è più disponibile su questo telefono.",
   "statusSeenBy": "Visto da {count}",
   "statusNobodySeen": "Nessuno l'ha ancora visto.",
   "statusDeleteTitle": "Eliminare questo stato?",

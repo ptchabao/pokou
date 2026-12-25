@@ -87,6 +87,7 @@ from app.models.status import (  # noqa: F401
     StatusPrivacyEntry,
     StatusView,
     StatusRecipient,
+    StatusRewrapRequest,
 )
 from app.models.calls import (  # noqa: F401
     CallLog,

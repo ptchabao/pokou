@@ -30,7 +30,7 @@ from fastapi import Depends
 from app.api.v1.communities import channels, communities
 from app.api.v1.marketplace import assime, handover as assime_handover, marketplace, marketplace_admin
 from app.api.v1.marketplace import threads as assime_threads
-from app.api.v1.media import media, stickers, status
+from app.api.v1.media import media, stickers, status, status_rewrap
 from app.api.v1.honam import honam
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
@@ -59,6 +59,7 @@ _GATES = {
     id(assime_threads.router): _ADULT,
     id(assime.router): _ADULT,
     id(status.router): [Depends(require_service("statuses"))],
+    id(status_rewrap.router): [Depends(require_service("statuses"))],
     id(baba.router): [Depends(require_service("baba"))],
     id(groups.router): [Depends(require_service("groups"))],
 }
@@ -98,6 +99,7 @@ for router in (
     media.router,
     link_preview.router,
     status.router,
+    status_rewrap.router,
     channels.router,
     marketplace.router,
     assime_handover.router,

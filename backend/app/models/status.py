@@ -57,6 +57,7 @@ class Status(Base):
     audio_asset = relationship("MediaAsset", foreign_keys=[audio_asset_id])
     views = relationship("StatusView", cascade="all, delete-orphan", backref="status")
     recipients = relationship("StatusRecipient", cascade="all, delete-orphan", backref="status")
+    rewrap_requests = relationship("StatusRewrapRequest", cascade="all, delete-orphan", backref="status")
 
 
 class StatusRecipient(Base):
@@ -81,6 +82,43 @@ class StatusRecipient(Base):
     __table_args__ = (
         UniqueConstraint("status_id", "recipient_id", name="uq_status_recipient_status_user"),
     )
+
+
+class StatusRewrapRequest(Base):
+    """Demande de ré-enveloppe d'un statut sk1 (le « reçu de nouvel essai »
+    des statuts, voir app/api/v1/media/status_rewrap.py).
+
+    Un destinataire qui change de téléphone (ou réinstalle Pokou) a une
+    NOUVELLE clé d'identité : l'enveloppe que l'auteur avait scellée pour
+    l'ancienne ne s'ouvre plus chez lui. Il le signale ; le téléphone de
+    l'auteur ouvre SA propre enveloppe, ré-enveloppe la clé du statut pour
+    l'identité publiée aujourd'hui par le destinataire, et la dépose. Elle
+    remplace alors l'ancienne dans `StatusRecipient`.
+
+    Le serveur ne voit passer que des clés PUBLIQUES (`identity_key`, celle
+    que le destinataire publie au moment de la demande) et des enveloppes
+    scellées. Une ligne par (statut, destinataire) ; elle disparaît avec le
+    statut, qu'il soit supprimé ou purgé à l'expiration.
+    """
+    __tablename__ = "status_rewrap_requests"
+    __table_args__ = (
+        UniqueConstraint("status_id", "requester_id", name="uq_status_rewrap_status_requester"),
+    )
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    status_id = Column(String(36), ForeignKey("statuses.id", ondelete="CASCADE"), nullable=False, index=True)
+    requester_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    author_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    #: La clé d'identité (publique, base64) que le destinataire publiait au
+    #: moment de sa demande : l'enveloppe déposée doit la viser.
+    identity_key = Column(String(64), nullable=False)
+    #: PENDING (en attente de l'auteur), DELIVERED (nouvelle enveloppe
+    #: déposée), UNAVAILABLE (l'auteur n'a plus la clé du statut).
+    state = Column(String(12), nullable=False, default="PENDING", index=True)
+    #: Recopiée du statut : la demande ne lui survit pas.
+    expires_at = Column(DateTime, nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
 
 class StatusPrivacy(Base):

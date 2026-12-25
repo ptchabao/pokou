@@ -128,7 +128,11 @@ final statusRingSyncProvider = Provider<void>((ref) {
 /// calculés côté serveur, au lieu de dupliquer cette logique ici.
 final statusRealtimeProvider = Provider<void>((ref) {
   listenDurableEventTypes(ref, (type) {
-    if (type == 'status:new' || type == 'status:deleted') {
+    // `status:rewrapped` : l'auteur vient de ré-envelopper un statut que
+    // notre nouvelle clé d'identité n'ouvrait pas (voir status_rewrap.dart).
+    if (type == 'status:new' ||
+        type == 'status:deleted' ||
+        type == 'status:rewrapped') {
       ref.invalidate(statusFeedProvider);
     }
   });

@@ -11,6 +11,7 @@ import '../../../core/storage/pokou_message_store.dart';
 import '../../../core/sync/queued_mutation.dart';
 import 'status_content.dart';
 import 'status_model.dart';
+import 'status_rewrap.dart';
 import 'status_text_style.dart';
 
 abstract interface class StatusCrypto {
@@ -41,11 +42,14 @@ class StatusRepository {
     required PokouMessageStore store,
     required MutationQueue mutations,
     int? Function()? myUserId,
+    StatusRewrapRequester? rewraps,
   }) : _api = apiClient,
        _crypto = crypto,
        _store = store,
        _mutations = mutations,
-       _myUserId = myUserId ?? (() => null);
+       _myUserId = myUserId ?? (() => null),
+       _rewraps =
+           rewraps ?? StatusRewrapRequester(api: apiClient, store: store);
 
   final ApiClient _api;
   final StatusCrypto _crypto;
@@ -55,6 +59,10 @@ class StatusRepository {
   /// Mon identifiant — pour ouvrir MES statuts sk1 avec ma propre clé
   /// publique plutôt que d'aller la redemander à l'annuaire.
   final int? Function() _myUserId;
+
+  /// Les demandes de ré-enveloppe des statuts que notre clé d'identité
+  /// n'ouvre plus (voir status_rewrap.dart).
+  final StatusRewrapRequester _rewraps;
 
   static const _feedCache = 'status_feed';
   static const _ownedCache = 'status_owned';
@@ -101,9 +109,74 @@ class StatusRepository {
       resolved.add(group);
     }
 
+    await _askRewraps(resolved);
     _mergeOwnedStatuses(resolved, owned);
     await _store.saveConversations(_feedCache, resolved);
     return resolved;
+  }
+
+  /// Les statuts sk1 dont l'enveloppe est refusée (notre clé d'identité a
+  /// changé depuis leur publication) : on demande à leur auteur de nous les
+  /// ré-envelopper, et chacun dit à l'écran où en est sa demande
+  /// (`status_rewrap`). Ne fait jamais échouer le chargement du fil.
+  Future<void> _askRewraps(List<Map<String, dynamic>> groups) async {
+    final refused = [
+      for (final group in groups)
+        for (final status
+            in (group['statuses'] as List).cast<Map<String, dynamic>>())
+          if (status.remove('status_rewrap_needed') == true) status,
+    ];
+    if (refused.isEmpty) return;
+    var asked = (states: const <String, String>{}, fresh: const <String>{});
+    try {
+      final identity = base64.encode(
+        (await (await _crypto.identityKeyPair()).extractPublicKey()).bytes,
+      );
+      asked = await _rewraps.request(
+        refused.map((status) => status['id'] as String),
+        identityKey: identity,
+      );
+    } catch (error) {
+      debugPrint('Demande de ré-enveloppe impossible : $error');
+    }
+    for (final status in refused) {
+      final id = status['id'] as String;
+      status['status_rewrap'] = rewrapDisplayState(
+        server: status['rewrap'] as String?,
+        local: asked.states[id],
+        askedNow: asked.fresh.contains(id),
+      );
+    }
+  }
+
+  /// Ce que l'écran dit d'un statut dont l'enveloppe est refusée :
+  /// « en attente » de l'auteur, ou « plus disponible ».
+  ///
+  /// [server] est l'état de notre demande vu par le serveur (champ
+  /// `rewrap` du fil), [local] celui que nous a répondu la dernière
+  /// demande, faite à l'instant si [askedNow].
+  static String rewrapDisplayState({
+    required String? server,
+    required String? local,
+    required bool askedNow,
+  }) {
+    if (server == StatusRewrapState.pending ||
+        server == StatusRewrapState.unavailable) {
+      // Relancée à l'instant pour une nouvelle identité, une demande close
+      // repart en attente.
+      if (askedNow && local == StatusRewrapState.pending) return local!;
+      return server!;
+    }
+    if (server == StatusRewrapState.delivered) {
+      // Déposée, et pourtant refusée : la demande vient de repartir pour
+      // une nouvelle identité, ou plus rien ne viendra.
+      return askedNow && local == StatusRewrapState.pending
+          ? StatusRewrapState.pending
+          : StatusRewrapState.unavailable;
+    }
+    // Pas encore demandé (limite de fréquence, réseau) : ce le sera au
+    // prochain chargement.
+    return local ?? StatusRewrapState.pending;
   }
 
   Future<List<StatusFeedItem>> getFeed() async => (await getFeedRaw())
@@ -328,7 +401,9 @@ class StatusRepository {
     }
     final id = incoming['id'] as String;
     final existing = _opening[id];
-    if (existing != null) return existing;
+    // Une copie : chaque chargement du fil annote ses statuts (voir
+    // _askRewraps) sans toucher à ceux d'un chargement concurrent.
+    if (existing != null) return Map<String, dynamic>.of(await existing);
 
     final future = _openStatus(incoming, encrypted);
     _opening[id] = future;
@@ -391,11 +466,19 @@ class StatusRepository {
         'Statut ${incoming['id']} (auteur ${incoming['user_id']}, '
         '${encrypted['encryption']}) impossible à ouvrir : $error',
       );
+      // Enveloppe sk1 bien formée mais refusée : une identité a changé
+      // depuis la publication. L'auteur peut la refaire (voir _askRewraps).
+      final rewrappable =
+          error is StatusKeyBoxException &&
+          error.envelopeRefused &&
+          encrypted['encryption'] == StatusKeyBox.encryption &&
+          incoming['user_id'] != _myUserId();
       return {
         ...incoming,
         'text_content': null,
         'media': null,
         'status_unavailable': true,
+        if (rewrappable) 'status_rewrap_needed': true,
       };
     }
   }

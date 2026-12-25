@@ -16,6 +16,7 @@ class PokouStatus {
     required this.viewedByMe,
     required this.viewCount,
     this.contentUnavailable = false,
+    this.rewrapPending = false,
     this.textStyle = StatusTextStyle.plain,
     this.likedByMe = false,
     this.effects,
@@ -34,6 +35,11 @@ class PokouStatus {
   final bool viewedByMe;
   final int viewCount;
   final bool contentUnavailable;
+
+  /// Illisible ici parce que publié avant notre changement de téléphone, et
+  /// en attente que l'auteur le ré-enveloppe (voir status_rewrap.dart).
+  /// Faux pour un statut qui ne reviendra pas.
+  final bool rewrapPending;
 
   /// Le fond et la police d'un statut en texte (voir [StatusTextStyle]).
   final StatusTextStyle textStyle;
@@ -73,6 +79,7 @@ class PokouStatus {
       viewedByMe: json['viewed_by_me'] as bool? ?? false,
       viewCount: json['view_count'] as int? ?? 0,
       contentUnavailable: json['status_unavailable'] as bool? ?? false,
+      rewrapPending: json['status_rewrap'] == 'PENDING',
       likedByMe: json['liked_by_me'] as bool? ?? false,
       effects: StatusEffects.tryFromJson(json['status_effects']),
       audio: audioJson != null
