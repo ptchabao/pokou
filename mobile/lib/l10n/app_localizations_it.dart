@@ -4584,7 +4584,7 @@ class LIt extends L {
   String get callMutedShort => 'Muto';
 
   @override
-  String get callMuteLabel => 'Micro';
+  String get callMuteLabel => 'Microfono';
 
   @override
   String get callCameraLabel => 'Fotocamera';
@@ -9876,86 +9876,86 @@ class LIt extends L {
       'Il team Pokou non ha accettato la tua candidatura come corriere. Puoi scrivere al supporto per saperne di più.';
 
   @override
-  String get welcomeServiceStatus => 'Partage tes statuts, visibles 24 h';
+  String get welcomeServiceStatus => 'Condividi i tuoi stati, visibili 24 h';
 
   @override
-  String get welcomeServiceProof => 'Garde la preuve de tes échanges';
+  String get welcomeServiceProof => 'Conserva la prova dei tuoi scambi';
 
   @override
-  String get authPhoneGenericHint => 'Numéro de téléphone';
+  String get authPhoneGenericHint => 'Numero di telefono';
 
   @override
   String get authContactsNotice =>
-      'Les personnes qui ont déjà ton numéro dans leurs contacts pourront te trouver sur Pokou.';
+      'Le persone che hanno già il tuo numero nei contatti potranno trovarti su Pokou.';
 
   @override
   String get authAcceptIntro =>
-      'En continuant, tu confirmes avoir au moins 13 ans et tu acceptes les ';
+      'Continuando, confermi di avere almeno 13 anni e accetti le ';
 
   @override
-  String get authAcceptAnd => ' et la ';
+  String get authAcceptAnd => ' e la ';
 
   @override
   String get authAcceptEnd => '.';
 
   @override
-  String get authVerifyButton => 'Vérifier';
+  String get authVerifyButton => 'Verifica';
 
   @override
-  String get otpDigitsLabel => 'Code à 6 chiffres';
+  String get otpDigitsLabel => 'Codice a 6 cifre';
 
   @override
-  String get otpAutoFilled => 'Code rempli automatiquement';
+  String get otpAutoFilled => 'Codice inserito automaticamente';
 
   @override
   String get otpAutoVerifyNote =>
-      'Dès les 6 chiffres saisis, la vérification part toute seule.';
+      'Appena inserite le 6 cifre, la verifica parte da sola.';
 
   @override
   String get otpErrorHint =>
-      'Vérifie le dernier SMS reçu. Au 5e échec, la saisie est bloquée 15 minutes.';
+      'Controlla l\'ultimo SMS ricevuto. Al 5° errore, l\'inserimento viene bloccato per 15 minuti.';
 
   @override
   String otpWrongAttempts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Code incorrect. Il te reste $count essais.',
-      one: 'Code incorrect. Il te reste 1 essai.',
+      other: 'Codice errato. Ti restano $count tentativi.',
+      one: 'Codice errato. Ti resta 1 tentativo.',
     );
     return '$_temp0';
   }
 
   @override
-  String get twoStepPinLabel => 'Code PIN à 6 chiffres';
+  String get twoStepPinLabel => 'Codice PIN a 6 cifre';
 
   @override
   String get twoStepRecoveryNote =>
-      'Sans ton code PIN, la reconnexion reste possible au bout de 7 jours. Ce délai bloque une personne qui aurait récupéré ton numéro.';
+      'Senza il tuo codice PIN, potrai riconnetterti dopo 7 giorni. Questa attesa blocca chi si fosse impossessato del tuo numero.';
 
   @override
-  String get homeKoryCardSubtitle => 'Cagnottes';
+  String get homeKoryCardSubtitle => 'Collette';
 
   @override
-  String get homeHonamCardSubtitle => 'Pharmacies';
+  String get homeHonamCardSubtitle => 'Farmacie';
 
   @override
-  String get marketSubtitle => 'Petites annonces';
+  String get marketSubtitle => 'Annunci';
 
   @override
-  String get onbAnalyticsSub => 'Anonymes, pour améliorer l\'application';
+  String get onbAnalyticsSub => 'Anonime, per migliorare l\'app';
 
   @override
-  String get onbMarketingSub => 'Par notification ou par SMS';
+  String get onbMarketingSub => 'Tramite notifica o SMS';
 
   @override
-  String get onbStart => 'C\'est parti';
+  String get onbStart => 'Cominciamo';
 
   @override
   String get onbAiTag => 'IA';
 
   @override
-  String get onbBabaRole => 'Assistant de Pokou';
+  String get onbBabaRole => 'Assistente di Pokou';
 
   @override
   String get onbBabaAiNotice =>
@@ -9963,7 +9963,7 @@ class LIt extends L {
 
   @override
   String onbBabaReady(String name) {
-    return 'Ton compte est prêt, $name ! Je suis là pour t\'aider à prendre Pokou en main.';
+    return 'Il tuo account è pronto, $name! Sono qui per aiutarti a prendere confidenza con Pokou.';
   }
 
   @override
@@ -9971,291 +9971,292 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'C\'est fait ! $count de tes contacts sont déjà sur Pokou :',
-      one: 'C\'est fait ! 1 de tes contacts est déjà sur Pokou :',
+      other: 'Fatto! $count dei tuoi contatti sono già su Pokou:',
+      one: 'Fatto! 1 dei tuoi contatti è già su Pokou:',
     );
     return '$_temp0';
   }
 
   @override
   String onbSeeAllFound(int count) {
-    return 'Voir les $count contacts';
+    return 'Vedi i $count contatti';
   }
 
   @override
-  String get onbWrite => 'Écrire';
+  String get onbWrite => 'Scrivi';
 
   @override
   String get onbInviteOthers =>
-      'Pour les autres, je prépare une invitation à envoyer par SMS ou WhatsApp, si tu veux.';
+      'Per gli altri, preparo un invito da inviare via SMS o WhatsApp, se vuoi.';
 
   @override
-  String get onbInviteMine => 'Inviter mes proches';
+  String get onbInviteMine => 'Invita i miei cari';
 
   @override
-  String get onbGoToChats => 'Aller à mes discussions';
+  String get onbGoToChats => 'Vai alle mie chat';
 
   @override
-  String get emptyChatsTitle => 'Tes discussions arrivent ici';
+  String get emptyChatsTitle => 'Le tue chat arriveranno qui';
 
   @override
   String get emptyChatsBody =>
-      'Retrouve les proches qui ont déjà Pokou, ou invite les autres par SMS.';
+      'Ritrova i tuoi cari che hanno già Pokou, o invita gli altri via SMS.';
 
   @override
-  String get emptyChatsFind => 'Retrouver mes proches';
+  String get emptyChatsFind => 'Ritrova i miei cari';
 
   @override
-  String get emptyChatsInviteSms => 'Inviter par SMS';
+  String get emptyChatsInviteSms => 'Invita via SMS';
 
   @override
-  String get emptyKoryTitle => 'Aucune cagnotte pour l\'instant';
+  String get emptyKoryTitle => 'Nessuna colletta per ora';
 
   @override
   String get emptyKoryBody =>
-      'Un anniversaire, un mariage, une tontine entre collègues : chacun s\'engage, puis verse depuis son compte Mobile Money.';
+      'Un compleanno, un matrimonio, una tontina tra colleghi: ognuno si impegna, poi versa dal proprio conto Mobile Money.';
 
   @override
-  String get emptyKoryJoinLink => 'Rejoindre avec un lien';
+  String get emptyKoryJoinLink => 'Unisciti con un link';
 
   @override
   String get emptyKoryNoMoney =>
-      'Pokou ne touche jamais l\'argent et ne prend aucune commission sur les cagnottes.';
+      'Pokou non tocca mai il denaro e non prende alcuna commissione sulle collette.';
 
   @override
   String get emptyHonamNotEmergency =>
-      'Honam n\'est pas un service d\'urgence. En cas d\'urgence, appelle les secours.';
+      'Honam non è un servizio di emergenza. In caso di emergenza, chiama i soccorsi.';
 
   @override
-  String get emptyAssimeTitle => 'Aucune annonce';
+  String get emptyAssimeTitle => 'Nessun annuncio';
 
   @override
   String emptyAssimeTitleIn(String city) {
-    return 'Aucune annonce à $city';
+    return 'Nessun annuncio a $city';
   }
 
   @override
   String emptyAssimeBody(String query) {
-    return 'Personne ne vend de « $query » près de chez toi pour l\'instant.';
+    return 'Per ora nessuno vende «$query» vicino a te.';
   }
 
   @override
-  String get emptyAssimeAlert => 'Créer une alerte';
+  String get emptyAssimeAlert => 'Crea un avviso';
 
   @override
   String get emptyAssimeAlertDone =>
-      'Alerte créée : tu seras prévenu dès qu\'une annonce correspond.';
+      'Avviso creato: sarai avvisato appena un annuncio corrisponde.';
 
   @override
   String emptyAssimeWholeCountry(String country) {
-    return 'Chercher dans tout le $country';
+    return 'Cerca in tutto il paese ($country)';
   }
 
   @override
-  String get emptyAssimeEverywhere => 'Chercher partout';
+  String get emptyAssimeEverywhere => 'Cerca ovunque';
 
   @override
   String get emptyAssimeAlertNote =>
       'L’avviso ti invia al massimo una notifica al giorno.';
 
   @override
-  String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
+  String get lot1SoonTitle => 'Presto: Kory, Honam, Assimé';
 
   @override
   String get lot1SoonBody =>
-      'Cagnottes, pharmacie et petites annonces arrivent ville par ville.';
+      'Collette, farmacia e annunci arrivano città per città.';
 
   @override
-  String get lot1SoonNotify => 'Me prévenir';
+  String get lot1SoonNotify => 'Avvisami';
 
   @override
   String get lot1SoonNoted =>
-      'C\'est noté : tu seras prévenu dès l\'ouverture dans ta ville.';
+      'Fatto: sarai avvisato appena apriamo nella tua città.';
 
   @override
   String welcomeBackBabaLot1(String name) {
-    return 'Bon retour, $name ! J\'ai retrouvé ton compte et ta sauvegarde. Tes groupes, tes discussions et ton badge te suivent.';
+    return 'Bentornato, $name! Ho ritrovato il tuo account e il tuo backup. I tuoi gruppi, le tue chat e il tuo badge ti seguono.';
   }
 
   @override
-  String get notifDirect => 'Discussions à deux';
+  String get notifDirect => 'Chat a due';
 
   @override
-  String get notifPreview => 'Aperçu du message';
+  String get notifPreview => 'Anteprima del messaggio';
 
   @override
   String get notifPreviewSub =>
-      'Le texte n\'apparaît pas sur l\'écran verrouillé';
+      'Il testo non compare sulla schermata di blocco';
 
   @override
-  String get notifReactions => 'Réactions';
+  String get notifReactions => 'Reazioni';
 
   @override
-  String get notifRingtone => 'Sonnerie';
+  String get notifRingtone => 'Suoneria';
 
   @override
-  String get notifVibrate => 'Vibreur';
+  String get notifVibrate => 'Vibrazione';
 
   @override
-  String get notifModules => 'Modules';
+  String get notifModules => 'Moduli';
 
   @override
   String get notifModuleKorySub =>
-      'Engagements, rappels de versement, clôtures';
+      'Impegni, promemoria di versamento, chiusure';
 
   @override
-  String get notifModuleHonamSub => 'Devis, livraison, code de remise';
+  String get notifModuleHonamSub => 'Preventivi, consegna, codice di ritiro';
 
   @override
   String get notifModuleAssimeSub =>
-      'Alertes de recherche, au plus une par jour';
+      'Avvisi di ricerca, al massimo uno al giorno';
 
   @override
   String get notifRingtoneNote =>
-      'La sonnerie de Pokou est la seule proposée pour l\'instant.';
+      'Per ora è disponibile solo la suoneria di Pokou.';
 
   @override
-  String get accountSecurityTitle => 'Compte et sécurité';
+  String get accountSecurityTitle => 'Account e sicurezza';
 
   @override
   String get accountSecurityWarning =>
-      'Pokou ne te demandera jamais ton code PIN ni le code reçu par SMS, ni par message ni par appel.';
+      'Pokou non ti chiederà mai il tuo codice PIN né il codice ricevuto via SMS, né con un messaggio né con una chiamata.';
 
   @override
-  String get accountPinTitle => 'Code PIN';
+  String get accountPinTitle => 'Codice PIN';
 
   @override
-  String get accountPinRowSub => 'Demandé sur un nouveau téléphone';
+  String get accountPinRowSub => 'Richiesto su un nuovo telefono';
 
   @override
-  String get accountPinOn => 'Activé';
+  String get accountPinOn => 'Attivo';
 
   @override
-  String get accountPinOff => 'Désactivé';
+  String get accountPinOff => 'Disattivato';
 
   @override
-  String get accountPinUnknown => 'Indisponible';
+  String get accountPinUnknown => 'Non disponibile';
 
   @override
   String get accountPinIntro =>
-      'Choisis un code à 6 chiffres. Il est demandé quand ton numéro se connecte sur un nouveau téléphone.';
+      'Scegli un codice a 6 cifre. Viene richiesto quando il tuo numero si collega da un nuovo telefono.';
 
   @override
-  String get accountPinCurrent => 'Ton code actuel';
+  String get accountPinCurrent => 'Il tuo codice attuale';
 
   @override
-  String get accountPinChoose => 'Choisis ton code';
+  String get accountPinChoose => 'Scegli il tuo codice';
 
   @override
-  String get accountPinConfirm => 'Confirme ton code';
+  String get accountPinConfirm => 'Conferma il tuo codice';
 
   @override
   String get accountPinMismatch =>
-      'Les deux codes ne correspondent pas. Choisis-le à nouveau.';
+      'I due codici non corrispondono. Sceglilo di nuovo.';
 
   @override
-  String get accountPinReminder => 'Me le redemander de temps en temps';
+  String get accountPinReminder => 'Chiedimelo di nuovo ogni tanto';
 
   @override
-  String get accountPinReminderSub => 'Pour ne pas l\'oublier';
+  String get accountPinReminderSub => 'Per non dimenticarlo';
 
   @override
   String get accountPinNote =>
-      'Ton code PIN protège ton compte si quelqu\'un récupère ta carte SIM. Ne le note pas dans ton téléphone.';
+      'Il tuo codice PIN protegge il tuo account se qualcuno si impossessa della tua SIM. Non annotarlo sul telefono.';
 
   @override
-  String get accountPinEnable => 'Activer le code PIN';
+  String get accountPinEnable => 'Attiva il codice PIN';
 
   @override
-  String get accountPinSave => 'Enregistrer le code PIN';
+  String get accountPinSave => 'Salva il codice PIN';
 
   @override
-  String get accountPinEnabled => 'Code PIN activé.';
+  String get accountPinEnabled => 'Codice PIN attivato.';
 
   @override
-  String get accountPinChanged => 'Code PIN modifié.';
+  String get accountPinChanged => 'Codice PIN modificato.';
 
   @override
-  String get accountPinChange => 'Modifier le code PIN';
+  String get accountPinChange => 'Modifica il codice PIN';
 
   @override
-  String get accountPinDisable => 'Désactiver le code PIN';
+  String get accountPinDisable => 'Disattiva il codice PIN';
 
   @override
-  String get accountPinDisableConfirm => 'Désactiver';
+  String get accountPinDisableConfirm => 'Disattiva';
 
   @override
-  String get accountPinDisabled => 'Code PIN désactivé.';
+  String get accountPinDisabled => 'Codice PIN disattivato.';
 
   @override
-  String get accountPinReminderTitle => 'Ton code PIN';
+  String get accountPinReminderTitle => 'Il tuo codice PIN';
 
   @override
   String get accountPinReminderBody =>
-      'Saisis ton code PIN pour vérifier que tu t\'en souviens.';
+      'Inserisci il tuo codice PIN per verificare che te lo ricordi.';
 
   @override
-  String get accountPinReminderLater => 'Plus tard';
+  String get accountPinReminderLater => 'Più tardi';
 
   @override
-  String get accountPinReminderOk => 'C\'est bien ton code.';
+  String get accountPinReminderOk => 'È proprio il tuo codice.';
 
   @override
-  String get accountExport => 'Télécharger mes données';
+  String get accountExport => 'Scarica i miei dati';
 
   @override
-  String get accountExportSub => 'Profil, contacts et réglages, en fichier';
+  String get accountExportSub => 'Profilo, contatti e impostazioni, in un file';
 
   @override
-  String get accountExportFailed => 'Export impossible — vérifie ta connexion.';
+  String get accountExportFailed =>
+      'Esportazione impossibile: controlla la connessione.';
 
   @override
-  String get privacyWhoCanSee => 'Qui peut voir';
+  String get privacyWhoCanSee => 'Chi può vedere';
 
   @override
-  String get privacySeenAt => 'Vu à';
+  String get privacySeenAt => 'Ultimo accesso';
 
   @override
-  String get privacyStatuses => 'Statuts';
+  String get privacyStatuses => 'Stati';
 
   @override
-  String get privacyReadReceiptsTitle => 'Accusés de lecture';
+  String get privacyReadReceiptsTitle => 'Conferme di lettura';
 
   @override
   String get privacyReadReceiptsSub =>
-      'Désactivés, tu ne vois plus ceux des autres';
+      'Se le disattivi, non vedi più quelle degli altri';
 
   @override
-  String get privacyGroupsAndStrangers => 'Groupes et inconnus';
+  String get privacyGroupsAndStrangers => 'Gruppi e sconosciuti';
 
   @override
-  String get privacyGroupAdd => 'Qui peut m\'ajouter aux groupes';
+  String get privacyGroupAdd => 'Chi può aggiungermi ai gruppi';
 
   @override
-  String get privacyGroupAddSub => 'Les autres t\'envoient une invitation';
+  String get privacyGroupAddSub => 'Gli altri ti inviano un invito';
 
   @override
-  String get privacySilenceUnknown => 'Couper les appels d\'inconnus';
+  String get privacySilenceUnknown => 'Silenzia le chiamate da sconosciuti';
 
   @override
-  String get privacySilenceUnknownSub => 'Ils restent dans la liste des appels';
+  String get privacySilenceUnknownSub => 'Restano nell\'elenco delle chiamate';
 
   @override
-  String get privacyBlocked => 'Bloqués';
+  String get privacyBlocked => 'Bloccati';
 
   @override
-  String get privacyBlockedEmpty => 'Personne n\'est bloqué.';
+  String get privacyBlockedEmpty => 'Nessuno è bloccato.';
 
   @override
   String get privacyBlockedNote =>
-      'Une personne bloquée ne peut plus t\'écrire ni t\'appeler. Elle n\'en est pas prévenue.';
+      'Una persona bloccata non può più scriverti né chiamarti. Non ne viene avvisata.';
 
   @override
-  String get privacyUnblock => 'Débloquer';
+  String get privacyUnblock => 'Sblocca';
 
   @override
   String storagePhone(Object size) {
-    return 'Téléphone · $size';
+    return 'Telefono · $size';
   }
 
   @override
@@ -10265,106 +10266,106 @@ class LIt extends L {
 
   @override
   String storageFreeSpace(Object size) {
-    return '$size libres';
+    return '$size liberi';
   }
 
   @override
-  String get storageOthers => 'Autres';
+  String get storageOthers => 'Altro';
 
   @override
-  String get storageFreeLabel => 'Libre';
+  String get storageFreeLabel => 'Libero';
 
   @override
   String storageFree(Object size) {
-    return 'Libérer $size';
+    return 'Libera $size';
   }
 
   @override
   String storageFreed(Object size) {
-    return '$size libérés.';
+    return '$size liberati.';
   }
 
   @override
   String get storageFreeBody =>
-      'Les photos, vidéos et documents de cette discussion sont retirés du téléphone. Ils se retéléchargeront si tu les rouvres ; les messages restent.';
+      'Foto, video e documenti di questa chat vengono rimossi dal telefono. Verranno riscaricati se li riapri; i messaggi restano.';
 
   @override
   String get languageNoteLot1 =>
-      'La langue de l\'application ne change pas celle de tes messages. Le nom Pokou reste le même dans toutes les langues.';
+      'La lingua dell\'app non cambia quella dei tuoi messaggi. Il nome Pokou resta lo stesso in tutte le lingue.';
 
   @override
-  String get helpQCertified => 'Comment payer Pokou certifié ?';
+  String get helpQCertified => 'Come pagare Pokou certificato?';
 
   @override
   String get helpACertified =>
-      'Dans Réglages, touche « Pokou certifié » et choisis ta formule. Le paiement se fait depuis ton compte Mobile Money : ton identité est vérifiée par le nom de son titulaire. Le badge se résilie à tout moment.';
+      'In Impostazioni, tocca «Pokou certificato» e scegli il tuo piano. Il pagamento avviene dal tuo conto Mobile Money: la tua identità viene verificata tramite il nome del suo titolare. Il badge si disdice in qualsiasi momento.';
 
   @override
-  String get helpQBlock => 'Comment bloquer un inconnu ?';
+  String get helpQBlock => 'Come bloccare uno sconosciuto?';
 
   @override
   String get helpABlock =>
-      'Ouvre la discussion, touche son nom en haut, puis « Bloquer ». Il ne peut plus t\'écrire ni t\'appeler, et n\'en est pas prévenu. Dans Réglages › Confidentialité, tu peux aussi couper les appels d\'inconnus.';
+      'Apri la chat, tocca il suo nome in alto, poi «Blocca». Non potrà più scriverti né chiamarti, e non ne viene avvisato. In Impostazioni › Privacy, puoi anche silenziare le chiamate da sconosciuti.';
 
   @override
-  String get aboutNameTitle => 'Le sens de notre nom';
+  String get aboutNameTitle => 'Il significato del nostro nome';
 
   @override
-  String get legalPrivacyPolicy => 'Politique de confidentialité';
+  String get legalPrivacyPolicy => 'Informativa sulla privacy';
 
   @override
   String legalUpdatedOn(Object date) {
-    return 'Mise à jour : $date';
+    return 'Aggiornamento: $date';
   }
 
   @override
-  String get legalDownloadPdf => 'Télécharger en PDF';
+  String get legalDownloadPdf => 'Scarica in PDF';
 
   @override
-  String get legalPdfFailed => 'PDF impossible à produire pour l\'instant.';
+  String get legalPdfFailed => 'Impossibile generare il PDF per ora.';
 
   @override
   String get termsLot1Messaging =>
-      'Pokou est une messagerie : chacun reste responsable de ce qu\'il envoie.';
+      'Pokou è un servizio di messaggistica: ognuno resta responsabile di ciò che invia.';
 
   @override
   String get privacyLot1Numbers =>
-      'Aucun numéro de téléphone n\'est affiché dans les discussions de groupe.';
+      'Nessun numero di telefono viene mostrato nelle chat di gruppo.';
 
   @override
   String get privacyLot1Codes =>
-      'Une demande de code secret est repérée sur ton téléphone, sans que Pokou lise le message.';
+      'Una richiesta di codice segreto viene rilevata sul tuo telefono, senza che Pokou legga il messaggio.';
 
   @override
-  String get actionEdit => 'Modifier';
+  String get actionEdit => 'Modifica';
 
   @override
   String statusVisibleBy(Object audience) {
-    return 'Visible par : $audience';
+    return 'Visibile a: $audience';
   }
 
   @override
-  String get statusFeedSubtitle => 'Visibles 24 h, puis ils disparaissent';
+  String get statusFeedSubtitle => 'Visibili 24 h, poi scompaiono';
 
   @override
-  String get statusRecent => 'Récents';
+  String get statusRecent => 'Recenti';
 
   @override
-  String get statusSeen => 'Vus';
+  String get statusSeen => 'Visti';
 
   @override
-  String get statusNoneYet => 'Aucun statut pour l\'instant.';
+  String get statusNoneYet => 'Nessuno stato per ora.';
 
   @override
-  String get statusJustNow => 'À l\'instant';
+  String get statusJustNow => 'Proprio ora';
 
   @override
   String statusMinutesAgo(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Il y a $count minutes',
-      one: 'Il y a 1 minute',
+      other: '$count minuti fa',
+      one: '1 minuto fa',
     );
     return '$_temp0';
   }
@@ -10374,43 +10375,43 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Il y a $count heures',
-      one: 'Il y a 1 heure',
+      other: '$count ore fa',
+      one: '1 ora fa',
     );
     return '$_temp0';
   }
 
   @override
   String statusYesterdayAt(Object time) {
-    return 'Hier, $time';
+    return 'Ieri, $time';
   }
 
   @override
-  String get statusLikeAction => 'Aimer';
+  String get statusLikeAction => 'Mi piace';
 
   @override
   String statusReportBody(Object name) {
-    return 'Signaler le statut de $name à l\'équipe Pokou ?';
+    return 'Segnalare lo stato di $name al team Pokou?';
   }
 
   @override
-  String get statusReportSent => 'Statut signalé.';
+  String get statusReportSent => 'Stato segnalato.';
 
   @override
-  String get changeNumberHint => 'Numéro';
+  String get changeNumberHint => 'Numero';
 
   @override
   String get changeNumberInfoLot1 =>
-      'Ton compte, tes discussions et ton badge Pokou certifié te suivent. Un code est envoyé au nouveau numéro.';
+      'Il tuo account, le tue chat e il tuo badge Pokou certificato ti seguono. Un codice viene inviato al nuovo numero.';
 
   @override
   String statusExcludedCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts exclus',
-      one: '1 contact exclu',
-      zero: 'Aucun contact exclu',
+      other: '$count contatti esclusi',
+      one: '1 contatto escluso',
+      zero: 'Nessun contatto escluso',
     );
     return '$_temp0';
   }
@@ -10420,77 +10421,77 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts',
-      one: '1 contact',
-      zero: 'Personne pour le moment',
+      other: '$count contatti',
+      one: '1 contatto',
+      zero: 'Nessuno per ora',
     );
     return '$_temp0';
   }
 
   @override
-  String get statusRule24h => 'Un statut disparaît après 24 h';
+  String get statusRule24h => 'Uno stato scompare dopo 24 h';
 
   @override
-  String get statusRuleViewers => 'Toi seul vois qui a vu tes statuts';
+  String get statusRuleViewers => 'Solo tu vedi chi ha visto i tuoi stati';
 
   @override
-  String get statusRuleViewersSub => 'Personne d\'autre ne voit ce nombre';
+  String get statusRuleViewersSub => 'Nessun altro vede questo numero';
 
   @override
-  String get statusRuleReply => 'Une réponse arrive en privé';
+  String get statusRuleReply => 'Una risposta arriva in privato';
 
   @override
-  String get statusRuleReplySub => 'Dans votre discussion à deux';
+  String get statusRuleReplySub => 'Nella vostra chat a due';
 
   @override
-  String get statusRuleReport => 'Tout statut peut être signalé';
+  String get statusRuleReport => 'Ogni stato può essere segnalato';
 
   @override
   String get statusProofNote =>
-      'Les statuts ne sont pas des messages d\'une discussion : le mode preuve ne les concerne pas.';
+      'Gli stati non sono messaggi di una chat: la modalità prova non li riguarda.';
 
   @override
-  String get koryMqVerified => 'vérifié';
+  String get koryMqVerified => 'verificato';
 
   @override
   String koryMqCollectorLine(String name, String wallet) {
-    return 'Collecteur : $name · $wallet · vérifié par code';
+    return 'Collettore: $name · $wallet · verificato tramite codice';
   }
 
   @override
   String koryMqBeneficiaryLine(String name) {
-    return 'Bénéficiaire : $name';
+    return 'Beneficiario: $name';
   }
 
   @override
   String koryMqOpenOperatorApp(String operator) {
-    return 'Ouvrir l’application $operator';
+    return 'Apri l\'app $operator';
   }
 
   @override
-  String get koryMqDialUssd => 'Composer le code USSD';
+  String get koryMqDialUssd => 'Componi il codice USSD';
 
   @override
-  String get koryMqPrefilled => 'prérempli';
+  String get koryMqPrefilled => 'precompilato';
 
   @override
   String koryMqCheckWalletOf(String operator) {
-    return 'Vérifie dans ton application $operator ou dans le SMS de l’opérateur. Chaque réponse est horodatée dans le journal.';
+    return 'Controlla nella tua app $operator o nell\'SMS dell\'operatore. Ogni risposta viene registrata con data e ora nel registro.';
   }
 
   @override
   String koryMqRoundSubtitle(String title, String current, String total) {
-    return '$title · tour $current sur $total';
+    return '$title · turno $current di $total';
   }
 
   @override
   String koryMqAmountConfirmed(String amount) {
-    return '$amount confirmés';
+    return '$amount confermati';
   }
 
   @override
   String koryMqOnExpected(String amount) {
-    return 'sur $amount attendus';
+    return 'su $amount attesi';
   }
 
   @override
@@ -10500,84 +10501,84 @@ class LIt extends L {
 
   @override
   String koryMqLeveeCounts(String confirmed, String toConfirm, String late) {
-    return '$confirmed confirmées · $toConfirm à confirmer · $late en retard';
+    return '$confirmed confermate · $toConfirm da confermare · $late in ritardo';
   }
 
   @override
   String koryMqReminded(String when) {
-    return 'relance $when';
+    return 'sollecito $when';
   }
 
   @override
-  String get koryMqThisMorning => 'ce matin';
+  String get koryMqThisMorning => 'stamattina';
 
   @override
   String koryMqTodayAt(String time) {
-    return 'aujourd’hui à $time';
+    return 'oggi alle $time';
   }
 
   @override
-  String get koryMqYesterday => 'hier';
+  String get koryMqYesterday => 'ieri';
 
   @override
   String koryMqOnDay(String day) {
-    return 'le $day';
+    return 'il $day';
   }
 
   @override
-  String get koryMqLeveeDay => 'Jour de la levée';
+  String get koryMqLeveeDay => 'Giorno dell\'incasso';
 
   @override
-  String get koryMqDueDay => 'Jour de l’échéance';
+  String get koryMqDueDay => 'Giorno della scadenza';
 
   @override
-  String get koryMqDue => 'Échéance';
+  String get koryMqDue => 'Scadenza';
 
   @override
   String koryMqEveryWeekday(String weekday) {
-    return 'chaque $weekday';
+    return 'ogni $weekday';
   }
 
   @override
   String koryMqDayOfMonth(String day) {
-    return 'le $day du mois';
+    return 'il $day del mese';
   }
 
   @override
-  String get koryMqBeneficiary => 'Bénéficiaire';
+  String get koryMqBeneficiary => 'Beneficiario';
 
   @override
-  String get koryMqGoalOptional => 'Objectif (facultatif)';
+  String get koryMqGoalOptional => 'Obiettivo (facoltativo)';
 
   @override
-  String get koryMqAmountPerMember => 'Montant par membre';
+  String get koryMqAmountPerMember => 'Importo per membro';
 
   @override
-  String get koryMqMembers => 'Membres';
+  String get koryMqMembers => 'Membri';
 
   @override
-  String get koryMqRounds => 'Tours';
+  String get koryMqRounds => 'Turni';
 
   @override
   String koryMqPlusFeeNotice(String ht, String ttc) {
-    return 'Kory Plus · $ht HT ($ttc TTC) par membre, une fois, à l’ouverture. Les cotisations vont directement au bénéficiaire de chaque tour.';
+    return 'Kory Plus · $ht IVA esclusa ($ttc IVA inclusa) per membro, una sola volta, all\'apertura. Le quote vanno direttamente al beneficiario di ogni turno.';
   }
 
   @override
   String get koryMqFreeNoticeDue =>
-      'Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son compte Mobile Money au collecteur.';
+      'Senza costi. Pokou non tocca il denaro: a ogni scadenza, ognuno versa al collettore dal proprio conto Mobile Money.';
 
   @override
   String koryMqRoundCounts(String confirmed, String declared, String late) {
-    return '$confirmed confirmées · $declared déclarées · $late en retard';
+    return '$confirmed confermate · $declared dichiarate · $late in ritardo';
   }
 
   @override
-  String get koryMqStake => 'Cotisation';
+  String get koryMqStake => 'Quota';
 
   @override
   String koryMqTtc(String amount) {
-    return '$amount TTC';
+    return '$amount IVA inclusa';
   }
 
   @override
@@ -10590,8 +10591,8 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Payer pour les $count restants · $amount TTC',
-      one: 'Payer pour le dernier · $amount TTC',
+      other: 'Paga per i $count rimanenti · $amount IVA inclusa',
+      one: 'Paga per l\'ultimo · $amount IVA inclusa',
     );
     return '$_temp0';
   }
@@ -10603,55 +10604,55 @@ class LIt extends L {
 
   @override
   String get koryMqStartsWhenAllPaid =>
-      'La tontine démarre quand tous ont payé leurs frais et accepté. Frais non remboursables une fois la tontine ouverte.';
+      'La tontina parte quando tutti hanno pagato i costi e accettato. Costi non rimborsabili una volta aperta la tontina.';
 
   @override
-  String get koryMqAdd => 'Ajouter';
+  String get koryMqAdd => 'Aggiungi';
 
   @override
-  String get koryMqAddMember => 'Ajouter un membre';
+  String get koryMqAddMember => 'Aggiungi un membro';
 
   @override
   String get koryMqEveryoneIn =>
-      'Tous les membres de la discussion sont déjà dans la tontine.';
+      'Tutti i membri della chat sono già nella tontina.';
 
   @override
-  String get koryMqOnPokou => 'Sur Pokou';
+  String get koryMqOnPokou => 'Su Pokou';
 
   @override
-  String get koryMqRemoveDeputy => 'Retirer le rôle de suppléant';
+  String get koryMqRemoveDeputy => 'Togli il ruolo di supplente';
 
   @override
-  String get koryMqRemoveMember => 'Retirer de la tontine';
+  String get koryMqRemoveMember => 'Rimuovi dalla tontina';
 
   @override
   String koryMqAndOthers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'et $count autres',
-      one: 'et 1 autre',
+      other: 'e altri $count',
+      one: 'e 1 altro',
     );
     return '$_temp0';
   }
 
   @override
-  String get koryMqRemindersTitle => 'Rappels de cette cotisation';
+  String get koryMqRemindersTitle => 'Promemoria di questa quota';
 
   @override
-  String get koryMqRemindersSub => 'J−2, jour J et relance J+1';
+  String get koryMqRemindersSub => 'G−2, giorno G e sollecito G+1';
 
   @override
   String koryMqConfirmedOf(String done, String total) {
-    return '$done confirmées sur $total';
+    return '$done confermate su $total';
   }
 
   @override
-  String get koryMqUpToDate => 'À jour';
+  String get koryMqUpToDate => 'In regola';
 
   @override
   String koryMqConfirmedDeclared(String confirmed, String declared) {
-    return '$confirmed confirmées · $declared déclarées';
+    return '$confirmed confermate · $declared dichiarate';
   }
 
   @override
@@ -10659,348 +10660,348 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count en retard',
-      one: '1 en retard',
+      other: '$count in ritardo',
+      one: '1 in ritardo',
     );
     return '$_temp0';
   }
 
   @override
   String koryMqHaveContributed(String done, String total) {
-    return '$done sur $total ont cotisé';
+    return '$done su $total hanno versato la quota';
   }
 
   @override
   String get koryMqPlusFeeNotRefunded =>
-      'Les frais Kory Plus ne sont pas remboursés.';
+      'I costi Kory Plus non vengono rimborsati.';
 
   @override
-  String get koryMqSeeTontine => 'Voir la tontine';
+  String get koryMqSeeTontine => 'Vedi la tontina';
 
   @override
   String koryMqAllPaid(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Les $count membres ont payé leurs frais. La tontine est ouverte.',
-      one: 'Le membre a payé ses frais. La tontine est ouverte.',
+      other: 'I $count membri hanno pagato i loro costi. La tontina è aperta.',
+      one: 'Il membro ha pagato i suoi costi. La tontina è aperta.',
     );
     return '$_temp0';
   }
 
   @override
-  String get koryMqAmounts => 'Montants';
+  String get koryMqAmounts => 'Importi';
 
   @override
-  String get koryMqVerifiedByCode => 'vérifié par code';
+  String get koryMqVerifiedByCode => 'verificato tramite codice';
 
   @override
   String koryMqOnPlanned(String amount) {
-    return 'sur $amount prévus';
+    return 'su $amount previsti';
   }
 
   @override
   String koryMqPeriodCounts(String up, String pending, String late) {
-    return '$up à jour · $pending à confirmer · $late en retard';
+    return '$up in regola · $pending da confermare · $late in ritardo';
   }
 
   @override
-  String get koryMqPreviousMonths => 'Mois précédents';
+  String get koryMqPreviousMonths => 'Mesi precedenti';
 
   @override
   String koryMqAmountMonthlyOn(String amount, String day) {
-    return '$amount, le $day de chaque mois';
+    return '$amount, il $day di ogni mese';
   }
 
   @override
-  String get koryMqOutsidersAfter => 'Hors du groupe : après création';
+  String get koryMqOutsidersAfter => 'Fuori dal gruppo: dopo la creazione';
 
   @override
-  String get koryMqAddOutside => 'Ajouter hors du groupe';
+  String get koryMqAddOutside => 'Aggiungi fuori dal gruppo';
 
   @override
-  String get koryMqConfirms => 'Confirme';
+  String get koryMqConfirms => 'Conferma';
 
   @override
   String koryMqAndOtherMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'et $count autres membres',
-      one: 'et 1 autre membre',
+      other: 'e altri $count membri',
+      one: 'e 1 altro membro',
     );
     return '$_temp0';
   }
 
   @override
   String koryMqDueFrom(String day, String date) {
-    return '$day, dès le $date';
+    return '$day, dal $date';
   }
 
   @override
   String get koryMqRemindersNotice =>
-      'Rappels à J−2 et le jour J, relance à J+1 si rien n’est déclaré ; chacun peut les couper pour lui.';
+      'Promemoria a G−2 e il giorno G, sollecito a G+1 se non è stato dichiarato nulla; ognuno può disattivarli per sé.';
 
   @override
   String get koryMqChangeCollectorSub =>
-      'Nouveau numéro vérifié par code ; tous prévenus';
+      'Nuovo numero verificato tramite codice; tutti avvisati';
 
   @override
-  String get offiEntryTitle => 'Espace pharmacie';
+  String get offiEntryTitle => 'Area farmacia';
 
   @override
   String offiEntryToDo(String pharmacy, int count) {
-    return '$pharmacy · $count à traiter';
+    return '$pharmacy · $count da gestire';
   }
 
   @override
-  String get offiNotStaffTitle => 'Aucune pharmacie sur ce compte';
+  String get offiNotStaffTitle => 'Nessuna farmacia su questo account';
 
   @override
   String get offiNotStaffBody =>
-      'Ce numéro n’est rattaché à l’équipe d’aucune pharmacie Honam.';
+      'Questo numero non è associato al personale di nessuna farmacia Honam.';
 
   @override
-  String get offiTabOrders => 'Commandes';
+  String get offiTabOrders => 'Ordini';
 
   @override
-  String get offiTabHistory => 'Historique';
+  String get offiTabHistory => 'Cronologia';
 
   @override
-  String get offiTabSubscription => 'Abonnement';
+  String get offiTabSubscription => 'Abbonamento';
 
   @override
-  String get offiTabAccount => 'Compte';
+  String get offiTabAccount => 'Account';
 
   @override
-  String get offiLeave => 'Quitter l’espace pharmacie';
+  String get offiLeave => 'Esci dall\'area farmacia';
 
   @override
-  String get offiOpen => 'Ouverte';
+  String get offiOpen => 'Aperta';
 
   @override
-  String get offiHidden => 'Non visible';
+  String get offiHidden => 'Non visibile';
 
   @override
   String offiSuspended(String reason) {
-    return 'Pharmacie suspendue : $reason';
+    return 'Farmacia sospesa: $reason';
   }
 
   @override
   String get offiWalletNotVerified =>
-      'Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.';
+      'I pazienti non La vedono ancora: il Suo conto Mobile Money deve essere verificato dal team Pokou.';
 
   @override
   String get offiRenewToShow =>
-      'Les patients ne vous voient plus : abonnement ou crédit à renouveler.';
+      'I pazienti non La vedono più: abbonamento o credito da rinnovare.';
 
   @override
-  String get offiPatient => 'Patiente';
+  String get offiPatient => 'Paziente';
 
   @override
-  String get offiAgoNow => 'à l’instant';
+  String get offiAgoNow => 'proprio ora';
 
   @override
   String offiAgoMinutes(int minutes) {
-    return 'il y a $minutes min';
+    return '$minutes min fa';
   }
 
   @override
   String offiAgoHours(int hours) {
-    return 'il y a $hours h';
+    return '$hours h fa';
   }
 
   @override
-  String get offiStepReceived => 'Reçue';
+  String get offiStepReceived => 'Ricevuto';
 
   @override
-  String get offiStepQuote => 'Devis';
+  String get offiStepQuote => 'Preventivo';
 
   @override
-  String get offiStepPaid => 'Payée';
+  String get offiStepPaid => 'Pagato';
 
   @override
-  String get offiStepReady => 'Prête';
+  String get offiStepReady => 'Pronto';
 
   @override
-  String get offiStepDelivered => 'Livrée';
+  String get offiStepDelivered => 'Consegnato';
 
   @override
   String offiStepSemantics(String step) {
-    return 'Étape en cours : $step';
+    return 'Fase in corso: $step';
   }
 
   @override
-  String get offiTimelineQuoted => 'Devis envoyé';
+  String get offiTimelineQuoted => 'Preventivo inviato';
 
   @override
-  String get offiTimelineAccepted => 'Devis accepté';
+  String get offiTimelineAccepted => 'Preventivo accettato';
 
   @override
-  String get offiOrdersTitle => 'Commandes';
+  String get offiOrdersTitle => 'Ordini';
 
   @override
   String offiSegToDo(int count) {
-    return 'À traiter · $count';
+    return 'Da gestire · $count';
   }
 
   @override
   String offiSegOngoing(int count) {
-    return 'En cours · $count';
+    return 'In corso · $count';
   }
 
   @override
   String offiSegDelivered(int count) {
-    return 'Livrées · $count';
+    return 'Consegnati · $count';
   }
 
   @override
-  String get offiEmptyToDo => 'Rien à traiter';
+  String get offiEmptyToDo => 'Niente da gestire';
 
   @override
-  String get offiEmptyOngoing => 'Aucune commande en cours';
+  String get offiEmptyOngoing => 'Nessun ordine in corso';
 
   @override
-  String get offiEmptyDelivered => 'Aucune commande livrée';
+  String get offiEmptyDelivered => 'Nessun ordine consegnato';
 
   @override
   String get offiEmptyBody =>
-      'Les nouvelles ordonnances arrivent ici dès qu’une patiente vous les envoie.';
+      'Le nuove ricette arrivano qui appena una paziente gliele invia.';
 
   @override
-  String get offiTagNew => 'Nouvelle ordonnance';
+  String get offiTagNew => 'Nuova ricetta';
 
   @override
-  String get offiTagQuoteSent => 'Devis envoyé';
+  String get offiTagQuoteSent => 'Preventivo inviato';
 
   @override
-  String get offiTagPaymentToConfirm => 'Paiement à confirmer';
+  String get offiTagPaymentToConfirm => 'Pagamento da confermare';
 
   @override
-  String get offiTagPaymentAwaited => 'Paiement attendu';
+  String get offiTagPaymentAwaited => 'Pagamento atteso';
 
   @override
-  String get offiTagMissingChoice => 'Choix de la patiente attendu';
+  String get offiTagMissingChoice => 'In attesa della scelta della paziente';
 
   @override
-  String get offiTagReadyToGo => 'Prête à partir';
+  String get offiTagReadyToGo => 'Pronto a partire';
 
   @override
-  String get offiTagSearching => 'Recherche d’un coursier';
+  String get offiTagSearching => 'Ricerca di un corriere';
 
   @override
-  String get offiTagCourierComing => 'Coursier en route';
+  String get offiTagCourierComing => 'Corriere in arrivo';
 
   @override
-  String get offiTagInDelivery => 'En livraison';
+  String get offiTagInDelivery => 'In consegna';
 
   @override
-  String get offiTagCourseToPay => 'Course à payer';
+  String get offiTagCourseToPay => 'Corsa da pagare';
 
   @override
-  String get offiTagDelivered => 'Livrée';
+  String get offiTagDelivered => 'Consegnato';
 
   @override
-  String get offiTagCancelled => 'Annulée';
+  String get offiTagCancelled => 'Annullato';
 
   @override
-  String get offiTagRejected => 'Refusée';
+  String get offiTagRejected => 'Rifiutato';
 
   @override
-  String get offiTagExpired => 'Expirée';
+  String get offiTagExpired => 'Scaduto';
 
   @override
-  String get offiTagRefunded => 'Remboursée';
+  String get offiTagRefunded => 'Rimborsato';
 
   @override
   String offiAwaitedOnWallet(String amount) {
-    return '$amount attendus sur votre compte Mobile Money';
+    return '$amount attesi sul Suo conto Mobile Money';
   }
 
   @override
   String offiPaidAt(String amount, String time) {
-    return 'Payée $amount à $time';
+    return 'Pagato $amount alle $time';
   }
 
   @override
-  String get offiNoCourierYet => 'Aucun coursier pour l’instant';
+  String get offiNoCourierYet => 'Nessun corriere per ora';
 
   @override
   String offiDeliveredBy(String time, String courier) {
-    return 'Livrée à $time · $courier';
+    return 'Consegnato alle $time · $courier';
   }
 
   @override
-  String get offiMakeQuote => 'Établir le devis';
+  String get offiMakeQuote => 'Prepara il preventivo';
 
   @override
-  String get offiCheckPayment => 'Vérifier le paiement';
+  String get offiCheckPayment => 'Verifica il pagamento';
 
   @override
-  String get offiAskCourier => 'Demander un coursier';
+  String get offiAskCourier => 'Richiedi un corriere';
 
   @override
   String offiQuoteTitle(String patient) {
-    return 'Devis pour $patient';
+    return 'Preventivo per $patient';
   }
 
   @override
   String offiReceivedAt(String time) {
-    return 'reçue à $time';
+    return 'ricevuta alle $time';
   }
 
   @override
   String offiPrescriptionOf(String patient) {
-    return 'Ordonnance de $patient';
+    return 'Ricetta di $patient';
   }
 
   @override
-  String get offiZoom => 'Agrandir';
+  String get offiZoom => 'Ingrandisci';
 
   @override
-  String get offiOriginalToCollect => 'Ordonnance originale à récupérer';
+  String get offiOriginalToCollect => 'Ricetta originale da ritirare';
 
   @override
   String offiOriginalNotice(String patient) {
-    return '$patient sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à la pharmacie.';
+    return '$patient verrà avvisata: «Prepara l\'originale della tua ricetta per il corriere.» Il corriere lo riporta alla farmacia.';
   }
 
   @override
-  String get offiProducts => 'Produits';
+  String get offiProducts => 'Prodotti';
 
   @override
-  String get offiAddProduct => 'Ajouter un produit';
+  String get offiAddProduct => 'Aggiungi un prodotto';
 
   @override
-  String get offiAddProductTitle => 'Ajouter un produit';
+  String get offiAddProductTitle => 'Aggiungi un prodotto';
 
   @override
-  String get offiEditProduct => 'Modifier le produit';
+  String get offiEditProduct => 'Modifica il prodotto';
 
   @override
-  String get offiRemoveProduct => 'Retirer le produit';
+  String get offiRemoveProduct => 'Rimuovi il prodotto';
 
   @override
-  String get offiProductName => 'Produit';
+  String get offiProductName => 'Prodotto';
 
   @override
-  String get offiProductNameHint => 'Ex. Amoxicilline 500 mg, 12 gélules';
+  String get offiProductNameHint => 'Es. Amoxicillina 500 mg, 12 capsule';
 
   @override
-  String get offiProductQuantity => 'Quantité';
+  String get offiProductQuantity => 'Quantità';
 
   @override
-  String get offiProductUnitPrice => 'Prix unitaire';
+  String get offiProductUnitPrice => 'Prezzo unitario';
 
   @override
-  String get offiAvailable => 'Disponible';
+  String get offiAvailable => 'Disponibile';
 
   @override
-  String get offiUnavailable => 'Indisponible';
+  String get offiUnavailable => 'Non disponibile';
 
   @override
   String get offiAvailableHint =>
-      'Un produit indisponible reste visible sur le devis, sans être compté.';
+      'Un prodotto non disponibile resta visibile sul preventivo, senza essere conteggiato.';
 
   @override
   String offiQuantity(int count) {
@@ -11008,259 +11009,260 @@ class LIt extends L {
   }
 
   @override
-  String get offiSave => 'Enregistrer';
+  String get offiSave => 'Salva';
 
   @override
-  String get offiMedicines => 'Médicaments';
+  String get offiMedicines => 'Medicinali';
 
   @override
-  String get offiCourseAddedByHonam => 'Course, ajoutée par Honam';
+  String get offiCourseAddedByHonam => 'Corsa, aggiunta da Honam';
 
   @override
-  String get offiOriginalReturn => 'Retour de l’original';
+  String get offiOriginalReturn => 'Riconsegna dell\'originale';
 
   @override
-  String get offiTotalToPay => 'Total à payer';
+  String get offiTotalToPay => 'Totale da pagare';
 
   @override
   String get offiCourseNote =>
-      'Le prix de la course est fixé par Honam selon le pays ; vous le reversez au coursier après la livraison.';
+      'Il prezzo della corsa è fissato da Honam in base al paese; Lei lo versa al corriere dopo la consegna.';
 
   @override
   String offiQuoteSend(String patient) {
-    return 'Envoyer le devis à $patient';
+    return 'Invia il preventivo a $patient';
   }
 
   @override
-  String get offiQuoteUpdate => 'Modifier le devis';
+  String get offiQuoteUpdate => 'Modifica il preventivo';
 
   @override
   String offiQuoteSent(String patient) {
-    return 'Devis envoyé à $patient';
+    return 'Preventivo inviato a $patient';
   }
 
   @override
   String get offiQuoteNothingAvailable =>
-      'Aucun produit disponible : refusez plutôt l’ordonnance.';
+      'Nessun prodotto disponibile: rifiuti piuttosto la ricetta.';
 
   @override
   String offiQuoteWaiting(String patient, String date) {
-    return 'Devis envoyé : $patient a jusqu’au $date pour l’accepter.';
+    return 'Preventivo inviato: $patient ha tempo fino al $date per accettarlo.';
   }
 
   @override
-  String get offiRejectPrescription => 'Refuser l’ordonnance';
+  String get offiRejectPrescription => 'Rifiuta la ricetta';
 
   @override
-  String get offiRejectTitle => 'Refuser l’ordonnance';
+  String get offiRejectTitle => 'Rifiuta la ricetta';
 
   @override
   String offiPatientReceivedAt(String patient, String time) {
-    return '$patient · reçue à $time';
+    return '$patient · ricevuta alle $time';
   }
 
   @override
-  String get offiReason => 'Motif';
+  String get offiReason => 'Motivo';
 
   @override
-  String get offiReasonUnavailable => 'Produits indisponibles';
+  String get offiReasonUnavailable => 'Prodotti non disponibili';
 
   @override
   String offiReasonUnavailableHint(String patient) {
-    return '$patient verra d’autres pharmacies proches';
+    return '$patient vedrà altre farmacie vicine';
   }
 
   @override
-  String get offiReasonIllegible => 'Ordonnance illisible ou incomplète';
+  String get offiReasonIllegible => 'Ricetta illeggibile o incompleta';
 
   @override
-  String get offiReasonIllegibleHint => 'Une nouvelle photo suffit souvent';
+  String get offiReasonIllegibleHint => 'Spesso basta una nuova foto';
 
   @override
-  String get offiReasonInPerson => 'Délivrance en personne obligatoire';
+  String get offiReasonInPerson => 'Dispensazione di persona obbligatoria';
 
   @override
   String offiReasonInPersonHint(String patient) {
-    return '$patient pourra la retirer à la pharmacie';
+    return '$patient potrà ritirarla in farmacia';
   }
 
   @override
-  String get offiReasonExpired => 'Ordonnance périmée ou douteuse';
+  String get offiReasonExpired => 'Ricetta scaduta o dubbia';
 
   @override
-  String get offiReasonExpiredHint => 'À présenter en personne à un pharmacien';
+  String get offiReasonExpiredHint =>
+      'Da presentare di persona a un farmacista';
 
   @override
-  String get offiReasonOutOfZone => 'Hors de votre zone de livraison';
+  String get offiReasonOutOfZone => 'Fuori dalla Sua zona di consegna';
 
   @override
   String offiReasonOutOfZoneHint(String patient) {
-    return '$patient verra des pharmacies plus proches';
+    return '$patient vedrà farmacie più vicine';
   }
 
   @override
-  String get offiReasonOther => 'Autre motif';
+  String get offiReasonOther => 'Altro motivo';
 
   @override
-  String get offiReasonOtherHint => 'Expliquez-le dans le message';
+  String get offiReasonOtherHint => 'Lo spieghi nel messaggio';
 
   @override
   String offiMessageFor(String patient) {
-    return 'Message pour $patient';
+    return 'Messaggio per $patient';
   }
 
   @override
   String offiRejectMsgUnavailable(String patient) {
-    return 'Bonjour $patient, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des pharmacies proches qui peuvent vous servir.';
+    return 'Buongiorno $patient, oggi non abbiamo tutti i prodotti della Sua ricetta. Honam Le propone farmacie vicine che possono servirLa.';
   }
 
   @override
   String offiRejectMsgIllegible(String patient) {
-    return 'Bonjour $patient, votre ordonnance est illisible ou incomplète sur la photo. Pouvez-vous la renvoyer, bien à plat et nette ?';
+    return 'Buongiorno $patient, nella foto la Sua ricetta è illeggibile o incompleta. Può inviarla di nuovo, ben distesa e nitida?';
   }
 
   @override
   String offiRejectMsgInPerson(String patient) {
-    return 'Bonjour $patient, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à la pharmacie.';
+    return 'Buongiorno $patient, questo trattamento deve essere dispensato di persona. Può venire a ritirarlo in farmacia.';
   }
 
   @override
   String offiRejectMsgExpired(String patient) {
-    return 'Bonjour $patient, cette ordonnance est périmée ou nous ne pouvons pas la valider à distance. Présentez-la en personne à un pharmacien.';
+    return 'Buongiorno $patient, questa ricetta è scaduta o non possiamo convalidarla a distanza. La presenti di persona a un farmacista.';
   }
 
   @override
   String offiRejectMsgOutOfZone(String patient) {
-    return 'Bonjour $patient, votre adresse est hors de notre zone de livraison. Honam vous propose des pharmacies plus proches.';
+    return 'Buongiorno $patient, il Suo indirizzo è fuori dalla nostra zona di consegna. Honam Le propone farmacie più vicine.';
   }
 
   @override
   String offiRejectMsgOther(String patient) {
-    return 'Bonjour $patient, nous ne pouvons pas servir cette ordonnance : ';
+    return 'Buongiorno $patient, non possiamo evadere questa ricetta: ';
   }
 
   @override
-  String get offiAskNewPhoto => 'Plutôt demander une nouvelle photo';
+  String get offiAskNewPhoto => 'Chiedi piuttosto una nuova foto';
 
   @override
   String offiAskPhotoMessage(String patient) {
-    return 'Bonjour $patient, la photo de votre ordonnance n’est pas lisible. Pouvez-vous en envoyer une nouvelle, bien à plat et nette ?';
+    return 'Buongiorno $patient, la foto della Sua ricetta non è leggibile. Può inviarne una nuova, ben distesa e nitida?';
   }
 
   @override
   String offiMessageSentTo(String patient) {
-    return 'Message envoyé à $patient';
+    return 'Messaggio inviato a $patient';
   }
 
   @override
   String offiRejectAndNotify(String patient) {
-    return 'Refuser et prévenir $patient';
+    return 'Rifiuta e avvisa $patient';
   }
 
   @override
-  String get offiRejectedTitle => 'Ordonnance refusée';
+  String get offiRejectedTitle => 'Ricetta rifiutata';
 
   @override
-  String get offiExpiredTitle => 'Devis expiré';
+  String get offiExpiredTitle => 'Preventivo scaduto';
 
   @override
   String get offiExpiredBody =>
-      'Le devis n’a pas été accepté à temps : la commande est close, sans rien à rembourser.';
+      'Il preventivo non è stato accettato in tempo: l\'ordine è chiuso, senza nulla da rimborsare.';
 
   @override
   String offiPatientNotifiedAt(String patient, String time) {
-    return '$patient · prévenue à $time';
+    return '$patient · avvisata alle $time';
   }
 
   @override
   String offiRejectedNothingPaid(String patient) {
-    return '$patient n’a rien payé : il n’y a rien à rembourser.';
+    return '$patient non ha pagato nulla: non c\'è niente da rimborsare.';
   }
 
   @override
   String offiMessageSentToTitle(String patient) {
-    return 'Message envoyé à $patient';
+    return 'Messaggio inviato a $patient';
   }
 
   @override
-  String get offiWhatNext => 'Ce qui se passe ensuite';
+  String get offiWhatNext => 'Cosa succede dopo';
 
   @override
   String offiNext1(String patient) {
-    return '$patient reçoit votre message et le motif.';
+    return '$patient riceve il Suo messaggio e il motivo.';
   }
 
   @override
   String get offiNext2 =>
-      'Honam lui propose les pharmacies ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.';
+      'Honam le propone le farmacie aperte più vicine: lei vi rinvia la ricetta con un gesto.';
 
   @override
   String get offiNext3 =>
-      'La commande passe dans votre historique, avec son motif.';
+      'L\'ordine passa nella Sua cronologia, con il motivo.';
 
   @override
   String offiPaymentTitle(String patient) {
-    return 'Paiement de $patient';
+    return 'Pagamento di $patient';
   }
 
   @override
-  String get offiPaymentPendingTitle => 'Paiement en attente';
+  String get offiPaymentPendingTitle => 'Pagamento in attesa';
 
   @override
   String offiQuoteSentAt(String time) {
-    return 'Devis envoyé à $time';
+    return 'Preventivo inviato alle $time';
   }
 
   @override
   String offiPatientRemindedAt(String patient, String time) {
-    return '$patient · relancée à $time';
+    return '$patient · sollecitata alle $time';
   }
 
   @override
-  String get offiAmountAwaited => 'Montant attendu';
+  String get offiAmountAwaited => 'Importo atteso';
 
   @override
   String offiOnYourWallet(String wallet) {
-    return 'Sur votre compte Mobile Money · $wallet';
+    return 'Sul Suo conto Mobile Money · $wallet';
   }
 
   @override
-  String get offiPending => 'En attente';
+  String get offiPending => 'In attesa';
 
   @override
   String offiPatientDeclaredPaid(String patient, String time) {
-    return '$patient a signalé son paiement à $time';
+    return '$patient ha segnalato il pagamento alle $time';
   }
 
   @override
   String get offiCheckBeforeValidating =>
-      'Vérifiez la réception dans votre application Mobile Money ou dans le SMS de l’opérateur avant de valider. L’argent ne passe pas par Pokou.';
+      'Verifichi la ricezione nella Sua app Mobile Money o nell\'SMS dell\'operatore prima di convalidare. Il denaro non passa da Pokou.';
 
   @override
-  String get offiFollowUp => 'Suivi';
+  String get offiFollowUp => 'Monitoraggio';
 
   @override
-  String get offiOrder => 'Commande';
+  String get offiOrder => 'Ordine';
 
   @override
-  String get offiCourse => 'Course';
+  String get offiCourse => 'Corsa';
 
   @override
   String offiOtherNumberNote(String patient) {
-    return 'Si $patient a payé sur un autre numéro, seul son opérateur peut récupérer l’argent : il ne passe jamais par Pokou.';
+    return 'Se $patient ha pagato su un altro numero, solo il suo operatore può recuperare il denaro: non passa mai da Pokou.';
   }
 
   @override
-  String get offiPaymentReceived => 'Paiement reçu, je prépare';
+  String get offiPaymentReceived => 'Pagamento ricevuto, preparo';
 
   @override
-  String get offiPaymentFinallyReceived => 'Paiement reçu finalement';
+  String get offiPaymentFinallyReceived => 'Pagamento ricevuto alla fine';
 
   @override
-  String get offiNotYetReceived => 'Pas encore reçu';
+  String get offiNotYetReceived => 'Non ancora ricevuto';
 
   @override
-  String get offiConfirmPaymentTitle => 'Paiement reçu ?';
+  String get offiConfirmPaymentTitle => 'Pagamento ricevuto?';
 
   @override
   String offiConfirmPaymentBody(String amount) {
@@ -11268,80 +11270,80 @@ class LIt extends L {
   }
 
   @override
-  String get offiConfirmPaymentYes => 'Oui, reçu';
+  String get offiConfirmPaymentYes => 'Sì, ricevuto';
 
   @override
-  String get offiCancelOrder => 'Annuler la commande';
+  String get offiCancelOrder => 'Annulla l\'ordine';
 
   @override
-  String get offiCancelOrderTitle => 'Annuler la commande ?';
+  String get offiCancelOrderTitle => 'Annullare l\'ordine?';
 
   @override
-  String get offiCancelOrderYes => 'Annuler la commande';
+  String get offiCancelOrderYes => 'Annulla l\'ordine';
 
   @override
   String get offiCancelUnpaidBody =>
-      'Rien n’a été reçu : la commande est close sans remboursement, et la patiente est prévenue.';
+      'Non è stato ricevuto nulla: l\'ordine è chiuso senza rimborso e la paziente viene avvisata.';
 
   @override
-  String get offiCancelUnpaidReason => 'Paiement non reçu par la pharmacie';
+  String get offiCancelUnpaidReason => 'Pagamento non ricevuto dalla farmacia';
 
   @override
-  String get offiPaymentMissingTitle => 'Paiement non reçu';
+  String get offiPaymentMissingTitle => 'Pagamento non ricevuto';
 
   @override
   String offiPatientAwaits(String patient, String amount) {
-    return '$patient · $amount attendus';
+    return '$patient · $amount attesi';
   }
 
   @override
   String offiWhatPatientSaid(String patient) {
-    return 'Ce qu’a signalé $patient';
+    return 'Cosa ha segnalato $patient';
   }
 
   @override
-  String get offiTime => 'Heure';
+  String get offiTime => 'Ora';
 
   @override
-  String get offiAmount => 'Montant';
+  String get offiAmount => 'Importo';
 
   @override
-  String get offiWhatYouSee => 'Ce que vous constatez';
+  String get offiWhatYouSee => 'Cosa constata';
 
   @override
-  String get offiNothingReceived => 'Rien reçu';
+  String get offiNothingReceived => 'Niente ricevuto';
 
   @override
   String offiNothingReceivedHint(String patient) {
-    return '$patient doit vérifier le numéro et le montant';
+    return '$patient deve verificare numero e importo';
   }
 
   @override
-  String get offiDifferentAmount => 'Montant différent reçu';
+  String get offiDifferentAmount => 'Ricevuto un importo diverso';
 
   @override
   String offiDifferentAmountHint(String patient) {
-    return 'Indiquez-le : $patient devra payer le reste';
+    return 'Lo indichi: $patient dovrà pagare il resto';
   }
 
   @override
-  String get offiAmountReceived => 'Montant reçu';
+  String get offiAmountReceived => 'Importo ricevuto';
 
   @override
   String get offiDontPrepareYet =>
-      'Ne préparez rien tant que l’argent n’apparaît pas sur votre compte. Une capture d’écran ou un SMS transféré ne prouvent pas un paiement.';
+      'Non prepari nulla finché il denaro non compare sul Suo conto. Uno screenshot o un SMS inoltrato non provano un pagamento.';
 
   @override
   String offiNotifyPatient(String patient) {
-    return 'Prévenir $patient';
+    return 'Avvisa $patient';
   }
 
   @override
-  String get offiWaitMore => 'Attendre encore';
+  String get offiWaitMore => 'Attendi ancora';
 
   @override
   String offiNotReceivedMessage(String patient, String amount, String wallet) {
-    return 'Bonjour $patient, la pharmacie n’a pas reçu vos $amount sur $wallet. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.';
+    return 'Buongiorno $patient, la farmacia non ha ricevuto i Suoi $amount su $wallet. Verifichi numero e importo, poi invii di nuovo il riferimento del pagamento.';
   }
 
   @override
@@ -11351,654 +11353,656 @@ class LIt extends L {
     String expected,
     String rest,
   ) {
-    return 'Bonjour $patient, la pharmacie a reçu $received au lieu de $expected. Il reste $rest à payer pour que nous préparions votre commande.';
+    return 'Buongiorno $patient, la farmacia ha ricevuto $received invece di $expected. Restano $rest da pagare perché possiamo preparare il Suo ordine.';
   }
 
   @override
   String offiPreparationTitle(String patient) {
-    return 'Préparation de $patient';
+    return 'Preparazione per $patient';
   }
 
   @override
-  String get offiProductsToPrepare => 'Produits à préparer';
+  String get offiProductsToPrepare => 'Prodotti da preparare';
 
   @override
-  String get offiMissing => 'Manquant';
+  String get offiMissing => 'Mancante';
 
   @override
-  String get offiMissingProduct => 'Produit manquant';
+  String get offiMissingProduct => 'Prodotto mancante';
 
   @override
   String offiMissingReason(String names) {
-    return 'Manquant : $names';
+    return 'Mancante: $names';
   }
 
   @override
   String offiHonamProposes(String patient) {
-    return 'Honam propose à $patient';
+    return 'Honam propone a $patient';
   }
 
   @override
-  String get offiReceiveRest => 'Recevoir le reste';
+  String get offiReceiveRest => 'Ricevere il resto';
 
   @override
-  String get offiReceiveRestHint => 'Les autres produits sont livrés';
+  String get offiReceiveRestHint => 'Gli altri prodotti vengono consegnati';
 
   @override
-  String get offiCancelAll => 'Tout annuler';
+  String get offiCancelAll => 'Annullare tutto';
 
   @override
-  String get offiCancelAllHint => 'Et commander ailleurs';
+  String get offiCancelAllHint => 'E ordinare altrove';
 
   @override
-  String get offiRefunded => 'remboursés';
+  String get offiRefunded => 'rimborsati';
 
   @override
   String offiWaitingChoice(String patient) {
-    return 'En attente du choix de $patient';
+    return 'In attesa della scelta di $patient';
   }
 
   @override
-  String get offiWaitingChoiceShort => 'Choix attendu';
+  String get offiWaitingChoiceShort => 'Scelta attesa';
 
   @override
-  String get offiPatientKeeps => 'Reçoit le reste';
+  String get offiPatientKeeps => 'Riceve il resto';
 
   @override
   String offiRefundToDo(String amount, String patient) {
-    return 'Rembourser $amount à $patient';
+    return 'Rimborsa $amount a $patient';
   }
 
   @override
   String offiRefundConfirmedShort(String amount) {
-    return 'Remboursement de $amount confirmé';
+    return 'Rimborso di $amount confermato';
   }
 
   @override
   String get offiNoCourierYetNote =>
-      'Aucun coursier n’a encore été appelé : il ne l’est qu’une fois la commande prête. Un manque se signale maintenant, pas après.';
+      'Nessun corriere è stato ancora chiamato: lo si chiama solo quando l\'ordine è pronto. Una mancanza si segnala adesso, non dopo.';
 
   @override
-  String get offiCancelWholeOrder => 'Annuler toute la commande';
+  String get offiCancelWholeOrder => 'Annulla tutto l\'ordine';
 
   @override
   String offiCancelPaidBody(String patient, String amount) {
-    return '$patient sera remboursée de $amount en totalité, sous 2 h, uniquement sur le numéro qui a payé.';
+    return '$patient verrà rimborsata di $amount per intero, entro 2 h, solo sul numero che ha pagato.';
   }
 
   @override
   String get offiCancelPaidReason =>
-      'Commande annulée par la pharmacie ; remboursement complet';
+      'Ordine annullato dalla farmacia; rimborso completo';
 
   @override
   String offiRefundTitle(String patient) {
-    return 'Rembourser $patient';
+    return 'Rimborsa $patient';
   }
 
   @override
   String offiCancelledAt(String time) {
-    return 'Commande annulée à $time';
+    return 'Ordine annullato alle $time';
   }
 
   @override
   String offiRequestedAt(String time) {
-    return 'Demandé à $time';
+    return 'Richiesto alle $time';
   }
 
   @override
   String offiPatientKeepsRest(String patient) {
-    return '$patient reçoit le reste';
+    return '$patient riceve il resto';
   }
 
   @override
   String offiPatientCancelsAll(String patient) {
-    return '$patient préfère tout annuler';
+    return '$patient preferisce annullare tutto';
   }
 
   @override
-  String get offiToRefund => 'À rembourser';
+  String get offiToRefund => 'Da rimborsare';
 
   @override
   String offiOnTheirNumber(String phone) {
-    return 'Sur son numéro · $phone';
+    return 'Sul suo numero · $phone';
   }
 
   @override
-  String get offiTheNumberThatPaid => 'Le numéro qui vous a payé';
+  String get offiTheNumberThatPaid => 'Il numero che L\'ha pagata';
 
   @override
-  String get offiCopyNumber => 'Copier le numéro';
+  String get offiCopyNumber => 'Copia il numero';
 
   @override
   String get offiRefundOnlyThisNumber =>
-      'Remboursez uniquement ce numéro, même si quelqu’un vous en donne un autre.';
+      'Rimborsi solo questo numero, anche se qualcuno gliene indica un altro.';
 
   @override
-  String get offiTransferReference => 'Référence du transfert';
+  String get offiTransferReference => 'Riferimento del trasferimento';
 
   @override
-  String get offiTransferReferenceHint =>
-      'Elle figure dans le SMS de confirmation';
+  String get offiTransferReferenceHint => 'Si trova nell\'SMS di conferma';
 
   @override
   String offiRefundBefore(String time, String patient, String amount) {
-    return 'À faire avant $time. $patient doit recevoir $amount : si des frais s’appliquent, ils sont pour vous.';
+    return 'Da fare entro le $time. $patient deve ricevere $amount: se ci sono commissioni, sono a Suo carico.';
   }
 
   @override
   String offiIRefunded(String patient) {
-    return 'J’ai remboursé $patient';
+    return 'Ho rimborsato $patient';
   }
 
   @override
   String offiWaitingPatientConfirm(String patient) {
-    return 'En attente de la confirmation de $patient';
+    return 'In attesa della conferma di $patient';
   }
 
   @override
-  String get offiCancelledTitle => 'Commande annulée';
+  String get offiCancelledTitle => 'Ordine annullato';
 
   @override
   String offiPatientCancelledAt(String patient, String time) {
-    return '$patient · annulée à $time';
+    return '$patient · annullato alle $time';
   }
 
   @override
-  String get offiRefundConfirmed => 'Remboursement confirmé';
+  String get offiRefundConfirmed => 'Rimborso confermato';
 
   @override
   String offiRefundSentTo(String amount, String patient) {
-    return '$amount envoyés à $patient';
+    return '$amount inviati a $patient';
   }
 
   @override
   String offiRefundSentToAt(String amount, String patient, String time) {
-    return '$amount envoyés à $patient à $time';
+    return '$amount inviati a $patient alle $time';
   }
 
   @override
   String offiReference(String reference) {
-    return 'Réf. $reference';
+    return 'Rif. $reference';
   }
 
   @override
   String offiPatientConfirmedAt(String patient, String time) {
-    return '$patient a confirmé la réception à $time';
+    return '$patient ha confermato la ricezione alle $time';
   }
 
   @override
   String get offiCancelledNothingPaid =>
-      'Commande annulée avant paiement : rien à rembourser.';
+      'Ordine annullato prima del pagamento: niente da rimborsare.';
 
   @override
   String offiCollectedFrom(String patient) {
-    return 'Encaissé auprès de $patient';
+    return 'Incassato da $patient';
   }
 
   @override
   String offiRefundedTo(String patient) {
-    return 'Remboursé à $patient';
+    return 'Rimborsato a $patient';
   }
 
   @override
-  String get offiCourseNoCourier => 'Course, aucun coursier appelé';
+  String get offiCourseNoCourier => 'Corsa, nessun corriere chiamato';
 
   @override
-  String get offiLeftForPharmacy => 'Reste pour la pharmacie';
+  String get offiLeftForPharmacy => 'Resta alla farmacia';
 
   @override
-  String get offiWhatHonamKeeps => 'Ce que retient Honam';
+  String get offiWhatHonamKeeps => 'Quanto trattiene Honam';
 
   @override
   String offiKeptInHistory(String reason) {
-    return 'La commande reste dans votre historique avec son motif : $reason';
+    return 'L\'ordine resta nella Sua cronologia con il motivo: $reason';
   }
 
   @override
-  String get offiAskCourierTitle => 'Demander un coursier';
+  String get offiAskCourierTitle => 'Richiedi un corriere';
 
   @override
   String offiOrderOf(String patient, String address) {
-    return 'Commande de $patient · $address';
+    return 'Ordine di $patient · $address';
   }
 
   @override
-  String get offiSearching => 'Recherche en cours…';
+  String get offiSearching => 'Ricerca in corso…';
 
   @override
   String offiSince(int minutes, int seconds) {
-    return 'Depuis $minutes min $seconds';
+    return 'Da $minutes min $seconds';
   }
 
   @override
-  String get offiProposedAttached => 'Proposée à vos coursiers rattachés';
+  String get offiProposedAttached => 'Proposta ai Suoi corrieri abituali';
 
   @override
   String offiProposedAttachedHint(int minutes) {
-    return 'Ils la voient $minutes min avant les autres';
+    return 'La vedono $minutes min prima degli altri';
   }
 
   @override
-  String get offiProposedZone => 'Proposée aux coursiers de la zone';
+  String get offiProposedZone => 'Proposta ai corrieri della zona';
 
   @override
-  String get offiCourierAccepts => 'Un coursier accepte';
+  String get offiCourierAccepts => 'Un corriere accetta';
 
   @override
   String get offiCourierAcceptsHint =>
-      'Vous voyez son nom, et l’écran passe à la livraison';
+      'Vede il suo nome e la schermata passa alla consegna';
 
   @override
-  String get offiCoursePaidToCourier => 'Course payée au coursier';
+  String get offiCoursePaidToCourier => 'Corsa pagata al corriere';
 
   @override
-  String get offiBy => 'Par';
+  String get offiBy => 'Da';
 
   @override
-  String get offiByYourWallet => 'Votre pharmacie, sur son compte Mobile Money';
+  String get offiByYourWallet =>
+      'La Sua farmacia, dal proprio conto Mobile Money';
 
   @override
   String offiSealedNote(String patient) {
-    return 'Le colis reste fermé, au nom de $patient. Le coursier ne voit ni l’ordonnance ni les produits.';
+    return 'Il pacco resta chiuso, a nome di $patient. Il corriere non vede né la ricetta né i prodotti.';
   }
 
   @override
-  String get offiNoCourierTitle => 'Aucun coursier disponible';
+  String get offiNoCourierTitle => 'Nessun corriere disponibile';
 
   @override
   String offiNoCourierBody(int minutes) {
-    return 'Aucun coursier n’a accepté la course depuis $minutes minutes.';
+    return 'Nessun corriere ha accettato la corsa da $minutes minuti.';
   }
 
   @override
-  String get offiRetrySearch => 'Actualiser la recherche';
+  String get offiRetrySearch => 'Aggiorna la ricerca';
 
   @override
-  String get offiProposePickupTitle => 'Proposer le retrait à la pharmacie';
+  String get offiProposePickupTitle => 'Proponi il ritiro in farmacia';
 
   @override
   String offiProposePickupBody(String patient, String amount) {
-    return '$patient est prévenue. Si elle accepte de venir, vous lui remboursez la course de $amount.';
+    return '$patient viene avvisata. Se accetta di venire, Lei le rimborsa la corsa di $amount.';
   }
 
   @override
-  String get offiProposePickup => 'Proposer le retrait';
+  String get offiProposePickup => 'Proponi il ritiro';
 
   @override
   String offiPickupMessage(String patient, String amount) {
-    return 'Bonjour $patient, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à la pharmacie : nous vous rembourserons alors la course de $amount.';
+    return 'Buongiorno $patient, al momento non c\'è nessun corriere disponibile. Può ritirare il Suo ordine in farmacia: in quel caso Le rimborseremo la corsa di $amount.';
   }
 
   @override
-  String get offiInviteCouriers => 'Inviter vos livreurs habituels';
+  String get offiInviteCouriers => 'Invita i Suoi fattorini abituali';
 
   @override
-  String get offiBackToOrders => 'Retour aux commandes';
+  String get offiBackToOrders => 'Torna agli ordini';
 
   @override
   String offiDeliveryTitle(String patient) {
-    return 'Livraison de $patient';
+    return 'Consegna per $patient';
   }
 
   @override
-  String get offiVerifiedCourier => 'Coursier vérifié';
+  String get offiVerifiedCourier => 'Corriere verificato';
 
   @override
   String offiAcceptedAt(String time) {
-    return 'A accepté la course à $time.';
+    return 'Ha accettato la corsa alle $time.';
   }
 
   @override
-  String get offiWrite => 'Écrire';
+  String get offiWrite => 'Scrivi';
 
   @override
-  String get offiHandover => 'Remise du colis';
+  String get offiHandover => 'Consegna del pacco';
 
   @override
   String offiCheckSealed(String patient) {
-    return 'Sachet fermé, au nom de $patient.';
+    return 'Sacchetto chiuso, a nome di $patient.';
   }
 
   @override
-  String get offiCheckDosage => 'Posologie notée sur chaque boîte';
+  String get offiCheckDosage => 'Posologia annotata su ogni confezione';
 
   @override
-  String get offiCheckPhoto => 'La personne au comptoir est celle de la photo';
+  String get offiCheckPhoto => 'La persona al banco è quella della foto';
 
   @override
-  String get offiAfterDelivery => 'Après la livraison';
+  String get offiAfterDelivery => 'Dopo la consegna';
 
   @override
   String offiAfterDeliveryBody(String patient, String courier) {
-    return '$patient donne son code à $courier, qui le saisit dans Honam : la commande se clôt.';
+    return '$patient dà il suo codice a $courier, che lo inserisce in Honam: l\'ordine si chiude.';
   }
 
   @override
   String offiCourseToPay(String courier) {
-    return 'Course à payer à $courier';
+    return 'Corsa da pagare a $courier';
   }
 
   @override
   String offiHandedTo(String courier) {
-    return 'Colis remis à $courier';
+    return 'Pacco consegnato a $courier';
   }
 
   @override
-  String get offiFollowDelivery => 'Suivre la livraison';
+  String get offiFollowDelivery => 'Segui la consegna';
 
   @override
-  String get offiReportDefault => 'Signaler un défaut du coursier';
+  String get offiReportDefault => 'Segnala un\'inadempienza del corriere';
 
   @override
   String offiHandedAt(String courier, String time) {
-    return 'Colis remis à $courier à $time';
+    return 'Pacco consegnato a $courier alle $time';
   }
 
   @override
   String get offiTrackingNote =>
-      'Position mise à jour toutes les 15 secondes, visible jusqu’à la saisie du code. Elle n’est pas conservée après la livraison.';
+      'Posizione aggiornata ogni 15 secondi, visibile fino all\'inserimento del codice. Non viene conservata dopo la consegna.';
 
   @override
   String offiDeliveredTo(String patient) {
-    return 'Livrée à $patient';
+    return 'Consegnato a $patient';
   }
 
   @override
   String offiCodeEnteredBy(String courier, String time) {
-    return 'Code saisi par $courier à $time';
+    return 'Codice inserito da $courier alle $time';
   }
 
   @override
-  String get offiToSettle => 'À régler';
+  String get offiToSettle => 'Da saldare';
 
   @override
   String offiPayCourierOn(String courier) {
-    return 'Payez $courier sur son compte Mobile Money :';
+    return 'Paghi $courier sul suo conto Mobile Money:';
   }
 
   @override
-  String get offiNoFeeOnPayment => 'Pokou ne prélève rien sur ce paiement.';
+  String get offiNoFeeOnPayment =>
+      'Pokou non trattiene nulla su questo pagamento.';
 
   @override
   String offiPaidToCourier(String courier) {
-    return 'Course reversée à $courier';
+    return 'Corsa versata a $courier';
   }
 
   @override
   String offiIPaid(String courier) {
-    return 'J’ai payé $courier';
+    return 'Ho pagato $courier';
   }
 
   @override
   String offiWaitingCourierConfirm(String courier) {
-    return 'En attente de la confirmation de $courier';
+    return 'In attesa della conferma di $courier';
   }
 
   @override
-  String get offiOriginal => 'Ordonnance originale';
+  String get offiOriginal => 'Ricetta originale';
 
   @override
-  String get offiOriginalBack => 'Reçue';
+  String get offiOriginalBack => 'Ricevuta';
 
   @override
   String offiOriginalCollected(String courier, String time) {
-    return 'Récupérée par $courier à $time, à rapporter à son prochain passage.';
+    return 'Ritirata da $courier alle $time, da riportare al suo prossimo passaggio.';
   }
 
   @override
   String offiOriginalWithCourier(String courier) {
-    return 'Chez $courier, à rapporter à son prochain passage.';
+    return 'Presso $courier, da riportare al suo prossimo passaggio.';
   }
 
   @override
   String offiOriginalReturnedAt(String date) {
-    return 'Rapportée à la pharmacie le $date.';
+    return 'Riportata in farmacia il $date.';
   }
 
   @override
-  String get offiOriginalReceived => 'Original reçu';
+  String get offiOriginalReceived => 'Originale ricevuto';
 
   @override
-  String get offiClosedTitle => 'Commande close';
+  String get offiClosedTitle => 'Ordine chiuso';
 
   @override
   String offiPatientDeliveredAt(String patient, String time) {
-    return '$patient · livrée à $time';
+    return '$patient · consegnato alle $time';
   }
 
   @override
-  String get offiCourseSettled => 'Course réglée';
+  String get offiCourseSettled => 'Corsa saldata';
 
   @override
   String offiCourseSettledBody(String amount, String courier, String time) {
-    return '$amount payés à $courier ; $courier a confirmé la réception à $time.';
+    return '$amount pagati a $courier; $courier ha confermato la ricezione alle $time.';
   }
 
   @override
-  String get offiReportDeliveryDefault => 'Signaler un défaut de livraison';
+  String get offiReportDeliveryDefault => 'Segnala un problema di consegna';
 
   @override
-  String get offiCouriersTitle => 'Vos coursiers';
+  String get offiCouriersTitle => 'I Suoi corrieri';
 
   @override
-  String get offiInviteYourCouriers => 'Invitez vos livreurs habituels';
+  String get offiInviteYourCouriers => 'Inviti i Suoi fattorini abituali';
 
   @override
   String offiInviteYourCouriersBody(int minutes) {
-    return 'Vos courses leur sont proposées en premier, pendant $minutes min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres pharmacies. Ils doivent être coursiers Pokou validés.';
+    return 'Le Sue corse vengono proposte prima a loro, per $minutes min, prima degli altri corrieri della zona. Restano liberi di accettare altre farmacie. Devono essere corrieri Pokou convalidati.';
   }
 
   @override
-  String get offiNoAttachedCourier => 'Aucun coursier rattaché pour l’instant.';
+  String get offiNoAttachedCourier => 'Nessun corriere abituale per ora.';
 
   @override
   String offiDefaults(int count) {
-    return '$count défaut(s)';
+    return '$count inadempienza/e';
   }
 
   @override
   String offiUnpaidCourses(int count) {
-    return '$count course(s) à payer';
+    return '$count corsa/e da pagare';
   }
 
   @override
   String offiCoursesCount(int count) {
-    return '$count courses';
+    return '$count corse';
   }
 
   @override
-  String get offiAttached => 'Rattaché';
+  String get offiAttached => 'Abituale';
 
   @override
-  String get offiCourierSuspended => 'Suspendu';
+  String get offiCourierSuspended => 'Sospeso';
 
   @override
-  String get offiShareLink => 'Partager le lien';
+  String get offiShareLink => 'Condividi il link';
 
   @override
-  String get offiAttachByNumber => 'Rattacher';
+  String get offiAttachByNumber => 'Associa';
 
   @override
-  String get offiAttachHint => 'Le numéro d’un coursier Pokou déjà validé.';
+  String get offiAttachHint =>
+      'Il numero di un corriere Pokou già convalidato.';
 
   @override
-  String get offiCourierNumber => 'Numéro du coursier';
+  String get offiCourierNumber => 'Numero del corriere';
 
   @override
-  String get offiAttach => 'Rattacher';
+  String get offiAttach => 'Associa';
 
   @override
-  String get offiCourierAttached => 'Coursier rattaché';
+  String get offiCourierAttached => 'Corriere associato';
 
   @override
   String get offiCouriersNote =>
-      'Sans coursier rattaché disponible, la course part aux coursiers de la zone, comme d’habitude.';
+      'Se nessun corriere abituale è disponibile, la corsa va ai corrieri della zona, come sempre.';
 
   @override
-  String get offiDetachHint => 'Appui long sur un coursier pour le retirer.';
+  String get offiDetachHint => 'Tenga premuto su un corriere per rimuoverlo.';
 
   @override
   String offiDetachTitle(String name) {
-    return 'Retirer $name ?';
+    return 'Rimuovere $name?';
   }
 
   @override
-  String get offiDetachBody => 'Il ne verra plus vos courses en premier.';
+  String get offiDetachBody => 'Non vedrà più per primo le Sue corse.';
 
   @override
-  String get offiDetach => 'Retirer';
+  String get offiDetach => 'Rimuovi';
 
   @override
   String offiCourierInviteText(String pharmacy) {
-    return 'Livre pour $pharmacy avec Honam : installe Pokou et deviens coursier';
+    return 'Consegna per $pharmacy con Honam: installa Pokou e diventa corriere';
   }
 
   @override
   String offiChatSubtitle(String patient) {
-    return 'Coursier vérifié · course de $patient';
+    return 'Corriere verificato · corsa di $patient';
   }
 
   @override
   String offiChatNotice(String patient) {
-    return 'Discussion entre la pharmacie et le coursier, liée à la course de $patient. La patiente ne la voit pas. Les numéros restent masqués.';
+    return 'Chat tra la farmacia e il corriere, legata alla corsa di $patient. La paziente non la vede. I numeri restano nascosti.';
   }
 
   @override
-  String get offiQuickReady => 'Le colis est prêt';
+  String get offiQuickReady => 'Il pacco è pronto';
 
   @override
-  String get offiQuickWhere => 'Où êtes-vous ?';
+  String get offiQuickWhere => 'Dove si trova?';
 
   @override
-  String get offiQuickThanks => 'Merci';
+  String get offiQuickThanks => 'Grazie';
 
   @override
   String offiWriteTo(String courier) {
-    return 'Écrire à $courier…';
+    return 'Scrivi a $courier…';
   }
 
   @override
-  String get offiSend => 'Envoyer';
+  String get offiSend => 'Invia';
 
   @override
-  String get offiDefectTitle => 'Signaler un défaut';
+  String get offiDefectTitle => 'Segnala un\'inadempienza';
 
   @override
   String offiCourseOf(String courier, String date) {
-    return 'Course de $courier · $date';
+    return 'Corsa di $courier · $date';
   }
 
   @override
-  String get offiWhatHappened => 'Que s’est-il passé ?';
+  String get offiWhatHappened => 'Cosa è successo?';
 
   @override
-  String get offiDefectNoShow => 'Coursier jamais venu';
+  String get offiDefectNoShow => 'Corriere mai arrivato';
 
   @override
-  String get offiDefectLate => 'Retard important, sans prévenir';
+  String get offiDefectLate => 'Grave ritardo, senza avvisare';
 
   @override
-  String get offiDefectDamaged => 'Colis ouvert ou abîmé';
+  String get offiDefectDamaged => 'Pacco aperto o danneggiato';
 
   @override
-  String get offiDefectOriginal => 'Original de l’ordonnance non rapporté';
+  String get offiDefectOriginal => 'Originale della ricetta non riportato';
 
   @override
-  String get offiDefectBehaviour => 'Comportement inapproprié';
+  String get offiDefectBehaviour => 'Comportamento inappropriato';
 
   @override
-  String get offiDetails => 'Précisions';
+  String get offiDetails => 'Dettagli';
 
   @override
   String offiDefectNoteOngoing(String courier) {
-    return 'Le défaut est compté à $courier et la commande revient à « prête » pour un autre coursier. Au 3e défaut, le compte coursier est suspendu.';
+    return 'L\'inadempienza viene conteggiata a $courier e l\'ordine torna «pronto» per un altro corriere. Alla 3ª inadempienza, l\'account corriere viene sospeso.';
   }
 
   @override
   String offiDefectNoteDelivered(String courier) {
-    return 'Le défaut est compté à $courier. Au 3e défaut, le compte coursier est suspendu.';
+    return 'L\'inadempienza viene conteggiata a $courier. Alla 3ª inadempienza, l\'account corriere viene sospeso.';
   }
 
   @override
-  String get offiSendReport => 'Envoyer le signalement';
+  String get offiSendReport => 'Invia la segnalazione';
 
   @override
-  String get offiDefaultSent => 'Signalement envoyé';
+  String get offiDefaultSent => 'Segnalazione inviata';
 
   @override
-  String get offiHistoryTitle => 'Historique';
+  String get offiHistoryTitle => 'Cronologia';
 
   @override
-  String get offiPreviousMonth => 'Mois précédent';
+  String get offiPreviousMonth => 'Mese precedente';
 
   @override
-  String get offiNextMonth => 'Mois suivant';
+  String get offiNextMonth => 'Mese successivo';
 
   @override
-  String get offiStatDelivered => 'Livrées';
+  String get offiStatDelivered => 'Consegnati';
 
   @override
-  String get offiStatCollected => 'Encaissé';
+  String get offiStatCollected => 'Incassato';
 
   @override
-  String get offiStatCollectedHint => 'médicaments et courses';
+  String get offiStatCollectedHint => 'medicinali e corse';
 
   @override
-  String get offiStatCancelled => 'Annulées';
+  String get offiStatCancelled => 'Annullati';
 
   @override
-  String get offiFilterAll => 'Toutes';
+  String get offiFilterAll => 'Tutti';
 
   @override
-  String get offiFilterDelivered => 'Livrées';
+  String get offiFilterDelivered => 'Consegnati';
 
   @override
-  String get offiFilterCancelled => 'Annulées';
+  String get offiFilterCancelled => 'Annullati';
 
   @override
-  String get offiHistoryEmpty => 'Rien ce mois-ci';
+  String get offiHistoryEmpty => 'Niente questo mese';
 
   @override
   String get offiHistoryEmptyBody =>
-      'Les commandes livrées, refusées ou annulées s’affichent ici.';
+      'Gli ordini consegnati, rifiutati o annullati compaiono qui.';
 
   @override
   String offiDeliveredAtShort(String time) {
-    return 'livrée à $time';
+    return 'consegnato alle $time';
   }
 
   @override
-  String get offiExportMonth => 'Exporter le mois en CSV';
+  String get offiExportMonth => 'Esporta il mese in CSV';
 
   @override
-  String get offiCsvDate => 'Date';
+  String get offiCsvDate => 'Data';
 
   @override
-  String get offiCsvOrder => 'Commande';
+  String get offiCsvOrder => 'Ordine';
 
   @override
-  String get offiCsvPatient => 'Patiente';
+  String get offiCsvPatient => 'Paziente';
 
   @override
-  String get offiCsvStatus => 'Statut';
+  String get offiCsvStatus => 'Stato';
 
   @override
-  String get offiCsvMedicines => 'Médicaments (FCFA)';
+  String get offiCsvMedicines => 'Medicinali (FCFA)';
 
   @override
-  String get offiCsvCourse => 'Course (FCFA)';
+  String get offiCsvCourse => 'Corsa (FCFA)';
 
   @override
-  String get offiCsvTotal => 'Encaissé (FCFA)';
+  String get offiCsvTotal => 'Incassato (FCFA)';
 
   @override
-  String get offiCsvRefunded => 'Remboursé (FCFA)';
+  String get offiCsvRefunded => 'Rimborsato (FCFA)';
 
   @override
-  String get offiCsvCourier => 'Coursier';
+  String get offiCsvCourier => 'Corriere';
 
   @override
-  String get offiSubscriptionTitle => 'Abonnement';
+  String get offiSubscriptionTitle => 'Abbonamento';
 
   @override
   String get offiPlanWetri => 'Wétri HONAM';
@@ -12007,48 +12011,47 @@ class LIt extends L {
   String get offiPlanEpe => 'ÉPÉ HONAM';
 
   @override
-  String get offiActive => 'Actif';
+  String get offiActive => 'Attivo';
 
   @override
   String offiPerMonthHt(String amount) {
-    return '$amount HT par mois';
+    return '$amount IVA esclusa al mese';
   }
 
   @override
   String offiTtcWithVat(String amount, int vat) {
-    return 'Soit $amount TTC avec la TVA de $vat %';
+    return 'Cioè $amount IVA inclusa, con IVA al $vat%';
   }
 
   @override
   String offiNextPayment(String date) {
-    return 'Prochain paiement le $date';
+    return 'Prossimo pagamento il $date';
   }
 
   @override
-  String get offiRenewNow => 'Renouveler maintenant';
+  String get offiRenewNow => 'Rinnova ora';
 
   @override
-  String get offiChoose => 'Choisir cette formule';
+  String get offiChoose => 'Scegli questa formula';
 
   @override
-  String get offiPaidByCashPay =>
-      'Paiement par CashPay : mobile money ou carte';
+  String get offiPaidByCashPay => 'Pagamento con CashPay: mobile money o carta';
 
   @override
   String offiFreeMonths(int months) {
-    return '$months mois offerts';
+    return '$months mesi in omaggio';
   }
 
   @override
   String offiEpePitch(String price, String instead, String ttc) {
-    return '$price HT par an au lieu de $instead, soit $ttc TTC';
+    return '$price IVA esclusa all\'anno invece di $instead, cioè $ttc IVA inclusa';
   }
 
   @override
-  String get offiSwitchToYearly => 'Passer à l’annuel';
+  String get offiSwitchToYearly => 'Passa all\'annuale';
 
   @override
-  String get offiCreditTitle => 'Crédit de commandes';
+  String get offiCreditTitle => 'Credito ordini';
 
   @override
   String get offiCreditSubtitle => '100 FCFA per ordine pagato';
@@ -12058,243 +12061,243 @@ class LIt extends L {
 
   @override
   String offiOrdersLeft(int count) {
-    return 'Soit $count commandes payées';
+    return 'Cioè $count ordini pagati';
   }
 
   @override
-  String get offiCreditLow => 'Crédit bientôt épuisé';
+  String get offiCreditLow => 'Credito quasi esaurito';
 
   @override
   String offiBuyCredit(String ht, String ttc) {
-    return 'Acheter $ht HT · $ttc TTC';
+    return 'Acquista $ht IVA esclusa · $ttc IVA inclusa';
   }
 
   @override
   String get offiPricesHt =>
-      'Prix hors taxes, TVA du pays en sus. Rien n’est accordé avant la confirmation du paiement.';
+      'Prezzi IVA esclusa, più l\'IVA del paese. Nulla viene concesso prima della conferma del pagamento.';
 
   @override
   String get offiPaymentPending =>
-      'Paiement en cours : l’abonnement ou le crédit s’affiche dès sa confirmation.';
+      'Pagamento in corso: l\'abbonamento o il credito compare appena confermato.';
 
   @override
-  String get offiAccountTitle => 'Compte';
+  String get offiAccountTitle => 'Account';
 
   @override
-  String get offiOpeningHours => 'Horaires';
+  String get offiOpeningHours => 'Orari';
 
   @override
-  String get offiCounterPhone => 'Téléphone du comptoir';
+  String get offiCounterPhone => 'Telefono del banco';
 
   @override
-  String get offiReceivingWallet => 'Compte Mobile Money de réception';
+  String get offiReceivingWallet => 'Conto Mobile Money di incasso';
 
   @override
-  String get offiWalletVerified => 'vérifié';
+  String get offiWalletVerified => 'verificato';
 
   @override
-  String get offiWalletPending => 'vérification en attente';
+  String get offiWalletPending => 'verifica in attesa';
 
   @override
   String offiAttachedCount(int count) {
-    return '$count rattaché(s)';
+    return '$count abituale/i';
   }
 
   @override
-  String get offiOnDuty => 'Pharmacie de garde';
+  String get offiOnDuty => 'Farmacia di turno';
 
   @override
   String get offiOnDutyHint =>
-      'Les patients voient la mention « De garde » dans l’annuaire.';
+      'I pazienti vedono la dicitura «Di turno» nell\'elenco.';
 
   @override
   String get offiTeamNote =>
-      'Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.';
+      'Per cambiare indirizzo, orari, conto Mobile Money o aggiungere un collaboratore, scriva al supporto Pokou.';
 
   @override
   String get courierTransportMoto => 'moto';
 
   @override
-  String get courierTransportBike => 'vélo';
+  String get courierTransportBike => 'bici';
 
   @override
-  String get courierTransportWalk => 'à pied';
+  String get courierTransportWalk => 'a piedi';
 
   @override
-  String get honamPAddAddress => 'Ajouter l’adresse de livraison';
+  String get honamPAddAddress => 'Aggiungi l\'indirizzo di consegna';
 
   @override
-  String get honamPAmountToSend => 'Montant à envoyer';
+  String get honamPAmountToSend => 'Importo da inviare';
 
   @override
   String honamPArrivesAround(String name, String time) {
-    return '$name arrive vers $time';
+    return '$name arriva verso le $time';
   }
 
   @override
   String honamPArrivesIn(String name, int minutes) {
-    return '$name arrive dans $minutes min';
+    return '$name arriva tra $minutes min';
   }
 
   @override
   String honamPAtKm(String km) {
-    return 'à $km km';
+    return 'a $km km';
   }
 
   @override
   String honamPCallRelayed(String name) {
-    return 'Appeler $name par Pokou, numéro masqué';
+    return 'Chiama $name tramite Pokou, numero nascosto';
   }
 
   @override
   String honamPCancelAllBody(String amount) {
-    return 'Rien n’est livré. La pharmacie te rembourse $amount.';
+    return 'Non viene consegnato nulla. La farmacia ti rimborsa $amount.';
   }
 
   @override
   String honamPCheckRecipient(String pharmacy) {
-    return 'Vérifie que ton opérateur affiche bien « $pharmacy » avant de valider. Les frais de l’opérateur s’appliquent.';
+    return 'Controlla che il tuo operatore mostri proprio «$pharmacy» prima di confermare. Si applicano le commissioni dell\'operatore.';
   }
 
   @override
   String get honamPCodeLater =>
-      'Ton code de remise s’affiche quand le coursier est en route. Ne le donne qu’à lui, au moment où il te remet le colis.';
+      'Il tuo codice di consegna compare quando il corriere è in viaggio. Dallo solo a lui, nel momento in cui ti consegna il pacco.';
 
   @override
-  String get honamPCopyAmount => 'Copier le montant';
+  String get honamPCopyAmount => 'Copia l\'importo';
 
   @override
   String honamPCurrentLine(String pharmacy, String amount) {
-    return '$pharmacy · $amount, course comprise';
+    return '$pharmacy · $amount, corsa inclusa';
   }
 
   @override
-  String get honamPCurrentOrder => 'Commande en cours';
+  String get honamPCurrentOrder => 'Ordine in corso';
 
   @override
   String honamPDeliverTo(String address) {
-    return 'Livrer à $address';
+    return 'Consegna a $address';
   }
 
   @override
-  String get honamPDeliveryByHonam => 'Course, ajoutée par Honam';
+  String get honamPDeliveryByHonam => 'Corsa, aggiunta da Honam';
 
   @override
-  String get honamPDialUssd => 'Composer le code USSD';
+  String get honamPDialUssd => 'Componi il codice USSD';
 
   @override
-  String get honamPFollowOrder => 'Suivre ma commande';
+  String get honamPFollowOrder => 'Segui il mio ordine';
 
   @override
-  String get honamPFollowWithoutMap => 'Suivre sans la carte';
+  String get honamPFollowWithoutMap => 'Segui senza la mappa';
 
   @override
-  String get honamPGeneric => 'Générique';
+  String get honamPGeneric => 'Generico';
 
   @override
   String honamPGenericOffered(String names) {
-    return 'Un générique t’est proposé pour : $names. Une question ? Écris à la pharmacie avant de payer.';
+    return 'Ti viene proposto un generico per: $names. Hai una domanda? Scrivi alla farmacia prima di pagare.';
   }
 
   @override
   String honamPGiveCodeOnly(String name) {
-    return 'Donne-le seulement à $name, quand il te remet le colis.';
+    return 'Dallo solo a $name, quando ti consegna il pacco.';
   }
 
   @override
   String honamPGoingToPharmacy(String name) {
-    return '$name va chercher ta commande à la pharmacie';
+    return '$name va a prendere il tuo ordine in farmacia';
   }
 
   @override
-  String get honamPHome => 'Chez toi';
+  String get honamPHome => 'A casa tua';
 
   @override
-  String get honamPInDelivery => 'Commande en livraison';
+  String get honamPInDelivery => 'Ordine in consegna';
 
   @override
-  String get honamPInProgress => 'En cours';
+  String get honamPInProgress => 'In corso';
 
   @override
   String honamPKeepRestBody(String amount) {
-    return 'Le reste de ta commande est livré. La pharmacie te rembourse $amount.';
+    return 'Il resto del tuo ordine viene consegnato. La farmacia ti rimborsa $amount.';
   }
 
   @override
   String honamPLandmark(String landmark) {
-    return 'Repère : $landmark';
+    return 'Punto di riferimento: $landmark';
   }
 
   @override
-  String get honamPLandmarkHint => 'Portail bleu face au kiosque';
+  String get honamPLandmarkHint => 'Cancello blu davanti al chiosco';
 
   @override
-  String get honamPLandmarkLabel => 'Repère pour le coursier';
+  String get honamPLandmarkLabel => 'Punto di riferimento per il corriere';
 
   @override
-  String get honamPLater => 'Plus tard';
+  String get honamPLater => 'Più tardi';
 
   @override
   String get honamPLightTracking =>
-      'Suivi léger, presque sans données : la carte se charge seulement si tu la demandes. C’est le mode par défaut avec l’économie de données.';
+      'Monitoraggio leggero, quasi senza dati: la mappa si carica solo se la chiedi. È la modalità predefinita con il risparmio dati.';
 
   @override
-  String get honamPMessageHint => 'À livrer avant 13 h, merci';
+  String get honamPMessageHint => 'Da consegnare entro le 13, grazie';
 
   @override
-  String get honamPMessageToPharmacy => 'Message à la pharmacie';
+  String get honamPMessageToPharmacy => 'Messaggio alla farmacia';
 
   @override
   String honamPMissingLead(String pharmacy, String reason) {
-    return '$pharmacy n’a plus ce produit : $reason. Que préfères-tu ?';
+    return '$pharmacy non ha più questo prodotto: $reason. Cosa preferisci?';
   }
 
   @override
   String get honamPMissingNoAnswer =>
-      'Sans réponse de ta part sous 15 minutes, tout est annulé et remboursé.';
+      'Se non rispondi entro 15 minuti, tutto viene annullato e rimborsato.';
 
   @override
-  String get honamPMore => 'Plus d’options';
+  String get honamPMore => 'Altre opzioni';
 
   @override
-  String get honamPMyOrder => 'Ma commande';
+  String get honamPMyOrder => 'Il mio ordine';
 
   @override
   String honamPNothingPaid(String pharmacy) {
-    return '$pharmacy · rien n’a été payé';
+    return '$pharmacy · non è stato pagato nulla';
   }
 
   @override
-  String get honamPOnItsWallet => 'Sur son application Mobile Money';
+  String get honamPOnItsWallet => 'Sulla sua app Mobile Money';
 
   @override
   String honamPOrderOf(String pharmacy) {
-    return 'Commande de $pharmacy';
+    return 'Ordine da $pharmacy';
   }
 
   @override
   String honamPPaidOrderOf(String pharmacy) {
-    return '$pharmacy · commande payée';
+    return '$pharmacy · ordine pagato';
   }
 
   @override
-  String get honamPPast => 'Passées';
+  String get honamPPast => 'Passati';
 
   @override
   String get honamPPastQuestion =>
-      'Une question sur une commande passée ? Ouvre-la : la discussion avec la pharmacie y reste.';
+      'Una domanda su un ordine passato? Aprilo: la chat con la farmacia resta lì.';
 
   @override
   String honamPPayAmount(String amount) {
-    return 'Payer $amount';
+    return 'Paga $amount';
   }
 
   @override
   String get honamPPayDirectly =>
-      'Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
+      'Paghi la farmacia direttamente dal tuo conto Mobile Money. Pokou non tocca il denaro e non prende nulla sui medicinali.';
 
   @override
-  String get honamPPayTitle => 'Payer la pharmacie';
+  String get honamPPayTitle => 'Paga la farmacia';
 
   @override
   String honamPPharmacyHonam(String pharmacy) {
@@ -12302,445 +12305,446 @@ class LIt extends L {
   }
 
   @override
-  String get honamPPhotoAdded => 'Photo ajoutée';
+  String get honamPPhotoAdded => 'Foto aggiunta';
 
   @override
   String get honamPPhotoHelp =>
       'Tutta la pagina è visibile, compreso il nome del medico.';
 
   @override
-  String get honamPPillCancelled => 'Annulée';
+  String get honamPPillCancelled => 'Annullato';
 
   @override
-  String get honamPPillDelivered => 'Livrée';
+  String get honamPPillDelivered => 'Consegnato';
 
   @override
-  String get honamPPillExpired => 'Expirée';
+  String get honamPPillExpired => 'Scaduto';
 
   @override
-  String get honamPPillOnTheWay => 'En route';
+  String get honamPPillOnTheWay => 'In viaggio';
 
   @override
-  String get honamPPillPreparing => 'En préparation';
+  String get honamPPillPreparing => 'In preparazione';
 
   @override
-  String get honamPPillRefundPending => 'Remboursement attendu';
+  String get honamPPillRefundPending => 'Rimborso atteso';
 
   @override
-  String get honamPPillRefunded => 'Remboursée';
+  String get honamPPillRefunded => 'Rimborsato';
 
   @override
-  String get honamPPillRejected => 'Refusée';
+  String get honamPPillRejected => 'Rifiutato';
 
   @override
-  String get honamPPillToPay => 'Devis à payer';
+  String get honamPPillToPay => 'Preventivo da pagare';
 
   @override
-  String get honamPPillWaitingQuote => 'Devis attendu';
+  String get honamPPillWaitingQuote => 'Preventivo atteso';
 
   @override
-  String get honamPPrescriptionSent => 'Ordonnance envoyée';
+  String get honamPPrescriptionSent => 'Ricetta inviata';
 
   @override
   String get honamPPrivacyNotice =>
-      'Seule la pharmacie choisie voit ta photo. Le coursier ne voit ni l’ordonnance ni les produits.';
+      'Solo la farmacia scelta vede la tua foto. Il corriere non vede né la ricetta né i prodotti.';
 
   @override
   String honamPProducts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count produits',
-      one: '1 produit',
+      other: '$count prodotti',
+      one: '1 prodotto',
     );
     return '$_temp0';
   }
 
   @override
   String honamPQuoteFrom(String pharmacy) {
-    return 'Devis de $pharmacy';
+    return 'Preventivo di $pharmacy';
   }
 
   @override
-  String get honamPReason => 'Motif';
+  String get honamPReason => 'Motivo';
 
   @override
   String honamPReceivedAt(String when) {
-    return 'Reçu $when';
+    return 'Ricevuto $when';
   }
 
   @override
   String honamPRef(String reference) {
-    return 'réf. $reference';
+    return 'rif. $reference';
   }
 
   @override
   String honamPReferenceHelp(String operator) {
-    return 'Dans le SMS de confirmation $operator';
+    return 'Nell\'SMS di conferma $operator';
   }
 
   @override
   String honamPRefundDone(String amount) {
-    return 'Remboursement de $amount reçu.';
+    return 'Rimborso di $amount ricevuto.';
   }
 
   @override
   String honamPRefundToPayer(String wallet) {
-    return 'Le remboursement arrive sous 2 h, uniquement sur le numéro qui a payé : $wallet.';
+    return 'Il rimborso arriva entro 2 h, solo sul numero che ha pagato: $wallet.';
   }
 
   @override
-  String get honamPRefuseQuote => 'Refuser le devis';
+  String get honamPRefuseQuote => 'Rifiuta il preventivo';
 
   @override
-  String get honamPRefusedTitle => 'Ordonnance refusée';
+  String get honamPRefusedTitle => 'Ricetta rifiutata';
 
   @override
-  String get honamPRetake => 'Reprendre';
+  String get honamPRetake => 'Rifai';
 
   @override
   String get honamPSamePhoto =>
-      'La même photo est envoyée : tu n’as rien à refaire.';
+      'Viene inviata la stessa foto: non devi rifare nulla.';
 
   @override
-  String get honamPSeeQuoteAndPay => 'Voir le devis et payer';
+  String get honamPSeeQuoteAndPay => 'Vedi il preventivo e paga';
 
   @override
-  String get honamPSendElsewhere => 'Envoyer à une autre pharmacie';
+  String get honamPSendElsewhere => 'Invia a un\'altra farmacia';
 
   @override
   String honamPSendTo(String pharmacy) {
-    return 'Envoyer à $pharmacy';
+    return 'Invia a $pharmacy';
   }
 
   @override
   String honamPSentAt(String pharmacy, String when) {
-    return '$pharmacy · envoyée $when';
+    return '$pharmacy · inviata $when';
   }
 
   @override
-  String get honamPShowMap => 'Afficher la carte';
+  String get honamPShowMap => 'Mostra la mappa';
 
   @override
-  String get honamPStepDelivered => 'Livrée';
+  String get honamPStepDelivered => 'Consegnato';
 
   @override
-  String get honamPStepOnTheWay => 'En route';
+  String get honamPStepOnTheWay => 'In viaggio';
 
   @override
-  String get honamPStepPaid => 'Payée';
+  String get honamPStepPaid => 'Pagato';
 
   @override
-  String get honamPStepPaymentReceived => 'La pharmacie a reçu ton paiement';
+  String get honamPStepPaymentReceived =>
+      'La farmacia ha ricevuto il tuo pagamento';
 
   @override
-  String get honamPStepPaymentSignaled => 'Paiement signalé';
+  String get honamPStepPaymentSignaled => 'Pagamento segnalato';
 
   @override
-  String get honamPStepPharmacyChecks => 'La pharmacie vérifie la réception';
+  String get honamPStepPharmacyChecks => 'La farmacia verifica la ricezione';
 
   @override
-  String get honamPStepPreparing => 'Préparation, puis départ du coursier';
+  String get honamPStepPreparing => 'Preparazione, poi partenza del corriere';
 
   @override
   String get honamPStepPreparingBody =>
-      'Tu suis la livraison et reçois ton code';
+      'Segui la consegna e ricevi il tuo codice';
 
   @override
-  String get honamPStepQuote => 'Devis';
+  String get honamPStepQuote => 'Preventivo';
 
   @override
-  String get honamPStepSent => 'Envoyée';
+  String get honamPStepSent => 'Inviato';
 
   @override
   String honamPToPharmacy(String pharmacy) {
-    return 'À $pharmacy';
+    return 'A $pharmacy';
   }
 
   @override
   String honamPTodayAt(String time) {
-    return 'aujourd’hui, $time';
+    return 'oggi, $time';
   }
 
   @override
   String honamPTomorrowAt(String time) {
-    return 'demain, $time';
+    return 'domani, $time';
   }
 
   @override
-  String get honamPTotalToPay => 'Total à payer';
+  String get honamPTotalToPay => 'Totale da pagare';
 
   @override
   String honamPUpdatedSecondsAgo(int seconds) {
-    return 'mis à jour il y a $seconds s';
+    return 'aggiornato $seconds s fa';
   }
 
   @override
   String honamPValidUntil(String when) {
-    return 'valable jusqu’à $when';
+    return 'valido fino a $when';
   }
 
   @override
-  String get honamPValidateChoice => 'Valider mon choix';
+  String get honamPValidateChoice => 'Conferma la mia scelta';
 
   @override
-  String get honamPVerifiedCourier => 'Coursier vérifié';
+  String get honamPVerifiedCourier => 'Corriere verificato';
 
   @override
   String honamPWaitingQuoteBody(String pharmacy) {
-    return '$pharmacy lit ton ordonnance et prépare le devis. Tu reçois une notification dès qu’il arrive.';
+    return '$pharmacy legge la tua ricetta e prepara il preventivo. Ricevi una notifica appena arriva.';
   }
 
   @override
-  String get honamPWriteToPharmacy => 'Écrire à la pharmacie';
+  String get honamPWriteToPharmacy => 'Scrivi alla farmacia';
 
   @override
   String honamPYesterdayAt(String time) {
-    return 'hier, $time';
+    return 'ieri, $time';
   }
 
   @override
-  String get courierAccept => 'Accepter';
+  String get courierAccept => 'Accetta';
 
   @override
-  String get courierAcceptConditions => 'J’accepte les conditions coursier';
+  String get courierAcceptConditions => 'Accetto le condizioni per i corrieri';
 
   @override
-  String get courierAccident => 'Accident ou panne';
+  String get courierAccident => 'Incidente o guasto';
 
   @override
   String get courierAccidentBody =>
-      'La pharmacie est prévenue et la course est réattribuée';
+      'La farmacia viene avvisata e la corsa viene riassegnata';
 
   @override
-  String get courierAddZone => 'Ajouter un quartier';
+  String get courierAddZone => 'Aggiungi un quartiere';
 
   @override
-  String get courierAddressNotFound => 'Adresse introuvable';
+  String get courierAddressNotFound => 'Indirizzo non trovato';
 
   @override
   String courierAddressNotFoundBody(String name) {
-    return '$name est prévenu(e) et peut te guider par message';
+    return '$name viene avvisato/a e può guidarti via messaggio';
   }
 
   @override
   String courierAfterHandover(String pharmacy, String amount) {
-    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.';
+    return 'Dopo la consegna: la corsa viene scalata dalla tua prova o dal tuo pacchetto, e $pharmacy ti paga $amount sul tuo conto Mobile Money. Confermi la ricezione nella modalità corriere.';
   }
 
   @override
-  String get courierAfternoon => 'Après-midi';
+  String get courierAfternoon => 'Pomeriggio';
 
   @override
-  String get courierAlreadyValidated => 'Déjà validé';
+  String get courierAlreadyValidated => 'Già convalidato';
 
   @override
-  String get courierAnswerIn30 => 'Réponds dans 30 secondes';
+  String get courierAnswerIn30 => 'Rispondi entro 30 secondi';
 
   @override
   String get courierApplicationOpen30 =>
-      'Ta candidature reste ouverte 30 jours.';
+      'La tua candidatura resta aperta 30 giorni.';
 
   @override
   String courierAskCode(String name) {
-    return 'Demande le code à $name : il s’affiche dans son application. Saisis-le quand tu lui remets le colis.';
+    return 'Chiedi il codice a $name: compare nella sua app. Inseriscilo quando gli consegni il pacco.';
   }
 
   @override
   String courierAtTheLatest(String when) {
-    return 'Au plus tard $when';
+    return 'Al più tardi $when';
   }
 
   @override
-  String get courierAvailable => 'Disponible';
+  String get courierAvailable => 'Disponibile';
 
   @override
-  String get courierAvailableBody =>
-      'Les courses t’arrivent, même quand tu discutes';
+  String get courierAvailableBody => 'Le corse ti arrivano anche mentre chatti';
 
   @override
   String get courierAwaitingPayment =>
-      'Livrée · paiement de la pharmacie en attente';
+      'Consegnato · pagamento della farmacia in attesa';
 
   @override
-  String get courierBack => 'le verso';
+  String get courierBack => 'il retro';
 
   @override
-  String get courierBackToPokou => 'Retour à Pokou';
+  String get courierBackToPokou => 'Torna a Pokou';
 
   @override
   String get courierBackWhereYouWere =>
-      'Tu étais dans une autre section : tu y reviens après ta réponse.';
+      'Eri in un\'altra sezione: ci torni dopo la tua risposta.';
 
   @override
   String get courierBecome => 'Mi unisco a Win Pokou';
 
   @override
   String courierBefore(String when) {
-    return 'avant $when';
+    return 'entro $when';
   }
 
   @override
-  String get courierBirthDate => 'Date de naissance';
+  String get courierBirthDate => 'Data di nascita';
 
   @override
   String courierCallAgain(String name) {
-    return 'Rappeler $name, numéro masqué';
+    return 'Richiama $name, numero nascosto';
   }
 
   @override
   String courierCallPatient(String name) {
-    return 'Appeler $name';
+    return 'Chiama $name';
   }
 
   @override
-  String get courierCallRelayed => 'Appel relayé par Pokou, numéro masqué';
+  String get courierCallRelayed =>
+      'Chiamata inoltrata da Pokou, numero nascosto';
 
   @override
-  String get courierChooseDate => 'Choisir la date';
+  String get courierChooseDate => 'Scegli la data';
 
   @override
   String courierChoosePack(String pack) {
-    return 'Choisir $pack';
+    return 'Scegli $pack';
   }
 
   @override
   String get courierChooseYourPack =>
-      'Choisis ton pack pour continuer à livrer';
+      'Scegli il tuo pacchetto per continuare a consegnare';
 
   @override
-  String get courierCodeRefused => 'Le code est refusé';
+  String get courierCodeRefused => 'Il codice è stato rifiutato';
 
   @override
   String courierCodeRefusedBody(String name) {
-    return 'Vérifie les chiffres avec $name, puis réessaie';
+    return 'Verifica le cifre con $name, poi riprova';
   }
 
   @override
-  String get courierContactSupport => 'Contacter le support';
+  String get courierContactSupport => 'Contatta il supporto';
 
   @override
-  String get courierContest => 'Contestation';
+  String get courierContest => 'Contestazione';
 
   @override
-  String get courierContestDefault => 'Contester ce défaut';
+  String get courierContestDefault => 'Contesta questa inadempienza';
 
   @override
-  String get courierContestHint => 'Ce qui s’est passé, en quelques mots';
+  String get courierContestHint => 'Cosa è successo, in poche parole';
 
   @override
   String get courierContestHow =>
-      'Si tu contestes, le support compare l’heure de retrait, ta position pendant la course et les appels passés par Pokou.';
+      'Se contesti, il supporto confronta l\'ora del ritiro, la tua posizione durante la corsa e le chiamate fatte tramite Pokou.';
 
   @override
-  String get courierContestSent => 'Contestation envoyée au support';
+  String get courierContestSent => 'Contestazione inviata al supporto';
 
   @override
-  String get courierContinue => 'Continuer';
+  String get courierContinue => 'Continua';
 
   @override
-  String get courierCopyLink => 'Copier mon lien';
+  String get courierCopyLink => 'Copia il mio link';
 
   @override
   String get courierCouldNotVerify =>
-      'Le support n’a pas pu vérifier ton identité.';
+      'Il supporto non è riuscito a verificare la tua identità.';
 
   @override
   String courierCountOf(int count, int total) {
-    return '$count sur $total';
+    return '$count su $total';
   }
 
   @override
   String courierDefaultLead(String pharmacy, String when) {
-    return '$pharmacy a signalé un défaut sur la course du $when.';
+    return '$pharmacy ha segnalato un\'inadempienza sulla corsa del $when.';
   }
 
   @override
-  String get courierDefaultTitle => 'Défaut signalé';
+  String get courierDefaultTitle => 'Inadempienza segnalata';
 
   @override
-  String get courierDefaults => 'Défauts';
+  String get courierDefaults => 'Inadempienze';
 
   @override
-  String get courierDefaultsInProgress => 'Défauts en cours';
+  String get courierDefaultsInProgress => 'Inadempienze in corso';
 
   @override
-  String get courierDelivered => 'Colis remis : la course est validée.';
+  String get courierDelivered => 'Pacco consegnato: la corsa è convalidata.';
 
   @override
-  String get courierDelivery => 'Livraison';
+  String get courierDelivery => 'Consegna';
 
   @override
   String courierDeliveryAt(String address) {
-    return 'Livraison : $address';
+    return 'Consegna: $address';
   }
 
   @override
   String courierDeliveryTo(String name) {
-    return 'Livraison à $name';
+    return 'Consegna a $name';
   }
 
   @override
-  String get courierDocCni => 'CNI';
+  String get courierDocCni => 'Carta d\'identità';
 
   @override
-  String get courierDocPassport => 'Passeport';
+  String get courierDocPassport => 'Passaporto';
 
   @override
-  String get courierDocVoter => 'Carte d’électeur';
+  String get courierDocVoter => 'Tessera elettorale';
 
   @override
-  String get courierDone => 'Terminé';
+  String get courierDone => 'Fatto';
 
   @override
   String courierEarned(String amount) {
-    return '$amount gagnés';
+    return '$amount guadagnati';
   }
 
   @override
   String courierEarningsNote(String wallet) {
-    return 'Chaque pharmacie te paie la course sur ton compte Mobile Money $wallet. Un paiement en retard se signale depuis la course.';
+    return 'Ogni farmacia ti paga la corsa sul tuo conto Mobile Money $wallet. Un pagamento in ritardo si segnala dalla corsa.';
   }
 
   @override
-  String get courierEarningsTitle => 'Mes courses et gains';
+  String get courierEarningsTitle => 'Le mie corse e i miei guadagni';
 
   @override
-  String get courierEnterCode => 'Saisir le code';
+  String get courierEnterCode => 'Inserisci il codice';
 
   @override
-  String get courierEvening => 'Soir';
+  String get courierEvening => 'Sera';
 
   @override
-  String get courierFirstDeliveryDone => 'Première livraison faite';
+  String get courierFirstDeliveryDone => 'Prima consegna fatta';
 
   @override
   String get courierFiveAttempts =>
-      '5 essais au maximum. Chaque essai est enregistré.';
+      'Al massimo 5 tentativi. Ogni tentativo viene registrato.';
 
   @override
-  String get courierFree => 'Gratuit';
+  String get courierFree => 'Gratis';
 
   @override
   String get courierFri => 'Ven.';
 
   @override
-  String get courierFriendActive => 'Coursier actif';
+  String get courierFriendActive => 'Corriere attivo';
 
   @override
-  String get courierFriendApplying => 'Inscription en cours';
+  String get courierFriendApplying => 'Iscrizione in corso';
 
   @override
-  String get courierFriendDeclined => 'Non retenu';
+  String get courierFriendDeclined => 'Non accolto';
 
   @override
   String courierFriendMessage(String code) {
-    return 'Salut ! Je livre pour Honam avec Pokou : payé à chaque course, près de chez toi, quand tu veux. Rejoins-moi avec mon code $code.';
+    return 'Ciao! Consegno per Honam con Pokou: pagato a ogni corsa, vicino a casa, quando vuoi. Unisciti a me con il mio codice $code.';
   }
 
   @override
   String get courierFriendNotice =>
-      'Tu reçois des courses offertes quand ton ami termine sa première livraison. L’invitation est réservée aux 18 ans et plus, dans une ville où Honam est ouvert.';
+      'Ricevi corse in omaggio quando il tuo amico completa la sua prima consegna. L\'invito è riservato ai maggiori di 18 anni, in una città dove Honam è aperto.';
 
   @override
   String courierFromPerMonth(String amount) {
@@ -12748,104 +12752,104 @@ class LIt extends L {
   }
 
   @override
-  String get courierFront => 'le recto';
+  String get courierFront => 'il fronte';
 
   @override
-  String get courierGains => 'Gains';
+  String get courierGains => 'Guadagni';
 
   @override
   String courierGiftNotice(int count) {
-    return 'Tu reçois $count courses offertes quand ton filleul termine sa première livraison.';
+    return 'Ricevi $count corse in omaggio quando la persona che hai invitato completa la sua prima consegna.';
   }
 
   @override
-  String get courierGoOffline => 'Passer indisponible';
+  String get courierGoOffline => 'Diventa non disponibile';
 
   @override
-  String get courierGoOnline => 'Passer disponible';
+  String get courierGoOnline => 'Diventa disponibile';
 
   @override
-  String get courierGoToMode => 'Passer en mode coursier';
+  String get courierGoToMode => 'Passa alla modalità corriere';
 
   @override
-  String get courierHandoverCode => 'Code de remise';
+  String get courierHandoverCode => 'Codice di consegna';
 
   @override
-  String get courierHonamOpen => 'Honam ouvert';
+  String get courierHonamOpen => 'Honam aperto';
 
   @override
-  String get courierHowDoYouDeliver => 'Comment livres-tu ?';
+  String get courierHowDoYouDeliver => 'Come consegni?';
 
   @override
-  String get courierHowMuch => 'Combien je peux gagner ?';
+  String get courierHowMuch => 'Quanto posso guadagnare?';
 
   @override
   String courierHt(String amount) {
-    return '$amount HT';
+    return '$amount IVA esclusa';
   }
 
   @override
-  String get courierIdDocument => 'Pièce d’identité';
+  String get courierIdDocument => 'Documento d\'identità';
 
   @override
   String get courierIdNameNotice =>
-      'Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.';
+      'Il nome sul tuo documento deve essere quello del titolare del tuo conto Mobile Money.';
 
   @override
   String get courierIdPrivacy =>
-      'Ta pièce sert seulement à vérifier ton identité. Elle est chiffrée et supprimée 30 jours après la décision.';
+      'Il tuo documento serve solo a verificare la tua identità. È cifrato ed eliminato 30 giorni dopo la decisione.';
 
   @override
   String courierInviteMessage(String code, String link) {
-    return 'Livre pour Honam avec moi : payé à chaque course, près de chez toi. Mon code : $code — $link';
+    return 'Consegna per Honam con me: pagato a ogni corsa, vicino a casa. Il mio codice: $code — $link';
   }
 
   @override
   String courierInviteSubtitle(int count) {
-    return '$count courses offertes après sa première livraison';
+    return '$count corse in omaggio dopo la sua prima consegna';
   }
 
   @override
-  String get courierInviteTitle => 'Invite un coursier';
+  String get courierInviteTitle => 'Invita un corriere';
 
   @override
   String courierInvitedBy(String name) {
-    return 'Invité par $name';
+    return 'Invitato da $name';
   }
 
   @override
   String courierInviterCodeApplied(String code) {
-    return 'Coursier vérifié · code $code appliqué';
+    return 'Corriere verificato · codice $code applicato';
   }
 
   @override
   String courierInviterGets(String name, int count) {
-    return '$name t’a recommandé : il reçoit $count courses offertes quand tu termines ta première livraison.';
+    return '$name ti ha consigliato: riceve $count corse in omaggio quando completi la tua prima consegna.';
   }
 
   @override
-  String get courierItemBack => 'Verso de la pièce illisible';
+  String get courierItemBack => 'Retro del documento illeggibile';
 
   @override
-  String get courierItemFront => 'Recto de la pièce illisible';
+  String get courierItemFront => 'Fronte del documento illeggibile';
 
   @override
   String get courierItemSelfie => 'Selfie';
 
   @override
-  String get courierItemWallet => 'Compte Mobile Money';
+  String get courierItemWallet => 'Conto Mobile Money';
 
   @override
-  String get courierItinerary => 'Itinéraire';
+  String get courierItinerary => 'Percorso';
 
   @override
   String courierKmAfterPickup(String km) {
-    return '$km km après le retrait';
+    return '$km km dopo il ritiro';
   }
 
   @override
   String courierKmFromYou(String km) {
-    return 'à $km km de toi';
+    return 'a $km km da te';
   }
 
   @override
@@ -12853,10 +12857,10 @@ class LIt extends L {
       '5 corse gratuite e 2 mesi di adesione offerti: paghi solo il tuo pacchetto';
 
   @override
-  String get courierLaunchLine => 'Si Honam vient d’ouvrir dans ta ville';
+  String get courierLaunchLine => 'Se Honam ha appena aperto nella tua città';
 
   @override
-  String get courierLetGo => 'Laisser passer cette course';
+  String get courierLetGo => 'Lascia passare questa corsa';
 
   @override
   String courierMembershipAndPack(String pack) {
@@ -12865,412 +12869,413 @@ class LIt extends L {
 
   @override
   String courierMembershipAndPackOf(String month) {
-    return 'Adhésion et pack de $month';
+    return 'Adesione e pacchetto di $month';
   }
 
   @override
   String courierMembershipAndPackTtc(String amount) {
-    return 'Adhésion et pack : $amount TTC par mois';
+    return 'Adesione e pacchetto: $amount IVA inclusa al mese';
   }
 
   @override
   String get courierMembershipFirst =>
-      'L’adhésion se paie d’abord ; le pack se choisit ensuite, dans le même écran.';
+      'Prima si paga l\'adesione; poi si sceglie il pacchetto, nella stessa schermata.';
 
   @override
-  String get courierMembershipLine => 'Adhésion Win Pokou';
+  String get courierMembershipLine => 'Adesione Win Pokou';
 
   @override
   String courierMinutesOf(int minutes, int total) {
-    return '$minutes min sur $total';
+    return '$minutes min su $total';
   }
 
   @override
   String get courierMon => 'Lun.';
 
   @override
-  String get courierMonthEarnings => 'Gains du mois';
+  String get courierMonthEarnings => 'Guadagni del mese';
 
   @override
-  String get courierMoreRides => 'Courses en plus ce mois-ci';
+  String get courierMoreRides => 'Corse in più questo mese';
 
   @override
-  String get courierMorning => 'Matin';
+  String get courierMorning => 'Mattina';
 
   @override
-  String get courierNeedAge => '18 ans ou plus, une pièce d’identité';
+  String get courierNeedAge => '18 anni o più, un documento d\'identità';
 
   @override
-  String get courierNeedPhone => 'Un smartphone et un compte Mobile Money';
+  String get courierNeedPhone => 'Uno smartphone e un conto Mobile Money';
 
   @override
   String get courierNeedVehicle =>
       'La patente A per la moto, B per l’auto; altrimenti una bici o i tuoi piedi per le corse vicine';
 
   @override
-  String get courierNetForYou => 'Net pour toi';
+  String get courierNetForYou => 'Netto per te';
 
   @override
-  String get courierNewRide => 'Nouvelle course';
+  String get courierNewRide => 'Nuova corsa';
 
   @override
-  String get courierNewRideMode => 'Nouvelle course · mode coursier';
+  String get courierNewRideMode => 'Nuova corsa · modalità corriere';
 
   @override
-  String get courierNewRideNearby => 'Nouvelle course près de toi';
+  String get courierNewRideNearby => 'Nuova corsa vicino a te';
 
   @override
   String courierNoAnswer(String name) {
-    return '$name ne répond pas';
+    return '$name non risponde';
   }
 
   @override
   String get courierNoAnswerBody =>
-      'Pokou l’appelle et le prévient. Attends 10 minutes sur place.';
+      'Pokou lo chiama e lo avvisa. Aspetta 10 minuti sul posto.';
 
   @override
   String courierNoAnswerReturn(String pharmacy) {
-    return 'Sans réponse à 10 min, tu rapportes le colis fermé à $pharmacy. Ce n’est pas un défaut pour toi.';
+    return 'Se dopo 10 min non risponde, riporti il pacco chiuso a $pharmacy. Non è un\'inadempienza per te.';
   }
 
   @override
-  String get courierNoReferrals => 'Personne encore : partage ton lien.';
+  String get courierNoReferrals => 'Ancora nessuno: condividi il tuo link.';
 
   @override
-  String get courierNoon => 'Midi';
+  String get courierNoon => 'Mezzogiorno';
 
   @override
-  String get courierNotNow => 'Pas maintenant';
+  String get courierNotNow => 'Non ora';
 
   @override
   String courierNotYetBody(String city) {
-    return 'Aucune pharmacie de $city n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.';
+    return 'Nessuna farmacia di $city si è ancora unita a Honam: non ci sarebbero corse per te. Ti avvisiamo appena arrivano.';
   }
 
   @override
   String courierNotYetIn(String city) {
-    return 'Honam n’est pas encore à $city';
+    return 'Honam non è ancora a $city';
   }
 
   @override
-  String get courierNotifyMe => 'Me prévenir';
+  String get courierNotifyMe => 'Avvisami';
 
   @override
   String courierOfferCityOpen(String city) {
-    return '$city · Honam est ouvert';
+    return '$city · Honam è aperto';
   }
 
   @override
   String get courierOfferTitle => 'Unisciti a Win Pokou';
 
   @override
-  String get courierOriginalToReturn => 'Original à rapporter';
+  String get courierOriginalToReturn => 'Originale da riportare';
 
   @override
   String courierPackDifference(String from, String to) {
-    return 'Différence $from → $to';
+    return 'Differenza $from → $to';
   }
 
   @override
   String courierPackExhausted(String pack) {
-    return 'Ton pack $pack est épuisé';
+    return 'Il tuo pacchetto $pack è esaurito';
   }
 
   @override
   String courierPackExhaustedBody(String amount, String pack) {
-    return 'Cette course te rapporte $amount. Passe à $pack en payant seulement la différence et accepte-la.';
+    return 'Questa corsa ti fa guadagnare $amount. Passa a $pack pagando solo la differenza e accettala.';
   }
 
   @override
   String get courierPackExhaustedNoNext =>
-      'Tu as le plus grand pack : attends le mois prochain ou laisse passer cette course.';
+      'Hai il pacchetto più grande: aspetta il mese prossimo o lascia passare questa corsa.';
 
   @override
-  String get courierPackForYou => 'Le pack qui te convient';
+  String get courierPackForYou => 'Il pacchetto adatto a te';
 
   @override
   String courierPackLeft(String pack, int left, int total) {
-    return '$pack : $left courses restantes sur $total';
+    return '$pack: $left corse rimanenti su $total';
   }
 
   @override
   String courierPackLine(String pack) {
-    return 'Pack $pack';
+    return 'Pacchetto $pack';
   }
 
   @override
   String courierPackRides(String pack, int count) {
-    return '$pack · $count courses';
+    return '$pack · $count corse';
   }
 
   @override
-  String get courierPaid => 'Payée';
+  String get courierPaid => 'Pagata';
 
   @override
   String get courierPaidByPharmacy =>
-      'versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi';
+      'versati dalla farmacia sul tuo conto Mobile Money, quando vuoi, vicino a casa';
 
   @override
   String get courierPaidByPharmacyShort =>
-      'payés par la pharmacie sur ton compte Mobile Money';
+      'pagati dalla farmacia sul tuo conto Mobile Money';
 
   @override
   String get courierPaidOnYourWallet =>
-      'Payée par la pharmacie sur ton compte Mobile Money.';
+      'Pagata dalla farmacia sul tuo conto Mobile Money.';
 
   @override
   String courierPaidRides(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses payées',
-      one: '1 course payée',
-      zero: 'aucune course payée',
+      other: '$count corse pagate',
+      one: '1 corsa pagata',
+      zero: 'nessuna corsa pagata',
     );
     return '$_temp0';
   }
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'Payer $amount par CashPay';
+    return 'Paga $amount con CashPay';
   }
 
   @override
-  String get courierPending => 'En attente';
+  String get courierPending => 'In attesa';
 
   @override
   String courierPeopleWaiting(String city) {
-    return 'personnes attendent Honam à $city, coursiers et patients';
+    return 'persone aspettano Honam a $city, corrieri e pazienti';
   }
 
   @override
   String courierPerRide(String amount) {
-    return '$amount par course';
+    return '$amount a corsa';
   }
 
   @override
-  String get courierPharmacyWrote => 'Ce qu’a écrit la pharmacie';
+  String get courierPharmacyWrote => 'Cosa ha scritto la farmacia';
 
   @override
   String courierPickedUpAt(String when) {
-    return 'Colis retiré $when';
+    return 'Pacco ritirato $when';
   }
 
   @override
   String courierPickupAt(String pharmacy) {
-    return 'Retrait : $pharmacy';
+    return 'Ritiro: $pharmacy';
   }
 
   @override
   String courierPlusRides(int count) {
-    return '+$count courses';
+    return '+$count corse';
   }
 
   @override
   String courierPositionShared(String name) {
-    return 'Ta position est partagée avec $name et la pharmacie jusqu’à la remise.';
+    return 'La tua posizione è condivisa con $name e la farmacia fino alla consegna.';
   }
 
   @override
-  String get courierProblem => 'Un problème ?';
+  String get courierProblem => 'Un problema?';
 
   @override
-  String get courierProblemDuringRide => 'Un problème pendant la course ?';
+  String get courierProblemDuringRide => 'Un problema durante la corsa?';
 
   @override
-  String get courierProposeToFriend => 'Proposer à un ami';
+  String get courierProposeToFriend => 'Proponi a un amico';
 
   @override
   String courierProposedFirst(String pharmacy) {
-    return 'Proposée d’abord à toi : $pharmacy t’a invité';
+    return 'Proposta prima a te: $pharmacy ti ha invitato';
   }
 
   @override
-  String get courierQueenUnlocked => 'Débloqué : aucun défaut le mois dernier';
+  String get courierQueenUnlocked =>
+      'Sbloccato: nessuna inadempienza il mese scorso';
 
   @override
   String courierQuestionOf(int index, int total) {
-    return 'Question $index sur $total';
+    return 'Domanda $index di $total';
   }
 
   @override
   String get courierQuiz1 =>
-      'Le patient veut te payer la course en espèces. Que fais-tu ?';
+      'Il paziente vuole pagarti la corsa in contanti. Cosa fai?';
 
   @override
-  String get courierQuiz1Right => 'Je refuse : la pharmacie me paie';
+  String get courierQuiz1Right => 'Rifiuto: mi paga la farmacia';
 
   @override
-  String get courierQuiz1Wrong => 'J’accepte, c’est plus simple';
+  String get courierQuiz1Wrong => 'Accetto, è più semplice';
 
   @override
   String get courierQuiz2 =>
-      'Le patient te demande d’ouvrir le colis. Que fais-tu ?';
+      'Il paziente ti chiede di aprire il pacco. Cosa fai?';
 
   @override
   String get courierQuiz2Right =>
-      'Le colis reste fermé : il l’ouvre après la remise';
+      'Il pacco resta chiuso: lo apre lui dopo la consegna';
 
   @override
-  String get courierQuiz2Wrong => 'Je l’ouvre devant lui';
+  String get courierQuiz2Wrong => 'Lo apro davanti a lui';
 
   @override
-  String get courierQuiz3 =>
-      'Le patient ne retrouve pas son code. Que fais-tu ?';
+  String get courierQuiz3 => 'Il paziente non trova il suo codice. Cosa fai?';
 
   @override
   String get courierQuiz3Right =>
-      'Je ne remets rien sans le code : il le retrouve dans son application';
+      'Non consegno nulla senza il codice: lo ritrova nella sua app';
 
   @override
-  String get courierQuiz3Wrong => 'Je remets le colis quand même';
+  String get courierQuiz3Wrong => 'Consegno il pacco lo stesso';
 
   @override
-  String get courierQuizPassed => 'Quiz réussi : tu connais les règles d’or.';
+  String get courierQuizPassed => 'Quiz superato: conosci le regole d\'oro.';
 
   @override
   String get courierQuizRetry =>
-      'Ce n’est pas la bonne réponse : relis les règles et réessaie.';
+      'Non è la risposta giusta: rileggi le regole e riprova.';
 
   @override
-  String get courierRecommended => 'Recommandé';
+  String get courierRecommended => 'Consigliato';
 
   @override
   String get courierReminder =>
-      'Rappel : le colis reste fermé, tu n’encaisses rien du patient, et c’est le patient qui te donne le code de remise.';
+      'Promemoria: il pacco resta chiuso, non incassi nulla dal paziente, ed è il paziente a darti il codice di consegna.';
 
   @override
-  String get courierRequestReview => 'Demander un réexamen';
+  String get courierRequestReview => 'Chiedi un riesame';
 
   @override
-  String get courierResendCode => 'Renvoyer le code';
+  String get courierResendCode => 'Invia di nuovo il codice';
 
   @override
   String courierRetake(String item) {
-    return 'Reprendre : $item';
+    return 'Rifai: $item';
   }
 
   @override
-  String get courierReturnParcel => 'Rapporter le colis à la pharmacie';
+  String get courierReturnParcel => 'Riporta il pacco alla farmacia';
 
   @override
   String get courierReviewNotice =>
-      'Tu peux demander un réexamen au support. Pendant ce temps, tes discussions, Kory et tes commandes Honam restent accessibles.';
+      'Puoi chiedere un riesame al supporto. Nel frattempo, le tue chat, Kory e i tuoi ordini Honam restano accessibili.';
 
   @override
-  String get courierReviewRequested => 'Réexamen demandé';
+  String get courierReviewRequested => 'Riesame richiesto';
 
   @override
-  String get courierRides => 'Courses';
+  String get courierRides => 'Corse';
 
   @override
   String courierRidesAndDefaults(int rides, int defaults) {
-    return '$rides courses livrées · $defaults défaut(s)';
+    return '$rides corse consegnate · $defaults inadempienza/e';
   }
 
   @override
   String courierRidesLeftOf(int left, int total) {
-    return '$left courses restantes sur $total';
+    return '$left corse rimanenti su $total';
   }
 
   @override
   String courierRidesPerMonth(int count) {
-    return '$count courses par mois';
+    return '$count corse al mese';
   }
 
   @override
-  String get courierRule1 => 'Le colis reste fermé';
+  String get courierRule1 => 'Il pacco resta chiuso';
 
   @override
-  String get courierRule1Body => 'Tu ne vois ni l’ordonnance ni les produits.';
+  String get courierRule1Body => 'Non vedi né la ricetta né i prodotti.';
 
   @override
-  String get courierRule2 => 'Tu n’encaisses rien du patient';
+  String get courierRule2 => 'Non incassi nulla dal paziente';
 
   @override
   String get courierRule2Body =>
-      'La pharmacie te paie la course sur ton compte Mobile Money.';
+      'La farmacia ti paga la corsa sul tuo conto Mobile Money.';
 
   @override
-  String get courierRule3 => 'Le code vient du patient';
+  String get courierRule3 => 'Il codice viene dal paziente';
 
   @override
   String get courierRule3Body =>
-      'Il s’affiche dans son application, à la remise.';
+      'Compare nella sua app, al momento della consegna.';
 
   @override
-  String get courierRule4 => '3 défauts, compte suspendu';
+  String get courierRule4 => '3 inadempienze, account sospeso';
 
   @override
-  String get courierRule4Body => 'Avec un recours possible auprès du support.';
+  String get courierRule4Body =>
+      'Con possibilità di ricorso presso il supporto.';
 
   @override
-  String get courierRulesAccepted => 'Règles d’or acceptées';
+  String get courierRulesAccepted => 'Regole d\'oro accettate';
 
   @override
-  String get courierSat => 'Sam.';
+  String get courierSat => 'Sab.';
 
   @override
-  String get courierSeeAllPacks => 'Voir tous les packs';
+  String get courierSeeAllPacks => 'Vedi tutti i pacchetti';
 
   @override
-  String get courierSeeDefault => 'Voir le défaut';
+  String get courierSeeDefault => 'Vedi l\'inadempienza';
 
   @override
-  String get courierSelfieDone => 'Selfie pris';
+  String get courierSelfieDone => 'Selfie scattato';
 
   @override
-  String get courierSendCode => 'Recevoir le code par SMS';
+  String get courierSendCode => 'Ricevi il codice via SMS';
 
   @override
-  String get courierSendInvite => 'Envoyer l’invitation';
+  String get courierSendInvite => 'Invia l\'invito';
 
   @override
   String get courierSentBody =>
-      'Le support vérifie ton identité sous 48 h. Tu reçois une notification dès que ton mode coursier est activé.';
+      'Il supporto verifica la tua identità entro 48 h. Ricevi una notifica appena la tua modalità corriere viene attivata.';
 
   @override
-  String get courierSentStep1 => 'Inscription envoyée';
+  String get courierSentStep1 => 'Iscrizione inviata';
 
   @override
-  String get courierSentStep2 => 'Vérification de l’identité';
+  String get courierSentStep2 => 'Verifica dell\'identità';
 
   @override
-  String get courierSentStep3 => 'Mode coursier activé';
+  String get courierSentStep3 => 'Modalità corriere attivata';
 
   @override
-  String get courierSentStep3Body => 'Tu passes « Disponible » quand tu veux';
+  String get courierSentStep3Body => 'Diventi «Disponibile» quando vuoi';
 
   @override
-  String get courierShareLink => 'Partager mon lien';
+  String get courierShareLink => 'Condividi il mio link';
 
   @override
   String courierShoot(String side) {
-    return 'Photographier $side';
+    return 'Fotografa $side';
   }
 
   @override
   String courierShotDone(String side) {
-    return '$side · pris';
+    return '$side · scattato';
   }
 
   @override
-  String get courierShowOrShare => 'À montrer, ou à partager en lien';
+  String get courierShowOrShare => 'Da mostrare, o da condividere come link';
 
   @override
-  String get courierSkip => 'Passer';
+  String get courierSkip => 'Salta';
 
   @override
-  String get courierSlots => 'Créneaux';
+  String get courierSlots => 'Fasce orarie';
 
   @override
-  String get courierSmsCode => 'Code reçu par SMS';
+  String get courierSmsCode => 'Codice ricevuto via SMS';
 
   @override
-  String get courierStepBefore => 'Avant de commencer';
+  String get courierStepBefore => 'Prima di cominciare';
 
   @override
-  String get courierStepIdentity => 'Ton identité';
+  String get courierStepIdentity => 'La tua identità';
 
   @override
   String courierStepOf(int step, int total) {
@@ -13278,250 +13283,251 @@ class LIt extends L {
   }
 
   @override
-  String get courierStepRules => 'Les règles d’or';
+  String get courierStepRules => 'Le regole d\'oro';
 
   @override
-  String get courierStepSent => 'Candidature envoyée';
+  String get courierStepSent => 'Candidatura inviata';
 
   @override
-  String get courierStepWallet => 'Où recevoir tes gains';
+  String get courierStepWallet => 'Dove ricevere i tuoi guadagni';
 
   @override
-  String get courierStepZones => 'Tes zones et tes créneaux';
+  String get courierStepZones => 'Le tue zone e le tue fasce orarie';
 
   @override
-  String get courierSun => 'Dim.';
+  String get courierSun => 'Dom.';
 
   @override
   String courierSuspendedLead(int count) {
-    return 'Tu as reçu $count défauts confirmés. Tu ne reçois plus de courses.';
+    return 'Hai ricevuto $count inadempienze confermate. Non ricevi più corse.';
   }
 
   @override
-  String get courierSuspendedTitle => 'Compte coursier suspendu';
+  String get courierSuspendedTitle => 'Account corriere sospeso';
 
   @override
   String get courierSuspensionScope =>
-      'La suspension ne touche que le mode coursier, pas ton compte Pokou.';
+      'La sospensione riguarda solo la modalità corriere, non il tuo account Pokou.';
 
   @override
   String courierSwitchTo(String pack, String amount) {
-    return 'Passer à $pack · $amount';
+    return 'Passa a $pack · $amount';
   }
 
   @override
-  String get courierTakeSelfie => 'Prendre un selfie';
+  String get courierTakeSelfie => 'Scatta un selfie';
 
   @override
-  String get courierThePatient => 'le patient';
+  String get courierThePatient => 'il paziente';
 
   @override
   String get courierThenWinPokou => 'Poi, l’adesione Win Pokou';
 
   @override
-  String get courierThenWinPokouCaption => 'Plus un pack de courses, au choix';
+  String get courierThenWinPokouCaption =>
+      'Più un pacchetto di corse, a scelta';
 
   @override
   String get courierThirdDefault =>
-      'Au 3e défaut confirmé, ton compte coursier est suspendu.';
+      'Alla 3ª inadempienza confermata, il tuo account corriere viene sospeso.';
 
   @override
-  String get courierThisMonth => 'Ce mois-ci avec Pokou';
+  String get courierThisMonth => 'Questo mese con Pokou';
 
   @override
-  String get courierThu => 'Jeu.';
+  String get courierThu => 'Gio.';
 
   @override
-  String get courierToComplete => 'Candidature à compléter';
+  String get courierToComplete => 'Candidatura da completare';
 
   @override
-  String get courierToPay => 'À payer';
+  String get courierToPay => 'Da pagare';
 
   @override
-  String get courierToRedo => 'À reprendre';
+  String get courierToRedo => 'Da rifare';
 
   @override
   String get courierTooYoung =>
-      'Le mode coursier n’est pas accessible avant 18 ans.';
+      'La modalità corriere non è accessibile prima dei 18 anni.';
 
   @override
-  String get courierTransportBikeTitle => 'Vélo';
+  String get courierTransportBikeTitle => 'Bici';
 
   @override
   String get courierTransportMotoTitle => 'Moto';
 
   @override
   String get courierTransportNote =>
-      'Les courses proposées tiennent compte de ton moyen de transport. Le mode coursier n’est pas accessible avant 18 ans.';
+      'Le corse proposte tengono conto del tuo mezzo di trasporto. La modalità corriere non è accessibile prima dei 18 anni.';
 
   @override
-  String get courierTransportWalkTitle => 'À pied';
+  String get courierTransportWalkTitle => 'A piedi';
 
   @override
-  String get courierTrial => 'Essai';
+  String get courierTrial => 'Prova';
 
   @override
-  String get courierTrialCaption => 'Dès la validation, sur un mois';
+  String get courierTrialCaption => 'Dalla convalida, per un mese';
 
   @override
-  String get courierTrialEndTitle => 'Ton essai est terminé';
+  String get courierTrialEndTitle => 'La tua prova è terminata';
 
   @override
   String courierTrialLeft(int left, int total) {
-    return 'Essai : $left courses restantes sur $total';
+    return 'Prova: $left corse rimanenti su $total';
   }
 
   @override
   String courierTrialLeftAfter(int count) {
-    return 'Il te restera $count courses d’essai.';
+    return 'Ti resteranno $count corse di prova.';
   }
 
   @override
   String courierTrialOffered(int count) {
-    return '$count courses d’essai offertes';
+    return '$count corse di prova in omaggio';
   }
 
   @override
   String get courierTrialOfferedBody =>
-      'Sans adhésion ni pack, sur un mois. Tes premières courses portent sur des commandes de moins de 15 000 FCFA.';
+      'Senza adesione né pacchetto, per un mese. Le tue prime corse riguardano ordini inferiori a 15 000 FCFA.';
 
   @override
   String courierTrialRides(int count) {
-    return '$count courses offertes';
+    return '$count corse in omaggio';
   }
 
   @override
   String courierTrialWaiting(int count) {
-    return 'Dès l’activation, $count courses d’essai t’attendent, sans adhésion ni pack.';
+    return 'Dall\'attivazione, ti aspettano $count corse di prova, senza adesione né pacchetto.';
   }
 
   @override
   String courierTtc(String amount) {
-    return '$amount TTC';
+    return '$amount IVA inclusa';
   }
 
   @override
   String get courierTue => 'Mar.';
 
   @override
-  String get courierUnavailable => 'Indisponible';
+  String get courierUnavailable => 'Non disponibile';
 
   @override
   String get courierUnavailableBody =>
-      'Tu ne reçois pas de courses. Passe « Disponible » quand tu veux livrer.';
+      'Non ricevi corse. Diventa «Disponibile» quando vuoi consegnare.';
 
   @override
-  String get courierUnderstood => 'J’ai compris';
+  String get courierUnderstood => 'Ho capito';
 
   @override
   String courierUntil(String when) {
-    return 'jusqu’au $when';
+    return 'fino al $when';
   }
 
   @override
   String courierUpToKm(String km) {
-    return 'jusqu’à $km km';
+    return 'fino a $km km';
   }
 
   @override
-  String get courierValidateHandover => 'Valider la remise';
+  String get courierValidateHandover => 'Conferma la consegna';
 
   @override
-  String get courierWaitingOnSite => 'Attente sur place';
+  String get courierWaitingOnSite => 'Attesa sul posto';
 
   @override
   String get courierWaitlistHelps =>
-      'Ces inscriptions aident Pokou à choisir les prochaines villes.';
+      'Queste iscrizioni aiutano Pokou a scegliere le prossime città.';
 
   @override
-  String get courierWaitlistJoined => 'Tu seras prévenu';
+  String get courierWaitlistJoined => 'Sarai avvisato';
 
   @override
-  String get courierWallet => 'Compte Mobile Money';
+  String get courierWallet => 'Conto Mobile Money';
 
   @override
   String courierWalletLabel(String wallet) {
-    return 'Compte Mobile Money $wallet';
+    return 'Conto Mobile Money $wallet';
   }
 
   @override
   String get courierWalletNotice =>
-      'Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.';
+      'Le farmacie ti pagano direttamente su questo conto Mobile Money dopo ogni consegna. Pokou non tocca mai questo denaro.';
 
   @override
-  String get courierWalletNumber => 'Numéro du compte Mobile Money';
+  String get courierWalletNumber => 'Numero del conto Mobile Money';
 
   @override
-  String get courierWalletVerified => 'Numéro vérifié par SMS.';
+  String get courierWalletVerified => 'Numero verificato via SMS.';
 
   @override
   String get courierWed => 'Mer.';
 
   @override
   String courierWelcomeBody(String name) {
-    return 'Ton identité est vérifiée, $name. Ton mode coursier est activé.';
+    return 'La tua identità è verificata, $name. La tua modalità corriere è attiva.';
   }
 
   @override
-  String get courierWelcomeTitle => 'Bienvenue chez les coursiers';
+  String get courierWelcomeTitle => 'Benvenuto tra i corrieri';
 
   @override
-  String get courierWhatItCosts => 'Ce que ça coûte';
+  String get courierWhatItCosts => 'Quanto costa';
 
   @override
-  String get courierWhenAvailable => 'Quand es-tu souvent disponible ?';
+  String get courierWhenAvailable => 'Quando sei spesso disponibile?';
 
   @override
   String courierWriteToPatient(String name) {
-    return 'Écrire à $name';
+    return 'Scrivi a $name';
   }
 
   @override
-  String get courierYouEarn => 'Tu gagnes';
+  String get courierYouEarn => 'Guadagni';
 
   @override
   String get courierYouNeed => 'Serve';
 
   @override
-  String get courierYourCode => 'Ton code';
+  String get courierYourCode => 'Il tuo codice';
 
   @override
   String courierYourCodeIs(String code) {
-    return 'Ton code : $code';
+    return 'Il tuo codice: $code';
   }
 
   @override
-  String get courierYourMessage => 'Ton message, modifiable';
+  String get courierYourMessage => 'Il tuo messaggio, modificabile';
 
   @override
-  String get courierYourReferrals => 'Tes filleuls';
+  String get courierYourReferrals => 'Le persone che hai invitato';
 
   @override
-  String get courierZones => 'Zones';
+  String get courierZones => 'Zone';
 
   @override
-  String get courierZonesAndSlots => 'Zones et créneaux';
+  String get courierZonesAndSlots => 'Zone e fasce orarie';
 
   @override
   String get courierZonesNotice =>
-      'Ces choix servent à te proposer des courses. Tu restes libre : seul le bouton « Disponible » compte.';
+      'Queste scelte servono a proporti delle corse. Resti libero: conta solo il pulsante «Disponibile».';
 
   @override
-  String get courierZonesTitle => 'Quartiers où tu livres';
+  String get courierZonesTitle => 'Quartieri in cui consegni';
 
   @override
   String get courierRideReleased =>
-      'La course est rendue à la pharmacie, qui la réattribue. Ce n’est pas un défaut.';
+      'La corsa torna alla farmacia, che la riassegna. Non è un\'inadempienza.';
 
   @override
   String get courierParcelReturned =>
-      'Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.';
+      'Pacco da riportare chiuso alla farmacia. Non è un\'inadempienza.';
 
   @override
   String get courierBecomeHonam => 'Unisciti a Win Pokou';
 
   @override
-  String get courierOfferSubtitle => 'Payé à chaque course, près de chez toi';
+  String get courierOfferSubtitle => 'Pagato a ogni corsa, vicino a casa';
 
   @override
   String get courierLaunchShort => 'Lancio · adesione offerta';
@@ -13531,8 +13537,8 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses d’essai restantes',
-      one: '1 course d’essai restante',
+      other: '$count corse di prova rimanenti',
+      one: '1 corsa di prova rimanente',
     );
     return '$_temp0';
   }
@@ -13541,18 +13547,18 @@ class LIt extends L {
   String get courierBannerTitle => 'Guadagna da 1 000 FCFA a corsa';
 
   @override
-  String get courierDiscover => 'Découvrir';
+  String get courierDiscover => 'Scopri';
 
   @override
   String courierAfterDelivery(String who) {
-    return 'Livrée par $who. Toi aussi, tu peux livrer pour Honam quand tu veux.';
+    return 'Consegnato da $who. Anche tu puoi consegnare per Honam quando vuoi.';
   }
 
   @override
-  String get courierLearnMore => 'En savoir plus';
+  String get courierLearnMore => 'Scopri di più';
 
   @override
-  String get courierDontPropose => 'Ne plus me proposer';
+  String get courierDontPropose => 'Non propormelo più';
 
   @override
   String courierByAt(String name, String when) {
@@ -13560,49 +13566,49 @@ class LIt extends L {
   }
 
   @override
-  String get forwardTitle => 'Transférer à…';
+  String get forwardTitle => 'Inoltra a…';
 
   @override
-  String get forwardLimit => 'Jusqu\'à 5 discussions';
+  String get forwardLimit => 'Fino a 5 chat';
 
   @override
-  String get forwardSearch => 'Rechercher';
+  String get forwardSearch => 'Cerca';
 
   @override
-  String get forwardRecent => 'Récentes';
+  String get forwardRecent => 'Recenti';
 
   @override
-  String get forwardContacts => 'Contacts';
+  String get forwardContacts => 'Contatti';
 
   @override
-  String get forwardGroup => 'Groupe';
+  String get forwardGroup => 'Gruppo';
 
   @override
   String get forwardNote =>
-      'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
+      'Il messaggio riporta la dicitura «Inoltrato». Se inviato più di 5 volte, diventa «Inoltrato più volte».';
 
   @override
   String forwardSendTo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Envoyer à $count discussions',
-      one: 'Envoyer à 1 discussion',
-      zero: 'Choisis jusqu\'à 5 discussions',
+      other: 'Invia a $count chat',
+      one: 'Invia a 1 chat',
+      zero: 'Scegli fino a 5 chat',
     );
     return '$_temp0';
   }
 
   @override
-  String get forwardMaxReached => '5 discussions au maximum.';
+  String get forwardMaxReached => 'Massimo 5 chat.';
 
   @override
   String forwardDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Transféré à $count discussions.',
-      one: 'Transféré à 1 discussion.',
+      other: 'Inoltrato a $count chat.',
+      one: 'Inoltrato a 1 chat.',
     );
     return '$_temp0';
   }
@@ -13612,341 +13618,343 @@ class LIt extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Transfert impossible vers $count discussions.',
-      one: 'Transfert impossible vers 1 discussion.',
+      other: 'Inoltro impossibile verso $count chat.',
+      one: 'Inoltro impossibile verso 1 chat.',
     );
     return '$_temp0';
   }
 
   @override
-  String get forwardedLabel => 'Transféré';
+  String get forwardedLabel => 'Inoltrato';
 
   @override
-  String get forwardedManyLabel => 'Transféré plusieurs fois';
+  String get forwardedManyLabel => 'Inoltrato più volte';
 
   @override
-  String get contactAvailable => 'Disponible';
+  String get contactAvailable => 'Disponibile';
 
   @override
   String reportTitle(String name) {
-    return 'Signaler $name';
+    return 'Segnala $name';
   }
 
   @override
-  String get reportGroup => 'Signaler le groupe';
+  String get reportGroup => 'Segnala il gruppo';
 
   @override
-  String get reportReasonScam => 'Arnaque ou demande d\'argent';
+  String get reportReasonScam => 'Truffa o richiesta di denaro';
 
   @override
-  String get reportReasonImpersonation => 'Se fait passer pour quelqu\'un';
+  String get reportReasonImpersonation => 'Si spaccia per qualcun altro';
 
   @override
-  String get reportReasonSpam => 'Spam ou publicité';
+  String get reportReasonSpam => 'Spam o pubblicità';
 
   @override
-  String get reportReasonShocking => 'Contenu choquant';
+  String get reportReasonShocking => 'Contenuto scioccante';
 
   @override
-  String get reportReasonOther => 'Autre';
+  String get reportReasonOther => 'Altro';
 
   @override
   String get reportNote =>
-      'Ton signalement part au support de Pokou avec le motif choisi. Les messages ne sont joints que si tu coches la case ci-dessous.';
+      'La tua segnalazione arriva al supporto di Pokou con il motivo scelto. I messaggi vengono allegati solo se selezioni la casella qui sotto.';
 
   @override
   String get reportAttachConsent =>
-      'Joindre les 5 derniers messages de cette discussion pour aider le support à vérifier (ils seront déchiffrés sur ton téléphone et transmis au support de façon chiffrée)';
+      'Allega gli ultimi 5 messaggi di questa chat per aiutare il supporto a verificare (verranno decifrati sul tuo telefono e trasmessi al supporto in forma cifrata)';
 
   @override
-  String get reportAlsoBlock => 'Bloquer aussi ce numéro';
+  String get reportAlsoBlock => 'Blocca anche questo numero';
 
   @override
-  String get reportSend => 'Envoyer le signalement';
+  String get reportSend => 'Invia la segnalazione';
 
   @override
-  String get reportSent => 'Signalement envoyé. Merci.';
+  String get reportSent => 'Segnalazione inviata. Grazie.';
 
   @override
-  String get reportSentBlocked => 'Signalement envoyé, numéro bloqué.';
+  String get reportSentBlocked => 'Segnalazione inviata, numero bloccato.';
 
   @override
-  String get reportFailed => 'Signalement non envoyé — vérifie ta connexion.';
+  String get reportFailed =>
+      'Segnalazione non inviata: controlla la connessione.';
 
   @override
-  String get blockedTitle => 'Contacts bloqués';
+  String get blockedTitle => 'Contatti bloccati';
 
   @override
   String blockedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count personnes',
-      one: '1 personne',
-      zero: 'Aucune personne',
+      other: '$count persone',
+      one: '1 persona',
+      zero: 'Nessuna persona',
     );
     return '$_temp0';
   }
 
   @override
-  String get blockedEmpty => 'Tu n\'as bloqué personne.';
+  String get blockedEmpty => 'Non hai bloccato nessuno.';
 
   @override
   String get blockedInfo =>
-      'Une personne bloquée ne peut ni t\'appeler ni t\'écrire. Elle ne voit plus ta photo, ton « Vu à » ni tes statuts. Elle n\'est pas prévenue.';
+      'Una persona bloccata non può né chiamarti né scriverti. Non vede più la tua foto, il tuo «Ultimo accesso» né i tuoi stati. Non ne viene avvisata.';
 
   @override
   String get blockedGroupsNote =>
-      'Le blocage vaut aussi dans les groupes en commun : tu ne reçois plus ses appels de groupe.';
+      'Il blocco vale anche nei gruppi in comune: non ricevi più le sue chiamate di gruppo.';
 
   @override
-  String get blockedAdd => 'Bloquer un contact';
+  String get blockedAdd => 'Blocca un contatto';
 
   @override
-  String get blockedUnblock => 'Débloquer';
+  String get blockedUnblock => 'Sblocca';
 
   @override
   String blockedUnblocked(String name) {
-    return '$name est débloqué.';
+    return '$name è sbloccato.';
   }
 
   @override
   String blockedOn(String date) {
-    return 'Bloqué le $date';
+    return 'Bloccato il $date';
   }
 
   @override
   String blockedOnAfterReport(String date) {
-    return 'Bloqué le $date · après un signalement';
+    return 'Bloccato il $date · dopo una segnalazione';
   }
 
   @override
-  String get unknownSenderTitle => 'Ce numéro n\'est pas dans tes contacts';
+  String get unknownSenderTitle => 'Questo numero non è nei tuoi contatti';
 
   @override
   String get unknownSenderBody =>
-      'Le nom affiché est choisi par l\'expéditeur : il n\'est pas vérifié. Pokou ne te demandera jamais ton code secret ni de l\'argent.';
+      'Il nome mostrato è scelto dal mittente: non è verificato. Pokou non ti chiederà mai il tuo codice segreto né denaro.';
 
   @override
-  String get unknownSenderSubtitle => 'Pas dans tes contacts';
+  String get unknownSenderSubtitle => 'Non è nei tuoi contatti';
 
   @override
-  String get unknownSenderBlock => 'Bloquer';
+  String get unknownSenderBlock => 'Blocca';
 
   @override
-  String get unknownSenderReport => 'Signaler';
+  String get unknownSenderReport => 'Segnala';
 
   @override
-  String get unknownSenderAdd => 'Ajouter';
+  String get unknownSenderAdd => 'Aggiungi';
 
   @override
-  String get secretCodeAlertTitle => 'Ce message demande un code secret.';
+  String get secretCodeAlertTitle =>
+      'Questo messaggio chiede un codice segreto.';
 
   @override
-  String get secretCodeAlertBody => 'Ne le donne jamais, même à un agent.';
+  String get secretCodeAlertBody => 'Non darlo mai, nemmeno a un operatore.';
 
   @override
   String convEditWindow(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: 'Pendant $minutes minutes après l\'envoi',
-      one: 'Pendant 1 minute après l\'envoi',
+      other: 'Per $minutes minuti dopo l\'invio',
+      one: 'Per 1 minuto dopo l\'invio',
     );
     return '$_temp0';
   }
 
   @override
-  String get messageInfoTitle => 'Infos du message';
+  String get messageInfoTitle => 'Info messaggio';
 
   @override
   String messageInfoSentAt(String time) {
-    return 'Envoyé $time';
+    return 'Inviato $time';
   }
 
   @override
   String messageInfoDeliveredAt(String time) {
-    return 'Distribué $time';
+    return 'Recapitato $time';
   }
 
   @override
   String messageInfoReadAt(String time) {
-    return 'Lu $time';
+    return 'Letto $time';
   }
 
   @override
-  String get messageInfoSentOnly => 'Envoyé';
+  String get messageInfoSentOnly => 'Inviato';
 
   @override
   String attachTo(String name) {
-    return 'Joindre à $name';
+    return 'Allega a $name';
   }
 
   @override
-  String get attachGallery => 'Galerie';
+  String get attachGallery => 'Galleria';
 
   @override
-  String get attachCamera => 'Caméra';
+  String get attachCamera => 'Fotocamera';
 
   @override
-  String get attachPoll => 'Sondage';
+  String get attachPoll => 'Sondaggio';
 
   @override
-  String get attachKory => 'Cagnotte Kory';
+  String get attachKory => 'Colletta Kory';
 
   @override
-  String get attachKoryGroupsOnly =>
-      'La cagnotte se crée seulement dans un groupe.';
+  String get attachKoryGroupsOnly => 'La colletta si crea solo in un gruppo.';
 
   @override
-  String get chatsMenuDirectChat => 'Discussion à deux';
+  String get chatsMenuDirectChat => 'Chat a due';
 
   @override
-  String get chatsMenuGroupChat => 'Groupe';
+  String get chatsMenuGroupChat => 'Gruppo';
 
   @override
-  String get chatsPinHint => 'Trois discussions épinglées au maximum';
+  String get chatsPinHint => 'Al massimo tre chat fissate';
 
   @override
-  String get chatsAddFavorite => 'Ajouter aux favoris';
+  String get chatsAddFavorite => 'Aggiungi ai preferiti';
 
   @override
-  String get chatsRemoveFavorite => 'Retirer des favoris';
+  String get chatsRemoveFavorite => 'Rimuovi dai preferiti';
 
   @override
-  String get chatsFavoriteHint => 'Retrouve-la dans le filtre « Favoris »';
+  String get chatsFavoriteHint => 'La ritrovi nel filtro «Preferiti»';
 
   @override
-  String get chatsArchiveHint => 'Elle quitte la liste sans être supprimée';
+  String get chatsArchiveHint => 'Esce dall\'elenco senza essere eliminata';
 
   @override
-  String get archivedScreenTitle => 'Archivées';
+  String get archivedScreenTitle => 'Archiviate';
 
   @override
   String archivedScreenCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count discussions',
-      one: '1 discussion',
-      zero: 'Aucune discussion',
+      other: '$count chat',
+      one: '1 chat',
+      zero: 'Nessuna chat',
     );
     return '$_temp0';
   }
 
   @override
   String get archivedScreenNote =>
-      'Une discussion archivée reste ici quand un message arrive. Son contenu et le mode preuve ne changent pas.';
+      'Una chat archiviata resta qui quando arriva un messaggio. Il suo contenuto e la modalità prova non cambiano.';
 
   @override
-  String get archivedScreenHelpTitle => 'Appui long sur une discussion';
+  String get archivedScreenHelpTitle => 'Tieni premuto su una chat';
 
   @override
-  String get archivedScreenUnarchive => 'Désarchiver';
+  String get archivedScreenUnarchive => 'Rimuovi dall\'archivio';
 
   @override
-  String get archivedScreenAddFavorite => 'Ajouter aux favoris';
+  String get archivedScreenAddFavorite => 'Aggiungi ai preferiti';
 
   @override
-  String get archivedScreenEmpty => 'Aucune discussion archivée.';
+  String get archivedScreenEmpty => 'Nessuna chat archiviata.';
 
   @override
-  String get callGroupTitle => 'Appel de groupe';
+  String get callGroupTitle => 'Chiamata di gruppo';
 
   @override
   String callParticipants(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count participants',
-      one: '1 participant',
+      other: '$count partecipanti',
+      one: '1 partecipante',
     );
     return '$_temp0';
   }
 
   @override
   String callSpeaking(String name) {
-    return '$name parle';
+    return '$name sta parlando';
   }
 
   @override
-  String get callPoorNetwork => 'Réseau faible. L\'appel continue.';
+  String get callPoorNetwork => 'Rete debole. La chiamata continua.';
 
   @override
   String callPoorNetworkVideoPaused(String name) {
-    return 'Réseau faible. La vidéo de $name est en pause, l\'appel continue en audio.';
+    return 'Rete debole. Il video di $name è in pausa, la chiamata continua in audio.';
   }
 
   @override
-  String get callMinimize => 'Réduire';
+  String get callMinimize => 'Riduci';
 
   @override
-  String get callFlipShort => 'Retourner';
+  String get callFlipShort => 'Gira';
 
   @override
-  String get callVideoShort => 'Vidéo';
+  String get callVideoShort => 'Video';
 
   @override
-  String get callQuit => 'Quitter';
+  String get callQuit => 'Esci';
 
   @override
-  String get callHangUpShort => 'Raccrocher';
+  String get callHangUpShort => 'Riaggancia';
 
   @override
-  String get callIncomingAudioTitle => 'Appel audio entrant';
+  String get callIncomingAudioTitle => 'Chiamata audio in arrivo';
 
   @override
-  String get callIncomingVideoTitle => 'Appel vidéo entrant';
+  String get callIncomingVideoTitle => 'Videochiamata in arrivo';
 
   @override
-  String get callIncomingPokouAudio => 'Pokou · appel audio';
+  String get callIncomingPokouAudio => 'Pokou · chiamata audio';
 
   @override
-  String get callIncomingPokouVideo => 'Pokou · appel vidéo';
+  String get callIncomingPokouVideo => 'Pokou · videochiamata';
 
   @override
-  String get callReplyWithMessage => 'Répondre par message';
+  String get callReplyWithMessage => 'Rispondi con un messaggio';
 
   @override
-  String get callReplyCallBack => 'Je te rappelle';
+  String get callReplyCallBack => 'Ti richiamo';
 
   @override
-  String get callReplyCantTalk => 'Je ne peux pas parler';
+  String get callReplyCantTalk => 'Non posso parlare';
 
   @override
-  String get callReplyWriteMe => 'Écris-moi';
+  String get callReplyWriteMe => 'Scrivimi';
 
   @override
-  String get callReplyFailed => 'Message non envoyé — l\'appel a été refusé.';
+  String get callReplyFailed =>
+      'Messaggio non inviato: la chiamata è stata rifiutata.';
 
   @override
-  String get callDecline => 'Refuser';
+  String get callDecline => 'Rifiuta';
 
   @override
-  String get callAccept => 'Accepter';
+  String get callAccept => 'Accetta';
 
   @override
-  String get callsSearchHint => 'Rechercher un nom';
+  String get callsSearchHint => 'Cerca un nome';
 
   @override
-  String get callsIncoming => 'Entrant';
+  String get callsIncoming => 'In entrata';
 
   @override
-  String get callsOutgoing => 'Sortant';
+  String get callsOutgoing => 'In uscita';
 
   @override
-  String get callsGroupAudio => 'Audio de groupe';
+  String get callsGroupAudio => 'Audio di gruppo';
 
   @override
-  String get callsGroupVideo => 'Vidéo de groupe';
+  String get callsGroupVideo => 'Video di gruppo';
 
   @override
   String callsPeople(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count personnes',
-      one: '1 personne',
+      other: '$count persone',
+      one: '1 persona',
     );
     return '$_temp0';
   }
@@ -13968,18 +13976,18 @@ class LIt extends L {
 
   @override
   String get offlineMessagesWillSend =>
-      'Pas de connexion. Tes messages partiront dès le retour du réseau.';
+      'Nessuna connessione. I tuoi messaggi partiranno appena torna la rete.';
 
   @override
-  String get groupInfoTitle => 'Infos du groupe';
+  String get groupInfoTitle => 'Info gruppo';
 
   @override
   String groupInfoSubtitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Groupe · $count membres',
-      one: 'Groupe · 1 membre',
+      other: 'Gruppo · $count membri',
+      one: 'Gruppo · 1 membro',
     );
     return '$_temp0';
   }
@@ -13988,123 +13996,123 @@ class LIt extends L {
   String get groupInfoAudio => 'Audio';
 
   @override
-  String get groupInfoVideo => 'Vidéo';
+  String get groupInfoVideo => 'Video';
 
   @override
-  String get groupInfoAdd => 'Ajouter';
+  String get groupInfoAdd => 'Aggiungi';
 
   @override
-  String get groupInfoProofOn => 'Mode preuve : activé';
+  String get groupInfoProofOn => 'Modalità prova: attiva';
 
   @override
-  String get groupInfoProofOff => 'Mode preuve : désactivé';
+  String get groupInfoProofOff => 'Modalità prova: disattivata';
 
   @override
   String get groupInfoProofHint =>
-      'Tout membre titulaire du badge peut l\'activer';
+      'Qualsiasi membro con il badge può attivarla';
 
   @override
-  String get groupInfoProofEnable => 'Activer';
+  String get groupInfoProofEnable => 'Attiva';
 
   @override
-  String get groupInfoProofDisable => 'Désactiver';
+  String get groupInfoProofDisable => 'Disattiva';
 
   @override
   String get groupInfoInviteHint =>
-      'Révocable à tout moment, réservé aux administrateurs';
+      'Revocabile in qualsiasi momento, riservato agli amministratori';
 
   @override
   String groupInfoMessage(String name) {
-    return 'Écrire à $name';
+    return 'Scrivi a $name';
   }
 
   @override
-  String get groupSettingsMembers => 'Membres';
+  String get groupSettingsMembers => 'Membri';
 
   @override
-  String get groupSettingsAdmins => 'Administrateurs';
+  String get groupSettingsAdmins => 'Amministratori';
 
   @override
-  String get groupSettingsMe => 'toi';
+  String get groupSettingsMe => 'tu';
 
   @override
-  String get groupSettingsProof => 'Mode preuve';
+  String get groupSettingsProof => 'Modalità prova';
 
   @override
-  String get groupSettingsProofOn => 'Activé';
+  String get groupSettingsProofOn => 'Attiva';
 
   @override
-  String get groupSettingsProofOff => 'Désactivé';
+  String get groupSettingsProofOff => 'Disattivata';
 
   @override
   String groupKoryOngoing(String title) {
-    return 'Cagnotte en cours · $title';
+    return 'Colletta in corso · $title';
   }
 
   @override
   String groupKoryProgress(String collected, String goal) {
-    return '$collected sur $goal FCFA';
+    return '$collected su $goal FCFA';
   }
 
   @override
   String groupKoryCollected(String collected) {
-    return '$collected FCFA confirmés';
+    return '$collected FCFA confermati';
   }
 
   @override
   String groupKoryCloses(String date) {
-    return 'clôture le $date';
+    return 'chiude il $date';
   }
 
   @override
-  String get contactNotifications => 'Notifications';
+  String get contactNotifications => 'Notifiche';
 
   @override
-  String get contactNotificationsOn => 'Activées';
+  String get contactNotificationsOn => 'Attive';
 
   @override
-  String get contactNotificationsMuted => 'En sourdine';
+  String get contactNotificationsMuted => 'Silenziate';
 
   @override
-  String get contactInfoTitle => 'Infos du contact';
+  String get contactInfoTitle => 'Info contatto';
 
   @override
-  String get composerWriteHint => 'Écrire un message…';
+  String get composerWriteHint => 'Scrivi un messaggio…';
 
   @override
   String newChatOnPokouCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts sur Pokou',
-      one: '1 contact sur Pokou',
-      zero: 'Aucun contact sur Pokou',
+      other: '$count contatti su Pokou',
+      one: '1 contatto su Pokou',
+      zero: 'Nessun contatto su Pokou',
     );
     return '$_temp0';
   }
 
   @override
-  String get newChatNewGroupHint => 'Réunis tes proches dans une discussion';
+  String get newChatNewGroupHint => 'Riunisci i tuoi cari in una chat';
 
   @override
-  String get newChatInviteRow => 'Inviter sur Pokou';
+  String get newChatInviteRow => 'Invita su Pokou';
 
   @override
-  String get newChatInviteRowHint => 'Partager un lien d\'invitation';
+  String get newChatInviteRowHint => 'Condividi un link di invito';
 
   @override
-  String get newChatOnPokouSection => 'Contacts sur Pokou';
+  String get newChatOnPokouSection => 'Contatti su Pokou';
 
   @override
-  String get mentionPickerTitle => 'Mentionner';
+  String get mentionPickerTitle => 'Menziona';
 
   @override
   String statusReplyCardTitle(String name) {
-    return '$name · Statut';
+    return '$name · Stato';
   }
 
   @override
-  String get statusReplyCardMine => 'Ton statut';
+  String get statusReplyCardMine => 'Il tuo stato';
 
   @override
   String get statusReplyUnavailable =>
@@ -14112,86 +14120,86 @@ class LIt extends L {
 
   @override
   String statusReplyNotice(String name) {
-    return 'Ta réponse au statut de $name est arrivée ici, en privé. Les autres contacts ne la voient pas.';
+    return 'La tua risposta allo stato di $name è arrivata qui, in privato. Gli altri contatti non la vedono.';
   }
 
   @override
   String get proofEditNote =>
-      'Le mode preuve est actif. La version d\'origine de ton message restera visible pour vous deux, avec l\'heure de la modification.';
+      'La modalità prova è attiva. La versione originale del tuo messaggio resterà visibile a entrambi, con l\'ora della modifica.';
 
   @override
-  String get pollKindSingle => 'Sondage · un seul choix';
+  String get pollKindSingle => 'Sondaggio · scelta singola';
 
   @override
-  String get pollKindMultiple => 'Sondage · plusieurs choix';
+  String get pollKindMultiple => 'Sondaggio · scelta multipla';
 
   @override
   String pollVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count votes',
-      one: '1 vote',
-      zero: 'Aucun vote',
+      other: '$count voti',
+      one: '1 voto',
+      zero: 'Nessun voto',
     );
     return '$_temp0';
   }
 
   @override
-  String get pollSeeVotes => 'Voir les votes';
+  String get pollSeeVotes => 'Vedi i voti';
 
   @override
-  String get pollVoterUnknown => 'Un membre';
+  String get pollVoterUnknown => 'Un membro';
 
   @override
-  String get searchScopeAll => 'Tout';
+  String get searchScopeAll => 'Tutto';
 
   @override
-  String get searchScopeChats => 'Discussions';
+  String get searchScopeChats => 'Chat';
 
   @override
-  String get searchScopeMessages => 'Messages';
+  String get searchScopeMessages => 'Messaggi';
 
   @override
-  String get searchScopePhotos => 'Photos';
+  String get searchScopePhotos => 'Foto';
 
   @override
-  String get searchScopeLinks => 'Liens';
+  String get searchScopeLinks => 'Link';
 
   @override
-  String get searchChatsSection => 'Discussions';
+  String get searchChatsSection => 'Chat';
 
   @override
   String searchMessagesSection(int count) {
-    return 'Messages · $count';
+    return 'Messaggi · $count';
   }
 
   @override
   String searchPhotosSection(int count) {
-    return 'Photos · $count';
+    return 'Foto · $count';
   }
 
   @override
   String searchLinksSection(int count) {
-    return 'Liens · $count';
+    return 'Link · $count';
   }
 
   @override
   String searchLastMessage(String text) {
-    return 'Dernier message : $text';
+    return 'Ultimo messaggio: $text';
   }
 
   @override
-  String get viewerReply => 'Répondre';
+  String get viewerReply => 'Rispondi';
 
   @override
-  String get viewerForward => 'Transférer';
+  String get viewerForward => 'Inoltra';
 
   @override
-  String get viewerSave => 'Enregistrer';
+  String get viewerSave => 'Salva';
 
   @override
-  String get viewerReact => 'Réagir';
+  String get viewerReact => 'Reagisci';
 
   @override
   String viewerSubtitle(String place, String when) {
@@ -14200,680 +14208,681 @@ class LIt extends L {
 
   @override
   String composerSendTo(String name) {
-    return 'Envoyer à $name';
+    return 'Invia a $name';
   }
 
   @override
   String get composerCompressedNote =>
-      'Photos compressées pour économiser tes données.';
+      'Foto compresse per risparmiare i tuoi dati.';
 
   @override
   String groupMembersChosen(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count membres choisis',
-      one: '1 membre choisi',
-      zero: 'Aucun membre choisi',
+      other: '$count membri scelti',
+      one: '1 membro scelto',
+      zero: 'Nessun membro scelto',
     );
     return '$_temp0';
   }
 
   @override
   String groupMembersSection(int count) {
-    return 'Membres · $count';
+    return 'Membri · $count';
   }
 
   @override
   String get groupNewAdminsOnly =>
-      'Seuls les administrateurs modifient le groupe';
+      'Solo gli amministratori modificano il gruppo';
 
   @override
-  String get groupNewAdminsOnlyHint => 'Nom, photo et description';
+  String get groupNewAdminsOnlyHint => 'Nome, foto e descrizione';
 
   @override
-  String get groupNewInviteHint => 'Révocable à tout moment';
+  String get groupNewInviteHint => 'Revocabile in qualsiasi momento';
 
   @override
   String get groupNewFootnote =>
-      'Tu gères le groupe et peux nommer d\'autres administrateurs. Chaque membre est prévenu de son ajout.';
+      'Gestisci tu il gruppo e puoi nominare altri amministratori. Ogni membro viene avvisato quando viene aggiunto.';
 
   @override
-  String get groupNewCreate => 'Créer le groupe';
+  String get groupNewCreate => 'Crea il gruppo';
 
   @override
   String get groupNoPokouContacts =>
-      'Aucun de tes contacts n\'est encore sur Pokou. Invite-les pour créer un groupe.';
+      'Nessuno dei tuoi contatti è ancora su Pokou. Invitali per creare un gruppo.';
 
   @override
   String get groupCreateSettingsFailed =>
-      'Groupe créé. La photo ou un réglage n\'a pas pu être appliqué : réessaie depuis Infos du groupe.';
+      'Gruppo creato. Non è stato possibile applicare la foto o un\'impostazione: riprova da Info gruppo.';
 
   @override
-  String get newChatNotOnPokou => 'Pas encore sur Pokou';
+  String get newChatNotOnPokou => 'Non ancora su Pokou';
 
   @override
   String reportGroupNamed(String name) {
-    return 'Signaler $name';
+    return 'Segnala $name';
   }
 
   @override
   String get groupLeaveLot1Note =>
-      'En quittant le groupe, tes messages restent chez les autres membres. Les administrateurs sont prévenus.';
+      'Se esci dal gruppo, i tuoi messaggi restano presso gli altri membri. Gli amministratori vengono avvisati.';
 
   @override
-  String get offiChatPatientSubtitle => 'Patiente · discussion de la commande';
+  String get offiChatPatientSubtitle => 'Paziente · chat dell\'ordine';
 
   @override
   String offiChatPatientNotice(String patient) {
-    return 'Discussion entre la pharmacie et $patient. Le coursier ne la voit pas. Les numéros restent masqués.';
+    return 'Chat tra la farmacia e $patient. Il corriere non la vede. I numeri restano nascosti.';
   }
 
   @override
   String offiChatWithPatient(String patient) {
-    return 'Écrire à $patient';
+    return 'Scrivi a $patient';
   }
 
   @override
   String offiPatientWriteToCourier(String courier) {
-    return 'Écrire à $courier';
+    return 'Scrivi a $courier';
   }
 
   @override
-  String get assimeFilters => 'Filtres';
+  String get assimeFilters => 'Filtri';
 
   @override
   String assimeFiltersCount(int count) {
-    return 'Filtres · $count';
+    return 'Filtri · $count';
   }
 
   @override
-  String get assimeFiltersClear => 'Effacer';
+  String get assimeFiltersClear => 'Cancella';
 
   @override
-  String get assimeFilterCategory => 'Catégorie';
+  String get assimeFilterCategory => 'Categoria';
 
   @override
-  String get assimeFilterPrice => 'Prix';
+  String get assimeFilterPrice => 'Prezzo';
 
   @override
-  String get assimeFilterMin => 'Minimum';
+  String get assimeFilterMin => 'Minimo';
 
   @override
-  String get assimeFilterMax => 'Maximum';
+  String get assimeFilterMax => 'Massimo';
 
   @override
-  String get assimeFilterCondition => 'État';
+  String get assimeFilterCondition => 'Condizioni';
 
   @override
-  String get assimeConditionNew => 'Neuf';
+  String get assimeConditionNew => 'Nuovo';
 
   @override
-  String get assimeConditionVeryGood => 'Très bon état';
+  String get assimeConditionVeryGood => 'Ottime condizioni';
 
   @override
-  String get assimeConditionGood => 'Bon état';
+  String get assimeConditionGood => 'Buone condizioni';
 
   @override
-  String get assimeConditionToRepair => 'À réparer';
+  String get assimeConditionToRepair => 'Da riparare';
 
   @override
-  String get assimeFilterPublished => 'Publiée';
+  String get assimeFilterPublished => 'Pubblicato';
 
   @override
-  String get assimeFilterPublishedAny => 'Peu importe';
+  String get assimeFilterPublishedAny => 'Qualsiasi data';
 
   @override
   String assimeFilterPublishedDays(int days) {
-    return 'Moins de $days jours';
+    return 'Meno di $days giorni fa';
   }
 
   @override
-  String get assimeFilterCertified => 'Vendeurs certifiés seulement';
+  String get assimeFilterCertified => 'Solo venditori certificati';
 
   @override
-  String get assimeFilterCertifiedSub => 'Badge Pokou certifié ou Pro';
+  String get assimeFilterCertifiedSub => 'Badge Pokou certificato o Pro';
 
   @override
-  String get assimeFilterApply => 'Voir les annonces';
+  String get assimeFilterApply => 'Vedi gli annunci';
 
   @override
   String assimeResultsCount(int count) {
-    return '$count annonces';
+    return '$count annunci';
   }
 
   @override
-  String get assimeSortRecent => 'Plus récentes';
+  String get assimeSortRecent => 'Più recenti';
 
   @override
-  String get assimeSortPriceAsc => 'Prix croissant';
+  String get assimeSortPriceAsc => 'Prezzo crescente';
 
   @override
-  String get assimeSortPriceDesc => 'Prix décroissant';
+  String get assimeSortPriceDesc => 'Prezzo decrescente';
 
   @override
-  String get assimeReportListing => 'Signaler l’annonce';
+  String get assimeReportListing => 'Segnala l\'annuncio';
 
   @override
-  String get assimeReportScam => 'Arnaque ou paiement demandé d’avance';
+  String get assimeReportScam => 'Truffa o pagamento richiesto in anticipo';
 
   @override
-  String get assimeReportForbidden => 'Produit interdit';
+  String get assimeReportForbidden => 'Prodotto vietato';
 
   @override
-  String get assimeReportForbiddenSub => 'Médicament, arme, animal protégé…';
+  String get assimeReportForbiddenSub => 'Medicinale, arma, animale protetto…';
 
   @override
-  String get assimeReportCounterfeit => 'Contrefaçon';
+  String get assimeReportCounterfeit => 'Contraffazione';
 
   @override
-  String get assimeReportMisleading => 'Annonce trompeuse ou déjà vendue';
+  String get assimeReportMisleading => 'Annuncio ingannevole o già venduto';
 
   @override
-  String get assimeReportOther => 'Autre';
+  String get assimeReportOther => 'Altro';
 
   @override
   String get assimeReportNote =>
-      'Le vendeur n’est pas prévenu de ton signalement. Une annonce signalée plusieurs fois est masquée en attendant la revue.';
+      'Il venditore non viene avvisato della tua segnalazione. Un annuncio segnalato più volte viene nascosto in attesa della revisione.';
 
   @override
-  String get assimeReportSend => 'Envoyer le signalement';
+  String get assimeReportSend => 'Invia la segnalazione';
 
   @override
   String get assimeReportSent =>
-      'Merci, ton signalement est transmis à l’équipe Pokou.';
+      'Grazie, la tua segnalazione è stata trasmessa al team Pokou.';
 
   @override
-  String get assimeShareTitle => 'Partager l’annonce';
+  String get assimeShareTitle => 'Condividi l\'annuncio';
 
   @override
-  String get assimeShareChat => 'Une discussion';
+  String get assimeShareChat => 'Una chat';
 
   @override
-  String get assimeShareCopy => 'Copier le lien';
+  String get assimeShareCopy => 'Copia il link';
 
   @override
-  String get assimeShareOther => 'Autres applis';
+  String get assimeShareOther => 'Altre app';
 
   @override
-  String get assimeShareCopied => 'Copié';
+  String get assimeShareCopied => 'Copiato';
 
   @override
   String assimeShareSent(String name) {
-    return 'Annonce envoyée à $name';
+    return 'Annuncio inviato a $name';
   }
 
   @override
   String get assimeShareNote =>
-      'Hors de Pokou, le lien ouvre un aperçu limité : photo, titre, prix et quartier. Pour écrire au vendeur, il faut Pokou.';
+      'Fuori da Pokou, il link apre un\'anteprima limitata: foto, titolo, prezzo e quartiere. Per scrivere al venditore serve Pokou.';
 
   @override
   String assimeShareText(String name, String price, String link) {
-    return '$name · $price sur Assimé, les petites annonces de Pokou : $link';
+    return '$name · $price su Assimé, gli annunci di Pokou: $link';
   }
 
   @override
-  String get assimeShareNoContact => 'Aucun contact sur Pokou pour l’instant.';
+  String get assimeShareNoContact => 'Nessun contatto su Pokou per ora.';
 
   @override
-  String get assimePreviewTitle => 'Aperçu';
+  String get assimePreviewTitle => 'Anteprima';
 
   @override
   String assimePublishStep(int step) {
-    return 'Publier une annonce · étape $step sur 3';
+    return 'Pubblica un annuncio · passaggio $step di 3';
   }
 
   @override
-  String get assimePreviewWhat => 'Ce que verront les acheteurs.';
+  String get assimePreviewWhat => 'Ciò che vedranno gli acquirenti.';
 
   @override
   String get assimePreviewExpiry =>
-      'En ligne 30 jours, puis l’annonce expire ; tu peux la renouveler.';
+      'Online per 30 giorni, poi l\'annuncio scade; puoi rinnovarlo.';
 
   @override
   String get assimePreviewPledge =>
-      'Mon annonce ne contient ni médicament, ni arme, ni contrefaçon, ni animal protégé.';
+      'Il mio annuncio non contiene né medicinali, né armi, né contraffazioni, né animali protetti.';
 
   @override
-  String get assimePreviewBoost => 'Mettre en avant';
+  String get assimePreviewBoost => 'Metti in evidenza';
 
   @override
   String get assimePreviewBoostSub =>
-      'Dès 600 FCFA pour 3 jours, en tête des résultats. Tu choisis après la publication.';
+      'Da 600 FCFA per 3 giorni, in cima ai risultati. Scegli dopo la pubblicazione.';
 
   @override
-  String get assimePublishListing => 'Publier l’annonce';
+  String get assimePublishListing => 'Pubblica l\'annuncio';
 
   @override
-  String get assimeSeePreview => 'Voir l’aperçu';
+  String get assimeSeePreview => 'Vedi l\'anteprima';
 
   @override
-  String get assimeNegotiable => 'Prix à débattre';
+  String get assimeNegotiable => 'Prezzo trattabile';
 
   @override
-  String get assimeNegotiableSub => 'Le prix s’affiche avec « à débattre »';
+  String get assimeNegotiableSub => 'Il prezzo viene mostrato con «trattabile»';
 
   @override
-  String get assimeNegotiableTag => 'à débattre';
+  String get assimeNegotiableTag => 'trattabile';
 
   @override
-  String get assimeForbiddenTitle =>
-      'Les médicaments ne se vendent pas sur Assimé';
+  String get assimeForbiddenTitle => 'I medicinali non si vendono su Assimé';
 
   @override
   String get assimeForbiddenBody =>
-      'Pour un médicament, passe par Honam : une pharmacie te fait un devis et un coursier te le livre.';
+      'Per un medicinale, passa da Honam: una farmacia ti fa un preventivo e un corriere te lo consegna.';
 
   @override
-  String get assimeGoHonam => 'Aller sur Honam';
+  String get assimeGoHonam => 'Vai su Honam';
 
   @override
-  String get assimeAlsoForbidden => 'Aussi interdits sur Assimé';
+  String get assimeAlsoForbidden => 'Vietati anche su Assimé';
 
   @override
-  String get assimeForbiddenWeapons => 'Armes et munitions';
+  String get assimeForbiddenWeapons => 'Armi e munizioni';
 
   @override
-  String get assimeForbiddenCounterfeit => 'Contrefaçons';
+  String get assimeForbiddenCounterfeit => 'Contraffazioni';
 
   @override
-  String get assimeForbiddenAnimals => 'Animaux protégés';
+  String get assimeForbiddenAnimals => 'Animali protetti';
 
   @override
-  String get assimeChangeItem => 'Changer d’article';
+  String get assimeChangeItem => 'Cambia articolo';
 
   @override
   String assimeReviewsTitle(String name) {
-    return 'Avis sur $name';
+    return 'Recensioni su $name';
   }
 
   @override
   String assimeReviewsCount(int count) {
-    return '$count ventes notées';
+    return '$count vendite valutate';
   }
 
   @override
   String assimeReviewReplyFrom(String name) {
-    return 'Réponse de $name : ';
+    return 'Risposta di $name: ';
   }
 
   @override
-  String get assimeReportReview => 'Signaler un avis';
+  String get assimeReportReview => 'Segnala una recensione';
 
   @override
-  String get assimeReviewReported => 'Avis signalé à l’équipe Pokou.';
+  String get assimeReviewReported => 'Recensione segnalata al team Pokou.';
 
   @override
-  String get assimeSeeReviews => 'Voir les avis';
+  String get assimeSeeReviews => 'Vedi le recensioni';
 
   @override
   String get assimeNoReviews =>
-      'Pas encore d’avis. Seul l’acheteur d’une vente confirmée par le vendeur peut noter.';
+      'Ancora nessuna recensione. Solo l\'acquirente di una vendita confermata dal venditore può valutare.';
 
   @override
-  String get assimeReplyAction => 'Répondre';
+  String get assimeReplyAction => 'Rispondi';
 
   @override
-  String get assimeReplyHint => 'Ta réponse, visible de tous';
+  String get assimeReplyHint => 'La tua risposta, visibile a tutti';
 
   @override
-  String get assimeContactSeller => 'Contacter le vendeur';
+  String get assimeContactSeller => 'Contatta il venditore';
 
   @override
   String get assimeNoPaymentNotice =>
-      'Pokou n’encaisse aucun paiement sur Assimé. Vois l’article avant de payer, dans un lieu public.';
+      'Pokou non incassa alcun pagamento su Assimé. Guarda l\'articolo prima di pagare, in un luogo pubblico.';
 
   @override
   String assimeSellerListings(int count) {
-    return '$count annonces';
+    return '$count annunci';
   }
 
   @override
   String assimeRateInvite(String seller, String price) {
-    return '$seller a indiqué que tu as acheté cet article pour $price.';
+    return '$seller ha indicato che hai acquistato questo articolo per $price.';
   }
 
   @override
-  String get assimeMyListings => 'Mes annonces';
+  String get assimeMyListings => 'I miei annunci';
 
   @override
   String assimeMyListingsSub(String name, int count) {
-    return '$name · $count annonces';
+    return '$name · $count annunci';
   }
 
   @override
   String assimeTabOnline(int count) {
-    return 'En ligne · $count';
+    return 'Online · $count';
   }
 
   @override
   String assimeTabSold(int count) {
-    return 'Vendues · $count';
+    return 'Venduti · $count';
   }
 
   @override
   String assimeTabExpired(int count) {
-    return 'Expirées · $count';
+    return 'Scaduti · $count';
   }
 
   @override
   String assimeBadgeSponsored(int days) {
-    return 'Sponsorisée · $days j';
+    return 'Sponsorizzato · $days g';
   }
 
   @override
   String assimeBadgeExpiresIn(int days) {
-    return 'Expire dans $days jours';
+    return 'Scade tra $days giorni';
   }
 
   @override
-  String get assimeBadgeOnline => 'En ligne';
+  String get assimeBadgeOnline => 'Online';
 
   @override
-  String get assimeBadgeExpired => 'Expirée';
+  String get assimeBadgeExpired => 'Scaduto';
 
   @override
-  String get assimeBadgeSold => 'Vendue';
+  String get assimeBadgeSold => 'Venduto';
 
   @override
   String assimeStatsLine(int views, int favorites, int messages) {
-    return '$views vues · $favorites favoris · $messages messages';
+    return '$views visualizzazioni · $favorites preferiti · $messages messaggi';
   }
 
   @override
-  String get assimeMarkSold => 'Marquer vendue';
+  String get assimeMarkSold => 'Segna come venduto';
 
   @override
-  String get assimeRenew => 'Renouveler';
+  String get assimeRenew => 'Rinnova';
 
   @override
-  String get assimeRenewed => 'Annonce renouvelée pour 30 jours.';
+  String get assimeRenewed => 'Annuncio rinnovato per 30 giorni.';
 
   @override
-  String get assimePromote => 'Mettre en avant';
+  String get assimePromote => 'Metti in evidenza';
 
   @override
   String get assimeStatsPrivate =>
-      'Les vues et les favoris ne sont visibles que de toi.';
+      'Le visualizzazioni e i preferiti sono visibili solo a te.';
 
   @override
-  String get assimePublishCta => 'Publier une annonce';
+  String get assimePublishCta => 'Pubblica un annuncio';
 
   @override
-  String get assimeNoneInTab => 'Rien ici pour l’instant.';
+  String get assimeNoneInTab => 'Ancora niente qui.';
 
   @override
-  String get assimeDeleteTitle => 'Supprimer l’annonce ?';
+  String get assimeDeleteTitle => 'Eliminare l\'annuncio?';
 
   @override
-  String get assimeDeleteNotSelling => 'Je ne la vends plus';
+  String get assimeDeleteNotSelling => 'Non lo vendo più';
 
   @override
-  String get assimeDeleteSoldPokou => 'Vendue sur Pokou';
+  String get assimeDeleteSoldPokou => 'Venduto su Pokou';
 
   @override
   String get assimeDeleteSoldPokouSub =>
-      'Choisis l’acheteur pour qu’il puisse noter';
+      'Scegli l\'acquirente perché possa lasciare una valutazione';
 
   @override
-  String get assimeDeleteSoldElsewhere => 'Vendue ailleurs';
+  String get assimeDeleteSoldElsewhere => 'Venduto altrove';
 
   @override
   String get assimeDeleteNote =>
-      'Les discussions liées restent dans tes Discussions. Cette action est définitive.';
+      'Le chat collegate restano nelle tue Chat. Questa azione è definitiva.';
 
   @override
-  String get assimeDeleteAction => 'Supprimer l’annonce';
+  String get assimeDeleteAction => 'Elimina l\'annuncio';
 
   @override
-  String get assimeEditTitle => 'Modifier l’annonce';
+  String get assimeEditTitle => 'Modifica l\'annuncio';
 
   @override
-  String get assimeSaveChanges => 'Enregistrer les modifications';
+  String get assimeSaveChanges => 'Salva le modifiche';
 
   @override
-  String get assimeTitleLabel => 'Titre';
+  String get assimeTitleLabel => 'Titolo';
 
   @override
-  String get assimeAreaLabel => 'Ville et quartier';
+  String get assimeAreaLabel => 'Città e quartiere';
 
   @override
-  String get assimeSavedSearches => 'Recherches enregistrées';
+  String get assimeSavedSearches => 'Ricerche salvate';
 
   @override
-  String get assimeFavoriteListings => 'Annonces favorites';
+  String get assimeFavoriteListings => 'Annunci preferiti';
 
   @override
   String assimeAlertFound(int count) {
-    return '$count annonces trouvées';
+    return '$count annunci trovati';
   }
 
   @override
-  String get assimeAlertPaused => 'Alerte coupée';
+  String get assimeAlertPaused => 'Avviso disattivato';
 
   @override
   String get assimeWhyPrivacy =>
-      'Pokou ne lit jamais tes messages ni tes statuts pour choisir les annonces. Au plus un statut sponsorisé tous les 5 statuts.';
+      'Pokou non legge mai i tuoi messaggi né i tuoi stati per scegliere gli annunci. Al massimo uno stato sponsorizzato ogni 5 stati.';
 
   @override
-  String get assimeHideListing => 'Masquer cette annonce';
+  String get assimeHideListing => 'Nascondi questo annuncio';
 
   @override
-  String get assimeHideSeller => 'Ne plus voir les annonces de ce vendeur';
+  String get assimeHideSeller =>
+      'Non vedere più gli annunci di questo venditore';
 
   @override
-  String get assimeHidden => 'Annonce masquée.';
+  String get assimeHidden => 'Annuncio nascosto.';
 
   @override
   String get assimeSellerHidden =>
-      'Tu ne verras plus les annonces de ce vendeur.';
+      'Non vedrai più gli annunci di questo venditore.';
 
   @override
-  String get assimeProfileTitle => 'Profil';
+  String get assimeProfileTitle => 'Profilo';
 
   @override
   String assimePrivateSince(String date) {
-    return 'Particulier · sur Pokou depuis $date';
+    return 'Privato · su Pokou dal $date';
   }
 
   @override
   String assimeProSince(String date) {
-    return 'Vendeur Pro · sur Pokou depuis $date';
+    return 'Venditore Pro · su Pokou dal $date';
   }
 
   @override
   String assimeRatedSales(int count) {
-    return '$count ventes notées';
+    return '$count vendite valutate';
   }
 
   @override
-  String get assimeMessage => 'Message';
+  String get assimeMessage => 'Messaggio';
 
   @override
-  String get assimeReport => 'Signaler';
+  String get assimeReport => 'Segnala';
 
   @override
   String assimeListingsOf(String name, int count) {
-    return 'Annonces de $name · $count';
+    return 'Annunci di $name · $count';
   }
 
   @override
   String get assimeBadgeNote =>
-      'Le badge montre un nom vérifié par Pokou certifié. Un particulier n’a pas de badge Pro.';
+      'Il badge mostra un nome verificato da Pokou certificato. Un privato non ha il badge Pro.';
 
   @override
-  String get assimeBoostRunning => 'Mise en avant en cours';
+  String get assimeBoostRunning => 'Messa in evidenza in corso';
 
   @override
-  String get assimeBoostEnded => 'Mise en avant terminée';
+  String get assimeBoostEnded => 'Messa in evidenza terminata';
 
   @override
   String assimeBoostSub(String name, int days) {
-    return '$name · $days jours';
+    return '$name · $days giorni';
   }
 
   @override
   String assimeBoostDayOf(int day, int total) {
-    return 'Jour $day sur $total';
+    return 'Giorno $day di $total';
   }
 
   @override
   String assimeBoostEnds(String date) {
-    return 'fin $date';
+    return 'fine $date';
   }
 
   @override
-  String get assimeViewsResults => 'Vues dans les résultats';
+  String get assimeViewsResults => 'Visualizzazioni nei risultati';
 
   @override
-  String get assimeViewsStatus => 'Vues en statut';
+  String get assimeViewsStatus => 'Visualizzazioni negli stati';
 
   @override
-  String get assimeOpens => '« Voir l’annonce »';
+  String get assimeOpens => '«Vedi l\'annuncio»';
 
   @override
-  String get assimeMessagesReceived => 'Messages reçus';
+  String get assimeMessagesReceived => 'Messaggi ricevuti';
 
   @override
   String assimeMessagesBefore(int count) {
-    return 'contre $count avant';
+    return 'contro $count prima';
   }
 
   @override
-  String get assimeViewsPerDay => 'Vues par jour';
+  String get assimeViewsPerDay => 'Visualizzazioni al giorno';
 
   @override
-  String get assimeLegendResults => 'Résultats';
+  String get assimeLegendResults => 'Risultati';
 
   @override
-  String get assimeLegendStatus => 'Statuts';
+  String get assimeLegendStatus => 'Stati';
 
   @override
   String get assimeBoostNote =>
-      'Ces chiffres ne sont visibles que de toi. Pas de renouvellement automatique : tu choisiras à la fin.';
+      'Queste cifre sono visibili solo a te. Nessun rinnovo automatico: sceglierai alla fine.';
 
   @override
-  String get assimeSeeListing => 'Voir l’annonce';
+  String get assimeSeeListing => 'Vedi l\'annuncio';
 
   @override
-  String get assimeBeforeBuying => 'Avant d’acheter';
+  String get assimeBeforeBuying => 'Prima di acquistare';
 
   @override
   String get assimeTipPublicPlace =>
-      'Retrouve le vendeur dans un lieu public, en journée.';
+      'Incontra il venditore in un luogo pubblico, di giorno.';
 
   @override
   String get assimeTipNoAdvance =>
-      'Ne paie jamais d’avance : vois l’article d’abord.';
+      'Non pagare mai in anticipo: prima guarda l\'articolo.';
 
   @override
   String get assimeTipNoCode =>
-      'Pokou n’encaisse aucun paiement et ne te demandera jamais ton code secret.';
+      'Pokou non incassa alcun pagamento e non ti chiederà mai il tuo codice segreto.';
 
   @override
-  String get assimeNumberHidden => 'Ton numéro n’est pas montré au vendeur.';
+  String get assimeNumberHidden =>
+      'Il tuo numero non viene mostrato al venditore.';
 
   @override
-  String get assimeQuickPhotos => 'D’autres photos ?';
+  String get assimeQuickPhotos => 'Altre foto?';
 
   @override
-  String get assimeQuickAvailable => 'Toujours disponible ?';
+  String get assimeQuickAvailable => 'Ancora disponibile?';
 
   @override
-  String get assimeQuickNegotiable => 'Prix négociable ?';
+  String get assimeQuickNegotiable => 'Prezzo trattabile?';
 
   @override
-  String get assimeSee => 'Voir';
+  String get assimeSee => 'Vedi';
 
   @override
   String assimePromoteDays(int days) {
-    return '$days jours';
+    return '$days giorni';
   }
 
   @override
   String get assimePromoteTop =>
-      'En tête des résultats de sa catégorie, dans sa ville';
+      'In cima ai risultati della sua categoria, nella sua città';
 
   @override
   String get assimePromoteStatus =>
-      'Une place parmi les statuts des acheteurs de sa ville';
+      'Un posto tra gli stati degli acquirenti della sua città';
 
   @override
   String get assimePromoteCheaper =>
-      'Moins cher par jour · badge payant requis pour les statuts';
+      'Meno caro al giorno · badge a pagamento richiesto per gli stati';
 
   @override
   String get assimePromoteTtc =>
-      'Prix TTC. Ton annonce porte la mention « Sponsorisé ». Pas de renouvellement automatique.';
+      'Prezzo IVA inclusa. Il tuo annuncio riporta la dicitura «Sponsorizzato». Nessun rinnovo automatico.';
 
   @override
-  String get assimePromoteStart => 'Début';
+  String get assimePromoteStart => 'Inizio';
 
   @override
-  String get assimePromoteStartNow => 'Dès la validation';
+  String get assimePromoteStartNow => 'Dalla conferma';
 
   @override
-  String get assimePromoteEnd => 'Fin';
+  String get assimePromoteEnd => 'Fine';
 
   @override
-  String get assimePromotePayment => 'Paiement';
+  String get assimePromotePayment => 'Pagamento';
 
   @override
   String get assimePromotePaymentMm => 'Mobile Money';
 
   @override
   String get assimePromoteModeration =>
-      'La place en statut est vérifiée par la modération avant la diffusion. Une catégorie interdite ne peut jamais être mise en avant.';
+      'Il posto negli stati viene verificato dalla moderazione prima della diffusione. Una categoria vietata non può mai essere messa in evidenza.';
 
   @override
   String assimePromotePay(String amount) {
-    return 'Payer $amount FCFA';
+    return 'Paga $amount FCFA';
   }
 
   @override
-  String get assimeAdAssime => 'annonce Assimé';
+  String get assimeAdAssime => 'annuncio Assimé';
 
   @override
-  String get assimeWrite => 'Écrire';
+  String get assimeWrite => 'Scrivi';
 
   @override
-  String get assimeNextHint => 'Passe au statut suivant en touchant à droite.';
+  String get assimeNextHint => 'Passa allo stato successivo toccando a destra.';
 
   @override
-  String get assimeCover => 'Couverture';
+  String get assimeCover => 'Copertina';
 
   @override
-  String get assimeAddPhotoShort => 'Ajouter';
+  String get assimeAddPhotoShort => 'Aggiungi';
 
   @override
   String assimePhotosHint(int count) {
-    return '$count photos sur 5. La première sert de couverture. D’autres photos pourront être envoyées dans la discussion avec l’acheteur.';
+    return '$count foto su 5. La prima fa da copertina. Altre foto potranno essere inviate nella chat con l\'acquirente.';
   }
 
   @override
   String get assimeNumberNeverShown =>
-      'Ton numéro n’est jamais affiché : les acheteurs t’écrivent sur Pokou.';
+      'Il tuo numero non viene mai mostrato: gli acquirenti ti scrivono su Pokou.';
 
   @override
-  String get assimeContinue => 'Continuer';
+  String get assimeContinue => 'Continua';
 
   @override
-  String get assimeStep1Title => 'Photos et catégorie';
+  String get assimeStep1Title => 'Foto e categoria';
 
   @override
-  String get assimeStep2Title => 'Prix, état et lieu';
+  String get assimeStep2Title => 'Prezzo, condizioni e luogo';
 
   @override
-  String get assimeToday => 'aujourd’hui';
+  String get assimeToday => 'oggi';
 
   @override
-  String get assimeYesterday => 'hier';
+  String get assimeYesterday => 'ieri';
 
   @override
-  String get assimeNearYou => 'Près de chez toi';
+  String get assimeNearYou => 'Vicino a te';
 
   @override
-  String get assimeSoldBadge => 'Vendu';
+  String get assimeSoldBadge => 'Venduto';
 
   @override
   String get courierInviteCardLabel => 'Invito corriere Honam';
