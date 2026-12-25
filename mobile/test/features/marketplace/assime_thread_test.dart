@@ -13,12 +13,11 @@ import '../../helpers/localized_harness.dart';
 class _Repository extends MarketplaceRepository {
   _Repository({
     required this.seller,
-    this.saleState = 'open',
     this.items = const [],
   }) : super(apiClient: ApiClient(baseUrl: 'https://inutilise'));
 
   final bool seller;
-  String saleState;
+  String saleState = 'open';
   List<Map<String, dynamic>> items;
   int started = 0;
   final codes = <String>[];
