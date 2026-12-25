@@ -1,0 +1,102 @@
+# Pokou pour ordinateur : construit Windows (zip) et Linux (tar.gz) sur
+# leurs runners — ni l'un ni l'autre ne se compile sur un Mac. macOS se
+# construit en local (flutter build macos --release, voir mobile/README).
+#
+# Lancé à la main (workflow_dispatch) ou par une étiquette desktop-v*,
+# jamais à chaque push : les minutes Windows coûtent cher.
+#
+# Ce que produit chaque build : l'interface ordinateur et l'écran de
+# connexion par QR. Tant que le protocole d'association n'est pas livré,
+# le build release affiche « Bientôt disponible » au lieu d'un QR (voir
+# mobile/lib/core/linking/linking_flags.dart) : aucune donnée de démo,
+# aucun service factice n'est compilé dans un build release.
+name: Builds ordinateur
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["desktop-v*"]
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.47.7"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Dépendances
+        run: flutter pub get
+
+      - name: Build Windows (release)
+        run: flutter build windows --release
+
+      - name: Archive zip
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
+          $out = "pokou-windows-$version.zip"
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath $out
+          "ARCHIVE=$out" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pokou-windows
+          path: mobile/${{ env.ARCHIVE }}
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Paquets système (GTK, secret service, sqlite)
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libstdc++-12-dev \
+            libsecret-1-dev libjsoncpp-dev libsqlite3-dev \
+            libpulse-dev libasound2-dev
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Dépendances
+        run: flutter pub get
+
+      - name: Build Linux (release)
+        run: flutter build linux --release
+
+      - name: Archive tar.gz
+        run: |
+          version=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          out="pokou-linux-x64-${version}.tar.gz"
+          tar -C build/linux/x64/release/bundle -czf "$out" .
+          echo "ARCHIVE=$out" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pokou-linux
+          path: mobile/${{ env.ARCHIVE }}
+          if-no-files-found: error

@@ -45,6 +45,8 @@ app.*.map.json
 /android/app/release
 /android/build/
 build-production/
+# Paquets de la version ordinateur (.app, .dmg) — voir tool/build_macos_desktop.sh.
+build-desktop/
 
 # Rapport de génération des traductions — recalculé à chaque build, et le
 # test test/l10n/localization_test.dart vérifie déjà la complétude.

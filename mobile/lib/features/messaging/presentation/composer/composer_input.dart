@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/platform/desktop_platform.dart';
+import '../../../../core/platform/enter_to_send.dart';
 import '../../../../core/theme/app_colors.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/widgets/pokou_context_menu.dart';
@@ -141,52 +143,59 @@ class ComposerInputPill extends StatelessWidget {
               // Le texte s'aligne sur le centre des icônes de 48 points
               // tant qu'il tient sur une ligne.
               padding: const EdgeInsets.symmetric(vertical: 13),
-              child: TextField(
+              // Sur ordinateur : Entrée envoie, Maj+Entrée va à la ligne.
+              // Sur téléphone, rien ne change (enabled: false).
+              child: EnterToSend(
+                enabled: isDesktopPlatform,
                 controller: controller,
-                focusNode: focusNode,
-                onTap: onFieldTap,
-                // Couper, copier, COLLER, tout sélectionner — « Coller »
-                // toujours proposé (voir pokouContextMenuBuilder). Et les
-                // images collées depuis le clavier :
-                contextMenuBuilder: pokouContextMenuBuilder,
-                contentInsertionConfiguration: onContentInserted == null
-                    ? null
-                    : ContentInsertionConfiguration(
-                        onContentInserted: onContentInserted!,
-                        allowedMimeTypes: const [
-                          'image/png',
-                          'image/gif',
-                          'image/jpeg',
-                          'image/webp',
-                        ],
-                      ),
-                minLines: 1,
-                maxLines: maxLines,
-                textInputAction: TextInputAction.send,
-                onSubmitted: onSubmitted,
-                style: TextStyle(color: AppColors.textPrimary),
-                // Une hauteur de ligne FIXE : la police emoji est plus haute
-                // que celle du texte, et le premier emoji tapé faisait
-                // grandir la barre de saisie — toute la conversation
-                // sautait d'un cran.
-                strutStyle: const StrutStyle(
-                  fontSize: 16,
-                  height: 1.35,
-                  forceStrutHeight: true,
-                ),
-                decoration: InputDecoration(
-                  hintText: hintText,
-                  // UNE ligne : un indicateur qui passe à la ligne
-                  // dédouble la pilule avant qu'on ait tapé quoi que ce
-                  // soit.
-                  hintMaxLines: 1,
-                  hintStyle: TextStyle(
-                    color: AppColors.chatIconMuted,
-                    fontSize: 14,
+                onSend: () => onSubmitted(controller.text),
+                child: TextField(
+                  controller: controller,
+                  focusNode: focusNode,
+                  onTap: onFieldTap,
+                  // Couper, copier, COLLER, tout sélectionner — « Coller »
+                  // toujours proposé (voir pokouContextMenuBuilder). Et les
+                  // images collées depuis le clavier :
+                  contextMenuBuilder: pokouContextMenuBuilder,
+                  contentInsertionConfiguration: onContentInserted == null
+                      ? null
+                      : ContentInsertionConfiguration(
+                          onContentInserted: onContentInserted!,
+                          allowedMimeTypes: const [
+                            'image/png',
+                            'image/gif',
+                            'image/jpeg',
+                            'image/webp',
+                          ],
+                        ),
+                  minLines: 1,
+                  maxLines: maxLines,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: onSubmitted,
+                  style: TextStyle(color: AppColors.textPrimary),
+                  // Une hauteur de ligne FIXE : la police emoji est plus haute
+                  // que celle du texte, et le premier emoji tapé faisait
+                  // grandir la barre de saisie — toute la conversation
+                  // sautait d'un cran.
+                  strutStyle: const StrutStyle(
+                    fontSize: 16,
+                    height: 1.35,
+                    forceStrutHeight: true,
                   ),
-                  border: InputBorder.none,
-                  isDense: true,
-                  contentPadding: EdgeInsets.zero,
+                  decoration: InputDecoration(
+                    hintText: hintText,
+                    // UNE ligne : un indicateur qui passe à la ligne
+                    // dédouble la pilule avant qu'on ait tapé quoi que ce
+                    // soit.
+                    hintMaxLines: 1,
+                    hintStyle: TextStyle(
+                      color: AppColors.chatIconMuted,
+                      fontSize: 14,
+                    ),
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
                 ),
               ),
             ),

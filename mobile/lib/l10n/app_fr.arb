@@ -12463,5 +12463,211 @@
       }
     }
   },
-  "offiPriceLaunchNote": "Offre de lancement réservée aux pharmacies légalement autorisées à exercer, pour une première souscription dans les 90 jours suivant le lancement officiel de Honam. Aucun paiement dans l’application : après la vérification, votre commercial vous envoie la facture."
+  "offiPriceLaunchNote": "Offre de lancement réservée aux pharmacies légalement autorisées à exercer, pour une première souscription dans les 90 jours suivant le lancement officiel de Honam. Aucun paiement dans l’application : après la vérification, votre commercial vous envoie la facture.",
+  "deskNavCommunities": "Communautés",
+  "deskNavMedia": "Médias",
+  "deskNavStarred": "Favoris",
+  "deskYourCommunities": "Tes communautés",
+  "deskYouMenu": "Options du compte",
+  "deskMenuTheme": "Thème",
+  "deskThemeSystem": "Comme l'ordinateur",
+  "deskThemeLight": "Clair",
+  "deskThemeDark": "Sombre",
+  "deskMenuShortcuts": "Raccourcis clavier",
+  "deskMenuLogout": "Déconnecter cet ordinateur",
+  "deskCollapseSidebar": "Réduire la barre latérale",
+  "deskExpandSidebar": "Déplier la barre latérale",
+  "deskNewChat": "Nouvelle discussion",
+  "deskChatsMenu": "Plus d'options",
+  "deskSearchHint": "Demander à Baba ou rechercher",
+  "deskAskBaba": "Demander à Baba : « {query} »",
+  "@deskAskBaba": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "deskFilterAll": "Toutes",
+  "deskFilterUnread": "Non lues",
+  "deskFilterFavorites": "Favoris",
+  "deskFilterGroups": "Groupes",
+  "deskNoResults": "Aucune discussion ne correspond à « {query} ».",
+  "@deskNoResults": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "deskChatsEmpty": "Aucune discussion pour l'instant.",
+  "deskChatsError": "Impossible de charger les discussions.",
+  "deskMissedVoiceCall": "Appel vocal manqué",
+  "deskPinned": "Épinglée",
+  "deskMuted": "En sourdine",
+  "deskChatOptions": "Options de la discussion",
+  "deskActionOpen": "Ouvrir",
+  "deskActionPin": "Épingler",
+  "deskActionUnpin": "Désépingler",
+  "deskActionMarkRead": "Marquer comme lue",
+  "deskActionMarkUnread": "Marquer comme non lue",
+  "deskActionMute": "Mettre en sourdine",
+  "deskActionUnmute": "Réactiver les notifications",
+  "deskActionFavorite": "Ajouter aux favoris",
+  "deskActionUnfavorite": "Retirer des favoris",
+  "deskActionArchive": "Archiver",
+  "deskEmptyTitle": "Pokou pour ordinateur",
+  "deskEmptyBody": "Envoie et reçois des messages sans sortir ton téléphone. Choisis une discussion à gauche pour commencer.",
+  "deskEncrypted": "Tes messages personnels sont chiffrés de bout en bout",
+  "deskVoiceCall": "Appel vocal",
+  "deskVideoCall": "Appel vidéo",
+  "deskSearchInChat": "Rechercher dans la discussion",
+  "deskChatMenu": "Menu de la discussion",
+  "deskCloseChat": "Fermer la discussion",
+  "deskComposerHint": "Écris un message",
+  "deskAttach": "Joindre",
+  "deskEmoji": "Emoji",
+  "deskVoiceNote": "Message vocal",
+  "deskSend": "Envoyer",
+  "deskAttachPhoto": "Photos et vidéos",
+  "deskAttachDocument": "Document",
+  "deskAttachContact": "Contact",
+  "deskAttachPoll": "Sondage",
+  "deskMsgReply": "Répondre",
+  "deskMsgCopy": "Copier",
+  "deskMsgReact": "Réagir",
+  "deskMsgForward": "Transférer",
+  "deskMsgStar": "Marquer comme important",
+  "deskMsgMenu": "Options du message",
+  "deskCopied": "Copié",
+  "deskReplyingTo": "Réponse à {name}",
+  "@deskReplyingTo": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "deskYouLabel": "Toi",
+  "deskDemoBadge": "DÉMO",
+  "deskDemoBanner": "Mode démo — données fictives, rien n'est envoyé.",
+  "deskNotInDemo": "Pas disponible en mode démo.",
+  "deskComingSoon": "Bientôt sur ordinateur.",
+  "deskSelectItem": "Choisis un élément dans la liste.",
+  "deskMyStatus": "Mon statut",
+  "deskStatusAdd": "Touche pour ajouter un statut",
+  "deskStatusRecent": "Récents",
+  "deskStatusViewed": "Déjà vus",
+  "deskStatusOpen": "Choisis un statut pour l'afficher ici.",
+  "deskCallsRecent": "Récents",
+  "deskCallIncoming": "Entrant",
+  "deskCallOutgoing": "Sortant",
+  "deskCallMissed": "Manqué",
+  "deskCallsHint": "Les appels depuis l'ordinateur passent par ton micro et ta caméra.",
+  "deskMediaPhotos": "Photos et vidéos",
+  "deskMediaDocs": "Documents",
+  "deskMediaLinks": "Liens",
+  "deskCommunityGroups": "Groupes : {count}",
+  "@deskCommunityGroups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deskBabaIntro": "Pose une question à Baba : résumer une discussion, traduire, écrire un message…",
+  "deskBabaHint": "Demande à Baba",
+  "deskBabaDemoAnswer": "Réponse de démonstration : en vrai, Baba répondrait ici à « {query} ».",
+  "@deskBabaDemoAnswer": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "deskNewChatSearch": "Chercher un contact",
+  "deskShortcutSend": "Envoyer le message",
+  "deskShortcutNewline": "Aller à la ligne",
+  "deskShortcutSearch": "Rechercher",
+  "deskShortcutNewChat": "Nouvelle discussion",
+  "deskShortcutClose": "Fermer",
+  "deskKeyEnter": "Entrée",
+  "deskKeyShift": "Maj",
+  "deskKeyEscape": "Échap",
+  "deskLinkTitle": "Utilise Pokou sur ton ordinateur",
+  "deskLinkStep1": "Ouvre Pokou sur ton téléphone",
+  "deskLinkStep2": "Va dans Réglages > Appareils connectés",
+  "deskLinkStep3": "Touche « Connecter un appareil »",
+  "deskLinkStep4": "Scanne ce code avec ton téléphone",
+  "deskLinkStayConnected": "Rester connecté",
+  "deskLinkStayConnectedHint": "Cet ordinateur reste associé après sa fermeture.",
+  "deskLinkHelp": "Besoin d'aide pour te connecter ?",
+  "deskLinkHelpBody": "Le code change régulièrement. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.",
+  "deskLinkRefreshIn": "Nouveau code dans {seconds} s",
+  "@deskLinkRefreshIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "deskLinkScanned": "Code scanné",
+  "deskLinkAwaiting": "Confirme sur ton téléphone pour connecter cet ordinateur.",
+  "deskLinkLinked": "Connecté",
+  "deskLinkExpired": "Le code a expiré.",
+  "deskLinkReload": "Clique pour recharger le code",
+  "deskLinkUnavailableTitle": "Bientôt disponible",
+  "deskLinkUnavailableBody": "L'association d'un ordinateur à ton compte n'est pas encore ouverte. Pour protéger tes messages chiffrés, Pokou ne te connecte pas ici par SMS : ton téléphone ne pourrait plus les lire.",
+  "deskLinkRejected": "La connexion a été refusée sur le téléphone.",
+  "deskLinkNetwork": "Connexion impossible. Vérifie ta connexion Internet.",
+  "deskLinkFailed": "La connexion a échoué.",
+  "deskLinkSimulateScan": "Simuler un scan (développement)",
+  "deskLinkOpenDemo": "Ouvrir la démo",
+  "deskLinkQrLabel": "Code QR pour connecter cet ordinateur",
+  "linkedDevicesConnect": "Connecter un appareil",
+  "linkedDevicesIntro": "Utilise Pokou sur ton ordinateur : ouvre Pokou sur l'ordinateur, puis scanne le code affiché.",
+  "linkedDevicesComputers": "Ordinateurs associés",
+  "linkedDevicesNone": "Aucun ordinateur associé.",
+  "linkedDevicesNotReadyTitle": "Pas encore disponible",
+  "linkedDevicesNotReadyBody": "L'association d'un ordinateur arrive bientôt. D'ici là, tes messages restent chiffrés et lisibles sur ce téléphone.",
+  "linkedDevicesPushRow": "Appareils qui reçoivent les notifications",
+  "linkedDevicesLastActive": "Actif le {date}",
+  "@linkedDevicesLastActive": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "linkedDevicesUnlink": "Déconnecter",
+  "linkedDevicesUnlinkTitle": "Déconnecter cet appareil ?",
+  "linkedDevicesUnlinkBody": "Pokou se fermera sur « {device} ». Tu pourras le reconnecter en scannant un nouveau code.",
+  "@linkedDevicesUnlinkBody": {
+    "placeholders": {
+      "device": {}
+    }
+  },
+  "linkedDevicesUnlinkFailed": "Impossible de déconnecter cet appareil.",
+  "linkedDevicesScanTitle": "Scanner le code",
+  "linkedDevicesScanIntro": "Vise le code affiché sur l'écran de ton ordinateur.",
+  "linkedDevicesScanNoCamera": "Caméra indisponible. Autorise l'accès à la caméra dans les réglages du téléphone.",
+  "linkedDevicesNotAPokouCode": "Ce n'est pas un code de connexion Pokou.",
+  "linkedDevicesConfirmTitle": "Connecter cet appareil ?",
+  "linkedDevicesConfirmBody": "« {device} » pourra lire et envoyer des messages en ton nom. Ne scanne qu'un code affiché sur TON ordinateur.",
+  "@linkedDevicesConfirmBody": {
+    "placeholders": {
+      "device": {}
+    }
+  },
+  "linkedDevicesConfirm": "Connecter",
+  "linkedDevicesLinked": "Appareil connecté.",
+  "linkedDevicesExpired": "Ce code a expiré. Recharge-le sur l'ordinateur.",
+  "linkedDevicesFailed": "La connexion a échoué. Réessaie.",
+  "linkedDevicesDevNote": "Service d'association factice (développement) : rien n'est envoyé au serveur.",
+  "deskLinkProvisioning": "Connexion de cet ordinateur…",
+  "deskLinkSyncing": "Récupération de tes messages : {count}",
+  "@deskLinkSyncing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deskLinkPhoneTooOld": "Mets à jour Pokou sur ton téléphone pour connecter cet ordinateur.",
+  "deskLinkTooManyDevices": "Trop d'appareils connectés. Déconnectes-en un depuis ton téléphone.",
+  "deskLinkUnlinkedRevoked": "Cet ordinateur a été déconnecté depuis ton téléphone.",
+  "deskLinkUnlinkedInactive": "Cet ordinateur a été déconnecté après une longue inactivité.",
+  "linkedDevicesNotPrimary": "Seul ton téléphone principal peut connecter un appareil.",
+  "linkedDevicesTooMany": "Trop d'appareils connectés. Déconnectes-en un d'abord.",
+  "linkedDevicesMain": "Téléphone principal"
 }
