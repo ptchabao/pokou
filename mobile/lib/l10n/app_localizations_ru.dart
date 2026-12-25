@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -11298,7 +11297,7 @@ class LRu extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Confirmez-vous avoir reçu $amount sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
+    return 'Вы подтверждаете, что получили $amount на свой счёт Mobile Money? Заказ переходит в подготовку, и с вашего кредита списывается 100 FCFA.';
   }
 
   @override
@@ -12085,10 +12084,10 @@ class LRu extends L {
   String get offiCreditTitle => 'Crédit de commandes';
 
   @override
-  String get offiCreditSubtitle => '100 FCFA HT par commande payée';
+  String get offiCreditSubtitle => '100 FCFA за оплаченный заказ';
 
   @override
-  String get offiCreditBalance => 'Crédit HT';
+  String get offiCreditBalance => 'Кредит';
 
   @override
   String offiOrdersLeft(int count) {
@@ -15016,7 +15015,8 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one:
+          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }

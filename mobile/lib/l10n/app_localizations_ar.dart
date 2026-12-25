@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -11178,7 +11177,7 @@ class LAr extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Confirmez-vous avoir reçu $amount sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
+    return 'هل تؤكدون استلام $amount على حساب Mobile Money الخاص بكم؟ ينتقل الطلب إلى التحضير وتُخصم 100 FCFA من رصيدكم.';
   }
 
   @override
@@ -11965,10 +11964,10 @@ class LAr extends L {
   String get offiCreditTitle => 'Crédit de commandes';
 
   @override
-  String get offiCreditSubtitle => '100 FCFA HT par commande payée';
+  String get offiCreditSubtitle => '100 FCFA لكل طلب مدفوع';
 
   @override
-  String get offiCreditBalance => 'Crédit HT';
+  String get offiCreditBalance => 'الرصيد';
 
   @override
   String offiOrdersLeft(int count) {
@@ -14888,7 +14887,8 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one:
+          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }

@@ -18653,7 +18653,7 @@ abstract class L {
   /// No description provided for @offiConfirmPaymentBody.
   ///
   /// In fr, this message translates to:
-  /// **'Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.'**
+  /// **'Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA sont décomptés de votre crédit.'**
   String offiConfirmPaymentBody(String amount);
 
   /// No description provided for @offiConfirmPaymentYes.
@@ -19900,13 +19900,13 @@ abstract class L {
   /// No description provided for @offiCreditSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'100 FCFA HT par commande payée'**
+  /// **'100 FCFA par commande payée'**
   String get offiCreditSubtitle;
 
   /// No description provided for @offiCreditBalance.
   ///
   /// In fr, this message translates to:
-  /// **'Crédit HT'**
+  /// **'Crédit'**
   String get offiCreditBalance;
 
   /// No description provided for @offiOrdersLeft.

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4059,7 +4058,8 @@ class LEs extends L {
       locale: localeName,
       other:
           '$count mensajes retenidos por el Modo Escudo: desliza hacia abajo para verlos',
-      one: '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
+      one:
+          '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
     );
     return '$_temp0';
   }
@@ -11244,7 +11244,7 @@ class LEs extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Confirmez-vous avoir reçu $amount sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
+    return '¿Confirma que recibió $amount en su cuenta Mobile Money? El pedido pasa a preparación y se descuentan 100 FCFA de su crédito.';
   }
 
   @override
@@ -12031,10 +12031,10 @@ class LEs extends L {
   String get offiCreditTitle => 'Crédit de commandes';
 
   @override
-  String get offiCreditSubtitle => '100 FCFA HT par commande payée';
+  String get offiCreditSubtitle => '100 FCFA por pedido pagado';
 
   @override
-  String get offiCreditBalance => 'Crédit HT';
+  String get offiCreditBalance => 'Crédito';
 
   @override
   String offiOrdersLeft(int count) {
@@ -14956,7 +14956,8 @@ class LEs extends L {
       locale: localeName,
       other:
           'Recibes $count carreras gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
-      one: 'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
+      one:
+          'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
     );
     return '$_temp0';
   }

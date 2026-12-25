@@ -6192,7 +6192,7 @@
   "offiPaymentFinallyReceived": "Paiement reçu finalement",
   "offiNotYetReceived": "Pas encore reçu",
   "offiConfirmPaymentTitle": "Paiement reçu ?",
-  "offiConfirmPaymentBody": "Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.",
+  "offiConfirmPaymentBody": "Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA sont décomptés de votre crédit.",
   "@offiConfirmPaymentBody": {
     "placeholders": {
       "amount": {
@@ -7014,8 +7014,8 @@
   },
   "offiSwitchToYearly": "Passer à l’annuel",
   "offiCreditTitle": "Crédit de commandes",
-  "offiCreditSubtitle": "100 FCFA HT par commande payée",
-  "offiCreditBalance": "Crédit HT",
+  "offiCreditSubtitle": "100 FCFA par commande payée",
+  "offiCreditBalance": "Crédit",
   "offiOrdersLeft": "Soit {count} commandes payées",
   "@offiOrdersLeft": {
     "placeholders": {

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -11198,7 +11197,7 @@ class LEn extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Do you confirm you received $amount in your Mobile Money account? The order moves to preparation and 100 FCFA excl. VAT is taken from your credit.';
+    return 'Do you confirm you received $amount on your Mobile Money account? The order moves to preparation and 100 FCFA is taken from your credit.';
   }
 
   @override
@@ -11984,10 +11983,10 @@ class LEn extends L {
   String get offiCreditTitle => 'Order credit';
 
   @override
-  String get offiCreditSubtitle => '100 FCFA excl. VAT per paid order';
+  String get offiCreditSubtitle => '100 FCFA per paid order';
 
   @override
-  String get offiCreditBalance => 'Credit excl. VAT';
+  String get offiCreditBalance => 'Credit';
 
   @override
   String offiOrdersLeft(int count) {
@@ -14901,7 +14900,8 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one:
+          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
