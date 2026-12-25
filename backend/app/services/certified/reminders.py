@@ -44,7 +44,7 @@ def _due(sub: CertifiedSubscription, now: datetime) -> list[tuple[str, datetime,
         if timedelta(0) < left <= timedelta(days=1):
             due.append((
                 "renew_j1", end,
-                "Ton badge Pokou certifié est à renouveler demain. Paie par ton wallet pour le garder.",
+                "Ton badge Pokou certifié est à renouveler demain. Paie par ton compte Mobile Money pour le garder.",
             ))
         elif timedelta(days=1) < left <= timedelta(days=7):
             due.append((

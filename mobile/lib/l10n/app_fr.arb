@@ -2400,7 +2400,7 @@
   "moreConsents": "Statistiques et communications",
   "navHonam": "Honam",
   "honamSubtitle": "Pharmacies & livraison",
-  "honamIntro": "Une pharmacie proche t'envoie un devis. Tu la paies depuis ton wallet, puis un coursier te la livre.",
+  "honamIntro": "Une pharmacie proche t'envoie un devis. Tu la paies depuis ton compte Mobile Money, puis un coursier te la livre.",
   "honamSend": "Envoyer une ordonnance",
   "honamPhotograph": "Photographier l'ordonnance",
   "honamFromGallery": "Choisir une photo",
@@ -2442,7 +2442,7 @@
   "honamDelivery": "Livraison",
   "honamTotal": "Total à payer",
   "honamAcceptQuote": "Accepter le devis",
-  "honamPayTo": "Envoie {amount} depuis ton wallet au {phone} (la pharmacie), puis confirme.",
+  "honamPayTo": "Envoie {amount} depuis ton compte Mobile Money au {phone} (la pharmacie), puis confirme.",
   "@honamPayTo": {
     "placeholders": {
       "amount": {
@@ -2527,7 +2527,7 @@
   "honamPriceNote": "Prix hors taxes, TVA du pays en sus.",
   "certTitle": "Pokou certifié",
   "certPitch": "Ton nom vérifié, et la trace de ce qu'on t'écrit.",
-  "certHowItWorks": "Ton identité est vérifiée par le nom du titulaire du wallet qui paie.",
+  "certHowItWorks": "Ton identité est vérifiée par le nom du titulaire du compte Mobile Money qui paie.",
   "certStartTrial": "{days, select, 30{Commencer l'essai d'un mois} other{Commencer l'essai de {days} jours}}",
   "@certStartTrial": {
     "placeholders": {
@@ -2568,7 +2568,7 @@
   },
   "certExpired": "Abonnement expiré",
   "certMismatchTitle": "Les noms ne correspondent pas",
-  "certMismatchBody": "Le nom saisi ne correspond pas à celui du titulaire du wallet qui a payé. Corrige-le tel qu'il figure sur sa pièce d'identité.",
+  "certMismatchBody": "Le nom saisi ne correspond pas à celui du titulaire du compte Mobile Money qui a payé. Corrige-le tel qu'il figure sur sa pièce d'identité.",
   "proofModeTitle": "Mode preuve",
   "proofModeOnBanner": "Mode preuve actif. Les messages supprimés restent visibles, barrés, pour tous.",
   "proofModeEnable": "Activer le mode preuve",
@@ -2625,7 +2625,7 @@
   "honamCancelAll": "Tout annuler",
   "honamRefundDelay": "La pharmacie te rembourse sous 2 h, sur le numéro qui a payé.",
   "honamZones": "Zones et créneaux (ex. Bè, Tokoin — soirs)",
-  "honamWallet": "Numéro du wallet qui reçoit le prix des courses",
+  "honamWallet": "Numéro du compte Mobile Money qui reçoit le prix des courses",
   "honamRules": "J'accepte les règles d'or : je remets le colis seulement contre le code, je ne regarde pas les ordonnances, je reste courtois.",
   "honamApply": "Envoyer ma candidature",
   "honamPending": "Candidature envoyée : l'équipe Pokou la vérifie.",
@@ -2748,7 +2748,7 @@
   "actionDone": "Terminé",
   "badgeProLabel": "Pokou certifié Pro",
   "certAdvantageNameTitle": "Un nom vérifié",
-  "certAdvantageNameBody": "Ton badge montre que tu es bien toi, grâce au wallet mobile money qui paie.",
+  "certAdvantageNameBody": "Ton badge montre que tu es bien toi, grâce au compte Mobile Money qui paie.",
   "certAdvantageProofTitle": "Le mode preuve",
   "certAdvantageProofBody": "Dans une conversation, les messages supprimés restent visibles, barrés, pour tous.",
   "certAdvantageExportTitle": "L'export daté",
@@ -2784,11 +2784,11 @@
   "certPayNowShowBadge": "Payer maintenant et afficher mon badge",
   "certPayTitle": "Vérifier et payer",
   "certNameFieldLabel": "Nom et prénom, comme sur ta pièce d'identité",
-  "certNameFieldHelp": "Pokou le compare au nom du titulaire du wallet, déjà vérifié par ton opérateur. Ce nom s'affichera avec ton badge.",
+  "certNameFieldHelp": "Pokou le compare au nom du titulaire du compte Mobile Money, déjà vérifié par ton opérateur. Ce nom s'affichera avec ton badge.",
   "certPayWith": "Payer avec",
-  "certOwnWallet": "Le wallet de ce numéro",
-  "certOtherWallet": "Un autre wallet",
-  "certOtherWalletHint": "Numéro du wallet",
+  "certOwnWallet": "Le compte Mobile Money de ce numéro",
+  "certOtherWallet": "Un autre compte Mobile Money",
+  "certOtherWalletHint": "Numéro du compte Mobile Money",
   "certVatLabel": "TVA {rate} %",
   "@certVatLabel": {
     "placeholders": {
@@ -2807,7 +2807,7 @@
       }
     }
   },
-  "certMismatchAlertBody": "Le nom du titulaire de ce wallet ne correspond pas à ton nom. Corrige ton nom ou paie depuis ton propre wallet.",
+  "certMismatchAlertBody": "Le nom du titulaire de ce compte Mobile Money ne correspond pas à ton nom. Corrige ton nom ou paie depuis ton propre compte Mobile Money.",
   "certNameNeverShown": "Le nom du titulaire n'est jamais affiché. Ton essai et le mode preuve continuent en attendant.",
   "certBadgeActiveTitle": "Ton badge est actif",
   "certBadgeActiveBody": "Tes contacts voient désormais ton nom vérifié.",
@@ -2834,7 +2834,7 @@
     }
   },
   "certIfYouPay": "Si tu paies",
-  "certIfYouPayBadge": "Ton badge s'affiche, ton nom est vérifié par ton wallet",
+  "certIfYouPayBadge": "Ton badge s'affiche, ton nom est vérifié par ton compte Mobile Money",
   "certIfYouPayProof": "Le mode preuve et l'export daté continuent",
   "certWithoutPayment": "Sans paiement",
   "certWithoutPaymentActivate": "Tu ne peux plus activer le mode preuve dans une nouvelle discussion",
@@ -3335,7 +3335,7 @@
   "helpAskBabaSub": "L’assistant IA répond tout de suite",
   "helpFaqTitle": "Questions fréquentes",
   "helpQMoney": "Pokou touche-t-il mon argent ?",
-  "helpAMoney": "Non. Cagnottes, pharmacies et coursiers se paient de wallet à wallet. Pokou ne garde jamais ton argent.",
+  "helpAMoney": "Non. Cagnottes, pharmacies et coursiers se paient de compte Mobile Money à compte Mobile Money. Pokou ne garde jamais ton argent.",
   "helpQProof": "Comment marche le mode preuve ?",
   "helpAProof": "Activé par un titulaire de Pokou certifié, il garde visibles, barrés, les messages supprimés ou modifiés. C’est toujours affiché en tête de la discussion.",
   "helpQSms": "Je ne reçois pas le code SMS",
@@ -3424,7 +3424,7 @@
   "aboutLicenses": "Licences des logiciels libres",
   "legalEssentials": "L’essentiel",
   "legalFullText": "Texte complet",
-  "termsE1": "Pokou ne touche jamais l’argent : cagnottes, pharmacies et coursiers se paient de wallet à wallet.",
+  "termsE1": "Pokou ne touche jamais l’argent : cagnottes, pharmacies et coursiers se paient de compte Mobile Money à compte Mobile Money.",
   "termsE2": "Le mode preuve garde la trace des messages supprimés, et c’est toujours affiché.",
   "termsE3": "Honam n’est pas un service d’urgence.",
   "termsE4": "Les badges payants se résilient à tout moment.",
@@ -3627,7 +3627,7 @@
   "certWhatPaused": "Ce qui est en pause",
   "certPausedBadge": "Le badge et le nom vérifié",
   "certPausedProof": "Le mode preuve des nouveaux messages et l’export daté",
-  "certPausedWallet": "Le paiement se fait par ton wallet. Si ton solde était insuffisant, recharge-le puis réessaie.",
+  "certPausedWallet": "Le paiement se fait par ton compte Mobile Money. Si ton solde était insuffisant, recharge-le puis réessaie.",
   "certPausedPay": "Payer {amount} et réafficher mon badge",
   "certChangePlan": "Changer de formule",
   "annSoldTitle": "Marquer comme vendue",
@@ -3731,7 +3731,7 @@
   "statusMyStatus": "Mon statut",
   "babaAlwaysThere": "Toujours là pour traduire, résumer ou répondre à tes questions.",
   "koryHeadline": "Kory · Le cauris",
-  "koryWalletChip": "WALLET À WALLET",
+  "koryWalletChip": "COMPTE MOBILE MONEY À COMPTE MOBILE MONEY",
   "koryNeverTouches": "Pokou ne touche jamais ton argent. Les contributions passent directement de compte Mobile Money à compte Mobile Money, sans intermédiaire.",
   "koryMonthActivity": "ACTIVITÉ DU MOIS",
   "backupDestTitle": "Où sauvegarder",
@@ -3919,7 +3919,7 @@
   "honamUiHeadQuoted": "Ton devis est arrivé",
   "honamUiHelpQuoted": "Vérifie les articles et le total, puis accepte le devis.",
   "honamUiHeadAccepted": "Paie la pharmacie",
-  "honamUiHelpAccepted": "Envoie le montant depuis ton wallet, puis confirme ton paiement.",
+  "honamUiHelpAccepted": "Envoie le montant depuis ton compte Mobile Money, puis confirme ton paiement.",
   "honamUiHeadPaid": "Commande en préparation",
   "honamUiHelpPaid": "La pharmacie prépare ton colis. Garde ton code de remise sous la main.",
   "honamUiHeadReady": "Ton colis est prêt",
@@ -5248,7 +5248,7 @@
   "emptyChatsFind": "Retrouver mes proches",
   "emptyChatsInviteSms": "Inviter par SMS",
   "emptyKoryTitle": "Aucune cagnotte pour l'instant",
-  "emptyKoryBody": "Un anniversaire, un mariage, une tontine entre collègues : chacun s'engage, puis verse depuis son wallet.",
+  "emptyKoryBody": "Un anniversaire, un mariage, une tontine entre collègues : chacun s'engage, puis verse depuis son compte Mobile Money.",
   "emptyKoryJoinLink": "Rejoindre avec un lien",
   "emptyKoryNoMoney": "Pokou ne touche jamais l'argent et ne prend aucune commission sur les cagnottes.",
   "emptyHonamNotEmergency": "Honam n'est pas un service d'urgence. En cas d'urgence, appelle les secours.",
@@ -5358,7 +5358,7 @@
   "storageFreeBody": "Les photos, vidéos et documents de cette discussion sont retirés du téléphone. Ils se retéléchargeront si tu les rouvres ; les messages restent.",
   "languageNoteLot1": "La langue de l'application ne change pas celle de tes messages. Le nom Pokou reste le même dans toutes les langues.",
   "helpQCertified": "Comment payer Pokou certifié ?",
-  "helpACertified": "Dans Réglages, touche « Pokou certifié » et choisis ta formule. Le paiement se fait par Mobile Money, depuis ton wallet : ton identité est vérifiée par le nom de son titulaire. Le badge se résilie à tout moment.",
+  "helpACertified": "Dans Réglages, touche « Pokou certifié » et choisis ta formule. Le paiement se fait depuis ton compte Mobile Money : ton identité est vérifiée par le nom de son titulaire. Le badge se résilie à tout moment.",
   "helpQBlock": "Comment bloquer un inconnu ?",
   "helpABlock": "Ouvre la discussion, touche son nom en haut, puis « Bloquer ». Il ne peut plus t'écrire ni t'appeler, et n'en est pas prévenu. Dans Réglages › Confidentialité, tu peux aussi couper les appels d'inconnus.",
   "aboutNameTitle": "Le sens de notre nom",
@@ -5756,7 +5756,7 @@
       }
     }
   },
-  "offiWalletNotVerified": "Les patients ne vous voient pas encore : votre wallet doit être vérifié par l’équipe Pokou.",
+  "offiWalletNotVerified": "Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.",
   "offiRenewToShow": "Les patients ne vous voient plus : abonnement ou crédit à renouveler.",
   "offiPatient": "Patiente",
   "offiAgoNow": "à l’instant",
@@ -5835,7 +5835,7 @@
   "offiTagRejected": "Refusée",
   "offiTagExpired": "Expirée",
   "offiTagRefunded": "Remboursée",
-  "offiAwaitedOnWallet": "{amount} attendus sur votre wallet",
+  "offiAwaitedOnWallet": "{amount} attendus sur votre compte Mobile Money",
   "@offiAwaitedOnWallet": {
     "placeholders": {
       "amount": {
@@ -6156,7 +6156,7 @@
     }
   },
   "offiAmountAwaited": "Montant attendu",
-  "offiOnYourWallet": "Sur votre wallet · {wallet}",
+  "offiOnYourWallet": "Sur votre compte Mobile Money · {wallet}",
   "@offiOnYourWallet": {
     "placeholders": {
       "wallet": {
@@ -6192,7 +6192,7 @@
   "offiPaymentFinallyReceived": "Paiement reçu finalement",
   "offiNotYetReceived": "Pas encore reçu",
   "offiConfirmPaymentTitle": "Paiement reçu ?",
-  "offiConfirmPaymentBody": "Confirmez-vous avoir reçu {amount} sur votre wallet ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.",
+  "offiConfirmPaymentBody": "Confirmez-vous avoir reçu {amount} sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.",
   "@offiConfirmPaymentBody": {
     "placeholders": {
       "amount": {
@@ -6571,7 +6571,7 @@
   "offiCourierAcceptsHint": "Vous voyez son nom, et l’écran passe à la livraison",
   "offiCoursePaidToCourier": "Course payée au coursier",
   "offiBy": "Par",
-  "offiByYourWallet": "Votre pharmacie, sur son wallet",
+  "offiByYourWallet": "Votre pharmacie, sur son compte Mobile Money",
   "offiSealedNote": "Le colis reste fermé, au nom de {patient}. Le coursier ne voit ni l’ordonnance ni les produits.",
   "@offiSealedNote": {
     "placeholders": {
@@ -6707,7 +6707,7 @@
     }
   },
   "offiToSettle": "À régler",
-  "offiPayCourierOn": "Payez {courier} sur son wallet :",
+  "offiPayCourierOn": "Payez {courier} sur son compte Mobile Money :",
   "@offiPayCourierOn": {
     "placeholders": {
       "courier": {
@@ -7041,7 +7041,7 @@
   "offiAccountTitle": "Compte",
   "offiOpeningHours": "Horaires",
   "offiCounterPhone": "Téléphone du comptoir",
-  "offiReceivingWallet": "Wallet de réception",
+  "offiReceivingWallet": "Compte Mobile Money de réception",
   "offiWalletVerified": "vérifié",
   "offiWalletPending": "vérification en attente",
   "offiAttachedCount": "{count} rattaché(s)",
@@ -7054,7 +7054,7 @@
   },
   "offiOnDuty": "Pharmacie de garde",
   "offiOnDutyHint": "Les patients voient la mention « De garde » dans l’annuaire.",
-  "offiTeamNote": "Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.",
+  "offiTeamNote": "Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.",
   "courierTransportMoto": "moto",
   "courierTransportBike": "vélo",
   "courierTransportWalk": "à pied",
@@ -7212,7 +7212,7 @@
       }
     }
   },
-  "honamPOnItsWallet": "Sur son application de wallet",
+  "honamPOnItsWallet": "Sur son application Mobile Money",
   "honamPOrderOf": "Commande de {pharmacy}",
   "@honamPOrderOf": {
     "placeholders": {
@@ -7239,7 +7239,7 @@
       }
     }
   },
-  "honamPPayDirectly": "Tu paies la pharmacie directement depuis ton wallet. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.",
+  "honamPPayDirectly": "Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.",
   "honamPPayTitle": "Payer la pharmacie",
   "honamPPharmacyHonam": "{pharmacy} · Honam",
   "@honamPPharmacyHonam": {
@@ -7430,7 +7430,7 @@
       }
     }
   },
-  "courierAfterHandover": "Après la remise : la course est décomptée de ton essai ou de ton pack, et {pharmacy} te paie {amount} sur ton wallet. Tu confirmes la réception dans le mode coursier.",
+  "courierAfterHandover": "Après la remise : la course est décomptée de ton essai ou de ton pack, et {pharmacy} te paie {amount} sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.",
   "@courierAfterHandover": {
     "placeholders": {
       "pharmacy": {
@@ -7577,7 +7577,7 @@
       }
     }
   },
-  "courierEarningsNote": "Chaque pharmacie te paie la course sur ton wallet {wallet}. Un paiement en retard se signale depuis la course.",
+  "courierEarningsNote": "Chaque pharmacie te paie la course sur ton compte Mobile Money {wallet}. Un paiement en retard se signale depuis la course.",
   "@courierEarningsNote": {
     "placeholders": {
       "wallet": {
@@ -7638,7 +7638,7 @@
     }
   },
   "courierIdDocument": "Pièce d’identité",
-  "courierIdNameNotice": "Le nom de ta pièce doit être celui du titulaire de ton wallet.",
+  "courierIdNameNotice": "Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.",
   "courierIdPrivacy": "Ta pièce sert seulement à vérifier ton identité. Elle est chiffrée et supprimée 30 jours après la décision.",
   "courierInviteMessage": "Livre pour Honam avec moi : payé à chaque course, près de chez toi. Mon code : {code} — {link}",
   "@courierInviteMessage": {
@@ -7690,7 +7690,7 @@
   "courierItemBack": "Verso de la pièce illisible",
   "courierItemFront": "Recto de la pièce illisible",
   "courierItemSelfie": "Selfie",
-  "courierItemWallet": "Wallet",
+  "courierItemWallet": "Compte Mobile Money",
   "courierItinerary": "Itinéraire",
   "courierKmAfterPickup": "{km} km après le retrait",
   "@courierKmAfterPickup": {
@@ -7753,7 +7753,7 @@
   "courierMoreRides": "Courses en plus ce mois-ci",
   "courierMorning": "Matin",
   "courierNeedAge": "18 ans ou plus, une pièce d’identité",
-  "courierNeedPhone": "Un smartphone et un wallet mobile money",
+  "courierNeedPhone": "Un smartphone et un compte Mobile Money",
   "courierNeedVehicle": "Le permis A pour la moto, B pour la voiture ; sinon, un vélo ou tes pieds pour les courses proches",
   "courierNetForYou": "Net pour toi",
   "courierNewRide": "Nouvelle course",
@@ -7872,9 +7872,9 @@
     }
   },
   "courierPaid": "Payée",
-  "courierPaidByPharmacy": "versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi",
-  "courierPaidByPharmacyShort": "payés par la pharmacie sur ton wallet",
-  "courierPaidOnYourWallet": "Payée par la pharmacie sur ton wallet.",
+  "courierPaidByPharmacy": "versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi",
+  "courierPaidByPharmacyShort": "payés par la pharmacie sur ton compte Mobile Money",
+  "courierPaidOnYourWallet": "Payée par la pharmacie sur ton compte Mobile Money.",
   "courierPaidRides": "{count, plural, =0{aucune course payée} =1{1 course payée} other{{count} courses payées}}",
   "@courierPaidRides": {
     "placeholders": {
@@ -8024,7 +8024,7 @@
   "courierRule1": "Le colis reste fermé",
   "courierRule1Body": "Tu ne vois ni l’ordonnance ni les produits.",
   "courierRule2": "Tu n’encaisses rien du patient",
-  "courierRule2Body": "La pharmacie te paie la course sur ton wallet.",
+  "courierRule2Body": "La pharmacie te paie la course sur ton compte Mobile Money.",
   "courierRule3": "Le code vient du patient",
   "courierRule3Body": "Il s’affiche dans son application, à la remise.",
   "courierRule4": "3 défauts, compte suspendu",
@@ -8195,8 +8195,8 @@
   "courierWaitingOnSite": "Attente sur place",
   "courierWaitlistHelps": "Ces inscriptions aident Pokou à choisir les prochaines villes.",
   "courierWaitlistJoined": "Tu seras prévenu",
-  "courierWallet": "Wallet",
-  "courierWalletLabel": "Wallet {wallet}",
+  "courierWallet": "Compte Mobile Money",
+  "courierWalletLabel": "Compte Mobile Money {wallet}",
   "@courierWalletLabel": {
     "placeholders": {
       "wallet": {
@@ -8204,8 +8204,8 @@
       }
     }
   },
-  "courierWalletNotice": "Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.",
-  "courierWalletNumber": "Numéro du wallet",
+  "courierWalletNotice": "Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.",
+  "courierWalletNumber": "Numéro du compte Mobile Money",
   "courierWalletVerified": "Numéro vérifié par SMS.",
   "courierWed": "Mer.",
   "courierWelcomeBody": "Ton identité est vérifiée, {name}. Ton mode coursier est activé.",
@@ -9283,7 +9283,7 @@
       }
     }
   },
-  "courierInviteNeeds": "Il te faut 18 ans ou plus, une pièce d’identité, un smartphone et un wallet mobile money. Une moto, un vélo, ou tes pieds pour les courses proches.",
+  "courierInviteNeeds": "Il te faut 18 ans ou plus, une pièce d’identité, un smartphone et un compte Mobile Money. Une moto, un vélo, ou tes pieds pour les courses proches.",
   "courierInviteTrialCaption": "Dès la validation de ton inscription, sans adhésion ni pack",
   "courierInviteSimpleRides": "Des premières courses simples",
   "courierInviteSimpleRidesCaption": "Des commandes de moins de 15 000 FCFA, le temps de prendre tes repères",
@@ -9320,7 +9320,7 @@
   "officineRegAddress": "Adresse",
   "officineRegLicense": "N° d’autorisation d’exercice",
   "officineRegLicenseHint": "Tel qu’il figure sur l’arrêté",
-  "officineRegWallet": "Wallet de réception",
+  "officineRegWallet": "Compte Mobile Money de réception",
   "officineRegWalletHint": "Numéro mobile money",
   "officineRegWalletHelp": "Les patients vous paient sur ce numéro. Il doit être au nom de la pharmacie.",
   "officineRegAuthorization": "Autorisation d’ouverture",
@@ -9375,7 +9375,7 @@
   "officineRegNoPaymentYet": "Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite par CashPay : mobile money ou carte.",
   "officineRegSend": "Envoyer pour vérification",
   "officineRegPendingTitle": "Vérification en cours",
-  "officineRegPendingText": "Le support de Pokou vérifie votre autorisation et votre wallet sous {hours} h. Vous recevez une notification dès la décision.",
+  "officineRegPendingText": "Le support de Pokou vérifie votre autorisation et votre compte Mobile Money sous {hours} h. Vous recevez une notification dès la décision.",
   "@officineRegPendingText": {
     "placeholders": {
       "hours": {
@@ -9617,9 +9617,9 @@
   "officineAccountSave": "Enregistrer",
   "officineAccountSaved": "Enregistré",
   "officineAccountHoursHint": "Lun.–sam., 8 h–21 h",
-  "officineAccountWalletTitle": "Changer de wallet de réception",
-  "officineAccountWalletBody": "Le nouveau numéro doit être au nom de la pharmacie. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le wallet actuel.",
-  "officineAccountWalletPending": "Nouveau wallet en vérification : {phone}",
+  "officineAccountWalletTitle": "Changer de compte Mobile Money de réception",
+  "officineAccountWalletBody": "Le nouveau numéro doit être au nom de la pharmacie. L’équipe Pokou le vérifie ; d’ici là, les patients paient sur le compte Mobile Money actuel.",
+  "officineAccountWalletPending": "Nouveau compte Mobile Money en vérification : {phone}",
   "@officineAccountWalletPending": {
     "placeholders": {
       "phone": {
@@ -9756,8 +9756,8 @@
   "koryTSectionTontines": "Mes tontines",
   "koryTSectionOpen": "Mes collectes en cours",
   "koryTSectionClosed": "Mes collectes clôturées",
-  "koryTDescCagnotte": "Crée une cagnotte rapide pour organiser des évènements entre proches. C'est sans frais. Pokou ne touche pas à l'argent. Chacun verse librement et directement sa participation sur le wallet du collecteur.",
-  "koryTDescCotisation": "Crée une collecte de fonds, avec un montant fixe, une échéance et une périodicité. C'est sans frais. Pokou ne touche pas à l'argent. À chaque échéance chacun verse directement sa participation sur le wallet du collecteur.",
+  "koryTDescCagnotte": "Crée une cagnotte rapide pour organiser des évènements entre proches. C'est sans frais. Pokou ne touche pas à l'argent. Chacun verse librement et directement sa participation sur le compte Mobile Money du collecteur.",
+  "koryTDescCotisation": "Crée une collecte de fonds, avec un montant fixe, une échéance et une périodicité. C'est sans frais. Pokou ne touche pas à l'argent. À chaque échéance chacun verse directement sa participation sur le compte Mobile Money du collecteur.",
   "koryTDescTontine": "Crée une vraie tontine avec des montants fixes, des tours de collecte, et une périodicité. Des frais Kory Plus s'appliquent pour chaque participant.",
   "koryTPickContacts": "Choisir dans mes contacts",
   "koryTPickGroupMembers": "Membres du groupe",

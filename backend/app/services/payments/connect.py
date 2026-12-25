@@ -155,7 +155,7 @@ def destination_checkout(
     key = _key()
     row = account_for(db, pharmacy_id)
     if row is None or not row.payouts_enabled:
-        raise PaymentProviderError("L'officine n'a pas terminé son inscription Stripe")
+        raise PaymentProviderError("La pharmacie n'a pas terminé son inscription Stripe")
     fee = application_fee(amount)
     payment_intent_data: dict[str, Any] = {
         "transfer_data": {"destination": row.account_id},

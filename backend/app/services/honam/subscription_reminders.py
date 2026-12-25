@@ -64,7 +64,7 @@ def send_due_subscription_reminders(
             send_push(
                 db,
                 user_id,
-                "Abonnement officine bientôt expiré",
+                "Abonnement de la pharmacie bientôt expiré",
                 f"Votre abonnement HONAM expire {timing}. Renouvelez-le pour continuer à recevoir des ordonnances.",
                 data={
                     "type": "honam_subscription_reminder",

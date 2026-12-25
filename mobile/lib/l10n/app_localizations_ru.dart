@@ -5108,7 +5108,7 @@ class LRu extends L {
 
   @override
   String get koryNoMoney =>
-      'Pokou не касается денег: они идут напрямую с вашего кошелька на кошелёк сборщика.';
+      'Pokou не касается денег: они идут напрямую с вашего счёта Mobile Money на счёт Mobile Money сборщика.';
 
   @override
   String get koryCreate => 'Создать сбор';
@@ -5180,7 +5180,7 @@ class LRu extends L {
 
   @override
   String koryPayTo(String phone) {
-    return 'Отправьте взнос со своего кошелька на номер $phone, затем отметьте его здесь.';
+    return 'Отправьте взнос со своего счёта Mobile Money на номер $phone, затем отметьте его здесь.';
   }
 
   @override
@@ -5280,7 +5280,7 @@ class LRu extends L {
 
   @override
   String get koryCollectorIsYou =>
-      'Вы сборщик: взносы приходят на ваш кошелёк, и вы их подтверждаете.';
+      'Вы сборщик: взносы приходят на ваш счёт Mobile Money, и вы их подтверждаете.';
 
   @override
   String get koryYou => 'Вы';
@@ -5621,7 +5621,7 @@ class LRu extends L {
 
   @override
   String get certHowItWorks =>
-      'Личность подтверждается именем владельца кошелька, с которого идёт оплата.';
+      'Личность подтверждается именем владельца счёта Mobile Money, с которого идёт оплата.';
 
   @override
   String certStartTrial(String days) {
@@ -5665,7 +5665,7 @@ class LRu extends L {
 
   @override
   String get certMismatchBody =>
-      'Введённое имя не совпадает с именем владельца кошелька, с которого оплачено. Исправьте его как в документе.';
+      'Введённое имя не совпадает с именем владельца счёта Mobile Money, с которого оплачено. Исправьте его как в документе.';
 
   @override
   String get proofModeTitle => 'Режим доказательства';
@@ -5921,7 +5921,7 @@ class LRu extends L {
 
   @override
   String get certAdvantageNameBody =>
-      'Значок показывает, что это действительно вы, благодаря мобильному кошельку, с которого идёт оплата.';
+      'Значок показывает, что это действительно вы, благодаря счёту Mobile Money, с которого идёт оплата.';
 
   @override
   String get certAdvantageProofTitle => 'Режим доказательства';
@@ -5983,19 +5983,19 @@ class LRu extends L {
 
   @override
   String get certNameFieldHelp =>
-      'Pokou сравнивает его с именем владельца кошелька, уже проверенным оператором. Это имя будет показано рядом со значком.';
+      'Pokou сравнивает его с именем владельца счёта Mobile Money, уже проверенным оператором. Это имя будет показано рядом со значком.';
 
   @override
   String get certPayWith => 'Оплатить с';
 
   @override
-  String get certOwnWallet => 'Кошелёк этого номера';
+  String get certOwnWallet => 'Счёт Mobile Money этого номера';
 
   @override
-  String get certOtherWallet => 'Другой кошелёк';
+  String get certOtherWallet => 'Другой счёт Mobile Money';
 
   @override
-  String get certOtherWalletHint => 'Номер кошелька';
+  String get certOtherWalletHint => 'Номер счёта Mobile Money';
 
   @override
   String certVatLabel(String rate) {
@@ -6016,7 +6016,7 @@ class LRu extends L {
 
   @override
   String get certMismatchAlertBody =>
-      'Имя владельца этого кошелька не совпадает с вашим. Исправьте имя или оплатите со своего кошелька.';
+      'Имя владельца этого счёта Mobile Money не совпадает с вашим. Исправьте имя или оплатите со своего счёта Mobile Money.';
 
   @override
   String get certNameNeverShown =>
@@ -6053,7 +6053,8 @@ class LRu extends L {
   String get certIfYouPay => 'Если оплатите';
 
   @override
-  String get certIfYouPayBadge => 'Значок появится, имя подтвердит ваш кошелёк';
+  String get certIfYouPayBadge =>
+      'Значок появится, имя подтвердит ваш счёт Mobile Money';
 
   @override
   String get certIfYouPayProof =>
@@ -6708,7 +6709,7 @@ class LRu extends L {
 
   @override
   String get koryTontineNote =>
-      'Каждый круг все отправляют взнос на кошелёк получателя, который подтверждает полученное. Pokou никогда не касается денег.';
+      'Каждый круг все отправляют взнос на счёт Mobile Money получателя, который подтверждает полученное. Pokou никогда не касается денег.';
 
   @override
   String get koryRounds => 'Круги';
@@ -6809,7 +6810,7 @@ class LRu extends L {
 
   @override
   String get helpAMoney =>
-      'Нет. Копилки, аптеки и курьеры оплачиваются с кошелька на кошелёк. Pokou никогда не хранит твои деньги.';
+      'Нет. Копилки, аптеки и курьеры оплачиваются со счёта Mobile Money на счёт Mobile Money. Pokou никогда не хранит твои деньги.';
 
   @override
   String get helpQProof => 'Как работает режим доказательства?';
@@ -7055,7 +7056,7 @@ class LRu extends L {
 
   @override
   String get termsE1 =>
-      'Pokou никогда не касается денег: копилки, аптеки и курьеры оплачиваются с кошелька на кошелёк.';
+      'Pokou никогда не касается денег: копилки, аптеки и курьеры оплачиваются со счёта Mobile Money на счёт Mobile Money.';
 
   @override
   String get termsE2 =>
@@ -7522,7 +7523,7 @@ class LRu extends L {
 
   @override
   String get koryRejectReasonHint =>
-      'Напр. Ничего не пришло на кошелёк в это время.';
+      'Напр. Ничего не пришло на счёт Mobile Money в это время.';
 
   @override
   String get koryFinishTitle => 'Конец сбора';
@@ -7582,7 +7583,7 @@ class LRu extends L {
 
   @override
   String get koryCloseCollectSub =>
-      'Каждый получит, сколько ему осталось внести, и ссылку на свой кошелёк';
+      'Каждый получит, сколько ему осталось внести, и ссылку на свой счёт Mobile Money';
 
   @override
   String get koryExtend => 'Продлить';
@@ -7647,7 +7648,7 @@ class LRu extends L {
 
   @override
   String koryPayFromWallet(Object amount) {
-    return 'Внести $amount со своего кошелька';
+    return 'Внести $amount со своего счёта Mobile Money';
   }
 
   @override
@@ -7711,7 +7712,7 @@ class LRu extends L {
 
   @override
   String get certPausedWallet =>
-      'Оплата идёт с твоего кошелька. Если не хватило средств, пополни его и попробуй снова.';
+      'Оплата идёт с твоего счёта Mobile Money. Если не хватило средств, пополни его и попробуй снова.';
 
   @override
   String certPausedPay(Object amount) {
@@ -8078,11 +8079,11 @@ class LRu extends L {
   String get koryHeadline => 'Kory · Каури';
 
   @override
-  String get koryWalletChip => 'КОШЕЛЁК — КОШЕЛЁК';
+  String get koryWalletChip => 'СО СЧЁТА MOBILE MONEY НА СЧЁТ MOBILE MONEY';
 
   @override
   String get koryNeverTouches =>
-      'Pokou никогда не касается твоих денег. Взносы идут напрямую с кошелька на кошелёк, без посредников.';
+      'Pokou никогда не касается твоих денег. Взносы идут напрямую со счёта Mobile Money на счёт Mobile Money, без посредников.';
 
   @override
   String get koryMonthActivity => 'АКТИВНОСТЬ ЗА МЕСЯЦ';
@@ -8701,10 +8702,10 @@ class LRu extends L {
 
   @override
   String get koryXCheckWallet =>
-      'Проверьте в приложении кошелька или в SMS оператора. Каждый ответ фиксируется в журнале с датой и временем.';
+      'Проверьте в приложении Mobile Money или в SMS оператора. Каждый ответ фиксируется в журнале с датой и временем.';
 
   @override
-  String get koryXCheckWalletShort => 'Проверьте кошелёк и ответьте';
+  String get koryXCheckWalletShort => 'Проверьте счёт Mobile Money и ответьте';
 
   @override
   String get koryXChoose => 'Выбрать';
@@ -9100,7 +9101,7 @@ class LRu extends L {
 
   @override
   String get koryXFreeNotice =>
-      'Без комиссии. Pokou не касается денег: каждый платит сборщику со своего кошелька.';
+      'Без комиссии. Pokou не касается денег: каждый платит сборщику со своего счёта Mobile Money.';
 
   @override
   String koryXFromDueOf(String date) {
@@ -9166,7 +9167,7 @@ class LRu extends L {
 
   @override
   String get koryXJoinNotice =>
-      'Pokou не касается денег. Вы обещаете сумму, затем переводите её сборщику со своего кошелька и заявляете платёж.';
+      'Pokou не касается денег. Вы обещаете сумму, затем переводите её сборщику со своего счёта Mobile Money и заявляете платёж.';
 
   @override
   String get koryXJournalLocked =>
@@ -9380,7 +9381,7 @@ class LRu extends L {
 
   @override
   String get koryXOnlyYouConfirm =>
-      'Проверьте в приложении кошелька или в SMS оператора. Только вы подтверждаете полученное; каждый ответ фиксируется в журнале.';
+      'Проверьте в приложении Mobile Money или в SMS оператора. Только вы подтверждаете полученное; каждый ответ фиксируется в журнале.';
 
   @override
   String get koryXOnlyYouConfirmShort =>
@@ -10046,7 +10047,7 @@ class LRu extends L {
 
   @override
   String get emptyKoryBody =>
-      'Un anniversaire, un mariage, une tontine entre collègues : chacun s\'engage, puis verse depuis son wallet.';
+      'Un anniversaire, un mariage, une tontine entre collègues : chacun s\'engage, puis verse depuis son compte Mobile Money.';
 
   @override
   String get emptyKoryJoinLink => 'Rejoindre avec un lien';
@@ -10330,7 +10331,7 @@ class LRu extends L {
 
   @override
   String get helpACertified =>
-      'Dans Réglages, touche « Pokou certifié » et choisis ta formule. Le paiement se fait par Mobile Money, depuis ton wallet : ton identité est vérifiée par le nom de son titulaire. Le badge se résilie à tout moment.';
+      'Dans Réglages, touche « Pokou certifié » et choisis ta formule. Le paiement se fait depuis ton compte Mobile Money : ton identité est vérifiée par le nom de son titulaire. Le badge se résilie à tout moment.';
 
   @override
   String get helpQBlock => 'Comment bloquer un inconnu ?';
@@ -10598,7 +10599,7 @@ class LRu extends L {
 
   @override
   String get koryMqFreeNoticeDue =>
-      'Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son wallet au collecteur.';
+      'Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son compte Mobile Money au collecteur.';
 
   @override
   String koryMqRoundCounts(String confirmed, String declared, String late) {
@@ -10821,7 +10822,7 @@ class LRu extends L {
 
   @override
   String get offiWalletNotVerified =>
-      'Les patients ne vous voient pas encore : votre wallet doit être vérifié par l’équipe Pokou.';
+      'Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.';
 
   @override
   String get offiRenewToShow =>
@@ -10947,7 +10948,7 @@ class LRu extends L {
 
   @override
   String offiAwaitedOnWallet(String amount) {
-    return '$amount attendus sur votre wallet';
+    return '$amount attendus sur votre compte Mobile Money';
   }
 
   @override
@@ -11254,7 +11255,7 @@ class LRu extends L {
 
   @override
   String offiOnYourWallet(String wallet) {
-    return 'Sur votre wallet · $wallet';
+    return 'Sur votre compte Mobile Money · $wallet';
   }
 
   @override
@@ -11297,7 +11298,7 @@ class LRu extends L {
 
   @override
   String offiConfirmPaymentBody(String amount) {
-    return 'Confirmez-vous avoir reçu $amount sur votre wallet ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
+    return 'Confirmez-vous avoir reçu $amount sur votre compte Mobile Money ? La commande passe en préparation et 100 FCFA HT sont décomptés de votre crédit.';
   }
 
   @override
@@ -11628,7 +11629,7 @@ class LRu extends L {
   String get offiBy => 'Par';
 
   @override
-  String get offiByYourWallet => 'Votre pharmacie, sur son wallet';
+  String get offiByYourWallet => 'Votre pharmacie, sur son compte Mobile Money';
 
   @override
   String offiSealedNote(String patient) {
@@ -11746,7 +11747,7 @@ class LRu extends L {
 
   @override
   String offiPayCourierOn(String courier) {
-    return 'Payez $courier sur son wallet :';
+    return 'Payez $courier sur son compte Mobile Money :';
   }
 
   @override
@@ -12120,7 +12121,7 @@ class LRu extends L {
   String get offiCounterPhone => 'Téléphone du comptoir';
 
   @override
-  String get offiReceivingWallet => 'Wallet de réception';
+  String get offiReceivingWallet => 'Compte Mobile Money de réception';
 
   @override
   String get offiWalletVerified => 'vérifié';
@@ -12142,7 +12143,7 @@ class LRu extends L {
 
   @override
   String get offiTeamNote =>
-      'Pour changer d’adresse, d’horaires, de wallet ou ajouter un collaborateur, écrivez au support Pokou.';
+      'Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.';
 
   @override
   String get courierTransportMoto => 'moto';
@@ -12298,7 +12299,7 @@ class LRu extends L {
   }
 
   @override
-  String get honamPOnItsWallet => 'Sur son application de wallet';
+  String get honamPOnItsWallet => 'Sur son application Mobile Money';
 
   @override
   String honamPOrderOf(String pharmacy) {
@@ -12324,7 +12325,7 @@ class LRu extends L {
 
   @override
   String get honamPPayDirectly =>
-      'Tu paies la pharmacie directement depuis ton wallet. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
+      'Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
 
   @override
   String get honamPPayTitle => 'Payer la pharmacie';
@@ -12557,7 +12558,7 @@ class LRu extends L {
 
   @override
   String courierAfterHandover(String pharmacy, String amount) {
-    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton wallet. Tu confirmes la réception dans le mode coursier.';
+    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.';
   }
 
   @override
@@ -12731,7 +12732,7 @@ class LRu extends L {
 
   @override
   String courierEarningsNote(String wallet) {
-    return 'Chaque pharmacie te paie la course sur ton wallet $wallet. Un paiement en retard se signale depuis la course.';
+    return 'Chaque pharmacie te paie la course sur ton compte Mobile Money $wallet. Un paiement en retard se signale depuis la course.';
   }
 
   @override
@@ -12821,7 +12822,7 @@ class LRu extends L {
 
   @override
   String get courierIdNameNotice =>
-      'Le nom de ta pièce doit être celui du titulaire de ton wallet.';
+      'Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.';
 
   @override
   String get courierIdPrivacy =>
@@ -12865,7 +12866,7 @@ class LRu extends L {
   String get courierItemSelfie => 'Selfie';
 
   @override
-  String get courierItemWallet => 'Wallet';
+  String get courierItemWallet => 'Compte Mobile Money';
 
   @override
   String get courierItinerary => 'Itinéraire';
@@ -12933,7 +12934,7 @@ class LRu extends L {
   String get courierNeedAge => '18 ans ou plus, une pièce d’identité';
 
   @override
-  String get courierNeedPhone => 'Un smartphone et un wallet mobile money';
+  String get courierNeedPhone => 'Un smartphone et un compte Mobile Money';
 
   @override
   String get courierNeedVehicle =>
@@ -13040,15 +13041,15 @@ class LRu extends L {
 
   @override
   String get courierPaidByPharmacy =>
-      'versés par la pharmacie sur ton wallet, quand tu veux, près de chez toi';
+      'versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi';
 
   @override
   String get courierPaidByPharmacyShort =>
-      'payés par la pharmacie sur ton wallet';
+      'payés par la pharmacie sur ton compte Mobile Money';
 
   @override
   String get courierPaidOnYourWallet =>
-      'Payée par la pharmacie sur ton wallet.';
+      'Payée par la pharmacie sur ton compte Mobile Money.';
 
   @override
   String courierPaidRides(int count) {
@@ -13221,7 +13222,7 @@ class LRu extends L {
 
   @override
   String get courierRule2Body =>
-      'La pharmacie te paie la course sur ton wallet.';
+      'La pharmacie te paie la course sur ton compte Mobile Money.';
 
   @override
   String get courierRule3 => 'Le code vient du patient';
@@ -13469,19 +13470,19 @@ class LRu extends L {
   String get courierWaitlistJoined => 'Tu seras prévenu';
 
   @override
-  String get courierWallet => 'Wallet';
+  String get courierWallet => 'Compte Mobile Money';
 
   @override
   String courierWalletLabel(String wallet) {
-    return 'Wallet $wallet';
+    return 'Compte Mobile Money $wallet';
   }
 
   @override
   String get courierWalletNotice =>
-      'Les pharmacies te paient directement sur ce wallet après chaque livraison. Pokou ne touche jamais cet argent.';
+      'Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.';
 
   @override
-  String get courierWalletNumber => 'Numéro du wallet';
+  String get courierWalletNumber => 'Numéro du compte Mobile Money';
 
   @override
   String get courierWalletVerified => 'Numéro vérifié par SMS.';
@@ -15027,7 +15028,7 @@ class LRu extends L {
 
   @override
   String get courierInviteNeeds =>
-      'Нужно быть старше 18 лет, иметь удостоверение личности, смартфон и счёт Mobile Money мобильных денег. Мотоцикл, велосипед или свои ноги для близких поездок.';
+      'Нужно быть старше 18 лет, иметь удостоверение личности, смартфон и счёт Mobile Money. Мотоцикл, велосипед или свои ноги для близких поездок.';
 
   @override
   String get courierInviteTrialCaption =>
@@ -15099,7 +15100,7 @@ class LRu extends L {
   String get officineRegWallet => 'Счёт Mobile Money для оплаты';
 
   @override
-  String get officineRegWalletHint => 'Номер мобильного счёта Mobile Money';
+  String get officineRegWalletHint => 'Номер счёта Mobile Money';
 
   @override
   String get officineRegWalletHelp =>
@@ -15163,7 +15164,7 @@ class LRu extends L {
 
   @override
   String get officineRegNoPaymentYet =>
-      'Никаких платежей до проверки аптеки. Затем вы платите через CashPay: мобильный счёт Mobile Money или карта.';
+      'Никаких платежей до проверки аптеки. Затем вы платите через CashPay: Mobile Money или карта.';
 
   @override
   String get officineRegSend => 'Отправить на проверку';
@@ -15732,11 +15733,11 @@ class LRu extends L {
 
   @override
   String get koryTDescCagnotte =>
-      'Создайте быструю копилку, чтобы устроить событие с близкими. Это бесплатно. Pokou не касается денег. Каждый свободно переводит свою долю прямо на кошелёк сборщика.';
+      'Создайте быструю копилку, чтобы устроить событие с близкими. Это бесплатно. Pokou не касается денег. Каждый свободно переводит свою долю прямо на счёт Mobile Money сборщика.';
 
   @override
   String get koryTDescCotisation =>
-      'Создайте сбор средств с фиксированной суммой, сроком и периодичностью. Это бесплатно. Pokou не касается денег. В каждый срок каждый переводит свою долю прямо на кошелёк сборщика.';
+      'Создайте сбор средств с фиксированной суммой, сроком и периодичностью. Это бесплатно. Pokou не касается денег. В каждый срок каждый переводит свою долю прямо на счёт Mobile Money сборщика.';
 
   @override
   String get koryTDescTontine =>
@@ -15841,7 +15842,7 @@ class LRu extends L {
 
   @override
   String get koryTActNoMoney =>
-      'С кошелька на кошелёк · Pokou не касается денег';
+      'Со счёта Mobile Money на счёт Mobile Money · Pokou не касается денег';
 
   @override
   String get msgFixViewOncePhoto => 'Фото';

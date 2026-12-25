@@ -343,7 +343,7 @@ def subscribe(body: SubscribeBody, current_user: dict = Depends(get_current_user
     if body.wallet_phone and body.wallet_phone.strip():
         wallet_phone = normalize_e164(body.wallet_phone, country_of_phone(user.phone) or "TG")
         if wallet_phone is None:
-            raise HTTPException(status_code=422, detail="Numéro de wallet invalide")
+            raise HTTPException(status_code=422, detail="Numéro de compte Mobile Money invalide")
     payment = open_payment(
         db, user.id, kind=PAYMENT_KIND, amount=ttc,
         description=f"Pokou certifié — {plan['label']}",
@@ -363,7 +363,7 @@ def resolve_name(body: ResolveNameBody, current_user: dict = Depends(get_current
     if sub is None or sub.status != "NAME_MISMATCH":
         raise HTTPException(status_code=409, detail="Aucune différence de nom à résoudre")
     if not names_match(body.full_name, sub.wallet_holder_name):
-        raise HTTPException(status_code=422, detail="Ce nom ne correspond toujours pas à celui du titulaire du wallet")
+        raise HTTPException(status_code=422, detail="Ce nom ne correspond toujours pas à celui du titulaire du compte Mobile Money")
     user.full_name = body.full_name.strip()
     sub.status = "ACTIVE"
     _apply_badge(user, sub)
