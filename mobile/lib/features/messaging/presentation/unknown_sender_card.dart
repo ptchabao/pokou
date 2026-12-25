@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../contacts/presentation/contacts_controller.dart';
 
 /// Une demande de code secret, repérée SUR LE TÉLÉPHONE.
 ///
@@ -28,21 +30,39 @@ bool asksForSecretCode(String? text) =>
 /// vérifie, et c'est précisément ce qu'exploite le faux « Agent Mobile
 /// Money ». La carte le dit, et rappelle que Pokou ne demande jamais de
 /// code secret ni d'argent.
-class UnknownSenderCard extends StatelessWidget {
+///
+/// « Ajouter » n'apparaît que si l'on CONNAÎT le numéro : celui avec lequel
+/// on a ouvert la discussion ([knownPhone]), sinon celui que le serveur
+/// accepte de donner ([peerPhoneProvider]). Masqué par la personne, il ne
+/// peut aller ni dans le répertoire du téléphone ni, sans le lui révéler,
+/// dans le carnet Pokou : la carte le dit à la place du bouton.
+class UnknownSenderCard extends ConsumerWidget {
   const UnknownSenderCard({
     super.key,
+    required this.contactUserId,
+    this.knownPhone,
     required this.onBlock,
     required this.onReport,
     required this.onAdd,
   });
 
+  final int contactUserId;
+  final String? knownPhone;
   final VoidCallback onBlock;
   final VoidCallback onReport;
-  final VoidCallback? onAdd;
+
+  /// Reçoit le numéro à enregistrer.
+  final ValueChanged<String> onAdd;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
+    final known = knownPhone?.trim();
+    final AsyncValue<String?> phone = (known != null && known.isNotEmpty)
+        ? AsyncValue.data(known)
+        : ref.watch(peerPhoneProvider(contactUserId));
+    final addablePhone = phone.valueOrNull;
+    final phoneHidden = phone.hasValue && addablePhone == null;
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 10, 12, 4),
       padding: const EdgeInsets.all(12),
@@ -96,14 +116,42 @@ class UnknownSenderCard extends StatelessWidget {
                   onTap: onReport,
                 ),
               ),
-              if (onAdd != null) ...[
+              if (addablePhone != null) ...[
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _CardAction(label: l.unknownSenderAdd, onTap: onAdd!),
+                  child: _CardAction(
+                    key: const Key('unknown-sender-add'),
+                    label: l.unknownSenderAdd,
+                    onTap: () => onAdd(addablePhone),
+                  ),
                 ),
               ],
             ],
           ),
+          if (phoneHidden) ...[
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.lock_outline,
+                  size: 14,
+                  color: AppColors.textSecondary,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l.addContactPhoneHidden,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.35,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
@@ -111,7 +159,7 @@ class UnknownSenderCard extends StatelessWidget {
 }
 
 class _CardAction extends StatelessWidget {
-  const _CardAction({required this.label, required this.onTap});
+  const _CardAction({super.key, required this.label, required this.onTap});
 
   final String label;
   final VoidCallback onTap;

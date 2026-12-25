@@ -3119,6 +3119,47 @@ class LRu extends L {
   String get addContactAction => 'Добавить';
 
   @override
+  String get addContactFirstName => 'Имя';
+
+  @override
+  String get addContactLastName => 'Фамилия';
+
+  @override
+  String get addContactPhone => 'Номер телефона';
+
+  @override
+  String get addContactPhoneLocked =>
+      'Номер из этого чата. Его нельзя изменить.';
+
+  @override
+  String get addContactSaveToPhone => 'Сохранить и на этом телефоне';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'Контакт появится в приложении «Контакты» на твоём телефоне.';
+
+  @override
+  String get addContactNameRequired => 'Укажи хотя бы имя или фамилию.';
+
+  @override
+  String get addContactInvalidPhone => 'Похоже, этот номер неверный.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'Контакт сохранён в Pokou, но не на телефоне: у Pokou нет доступа к твоим контактам. Разреши его в настройках.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'Контакт сохранён в Pokou, но телефону не удалось добавить его в контакты.';
+
+  @override
+  String get addContactOpenSettings => 'Настройки';
+
+  @override
+  String get addContactPhoneHidden =>
+      'Этот человек скрыл свой номер, поэтому его нельзя сохранить в контакты. Ответить ему всё равно можно.';
+
+  @override
   String get joinLinkTitle => 'Присоединиться по ссылке';
 
   @override

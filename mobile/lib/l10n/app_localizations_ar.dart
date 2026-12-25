@@ -3095,6 +3095,47 @@ class LAr extends L {
   String get addContactAction => 'إضافة';
 
   @override
+  String get addContactFirstName => 'الاسم الأول';
+
+  @override
+  String get addContactLastName => 'اسم العائلة';
+
+  @override
+  String get addContactPhone => 'رقم الهاتف';
+
+  @override
+  String get addContactPhoneLocked => 'رقم هذه المحادثة، ولا يمكن تغييره.';
+
+  @override
+  String get addContactSaveToPhone => 'الحفظ على هذا الهاتف أيضًا';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'ستظهر جهة الاتصال في تطبيق جهات الاتصال على هاتفك.';
+
+  @override
+  String get addContactNameRequired =>
+      'أدخل الاسم الأول أو اسم العائلة على الأقل.';
+
+  @override
+  String get addContactInvalidPhone => 'يبدو أن هذا الرقم غير صالح.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'حُفظت جهة الاتصال في Pokou، لكن ليس على هاتفك: لا يملك Pokou إذنًا بالوصول إلى جهات اتصالك. يمكنك السماح بذلك من الإعدادات.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'حُفظت جهة الاتصال في Pokou، لكن تعذّر على هاتفك إضافتها إلى جهات الاتصال.';
+
+  @override
+  String get addContactOpenSettings => 'الإعدادات';
+
+  @override
+  String get addContactPhoneHidden =>
+      'أخفى هذا الشخص رقمه، لذا لا يمكنك حفظه في جهات اتصالك. لكن يمكنك الرد عليه.';
+
+  @override
   String get joinLinkTitle => 'الانضمام عبر رابط';
 
   @override

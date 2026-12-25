@@ -10,6 +10,10 @@
          on Pokou, WhatsApp/Telegram-style) — requested at runtime via
          flutter_contacts, this just makes the request possible. -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <!-- « Ajouter un contact » écrit aussi la fiche dans le répertoire du
+         téléphone (source de la synchronisation). Sans cette déclaration,
+         flutter_contacts reçoit un refus immédiat, sans boîte de dialogue. -->
+    <uses-permission android:name="android.permission.WRITE_CONTACTS"/>
     <!-- Pièces jointes des messages (Pokou Phase B) — notes vocales,
          photo/vidéo caméra, et lecture de la galerie sur Android 13+
          (READ_MEDIA_*) avec repli READ_EXTERNAL_STORAGE pour les versions

@@ -11,6 +11,7 @@ import '../data/contacts_repository.dart';
 import '../data/conversations_repository.dart';
 import '../data/device_contacts_service.dart';
 import 'discussions_controller.dart';
+import '../../profile/data/profile_repository.dart';
 
 final contactsRepositoryProvider = Provider<ContactsRepository>((ref) {
   return ContactsRepository(apiClient: ref.watch(apiClientProvider));
@@ -149,6 +150,53 @@ Future<void> forceContactSync(WidgetRef ref) {
     force: true,
   );
 }
+
+/// La même synchronisation forcée, lancée depuis un écran qui va se fermer :
+/// la page « Ajouter un contact » vient d'écrire dans le répertoire et se
+/// referme aussitôt. Un `WidgetRef` ne survit pas à son écran — le
+/// `ProviderContainer`, lui, vit autant que l'application, et c'est lui qui
+/// relira le carnet et les discussions une fois la synchronisation finie.
+Future<void> forceContactSyncIn(ProviderContainer container) {
+  return _syncDeviceBook(
+    myPhone: container.read(authControllerProvider).user?.phone,
+    service: container.read(deviceContactsServiceProvider),
+    repository: container.read(contactsRepositoryProvider),
+    onSynced: () {
+      container.invalidate(contactsProvider);
+      container.invalidate(discussionsProvider);
+    },
+    force: true,
+  );
+}
+
+/// Le numéro d'un correspondant, tel que le serveur accepte de me le donner.
+///
+/// `null` quand il est masqué — réglage « Mon numéro » sur Masqué, ou réservé
+/// à ses contacts dont je ne fais pas partie : GET /users/{id}/profile ne
+/// l'envoie alors pas du tout (voir profile.py). On ne peut pas enregistrer
+/// une fiche sans numéro dans le répertoire du téléphone, et l'ajouter côté
+/// Pokou par simple identifiant lui ouvrirait justement l'accès au numéro
+/// (« mes contacts » se lit dans les deux sens, voir
+/// privacy_service.py::_contact_reel) : on ne propose donc pas « Ajouter ».
+///
+/// `null` aussi en cas d'échec réseau : sans numéro connu, rien à proposer.
+final peerPhoneProvider = FutureProvider.autoDispose.family<String?, int>((
+  ref,
+  userId,
+) async {
+  try {
+    // Le dépôt construit ici plutôt que lu depuis profile_screen.dart : ce
+    // fichier-là tire tout l'écran Profil derrière lui.
+    final profile = await ProfileRepository(
+      apiClient: ref.watch(apiClientProvider),
+    ).getContactProfile(userId);
+    if (profile.phoneHidden) return null;
+    final phone = profile.phone?.trim();
+    return (phone == null || phone.isEmpty) ? null : phone;
+  } catch (_) {
+    return null;
+  }
+});
 
 /// Les gens de mon répertoire qui ne sont PAS encore sur Pokou.
 ///

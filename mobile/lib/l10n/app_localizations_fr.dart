@@ -3103,6 +3103,47 @@ class LFr extends L {
   String get addContactAction => 'Ajouter';
 
   @override
+  String get addContactFirstName => 'Prénom';
+
+  @override
+  String get addContactLastName => 'Nom';
+
+  @override
+  String get addContactPhone => 'Numéro de téléphone';
+
+  @override
+  String get addContactPhoneLocked =>
+      'Le numéro de cette discussion. Il ne peut pas être modifié.';
+
+  @override
+  String get addContactSaveToPhone => 'Enregistrer aussi sur ce téléphone';
+
+  @override
+  String get addContactSaveToPhoneHint =>
+      'Le contact apparaîtra dans l\'application Contacts de ton téléphone.';
+
+  @override
+  String get addContactNameRequired => 'Indique au moins un prénom ou un nom.';
+
+  @override
+  String get addContactInvalidPhone => 'Ce numéro ne semble pas valide.';
+
+  @override
+  String get addContactPhoneDenied =>
+      'Contact enregistré sur Pokou, mais pas sur ton téléphone : Pokou n\'a pas accès à tes contacts. Tu peux l\'autoriser dans les réglages.';
+
+  @override
+  String get addContactPhoneFailed =>
+      'Contact enregistré sur Pokou, mais ton téléphone n\'a pas pu l\'ajouter à ses contacts.';
+
+  @override
+  String get addContactOpenSettings => 'Réglages';
+
+  @override
+  String get addContactPhoneHidden =>
+      'Cette personne a masqué son numéro : tu ne peux pas l\'enregistrer dans tes contacts. Tu peux quand même lui répondre.';
+
+  @override
   String get joinLinkTitle => 'Rejoindre par lien';
 
   @override

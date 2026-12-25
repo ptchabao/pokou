@@ -55,6 +55,7 @@ import '../../../core/wallpaper/wallpaper_settings.dart';
 import '../../settings/presentation/chat_wallpaper_screen.dart';
 import '../../calls/presentation/call_controller.dart';
 import '../../calls/presentation/call_screen.dart';
+import '../../contacts/presentation/add_contact_screen.dart';
 import '../../contacts/presentation/contacts_controller.dart';
 import '../../honam/data/courier_invite_message.dart';
 import '../../honam/presentation/courier_invite_card.dart';
@@ -123,7 +124,6 @@ import 'message_text_actions.dart';
 import '../pins/message_pins.dart';
 import '../pins/pinned_banner.dart';
 import '../starred/starred_messages.dart';
-import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 import 'e2ee_waiting_bubble.dart';
 
@@ -264,6 +264,10 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   // bulles hors champ construites indéfiniment, donc une clé dont le contexte
   // est encore vivant est justement la définition de "encore chargé" ici.
   final Map<String, GlobalKey> _bubbleKeys = {};
+
+  /// Le nom sous lequel on vient d'enregistrer l'inconnu (page « Ajouter un
+  /// contact ») : l'en-tête le prend tout de suite, sans rouvrir l'écran.
+  String? _savedContactName;
 
   ConversationKey get _key => ConversationKey(
     myUserId: widget.myUserId,
@@ -1535,49 +1539,22 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     );
   }
 
-  Future<void> _saveUnknownSenderToContacts() async {
-    final l = L.of(context);
-    final controller = TextEditingController(text: widget.contactName);
-    final name = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l.addContactTitle),
-        content: TextField(
-          contextMenuBuilder: pokouContextMenuBuilder,
-          controller: controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          decoration: InputDecoration(labelText: l.addContactName),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l.actionCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: Text(l.addContactAction),
-          ),
-        ],
-      ),
+  /// « Ajouter » de l'encadré : la page d'ajout, plein écran. Elle écrit
+  /// dans le répertoire du téléphone et dans le carnet Pokou, relance la
+  /// synchronisation et relit contacts et discussions — l'encadré disparaît
+  /// de lui-même. Le nom choisi remplace aussitôt celui de l'en-tête.
+  ///
+  /// [phone] est toujours connu ici : sans numéro (masqué par la personne),
+  /// l'encadré ne propose pas « Ajouter » — voir UnknownSenderCard.
+  Future<void> _saveUnknownSenderToContacts(String phone) async {
+    final saved = await openAddContact(
+      context,
+      suggestedName: widget.contactName,
+      phone: phone,
+      userId: widget.contactUserId,
     );
-    controller.dispose();
-    final phone = widget.contactPhone;
-    final trimmed = name?.trim();
-    if (trimmed == null || trimmed.isEmpty || phone == null || !mounted) return;
-    try {
-      await ref
-          .read(contactsRepositoryProvider)
-          .add(phone: phone, displayName: trimmed);
-      if (!mounted) return;
-      ref.invalidate(contactsProvider);
-      ref.invalidate(discussionsProvider);
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
-      }
+    if (saved != null && mounted) {
+      setState(() => _savedContactName = saved.displayName);
     }
   }
 
@@ -2051,7 +2028,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                       statusRingThickness: 2,
                       statusRingGap: 1.5,
                     ),
-                    name: widget.contactName,
+                    name: _savedContactName ?? widget.contactName,
                     badges: [
                       if (isContactVerified)
                         VerifiedBadge(size: 15, pro: isContactPro),
@@ -2142,6 +2119,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                         // ce numéro choisit lui-même le nom qu'il affiche.
                         if (isUnknownSender && !isContactBot)
                           UnknownSenderCard(
+                            contactUserId: widget.contactUserId,
+                            knownPhone: widget.contactPhone,
                             onBlock: _blockUnknownSender,
                             onReport: _reportUnknownSender,
                             onAdd: _saveUnknownSenderToContacts,

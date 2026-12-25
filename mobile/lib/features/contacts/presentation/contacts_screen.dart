@@ -473,7 +473,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Un bot n'a pas de numéro : rien à mettre dans un carnet.
-            if (!discussion.isBot)
+            if (!discussion.isBot && contactUserId != null)
               ListTile(
                 leading: const Icon(Icons.person_add_alt_outlined),
                 title: Text(L.of(context).chatsAddContact),
@@ -511,12 +511,14 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
       await _deleteDiscussion(discussion);
       return;
     }
-    if (action == 'add') {
-      await Navigator.of(
+    if (action == 'add' && contactUserId != null) {
+      // La page relit elle-même contacts et discussions après l'ajout.
+      await openAddContactForUser(
         context,
-      ).push(MaterialPageRoute(builder: (_) => const AddContactScreen()));
-      ref.invalidate(contactsProvider);
-      ref.invalidate(discussionsProvider);
+        ref,
+        userId: contactUserId,
+        name: discussion.name,
+      );
       return;
     }
     if (action == 'block' && contactUserId != null) {

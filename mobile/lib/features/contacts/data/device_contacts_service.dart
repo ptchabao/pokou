@@ -18,6 +18,46 @@ class DeviceContactsService {
   Future<bool> hasPermission() =>
       FlutterContacts.requestPermission(readonly: true);
 
+  /// Lecture ET écriture du répertoire — pour y enregistrer un contact.
+  ///
+  /// Android demande les deux permissions d'un coup (WRITE_CONTACTS doit être
+  /// déclarée dans le manifeste, sinon le refus est immédiat et silencieux) ;
+  /// iOS n'a qu'une autorisation « Contacts », la même que pour la lecture.
+  Future<bool> requestWritePermission() =>
+      FlutterContacts.requestPermission(readonly: false);
+
+  /// Écrit une fiche dans le répertoire du TÉLÉPHONE : prénom, nom, numéro.
+  ///
+  /// Le répertoire est la source de la synchronisation (voir
+  /// ContactSyncTriggers) : c'est là que le contact doit exister pour que
+  /// Pokou le retrouve encore demain, et pour qu'il apparaisse dans
+  /// l'application Contacts du téléphone.
+  ///
+  /// Une fiche qui porte DÉJÀ ce numéro — souvent enregistrée sans indicatif,
+  /// ce que la synchronisation n'a pas su rapprocher — n'est pas dupliquée :
+  /// renvoie `false` dans ce cas, `true` si une fiche a été créée.
+  ///
+  /// La permission d'écriture doit avoir été accordée avant
+  /// ([requestWritePermission]).
+  Future<bool> saveToDevice({
+    required String firstName,
+    required String lastName,
+    required String phone,
+  }) async {
+    final existing = await FlutterContacts.getContacts(withProperties: true);
+    for (final contact in existing) {
+      for (final p in contact.phones) {
+        if (sameDeviceLine(p.number, phone)) return false;
+      }
+    }
+    final contact = Contact()
+      ..name.first = firstName
+      ..name.last = lastName
+      ..phones = [Phone(phone, label: PhoneLabel.mobile)];
+    await FlutterContacts.insertContact(contact);
+    return true;
+  }
+
   Future<List<DeviceContactEntry>> readAll({
     required String myPhoneE164,
   }) async {
@@ -83,6 +123,24 @@ List<DeviceContactEntry> _normalize(
   return normalized;
 }
 
+/// Deux écritures du même numéro ?
+///
+/// Comparaison sur les chiffres seuls, sans passer par `PhoneNumber.parse`
+/// (coûteux, et appelé ici pour chaque numéro du répertoire) : le numéro du
+/// répertoire peut être gardé sans indicatif (`90 12 34 56`), avec
+/// l'indicatif sans `+`, ou avec un `0` de tête. Les huit derniers chiffres
+/// désignent la ligne dans tous ces cas ; en dessous de huit chiffres, il
+/// faut l'égalité stricte.
+@visibleForTesting
+bool sameDeviceLine(String a, String b) {
+  final left = a.replaceAll(RegExp(r'[^0-9]'), '');
+  final right = b.replaceAll(RegExp(r'[^0-9]'), '');
+  if (left.isEmpty || right.isEmpty) return false;
+  if (left == right) return true;
+  if (left.length < 8 || right.length < 8) return false;
+  return left.substring(left.length - 8) == right.substring(right.length - 8);
+}
+
 /// Un numéro du répertoire en E.164, ou `null` s'il ne désigne aucune ligne
 /// plausible.
 ///
@@ -98,7 +156,8 @@ List<DeviceContactEntry> _normalize(
 /// plan de numérotation de son pays. Aucune ne l'est : on retombe sur la
 /// lecture locale, comme avant — une tranche de numéros ouverte après la
 /// publication de la bibliothèque serait sinon écartée à tort.
-@visibleForTesting
+///
+/// Sert aussi au numéro tapé dans la page « Ajouter un contact ».
 String? normalizeDevicePhone(String raw, IsoCode? myIsoCode) {
   final digits = raw.replaceAll(RegExp(r'[^0-9+]'), '');
   if (digits.isEmpty) return null;

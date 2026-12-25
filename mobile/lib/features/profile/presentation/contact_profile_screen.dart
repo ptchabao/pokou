@@ -16,6 +16,7 @@ import '../../../core/widgets/pokou_back_button.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../calls/presentation/call_controller.dart';
 import '../../calls/presentation/call_screen.dart';
+import '../../contacts/presentation/add_contact_screen.dart';
 import '../../contacts/presentation/contacts_controller.dart';
 import '../../contacts/presentation/discussions_controller.dart';
 import '../../groups/presentation/group_conversation_screen.dart';
@@ -34,7 +35,6 @@ import '../../../core/widgets/identity_avatar.dart';
 import '../../../core/widgets/media_image.dart';
 import '../../../core/widgets/profile_photo_viewer.dart';
 import '../../../core/widgets/verified_badge.dart';
-import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../core/widgets/pokou_sheet.dart';
 
 /// Fiche contact, façon WhatsApp Business — accessible en tapant le nom ou
@@ -362,68 +362,18 @@ class _ContactProfileScreenState extends ConsumerState<ContactProfileScreen> {
   Future<void> _saveContact() async {
     final profile = _profile;
     final phone = profile?.phone;
-    if (profile == null || phone == null) return;
-    final l = L.of(context);
-    final controller = TextEditingController(text: profile.displayName);
-    final name = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l.addContactTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(phone, style: TextStyle(color: AppColors.textSecondary)),
-            const SizedBox(height: 12),
-            TextField(
-              contextMenuBuilder: pokouContextMenuBuilder,
-              controller: controller,
-              autofocus: true,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(labelText: l.addContactName),
-              onSubmitted: (value) => Navigator.pop(dialogContext, value),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l.actionCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: Text(l.addContactAction),
-          ),
-        ],
-      ),
+    // Le bouton n'apparaît qu'avec un numéro visible : masqué, il ne peut
+    // aller ni dans le répertoire du téléphone ni dans le carnet.
+    if (profile == null || phone == null || profile.phoneHidden) return;
+    // La page enregistre (téléphone + Pokou), relance la synchronisation,
+    // relit contacts et discussions et confirme elle-même.
+    final saved = await openAddContact(
+      context,
+      suggestedName: profile.displayName,
+      phone: phone,
+      userId: widget.contactUserId,
     );
-    controller.dispose();
-    final trimmed = name?.trim();
-    if (trimmed == null || trimmed.isEmpty || !mounted) return;
-    try {
-      await ref
-          .read(contactsRepositoryProvider)
-          .add(phone: phone, displayName: trimmed);
-      if (!mounted) return;
-      ref.invalidate(contactsProvider);
-      ref.invalidate(discussionsProvider);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l.contactSavedToast)));
-      await _load();
-    } on ApiException catch (exc) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(exc.message)));
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l.contactActionFailed)));
-      }
-    }
+    if (saved != null && mounted) await _load();
   }
 
   @override
@@ -617,7 +567,9 @@ class _ContactProfileScreenState extends ConsumerState<ContactProfileScreen> {
                             label: L.of(context).actionSearch,
                             onTap: () => _search(displayName),
                           ),
-                          if (!profile.isContact && profile.phone != null) ...[
+                          if (!profile.isContact &&
+                              profile.phone != null &&
+                              !profile.phoneHidden) ...[
                             const SizedBox(width: 24),
                             _CircleAction(
                               icon: Icons.person_add_alt_1_outlined,
