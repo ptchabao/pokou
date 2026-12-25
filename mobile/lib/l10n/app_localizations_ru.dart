@@ -9909,86 +9909,88 @@ class LRu extends L {
       'Команда Pokou не приняла твою заявку курьера. Напиши в поддержку, чтобы узнать подробности.';
 
   @override
-  String get welcomeServiceStatus => 'Partage tes statuts, visibles 24 h';
+  String get welcomeServiceStatus => 'Делитесь статусами, они видны 24 ч';
 
   @override
-  String get welcomeServiceProof => 'Garde la preuve de tes échanges';
+  String get welcomeServiceProof => 'Сохраняйте доказательства своих переписок';
 
   @override
-  String get authPhoneGenericHint => 'Numéro de téléphone';
+  String get authPhoneGenericHint => 'Номер телефона';
 
   @override
   String get authContactsNotice =>
-      'Les personnes qui ont déjà ton numéro dans leurs contacts pourront te trouver sur Pokou.';
+      'Люди, у которых ваш номер уже есть в контактах, смогут найти вас в Pokou.';
 
   @override
   String get authAcceptIntro =>
-      'En continuant, tu confirmes avoir au moins 13 ans et tu acceptes les ';
+      'Продолжая, вы подтверждаете, что вам не меньше 13 лет, и принимаете ';
 
   @override
-  String get authAcceptAnd => ' et la ';
+  String get authAcceptAnd => ' и ';
 
   @override
   String get authAcceptEnd => '.';
 
   @override
-  String get authVerifyButton => 'Vérifier';
+  String get authVerifyButton => 'Проверить';
 
   @override
-  String get otpDigitsLabel => 'Code à 6 chiffres';
+  String get otpDigitsLabel => 'Код из 6 цифр';
 
   @override
-  String get otpAutoFilled => 'Code rempli automatiquement';
+  String get otpAutoFilled => 'Код заполнен автоматически';
 
   @override
   String get otpAutoVerifyNote =>
-      'Dès les 6 chiffres saisis, la vérification part toute seule.';
+      'Как только введены 6 цифр, проверка запускается сама.';
 
   @override
   String get otpErrorHint =>
-      'Vérifie le dernier SMS reçu. Au 5e échec, la saisie est bloquée 15 minutes.';
+      'Проверьте последнее полученное SMS. После 5-й неудачной попытки ввод блокируется на 15 минут.';
 
   @override
   String otpWrongAttempts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Code incorrect. Il te reste $count essais.',
-      one: 'Code incorrect. Il te reste 1 essai.',
+      other: 'Неверный код. У вас осталось $count попытки.',
+      many: 'Неверный код. У вас осталось $count попыток.',
+      few: 'Неверный код. У вас осталось $count попытки.',
+      one: 'Неверный код. У вас осталась $count попытка.',
     );
     return '$_temp0';
   }
 
   @override
-  String get twoStepPinLabel => 'Code PIN à 6 chiffres';
+  String get twoStepPinLabel => 'PIN-код из 6 цифр';
 
   @override
   String get twoStepRecoveryNote =>
-      'Sans ton code PIN, la reconnexion reste possible au bout de 7 jours. Ce délai bloque une personne qui aurait récupéré ton numéro.';
+      'Без PIN-кода снова войти можно будет через 7 дней. Эта задержка останавливает того, кто мог завладеть вашим номером.';
 
   @override
-  String get homeKoryCardSubtitle => 'Cagnottes';
+  String get homeKoryCardSubtitle => 'Сборы';
 
   @override
-  String get homeHonamCardSubtitle => 'Pharmacies';
+  String get homeHonamCardSubtitle => 'Аптеки';
 
   @override
-  String get marketSubtitle => 'Petites annonces';
+  String get marketSubtitle => 'Объявления';
 
   @override
-  String get onbAnalyticsSub => 'Anonymes, pour améliorer l\'application';
+  String get onbAnalyticsSub => 'Анонимно, чтобы улучшать приложение';
 
   @override
-  String get onbMarketingSub => 'Par notification ou par SMS';
+  String get onbMarketingSub => 'Уведомлением или по SMS';
 
   @override
-  String get onbStart => 'C\'est parti';
+  String get onbStart => 'Поехали';
 
   @override
-  String get onbAiTag => 'IA';
+  String get onbAiTag => 'ИИ';
 
   @override
-  String get onbBabaRole => 'Assistant de Pokou';
+  String get onbBabaRole => 'Помощник Pokou';
 
   @override
   String get onbBabaAiNotice =>
@@ -9996,7 +9998,7 @@ class LRu extends L {
 
   @override
   String onbBabaReady(String name) {
-    return 'Ton compte est prêt, $name ! Je suis là pour t\'aider à prendre Pokou en main.';
+    return 'Ваш аккаунт готов, $name! Я здесь, чтобы помочь вам освоиться в Pokou.';
   }
 
   @override
@@ -10004,291 +10006,292 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'C\'est fait ! $count de tes contacts sont déjà sur Pokou :',
-      one: 'C\'est fait ! 1 de tes contacts est déjà sur Pokou :',
+      other: 'Готово! $count ваших контакта уже в Pokou:',
+      many: 'Готово! $count ваших контактов уже в Pokou:',
+      few: 'Готово! $count ваших контакта уже в Pokou:',
+      one: 'Готово! $count ваш контакт уже в Pokou:',
     );
     return '$_temp0';
   }
 
   @override
   String onbSeeAllFound(int count) {
-    return 'Voir les $count contacts';
+    return 'Посмотреть контакты ($count)';
   }
 
   @override
-  String get onbWrite => 'Écrire';
+  String get onbWrite => 'Написать';
 
   @override
   String get onbInviteOthers =>
-      'Pour les autres, je prépare une invitation à envoyer par SMS ou WhatsApp, si tu veux.';
+      'Для остальных я подготовлю приглашение, которое можно отправить по SMS или в WhatsApp, если хотите.';
 
   @override
-  String get onbInviteMine => 'Inviter mes proches';
+  String get onbInviteMine => 'Пригласить близких';
 
   @override
-  String get onbGoToChats => 'Aller à mes discussions';
+  String get onbGoToChats => 'Перейти к моим чатам';
 
   @override
-  String get emptyChatsTitle => 'Tes discussions arrivent ici';
+  String get emptyChatsTitle => 'Здесь появятся ваши чаты';
 
   @override
   String get emptyChatsBody =>
-      'Retrouve les proches qui ont déjà Pokou, ou invite les autres par SMS.';
+      'Найдите близких, у которых уже есть Pokou, или пригласите остальных по SMS.';
 
   @override
-  String get emptyChatsFind => 'Retrouver mes proches';
+  String get emptyChatsFind => 'Найти близких';
 
   @override
-  String get emptyChatsInviteSms => 'Inviter par SMS';
+  String get emptyChatsInviteSms => 'Пригласить по SMS';
 
   @override
-  String get emptyKoryTitle => 'Aucune cagnotte pour l\'instant';
+  String get emptyKoryTitle => 'Пока нет ни одного сбора';
 
   @override
   String get emptyKoryBody =>
-      'Un anniversaire, un mariage, une tontine entre collègues : chacun s\'engage, puis verse depuis son compte Mobile Money.';
+      'День рождения, свадьба, тонтина с коллегами: каждый берёт обязательство, а затем переводит деньги со своего счёта Mobile Money.';
 
   @override
-  String get emptyKoryJoinLink => 'Rejoindre avec un lien';
+  String get emptyKoryJoinLink => 'Присоединиться по ссылке';
 
   @override
   String get emptyKoryNoMoney =>
-      'Pokou ne touche jamais l\'argent et ne prend aucune commission sur les cagnottes.';
+      'Pokou никогда не касается денег и не берёт никакой комиссии со сборов.';
 
   @override
   String get emptyHonamNotEmergency =>
-      'Honam n\'est pas un service d\'urgence. En cas d\'urgence, appelle les secours.';
+      'Honam — не служба экстренной помощи. В экстренном случае звоните в службы спасения.';
 
   @override
-  String get emptyAssimeTitle => 'Aucune annonce';
+  String get emptyAssimeTitle => 'Нет объявлений';
 
   @override
   String emptyAssimeTitleIn(String city) {
-    return 'Aucune annonce à $city';
+    return 'Нет объявлений в городе $city';
   }
 
   @override
   String emptyAssimeBody(String query) {
-    return 'Personne ne vend de « $query » près de chez toi pour l\'instant.';
+    return 'Пока никто рядом с вами не продаёт «$query».';
   }
 
   @override
-  String get emptyAssimeAlert => 'Créer une alerte';
+  String get emptyAssimeAlert => 'Создать оповещение';
 
   @override
   String get emptyAssimeAlertDone =>
-      'Alerte créée : tu seras prévenu dès qu\'une annonce correspond.';
+      'Оповещение создано: вы получите уведомление, как только появится подходящее объявление.';
 
   @override
   String emptyAssimeWholeCountry(String country) {
-    return 'Chercher dans tout le $country';
+    return 'Искать по всей стране: $country';
   }
 
   @override
-  String get emptyAssimeEverywhere => 'Chercher partout';
+  String get emptyAssimeEverywhere => 'Искать везде';
 
   @override
   String get emptyAssimeAlertNote =>
       'Оповещение присылает не более одного уведомления в день.';
 
   @override
-  String get lot1SoonTitle => 'Bientôt : Kory, Honam, Assimé';
+  String get lot1SoonTitle => 'Скоро: Kory, Honam, Assimé';
 
   @override
   String get lot1SoonBody =>
-      'Cagnottes, pharmacie et petites annonces arrivent ville par ville.';
+      'Сборы, аптеки и объявления появляются город за городом.';
 
   @override
-  String get lot1SoonNotify => 'Me prévenir';
+  String get lot1SoonNotify => 'Сообщить мне';
 
   @override
   String get lot1SoonNoted =>
-      'C\'est noté : tu seras prévenu dès l\'ouverture dans ta ville.';
+      'Записано: вы получите уведомление, как только сервис откроется в вашем городе.';
 
   @override
   String welcomeBackBabaLot1(String name) {
-    return 'Bon retour, $name ! J\'ai retrouvé ton compte et ta sauvegarde. Tes groupes, tes discussions et ton badge te suivent.';
+    return 'С возвращением, $name! Я нашёл ваш аккаунт и резервную копию. Ваши группы, чаты и значок остаются с вами.';
   }
 
   @override
-  String get notifDirect => 'Discussions à deux';
+  String get notifDirect => 'Личные чаты';
 
   @override
-  String get notifPreview => 'Aperçu du message';
+  String get notifPreview => 'Предпросмотр сообщения';
 
   @override
   String get notifPreviewSub =>
-      'Le texte n\'apparaît pas sur l\'écran verrouillé';
+      'Текст не показывается на заблокированном экране';
 
   @override
-  String get notifReactions => 'Réactions';
+  String get notifReactions => 'Реакции';
 
   @override
-  String get notifRingtone => 'Sonnerie';
+  String get notifRingtone => 'Мелодия звонка';
 
   @override
-  String get notifVibrate => 'Vibreur';
+  String get notifVibrate => 'Вибрация';
 
   @override
-  String get notifModules => 'Modules';
+  String get notifModules => 'Модули';
 
   @override
   String get notifModuleKorySub =>
-      'Engagements, rappels de versement, clôtures';
+      'Обязательства, напоминания о взносах, закрытия';
 
   @override
-  String get notifModuleHonamSub => 'Devis, livraison, code de remise';
+  String get notifModuleHonamSub => 'Сметы, доставка, код выдачи';
 
   @override
   String get notifModuleAssimeSub =>
-      'Alertes de recherche, au plus une par jour';
+      'Оповещения по поиску, не чаще одного в день';
 
   @override
-  String get notifRingtoneNote =>
-      'La sonnerie de Pokou est la seule proposée pour l\'instant.';
+  String get notifRingtoneNote => 'Пока доступна только мелодия Pokou.';
 
   @override
-  String get accountSecurityTitle => 'Compte et sécurité';
+  String get accountSecurityTitle => 'Аккаунт и безопасность';
 
   @override
   String get accountSecurityWarning =>
-      'Pokou ne te demandera jamais ton code PIN ni le code reçu par SMS, ni par message ni par appel.';
+      'Pokou никогда не попросит у вас PIN-код или код из SMS — ни в сообщении, ни по телефону.';
 
   @override
-  String get accountPinTitle => 'Code PIN';
+  String get accountPinTitle => 'PIN-код';
 
   @override
-  String get accountPinRowSub => 'Demandé sur un nouveau téléphone';
+  String get accountPinRowSub => 'Запрашивается на новом телефоне';
 
   @override
-  String get accountPinOn => 'Activé';
+  String get accountPinOn => 'Включён';
 
   @override
-  String get accountPinOff => 'Désactivé';
+  String get accountPinOff => 'Выключен';
 
   @override
-  String get accountPinUnknown => 'Indisponible';
+  String get accountPinUnknown => 'Недоступно';
 
   @override
   String get accountPinIntro =>
-      'Choisis un code à 6 chiffres. Il est demandé quand ton numéro se connecte sur un nouveau téléphone.';
+      'Выберите код из 6 цифр. Он запрашивается, когда ваш номер входит в систему на новом телефоне.';
 
   @override
-  String get accountPinCurrent => 'Ton code actuel';
+  String get accountPinCurrent => 'Ваш текущий код';
 
   @override
-  String get accountPinChoose => 'Choisis ton code';
+  String get accountPinChoose => 'Выберите код';
 
   @override
-  String get accountPinConfirm => 'Confirme ton code';
+  String get accountPinConfirm => 'Подтвердите код';
 
   @override
-  String get accountPinMismatch =>
-      'Les deux codes ne correspondent pas. Choisis-le à nouveau.';
+  String get accountPinMismatch => 'Коды не совпадают. Выберите код ещё раз.';
 
   @override
-  String get accountPinReminder => 'Me le redemander de temps en temps';
+  String get accountPinReminder => 'Иногда спрашивать его снова';
 
   @override
-  String get accountPinReminderSub => 'Pour ne pas l\'oublier';
+  String get accountPinReminderSub => 'Чтобы не забыть';
 
   @override
   String get accountPinNote =>
-      'Ton code PIN protège ton compte si quelqu\'un récupère ta carte SIM. Ne le note pas dans ton téléphone.';
+      'PIN-код защищает ваш аккаунт, если кто-то завладеет вашей SIM-картой. Не записывайте его в телефоне.';
 
   @override
-  String get accountPinEnable => 'Activer le code PIN';
+  String get accountPinEnable => 'Включить PIN-код';
 
   @override
-  String get accountPinSave => 'Enregistrer le code PIN';
+  String get accountPinSave => 'Сохранить PIN-код';
 
   @override
-  String get accountPinEnabled => 'Code PIN activé.';
+  String get accountPinEnabled => 'PIN-код включён.';
 
   @override
-  String get accountPinChanged => 'Code PIN modifié.';
+  String get accountPinChanged => 'PIN-код изменён.';
 
   @override
-  String get accountPinChange => 'Modifier le code PIN';
+  String get accountPinChange => 'Изменить PIN-код';
 
   @override
-  String get accountPinDisable => 'Désactiver le code PIN';
+  String get accountPinDisable => 'Отключить PIN-код';
 
   @override
-  String get accountPinDisableConfirm => 'Désactiver';
+  String get accountPinDisableConfirm => 'Отключить';
 
   @override
-  String get accountPinDisabled => 'Code PIN désactivé.';
+  String get accountPinDisabled => 'PIN-код отключён.';
 
   @override
-  String get accountPinReminderTitle => 'Ton code PIN';
+  String get accountPinReminderTitle => 'Ваш PIN-код';
 
   @override
   String get accountPinReminderBody =>
-      'Saisis ton code PIN pour vérifier que tu t\'en souviens.';
+      'Введите PIN-код, чтобы проверить, что вы его помните.';
 
   @override
-  String get accountPinReminderLater => 'Plus tard';
+  String get accountPinReminderLater => 'Позже';
 
   @override
-  String get accountPinReminderOk => 'C\'est bien ton code.';
+  String get accountPinReminderOk => 'Да, это ваш код.';
 
   @override
-  String get accountExport => 'Télécharger mes données';
+  String get accountExport => 'Скачать мои данные';
 
   @override
-  String get accountExportSub => 'Profil, contacts et réglages, en fichier';
+  String get accountExportSub => 'Профиль, контакты и настройки в одном файле';
 
   @override
-  String get accountExportFailed => 'Export impossible — vérifie ta connexion.';
+  String get accountExportFailed =>
+      'Экспорт невозможен — проверьте подключение.';
 
   @override
-  String get privacyWhoCanSee => 'Qui peut voir';
+  String get privacyWhoCanSee => 'Кто может видеть';
 
   @override
-  String get privacySeenAt => 'Vu à';
+  String get privacySeenAt => 'Был(а) в сети';
 
   @override
-  String get privacyStatuses => 'Statuts';
+  String get privacyStatuses => 'Статусы';
 
   @override
-  String get privacyReadReceiptsTitle => 'Accusés de lecture';
+  String get privacyReadReceiptsTitle => 'Отчёты о прочтении';
 
   @override
   String get privacyReadReceiptsSub =>
-      'Désactivés, tu ne vois plus ceux des autres';
+      'Если отключить, вы не будете видеть отчёты других';
 
   @override
-  String get privacyGroupsAndStrangers => 'Groupes et inconnus';
+  String get privacyGroupsAndStrangers => 'Группы и незнакомцы';
 
   @override
-  String get privacyGroupAdd => 'Qui peut m\'ajouter aux groupes';
+  String get privacyGroupAdd => 'Кто может добавлять меня в группы';
 
   @override
-  String get privacyGroupAddSub => 'Les autres t\'envoient une invitation';
+  String get privacyGroupAddSub => 'Остальные присылают вам приглашение';
 
   @override
-  String get privacySilenceUnknown => 'Couper les appels d\'inconnus';
+  String get privacySilenceUnknown => 'Без звука для звонков от незнакомцев';
 
   @override
-  String get privacySilenceUnknownSub => 'Ils restent dans la liste des appels';
+  String get privacySilenceUnknownSub => 'Они остаются в списке звонков';
 
   @override
-  String get privacyBlocked => 'Bloqués';
+  String get privacyBlocked => 'Заблокированные';
 
   @override
-  String get privacyBlockedEmpty => 'Personne n\'est bloqué.';
+  String get privacyBlockedEmpty => 'Никто не заблокирован.';
 
   @override
   String get privacyBlockedNote =>
-      'Une personne bloquée ne peut plus t\'écrire ni t\'appeler. Elle n\'en est pas prévenue.';
+      'Заблокированный человек больше не может вам писать и звонить. Он об этом не узнает.';
 
   @override
-  String get privacyUnblock => 'Débloquer';
+  String get privacyUnblock => 'Разблокировать';
 
   @override
   String storagePhone(Object size) {
-    return 'Téléphone · $size';
+    return 'Телефон · $size';
   }
 
   @override
@@ -10298,106 +10301,108 @@ class LRu extends L {
 
   @override
   String storageFreeSpace(Object size) {
-    return '$size libres';
+    return 'Свободно: $size';
   }
 
   @override
-  String get storageOthers => 'Autres';
+  String get storageOthers => 'Другое';
 
   @override
-  String get storageFreeLabel => 'Libre';
+  String get storageFreeLabel => 'Свободно';
 
   @override
   String storageFree(Object size) {
-    return 'Libérer $size';
+    return 'Освободить $size';
   }
 
   @override
   String storageFreed(Object size) {
-    return '$size libérés.';
+    return 'Освобождено: $size.';
   }
 
   @override
   String get storageFreeBody =>
-      'Les photos, vidéos et documents de cette discussion sont retirés du téléphone. Ils se retéléchargeront si tu les rouvres ; les messages restent.';
+      'Фото, видео и документы этого чата удаляются с телефона. Они загрузятся снова, если вы их откроете; сообщения остаются.';
 
   @override
   String get languageNoteLot1 =>
-      'La langue de l\'application ne change pas celle de tes messages. Le nom Pokou reste le même dans toutes les langues.';
+      'Язык приложения не меняет язык ваших сообщений. Название Pokou одинаково на всех языках.';
 
   @override
-  String get helpQCertified => 'Comment payer Pokou certifié ?';
+  String get helpQCertified => 'Как оплатить Pokou certifié?';
 
   @override
   String get helpACertified =>
-      'Dans Réglages, touche « Pokou certifié » et choisis ta formule. Le paiement se fait depuis ton compte Mobile Money : ton identité est vérifiée par le nom de son titulaire. Le badge se résilie à tout moment.';
+      'В Настройках нажмите «Pokou certifié» и выберите тариф. Оплата идёт с вашего счёта Mobile Money: ваша личность подтверждается именем его владельца. Значок можно отключить в любой момент.';
 
   @override
-  String get helpQBlock => 'Comment bloquer un inconnu ?';
+  String get helpQBlock => 'Как заблокировать незнакомца?';
 
   @override
   String get helpABlock =>
-      'Ouvre la discussion, touche son nom en haut, puis « Bloquer ». Il ne peut plus t\'écrire ni t\'appeler, et n\'en est pas prévenu. Dans Réglages › Confidentialité, tu peux aussi couper les appels d\'inconnus.';
+      'Откройте чат, нажмите на его имя вверху, затем «Заблокировать». Он больше не сможет вам писать и звонить и не узнает об этом. В Настройках › Конфиденциальность можно также отключить звук звонков от незнакомцев.';
 
   @override
-  String get aboutNameTitle => 'Le sens de notre nom';
+  String get aboutNameTitle => 'Смысл нашего названия';
 
   @override
-  String get legalPrivacyPolicy => 'Politique de confidentialité';
+  String get legalPrivacyPolicy => 'Политика конфиденциальности';
 
   @override
   String legalUpdatedOn(Object date) {
-    return 'Mise à jour : $date';
+    return 'Обновлено: $date';
   }
 
   @override
-  String get legalDownloadPdf => 'Télécharger en PDF';
+  String get legalDownloadPdf => 'Скачать в PDF';
 
   @override
-  String get legalPdfFailed => 'PDF impossible à produire pour l\'instant.';
+  String get legalPdfFailed => 'Пока не удаётся создать PDF.';
 
   @override
   String get termsLot1Messaging =>
-      'Pokou est une messagerie : chacun reste responsable de ce qu\'il envoie.';
+      'Pokou — это мессенджер: каждый сам отвечает за то, что отправляет.';
 
   @override
   String get privacyLot1Numbers =>
-      'Aucun numéro de téléphone n\'est affiché dans les discussions de groupe.';
+      'В групповых чатах номера телефонов не показываются.';
 
   @override
   String get privacyLot1Codes =>
-      'Une demande de code secret est repérée sur ton téléphone, sans que Pokou lise le message.';
+      'Запрос секретного кода распознаётся на вашем телефоне, и Pokou при этом не читает сообщение.';
 
   @override
-  String get actionEdit => 'Modifier';
+  String get actionEdit => 'Изменить';
 
   @override
   String statusVisibleBy(Object audience) {
-    return 'Visible par : $audience';
+    return 'Кто видит: $audience';
   }
 
   @override
-  String get statusFeedSubtitle => 'Visibles 24 h, puis ils disparaissent';
+  String get statusFeedSubtitle => 'Видны 24 ч, затем исчезают';
 
   @override
-  String get statusRecent => 'Récents';
+  String get statusRecent => 'Недавние';
 
   @override
-  String get statusSeen => 'Vus';
+  String get statusSeen => 'Просмотренные';
 
   @override
-  String get statusNoneYet => 'Aucun statut pour l\'instant.';
+  String get statusNoneYet => 'Пока нет статусов.';
 
   @override
-  String get statusJustNow => 'À l\'instant';
+  String get statusJustNow => 'Только что';
 
   @override
   String statusMinutesAgo(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Il y a $count minutes',
-      one: 'Il y a 1 minute',
+      other: '$count минуты назад',
+      many: '$count минут назад',
+      few: '$count минуты назад',
+      one: '$count минуту назад',
     );
     return '$_temp0';
   }
@@ -10407,43 +10412,47 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Il y a $count heures',
-      one: 'Il y a 1 heure',
+      other: '$count часа назад',
+      many: '$count часов назад',
+      few: '$count часа назад',
+      one: '$count час назад',
     );
     return '$_temp0';
   }
 
   @override
   String statusYesterdayAt(Object time) {
-    return 'Hier, $time';
+    return 'Вчера, $time';
   }
 
   @override
-  String get statusLikeAction => 'Aimer';
+  String get statusLikeAction => 'Нравится';
 
   @override
   String statusReportBody(Object name) {
-    return 'Signaler le statut de $name à l\'équipe Pokou ?';
+    return 'Пожаловаться команде Pokou на статус пользователя $name?';
   }
 
   @override
-  String get statusReportSent => 'Statut signalé.';
+  String get statusReportSent => 'Жалоба на статус отправлена.';
 
   @override
-  String get changeNumberHint => 'Numéro';
+  String get changeNumberHint => 'Номер';
 
   @override
   String get changeNumberInfoLot1 =>
-      'Ton compte, tes discussions et ton badge Pokou certifié te suivent. Un code est envoyé au nouveau numéro.';
+      'Ваш аккаунт, чаты и значок Pokou certifié остаются с вами. На новый номер будет отправлен код.';
 
   @override
   String statusExcludedCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts exclus',
-      one: '1 contact exclu',
-      zero: 'Aucun contact exclu',
+      other: '$count контакта исключены',
+      many: '$count контактов исключены',
+      few: '$count контакта исключены',
+      one: '$count контакт исключён',
+      zero: 'Нет исключённых контактов',
     );
     return '$_temp0';
   }
@@ -10453,77 +10462,79 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts',
-      one: '1 contact',
-      zero: 'Personne pour le moment',
+      other: '$count контакта',
+      many: '$count контактов',
+      few: '$count контакта',
+      one: '$count контакт',
+      zero: 'Пока никого',
     );
     return '$_temp0';
   }
 
   @override
-  String get statusRule24h => 'Un statut disparaît après 24 h';
+  String get statusRule24h => 'Статус исчезает через 24 ч';
 
   @override
-  String get statusRuleViewers => 'Toi seul vois qui a vu tes statuts';
+  String get statusRuleViewers => 'Только вы видите, кто смотрел ваши статусы';
 
   @override
-  String get statusRuleViewersSub => 'Personne d\'autre ne voit ce nombre';
+  String get statusRuleViewersSub => 'Никто другой не видит это число';
 
   @override
-  String get statusRuleReply => 'Une réponse arrive en privé';
+  String get statusRuleReply => 'Ответ приходит лично';
 
   @override
-  String get statusRuleReplySub => 'Dans votre discussion à deux';
+  String get statusRuleReplySub => 'В ваш личный чат';
 
   @override
-  String get statusRuleReport => 'Tout statut peut être signalé';
+  String get statusRuleReport => 'На любой статус можно пожаловаться';
 
   @override
   String get statusProofNote =>
-      'Les statuts ne sont pas des messages d\'une discussion : le mode preuve ne les concerne pas.';
+      'Статусы — это не сообщения чата: режим доказательства на них не распространяется.';
 
   @override
-  String get koryMqVerified => 'vérifié';
+  String get koryMqVerified => 'подтверждён';
 
   @override
   String koryMqCollectorLine(String name, String wallet) {
-    return 'Collecteur : $name · $wallet · vérifié par code';
+    return 'Сборщик: $name · $wallet · подтверждён кодом';
   }
 
   @override
   String koryMqBeneficiaryLine(String name) {
-    return 'Bénéficiaire : $name';
+    return 'Получатель: $name';
   }
 
   @override
   String koryMqOpenOperatorApp(String operator) {
-    return 'Ouvrir l’application $operator';
+    return 'Открыть приложение $operator';
   }
 
   @override
-  String get koryMqDialUssd => 'Composer le code USSD';
+  String get koryMqDialUssd => 'Набрать USSD-код';
 
   @override
-  String get koryMqPrefilled => 'prérempli';
+  String get koryMqPrefilled => 'заполнено заранее';
 
   @override
   String koryMqCheckWalletOf(String operator) {
-    return 'Vérifie dans ton application $operator ou dans le SMS de l’opérateur. Chaque réponse est horodatée dans le journal.';
+    return 'Проверьте в приложении $operator или в SMS от оператора. Каждый ответ записывается в журнал с отметкой времени.';
   }
 
   @override
   String koryMqRoundSubtitle(String title, String current, String total) {
-    return '$title · tour $current sur $total';
+    return '$title · круг $current из $total';
   }
 
   @override
   String koryMqAmountConfirmed(String amount) {
-    return '$amount confirmés';
+    return '$amount подтверждено';
   }
 
   @override
   String koryMqOnExpected(String amount) {
-    return 'sur $amount attendus';
+    return 'из ожидаемых $amount';
   }
 
   @override
@@ -10533,84 +10544,84 @@ class LRu extends L {
 
   @override
   String koryMqLeveeCounts(String confirmed, String toConfirm, String late) {
-    return '$confirmed confirmées · $toConfirm à confirmer · $late en retard';
+    return '$confirmed подтверждено · $toConfirm ждут подтверждения · $late с опозданием';
   }
 
   @override
   String koryMqReminded(String when) {
-    return 'relance $when';
+    return 'напоминание $when';
   }
 
   @override
-  String get koryMqThisMorning => 'ce matin';
+  String get koryMqThisMorning => 'сегодня утром';
 
   @override
   String koryMqTodayAt(String time) {
-    return 'aujourd’hui à $time';
+    return 'сегодня в $time';
   }
 
   @override
-  String get koryMqYesterday => 'hier';
+  String get koryMqYesterday => 'вчера';
 
   @override
   String koryMqOnDay(String day) {
-    return 'le $day';
+    return '$day';
   }
 
   @override
-  String get koryMqLeveeDay => 'Jour de la levée';
+  String get koryMqLeveeDay => 'День выплаты';
 
   @override
-  String get koryMqDueDay => 'Jour de l’échéance';
+  String get koryMqDueDay => 'День срока';
 
   @override
-  String get koryMqDue => 'Échéance';
+  String get koryMqDue => 'Срок';
 
   @override
   String koryMqEveryWeekday(String weekday) {
-    return 'chaque $weekday';
+    return 'каждый $weekday';
   }
 
   @override
   String koryMqDayOfMonth(String day) {
-    return 'le $day du mois';
+    return '$day-го числа каждого месяца';
   }
 
   @override
-  String get koryMqBeneficiary => 'Bénéficiaire';
+  String get koryMqBeneficiary => 'Получатель';
 
   @override
-  String get koryMqGoalOptional => 'Objectif (facultatif)';
+  String get koryMqGoalOptional => 'Цель (необязательно)';
 
   @override
-  String get koryMqAmountPerMember => 'Montant par membre';
+  String get koryMqAmountPerMember => 'Сумма с участника';
 
   @override
-  String get koryMqMembers => 'Membres';
+  String get koryMqMembers => 'Участники';
 
   @override
-  String get koryMqRounds => 'Tours';
+  String get koryMqRounds => 'Круги';
 
   @override
   String koryMqPlusFeeNotice(String ht, String ttc) {
-    return 'Kory Plus · $ht HT ($ttc TTC) par membre, une fois, à l’ouverture. Les cotisations vont directement au bénéficiaire de chaque tour.';
+    return 'Kory Plus · $ht без НДС ($ttc с НДС) с участника, один раз, при открытии. Взносы идут напрямую получателю каждого круга.';
   }
 
   @override
   String get koryMqFreeNoticeDue =>
-      'Sans frais. Pokou ne touche pas l’argent : à chaque échéance, chacun verse depuis son compte Mobile Money au collecteur.';
+      'Без комиссии. Pokou не касается денег: в каждый срок каждый переводит деньги сборщику со своего счёта Mobile Money.';
 
   @override
   String koryMqRoundCounts(String confirmed, String declared, String late) {
-    return '$confirmed confirmées · $declared déclarées · $late en retard';
+    return '$confirmed подтверждено · $declared заявлено · $late с опозданием';
   }
 
   @override
-  String get koryMqStake => 'Cotisation';
+  String get koryMqStake => 'Взнос';
 
   @override
   String koryMqTtc(String amount) {
-    return '$amount TTC';
+    return '$amount с НДС';
   }
 
   @override
@@ -10623,8 +10634,8 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Payer pour les $count restants · $amount TTC',
-      one: 'Payer pour le dernier · $amount TTC',
+      other: 'Оплатить за оставшихся ($count) · $amount с НДС',
+      one: 'Оплатить за последнего · $amount с НДС',
     );
     return '$_temp0';
   }
@@ -10636,55 +10647,55 @@ class LRu extends L {
 
   @override
   String get koryMqStartsWhenAllPaid =>
-      'La tontine démarre quand tous ont payé leurs frais et accepté. Frais non remboursables une fois la tontine ouverte.';
+      'Тонтина начинается, когда все оплатили сбор и согласились. После открытия тонтины сбор не возвращается.';
 
   @override
-  String get koryMqAdd => 'Ajouter';
+  String get koryMqAdd => 'Добавить';
 
   @override
-  String get koryMqAddMember => 'Ajouter un membre';
+  String get koryMqAddMember => 'Добавить участника';
 
   @override
-  String get koryMqEveryoneIn =>
-      'Tous les membres de la discussion sont déjà dans la tontine.';
+  String get koryMqEveryoneIn => 'Все участники чата уже в тонтине.';
 
   @override
-  String get koryMqOnPokou => 'Sur Pokou';
+  String get koryMqOnPokou => 'В Pokou';
 
   @override
-  String get koryMqRemoveDeputy => 'Retirer le rôle de suppléant';
+  String get koryMqRemoveDeputy => 'Снять роль заместителя';
 
   @override
-  String get koryMqRemoveMember => 'Retirer de la tontine';
+  String get koryMqRemoveMember => 'Удалить из тонтины';
 
   @override
   String koryMqAndOthers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'et $count autres',
-      one: 'et 1 autre',
+      other: 'и ещё $count',
+      one: 'и ещё 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get koryMqRemindersTitle => 'Rappels de cette cotisation';
+  String get koryMqRemindersTitle => 'Напоминания об этом взносе';
 
   @override
-  String get koryMqRemindersSub => 'J−2, jour J et relance J+1';
+  String get koryMqRemindersSub =>
+      'За 2 дня, в день срока и повторно на следующий день';
 
   @override
   String koryMqConfirmedOf(String done, String total) {
-    return '$done confirmées sur $total';
+    return '$done из $total подтверждено';
   }
 
   @override
-  String get koryMqUpToDate => 'À jour';
+  String get koryMqUpToDate => 'Всё внесено';
 
   @override
   String koryMqConfirmedDeclared(String confirmed, String declared) {
-    return '$confirmed confirmées · $declared déclarées';
+    return '$confirmed подтверждено · $declared заявлено';
   }
 
   @override
@@ -10692,348 +10703,351 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count en retard',
-      one: '1 en retard',
+      other: '$count с опозданием',
+      one: '1 с опозданием',
     );
     return '$_temp0';
   }
 
   @override
   String koryMqHaveContributed(String done, String total) {
-    return '$done sur $total ont cotisé';
+    return 'Внесли взнос: $done из $total';
   }
 
   @override
-  String get koryMqPlusFeeNotRefunded =>
-      'Les frais Kory Plus ne sont pas remboursés.';
+  String get koryMqPlusFeeNotRefunded => 'Сбор Kory Plus не возвращается.';
 
   @override
-  String get koryMqSeeTontine => 'Voir la tontine';
+  String get koryMqSeeTontine => 'Открыть тонтину';
 
   @override
   String koryMqAllPaid(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Les $count membres ont payé leurs frais. La tontine est ouverte.',
-      one: 'Le membre a payé ses frais. La tontine est ouverte.',
+      other: 'Все $count участника оплатили сбор. Тонтина открыта.',
+      many: 'Все $count участников оплатили сбор. Тонтина открыта.',
+      few: 'Все $count участника оплатили сбор. Тонтина открыта.',
+      one: '$count участник оплатил сбор. Тонтина открыта.',
     );
     return '$_temp0';
   }
 
   @override
-  String get koryMqAmounts => 'Montants';
+  String get koryMqAmounts => 'Суммы';
 
   @override
-  String get koryMqVerifiedByCode => 'vérifié par code';
+  String get koryMqVerifiedByCode => 'подтверждён кодом';
 
   @override
   String koryMqOnPlanned(String amount) {
-    return 'sur $amount prévus';
+    return 'из запланированных $amount';
   }
 
   @override
   String koryMqPeriodCounts(String up, String pending, String late) {
-    return '$up à jour · $pending à confirmer · $late en retard';
+    return '$up всё внесли · $pending ждут подтверждения · $late с опозданием';
   }
 
   @override
-  String get koryMqPreviousMonths => 'Mois précédents';
+  String get koryMqPreviousMonths => 'Прошлые месяцы';
 
   @override
   String koryMqAmountMonthlyOn(String amount, String day) {
-    return '$amount, le $day de chaque mois';
+    return '$amount, $day-го числа каждого месяца';
   }
 
   @override
-  String get koryMqOutsidersAfter => 'Hors du groupe : après création';
+  String get koryMqOutsidersAfter => 'Не из группы: после создания';
 
   @override
-  String get koryMqAddOutside => 'Ajouter hors du groupe';
+  String get koryMqAddOutside => 'Добавить не из группы';
 
   @override
-  String get koryMqConfirms => 'Confirme';
+  String get koryMqConfirms => 'Подтверждает';
 
   @override
   String koryMqAndOtherMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'et $count autres membres',
-      one: 'et 1 autre membre',
+      other: 'и ещё $count участника',
+      many: 'и ещё $count участников',
+      few: 'и ещё $count участника',
+      one: 'и ещё $count участник',
     );
     return '$_temp0';
   }
 
   @override
   String koryMqDueFrom(String day, String date) {
-    return '$day, dès le $date';
+    return '$day, начиная с $date';
   }
 
   @override
   String get koryMqRemindersNotice =>
-      'Rappels à J−2 et le jour J, relance à J+1 si rien n’est déclaré ; chacun peut les couper pour lui.';
+      'Напоминания за 2 дня и в день срока, повторное — на следующий день, если ничего не заявлено; каждый может отключить их для себя.';
 
   @override
   String get koryMqChangeCollectorSub =>
-      'Nouveau numéro vérifié par code ; tous prévenus';
+      'Новый номер подтверждается кодом; все получат уведомление';
 
   @override
-  String get offiEntryTitle => 'Espace pharmacie';
+  String get offiEntryTitle => 'Кабинет аптеки';
 
   @override
   String offiEntryToDo(String pharmacy, int count) {
-    return '$pharmacy · $count à traiter';
+    return '$pharmacy · к обработке: $count';
   }
 
   @override
-  String get offiNotStaffTitle => 'Aucune pharmacie sur ce compte';
+  String get offiNotStaffTitle => 'К этому аккаунту не привязана аптека';
 
   @override
   String get offiNotStaffBody =>
-      'Ce numéro n’est rattaché à l’équipe d’aucune pharmacie Honam.';
+      'Этот номер не входит в команду ни одной аптеки Honam.';
 
   @override
-  String get offiTabOrders => 'Commandes';
+  String get offiTabOrders => 'Заказы';
 
   @override
-  String get offiTabHistory => 'Historique';
+  String get offiTabHistory => 'История';
 
   @override
-  String get offiTabSubscription => 'Abonnement';
+  String get offiTabSubscription => 'Подписка';
 
   @override
-  String get offiTabAccount => 'Compte';
+  String get offiTabAccount => 'Аккаунт';
 
   @override
-  String get offiLeave => 'Quitter l’espace pharmacie';
+  String get offiLeave => 'Выйти из кабинета аптеки';
 
   @override
-  String get offiOpen => 'Ouverte';
+  String get offiOpen => 'Открыта';
 
   @override
-  String get offiHidden => 'Non visible';
+  String get offiHidden => 'Не видна';
 
   @override
   String offiSuspended(String reason) {
-    return 'Pharmacie suspendue : $reason';
+    return 'Аптека приостановлена: $reason';
   }
 
   @override
   String get offiWalletNotVerified =>
-      'Les patients ne vous voient pas encore : votre compte Mobile Money doit être vérifié par l’équipe Pokou.';
+      'Пациенты вас пока не видят: команда Pokou должна подтвердить ваш счёт Mobile Money.';
 
   @override
   String get offiRenewToShow =>
-      'Les patients ne vous voient plus : abonnement ou crédit à renouveler.';
+      'Пациенты вас больше не видят: нужно продлить подписку или купить кредит заказов.';
 
   @override
-  String get offiPatient => 'Patiente';
+  String get offiPatient => 'Пациентка';
 
   @override
-  String get offiAgoNow => 'à l’instant';
+  String get offiAgoNow => 'только что';
 
   @override
   String offiAgoMinutes(int minutes) {
-    return 'il y a $minutes min';
+    return '$minutes мин назад';
   }
 
   @override
   String offiAgoHours(int hours) {
-    return 'il y a $hours h';
+    return '$hours ч назад';
   }
 
   @override
-  String get offiStepReceived => 'Reçue';
+  String get offiStepReceived => 'Получен';
 
   @override
-  String get offiStepQuote => 'Devis';
+  String get offiStepQuote => 'Смета';
 
   @override
-  String get offiStepPaid => 'Payée';
+  String get offiStepPaid => 'Оплачен';
 
   @override
-  String get offiStepReady => 'Prête';
+  String get offiStepReady => 'Готов';
 
   @override
-  String get offiStepDelivered => 'Livrée';
+  String get offiStepDelivered => 'Доставлен';
 
   @override
   String offiStepSemantics(String step) {
-    return 'Étape en cours : $step';
+    return 'Текущий этап: $step';
   }
 
   @override
-  String get offiTimelineQuoted => 'Devis envoyé';
+  String get offiTimelineQuoted => 'Смета отправлена';
 
   @override
-  String get offiTimelineAccepted => 'Devis accepté';
+  String get offiTimelineAccepted => 'Смета принята';
 
   @override
-  String get offiOrdersTitle => 'Commandes';
+  String get offiOrdersTitle => 'Заказы';
 
   @override
   String offiSegToDo(int count) {
-    return 'À traiter · $count';
+    return 'К обработке · $count';
   }
 
   @override
   String offiSegOngoing(int count) {
-    return 'En cours · $count';
+    return 'В работе · $count';
   }
 
   @override
   String offiSegDelivered(int count) {
-    return 'Livrées · $count';
+    return 'Доставлены · $count';
   }
 
   @override
-  String get offiEmptyToDo => 'Rien à traiter';
+  String get offiEmptyToDo => 'Нечего обрабатывать';
 
   @override
-  String get offiEmptyOngoing => 'Aucune commande en cours';
+  String get offiEmptyOngoing => 'Нет заказов в работе';
 
   @override
-  String get offiEmptyDelivered => 'Aucune commande livrée';
+  String get offiEmptyDelivered => 'Нет доставленных заказов';
 
   @override
   String get offiEmptyBody =>
-      'Les nouvelles ordonnances arrivent ici dès qu’une patiente vous les envoie.';
+      'Новые рецепты появятся здесь, как только пациентка их вам отправит.';
 
   @override
-  String get offiTagNew => 'Nouvelle ordonnance';
+  String get offiTagNew => 'Новый рецепт';
 
   @override
-  String get offiTagQuoteSent => 'Devis envoyé';
+  String get offiTagQuoteSent => 'Смета отправлена';
 
   @override
-  String get offiTagPaymentToConfirm => 'Paiement à confirmer';
+  String get offiTagPaymentToConfirm => 'Оплату нужно подтвердить';
 
   @override
-  String get offiTagPaymentAwaited => 'Paiement attendu';
+  String get offiTagPaymentAwaited => 'Ожидается оплата';
 
   @override
-  String get offiTagMissingChoice => 'Choix de la patiente attendu';
+  String get offiTagMissingChoice => 'Ожидается выбор пациентки';
 
   @override
-  String get offiTagReadyToGo => 'Prête à partir';
+  String get offiTagReadyToGo => 'Готов к отправке';
 
   @override
-  String get offiTagSearching => 'Recherche d’un coursier';
+  String get offiTagSearching => 'Поиск курьера';
 
   @override
-  String get offiTagCourierComing => 'Coursier en route';
+  String get offiTagCourierComing => 'Курьер в пути';
 
   @override
-  String get offiTagInDelivery => 'En livraison';
+  String get offiTagInDelivery => 'Доставляется';
 
   @override
-  String get offiTagCourseToPay => 'Course à payer';
+  String get offiTagCourseToPay => 'Доставку нужно оплатить';
 
   @override
-  String get offiTagDelivered => 'Livrée';
+  String get offiTagDelivered => 'Доставлен';
 
   @override
-  String get offiTagCancelled => 'Annulée';
+  String get offiTagCancelled => 'Отменён';
 
   @override
-  String get offiTagRejected => 'Refusée';
+  String get offiTagRejected => 'Отклонён';
 
   @override
-  String get offiTagExpired => 'Expirée';
+  String get offiTagExpired => 'Истёк';
 
   @override
-  String get offiTagRefunded => 'Remboursée';
+  String get offiTagRefunded => 'Возвращён';
 
   @override
   String offiAwaitedOnWallet(String amount) {
-    return '$amount attendus sur votre compte Mobile Money';
+    return 'Ожидается $amount на ваш счёт Mobile Money';
   }
 
   @override
   String offiPaidAt(String amount, String time) {
-    return 'Payée $amount à $time';
+    return 'Оплачен: $amount в $time';
   }
 
   @override
-  String get offiNoCourierYet => 'Aucun coursier pour l’instant';
+  String get offiNoCourierYet => 'Курьера пока нет';
 
   @override
   String offiDeliveredBy(String time, String courier) {
-    return 'Livrée à $time · $courier';
+    return 'Доставлен в $time · $courier';
   }
 
   @override
-  String get offiMakeQuote => 'Établir le devis';
+  String get offiMakeQuote => 'Составить смету';
 
   @override
-  String get offiCheckPayment => 'Vérifier le paiement';
+  String get offiCheckPayment => 'Проверить оплату';
 
   @override
-  String get offiAskCourier => 'Demander un coursier';
+  String get offiAskCourier => 'Вызвать курьера';
 
   @override
   String offiQuoteTitle(String patient) {
-    return 'Devis pour $patient';
+    return 'Смета для $patient';
   }
 
   @override
   String offiReceivedAt(String time) {
-    return 'reçue à $time';
+    return 'получен в $time';
   }
 
   @override
   String offiPrescriptionOf(String patient) {
-    return 'Ordonnance de $patient';
+    return 'Рецепт: $patient';
   }
 
   @override
-  String get offiZoom => 'Agrandir';
+  String get offiZoom => 'Увеличить';
 
   @override
-  String get offiOriginalToCollect => 'Ordonnance originale à récupérer';
+  String get offiOriginalToCollect => 'Нужно забрать оригинал рецепта';
 
   @override
   String offiOriginalNotice(String patient) {
-    return '$patient sera prévenue : « Prépare l’original de ton ordonnance pour le coursier. » Le coursier le rapporte à la pharmacie.';
+    return '$patient получит уведомление: «Подготовьте оригинал рецепта для курьера». Курьер привезёт его в аптеку.';
   }
 
   @override
-  String get offiProducts => 'Produits';
+  String get offiProducts => 'Товары';
 
   @override
-  String get offiAddProduct => 'Ajouter un produit';
+  String get offiAddProduct => 'Добавить товар';
 
   @override
-  String get offiAddProductTitle => 'Ajouter un produit';
+  String get offiAddProductTitle => 'Добавить товар';
 
   @override
-  String get offiEditProduct => 'Modifier le produit';
+  String get offiEditProduct => 'Изменить товар';
 
   @override
-  String get offiRemoveProduct => 'Retirer le produit';
+  String get offiRemoveProduct => 'Убрать товар';
 
   @override
-  String get offiProductName => 'Produit';
+  String get offiProductName => 'Товар';
 
   @override
-  String get offiProductNameHint => 'Ex. Amoxicilline 500 mg, 12 gélules';
+  String get offiProductNameHint => 'Напр. Амоксициллин 500 мг, 12 капсул';
 
   @override
-  String get offiProductQuantity => 'Quantité';
+  String get offiProductQuantity => 'Количество';
 
   @override
-  String get offiProductUnitPrice => 'Prix unitaire';
+  String get offiProductUnitPrice => 'Цена за единицу';
 
   @override
-  String get offiAvailable => 'Disponible';
+  String get offiAvailable => 'В наличии';
 
   @override
-  String get offiUnavailable => 'Indisponible';
+  String get offiUnavailable => 'Нет в наличии';
 
   @override
   String get offiAvailableHint =>
-      'Un produit indisponible reste visible sur le devis, sans être compté.';
+      'Отсутствующий товар остаётся в смете, но не учитывается в сумме.';
 
   @override
   String offiQuantity(int count) {
@@ -11041,259 +11055,258 @@ class LRu extends L {
   }
 
   @override
-  String get offiSave => 'Enregistrer';
+  String get offiSave => 'Сохранить';
 
   @override
-  String get offiMedicines => 'Médicaments';
+  String get offiMedicines => 'Лекарства';
 
   @override
-  String get offiCourseAddedByHonam => 'Course, ajoutée par Honam';
+  String get offiCourseAddedByHonam => 'Доставка, добавлена Honam';
 
   @override
-  String get offiOriginalReturn => 'Retour de l’original';
+  String get offiOriginalReturn => 'Возврат оригинала';
 
   @override
-  String get offiTotalToPay => 'Total à payer';
+  String get offiTotalToPay => 'Итого к оплате';
 
   @override
   String get offiCourseNote =>
-      'Le prix de la course est fixé par Honam selon le pays ; vous le reversez au coursier après la livraison.';
+      'Стоимость доставки устанавливает Honam в зависимости от страны; вы передаёте её курьеру после доставки.';
 
   @override
   String offiQuoteSend(String patient) {
-    return 'Envoyer le devis à $patient';
+    return 'Отправить смету: $patient';
   }
 
   @override
-  String get offiQuoteUpdate => 'Modifier le devis';
+  String get offiQuoteUpdate => 'Изменить смету';
 
   @override
   String offiQuoteSent(String patient) {
-    return 'Devis envoyé à $patient';
+    return 'Смета отправлена: $patient';
   }
 
   @override
   String get offiQuoteNothingAvailable =>
-      'Aucun produit disponible : refusez plutôt l’ordonnance.';
+      'Нет товаров в наличии: лучше отклоните рецепт.';
 
   @override
   String offiQuoteWaiting(String patient, String date) {
-    return 'Devis envoyé : $patient a jusqu’au $date pour l’accepter.';
+    return 'Смета отправлена: $patient может принять её до $date.';
   }
 
   @override
-  String get offiRejectPrescription => 'Refuser l’ordonnance';
+  String get offiRejectPrescription => 'Отклонить рецепт';
 
   @override
-  String get offiRejectTitle => 'Refuser l’ordonnance';
+  String get offiRejectTitle => 'Отклонить рецепт';
 
   @override
   String offiPatientReceivedAt(String patient, String time) {
-    return '$patient · reçue à $time';
+    return '$patient · получен в $time';
   }
 
   @override
-  String get offiReason => 'Motif';
+  String get offiReason => 'Причина';
 
   @override
-  String get offiReasonUnavailable => 'Produits indisponibles';
+  String get offiReasonUnavailable => 'Товаров нет в наличии';
 
   @override
   String offiReasonUnavailableHint(String patient) {
-    return '$patient verra d’autres pharmacies proches';
+    return '$patient увидит другие аптеки поблизости';
   }
 
   @override
-  String get offiReasonIllegible => 'Ordonnance illisible ou incomplète';
+  String get offiReasonIllegible => 'Рецепт неразборчив или неполон';
 
   @override
-  String get offiReasonIllegibleHint => 'Une nouvelle photo suffit souvent';
+  String get offiReasonIllegibleHint => 'Часто достаточно нового фото';
 
   @override
-  String get offiReasonInPerson => 'Délivrance en personne obligatoire';
+  String get offiReasonInPerson => 'Обязательна выдача лично';
 
   @override
   String offiReasonInPersonHint(String patient) {
-    return '$patient pourra la retirer à la pharmacie';
+    return '$patient сможет забрать заказ в аптеке';
   }
 
   @override
-  String get offiReasonExpired => 'Ordonnance périmée ou douteuse';
+  String get offiReasonExpired => 'Рецепт просрочен или вызывает сомнения';
 
   @override
-  String get offiReasonExpiredHint => 'À présenter en personne à un pharmacien';
+  String get offiReasonExpiredHint => 'Нужно лично показать фармацевту';
 
   @override
-  String get offiReasonOutOfZone => 'Hors de votre zone de livraison';
+  String get offiReasonOutOfZone => 'Вне вашей зоны доставки';
 
   @override
   String offiReasonOutOfZoneHint(String patient) {
-    return '$patient verra des pharmacies plus proches';
+    return '$patient увидит аптеки поближе';
   }
 
   @override
-  String get offiReasonOther => 'Autre motif';
+  String get offiReasonOther => 'Другая причина';
 
   @override
-  String get offiReasonOtherHint => 'Expliquez-le dans le message';
+  String get offiReasonOtherHint => 'Объясните её в сообщении';
 
   @override
   String offiMessageFor(String patient) {
-    return 'Message pour $patient';
+    return 'Сообщение для $patient';
   }
 
   @override
   String offiRejectMsgUnavailable(String patient) {
-    return 'Bonjour $patient, nous n’avons pas tous les produits de votre ordonnance aujourd’hui. Honam vous propose des pharmacies proches qui peuvent vous servir.';
+    return 'Здравствуйте, $patient! Сегодня у нас есть не все товары из вашего рецепта. Honam предложит вам аптеки поблизости, которые смогут вас обслужить.';
   }
 
   @override
   String offiRejectMsgIllegible(String patient) {
-    return 'Bonjour $patient, votre ordonnance est illisible ou incomplète sur la photo. Pouvez-vous la renvoyer, bien à plat et nette ?';
+    return 'Здравствуйте, $patient! На фото ваш рецепт неразборчив или неполон. Не могли бы вы прислать его снова, ровно и чётко?';
   }
 
   @override
   String offiRejectMsgInPerson(String patient) {
-    return 'Bonjour $patient, ce traitement doit être délivré en personne. Vous pouvez venir le retirer à la pharmacie.';
+    return 'Здравствуйте, $patient! Это лечение выдаётся только лично. Вы можете забрать его в аптеке.';
   }
 
   @override
   String offiRejectMsgExpired(String patient) {
-    return 'Bonjour $patient, cette ordonnance est périmée ou nous ne pouvons pas la valider à distance. Présentez-la en personne à un pharmacien.';
+    return 'Здравствуйте, $patient! Этот рецепт просрочен, или мы не можем подтвердить его удалённо. Покажите его лично фармацевту.';
   }
 
   @override
   String offiRejectMsgOutOfZone(String patient) {
-    return 'Bonjour $patient, votre adresse est hors de notre zone de livraison. Honam vous propose des pharmacies plus proches.';
+    return 'Здравствуйте, $patient! Ваш адрес находится вне нашей зоны доставки. Honam предложит вам аптеки поближе.';
   }
 
   @override
   String offiRejectMsgOther(String patient) {
-    return 'Bonjour $patient, nous ne pouvons pas servir cette ordonnance : ';
+    return 'Здравствуйте, $patient! Мы не можем выполнить этот рецепт: ';
   }
 
   @override
-  String get offiAskNewPhoto => 'Plutôt demander une nouvelle photo';
+  String get offiAskNewPhoto => 'Лучше попросить новое фото';
 
   @override
   String offiAskPhotoMessage(String patient) {
-    return 'Bonjour $patient, la photo de votre ordonnance n’est pas lisible. Pouvez-vous en envoyer une nouvelle, bien à plat et nette ?';
+    return 'Здравствуйте, $patient! Фото вашего рецепта неразборчиво. Не могли бы вы прислать новое, ровное и чёткое?';
   }
 
   @override
   String offiMessageSentTo(String patient) {
-    return 'Message envoyé à $patient';
+    return 'Сообщение отправлено: $patient';
   }
 
   @override
   String offiRejectAndNotify(String patient) {
-    return 'Refuser et prévenir $patient';
+    return 'Отклонить и уведомить: $patient';
   }
 
   @override
-  String get offiRejectedTitle => 'Ordonnance refusée';
+  String get offiRejectedTitle => 'Рецепт отклонён';
 
   @override
-  String get offiExpiredTitle => 'Devis expiré';
+  String get offiExpiredTitle => 'Срок сметы истёк';
 
   @override
   String get offiExpiredBody =>
-      'Le devis n’a pas été accepté à temps : la commande est close, sans rien à rembourser.';
+      'Смета не была принята вовремя: заказ закрыт, возвращать ничего не нужно.';
 
   @override
   String offiPatientNotifiedAt(String patient, String time) {
-    return '$patient · prévenue à $time';
+    return '$patient · уведомлена в $time';
   }
 
   @override
   String offiRejectedNothingPaid(String patient) {
-    return '$patient n’a rien payé : il n’y a rien à rembourser.';
+    return '$patient ничего не платила: возвращать нечего.';
   }
 
   @override
   String offiMessageSentToTitle(String patient) {
-    return 'Message envoyé à $patient';
+    return 'Сообщение отправлено: $patient';
   }
 
   @override
-  String get offiWhatNext => 'Ce qui se passe ensuite';
+  String get offiWhatNext => 'Что будет дальше';
 
   @override
   String offiNext1(String patient) {
-    return '$patient reçoit votre message et le motif.';
+    return '$patient получает ваше сообщение и причину.';
   }
 
   @override
   String get offiNext2 =>
-      'Honam lui propose les pharmacies ouvertes les plus proches : elle y renvoie son ordonnance d’un geste.';
+      'Honam предлагает ей ближайшие открытые аптеки: она отправляет туда рецепт одним касанием.';
 
   @override
-  String get offiNext3 =>
-      'La commande passe dans votre historique, avec son motif.';
+  String get offiNext3 => 'Заказ попадает в вашу историю вместе с причиной.';
 
   @override
   String offiPaymentTitle(String patient) {
-    return 'Paiement de $patient';
+    return 'Оплата: $patient';
   }
 
   @override
-  String get offiPaymentPendingTitle => 'Paiement en attente';
+  String get offiPaymentPendingTitle => 'Оплата ожидается';
 
   @override
   String offiQuoteSentAt(String time) {
-    return 'Devis envoyé à $time';
+    return 'Смета отправлена в $time';
   }
 
   @override
   String offiPatientRemindedAt(String patient, String time) {
-    return '$patient · relancée à $time';
+    return '$patient · напоминание в $time';
   }
 
   @override
-  String get offiAmountAwaited => 'Montant attendu';
+  String get offiAmountAwaited => 'Ожидаемая сумма';
 
   @override
   String offiOnYourWallet(String wallet) {
-    return 'Sur votre compte Mobile Money · $wallet';
+    return 'На ваш счёт Mobile Money · $wallet';
   }
 
   @override
-  String get offiPending => 'En attente';
+  String get offiPending => 'Ожидается';
 
   @override
   String offiPatientDeclaredPaid(String patient, String time) {
-    return '$patient a signalé son paiement à $time';
+    return '$patient сообщила об оплате в $time';
   }
 
   @override
   String get offiCheckBeforeValidating =>
-      'Vérifiez la réception dans votre application Mobile Money ou dans le SMS de l’opérateur avant de valider. L’argent ne passe pas par Pokou.';
+      'Перед подтверждением проверьте поступление в приложении Mobile Money или в SMS от оператора. Деньги не проходят через Pokou.';
 
   @override
-  String get offiFollowUp => 'Suivi';
+  String get offiFollowUp => 'Ход заказа';
 
   @override
-  String get offiOrder => 'Commande';
+  String get offiOrder => 'Заказ';
 
   @override
-  String get offiCourse => 'Course';
+  String get offiCourse => 'Доставка';
 
   @override
   String offiOtherNumberNote(String patient) {
-    return 'Si $patient a payé sur un autre numéro, seul son opérateur peut récupérer l’argent : il ne passe jamais par Pokou.';
+    return 'Если $patient заплатила на другой номер, вернуть деньги может только её оператор: они никогда не проходят через Pokou.';
   }
 
   @override
-  String get offiPaymentReceived => 'Paiement reçu, je prépare';
+  String get offiPaymentReceived => 'Оплата получена, собираю заказ';
 
   @override
-  String get offiPaymentFinallyReceived => 'Paiement reçu finalement';
+  String get offiPaymentFinallyReceived => 'Оплата всё-таки получена';
 
   @override
-  String get offiNotYetReceived => 'Pas encore reçu';
+  String get offiNotYetReceived => 'Ещё не получена';
 
   @override
-  String get offiConfirmPaymentTitle => 'Paiement reçu ?';
+  String get offiConfirmPaymentTitle => 'Оплата получена?';
 
   @override
   String offiConfirmPaymentBody(String amount) {
@@ -11301,80 +11314,80 @@ class LRu extends L {
   }
 
   @override
-  String get offiConfirmPaymentYes => 'Oui, reçu';
+  String get offiConfirmPaymentYes => 'Да, получена';
 
   @override
-  String get offiCancelOrder => 'Annuler la commande';
+  String get offiCancelOrder => 'Отменить заказ';
 
   @override
-  String get offiCancelOrderTitle => 'Annuler la commande ?';
+  String get offiCancelOrderTitle => 'Отменить заказ?';
 
   @override
-  String get offiCancelOrderYes => 'Annuler la commande';
+  String get offiCancelOrderYes => 'Отменить заказ';
 
   @override
   String get offiCancelUnpaidBody =>
-      'Rien n’a été reçu : la commande est close sans remboursement, et la patiente est prévenue.';
+      'Ничего не получено: заказ закрывается без возврата, пациентка получит уведомление.';
 
   @override
-  String get offiCancelUnpaidReason => 'Paiement non reçu par la pharmacie';
+  String get offiCancelUnpaidReason => 'Аптека не получила оплату';
 
   @override
-  String get offiPaymentMissingTitle => 'Paiement non reçu';
+  String get offiPaymentMissingTitle => 'Оплата не получена';
 
   @override
   String offiPatientAwaits(String patient, String amount) {
-    return '$patient · $amount attendus';
+    return '$patient · ожидается $amount';
   }
 
   @override
   String offiWhatPatientSaid(String patient) {
-    return 'Ce qu’a signalé $patient';
+    return 'Что сообщила $patient';
   }
 
   @override
-  String get offiTime => 'Heure';
+  String get offiTime => 'Время';
 
   @override
-  String get offiAmount => 'Montant';
+  String get offiAmount => 'Сумма';
 
   @override
-  String get offiWhatYouSee => 'Ce que vous constatez';
+  String get offiWhatYouSee => 'Что вы видите';
 
   @override
-  String get offiNothingReceived => 'Rien reçu';
+  String get offiNothingReceived => 'Ничего не получено';
 
   @override
   String offiNothingReceivedHint(String patient) {
-    return '$patient doit vérifier le numéro et le montant';
+    return '$patient должна проверить номер и сумму';
   }
 
   @override
-  String get offiDifferentAmount => 'Montant différent reçu';
+  String get offiDifferentAmount => 'Получена другая сумма';
 
   @override
   String offiDifferentAmountHint(String patient) {
-    return 'Indiquez-le : $patient devra payer le reste';
+    return 'Укажите её: $patient должна будет доплатить остаток';
   }
 
   @override
-  String get offiAmountReceived => 'Montant reçu';
+  String get offiAmountReceived => 'Полученная сумма';
 
   @override
   String get offiDontPrepareYet =>
-      'Ne préparez rien tant que l’argent n’apparaît pas sur votre compte. Une capture d’écran ou un SMS transféré ne prouvent pas un paiement.';
+      'Ничего не собирайте, пока деньги не появятся на вашем счёте. Снимок экрана или пересланное SMS не доказывают оплату.';
 
   @override
   String offiNotifyPatient(String patient) {
-    return 'Prévenir $patient';
+    return 'Уведомить: $patient';
   }
 
   @override
-  String get offiWaitMore => 'Attendre encore';
+  String get offiWaitMore => 'Подождать ещё';
 
   @override
   String offiNotReceivedMessage(String patient, String amount, String wallet) {
-    return 'Bonjour $patient, la pharmacie n’a pas reçu vos $amount sur $wallet. Vérifiez le numéro et le montant, puis renvoyez la référence du paiement.';
+    return 'Здравствуйте, $patient! Аптека не получила ваши $amount на $wallet. Проверьте номер и сумму, затем пришлите номер платежа ещё раз.';
   }
 
   @override
@@ -11384,654 +11397,655 @@ class LRu extends L {
     String expected,
     String rest,
   ) {
-    return 'Bonjour $patient, la pharmacie a reçu $received au lieu de $expected. Il reste $rest à payer pour que nous préparions votre commande.';
+    return 'Здравствуйте, $patient! Аптека получила $received вместо $expected. Осталось оплатить $rest, чтобы мы собрали ваш заказ.';
   }
 
   @override
   String offiPreparationTitle(String patient) {
-    return 'Préparation de $patient';
+    return 'Сборка заказа: $patient';
   }
 
   @override
-  String get offiProductsToPrepare => 'Produits à préparer';
+  String get offiProductsToPrepare => 'Товары к сборке';
 
   @override
-  String get offiMissing => 'Manquant';
+  String get offiMissing => 'Нет в наличии';
 
   @override
-  String get offiMissingProduct => 'Produit manquant';
+  String get offiMissingProduct => 'Товара нет в наличии';
 
   @override
   String offiMissingReason(String names) {
-    return 'Manquant : $names';
+    return 'Нет в наличии: $names';
   }
 
   @override
   String offiHonamProposes(String patient) {
-    return 'Honam propose à $patient';
+    return 'Honam предлагает $patient';
   }
 
   @override
-  String get offiReceiveRest => 'Recevoir le reste';
+  String get offiReceiveRest => 'Получить остальное';
 
   @override
-  String get offiReceiveRestHint => 'Les autres produits sont livrés';
+  String get offiReceiveRestHint => 'Остальные товары будут доставлены';
 
   @override
-  String get offiCancelAll => 'Tout annuler';
+  String get offiCancelAll => 'Отменить всё';
 
   @override
-  String get offiCancelAllHint => 'Et commander ailleurs';
+  String get offiCancelAllHint => 'И заказать в другом месте';
 
   @override
-  String get offiRefunded => 'remboursés';
+  String get offiRefunded => 'возвращено';
 
   @override
   String offiWaitingChoice(String patient) {
-    return 'En attente du choix de $patient';
+    return 'Ожидается выбор: $patient';
   }
 
   @override
-  String get offiWaitingChoiceShort => 'Choix attendu';
+  String get offiWaitingChoiceShort => 'Ожидается выбор';
 
   @override
-  String get offiPatientKeeps => 'Reçoit le reste';
+  String get offiPatientKeeps => 'Получает остальное';
 
   @override
   String offiRefundToDo(String amount, String patient) {
-    return 'Rembourser $amount à $patient';
+    return 'Вернуть $amount: $patient';
   }
 
   @override
   String offiRefundConfirmedShort(String amount) {
-    return 'Remboursement de $amount confirmé';
+    return 'Возврат $amount подтверждён';
   }
 
   @override
   String get offiNoCourierYetNote =>
-      'Aucun coursier n’a encore été appelé : il ne l’est qu’une fois la commande prête. Un manque se signale maintenant, pas après.';
+      'Курьер ещё не вызван: его вызывают, только когда заказ готов. О нехватке нужно сообщить сейчас, а не потом.';
 
   @override
-  String get offiCancelWholeOrder => 'Annuler toute la commande';
+  String get offiCancelWholeOrder => 'Отменить весь заказ';
 
   @override
   String offiCancelPaidBody(String patient, String amount) {
-    return '$patient sera remboursée de $amount en totalité, sous 2 h, uniquement sur le numéro qui a payé.';
+    return '$patient получит полный возврат $amount в течение 2 ч, только на номер, с которого была оплата.';
   }
 
   @override
-  String get offiCancelPaidReason =>
-      'Commande annulée par la pharmacie ; remboursement complet';
+  String get offiCancelPaidReason => 'Заказ отменён аптекой; полный возврат';
 
   @override
   String offiRefundTitle(String patient) {
-    return 'Rembourser $patient';
+    return 'Возврат: $patient';
   }
 
   @override
   String offiCancelledAt(String time) {
-    return 'Commande annulée à $time';
+    return 'Заказ отменён в $time';
   }
 
   @override
   String offiRequestedAt(String time) {
-    return 'Demandé à $time';
+    return 'Запрошено в $time';
   }
 
   @override
   String offiPatientKeepsRest(String patient) {
-    return '$patient reçoit le reste';
+    return '$patient получает остальное';
   }
 
   @override
   String offiPatientCancelsAll(String patient) {
-    return '$patient préfère tout annuler';
+    return '$patient предпочитает отменить всё';
   }
 
   @override
-  String get offiToRefund => 'À rembourser';
+  String get offiToRefund => 'К возврату';
 
   @override
   String offiOnTheirNumber(String phone) {
-    return 'Sur son numéro · $phone';
+    return 'На её номер · $phone';
   }
 
   @override
-  String get offiTheNumberThatPaid => 'Le numéro qui vous a payé';
+  String get offiTheNumberThatPaid => 'Номер, с которого вам заплатили';
 
   @override
-  String get offiCopyNumber => 'Copier le numéro';
+  String get offiCopyNumber => 'Скопировать номер';
 
   @override
   String get offiRefundOnlyThisNumber =>
-      'Remboursez uniquement ce numéro, même si quelqu’un vous en donne un autre.';
+      'Возвращайте деньги только на этот номер, даже если вам называют другой.';
 
   @override
-  String get offiTransferReference => 'Référence du transfert';
+  String get offiTransferReference => 'Номер перевода';
 
   @override
-  String get offiTransferReferenceHint =>
-      'Elle figure dans le SMS de confirmation';
+  String get offiTransferReferenceHint => 'Он указан в SMS с подтверждением';
 
   @override
   String offiRefundBefore(String time, String patient, String amount) {
-    return 'À faire avant $time. $patient doit recevoir $amount : si des frais s’appliquent, ils sont pour vous.';
+    return 'Сделайте это до $time. $patient должна получить $amount: если есть комиссия, её оплачиваете вы.';
   }
 
   @override
   String offiIRefunded(String patient) {
-    return 'J’ai remboursé $patient';
+    return 'Я вернул(а) деньги: $patient';
   }
 
   @override
   String offiWaitingPatientConfirm(String patient) {
-    return 'En attente de la confirmation de $patient';
+    return 'Ожидается подтверждение: $patient';
   }
 
   @override
-  String get offiCancelledTitle => 'Commande annulée';
+  String get offiCancelledTitle => 'Заказ отменён';
 
   @override
   String offiPatientCancelledAt(String patient, String time) {
-    return '$patient · annulée à $time';
+    return '$patient · отменён в $time';
   }
 
   @override
-  String get offiRefundConfirmed => 'Remboursement confirmé';
+  String get offiRefundConfirmed => 'Возврат подтверждён';
 
   @override
   String offiRefundSentTo(String amount, String patient) {
-    return '$amount envoyés à $patient';
+    return '$amount отправлено: $patient';
   }
 
   @override
   String offiRefundSentToAt(String amount, String patient, String time) {
-    return '$amount envoyés à $patient à $time';
+    return '$amount отправлено: $patient, в $time';
   }
 
   @override
   String offiReference(String reference) {
-    return 'Réf. $reference';
+    return '№ $reference';
   }
 
   @override
   String offiPatientConfirmedAt(String patient, String time) {
-    return '$patient a confirmé la réception à $time';
+    return '$patient подтвердила получение в $time';
   }
 
   @override
   String get offiCancelledNothingPaid =>
-      'Commande annulée avant paiement : rien à rembourser.';
+      'Заказ отменён до оплаты: возвращать нечего.';
 
   @override
   String offiCollectedFrom(String patient) {
-    return 'Encaissé auprès de $patient';
+    return 'Получено от $patient';
   }
 
   @override
   String offiRefundedTo(String patient) {
-    return 'Remboursé à $patient';
+    return 'Возвращено: $patient';
   }
 
   @override
-  String get offiCourseNoCourier => 'Course, aucun coursier appelé';
+  String get offiCourseNoCourier => 'Доставка, курьер не вызывался';
 
   @override
-  String get offiLeftForPharmacy => 'Reste pour la pharmacie';
+  String get offiLeftForPharmacy => 'Остаётся аптеке';
 
   @override
-  String get offiWhatHonamKeeps => 'Ce que retient Honam';
+  String get offiWhatHonamKeeps => 'Что удерживает Honam';
 
   @override
   String offiKeptInHistory(String reason) {
-    return 'La commande reste dans votre historique avec son motif : $reason';
+    return 'Заказ остаётся в вашей истории с причиной: $reason';
   }
 
   @override
-  String get offiAskCourierTitle => 'Demander un coursier';
+  String get offiAskCourierTitle => 'Вызвать курьера';
 
   @override
   String offiOrderOf(String patient, String address) {
-    return 'Commande de $patient · $address';
+    return 'Заказ: $patient · $address';
   }
 
   @override
-  String get offiSearching => 'Recherche en cours…';
+  String get offiSearching => 'Идёт поиск…';
 
   @override
   String offiSince(int minutes, int seconds) {
-    return 'Depuis $minutes min $seconds';
+    return 'Уже $minutes мин $seconds';
   }
 
   @override
-  String get offiProposedAttached => 'Proposée à vos coursiers rattachés';
+  String get offiProposedAttached => 'Предложено вашим закреплённым курьерам';
 
   @override
   String offiProposedAttachedHint(int minutes) {
-    return 'Ils la voient $minutes min avant les autres';
+    return 'Они видят заказ на $minutes мин раньше остальных';
   }
 
   @override
-  String get offiProposedZone => 'Proposée aux coursiers de la zone';
+  String get offiProposedZone => 'Предложено курьерам района';
 
   @override
-  String get offiCourierAccepts => 'Un coursier accepte';
+  String get offiCourierAccepts => 'Курьер принимает заказ';
 
   @override
   String get offiCourierAcceptsHint =>
-      'Vous voyez son nom, et l’écran passe à la livraison';
+      'Вы видите его имя, и экран переходит к доставке';
 
   @override
-  String get offiCoursePaidToCourier => 'Course payée au coursier';
+  String get offiCoursePaidToCourier => 'Доставку курьеру оплачивает';
 
   @override
-  String get offiBy => 'Par';
+  String get offiBy => 'Кто';
 
   @override
-  String get offiByYourWallet => 'Votre pharmacie, sur son compte Mobile Money';
+  String get offiByYourWallet => 'Ваша аптека, со своего счёта Mobile Money';
 
   @override
   String offiSealedNote(String patient) {
-    return 'Le colis reste fermé, au nom de $patient. Le coursier ne voit ni l’ordonnance ni les produits.';
+    return 'Посылка остаётся запечатанной, на имя $patient. Курьер не видит ни рецепт, ни товары.';
   }
 
   @override
-  String get offiNoCourierTitle => 'Aucun coursier disponible';
+  String get offiNoCourierTitle => 'Нет свободных курьеров';
 
   @override
   String offiNoCourierBody(int minutes) {
-    return 'Aucun coursier n’a accepté la course depuis $minutes minutes.';
+    return 'Уже $minutes мин ни один курьер не принял доставку.';
   }
 
   @override
-  String get offiRetrySearch => 'Actualiser la recherche';
+  String get offiRetrySearch => 'Обновить поиск';
 
   @override
-  String get offiProposePickupTitle => 'Proposer le retrait à la pharmacie';
+  String get offiProposePickupTitle => 'Предложить самовывоз из аптеки';
 
   @override
   String offiProposePickupBody(String patient, String amount) {
-    return '$patient est prévenue. Si elle accepte de venir, vous lui remboursez la course de $amount.';
+    return '$patient получит уведомление. Если она согласится прийти, вы вернёте ей стоимость доставки — $amount.';
   }
 
   @override
-  String get offiProposePickup => 'Proposer le retrait';
+  String get offiProposePickup => 'Предложить самовывоз';
 
   @override
   String offiPickupMessage(String patient, String amount) {
-    return 'Bonjour $patient, aucun coursier n’est disponible pour le moment. Vous pouvez retirer votre commande à la pharmacie : nous vous rembourserons alors la course de $amount.';
+    return 'Здравствуйте, $patient! Сейчас нет свободных курьеров. Вы можете забрать заказ в аптеке: тогда мы вернём вам стоимость доставки — $amount.';
   }
 
   @override
-  String get offiInviteCouriers => 'Inviter vos livreurs habituels';
+  String get offiInviteCouriers => 'Пригласить своих постоянных курьеров';
 
   @override
-  String get offiBackToOrders => 'Retour aux commandes';
+  String get offiBackToOrders => 'Вернуться к заказам';
 
   @override
   String offiDeliveryTitle(String patient) {
-    return 'Livraison de $patient';
+    return 'Доставка: $patient';
   }
 
   @override
-  String get offiVerifiedCourier => 'Coursier vérifié';
+  String get offiVerifiedCourier => 'Проверенный курьер';
 
   @override
   String offiAcceptedAt(String time) {
-    return 'A accepté la course à $time.';
+    return 'Принял(а) доставку в $time.';
   }
 
   @override
-  String get offiWrite => 'Écrire';
+  String get offiWrite => 'Написать';
 
   @override
-  String get offiHandover => 'Remise du colis';
+  String get offiHandover => 'Передача посылки';
 
   @override
   String offiCheckSealed(String patient) {
-    return 'Sachet fermé, au nom de $patient.';
+    return 'Пакет запечатан, на имя $patient.';
   }
 
   @override
-  String get offiCheckDosage => 'Posologie notée sur chaque boîte';
+  String get offiCheckDosage => 'Дозировка указана на каждой упаковке';
 
   @override
-  String get offiCheckPhoto => 'La personne au comptoir est celle de la photo';
+  String get offiCheckPhoto => 'Человек у прилавка совпадает с фото';
 
   @override
-  String get offiAfterDelivery => 'Après la livraison';
+  String get offiAfterDelivery => 'После доставки';
 
   @override
   String offiAfterDeliveryBody(String patient, String courier) {
-    return '$patient donne son code à $courier, qui le saisit dans Honam : la commande se clôt.';
+    return '$patient называет код курьеру ($courier), который вводит его в Honam: заказ закрывается.';
   }
 
   @override
   String offiCourseToPay(String courier) {
-    return 'Course à payer à $courier';
+    return 'Оплатить доставку: $courier';
   }
 
   @override
   String offiHandedTo(String courier) {
-    return 'Colis remis à $courier';
+    return 'Посылка передана: $courier';
   }
 
   @override
-  String get offiFollowDelivery => 'Suivre la livraison';
+  String get offiFollowDelivery => 'Следить за доставкой';
 
   @override
-  String get offiReportDefault => 'Signaler un défaut du coursier';
+  String get offiReportDefault => 'Сообщить о проблеме с курьером';
 
   @override
   String offiHandedAt(String courier, String time) {
-    return 'Colis remis à $courier à $time';
+    return 'Посылка передана: $courier, в $time';
   }
 
   @override
   String get offiTrackingNote =>
-      'Position mise à jour toutes les 15 secondes, visible jusqu’à la saisie du code. Elle n’est pas conservée après la livraison.';
+      'Местоположение обновляется каждые 15 секунд и видно до ввода кода. После доставки оно не хранится.';
 
   @override
   String offiDeliveredTo(String patient) {
-    return 'Livrée à $patient';
+    return 'Доставлен: $patient';
   }
 
   @override
   String offiCodeEnteredBy(String courier, String time) {
-    return 'Code saisi par $courier à $time';
+    return 'Код введён: $courier, в $time';
   }
 
   @override
-  String get offiToSettle => 'À régler';
+  String get offiToSettle => 'К оплате';
 
   @override
   String offiPayCourierOn(String courier) {
-    return 'Payez $courier sur son compte Mobile Money :';
+    return 'Оплатите $courier на его счёт Mobile Money:';
   }
 
   @override
-  String get offiNoFeeOnPayment => 'Pokou ne prélève rien sur ce paiement.';
+  String get offiNoFeeOnPayment =>
+      'Pokou ничего не удерживает с этого платежа.';
 
   @override
   String offiPaidToCourier(String courier) {
-    return 'Course reversée à $courier';
+    return 'Оплата доставки передана: $courier';
   }
 
   @override
   String offiIPaid(String courier) {
-    return 'J’ai payé $courier';
+    return 'Я оплатил(а): $courier';
   }
 
   @override
   String offiWaitingCourierConfirm(String courier) {
-    return 'En attente de la confirmation de $courier';
+    return 'Ожидается подтверждение: $courier';
   }
 
   @override
-  String get offiOriginal => 'Ordonnance originale';
+  String get offiOriginal => 'Оригинал рецепта';
 
   @override
-  String get offiOriginalBack => 'Reçue';
+  String get offiOriginalBack => 'Получен';
 
   @override
   String offiOriginalCollected(String courier, String time) {
-    return 'Récupérée par $courier à $time, à rapporter à son prochain passage.';
+    return 'Забран курьером $courier в $time, будет привезён в следующий приезд.';
   }
 
   @override
   String offiOriginalWithCourier(String courier) {
-    return 'Chez $courier, à rapporter à son prochain passage.';
+    return 'У курьера $courier, будет привезён в следующий приезд.';
   }
 
   @override
   String offiOriginalReturnedAt(String date) {
-    return 'Rapportée à la pharmacie le $date.';
+    return 'Привезён в аптеку $date.';
   }
 
   @override
-  String get offiOriginalReceived => 'Original reçu';
+  String get offiOriginalReceived => 'Оригинал получен';
 
   @override
-  String get offiClosedTitle => 'Commande close';
+  String get offiClosedTitle => 'Заказ закрыт';
 
   @override
   String offiPatientDeliveredAt(String patient, String time) {
-    return '$patient · livrée à $time';
+    return '$patient · доставлен в $time';
   }
 
   @override
-  String get offiCourseSettled => 'Course réglée';
+  String get offiCourseSettled => 'Доставка оплачена';
 
   @override
   String offiCourseSettledBody(String amount, String courier, String time) {
-    return '$amount payés à $courier ; $courier a confirmé la réception à $time.';
+    return '$amount выплачено курьеру $courier; $courier подтвердил(а) получение в $time.';
   }
 
   @override
-  String get offiReportDeliveryDefault => 'Signaler un défaut de livraison';
+  String get offiReportDeliveryDefault => 'Сообщить о проблеме с доставкой';
 
   @override
-  String get offiCouriersTitle => 'Vos coursiers';
+  String get offiCouriersTitle => 'Ваши курьеры';
 
   @override
-  String get offiInviteYourCouriers => 'Invitez vos livreurs habituels';
+  String get offiInviteYourCouriers => 'Пригласите своих постоянных курьеров';
 
   @override
   String offiInviteYourCouriersBody(int minutes) {
-    return 'Vos courses leur sont proposées en premier, pendant $minutes min, avant les autres coursiers de la zone. Ils restent libres d’accepter d’autres pharmacies. Ils doivent être coursiers Pokou validés.';
+    return 'Ваши доставки сначала предлагаются им — в течение $minutes мин, раньше других курьеров района. Они могут свободно работать и с другими аптеками. Это должны быть подтверждённые курьеры Pokou.';
   }
 
   @override
-  String get offiNoAttachedCourier => 'Aucun coursier rattaché pour l’instant.';
+  String get offiNoAttachedCourier => 'Пока нет закреплённых курьеров.';
 
   @override
   String offiDefaults(int count) {
-    return '$count défaut(s)';
+    return 'Нарушений: $count';
   }
 
   @override
   String offiUnpaidCourses(int count) {
-    return '$count course(s) à payer';
+    return 'Неоплаченных доставок: $count';
   }
 
   @override
   String offiCoursesCount(int count) {
-    return '$count courses';
+    return 'Доставок: $count';
   }
 
   @override
-  String get offiAttached => 'Rattaché';
+  String get offiAttached => 'Закреплён';
 
   @override
-  String get offiCourierSuspended => 'Suspendu';
+  String get offiCourierSuspended => 'Приостановлен';
 
   @override
-  String get offiShareLink => 'Partager le lien';
+  String get offiShareLink => 'Поделиться ссылкой';
 
   @override
-  String get offiAttachByNumber => 'Rattacher';
+  String get offiAttachByNumber => 'Закрепить';
 
   @override
-  String get offiAttachHint => 'Le numéro d’un coursier Pokou déjà validé.';
+  String get offiAttachHint => 'Номер уже подтверждённого курьера Pokou.';
 
   @override
-  String get offiCourierNumber => 'Numéro du coursier';
+  String get offiCourierNumber => 'Номер курьера';
 
   @override
-  String get offiAttach => 'Rattacher';
+  String get offiAttach => 'Закрепить';
 
   @override
-  String get offiCourierAttached => 'Coursier rattaché';
+  String get offiCourierAttached => 'Курьер закреплён';
 
   @override
   String get offiCouriersNote =>
-      'Sans coursier rattaché disponible, la course part aux coursiers de la zone, comme d’habitude.';
+      'Если свободного закреплённого курьера нет, доставка, как обычно, уходит курьерам района.';
 
   @override
-  String get offiDetachHint => 'Appui long sur un coursier pour le retirer.';
+  String get offiDetachHint =>
+      'Нажмите и удерживайте курьера, чтобы открепить его.';
 
   @override
   String offiDetachTitle(String name) {
-    return 'Retirer $name ?';
+    return 'Открепить: $name?';
   }
 
   @override
-  String get offiDetachBody => 'Il ne verra plus vos courses en premier.';
+  String get offiDetachBody =>
+      'Он больше не будет видеть ваши доставки первым.';
 
   @override
-  String get offiDetach => 'Retirer';
+  String get offiDetach => 'Открепить';
 
   @override
   String offiCourierInviteText(String pharmacy) {
-    return 'Livre pour $pharmacy avec Honam : installe Pokou et deviens coursier';
+    return 'Доставляйте для $pharmacy с Honam: установите Pokou и станьте курьером';
   }
 
   @override
   String offiChatSubtitle(String patient) {
-    return 'Coursier vérifié · course de $patient';
+    return 'Проверенный курьер · доставка для $patient';
   }
 
   @override
   String offiChatNotice(String patient) {
-    return 'Discussion entre la pharmacie et le coursier, liée à la course de $patient. La patiente ne la voit pas. Les numéros restent masqués.';
+    return 'Чат аптеки и курьера, связанный с доставкой для $patient. Пациентка его не видит. Номера остаются скрытыми.';
   }
 
   @override
-  String get offiQuickReady => 'Le colis est prêt';
+  String get offiQuickReady => 'Посылка готова';
 
   @override
-  String get offiQuickWhere => 'Où êtes-vous ?';
+  String get offiQuickWhere => 'Где вы?';
 
   @override
-  String get offiQuickThanks => 'Merci';
+  String get offiQuickThanks => 'Спасибо';
 
   @override
   String offiWriteTo(String courier) {
-    return 'Écrire à $courier…';
+    return 'Написать: $courier…';
   }
 
   @override
-  String get offiSend => 'Envoyer';
+  String get offiSend => 'Отправить';
 
   @override
-  String get offiDefectTitle => 'Signaler un défaut';
+  String get offiDefectTitle => 'Сообщить о нарушении';
 
   @override
   String offiCourseOf(String courier, String date) {
-    return 'Course de $courier · $date';
+    return 'Доставка: $courier · $date';
   }
 
   @override
-  String get offiWhatHappened => 'Que s’est-il passé ?';
+  String get offiWhatHappened => 'Что случилось?';
 
   @override
-  String get offiDefectNoShow => 'Coursier jamais venu';
+  String get offiDefectNoShow => 'Курьер так и не пришёл';
 
   @override
-  String get offiDefectLate => 'Retard important, sans prévenir';
+  String get offiDefectLate => 'Сильное опоздание без предупреждения';
 
   @override
-  String get offiDefectDamaged => 'Colis ouvert ou abîmé';
+  String get offiDefectDamaged => 'Посылка вскрыта или повреждена';
 
   @override
-  String get offiDefectOriginal => 'Original de l’ordonnance non rapporté';
+  String get offiDefectOriginal => 'Оригинал рецепта не возвращён';
 
   @override
-  String get offiDefectBehaviour => 'Comportement inapproprié';
+  String get offiDefectBehaviour => 'Неподобающее поведение';
 
   @override
-  String get offiDetails => 'Précisions';
+  String get offiDetails => 'Подробности';
 
   @override
   String offiDefectNoteOngoing(String courier) {
-    return 'Le défaut est compté à $courier et la commande revient à « prête » pour un autre coursier. Au 3e défaut, le compte coursier est suspendu.';
+    return 'Нарушение засчитывается курьеру $courier, а заказ снова становится «готовым» для другого курьера. После 3-го нарушения аккаунт курьера приостанавливается.';
   }
 
   @override
   String offiDefectNoteDelivered(String courier) {
-    return 'Le défaut est compté à $courier. Au 3e défaut, le compte coursier est suspendu.';
+    return 'Нарушение засчитывается курьеру $courier. После 3-го нарушения аккаунт курьера приостанавливается.';
   }
 
   @override
-  String get offiSendReport => 'Envoyer le signalement';
+  String get offiSendReport => 'Отправить жалобу';
 
   @override
-  String get offiDefaultSent => 'Signalement envoyé';
+  String get offiDefaultSent => 'Жалоба отправлена';
 
   @override
-  String get offiHistoryTitle => 'Historique';
+  String get offiHistoryTitle => 'История';
 
   @override
-  String get offiPreviousMonth => 'Mois précédent';
+  String get offiPreviousMonth => 'Предыдущий месяц';
 
   @override
-  String get offiNextMonth => 'Mois suivant';
+  String get offiNextMonth => 'Следующий месяц';
 
   @override
-  String get offiStatDelivered => 'Livrées';
+  String get offiStatDelivered => 'Доставлено';
 
   @override
-  String get offiStatCollected => 'Encaissé';
+  String get offiStatCollected => 'Получено';
 
   @override
-  String get offiStatCollectedHint => 'médicaments et courses';
+  String get offiStatCollectedHint => 'лекарства и доставки';
 
   @override
-  String get offiStatCancelled => 'Annulées';
+  String get offiStatCancelled => 'Отменено';
 
   @override
-  String get offiFilterAll => 'Toutes';
+  String get offiFilterAll => 'Все';
 
   @override
-  String get offiFilterDelivered => 'Livrées';
+  String get offiFilterDelivered => 'Доставленные';
 
   @override
-  String get offiFilterCancelled => 'Annulées';
+  String get offiFilterCancelled => 'Отменённые';
 
   @override
-  String get offiHistoryEmpty => 'Rien ce mois-ci';
+  String get offiHistoryEmpty => 'В этом месяце ничего';
 
   @override
   String get offiHistoryEmptyBody =>
-      'Les commandes livrées, refusées ou annulées s’affichent ici.';
+      'Здесь отображаются доставленные, отклонённые и отменённые заказы.';
 
   @override
   String offiDeliveredAtShort(String time) {
-    return 'livrée à $time';
+    return 'доставлен в $time';
   }
 
   @override
-  String get offiExportMonth => 'Exporter le mois en CSV';
+  String get offiExportMonth => 'Экспортировать месяц в CSV';
 
   @override
-  String get offiCsvDate => 'Date';
+  String get offiCsvDate => 'Дата';
 
   @override
-  String get offiCsvOrder => 'Commande';
+  String get offiCsvOrder => 'Заказ';
 
   @override
-  String get offiCsvPatient => 'Patiente';
+  String get offiCsvPatient => 'Пациентка';
 
   @override
-  String get offiCsvStatus => 'Statut';
+  String get offiCsvStatus => 'Статус';
 
   @override
-  String get offiCsvMedicines => 'Médicaments (FCFA)';
+  String get offiCsvMedicines => 'Лекарства (FCFA)';
 
   @override
-  String get offiCsvCourse => 'Course (FCFA)';
+  String get offiCsvCourse => 'Доставка (FCFA)';
 
   @override
-  String get offiCsvTotal => 'Encaissé (FCFA)';
+  String get offiCsvTotal => 'Получено (FCFA)';
 
   @override
-  String get offiCsvRefunded => 'Remboursé (FCFA)';
+  String get offiCsvRefunded => 'Возвращено (FCFA)';
 
   @override
-  String get offiCsvCourier => 'Coursier';
+  String get offiCsvCourier => 'Курьер';
 
   @override
-  String get offiSubscriptionTitle => 'Abonnement';
+  String get offiSubscriptionTitle => 'Подписка';
 
   @override
   String get offiPlanWetri => 'Wétri HONAM';
@@ -12040,48 +12054,48 @@ class LRu extends L {
   String get offiPlanEpe => 'ÉPÉ HONAM';
 
   @override
-  String get offiActive => 'Actif';
+  String get offiActive => 'Активна';
 
   @override
   String offiPerMonthHt(String amount) {
-    return '$amount HT par mois';
+    return '$amount без НДС в месяц';
   }
 
   @override
   String offiTtcWithVat(String amount, int vat) {
-    return 'Soit $amount TTC avec la TVA de $vat %';
+    return 'То есть $amount с НДС $vat %';
   }
 
   @override
   String offiNextPayment(String date) {
-    return 'Prochain paiement le $date';
+    return 'Следующий платёж $date';
   }
 
   @override
-  String get offiRenewNow => 'Renouveler maintenant';
+  String get offiRenewNow => 'Продлить сейчас';
 
   @override
-  String get offiChoose => 'Choisir cette formule';
+  String get offiChoose => 'Выбрать этот тариф';
 
   @override
   String get offiPaidByCashPay =>
-      'Paiement par CashPay : mobile money ou carte';
+      'Оплата через CashPay: Mobile Money или карта';
 
   @override
   String offiFreeMonths(int months) {
-    return '$months mois offerts';
+    return '$months мес. в подарок';
   }
 
   @override
   String offiEpePitch(String price, String instead, String ttc) {
-    return '$price HT par an au lieu de $instead, soit $ttc TTC';
+    return '$price без НДС в год вместо $instead, то есть $ttc с НДС';
   }
 
   @override
-  String get offiSwitchToYearly => 'Passer à l’annuel';
+  String get offiSwitchToYearly => 'Перейти на годовой тариф';
 
   @override
-  String get offiCreditTitle => 'Crédit de commandes';
+  String get offiCreditTitle => 'Кредит заказов';
 
   @override
   String get offiCreditSubtitle => '100 FCFA за оплаченный заказ';
@@ -12091,243 +12105,243 @@ class LRu extends L {
 
   @override
   String offiOrdersLeft(int count) {
-    return 'Soit $count commandes payées';
+    return 'То есть оплаченных заказов: $count';
   }
 
   @override
-  String get offiCreditLow => 'Crédit bientôt épuisé';
+  String get offiCreditLow => 'Кредит скоро закончится';
 
   @override
   String offiBuyCredit(String ht, String ttc) {
-    return 'Acheter $ht HT · $ttc TTC';
+    return 'Купить за $ht без НДС · $ttc с НДС';
   }
 
   @override
   String get offiPricesHt =>
-      'Prix hors taxes, TVA du pays en sus. Rien n’est accordé avant la confirmation du paiement.';
+      'Цены без налогов, НДС страны добавляется. До подтверждения оплаты ничего не предоставляется.';
 
   @override
   String get offiPaymentPending =>
-      'Paiement en cours : l’abonnement ou le crédit s’affiche dès sa confirmation.';
+      'Оплата обрабатывается: подписка или кредит появятся сразу после подтверждения.';
 
   @override
-  String get offiAccountTitle => 'Compte';
+  String get offiAccountTitle => 'Аккаунт';
 
   @override
-  String get offiOpeningHours => 'Horaires';
+  String get offiOpeningHours => 'Часы работы';
 
   @override
-  String get offiCounterPhone => 'Téléphone du comptoir';
+  String get offiCounterPhone => 'Телефон аптеки';
 
   @override
-  String get offiReceivingWallet => 'Compte Mobile Money de réception';
+  String get offiReceivingWallet => 'Счёт Mobile Money для получения оплаты';
 
   @override
-  String get offiWalletVerified => 'vérifié';
+  String get offiWalletVerified => 'подтверждён';
 
   @override
-  String get offiWalletPending => 'vérification en attente';
+  String get offiWalletPending => 'ожидает проверки';
 
   @override
   String offiAttachedCount(int count) {
-    return '$count rattaché(s)';
+    return 'Закреплено: $count';
   }
 
   @override
-  String get offiOnDuty => 'Pharmacie de garde';
+  String get offiOnDuty => 'Дежурная аптека';
 
   @override
   String get offiOnDutyHint =>
-      'Les patients voient la mention « De garde » dans l’annuaire.';
+      'Пациенты видят отметку «Дежурная» в справочнике.';
 
   @override
   String get offiTeamNote =>
-      'Pour changer d’adresse, d’horaires, de compte Mobile Money ou ajouter un collaborateur, écrivez au support Pokou.';
+      'Чтобы изменить адрес, часы работы, счёт Mobile Money или добавить сотрудника, напишите в поддержку Pokou.';
 
   @override
-  String get courierTransportMoto => 'moto';
+  String get courierTransportMoto => 'мотоцикл';
 
   @override
-  String get courierTransportBike => 'vélo';
+  String get courierTransportBike => 'велосипед';
 
   @override
-  String get courierTransportWalk => 'à pied';
+  String get courierTransportWalk => 'пешком';
 
   @override
-  String get honamPAddAddress => 'Ajouter l’adresse de livraison';
+  String get honamPAddAddress => 'Добавить адрес доставки';
 
   @override
-  String get honamPAmountToSend => 'Montant à envoyer';
+  String get honamPAmountToSend => 'Сумма к отправке';
 
   @override
   String honamPArrivesAround(String name, String time) {
-    return '$name arrive vers $time';
+    return '$name будет около $time';
   }
 
   @override
   String honamPArrivesIn(String name, int minutes) {
-    return '$name arrive dans $minutes min';
+    return '$name будет через $minutes мин';
   }
 
   @override
   String honamPAtKm(String km) {
-    return 'à $km km';
+    return 'в $km км';
   }
 
   @override
   String honamPCallRelayed(String name) {
-    return 'Appeler $name par Pokou, numéro masqué';
+    return 'Позвонить $name через Pokou, номер скрыт';
   }
 
   @override
   String honamPCancelAllBody(String amount) {
-    return 'Rien n’est livré. La pharmacie te rembourse $amount.';
+    return 'Ничего не доставляется. Аптека вернёт вам $amount.';
   }
 
   @override
   String honamPCheckRecipient(String pharmacy) {
-    return 'Vérifie que ton opérateur affiche bien « $pharmacy » avant de valider. Les frais de l’opérateur s’appliquent.';
+    return 'Перед подтверждением проверьте, что оператор показывает «$pharmacy». Взимается комиссия оператора.';
   }
 
   @override
   String get honamPCodeLater =>
-      'Ton code de remise s’affiche quand le coursier est en route. Ne le donne qu’à lui, au moment où il te remet le colis.';
+      'Код получения появится, когда курьер будет в пути. Называйте его только курьеру, в момент передачи посылки.';
 
   @override
-  String get honamPCopyAmount => 'Copier le montant';
+  String get honamPCopyAmount => 'Скопировать сумму';
 
   @override
   String honamPCurrentLine(String pharmacy, String amount) {
-    return '$pharmacy · $amount, course comprise';
+    return '$pharmacy · $amount, включая доставку';
   }
 
   @override
-  String get honamPCurrentOrder => 'Commande en cours';
+  String get honamPCurrentOrder => 'Текущий заказ';
 
   @override
   String honamPDeliverTo(String address) {
-    return 'Livrer à $address';
+    return 'Доставить по адресу: $address';
   }
 
   @override
-  String get honamPDeliveryByHonam => 'Course, ajoutée par Honam';
+  String get honamPDeliveryByHonam => 'Доставка, добавлена Honam';
 
   @override
-  String get honamPDialUssd => 'Composer le code USSD';
+  String get honamPDialUssd => 'Набрать USSD-код';
 
   @override
-  String get honamPFollowOrder => 'Suivre ma commande';
+  String get honamPFollowOrder => 'Следить за заказом';
 
   @override
-  String get honamPFollowWithoutMap => 'Suivre sans la carte';
+  String get honamPFollowWithoutMap => 'Следить без карты';
 
   @override
-  String get honamPGeneric => 'Générique';
+  String get honamPGeneric => 'Дженерик';
 
   @override
   String honamPGenericOffered(String names) {
-    return 'Un générique t’est proposé pour : $names. Une question ? Écris à la pharmacie avant de payer.';
+    return 'Вам предложен дженерик для: $names. Есть вопрос? Напишите в аптеку до оплаты.';
   }
 
   @override
   String honamPGiveCodeOnly(String name) {
-    return 'Donne-le seulement à $name, quand il te remet le colis.';
+    return 'Называйте его только курьеру ($name), когда он передаёт вам посылку.';
   }
 
   @override
   String honamPGoingToPharmacy(String name) {
-    return '$name va chercher ta commande à la pharmacie';
+    return '$name едет за вашим заказом в аптеку';
   }
 
   @override
-  String get honamPHome => 'Chez toi';
+  String get honamPHome => 'Дом';
 
   @override
-  String get honamPInDelivery => 'Commande en livraison';
+  String get honamPInDelivery => 'Заказ доставляется';
 
   @override
-  String get honamPInProgress => 'En cours';
+  String get honamPInProgress => 'Текущие';
 
   @override
   String honamPKeepRestBody(String amount) {
-    return 'Le reste de ta commande est livré. La pharmacie te rembourse $amount.';
+    return 'Остальная часть заказа будет доставлена. Аптека вернёт вам $amount.';
   }
 
   @override
   String honamPLandmark(String landmark) {
-    return 'Repère : $landmark';
+    return 'Ориентир: $landmark';
   }
 
   @override
-  String get honamPLandmarkHint => 'Portail bleu face au kiosque';
+  String get honamPLandmarkHint => 'Синие ворота напротив киоска';
 
   @override
-  String get honamPLandmarkLabel => 'Repère pour le coursier';
+  String get honamPLandmarkLabel => 'Ориентир для курьера';
 
   @override
-  String get honamPLater => 'Plus tard';
+  String get honamPLater => 'Позже';
 
   @override
   String get honamPLightTracking =>
-      'Suivi léger, presque sans données : la carte se charge seulement si tu la demandes. C’est le mode par défaut avec l’économie de données.';
+      'Лёгкое отслеживание, почти без трафика: карта загружается, только если вы её запросите. Это режим по умолчанию при экономии трафика.';
 
   @override
-  String get honamPMessageHint => 'À livrer avant 13 h, merci';
+  String get honamPMessageHint => 'Доставить до 13:00, спасибо';
 
   @override
-  String get honamPMessageToPharmacy => 'Message à la pharmacie';
+  String get honamPMessageToPharmacy => 'Сообщение для аптеки';
 
   @override
   String honamPMissingLead(String pharmacy, String reason) {
-    return '$pharmacy n’a plus ce produit : $reason. Que préfères-tu ?';
+    return 'В $pharmacy больше нет этого товара: $reason. Что вы предпочитаете?';
   }
 
   @override
   String get honamPMissingNoAnswer =>
-      'Sans réponse de ta part sous 15 minutes, tout est annulé et remboursé.';
+      'Если вы не ответите в течение 15 минут, всё будет отменено, а деньги возвращены.';
 
   @override
-  String get honamPMore => 'Plus d’options';
+  String get honamPMore => 'Другие варианты';
 
   @override
-  String get honamPMyOrder => 'Ma commande';
+  String get honamPMyOrder => 'Мой заказ';
 
   @override
   String honamPNothingPaid(String pharmacy) {
-    return '$pharmacy · rien n’a été payé';
+    return '$pharmacy · ничего не оплачено';
   }
 
   @override
-  String get honamPOnItsWallet => 'Sur son application Mobile Money';
+  String get honamPOnItsWallet => 'В своём приложении Mobile Money';
 
   @override
   String honamPOrderOf(String pharmacy) {
-    return 'Commande de $pharmacy';
+    return 'Заказ в $pharmacy';
   }
 
   @override
   String honamPPaidOrderOf(String pharmacy) {
-    return '$pharmacy · commande payée';
+    return '$pharmacy · заказ оплачен';
   }
 
   @override
-  String get honamPPast => 'Passées';
+  String get honamPPast => 'Прошлые';
 
   @override
   String get honamPPastQuestion =>
-      'Une question sur une commande passée ? Ouvre-la : la discussion avec la pharmacie y reste.';
+      'Вопрос по прошлому заказу? Откройте его: там сохраняется чат с аптекой.';
 
   @override
   String honamPPayAmount(String amount) {
-    return 'Payer $amount';
+    return 'Оплатить $amount';
   }
 
   @override
   String get honamPPayDirectly =>
-      'Tu paies la pharmacie directement depuis ton compte Mobile Money. Pokou ne touche pas l’argent et ne prend rien sur les médicaments.';
+      'Вы платите аптеке напрямую со своего счёта Mobile Money. Pokou не касается денег и ничего не берёт с лекарств.';
 
   @override
-  String get honamPPayTitle => 'Payer la pharmacie';
+  String get honamPPayTitle => 'Оплатить аптеке';
 
   @override
   String honamPPharmacyHonam(String pharmacy) {
@@ -12335,444 +12349,445 @@ class LRu extends L {
   }
 
   @override
-  String get honamPPhotoAdded => 'Photo ajoutée';
+  String get honamPPhotoAdded => 'Фото добавлено';
 
   @override
   String get honamPPhotoHelp => 'Видна вся страница, включая имя врача.';
 
   @override
-  String get honamPPillCancelled => 'Annulée';
+  String get honamPPillCancelled => 'Отменён';
 
   @override
-  String get honamPPillDelivered => 'Livrée';
+  String get honamPPillDelivered => 'Доставлен';
 
   @override
-  String get honamPPillExpired => 'Expirée';
+  String get honamPPillExpired => 'Истёк';
 
   @override
-  String get honamPPillOnTheWay => 'En route';
+  String get honamPPillOnTheWay => 'В пути';
 
   @override
-  String get honamPPillPreparing => 'En préparation';
+  String get honamPPillPreparing => 'Собирается';
 
   @override
-  String get honamPPillRefundPending => 'Remboursement attendu';
+  String get honamPPillRefundPending => 'Ожидается возврат';
 
   @override
-  String get honamPPillRefunded => 'Remboursée';
+  String get honamPPillRefunded => 'Возвращён';
 
   @override
-  String get honamPPillRejected => 'Refusée';
+  String get honamPPillRejected => 'Отклонён';
 
   @override
-  String get honamPPillToPay => 'Devis à payer';
+  String get honamPPillToPay => 'Смету нужно оплатить';
 
   @override
-  String get honamPPillWaitingQuote => 'Devis attendu';
+  String get honamPPillWaitingQuote => 'Ожидается смета';
 
   @override
-  String get honamPPrescriptionSent => 'Ordonnance envoyée';
+  String get honamPPrescriptionSent => 'Рецепт отправлен';
 
   @override
   String get honamPPrivacyNotice =>
-      'Seule la pharmacie choisie voit ta photo. Le coursier ne voit ni l’ordonnance ni les produits.';
+      'Ваше фото видит только выбранная аптека. Курьер не видит ни рецепт, ни товары.';
 
   @override
   String honamPProducts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count produits',
-      one: '1 produit',
+      other: '$count товара',
+      many: '$count товаров',
+      few: '$count товара',
+      one: '$count товар',
     );
     return '$_temp0';
   }
 
   @override
   String honamPQuoteFrom(String pharmacy) {
-    return 'Devis de $pharmacy';
+    return 'Смета от $pharmacy';
   }
 
   @override
-  String get honamPReason => 'Motif';
+  String get honamPReason => 'Причина';
 
   @override
   String honamPReceivedAt(String when) {
-    return 'Reçu $when';
+    return 'Получено $when';
   }
 
   @override
   String honamPRef(String reference) {
-    return 'réf. $reference';
+    return '№ $reference';
   }
 
   @override
   String honamPReferenceHelp(String operator) {
-    return 'Dans le SMS de confirmation $operator';
+    return 'В SMS с подтверждением от $operator';
   }
 
   @override
   String honamPRefundDone(String amount) {
-    return 'Remboursement de $amount reçu.';
+    return 'Возврат $amount получен.';
   }
 
   @override
   String honamPRefundToPayer(String wallet) {
-    return 'Le remboursement arrive sous 2 h, uniquement sur le numéro qui a payé : $wallet.';
+    return 'Возврат придёт в течение 2 ч, только на номер, с которого была оплата: $wallet.';
   }
 
   @override
-  String get honamPRefuseQuote => 'Refuser le devis';
+  String get honamPRefuseQuote => 'Отклонить смету';
 
   @override
-  String get honamPRefusedTitle => 'Ordonnance refusée';
+  String get honamPRefusedTitle => 'Рецепт отклонён';
 
   @override
-  String get honamPRetake => 'Reprendre';
+  String get honamPRetake => 'Переснять';
 
   @override
   String get honamPSamePhoto =>
-      'La même photo est envoyée : tu n’as rien à refaire.';
+      'Будет отправлено то же фото: переделывать ничего не нужно.';
 
   @override
-  String get honamPSeeQuoteAndPay => 'Voir le devis et payer';
+  String get honamPSeeQuoteAndPay => 'Посмотреть смету и оплатить';
 
   @override
-  String get honamPSendElsewhere => 'Envoyer à une autre pharmacie';
+  String get honamPSendElsewhere => 'Отправить в другую аптеку';
 
   @override
   String honamPSendTo(String pharmacy) {
-    return 'Envoyer à $pharmacy';
+    return 'Отправить в $pharmacy';
   }
 
   @override
   String honamPSentAt(String pharmacy, String when) {
-    return '$pharmacy · envoyée $when';
+    return '$pharmacy · отправлен $when';
   }
 
   @override
-  String get honamPShowMap => 'Afficher la carte';
+  String get honamPShowMap => 'Показать карту';
 
   @override
-  String get honamPStepDelivered => 'Livrée';
+  String get honamPStepDelivered => 'Доставлен';
 
   @override
-  String get honamPStepOnTheWay => 'En route';
+  String get honamPStepOnTheWay => 'В пути';
 
   @override
-  String get honamPStepPaid => 'Payée';
+  String get honamPStepPaid => 'Оплачен';
 
   @override
-  String get honamPStepPaymentReceived => 'La pharmacie a reçu ton paiement';
+  String get honamPStepPaymentReceived => 'Аптека получила вашу оплату';
 
   @override
-  String get honamPStepPaymentSignaled => 'Paiement signalé';
+  String get honamPStepPaymentSignaled => 'Об оплате сообщено';
 
   @override
-  String get honamPStepPharmacyChecks => 'La pharmacie vérifie la réception';
+  String get honamPStepPharmacyChecks => 'Аптека проверяет поступление';
 
   @override
-  String get honamPStepPreparing => 'Préparation, puis départ du coursier';
+  String get honamPStepPreparing => 'Сборка, затем выезд курьера';
 
   @override
   String get honamPStepPreparingBody =>
-      'Tu suis la livraison et reçois ton code';
+      'Вы следите за доставкой и получаете свой код';
 
   @override
-  String get honamPStepQuote => 'Devis';
+  String get honamPStepQuote => 'Смета';
 
   @override
-  String get honamPStepSent => 'Envoyée';
+  String get honamPStepSent => 'Отправлен';
 
   @override
   String honamPToPharmacy(String pharmacy) {
-    return 'À $pharmacy';
+    return 'В $pharmacy';
   }
 
   @override
   String honamPTodayAt(String time) {
-    return 'aujourd’hui, $time';
+    return 'сегодня, $time';
   }
 
   @override
   String honamPTomorrowAt(String time) {
-    return 'demain, $time';
+    return 'завтра, $time';
   }
 
   @override
-  String get honamPTotalToPay => 'Total à payer';
+  String get honamPTotalToPay => 'Итого к оплате';
 
   @override
   String honamPUpdatedSecondsAgo(int seconds) {
-    return 'mis à jour il y a $seconds s';
+    return 'обновлено $seconds с назад';
   }
 
   @override
   String honamPValidUntil(String when) {
-    return 'valable jusqu’à $when';
+    return 'действительна до $when';
   }
 
   @override
-  String get honamPValidateChoice => 'Valider mon choix';
+  String get honamPValidateChoice => 'Подтвердить выбор';
 
   @override
-  String get honamPVerifiedCourier => 'Coursier vérifié';
+  String get honamPVerifiedCourier => 'Проверенный курьер';
 
   @override
   String honamPWaitingQuoteBody(String pharmacy) {
-    return '$pharmacy lit ton ordonnance et prépare le devis. Tu reçois une notification dès qu’il arrive.';
+    return '$pharmacy читает ваш рецепт и готовит смету. Вы получите уведомление, как только она придёт.';
   }
 
   @override
-  String get honamPWriteToPharmacy => 'Écrire à la pharmacie';
+  String get honamPWriteToPharmacy => 'Написать в аптеку';
 
   @override
   String honamPYesterdayAt(String time) {
-    return 'hier, $time';
+    return 'вчера, $time';
   }
 
   @override
-  String get courierAccept => 'Accepter';
+  String get courierAccept => 'Принять';
 
   @override
-  String get courierAcceptConditions => 'J’accepte les conditions coursier';
+  String get courierAcceptConditions => 'Я принимаю условия для курьеров';
 
   @override
-  String get courierAccident => 'Accident ou panne';
+  String get courierAccident => 'Авария или поломка';
 
   @override
   String get courierAccidentBody =>
-      'La pharmacie est prévenue et la course est réattribuée';
+      'Аптека получит уведомление, а доставка будет передана другому курьеру';
 
   @override
-  String get courierAddZone => 'Ajouter un quartier';
+  String get courierAddZone => 'Добавить район';
 
   @override
-  String get courierAddressNotFound => 'Adresse introuvable';
+  String get courierAddressNotFound => 'Адрес не найден';
 
   @override
   String courierAddressNotFoundBody(String name) {
-    return '$name est prévenu(e) et peut te guider par message';
+    return '$name получит уведомление и сможет подсказать дорогу в сообщениях';
   }
 
   @override
   String courierAfterHandover(String pharmacy, String amount) {
-    return 'Après la remise : la course est décomptée de ton essai ou de ton pack, et $pharmacy te paie $amount sur ton compte Mobile Money. Tu confirmes la réception dans le mode coursier.';
+    return 'После передачи: доставка списывается с вашего пробного периода или пакета, а $pharmacy платит вам $amount на ваш счёт Mobile Money. Вы подтверждаете получение в режиме курьера.';
   }
 
   @override
-  String get courierAfternoon => 'Après-midi';
+  String get courierAfternoon => 'День';
 
   @override
-  String get courierAlreadyValidated => 'Déjà validé';
+  String get courierAlreadyValidated => 'Уже подтверждено';
 
   @override
-  String get courierAnswerIn30 => 'Réponds dans 30 secondes';
+  String get courierAnswerIn30 => 'Ответьте в течение 30 секунд';
 
   @override
   String get courierApplicationOpen30 =>
-      'Ta candidature reste ouverte 30 jours.';
+      'Ваша заявка остаётся открытой 30 дней.';
 
   @override
   String courierAskCode(String name) {
-    return 'Demande le code à $name : il s’affiche dans son application. Saisis-le quand tu lui remets le colis.';
+    return 'Спросите код у $name: он отображается в приложении получателя. Введите его, когда передаёте посылку.';
   }
 
   @override
   String courierAtTheLatest(String when) {
-    return 'Au plus tard $when';
+    return 'Не позднее $when';
   }
 
   @override
-  String get courierAvailable => 'Disponible';
+  String get courierAvailable => 'На линии';
 
   @override
   String get courierAvailableBody =>
-      'Les courses t’arrivent, même quand tu discutes';
+      'Заказы на доставку приходят, даже когда вы в чате';
 
   @override
-  String get courierAwaitingPayment =>
-      'Livrée · paiement de la pharmacie en attente';
+  String get courierAwaitingPayment => 'Доставлен · ожидается оплата от аптеки';
 
   @override
-  String get courierBack => 'le verso';
+  String get courierBack => 'оборотная сторона';
 
   @override
-  String get courierBackToPokou => 'Retour à Pokou';
+  String get courierBackToPokou => 'Вернуться в Pokou';
 
   @override
   String get courierBackWhereYouWere =>
-      'Tu étais dans une autre section : tu y reviens après ta réponse.';
+      'Вы были в другом разделе: после ответа вы туда вернётесь.';
 
   @override
   String get courierBecome => 'Я присоединяюсь к Win Pokou';
 
   @override
   String courierBefore(String when) {
-    return 'avant $when';
+    return 'до $when';
   }
 
   @override
-  String get courierBirthDate => 'Date de naissance';
+  String get courierBirthDate => 'Дата рождения';
 
   @override
   String courierCallAgain(String name) {
-    return 'Rappeler $name, numéro masqué';
+    return 'Перезвонить $name, номер скрыт';
   }
 
   @override
   String courierCallPatient(String name) {
-    return 'Appeler $name';
+    return 'Позвонить $name';
   }
 
   @override
-  String get courierCallRelayed => 'Appel relayé par Pokou, numéro masqué';
+  String get courierCallRelayed => 'Звонок через Pokou, номер скрыт';
 
   @override
-  String get courierChooseDate => 'Choisir la date';
+  String get courierChooseDate => 'Выбрать дату';
 
   @override
   String courierChoosePack(String pack) {
-    return 'Choisir $pack';
+    return 'Выбрать $pack';
   }
 
   @override
   String get courierChooseYourPack =>
-      'Choisis ton pack pour continuer à livrer';
+      'Выберите пакет, чтобы продолжить доставлять';
 
   @override
-  String get courierCodeRefused => 'Le code est refusé';
+  String get courierCodeRefused => 'Код не принят';
 
   @override
   String courierCodeRefusedBody(String name) {
-    return 'Vérifie les chiffres avec $name, puis réessaie';
+    return 'Сверьте цифры с $name и попробуйте ещё раз';
   }
 
   @override
-  String get courierContactSupport => 'Contacter le support';
+  String get courierContactSupport => 'Связаться с поддержкой';
 
   @override
-  String get courierContest => 'Contestation';
+  String get courierContest => 'Оспаривание';
 
   @override
-  String get courierContestDefault => 'Contester ce défaut';
+  String get courierContestDefault => 'Оспорить нарушение';
 
   @override
-  String get courierContestHint => 'Ce qui s’est passé, en quelques mots';
+  String get courierContestHint => 'Что произошло, в нескольких словах';
 
   @override
   String get courierContestHow =>
-      'Si tu contestes, le support compare l’heure de retrait, ta position pendant la course et les appels passés par Pokou.';
+      'Если вы оспариваете, поддержка сравнит время забора, ваше местоположение во время доставки и звонки через Pokou.';
 
   @override
-  String get courierContestSent => 'Contestation envoyée au support';
+  String get courierContestSent => 'Возражение отправлено в поддержку';
 
   @override
-  String get courierContinue => 'Continuer';
+  String get courierContinue => 'Продолжить';
 
   @override
-  String get courierCopyLink => 'Copier mon lien';
+  String get courierCopyLink => 'Скопировать мою ссылку';
 
   @override
   String get courierCouldNotVerify =>
-      'Le support n’a pas pu vérifier ton identité.';
+      'Поддержке не удалось подтвердить вашу личность.';
 
   @override
   String courierCountOf(int count, int total) {
-    return '$count sur $total';
+    return '$count из $total';
   }
 
   @override
   String courierDefaultLead(String pharmacy, String when) {
-    return '$pharmacy a signalé un défaut sur la course du $when.';
+    return '$pharmacy сообщила о нарушении при доставке $when.';
   }
 
   @override
-  String get courierDefaultTitle => 'Défaut signalé';
+  String get courierDefaultTitle => 'Сообщено о нарушении';
 
   @override
-  String get courierDefaults => 'Défauts';
+  String get courierDefaults => 'Нарушения';
 
   @override
-  String get courierDefaultsInProgress => 'Défauts en cours';
+  String get courierDefaultsInProgress => 'Текущие нарушения';
 
   @override
-  String get courierDelivered => 'Colis remis : la course est validée.';
+  String get courierDelivered => 'Посылка передана: доставка засчитана.';
 
   @override
-  String get courierDelivery => 'Livraison';
+  String get courierDelivery => 'Доставка';
 
   @override
   String courierDeliveryAt(String address) {
-    return 'Livraison : $address';
+    return 'Доставка: $address';
   }
 
   @override
   String courierDeliveryTo(String name) {
-    return 'Livraison à $name';
+    return 'Доставка для $name';
   }
 
   @override
-  String get courierDocCni => 'CNI';
+  String get courierDocCni => 'Удостоверение личности';
 
   @override
-  String get courierDocPassport => 'Passeport';
+  String get courierDocPassport => 'Паспорт';
 
   @override
-  String get courierDocVoter => 'Carte d’électeur';
+  String get courierDocVoter => 'Карта избирателя';
 
   @override
-  String get courierDone => 'Terminé';
+  String get courierDone => 'Готово';
 
   @override
   String courierEarned(String amount) {
-    return '$amount gagnés';
+    return 'Заработано: $amount';
   }
 
   @override
   String courierEarningsNote(String wallet) {
-    return 'Chaque pharmacie te paie la course sur ton compte Mobile Money $wallet. Un paiement en retard se signale depuis la course.';
+    return 'Каждая аптека оплачивает вам доставку на ваш счёт Mobile Money $wallet. О задержке оплаты можно сообщить из карточки доставки.';
   }
 
   @override
-  String get courierEarningsTitle => 'Mes courses et gains';
+  String get courierEarningsTitle => 'Мои доставки и заработок';
 
   @override
-  String get courierEnterCode => 'Saisir le code';
+  String get courierEnterCode => 'Ввести код';
 
   @override
-  String get courierEvening => 'Soir';
+  String get courierEvening => 'Вечер';
 
   @override
-  String get courierFirstDeliveryDone => 'Première livraison faite';
+  String get courierFirstDeliveryDone => 'Первая доставка выполнена';
 
   @override
   String get courierFiveAttempts =>
-      '5 essais au maximum. Chaque essai est enregistré.';
+      'Не более 5 попыток. Каждая попытка записывается.';
 
   @override
-  String get courierFree => 'Gratuit';
+  String get courierFree => 'Бесплатно';
 
   @override
-  String get courierFri => 'Ven.';
+  String get courierFri => 'Пт';
 
   @override
-  String get courierFriendActive => 'Coursier actif';
+  String get courierFriendActive => 'Активный курьер';
 
   @override
-  String get courierFriendApplying => 'Inscription en cours';
+  String get courierFriendApplying => 'Идёт регистрация';
 
   @override
-  String get courierFriendDeclined => 'Non retenu';
+  String get courierFriendDeclined => 'Не принят';
 
   @override
   String courierFriendMessage(String code) {
-    return 'Salut ! Je livre pour Honam avec Pokou : payé à chaque course, près de chez toi, quand tu veux. Rejoins-moi avec mon code $code.';
+    return 'Привет! Я доставляю для Honam с Pokou: оплата за каждую доставку, рядом с домом, когда хочешь. Присоединяйся с моим кодом $code.';
   }
 
   @override
   String get courierFriendNotice =>
-      'Tu reçois des courses offertes quand ton ami termine sa première livraison. L’invitation est réservée aux 18 ans et plus, dans une ville où Honam est ouvert.';
+      'Вы получаете бесплатные доставки, когда ваш друг завершает свою первую доставку. Приглашение доступно только с 18 лет, в городе, где открыт Honam.';
 
   @override
   String courierFromPerMonth(String amount) {
@@ -12780,104 +12795,104 @@ class LRu extends L {
   }
 
   @override
-  String get courierFront => 'le recto';
+  String get courierFront => 'лицевая сторона';
 
   @override
-  String get courierGains => 'Gains';
+  String get courierGains => 'Заработок';
 
   @override
   String courierGiftNotice(int count) {
-    return 'Tu reçois $count courses offertes quand ton filleul termine sa première livraison.';
+    return 'Вы получите бесплатные доставки ($count), когда приглашённый вами курьер завершит первую доставку.';
   }
 
   @override
-  String get courierGoOffline => 'Passer indisponible';
+  String get courierGoOffline => 'Уйти с линии';
 
   @override
-  String get courierGoOnline => 'Passer disponible';
+  String get courierGoOnline => 'Выйти на линию';
 
   @override
-  String get courierGoToMode => 'Passer en mode coursier';
+  String get courierGoToMode => 'Перейти в режим курьера';
 
   @override
-  String get courierHandoverCode => 'Code de remise';
+  String get courierHandoverCode => 'Код получения';
 
   @override
-  String get courierHonamOpen => 'Honam ouvert';
+  String get courierHonamOpen => 'Honam открыт';
 
   @override
-  String get courierHowDoYouDeliver => 'Comment livres-tu ?';
+  String get courierHowDoYouDeliver => 'На чём вы доставляете?';
 
   @override
-  String get courierHowMuch => 'Combien je peux gagner ?';
+  String get courierHowMuch => 'Сколько я могу заработать?';
 
   @override
   String courierHt(String amount) {
-    return '$amount HT';
+    return '$amount без НДС';
   }
 
   @override
-  String get courierIdDocument => 'Pièce d’identité';
+  String get courierIdDocument => 'Документ, удостоверяющий личность';
 
   @override
   String get courierIdNameNotice =>
-      'Le nom de ta pièce doit être celui du titulaire de ton compte Mobile Money.';
+      'Имя в документе должно совпадать с именем владельца вашего счёта Mobile Money.';
 
   @override
   String get courierIdPrivacy =>
-      'Ta pièce sert seulement à vérifier ton identité. Elle est chiffrée et supprimée 30 jours après la décision.';
+      'Документ нужен только для проверки вашей личности. Он шифруется и удаляется через 30 дней после решения.';
 
   @override
   String courierInviteMessage(String code, String link) {
-    return 'Livre pour Honam avec moi : payé à chaque course, près de chez toi. Mon code : $code — $link';
+    return 'Доставляй для Honam вместе со мной: оплата за каждую доставку, рядом с домом. Мой код: $code — $link';
   }
 
   @override
   String courierInviteSubtitle(int count) {
-    return '$count courses offertes après sa première livraison';
+    return 'Бесплатные доставки ($count) после его первой доставки';
   }
 
   @override
-  String get courierInviteTitle => 'Invite un coursier';
+  String get courierInviteTitle => 'Пригласить курьера';
 
   @override
   String courierInvitedBy(String name) {
-    return 'Invité par $name';
+    return 'Пригласил(а): $name';
   }
 
   @override
   String courierInviterCodeApplied(String code) {
-    return 'Coursier vérifié · code $code appliqué';
+    return 'Проверенный курьер · код $code применён';
   }
 
   @override
   String courierInviterGets(String name, int count) {
-    return '$name t’a recommandé : il reçoit $count courses offertes quand tu termines ta première livraison.';
+    return 'Вас порекомендовал(а) $name: этот курьер получит бесплатные доставки ($count), когда вы завершите первую доставку.';
   }
 
   @override
-  String get courierItemBack => 'Verso de la pièce illisible';
+  String get courierItemBack => 'Оборотная сторона документа неразборчива';
 
   @override
-  String get courierItemFront => 'Recto de la pièce illisible';
+  String get courierItemFront => 'Лицевая сторона документа неразборчива';
 
   @override
-  String get courierItemSelfie => 'Selfie';
+  String get courierItemSelfie => 'Селфи';
 
   @override
-  String get courierItemWallet => 'Compte Mobile Money';
+  String get courierItemWallet => 'Счёт Mobile Money';
 
   @override
-  String get courierItinerary => 'Itinéraire';
+  String get courierItinerary => 'Маршрут';
 
   @override
   String courierKmAfterPickup(String km) {
-    return '$km km après le retrait';
+    return '$km км после забора';
   }
 
   @override
   String courierKmFromYou(String km) {
-    return 'à $km km de toi';
+    return 'в $km км от вас';
   }
 
   @override
@@ -12885,10 +12900,11 @@ class LRu extends L {
       '5 бесплатных поездок и 2 месяца членства в подарок: вы платите только за пакет';
 
   @override
-  String get courierLaunchLine => 'Si Honam vient d’ouvrir dans ta ville';
+  String get courierLaunchLine =>
+      'Если Honam только что открылся в вашем городе';
 
   @override
-  String get courierLetGo => 'Laisser passer cette course';
+  String get courierLetGo => 'Пропустить эту доставку';
 
   @override
   String courierMembershipAndPack(String pack) {
@@ -12897,412 +12913,416 @@ class LRu extends L {
 
   @override
   String courierMembershipAndPackOf(String month) {
-    return 'Adhésion et pack de $month';
+    return 'Членство и пакет на $month';
   }
 
   @override
   String courierMembershipAndPackTtc(String amount) {
-    return 'Adhésion et pack : $amount TTC par mois';
+    return 'Членство и пакет: $amount с НДС в месяц';
   }
 
   @override
   String get courierMembershipFirst =>
-      'L’adhésion se paie d’abord ; le pack se choisit ensuite, dans le même écran.';
+      'Сначала оплачивается членство; пакет выбирается потом, на том же экране.';
 
   @override
-  String get courierMembershipLine => 'Adhésion Win Pokou';
+  String get courierMembershipLine => 'Членство Win Pokou';
 
   @override
   String courierMinutesOf(int minutes, int total) {
-    return '$minutes min sur $total';
+    return '$minutes мин из $total';
   }
 
   @override
-  String get courierMon => 'Lun.';
+  String get courierMon => 'Пн';
 
   @override
-  String get courierMonthEarnings => 'Gains du mois';
+  String get courierMonthEarnings => 'Заработок за месяц';
 
   @override
-  String get courierMoreRides => 'Courses en plus ce mois-ci';
+  String get courierMoreRides => 'Дополнительные доставки в этом месяце';
 
   @override
-  String get courierMorning => 'Matin';
+  String get courierMorning => 'Утро';
 
   @override
-  String get courierNeedAge => '18 ans ou plus, une pièce d’identité';
+  String get courierNeedAge =>
+      '18 лет или старше, документ, удостоверяющий личность';
 
   @override
-  String get courierNeedPhone => 'Un smartphone et un compte Mobile Money';
+  String get courierNeedPhone => 'Смартфон и счёт Mobile Money';
 
   @override
   String get courierNeedVehicle =>
       'Права A для мотоцикла, B для автомобиля; иначе велосипед или пешком для близких поездок';
 
   @override
-  String get courierNetForYou => 'Net pour toi';
+  String get courierNetForYou => 'Вам чистыми';
 
   @override
-  String get courierNewRide => 'Nouvelle course';
+  String get courierNewRide => 'Новая доставка';
 
   @override
-  String get courierNewRideMode => 'Nouvelle course · mode coursier';
+  String get courierNewRideMode => 'Новая доставка · режим курьера';
 
   @override
-  String get courierNewRideNearby => 'Nouvelle course près de toi';
+  String get courierNewRideNearby => 'Новая доставка рядом с вами';
 
   @override
   String courierNoAnswer(String name) {
-    return '$name ne répond pas';
+    return '$name не отвечает';
   }
 
   @override
   String get courierNoAnswerBody =>
-      'Pokou l’appelle et le prévient. Attends 10 minutes sur place.';
+      'Pokou звонит получателю и предупреждает его. Подождите 10 минут на месте.';
 
   @override
   String courierNoAnswerReturn(String pharmacy) {
-    return 'Sans réponse à 10 min, tu rapportes le colis fermé à $pharmacy. Ce n’est pas un défaut pour toi.';
+    return 'Если ответа нет через 10 мин, верните закрытую посылку в $pharmacy. Для вас это не нарушение.';
   }
 
   @override
-  String get courierNoReferrals => 'Personne encore : partage ton lien.';
+  String get courierNoReferrals => 'Пока никого: поделитесь своей ссылкой.';
 
   @override
-  String get courierNoon => 'Midi';
+  String get courierNoon => 'Полдень';
 
   @override
-  String get courierNotNow => 'Pas maintenant';
+  String get courierNotNow => 'Не сейчас';
 
   @override
   String courierNotYetBody(String city) {
-    return 'Aucune pharmacie de $city n’a encore rejoint Honam : il n’y aurait pas de courses pour toi. On te prévient dès qu’elles arrivent.';
+    return 'Ни одна аптека в городе $city ещё не подключилась к Honam: доставок для вас не было бы. Мы сообщим вам, как только они появятся.';
   }
 
   @override
   String courierNotYetIn(String city) {
-    return 'Honam n’est pas encore à $city';
+    return 'Honam ещё не работает в городе $city';
   }
 
   @override
-  String get courierNotifyMe => 'Me prévenir';
+  String get courierNotifyMe => 'Сообщить мне';
 
   @override
   String courierOfferCityOpen(String city) {
-    return '$city · Honam est ouvert';
+    return '$city · Honam открыт';
   }
 
   @override
   String get courierOfferTitle => 'Присоединяйтесь к Win Pokou';
 
   @override
-  String get courierOriginalToReturn => 'Original à rapporter';
+  String get courierOriginalToReturn => 'Нужно вернуть оригинал';
 
   @override
   String courierPackDifference(String from, String to) {
-    return 'Différence $from → $to';
+    return 'Разница $from → $to';
   }
 
   @override
   String courierPackExhausted(String pack) {
-    return 'Ton pack $pack est épuisé';
+    return 'Ваш пакет $pack исчерпан';
   }
 
   @override
   String courierPackExhaustedBody(String amount, String pack) {
-    return 'Cette course te rapporte $amount. Passe à $pack en payant seulement la différence et accepte-la.';
+    return 'Эта доставка принесёт вам $amount. Перейдите на $pack, доплатив только разницу, и примите её.';
   }
 
   @override
   String get courierPackExhaustedNoNext =>
-      'Tu as le plus grand pack : attends le mois prochain ou laisse passer cette course.';
+      'У вас самый большой пакет: дождитесь следующего месяца или пропустите эту доставку.';
 
   @override
-  String get courierPackForYou => 'Le pack qui te convient';
+  String get courierPackForYou => 'Подходящий вам пакет';
 
   @override
   String courierPackLeft(String pack, int left, int total) {
-    return '$pack : $left courses restantes sur $total';
+    return '$pack: осталось доставок $left из $total';
   }
 
   @override
   String courierPackLine(String pack) {
-    return 'Pack $pack';
+    return 'Пакет $pack';
   }
 
   @override
   String courierPackRides(String pack, int count) {
-    return '$pack · $count courses';
+    return '$pack · доставок: $count';
   }
 
   @override
-  String get courierPaid => 'Payée';
+  String get courierPaid => 'Оплачена';
 
   @override
   String get courierPaidByPharmacy =>
-      'versés par la pharmacie sur ton compte Mobile Money, quand tu veux, près de chez toi';
+      'выплачивает аптека на ваш счёт Mobile Money — когда хотите, рядом с домом';
 
   @override
   String get courierPaidByPharmacyShort =>
-      'payés par la pharmacie sur ton compte Mobile Money';
+      'выплачивает аптека на ваш счёт Mobile Money';
 
   @override
   String get courierPaidOnYourWallet =>
-      'Payée par la pharmacie sur ton compte Mobile Money.';
+      'Оплачена аптекой на ваш счёт Mobile Money.';
 
   @override
   String courierPaidRides(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses payées',
-      one: '1 course payée',
-      zero: 'aucune course payée',
+      other: '$count оплаченной доставки',
+      many: '$count оплаченных доставок',
+      few: '$count оплаченные доставки',
+      one: '$count оплаченная доставка',
+      zero: 'нет оплаченных доставок',
     );
     return '$_temp0';
   }
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'Payer $amount par CashPay';
+    return 'Оплатить $amount через CashPay';
   }
 
   @override
-  String get courierPending => 'En attente';
+  String get courierPending => 'Ожидается';
 
   @override
   String courierPeopleWaiting(String city) {
-    return 'personnes attendent Honam à $city, coursiers et patients';
+    return 'человек ждут Honam в городе $city: курьеры и пациенты';
   }
 
   @override
   String courierPerRide(String amount) {
-    return '$amount par course';
+    return '$amount за доставку';
   }
 
   @override
-  String get courierPharmacyWrote => 'Ce qu’a écrit la pharmacie';
+  String get courierPharmacyWrote => 'Что написала аптека';
 
   @override
   String courierPickedUpAt(String when) {
-    return 'Colis retiré $when';
+    return 'Посылка забрана $when';
   }
 
   @override
   String courierPickupAt(String pharmacy) {
-    return 'Retrait : $pharmacy';
+    return 'Забрать: $pharmacy';
   }
 
   @override
   String courierPlusRides(int count) {
-    return '+$count courses';
+    return 'Доставок: +$count';
   }
 
   @override
   String courierPositionShared(String name) {
-    return 'Ta position est partagée avec $name et la pharmacie jusqu’à la remise.';
+    return 'Ваше местоположение видят $name и аптека до момента передачи.';
   }
 
   @override
-  String get courierProblem => 'Un problème ?';
+  String get courierProblem => 'Проблема?';
 
   @override
-  String get courierProblemDuringRide => 'Un problème pendant la course ?';
+  String get courierProblemDuringRide => 'Проблема во время доставки?';
 
   @override
-  String get courierProposeToFriend => 'Proposer à un ami';
+  String get courierProposeToFriend => 'Предложить другу';
 
   @override
   String courierProposedFirst(String pharmacy) {
-    return 'Proposée d’abord à toi : $pharmacy t’a invité';
+    return 'Предложено сначала вам: $pharmacy вас пригласила';
   }
 
   @override
-  String get courierQueenUnlocked => 'Débloqué : aucun défaut le mois dernier';
+  String get courierQueenUnlocked =>
+      'Открыто: ни одного нарушения в прошлом месяце';
 
   @override
   String courierQuestionOf(int index, int total) {
-    return 'Question $index sur $total';
+    return 'Вопрос $index из $total';
   }
 
   @override
   String get courierQuiz1 =>
-      'Le patient veut te payer la course en espèces. Que fais-tu ?';
+      'Пациент хочет заплатить вам за доставку наличными. Что вы сделаете?';
 
   @override
-  String get courierQuiz1Right => 'Je refuse : la pharmacie me paie';
+  String get courierQuiz1Right => 'Откажусь: мне платит аптека';
 
   @override
-  String get courierQuiz1Wrong => 'J’accepte, c’est plus simple';
+  String get courierQuiz1Wrong => 'Соглашусь, так проще';
 
   @override
   String get courierQuiz2 =>
-      'Le patient te demande d’ouvrir le colis. Que fais-tu ?';
+      'Пациент просит вас открыть посылку. Что вы сделаете?';
 
   @override
   String get courierQuiz2Right =>
-      'Le colis reste fermé : il l’ouvre après la remise';
+      'Посылка остаётся закрытой: он откроет её после передачи';
 
   @override
-  String get courierQuiz2Wrong => 'Je l’ouvre devant lui';
+  String get courierQuiz2Wrong => 'Открою при нём';
 
   @override
   String get courierQuiz3 =>
-      'Le patient ne retrouve pas son code. Que fais-tu ?';
+      'Пациент не может найти свой код. Что вы сделаете?';
 
   @override
   String get courierQuiz3Right =>
-      'Je ne remets rien sans le code : il le retrouve dans son application';
+      'Без кода ничего не передаю: он найдёт его в своём приложении';
 
   @override
-  String get courierQuiz3Wrong => 'Je remets le colis quand même';
+  String get courierQuiz3Wrong => 'Всё равно передам посылку';
 
   @override
-  String get courierQuizPassed => 'Quiz réussi : tu connais les règles d’or.';
+  String get courierQuizPassed => 'Тест пройден: вы знаете золотые правила.';
 
   @override
   String get courierQuizRetry =>
-      'Ce n’est pas la bonne réponse : relis les règles et réessaie.';
+      'Ответ неверный: перечитайте правила и попробуйте ещё раз.';
 
   @override
-  String get courierRecommended => 'Recommandé';
+  String get courierRecommended => 'Рекомендуем';
 
   @override
   String get courierReminder =>
-      'Rappel : le colis reste fermé, tu n’encaisses rien du patient, et c’est le patient qui te donne le code de remise.';
+      'Напоминание: посылка остаётся закрытой, вы ничего не берёте с пациента, и именно пациент называет вам код получения.';
 
   @override
-  String get courierRequestReview => 'Demander un réexamen';
+  String get courierRequestReview => 'Запросить пересмотр';
 
   @override
-  String get courierResendCode => 'Renvoyer le code';
+  String get courierResendCode => 'Отправить код ещё раз';
 
   @override
   String courierRetake(String item) {
-    return 'Reprendre : $item';
+    return 'Переснять: $item';
   }
 
   @override
-  String get courierReturnParcel => 'Rapporter le colis à la pharmacie';
+  String get courierReturnParcel => 'Вернуть посылку в аптеку';
 
   @override
   String get courierReviewNotice =>
-      'Tu peux demander un réexamen au support. Pendant ce temps, tes discussions, Kory et tes commandes Honam restent accessibles.';
+      'Вы можете запросить пересмотр в поддержке. Тем временем ваши чаты, Kory и заказы Honam остаются доступны.';
 
   @override
-  String get courierReviewRequested => 'Réexamen demandé';
+  String get courierReviewRequested => 'Пересмотр запрошен';
 
   @override
-  String get courierRides => 'Courses';
+  String get courierRides => 'Доставки';
 
   @override
   String courierRidesAndDefaults(int rides, int defaults) {
-    return '$rides courses livrées · $defaults défaut(s)';
+    return 'Выполнено доставок: $rides · нарушений: $defaults';
   }
 
   @override
   String courierRidesLeftOf(int left, int total) {
-    return '$left courses restantes sur $total';
+    return 'Осталось доставок: $left из $total';
   }
 
   @override
   String courierRidesPerMonth(int count) {
-    return '$count courses par mois';
+    return 'Доставок в месяц: $count';
   }
 
   @override
-  String get courierRule1 => 'Le colis reste fermé';
+  String get courierRule1 => 'Посылка остаётся закрытой';
 
   @override
-  String get courierRule1Body => 'Tu ne vois ni l’ordonnance ni les produits.';
+  String get courierRule1Body => 'Вы не видите ни рецепт, ни товары.';
 
   @override
-  String get courierRule2 => 'Tu n’encaisses rien du patient';
+  String get courierRule2 => 'Вы ничего не берёте с пациента';
 
   @override
   String get courierRule2Body =>
-      'La pharmacie te paie la course sur ton compte Mobile Money.';
+      'Аптека оплачивает вам доставку на ваш счёт Mobile Money.';
 
   @override
-  String get courierRule3 => 'Le code vient du patient';
+  String get courierRule3 => 'Код даёт пациент';
 
   @override
   String get courierRule3Body =>
-      'Il s’affiche dans son application, à la remise.';
+      'Он отображается в его приложении при передаче.';
 
   @override
-  String get courierRule4 => '3 défauts, compte suspendu';
+  String get courierRule4 => '3 нарушения — аккаунт приостановлен';
 
   @override
-  String get courierRule4Body => 'Avec un recours possible auprès du support.';
+  String get courierRule4Body => 'С возможностью обжалования в поддержке.';
 
   @override
-  String get courierRulesAccepted => 'Règles d’or acceptées';
+  String get courierRulesAccepted => 'Золотые правила приняты';
 
   @override
-  String get courierSat => 'Sam.';
+  String get courierSat => 'Сб';
 
   @override
-  String get courierSeeAllPacks => 'Voir tous les packs';
+  String get courierSeeAllPacks => 'Все пакеты';
 
   @override
-  String get courierSeeDefault => 'Voir le défaut';
+  String get courierSeeDefault => 'Посмотреть нарушение';
 
   @override
-  String get courierSelfieDone => 'Selfie pris';
+  String get courierSelfieDone => 'Селфи сделано';
 
   @override
-  String get courierSendCode => 'Recevoir le code par SMS';
+  String get courierSendCode => 'Получить код по SMS';
 
   @override
-  String get courierSendInvite => 'Envoyer l’invitation';
+  String get courierSendInvite => 'Отправить приглашение';
 
   @override
   String get courierSentBody =>
-      'Le support vérifie ton identité sous 48 h. Tu reçois une notification dès que ton mode coursier est activé.';
+      'Поддержка проверит вашу личность в течение 48 ч. Вы получите уведомление, как только режим курьера будет включён.';
 
   @override
-  String get courierSentStep1 => 'Inscription envoyée';
+  String get courierSentStep1 => 'Заявка отправлена';
 
   @override
-  String get courierSentStep2 => 'Vérification de l’identité';
+  String get courierSentStep2 => 'Проверка личности';
 
   @override
-  String get courierSentStep3 => 'Mode coursier activé';
+  String get courierSentStep3 => 'Режим курьера включён';
 
   @override
-  String get courierSentStep3Body => 'Tu passes « Disponible » quand tu veux';
+  String get courierSentStep3Body => 'Вы выходите на линию, когда хотите';
 
   @override
-  String get courierShareLink => 'Partager mon lien';
+  String get courierShareLink => 'Поделиться моей ссылкой';
 
   @override
   String courierShoot(String side) {
-    return 'Photographier $side';
+    return 'Сфотографировать: $side';
   }
 
   @override
   String courierShotDone(String side) {
-    return '$side · pris';
+    return '$side · готово';
   }
 
   @override
-  String get courierShowOrShare => 'À montrer, ou à partager en lien';
+  String get courierShowOrShare => 'Показать или отправить ссылкой';
 
   @override
-  String get courierSkip => 'Passer';
+  String get courierSkip => 'Пропустить';
 
   @override
-  String get courierSlots => 'Créneaux';
+  String get courierSlots => 'Время';
 
   @override
-  String get courierSmsCode => 'Code reçu par SMS';
+  String get courierSmsCode => 'Код из SMS';
 
   @override
-  String get courierStepBefore => 'Avant de commencer';
+  String get courierStepBefore => 'Перед началом';
 
   @override
-  String get courierStepIdentity => 'Ton identité';
+  String get courierStepIdentity => 'Ваша личность';
 
   @override
   String courierStepOf(int step, int total) {
@@ -13310,250 +13330,249 @@ class LRu extends L {
   }
 
   @override
-  String get courierStepRules => 'Les règles d’or';
+  String get courierStepRules => 'Золотые правила';
 
   @override
-  String get courierStepSent => 'Candidature envoyée';
+  String get courierStepSent => 'Заявка отправлена';
 
   @override
-  String get courierStepWallet => 'Où recevoir tes gains';
+  String get courierStepWallet => 'Куда получать заработок';
 
   @override
-  String get courierStepZones => 'Tes zones et tes créneaux';
+  String get courierStepZones => 'Ваши районы и время';
 
   @override
-  String get courierSun => 'Dim.';
+  String get courierSun => 'Вс';
 
   @override
   String courierSuspendedLead(int count) {
-    return 'Tu as reçu $count défauts confirmés. Tu ne reçois plus de courses.';
+    return 'У вас подтверждённых нарушений: $count. Вы больше не получаете доставки.';
   }
 
   @override
-  String get courierSuspendedTitle => 'Compte coursier suspendu';
+  String get courierSuspendedTitle => 'Аккаунт курьера приостановлен';
 
   @override
   String get courierSuspensionScope =>
-      'La suspension ne touche que le mode coursier, pas ton compte Pokou.';
+      'Приостановка касается только режима курьера, а не вашего аккаунта Pokou.';
 
   @override
   String courierSwitchTo(String pack, String amount) {
-    return 'Passer à $pack · $amount';
+    return 'Перейти на $pack · $amount';
   }
 
   @override
-  String get courierTakeSelfie => 'Prendre un selfie';
+  String get courierTakeSelfie => 'Сделать селфи';
 
   @override
-  String get courierThePatient => 'le patient';
+  String get courierThePatient => 'пациент';
 
   @override
   String get courierThenWinPokou => 'Затем — членство Win Pokou';
 
   @override
-  String get courierThenWinPokouCaption => 'Plus un pack de courses, au choix';
+  String get courierThenWinPokouCaption => 'Плюс пакет доставок на выбор';
 
   @override
   String get courierThirdDefault =>
-      'Au 3e défaut confirmé, ton compte coursier est suspendu.';
+      'После 3-го подтверждённого нарушения ваш аккаунт курьера приостанавливается.';
 
   @override
-  String get courierThisMonth => 'Ce mois-ci avec Pokou';
+  String get courierThisMonth => 'В этом месяце с Pokou';
 
   @override
-  String get courierThu => 'Jeu.';
+  String get courierThu => 'Чт';
 
   @override
-  String get courierToComplete => 'Candidature à compléter';
+  String get courierToComplete => 'Заявку нужно дополнить';
 
   @override
-  String get courierToPay => 'À payer';
+  String get courierToPay => 'К оплате';
 
   @override
-  String get courierToRedo => 'À reprendre';
+  String get courierToRedo => 'Нужно переделать';
 
   @override
-  String get courierTooYoung =>
-      'Le mode coursier n’est pas accessible avant 18 ans.';
+  String get courierTooYoung => 'Режим курьера недоступен до 18 лет.';
 
   @override
-  String get courierTransportBikeTitle => 'Vélo';
+  String get courierTransportBikeTitle => 'Велосипед';
 
   @override
-  String get courierTransportMotoTitle => 'Moto';
+  String get courierTransportMotoTitle => 'Мотоцикл';
 
   @override
   String get courierTransportNote =>
-      'Les courses proposées tiennent compte de ton moyen de transport. Le mode coursier n’est pas accessible avant 18 ans.';
+      'Предлагаемые доставки учитывают ваш вид транспорта. Режим курьера недоступен до 18 лет.';
 
   @override
-  String get courierTransportWalkTitle => 'À pied';
+  String get courierTransportWalkTitle => 'Пешком';
 
   @override
-  String get courierTrial => 'Essai';
+  String get courierTrial => 'Пробный период';
 
   @override
-  String get courierTrialCaption => 'Dès la validation, sur un mois';
+  String get courierTrialCaption => 'Сразу после подтверждения, на месяц';
 
   @override
-  String get courierTrialEndTitle => 'Ton essai est terminé';
+  String get courierTrialEndTitle => 'Ваш пробный период закончился';
 
   @override
   String courierTrialLeft(int left, int total) {
-    return 'Essai : $left courses restantes sur $total';
+    return 'Пробный период: осталось доставок $left из $total';
   }
 
   @override
   String courierTrialLeftAfter(int count) {
-    return 'Il te restera $count courses d’essai.';
+    return 'У вас останется пробных доставок: $count.';
   }
 
   @override
   String courierTrialOffered(int count) {
-    return '$count courses d’essai offertes';
+    return 'Бесплатных пробных доставок: $count';
   }
 
   @override
   String get courierTrialOfferedBody =>
-      'Sans adhésion ni pack, sur un mois. Tes premières courses portent sur des commandes de moins de 15 000 FCFA.';
+      'Без членства и пакета, на месяц. Первые доставки — заказы дешевле 15 000 FCFA.';
 
   @override
   String courierTrialRides(int count) {
-    return '$count courses offertes';
+    return 'Бесплатных доставок: $count';
   }
 
   @override
   String courierTrialWaiting(int count) {
-    return 'Dès l’activation, $count courses d’essai t’attendent, sans adhésion ni pack.';
+    return 'Сразу после активации вас ждут пробные доставки ($count) — без членства и пакета.';
   }
 
   @override
   String courierTtc(String amount) {
-    return '$amount TTC';
+    return '$amount с НДС';
   }
 
   @override
-  String get courierTue => 'Mar.';
+  String get courierTue => 'Вт';
 
   @override
-  String get courierUnavailable => 'Indisponible';
+  String get courierUnavailable => 'Не на линии';
 
   @override
   String get courierUnavailableBody =>
-      'Tu ne reçois pas de courses. Passe « Disponible » quand tu veux livrer.';
+      'Вы не получаете доставки. Выйдите на линию, когда захотите доставлять.';
 
   @override
-  String get courierUnderstood => 'J’ai compris';
+  String get courierUnderstood => 'Понятно';
 
   @override
   String courierUntil(String when) {
-    return 'jusqu’au $when';
+    return 'до $when';
   }
 
   @override
   String courierUpToKm(String km) {
-    return 'jusqu’à $km km';
+    return 'до $km км';
   }
 
   @override
-  String get courierValidateHandover => 'Valider la remise';
+  String get courierValidateHandover => 'Подтвердить передачу';
 
   @override
-  String get courierWaitingOnSite => 'Attente sur place';
+  String get courierWaitingOnSite => 'Ожидание на месте';
 
   @override
   String get courierWaitlistHelps =>
-      'Ces inscriptions aident Pokou à choisir les prochaines villes.';
+      'Эти заявки помогают Pokou выбрать следующие города.';
 
   @override
-  String get courierWaitlistJoined => 'Tu seras prévenu';
+  String get courierWaitlistJoined => 'Мы вам сообщим';
 
   @override
-  String get courierWallet => 'Compte Mobile Money';
+  String get courierWallet => 'Счёт Mobile Money';
 
   @override
   String courierWalletLabel(String wallet) {
-    return 'Compte Mobile Money $wallet';
+    return 'Счёт Mobile Money $wallet';
   }
 
   @override
   String get courierWalletNotice =>
-      'Les pharmacies te paient directement sur ce compte Mobile Money après chaque livraison. Pokou ne touche jamais cet argent.';
+      'Аптеки платят вам напрямую на этот счёт Mobile Money после каждой доставки. Pokou никогда не касается этих денег.';
 
   @override
-  String get courierWalletNumber => 'Numéro du compte Mobile Money';
+  String get courierWalletNumber => 'Номер счёта Mobile Money';
 
   @override
-  String get courierWalletVerified => 'Numéro vérifié par SMS.';
+  String get courierWalletVerified => 'Номер подтверждён по SMS.';
 
   @override
-  String get courierWed => 'Mer.';
+  String get courierWed => 'Ср';
 
   @override
   String courierWelcomeBody(String name) {
-    return 'Ton identité est vérifiée, $name. Ton mode coursier est activé.';
+    return 'Ваша личность подтверждена, $name. Режим курьера включён.';
   }
 
   @override
-  String get courierWelcomeTitle => 'Bienvenue chez les coursiers';
+  String get courierWelcomeTitle => 'Добро пожаловать в команду курьеров';
 
   @override
-  String get courierWhatItCosts => 'Ce que ça coûte';
+  String get courierWhatItCosts => 'Сколько это стоит';
 
   @override
-  String get courierWhenAvailable => 'Quand es-tu souvent disponible ?';
+  String get courierWhenAvailable => 'Когда вы обычно свободны?';
 
   @override
   String courierWriteToPatient(String name) {
-    return 'Écrire à $name';
+    return 'Написать $name';
   }
 
   @override
-  String get courierYouEarn => 'Tu gagnes';
+  String get courierYouEarn => 'Вы зарабатываете';
 
   @override
   String get courierYouNeed => 'Нужно';
 
   @override
-  String get courierYourCode => 'Ton code';
+  String get courierYourCode => 'Ваш код';
 
   @override
   String courierYourCodeIs(String code) {
-    return 'Ton code : $code';
+    return 'Ваш код: $code';
   }
 
   @override
-  String get courierYourMessage => 'Ton message, modifiable';
+  String get courierYourMessage => 'Ваше сообщение, можно изменить';
 
   @override
-  String get courierYourReferrals => 'Tes filleuls';
+  String get courierYourReferrals => 'Приглашённые вами';
 
   @override
-  String get courierZones => 'Zones';
+  String get courierZones => 'Районы';
 
   @override
-  String get courierZonesAndSlots => 'Zones et créneaux';
+  String get courierZonesAndSlots => 'Районы и время';
 
   @override
   String get courierZonesNotice =>
-      'Ces choix servent à te proposer des courses. Tu restes libre : seul le bouton « Disponible » compte.';
+      'Этот выбор нужен, чтобы предлагать вам доставки. Вы остаётесь свободны: значение имеет только кнопка «На линии».';
 
   @override
-  String get courierZonesTitle => 'Quartiers où tu livres';
+  String get courierZonesTitle => 'Районы, где вы доставляете';
 
   @override
   String get courierRideReleased =>
-      'La course est rendue à la pharmacie, qui la réattribue. Ce n’est pas un défaut.';
+      'Доставка возвращена аптеке, которая передаст её другому курьеру. Это не нарушение.';
 
   @override
   String get courierParcelReturned =>
-      'Colis à rapporter fermé à la pharmacie. Ce n’est pas un défaut.';
+      'Закрытую посылку нужно вернуть в аптеку. Это не нарушение.';
 
   @override
   String get courierBecomeHonam => 'Присоединиться к Win Pokou';
 
   @override
-  String get courierOfferSubtitle => 'Payé à chaque course, près de chez toi';
+  String get courierOfferSubtitle => 'Оплата за каждую доставку, рядом с домом';
 
   @override
   String get courierLaunchShort => 'Запуск · членство в подарок';
@@ -13563,8 +13582,10 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses d’essai restantes',
-      one: '1 course d’essai restante',
+      other: 'Осталось $count пробной доставки',
+      many: 'Осталось $count пробных доставок',
+      few: 'Осталось $count пробные доставки',
+      one: 'Осталась $count пробная доставка',
     );
     return '$_temp0';
   }
@@ -13573,18 +13594,18 @@ class LRu extends L {
   String get courierBannerTitle => 'Зарабатывай от 1 000 FCFA за поездку';
 
   @override
-  String get courierDiscover => 'Découvrir';
+  String get courierDiscover => 'Узнать';
 
   @override
   String courierAfterDelivery(String who) {
-    return 'Livrée par $who. Toi aussi, tu peux livrer pour Honam quand tu veux.';
+    return 'Доставил(а): $who. Вы тоже можете доставлять для Honam, когда захотите.';
   }
 
   @override
-  String get courierLearnMore => 'En savoir plus';
+  String get courierLearnMore => 'Подробнее';
 
   @override
-  String get courierDontPropose => 'Ne plus me proposer';
+  String get courierDontPropose => 'Больше не предлагать';
 
   @override
   String courierByAt(String name, String when) {
@@ -13592,49 +13613,53 @@ class LRu extends L {
   }
 
   @override
-  String get forwardTitle => 'Transférer à…';
+  String get forwardTitle => 'Переслать…';
 
   @override
-  String get forwardLimit => 'Jusqu\'à 5 discussions';
+  String get forwardLimit => 'До 5 чатов';
 
   @override
-  String get forwardSearch => 'Rechercher';
+  String get forwardSearch => 'Поиск';
 
   @override
-  String get forwardRecent => 'Récentes';
+  String get forwardRecent => 'Недавние';
 
   @override
-  String get forwardContacts => 'Contacts';
+  String get forwardContacts => 'Контакты';
 
   @override
-  String get forwardGroup => 'Groupe';
+  String get forwardGroup => 'Группа';
 
   @override
   String get forwardNote =>
-      'Le message porte la mention « Transféré ». Envoyé plus de 5 fois, il devient « Transféré plusieurs fois ».';
+      'Сообщение помечается как «Переслано». Если его переслали больше 5 раз, оно становится «Пересылалось много раз».';
 
   @override
   String forwardSendTo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Envoyer à $count discussions',
-      one: 'Envoyer à 1 discussion',
-      zero: 'Choisis jusqu\'à 5 discussions',
+      other: 'Отправить в $count чата',
+      many: 'Отправить в $count чатов',
+      few: 'Отправить в $count чата',
+      one: 'Отправить в $count чат',
+      zero: 'Выберите до 5 чатов',
     );
     return '$_temp0';
   }
 
   @override
-  String get forwardMaxReached => '5 discussions au maximum.';
+  String get forwardMaxReached => 'Не более 5 чатов.';
 
   @override
   String forwardDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Transféré à $count discussions.',
-      one: 'Transféré à 1 discussion.',
+      other: 'Переслано в $count чата.',
+      many: 'Переслано в $count чатов.',
+      few: 'Переслано в $count чата.',
+      one: 'Переслано в $count чат.',
     );
     return '$_temp0';
   }
@@ -13644,585 +13669,604 @@ class LRu extends L {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Transfert impossible vers $count discussions.',
-      one: 'Transfert impossible vers 1 discussion.',
+      other: 'Не удалось переслать в $count чата.',
+      many: 'Не удалось переслать в $count чатов.',
+      few: 'Не удалось переслать в $count чата.',
+      one: 'Не удалось переслать в $count чат.',
     );
     return '$_temp0';
   }
 
   @override
-  String get forwardedLabel => 'Transféré';
+  String get forwardedLabel => 'Переслано';
 
   @override
-  String get forwardedManyLabel => 'Transféré plusieurs fois';
+  String get forwardedManyLabel => 'Пересылалось много раз';
 
   @override
-  String get contactAvailable => 'Disponible';
+  String get contactAvailable => 'На связи';
 
   @override
   String reportTitle(String name) {
-    return 'Signaler $name';
+    return 'Пожаловаться на $name';
   }
 
   @override
-  String get reportGroup => 'Signaler le groupe';
+  String get reportGroup => 'Пожаловаться на группу';
 
   @override
-  String get reportReasonScam => 'Arnaque ou demande d\'argent';
+  String get reportReasonScam => 'Мошенничество или просьба о деньгах';
 
   @override
-  String get reportReasonImpersonation => 'Se fait passer pour quelqu\'un';
+  String get reportReasonImpersonation => 'Выдаёт себя за другого';
 
   @override
-  String get reportReasonSpam => 'Spam ou publicité';
+  String get reportReasonSpam => 'Спам или реклама';
 
   @override
-  String get reportReasonShocking => 'Contenu choquant';
+  String get reportReasonShocking => 'Шокирующий контент';
 
   @override
-  String get reportReasonOther => 'Autre';
+  String get reportReasonOther => 'Другое';
 
   @override
   String get reportNote =>
-      'Ton signalement part au support de Pokou avec le motif choisi. Les messages ne sont joints que si tu coches la case ci-dessous.';
+      'Ваша жалоба уходит в поддержку Pokou с выбранной причиной. Сообщения прикладываются, только если вы отметите пункт ниже.';
 
   @override
   String get reportAttachConsent =>
-      'Joindre les 5 derniers messages de cette discussion pour aider le support à vérifier (ils seront déchiffrés sur ton téléphone et transmis au support de façon chiffrée)';
+      'Приложить 5 последних сообщений этого чата, чтобы поддержке было легче проверить (они будут расшифрованы на вашем телефоне и переданы в поддержку в зашифрованном виде)';
 
   @override
-  String get reportAlsoBlock => 'Bloquer aussi ce numéro';
+  String get reportAlsoBlock => 'Также заблокировать этот номер';
 
   @override
-  String get reportSend => 'Envoyer le signalement';
+  String get reportSend => 'Отправить жалобу';
 
   @override
-  String get reportSent => 'Signalement envoyé. Merci.';
+  String get reportSent => 'Жалоба отправлена. Спасибо.';
 
   @override
-  String get reportSentBlocked => 'Signalement envoyé, numéro bloqué.';
+  String get reportSentBlocked => 'Жалоба отправлена, номер заблокирован.';
 
   @override
-  String get reportFailed => 'Signalement non envoyé — vérifie ta connexion.';
+  String get reportFailed => 'Жалоба не отправлена — проверьте подключение.';
 
   @override
-  String get blockedTitle => 'Contacts bloqués';
+  String get blockedTitle => 'Заблокированные контакты';
 
   @override
   String blockedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count personnes',
-      one: '1 personne',
-      zero: 'Aucune personne',
+      other: '$count человека',
+      many: '$count человек',
+      few: '$count человека',
+      one: '$count человек',
+      zero: 'Никого',
     );
     return '$_temp0';
   }
 
   @override
-  String get blockedEmpty => 'Tu n\'as bloqué personne.';
+  String get blockedEmpty => 'Вы никого не заблокировали.';
 
   @override
   String get blockedInfo =>
-      'Une personne bloquée ne peut ni t\'appeler ni t\'écrire. Elle ne voit plus ta photo, ton « Vu à » ni tes statuts. Elle n\'est pas prévenue.';
+      'Заблокированный человек не может ни звонить вам, ни писать. Он больше не видит ваше фото, время последнего посещения и статусы. Он об этом не узнает.';
 
   @override
   String get blockedGroupsNote =>
-      'Le blocage vaut aussi dans les groupes en commun : tu ne reçois plus ses appels de groupe.';
+      'Блокировка действует и в общих группах: вы больше не получаете его групповые звонки.';
 
   @override
-  String get blockedAdd => 'Bloquer un contact';
+  String get blockedAdd => 'Заблокировать контакт';
 
   @override
-  String get blockedUnblock => 'Débloquer';
+  String get blockedUnblock => 'Разблокировать';
 
   @override
   String blockedUnblocked(String name) {
-    return '$name est débloqué.';
+    return '$name: разблокирован(а).';
   }
 
   @override
   String blockedOn(String date) {
-    return 'Bloqué le $date';
+    return 'Заблокирован(а) $date';
   }
 
   @override
   String blockedOnAfterReport(String date) {
-    return 'Bloqué le $date · après un signalement';
+    return 'Заблокирован(а) $date · после жалобы';
   }
 
   @override
-  String get unknownSenderTitle => 'Ce numéro n\'est pas dans tes contacts';
+  String get unknownSenderTitle => 'Этого номера нет в ваших контактах';
 
   @override
   String get unknownSenderBody =>
-      'Le nom affiché est choisi par l\'expéditeur : il n\'est pas vérifié. Pokou ne te demandera jamais ton code secret ni de l\'argent.';
+      'Отображаемое имя выбрал отправитель: оно не проверено. Pokou никогда не попросит у вас секретный код или деньги.';
 
   @override
-  String get unknownSenderSubtitle => 'Pas dans tes contacts';
+  String get unknownSenderSubtitle => 'Нет в ваших контактах';
 
   @override
-  String get unknownSenderBlock => 'Bloquer';
+  String get unknownSenderBlock => 'Заблокировать';
 
   @override
-  String get unknownSenderReport => 'Signaler';
+  String get unknownSenderReport => 'Пожаловаться';
 
   @override
-  String get unknownSenderAdd => 'Ajouter';
+  String get unknownSenderAdd => 'Добавить';
 
   @override
-  String get secretCodeAlertTitle => 'Ce message demande un code secret.';
+  String get secretCodeAlertTitle => 'В этом сообщении просят секретный код.';
 
   @override
-  String get secretCodeAlertBody => 'Ne le donne jamais, même à un agent.';
+  String get secretCodeAlertBody =>
+      'Никогда не сообщайте его, даже сотруднику.';
 
   @override
   String convEditWindow(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: 'Pendant $minutes minutes après l\'envoi',
-      one: 'Pendant 1 minute après l\'envoi',
+      other: 'В течение $minutes минуты после отправки',
+      many: 'В течение $minutes минут после отправки',
+      few: 'В течение $minutes минут после отправки',
+      one: 'В течение $minutes минуты после отправки',
     );
     return '$_temp0';
   }
 
   @override
-  String get messageInfoTitle => 'Infos du message';
+  String get messageInfoTitle => 'Данные сообщения';
 
   @override
   String messageInfoSentAt(String time) {
-    return 'Envoyé $time';
+    return 'Отправлено $time';
   }
 
   @override
   String messageInfoDeliveredAt(String time) {
-    return 'Distribué $time';
+    return 'Доставлено $time';
   }
 
   @override
   String messageInfoReadAt(String time) {
-    return 'Lu $time';
+    return 'Прочитано $time';
   }
 
   @override
-  String get messageInfoSentOnly => 'Envoyé';
+  String get messageInfoSentOnly => 'Отправлено';
 
   @override
   String attachTo(String name) {
-    return 'Joindre à $name';
+    return 'Прикрепить для $name';
   }
 
   @override
-  String get attachGallery => 'Galerie';
+  String get attachGallery => 'Галерея';
 
   @override
-  String get attachCamera => 'Caméra';
+  String get attachCamera => 'Камера';
 
   @override
-  String get attachPoll => 'Sondage';
+  String get attachPoll => 'Опрос';
 
   @override
-  String get attachKory => 'Cagnotte Kory';
+  String get attachKory => 'Сбор Kory';
 
   @override
-  String get attachKoryGroupsOnly =>
-      'La cagnotte se crée seulement dans un groupe.';
+  String get attachKoryGroupsOnly => 'Сбор можно создать только в группе.';
 
   @override
-  String get chatsMenuDirectChat => 'Discussion à deux';
+  String get chatsMenuDirectChat => 'Личный чат';
 
   @override
-  String get chatsMenuGroupChat => 'Groupe';
+  String get chatsMenuGroupChat => 'Группа';
 
   @override
-  String get chatsPinHint => 'Trois discussions épinglées au maximum';
+  String get chatsPinHint => 'Не более трёх закреплённых чатов';
 
   @override
-  String get chatsAddFavorite => 'Ajouter aux favoris';
+  String get chatsAddFavorite => 'Добавить в избранное';
 
   @override
-  String get chatsRemoveFavorite => 'Retirer des favoris';
+  String get chatsRemoveFavorite => 'Убрать из избранного';
 
   @override
-  String get chatsFavoriteHint => 'Retrouve-la dans le filtre « Favoris »';
+  String get chatsFavoriteHint => 'Его можно найти в фильтре «Избранное»';
 
   @override
-  String get chatsArchiveHint => 'Elle quitte la liste sans être supprimée';
+  String get chatsArchiveHint => 'Чат исчезает из списка, но не удаляется';
 
   @override
-  String get archivedScreenTitle => 'Archivées';
+  String get archivedScreenTitle => 'Архив';
 
   @override
   String archivedScreenCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count discussions',
-      one: '1 discussion',
-      zero: 'Aucune discussion',
+      other: '$count чата',
+      many: '$count чатов',
+      few: '$count чата',
+      one: '$count чат',
+      zero: 'Нет чатов',
     );
     return '$_temp0';
   }
 
   @override
   String get archivedScreenNote =>
-      'Une discussion archivée reste ici quand un message arrive. Son contenu et le mode preuve ne changent pas.';
+      'Архивированный чат остаётся здесь, даже когда приходит сообщение. Его содержимое и режим доказательства не меняются.';
 
   @override
-  String get archivedScreenHelpTitle => 'Appui long sur une discussion';
+  String get archivedScreenHelpTitle => 'Нажмите и удерживайте чат';
 
   @override
-  String get archivedScreenUnarchive => 'Désarchiver';
+  String get archivedScreenUnarchive => 'Вернуть из архива';
 
   @override
-  String get archivedScreenAddFavorite => 'Ajouter aux favoris';
+  String get archivedScreenAddFavorite => 'Добавить в избранное';
 
   @override
-  String get archivedScreenEmpty => 'Aucune discussion archivée.';
+  String get archivedScreenEmpty => 'Нет архивированных чатов.';
 
   @override
-  String get callGroupTitle => 'Appel de groupe';
+  String get callGroupTitle => 'Групповой звонок';
 
   @override
   String callParticipants(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count participants',
-      one: '1 participant',
+      other: '$count участника',
+      many: '$count участников',
+      few: '$count участника',
+      one: '$count участник',
     );
     return '$_temp0';
   }
 
   @override
   String callSpeaking(String name) {
-    return '$name parle';
+    return '$name говорит';
   }
 
   @override
-  String get callPoorNetwork => 'Réseau faible. L\'appel continue.';
+  String get callPoorNetwork => 'Слабая сеть. Звонок продолжается.';
 
   @override
   String callPoorNetworkVideoPaused(String name) {
-    return 'Réseau faible. La vidéo de $name est en pause, l\'appel continue en audio.';
+    return 'Слабая сеть. Видео $name приостановлено, звонок продолжается в аудио.';
   }
 
   @override
-  String get callMinimize => 'Réduire';
+  String get callMinimize => 'Свернуть';
 
   @override
-  String get callFlipShort => 'Retourner';
+  String get callFlipShort => 'Повернуть';
 
   @override
-  String get callVideoShort => 'Vidéo';
+  String get callVideoShort => 'Видео';
 
   @override
-  String get callQuit => 'Quitter';
+  String get callQuit => 'Выйти';
 
   @override
-  String get callHangUpShort => 'Raccrocher';
+  String get callHangUpShort => 'Завершить';
 
   @override
-  String get callIncomingAudioTitle => 'Appel audio entrant';
+  String get callIncomingAudioTitle => 'Входящий аудиозвонок';
 
   @override
-  String get callIncomingVideoTitle => 'Appel vidéo entrant';
+  String get callIncomingVideoTitle => 'Входящий видеозвонок';
 
   @override
-  String get callIncomingPokouAudio => 'Pokou · appel audio';
+  String get callIncomingPokouAudio => 'Pokou · аудиозвонок';
 
   @override
-  String get callIncomingPokouVideo => 'Pokou · appel vidéo';
+  String get callIncomingPokouVideo => 'Pokou · видеозвонок';
 
   @override
-  String get callReplyWithMessage => 'Répondre par message';
+  String get callReplyWithMessage => 'Ответить сообщением';
 
   @override
-  String get callReplyCallBack => 'Je te rappelle';
+  String get callReplyCallBack => 'Я перезвоню';
 
   @override
-  String get callReplyCantTalk => 'Je ne peux pas parler';
+  String get callReplyCantTalk => 'Не могу говорить';
 
   @override
-  String get callReplyWriteMe => 'Écris-moi';
+  String get callReplyWriteMe => 'Напиши мне';
 
   @override
-  String get callReplyFailed => 'Message non envoyé — l\'appel a été refusé.';
+  String get callReplyFailed =>
+      'Сообщение не отправлено — звонок был отклонён.';
 
   @override
-  String get callDecline => 'Refuser';
+  String get callDecline => 'Отклонить';
 
   @override
-  String get callAccept => 'Accepter';
+  String get callAccept => 'Принять';
 
   @override
-  String get callsSearchHint => 'Rechercher un nom';
+  String get callsSearchHint => 'Поиск по имени';
 
   @override
-  String get callsIncoming => 'Entrant';
+  String get callsIncoming => 'Входящий';
 
   @override
-  String get callsOutgoing => 'Sortant';
+  String get callsOutgoing => 'Исходящий';
 
   @override
-  String get callsGroupAudio => 'Audio de groupe';
+  String get callsGroupAudio => 'Групповой аудиозвонок';
 
   @override
-  String get callsGroupVideo => 'Vidéo de groupe';
+  String get callsGroupVideo => 'Групповой видеозвонок';
 
   @override
   String callsPeople(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count personnes',
-      one: '1 personne',
+      other: '$count человека',
+      many: '$count человек',
+      few: '$count человека',
+      one: '$count человек',
     );
     return '$_temp0';
   }
 
   @override
   String callsDurationSeconds(int seconds) {
-    return '$seconds s';
+    return '$seconds с';
   }
 
   @override
   String callsDurationMinutes(int minutes) {
-    return '$minutes min';
+    return '$minutes мин';
   }
 
   @override
   String callsDurationMinSec(int minutes, String seconds) {
-    return '$minutes min $seconds';
+    return '$minutes мин $seconds';
   }
 
   @override
   String get offlineMessagesWillSend =>
-      'Pas de connexion. Tes messages partiront dès le retour du réseau.';
+      'Нет подключения. Ваши сообщения отправятся, как только появится сеть.';
 
   @override
-  String get groupInfoTitle => 'Infos du groupe';
+  String get groupInfoTitle => 'Данные группы';
 
   @override
   String groupInfoSubtitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Groupe · $count membres',
-      one: 'Groupe · 1 membre',
+      other: 'Группа · $count участника',
+      many: 'Группа · $count участников',
+      few: 'Группа · $count участника',
+      one: 'Группа · $count участник',
     );
     return '$_temp0';
   }
 
   @override
-  String get groupInfoAudio => 'Audio';
+  String get groupInfoAudio => 'Аудио';
 
   @override
-  String get groupInfoVideo => 'Vidéo';
+  String get groupInfoVideo => 'Видео';
 
   @override
-  String get groupInfoAdd => 'Ajouter';
+  String get groupInfoAdd => 'Добавить';
 
   @override
-  String get groupInfoProofOn => 'Mode preuve : activé';
+  String get groupInfoProofOn => 'Режим доказательства: включён';
 
   @override
-  String get groupInfoProofOff => 'Mode preuve : désactivé';
+  String get groupInfoProofOff => 'Режим доказательства: выключен';
 
   @override
   String get groupInfoProofHint =>
-      'Tout membre titulaire du badge peut l\'activer';
+      'Включить его может любой участник со значком';
 
   @override
-  String get groupInfoProofEnable => 'Activer';
+  String get groupInfoProofEnable => 'Включить';
 
   @override
-  String get groupInfoProofDisable => 'Désactiver';
+  String get groupInfoProofDisable => 'Выключить';
 
   @override
   String get groupInfoInviteHint =>
-      'Révocable à tout moment, réservé aux administrateurs';
+      'Можно отозвать в любой момент, только для администраторов';
 
   @override
   String groupInfoMessage(String name) {
-    return 'Écrire à $name';
+    return 'Написать $name';
   }
 
   @override
-  String get groupSettingsMembers => 'Membres';
+  String get groupSettingsMembers => 'Участники';
 
   @override
-  String get groupSettingsAdmins => 'Administrateurs';
+  String get groupSettingsAdmins => 'Администраторы';
 
   @override
-  String get groupSettingsMe => 'toi';
+  String get groupSettingsMe => 'вы';
 
   @override
-  String get groupSettingsProof => 'Mode preuve';
+  String get groupSettingsProof => 'Режим доказательства';
 
   @override
-  String get groupSettingsProofOn => 'Activé';
+  String get groupSettingsProofOn => 'Включён';
 
   @override
-  String get groupSettingsProofOff => 'Désactivé';
+  String get groupSettingsProofOff => 'Выключен';
 
   @override
   String groupKoryOngoing(String title) {
-    return 'Cagnotte en cours · $title';
+    return 'Текущий сбор · $title';
   }
 
   @override
   String groupKoryProgress(String collected, String goal) {
-    return '$collected sur $goal FCFA';
+    return '$collected из $goal FCFA';
   }
 
   @override
   String groupKoryCollected(String collected) {
-    return '$collected FCFA confirmés';
+    return '$collected FCFA подтверждено';
   }
 
   @override
   String groupKoryCloses(String date) {
-    return 'clôture le $date';
+    return 'закрывается $date';
   }
 
   @override
-  String get contactNotifications => 'Notifications';
+  String get contactNotifications => 'Уведомления';
 
   @override
-  String get contactNotificationsOn => 'Activées';
+  String get contactNotificationsOn => 'Включены';
 
   @override
-  String get contactNotificationsMuted => 'En sourdine';
+  String get contactNotificationsMuted => 'Без звука';
 
   @override
-  String get contactInfoTitle => 'Infos du contact';
+  String get contactInfoTitle => 'Данные контакта';
 
   @override
-  String get composerWriteHint => 'Écrire un message…';
+  String get composerWriteHint => 'Напишите сообщение…';
 
   @override
   String newChatOnPokouCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts sur Pokou',
-      one: '1 contact sur Pokou',
-      zero: 'Aucun contact sur Pokou',
+      other: '$count контакта в Pokou',
+      many: '$count контактов в Pokou',
+      few: '$count контакта в Pokou',
+      one: '$count контакт в Pokou',
+      zero: 'Нет контактов в Pokou',
     );
     return '$_temp0';
   }
 
   @override
-  String get newChatNewGroupHint => 'Réunis tes proches dans une discussion';
+  String get newChatNewGroupHint => 'Соберите близких в одном чате';
 
   @override
-  String get newChatInviteRow => 'Inviter sur Pokou';
+  String get newChatInviteRow => 'Пригласить в Pokou';
 
   @override
-  String get newChatInviteRowHint => 'Partager un lien d\'invitation';
+  String get newChatInviteRowHint => 'Поделиться ссылкой-приглашением';
 
   @override
-  String get newChatOnPokouSection => 'Contacts sur Pokou';
+  String get newChatOnPokouSection => 'Контакты в Pokou';
 
   @override
-  String get mentionPickerTitle => 'Mentionner';
+  String get mentionPickerTitle => 'Упомянуть';
 
   @override
   String statusReplyCardTitle(String name) {
-    return '$name · Statut';
+    return '$name · Статус';
   }
 
   @override
-  String get statusReplyCardMine => 'Ton statut';
+  String get statusReplyCardMine => 'Ваш статус';
 
   @override
   String get statusReplyUnavailable => 'Этот статус истёк или был удалён.';
 
   @override
   String statusReplyNotice(String name) {
-    return 'Ta réponse au statut de $name est arrivée ici, en privé. Les autres contacts ne la voient pas.';
+    return 'Ваш ответ на статус $name пришёл сюда, лично. Другие контакты его не видят.';
   }
 
   @override
   String get proofEditNote =>
-      'Le mode preuve est actif. La version d\'origine de ton message restera visible pour vous deux, avec l\'heure de la modification.';
+      'Режим доказательства включён. Исходная версия вашего сообщения останется видна вам обоим вместе со временем изменения.';
 
   @override
-  String get pollKindSingle => 'Sondage · un seul choix';
+  String get pollKindSingle => 'Опрос · один вариант';
 
   @override
-  String get pollKindMultiple => 'Sondage · plusieurs choix';
+  String get pollKindMultiple => 'Опрос · несколько вариантов';
 
   @override
   String pollVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count votes',
-      one: '1 vote',
-      zero: 'Aucun vote',
+      other: '$count голоса',
+      many: '$count голосов',
+      few: '$count голоса',
+      one: '$count голос',
+      zero: 'Нет голосов',
     );
     return '$_temp0';
   }
 
   @override
-  String get pollSeeVotes => 'Voir les votes';
+  String get pollSeeVotes => 'Посмотреть голоса';
 
   @override
-  String get pollVoterUnknown => 'Un membre';
+  String get pollVoterUnknown => 'Участник';
 
   @override
-  String get searchScopeAll => 'Tout';
+  String get searchScopeAll => 'Всё';
 
   @override
-  String get searchScopeChats => 'Discussions';
+  String get searchScopeChats => 'Чаты';
 
   @override
-  String get searchScopeMessages => 'Messages';
+  String get searchScopeMessages => 'Сообщения';
 
   @override
-  String get searchScopePhotos => 'Photos';
+  String get searchScopePhotos => 'Фото';
 
   @override
-  String get searchScopeLinks => 'Liens';
+  String get searchScopeLinks => 'Ссылки';
 
   @override
-  String get searchChatsSection => 'Discussions';
+  String get searchChatsSection => 'Чаты';
 
   @override
   String searchMessagesSection(int count) {
-    return 'Messages · $count';
+    return 'Сообщения · $count';
   }
 
   @override
   String searchPhotosSection(int count) {
-    return 'Photos · $count';
+    return 'Фото · $count';
   }
 
   @override
   String searchLinksSection(int count) {
-    return 'Liens · $count';
+    return 'Ссылки · $count';
   }
 
   @override
   String searchLastMessage(String text) {
-    return 'Dernier message : $text';
+    return 'Последнее сообщение: $text';
   }
 
   @override
-  String get viewerReply => 'Répondre';
+  String get viewerReply => 'Ответить';
 
   @override
-  String get viewerForward => 'Transférer';
+  String get viewerForward => 'Переслать';
 
   @override
-  String get viewerSave => 'Enregistrer';
+  String get viewerSave => 'Сохранить';
 
   @override
-  String get viewerReact => 'Réagir';
+  String get viewerReact => 'Реакция';
 
   @override
   String viewerSubtitle(String place, String when) {
@@ -14231,680 +14275,684 @@ class LRu extends L {
 
   @override
   String composerSendTo(String name) {
-    return 'Envoyer à $name';
+    return 'Отправить $name';
   }
 
   @override
-  String get composerCompressedNote =>
-      'Photos compressées pour économiser tes données.';
+  String get composerCompressedNote => 'Фото сжаты для экономии трафика.';
 
   @override
   String groupMembersChosen(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count membres choisis',
-      one: '1 membre choisi',
-      zero: 'Aucun membre choisi',
+      other: 'Выбрано $count участника',
+      many: 'Выбрано $count участников',
+      few: 'Выбрано $count участника',
+      one: 'Выбран $count участник',
+      zero: 'Участники не выбраны',
     );
     return '$_temp0';
   }
 
   @override
   String groupMembersSection(int count) {
-    return 'Membres · $count';
+    return 'Участники · $count';
   }
 
   @override
   String get groupNewAdminsOnly =>
-      'Seuls les administrateurs modifient le groupe';
+      'Изменять группу могут только администраторы';
 
   @override
-  String get groupNewAdminsOnlyHint => 'Nom, photo et description';
+  String get groupNewAdminsOnlyHint => 'Название, фото и описание';
 
   @override
-  String get groupNewInviteHint => 'Révocable à tout moment';
+  String get groupNewInviteHint => 'Можно отозвать в любой момент';
 
   @override
   String get groupNewFootnote =>
-      'Tu gères le groupe et peux nommer d\'autres administrateurs. Chaque membre est prévenu de son ajout.';
+      'Вы управляете группой и можете назначать других администраторов. Каждый участник получает уведомление о добавлении.';
 
   @override
-  String get groupNewCreate => 'Créer le groupe';
+  String get groupNewCreate => 'Создать группу';
 
   @override
   String get groupNoPokouContacts =>
-      'Aucun de tes contacts n\'est encore sur Pokou. Invite-les pour créer un groupe.';
+      'Никого из ваших контактов ещё нет в Pokou. Пригласите их, чтобы создать группу.';
 
   @override
   String get groupCreateSettingsFailed =>
-      'Groupe créé. La photo ou un réglage n\'a pas pu être appliqué : réessaie depuis Infos du groupe.';
+      'Группа создана. Не удалось применить фото или одну из настроек: попробуйте ещё раз в разделе «Данные группы».';
 
   @override
-  String get newChatNotOnPokou => 'Pas encore sur Pokou';
+  String get newChatNotOnPokou => 'Ещё не в Pokou';
 
   @override
   String reportGroupNamed(String name) {
-    return 'Signaler $name';
+    return 'Пожаловаться на $name';
   }
 
   @override
   String get groupLeaveLot1Note =>
-      'En quittant le groupe, tes messages restent chez les autres membres. Les administrateurs sont prévenus.';
+      'Если вы выйдете из группы, ваши сообщения останутся у других участников. Администраторы получат уведомление.';
 
   @override
-  String get offiChatPatientSubtitle => 'Patiente · discussion de la commande';
+  String get offiChatPatientSubtitle => 'Пациентка · чат по заказу';
 
   @override
   String offiChatPatientNotice(String patient) {
-    return 'Discussion entre la pharmacie et $patient. Le coursier ne la voit pas. Les numéros restent masqués.';
+    return 'Чат аптеки и $patient. Курьер его не видит. Номера остаются скрытыми.';
   }
 
   @override
   String offiChatWithPatient(String patient) {
-    return 'Écrire à $patient';
+    return 'Написать: $patient';
   }
 
   @override
   String offiPatientWriteToCourier(String courier) {
-    return 'Écrire à $courier';
+    return 'Написать: $courier';
   }
 
   @override
-  String get assimeFilters => 'Filtres';
+  String get assimeFilters => 'Фильтры';
 
   @override
   String assimeFiltersCount(int count) {
-    return 'Filtres · $count';
+    return 'Фильтры · $count';
   }
 
   @override
-  String get assimeFiltersClear => 'Effacer';
+  String get assimeFiltersClear => 'Сбросить';
 
   @override
-  String get assimeFilterCategory => 'Catégorie';
+  String get assimeFilterCategory => 'Категория';
 
   @override
-  String get assimeFilterPrice => 'Prix';
+  String get assimeFilterPrice => 'Цена';
 
   @override
-  String get assimeFilterMin => 'Minimum';
+  String get assimeFilterMin => 'Минимум';
 
   @override
-  String get assimeFilterMax => 'Maximum';
+  String get assimeFilterMax => 'Максимум';
 
   @override
-  String get assimeFilterCondition => 'État';
+  String get assimeFilterCondition => 'Состояние';
 
   @override
-  String get assimeConditionNew => 'Neuf';
+  String get assimeConditionNew => 'Новое';
 
   @override
-  String get assimeConditionVeryGood => 'Très bon état';
+  String get assimeConditionVeryGood => 'Очень хорошее';
 
   @override
-  String get assimeConditionGood => 'Bon état';
+  String get assimeConditionGood => 'Хорошее';
 
   @override
-  String get assimeConditionToRepair => 'À réparer';
+  String get assimeConditionToRepair => 'Требует ремонта';
 
   @override
-  String get assimeFilterPublished => 'Publiée';
+  String get assimeFilterPublished => 'Опубликовано';
 
   @override
-  String get assimeFilterPublishedAny => 'Peu importe';
+  String get assimeFilterPublishedAny => 'Неважно';
 
   @override
   String assimeFilterPublishedDays(int days) {
-    return 'Moins de $days jours';
+    return 'Менее $days дн. назад';
   }
 
   @override
-  String get assimeFilterCertified => 'Vendeurs certifiés seulement';
+  String get assimeFilterCertified => 'Только сертифицированные продавцы';
 
   @override
-  String get assimeFilterCertifiedSub => 'Badge Pokou certifié ou Pro';
+  String get assimeFilterCertifiedSub => 'Значок Pokou certifié или Pro';
 
   @override
-  String get assimeFilterApply => 'Voir les annonces';
+  String get assimeFilterApply => 'Показать объявления';
 
   @override
   String assimeResultsCount(int count) {
-    return '$count annonces';
+    return 'Объявлений: $count';
   }
 
   @override
-  String get assimeSortRecent => 'Plus récentes';
+  String get assimeSortRecent => 'Сначала новые';
 
   @override
-  String get assimeSortPriceAsc => 'Prix croissant';
+  String get assimeSortPriceAsc => 'Сначала дешёвые';
 
   @override
-  String get assimeSortPriceDesc => 'Prix décroissant';
+  String get assimeSortPriceDesc => 'Сначала дорогие';
 
   @override
-  String get assimeReportListing => 'Signaler l’annonce';
+  String get assimeReportListing => 'Пожаловаться на объявление';
 
   @override
-  String get assimeReportScam => 'Arnaque ou paiement demandé d’avance';
+  String get assimeReportScam => 'Мошенничество или требование предоплаты';
 
   @override
-  String get assimeReportForbidden => 'Produit interdit';
+  String get assimeReportForbidden => 'Запрещённый товар';
 
   @override
-  String get assimeReportForbiddenSub => 'Médicament, arme, animal protégé…';
+  String get assimeReportForbiddenSub =>
+      'Лекарство, оружие, охраняемое животное…';
 
   @override
-  String get assimeReportCounterfeit => 'Contrefaçon';
+  String get assimeReportCounterfeit => 'Подделка';
 
   @override
-  String get assimeReportMisleading => 'Annonce trompeuse ou déjà vendue';
+  String get assimeReportMisleading =>
+      'Обманчивое или уже проданное объявление';
 
   @override
-  String get assimeReportOther => 'Autre';
+  String get assimeReportOther => 'Другое';
 
   @override
   String get assimeReportNote =>
-      'Le vendeur n’est pas prévenu de ton signalement. Une annonce signalée plusieurs fois est masquée en attendant la revue.';
+      'Продавец не узнает о вашей жалобе. Объявление, на которое пожаловались несколько раз, скрывается до проверки.';
 
   @override
-  String get assimeReportSend => 'Envoyer le signalement';
+  String get assimeReportSend => 'Отправить жалобу';
 
   @override
-  String get assimeReportSent =>
-      'Merci, ton signalement est transmis à l’équipe Pokou.';
+  String get assimeReportSent => 'Спасибо, ваша жалоба передана команде Pokou.';
 
   @override
-  String get assimeShareTitle => 'Partager l’annonce';
+  String get assimeShareTitle => 'Поделиться объявлением';
 
   @override
-  String get assimeShareChat => 'Une discussion';
+  String get assimeShareChat => 'Чат';
 
   @override
-  String get assimeShareCopy => 'Copier le lien';
+  String get assimeShareCopy => 'Скопировать ссылку';
 
   @override
-  String get assimeShareOther => 'Autres applis';
+  String get assimeShareOther => 'Другие приложения';
 
   @override
-  String get assimeShareCopied => 'Copié';
+  String get assimeShareCopied => 'Скопировано';
 
   @override
   String assimeShareSent(String name) {
-    return 'Annonce envoyée à $name';
+    return 'Объявление отправлено: $name';
   }
 
   @override
   String get assimeShareNote =>
-      'Hors de Pokou, le lien ouvre un aperçu limité : photo, titre, prix et quartier. Pour écrire au vendeur, il faut Pokou.';
+      'Вне Pokou ссылка открывает ограниченный предпросмотр: фото, название, цену и район. Чтобы написать продавцу, нужен Pokou.';
 
   @override
   String assimeShareText(String name, String price, String link) {
-    return '$name · $price sur Assimé, les petites annonces de Pokou : $link';
+    return '$name · $price в Assimé, объявлениях Pokou: $link';
   }
 
   @override
-  String get assimeShareNoContact => 'Aucun contact sur Pokou pour l’instant.';
+  String get assimeShareNoContact => 'Пока нет контактов в Pokou.';
 
   @override
-  String get assimePreviewTitle => 'Aperçu';
+  String get assimePreviewTitle => 'Предпросмотр';
 
   @override
   String assimePublishStep(int step) {
-    return 'Publier une annonce · étape $step sur 3';
+    return 'Новое объявление · шаг $step из 3';
   }
 
   @override
-  String get assimePreviewWhat => 'Ce que verront les acheteurs.';
+  String get assimePreviewWhat => 'Так его увидят покупатели.';
 
   @override
   String get assimePreviewExpiry =>
-      'En ligne 30 jours, puis l’annonce expire ; tu peux la renouveler.';
+      'Объявление размещается на 30 дней, затем срок истекает; его можно продлить.';
 
   @override
   String get assimePreviewPledge =>
-      'Mon annonce ne contient ni médicament, ni arme, ni contrefaçon, ni animal protégé.';
+      'В моём объявлении нет лекарств, оружия, подделок и охраняемых животных.';
 
   @override
-  String get assimePreviewBoost => 'Mettre en avant';
+  String get assimePreviewBoost => 'Продвинуть';
 
   @override
   String get assimePreviewBoostSub =>
-      'Dès 600 FCFA pour 3 jours, en tête des résultats. Tu choisis après la publication.';
+      'От 600 FCFA за 3 дня, вверху результатов. Выбрать можно после публикации.';
 
   @override
-  String get assimePublishListing => 'Publier l’annonce';
+  String get assimePublishListing => 'Опубликовать объявление';
 
   @override
-  String get assimeSeePreview => 'Voir l’aperçu';
+  String get assimeSeePreview => 'Предпросмотр';
 
   @override
-  String get assimeNegotiable => 'Prix à débattre';
+  String get assimeNegotiable => 'Цена договорная';
 
   @override
-  String get assimeNegotiableSub => 'Le prix s’affiche avec « à débattre »';
+  String get assimeNegotiableSub => 'Рядом с ценой будет пометка «торг»';
 
   @override
-  String get assimeNegotiableTag => 'à débattre';
+  String get assimeNegotiableTag => 'торг';
 
   @override
-  String get assimeForbiddenTitle =>
-      'Les médicaments ne se vendent pas sur Assimé';
+  String get assimeForbiddenTitle => 'Лекарства в Assimé не продаются';
 
   @override
   String get assimeForbiddenBody =>
-      'Pour un médicament, passe par Honam : une pharmacie te fait un devis et un coursier te le livre.';
+      'Для лекарств воспользуйтесь Honam: аптека составит смету, а курьер доставит заказ.';
 
   @override
-  String get assimeGoHonam => 'Aller sur Honam';
+  String get assimeGoHonam => 'Перейти в Honam';
 
   @override
-  String get assimeAlsoForbidden => 'Aussi interdits sur Assimé';
+  String get assimeAlsoForbidden => 'Также запрещено в Assimé';
 
   @override
-  String get assimeForbiddenWeapons => 'Armes et munitions';
+  String get assimeForbiddenWeapons => 'Оружие и боеприпасы';
 
   @override
-  String get assimeForbiddenCounterfeit => 'Contrefaçons';
+  String get assimeForbiddenCounterfeit => 'Подделки';
 
   @override
-  String get assimeForbiddenAnimals => 'Animaux protégés';
+  String get assimeForbiddenAnimals => 'Охраняемые животные';
 
   @override
-  String get assimeChangeItem => 'Changer d’article';
+  String get assimeChangeItem => 'Выбрать другой товар';
 
   @override
   String assimeReviewsTitle(String name) {
-    return 'Avis sur $name';
+    return 'Отзывы о $name';
   }
 
   @override
   String assimeReviewsCount(int count) {
-    return '$count ventes notées';
+    return 'Оценённых продаж: $count';
   }
 
   @override
   String assimeReviewReplyFrom(String name) {
-    return 'Réponse de $name : ';
+    return 'Ответ $name: ';
   }
 
   @override
-  String get assimeReportReview => 'Signaler un avis';
+  String get assimeReportReview => 'Пожаловаться на отзыв';
 
   @override
-  String get assimeReviewReported => 'Avis signalé à l’équipe Pokou.';
+  String get assimeReviewReported =>
+      'Жалоба на отзыв отправлена команде Pokou.';
 
   @override
-  String get assimeSeeReviews => 'Voir les avis';
+  String get assimeSeeReviews => 'Посмотреть отзывы';
 
   @override
   String get assimeNoReviews =>
-      'Pas encore d’avis. Seul l’acheteur d’une vente confirmée par le vendeur peut noter.';
+      'Отзывов пока нет. Оценить может только покупатель продажи, подтверждённой продавцом.';
 
   @override
-  String get assimeReplyAction => 'Répondre';
+  String get assimeReplyAction => 'Ответить';
 
   @override
-  String get assimeReplyHint => 'Ta réponse, visible de tous';
+  String get assimeReplyHint => 'Ваш ответ, виден всем';
 
   @override
-  String get assimeContactSeller => 'Contacter le vendeur';
+  String get assimeContactSeller => 'Связаться с продавцом';
 
   @override
   String get assimeNoPaymentNotice =>
-      'Pokou n’encaisse aucun paiement sur Assimé. Vois l’article avant de payer, dans un lieu public.';
+      'Pokou не принимает никаких платежей в Assimé. Посмотрите товар до оплаты, в людном месте.';
 
   @override
   String assimeSellerListings(int count) {
-    return '$count annonces';
+    return 'Объявлений: $count';
   }
 
   @override
   String assimeRateInvite(String seller, String price) {
-    return '$seller a indiqué que tu as acheté cet article pour $price.';
+    return '$seller указал(а), что вы купили этот товар за $price.';
   }
 
   @override
-  String get assimeMyListings => 'Mes annonces';
+  String get assimeMyListings => 'Мои объявления';
 
   @override
   String assimeMyListingsSub(String name, int count) {
-    return '$name · $count annonces';
+    return '$name · объявлений: $count';
   }
 
   @override
   String assimeTabOnline(int count) {
-    return 'En ligne · $count';
+    return 'Активные · $count';
   }
 
   @override
   String assimeTabSold(int count) {
-    return 'Vendues · $count';
+    return 'Проданные · $count';
   }
 
   @override
   String assimeTabExpired(int count) {
-    return 'Expirées · $count';
+    return 'Истёкшие · $count';
   }
 
   @override
   String assimeBadgeSponsored(int days) {
-    return 'Sponsorisée · $days j';
+    return 'Спонсорское · $days дн.';
   }
 
   @override
   String assimeBadgeExpiresIn(int days) {
-    return 'Expire dans $days jours';
+    return 'Истекает через $days дн.';
   }
 
   @override
-  String get assimeBadgeOnline => 'En ligne';
+  String get assimeBadgeOnline => 'Активно';
 
   @override
-  String get assimeBadgeExpired => 'Expirée';
+  String get assimeBadgeExpired => 'Истекло';
 
   @override
-  String get assimeBadgeSold => 'Vendue';
+  String get assimeBadgeSold => 'Продано';
 
   @override
   String assimeStatsLine(int views, int favorites, int messages) {
-    return '$views vues · $favorites favoris · $messages messages';
+    return 'Просмотры: $views · в избранном: $favorites · сообщения: $messages';
   }
 
   @override
-  String get assimeMarkSold => 'Marquer vendue';
+  String get assimeMarkSold => 'Отметить как проданное';
 
   @override
-  String get assimeRenew => 'Renouveler';
+  String get assimeRenew => 'Продлить';
 
   @override
-  String get assimeRenewed => 'Annonce renouvelée pour 30 jours.';
+  String get assimeRenewed => 'Объявление продлено на 30 дней.';
 
   @override
-  String get assimePromote => 'Mettre en avant';
+  String get assimePromote => 'Продвинуть';
 
   @override
   String get assimeStatsPrivate =>
-      'Les vues et les favoris ne sont visibles que de toi.';
+      'Просмотры и добавления в избранное видите только вы.';
 
   @override
-  String get assimePublishCta => 'Publier une annonce';
+  String get assimePublishCta => 'Разместить объявление';
 
   @override
-  String get assimeNoneInTab => 'Rien ici pour l’instant.';
+  String get assimeNoneInTab => 'Здесь пока ничего нет.';
 
   @override
-  String get assimeDeleteTitle => 'Supprimer l’annonce ?';
+  String get assimeDeleteTitle => 'Удалить объявление?';
 
   @override
-  String get assimeDeleteNotSelling => 'Je ne la vends plus';
+  String get assimeDeleteNotSelling => 'Я больше не продаю';
 
   @override
-  String get assimeDeleteSoldPokou => 'Vendue sur Pokou';
+  String get assimeDeleteSoldPokou => 'Продано через Pokou';
 
   @override
   String get assimeDeleteSoldPokouSub =>
-      'Choisis l’acheteur pour qu’il puisse noter';
+      'Выберите покупателя, чтобы он мог оставить оценку';
 
   @override
-  String get assimeDeleteSoldElsewhere => 'Vendue ailleurs';
+  String get assimeDeleteSoldElsewhere => 'Продано в другом месте';
 
   @override
   String get assimeDeleteNote =>
-      'Les discussions liées restent dans tes Discussions. Cette action est définitive.';
+      'Связанные чаты остаются в ваших Чатах. Это действие необратимо.';
 
   @override
-  String get assimeDeleteAction => 'Supprimer l’annonce';
+  String get assimeDeleteAction => 'Удалить объявление';
 
   @override
-  String get assimeEditTitle => 'Modifier l’annonce';
+  String get assimeEditTitle => 'Изменить объявление';
 
   @override
-  String get assimeSaveChanges => 'Enregistrer les modifications';
+  String get assimeSaveChanges => 'Сохранить изменения';
 
   @override
-  String get assimeTitleLabel => 'Titre';
+  String get assimeTitleLabel => 'Название';
 
   @override
-  String get assimeAreaLabel => 'Ville et quartier';
+  String get assimeAreaLabel => 'Город и район';
 
   @override
-  String get assimeSavedSearches => 'Recherches enregistrées';
+  String get assimeSavedSearches => 'Сохранённые поиски';
 
   @override
-  String get assimeFavoriteListings => 'Annonces favorites';
+  String get assimeFavoriteListings => 'Избранные объявления';
 
   @override
   String assimeAlertFound(int count) {
-    return '$count annonces trouvées';
+    return 'Найдено объявлений: $count';
   }
 
   @override
-  String get assimeAlertPaused => 'Alerte coupée';
+  String get assimeAlertPaused => 'Оповещение отключено';
 
   @override
   String get assimeWhyPrivacy =>
-      'Pokou ne lit jamais tes messages ni tes statuts pour choisir les annonces. Au plus un statut sponsorisé tous les 5 statuts.';
+      'Pokou никогда не читает ваши сообщения и статусы, чтобы подбирать объявления. Не более одного спонсорского статуса на каждые 5 статусов.';
 
   @override
-  String get assimeHideListing => 'Masquer cette annonce';
+  String get assimeHideListing => 'Скрыть это объявление';
 
   @override
-  String get assimeHideSeller => 'Ne plus voir les annonces de ce vendeur';
+  String get assimeHideSeller =>
+      'Больше не показывать объявления этого продавца';
 
   @override
-  String get assimeHidden => 'Annonce masquée.';
+  String get assimeHidden => 'Объявление скрыто.';
 
   @override
   String get assimeSellerHidden =>
-      'Tu ne verras plus les annonces de ce vendeur.';
+      'Вы больше не увидите объявления этого продавца.';
 
   @override
-  String get assimeProfileTitle => 'Profil';
+  String get assimeProfileTitle => 'Профиль';
 
   @override
   String assimePrivateSince(String date) {
-    return 'Particulier · sur Pokou depuis $date';
+    return 'Частное лицо · в Pokou с $date';
   }
 
   @override
   String assimeProSince(String date) {
-    return 'Vendeur Pro · sur Pokou depuis $date';
+    return 'Продавец Pro · в Pokou с $date';
   }
 
   @override
   String assimeRatedSales(int count) {
-    return '$count ventes notées';
+    return 'Оценённых продаж: $count';
   }
 
   @override
-  String get assimeMessage => 'Message';
+  String get assimeMessage => 'Сообщение';
 
   @override
-  String get assimeReport => 'Signaler';
+  String get assimeReport => 'Пожаловаться';
 
   @override
   String assimeListingsOf(String name, int count) {
-    return 'Annonces de $name · $count';
+    return 'Объявления $name · $count';
   }
 
   @override
   String get assimeBadgeNote =>
-      'Le badge montre un nom vérifié par Pokou certifié. Un particulier n’a pas de badge Pro.';
+      'Значок показывает имя, подтверждённое Pokou certifié. У частного лица нет значка Pro.';
 
   @override
-  String get assimeBoostRunning => 'Mise en avant en cours';
+  String get assimeBoostRunning => 'Продвижение идёт';
 
   @override
-  String get assimeBoostEnded => 'Mise en avant terminée';
+  String get assimeBoostEnded => 'Продвижение завершено';
 
   @override
   String assimeBoostSub(String name, int days) {
-    return '$name · $days jours';
+    return '$name · $days дн.';
   }
 
   @override
   String assimeBoostDayOf(int day, int total) {
-    return 'Jour $day sur $total';
+    return 'День $day из $total';
   }
 
   @override
   String assimeBoostEnds(String date) {
-    return 'fin $date';
+    return 'до $date';
   }
 
   @override
-  String get assimeViewsResults => 'Vues dans les résultats';
+  String get assimeViewsResults => 'Просмотры в результатах';
 
   @override
-  String get assimeViewsStatus => 'Vues en statut';
+  String get assimeViewsStatus => 'Просмотры в статусах';
 
   @override
-  String get assimeOpens => '« Voir l’annonce »';
+  String get assimeOpens => '«Посмотреть объявление»';
 
   @override
-  String get assimeMessagesReceived => 'Messages reçus';
+  String get assimeMessagesReceived => 'Полученные сообщения';
 
   @override
   String assimeMessagesBefore(int count) {
-    return 'contre $count avant';
+    return 'против $count раньше';
   }
 
   @override
-  String get assimeViewsPerDay => 'Vues par jour';
+  String get assimeViewsPerDay => 'Просмотры в день';
 
   @override
-  String get assimeLegendResults => 'Résultats';
+  String get assimeLegendResults => 'Результаты';
 
   @override
-  String get assimeLegendStatus => 'Statuts';
+  String get assimeLegendStatus => 'Статусы';
 
   @override
   String get assimeBoostNote =>
-      'Ces chiffres ne sont visibles que de toi. Pas de renouvellement automatique : tu choisiras à la fin.';
+      'Эти цифры видите только вы. Автоматического продления нет: вы решите в конце.';
 
   @override
-  String get assimeSeeListing => 'Voir l’annonce';
+  String get assimeSeeListing => 'Посмотреть объявление';
 
   @override
-  String get assimeBeforeBuying => 'Avant d’acheter';
+  String get assimeBeforeBuying => 'Перед покупкой';
 
   @override
   String get assimeTipPublicPlace =>
-      'Retrouve le vendeur dans un lieu public, en journée.';
+      'Встречайтесь с продавцом в людном месте, днём.';
 
   @override
   String get assimeTipNoAdvance =>
-      'Ne paie jamais d’avance : vois l’article d’abord.';
+      'Никогда не платите заранее: сначала посмотрите товар.';
 
   @override
   String get assimeTipNoCode =>
-      'Pokou n’encaisse aucun paiement et ne te demandera jamais ton code secret.';
+      'Pokou не принимает никаких платежей и никогда не попросит у вас секретный код.';
 
   @override
-  String get assimeNumberHidden => 'Ton numéro n’est pas montré au vendeur.';
+  String get assimeNumberHidden => 'Ваш номер не показывается продавцу.';
 
   @override
-  String get assimeQuickPhotos => 'D’autres photos ?';
+  String get assimeQuickPhotos => 'Есть ещё фото?';
 
   @override
-  String get assimeQuickAvailable => 'Toujours disponible ?';
+  String get assimeQuickAvailable => 'Ещё в продаже?';
 
   @override
-  String get assimeQuickNegotiable => 'Prix négociable ?';
+  String get assimeQuickNegotiable => 'Возможен торг?';
 
   @override
-  String get assimeSee => 'Voir';
+  String get assimeSee => 'Смотреть';
 
   @override
   String assimePromoteDays(int days) {
-    return '$days jours';
+    return '$days дн.';
   }
 
   @override
   String get assimePromoteTop =>
-      'En tête des résultats de sa catégorie, dans sa ville';
+      'Вверху результатов своей категории, в своём городе';
 
   @override
   String get assimePromoteStatus =>
-      'Une place parmi les statuts des acheteurs de sa ville';
+      'Место среди статусов покупателей своего города';
 
   @override
   String get assimePromoteCheaper =>
-      'Moins cher par jour · badge payant requis pour les statuts';
+      'Дешевле в день · для статусов нужен платный значок';
 
   @override
   String get assimePromoteTtc =>
-      'Prix TTC. Ton annonce porte la mention « Sponsorisé ». Pas de renouvellement automatique.';
+      'Цена с НДС. Ваше объявление помечается как «Спонсорское». Автоматического продления нет.';
 
   @override
-  String get assimePromoteStart => 'Début';
+  String get assimePromoteStart => 'Начало';
 
   @override
-  String get assimePromoteStartNow => 'Dès la validation';
+  String get assimePromoteStartNow => 'Сразу после подтверждения';
 
   @override
-  String get assimePromoteEnd => 'Fin';
+  String get assimePromoteEnd => 'Конец';
 
   @override
-  String get assimePromotePayment => 'Paiement';
+  String get assimePromotePayment => 'Оплата';
 
   @override
   String get assimePromotePaymentMm => 'Mobile Money';
 
   @override
   String get assimePromoteModeration =>
-      'La place en statut est vérifiée par la modération avant la diffusion. Une catégorie interdite ne peut jamais être mise en avant.';
+      'Место в статусах проверяется модерацией перед показом. Запрещённую категорию продвигать нельзя.';
 
   @override
   String assimePromotePay(String amount) {
-    return 'Payer $amount FCFA';
+    return 'Оплатить $amount FCFA';
   }
 
   @override
-  String get assimeAdAssime => 'annonce Assimé';
+  String get assimeAdAssime => 'объявление Assimé';
 
   @override
-  String get assimeWrite => 'Écrire';
+  String get assimeWrite => 'Написать';
 
   @override
-  String get assimeNextHint => 'Passe au statut suivant en touchant à droite.';
+  String get assimeNextHint =>
+      'Коснитесь справа, чтобы перейти к следующему статусу.';
 
   @override
-  String get assimeCover => 'Couverture';
+  String get assimeCover => 'Обложка';
 
   @override
-  String get assimeAddPhotoShort => 'Ajouter';
+  String get assimeAddPhotoShort => 'Добавить';
 
   @override
   String assimePhotosHint(int count) {
-    return '$count photos sur 5. La première sert de couverture. D’autres photos pourront être envoyées dans la discussion avec l’acheteur.';
+    return 'Фото: $count из 5. Первое служит обложкой. Другие фото можно будет отправить в чате с покупателем.';
   }
 
   @override
   String get assimeNumberNeverShown =>
-      'Ton numéro n’est jamais affiché : les acheteurs t’écrivent sur Pokou.';
+      'Ваш номер никогда не показывается: покупатели пишут вам в Pokou.';
 
   @override
-  String get assimeContinue => 'Continuer';
+  String get assimeContinue => 'Продолжить';
 
   @override
-  String get assimeStep1Title => 'Photos et catégorie';
+  String get assimeStep1Title => 'Фото и категория';
 
   @override
-  String get assimeStep2Title => 'Prix, état et lieu';
+  String get assimeStep2Title => 'Цена, состояние и место';
 
   @override
-  String get assimeToday => 'aujourd’hui';
+  String get assimeToday => 'сегодня';
 
   @override
-  String get assimeYesterday => 'hier';
+  String get assimeYesterday => 'вчера';
 
   @override
-  String get assimeNearYou => 'Près de chez toi';
+  String get assimeNearYou => 'Рядом с вами';
 
   @override
-  String get assimeSoldBadge => 'Vendu';
+  String get assimeSoldBadge => 'Продано';
 
   @override
   String get courierInviteCardLabel => 'Приглашение курьером Honam';
@@ -15015,8 +15063,7 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one:
-          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
