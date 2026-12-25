@@ -32768,7 +32768,7 @@ abstract class L {
   /// No description provided for @deskLinkHelpBody.
   ///
   /// In fr, this message translates to:
-  /// **'Le code change toutes les 25 secondes. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.'**
+  /// **'Le code change régulièrement. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.'**
   String get deskLinkHelpBody;
 
   /// No description provided for @deskLinkRefreshIn.
@@ -32992,6 +32992,60 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Service d\'association factice (développement) : rien n\'est envoyé au serveur.'**
   String get linkedDevicesDevNote;
+
+  /// No description provided for @deskLinkProvisioning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion de cet ordinateur…'**
+  String get deskLinkProvisioning;
+
+  /// No description provided for @deskLinkSyncing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récupération de tes messages : {count}'**
+  String deskLinkSyncing(int count);
+
+  /// No description provided for @deskLinkPhoneTooOld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mets à jour Pokou sur ton téléphone pour connecter cet ordinateur.'**
+  String get deskLinkPhoneTooOld;
+
+  /// No description provided for @deskLinkTooManyDevices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop d\'appareils connectés. Déconnectes-en un depuis ton téléphone.'**
+  String get deskLinkTooManyDevices;
+
+  /// No description provided for @deskLinkUnlinkedRevoked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet ordinateur a été déconnecté depuis ton téléphone.'**
+  String get deskLinkUnlinkedRevoked;
+
+  /// No description provided for @deskLinkUnlinkedInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet ordinateur a été déconnecté après une longue inactivité.'**
+  String get deskLinkUnlinkedInactive;
+
+  /// No description provided for @linkedDevicesNotPrimary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seul ton téléphone principal peut connecter un appareil.'**
+  String get linkedDevicesNotPrimary;
+
+  /// No description provided for @linkedDevicesTooMany.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop d\'appareils connectés. Déconnectes-en un d\'abord.'**
+  String get linkedDevicesTooMany;
+
+  /// No description provided for @linkedDevicesMain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone principal'**
+  String get linkedDevicesMain;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

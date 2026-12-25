@@ -20128,7 +20128,7 @@ class LIt extends L {
 
   @override
   String get deskLinkHelpBody =>
-      'Il codice cambia ogni 25 secondi. Il telefono deve essere connesso a internet. Puoi disconnettere questo computer in qualsiasi momento dal telefono, in Impostazioni > Dispositivi collegati.';
+      'Il codice cambia regolarmente. Il telefono deve essere connesso a internet. Puoi disconnettere questo computer in qualsiasi momento dal telefono, in Impostazioni > Dispositivi collegati.';
 
   @override
   String deskLinkRefreshIn(int seconds) {
@@ -20260,4 +20260,39 @@ class LIt extends L {
   @override
   String get linkedDevicesDevNote =>
       'Servizio di collegamento fittizio (sviluppo): non viene inviato nulla al server.';
+
+  @override
+  String get deskLinkProvisioning => 'Collegamento di questo computer…';
+
+  @override
+  String deskLinkSyncing(int count) {
+    return 'Recupero dei tuoi messaggi: $count';
+  }
+
+  @override
+  String get deskLinkPhoneTooOld =>
+      'Aggiorna Pokou sul telefono per collegare questo computer.';
+
+  @override
+  String get deskLinkTooManyDevices =>
+      'Troppi dispositivi collegati. Disconnettine uno dal telefono.';
+
+  @override
+  String get deskLinkUnlinkedRevoked =>
+      'Questo computer è stato disconnesso dal telefono.';
+
+  @override
+  String get deskLinkUnlinkedInactive =>
+      'Questo computer è stato disconnesso dopo un lungo periodo di inattività.';
+
+  @override
+  String get linkedDevicesNotPrimary =>
+      'Solo il telefono principale può collegare un dispositivo.';
+
+  @override
+  String get linkedDevicesTooMany =>
+      'Troppi dispositivi collegati. Prima disconnettine uno.';
+
+  @override
+  String get linkedDevicesMain => 'Telefono principale';
 }

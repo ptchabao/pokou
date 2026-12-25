@@ -20188,7 +20188,7 @@ class LRu extends L {
 
   @override
   String get deskLinkHelpBody =>
-      'Код меняется каждые 25 секунд. Телефон должен быть подключён к интернету. Отвязать этот компьютер можно в любой момент с телефона: Настройки > Связанные устройства.';
+      'Код регулярно меняется. Телефон должен быть подключён к интернету. Отвязать этот компьютер можно в любой момент с телефона: Настройки > Связанные устройства.';
 
   @override
   String deskLinkRefreshIn(int seconds) {
@@ -20317,4 +20317,38 @@ class LRu extends L {
   @override
   String get linkedDevicesDevNote =>
       'Фиктивная служба привязки (разработка): на сервер ничего не отправляется.';
+
+  @override
+  String get deskLinkProvisioning => 'Привязка этого компьютера…';
+
+  @override
+  String deskLinkSyncing(int count) {
+    return 'Получение сообщений: $count';
+  }
+
+  @override
+  String get deskLinkPhoneTooOld =>
+      'Обнови Pokou на телефоне, чтобы привязать этот компьютер.';
+
+  @override
+  String get deskLinkTooManyDevices =>
+      'Слишком много привязанных устройств. Отвяжи одно с телефона.';
+
+  @override
+  String get deskLinkUnlinkedRevoked => 'Этот компьютер отвязан с телефона.';
+
+  @override
+  String get deskLinkUnlinkedInactive =>
+      'Этот компьютер отвязан после долгого бездействия.';
+
+  @override
+  String get linkedDevicesNotPrimary =>
+      'Привязать устройство можно только с основного телефона.';
+
+  @override
+  String get linkedDevicesTooMany =>
+      'Слишком много привязанных устройств. Сначала отвяжи одно.';
+
+  @override
+  String get linkedDevicesMain => 'Основной телефон';
 }

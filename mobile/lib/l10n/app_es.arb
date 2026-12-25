@@ -6115,7 +6115,7 @@
   "deskLinkStayConnected": "Mantener la sesión iniciada",
   "deskLinkStayConnectedHint": "Este ordenador sigue vinculado después de cerrarlo.",
   "deskLinkHelp": "¿Necesitas ayuda para iniciar sesión?",
-  "deskLinkHelpBody": "El código cambia cada 25 segundos. Tu teléfono debe estar conectado a internet. Puedes cerrar la sesión de este ordenador en cualquier momento desde tu teléfono, en Ajustes > Dispositivos vinculados.",
+  "deskLinkHelpBody": "El código cambia con regularidad. Tu teléfono debe estar conectado a internet. Puedes cerrar la sesión de este ordenador en cualquier momento desde tu teléfono, en Ajustes > Dispositivos vinculados.",
   "deskLinkRefreshIn": "Nuevo código en {seconds} s",
   "deskLinkScanned": "Código escaneado",
   "deskLinkAwaiting": "Confirma en tu teléfono para vincular este ordenador.",
@@ -6152,5 +6152,14 @@
   "linkedDevicesLinked": "Dispositivo vinculado.",
   "linkedDevicesExpired": "Este código ha caducado. Recárgalo en el ordenador.",
   "linkedDevicesFailed": "La vinculación ha fallado. Inténtalo de nuevo.",
-  "linkedDevicesDevNote": "Servicio de vinculación ficticio (desarrollo): no se envía nada al servidor."
+  "linkedDevicesDevNote": "Servicio de vinculación ficticio (desarrollo): no se envía nada al servidor.",
+  "deskLinkProvisioning": "Vinculando este ordenador…",
+  "deskLinkSyncing": "Recuperando tus mensajes: {count}",
+  "deskLinkPhoneTooOld": "Actualiza Pokou en tu teléfono para vincular este ordenador.",
+  "deskLinkTooManyDevices": "Demasiados dispositivos vinculados. Cierra la sesión de uno desde tu teléfono.",
+  "deskLinkUnlinkedRevoked": "Se cerró la sesión de este ordenador desde tu teléfono.",
+  "deskLinkUnlinkedInactive": "Se cerró la sesión de este ordenador tras un largo periodo de inactividad.",
+  "linkedDevicesNotPrimary": "Solo tu teléfono principal puede vincular un dispositivo.",
+  "linkedDevicesTooMany": "Demasiados dispositivos vinculados. Cierra la sesión de uno primero.",
+  "linkedDevicesMain": "Teléfono principal"
 }

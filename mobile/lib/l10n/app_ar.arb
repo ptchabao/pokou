@@ -6115,7 +6115,7 @@
   "deskLinkStayConnected": "البقاء متصلًا",
   "deskLinkStayConnectedHint": "يظل هذا الحاسوب مرتبطًا بعد إغلاق التطبيق.",
   "deskLinkHelp": "هل تحتاج إلى مساعدة لتسجيل الدخول؟",
-  "deskLinkHelpBody": "يتغيّر الرمز كل 25 ثانية. يجب أن يكون هاتفك متصلًا بالإنترنت. يمكنك فصل هذا الحاسوب في أي وقت من هاتفك، في الإعدادات > الأجهزة المرتبطة.",
+  "deskLinkHelpBody": "يتغيّر الرمز بانتظام. يجب أن يكون هاتفك متصلًا بالإنترنت. يمكنك فصل هذا الحاسوب في أي وقت من هاتفك، في الإعدادات > الأجهزة المرتبطة.",
   "deskLinkRefreshIn": "رمز جديد خلال {seconds} ث",
   "deskLinkScanned": "تم مسح الرمز",
   "deskLinkAwaiting": "أكّد على هاتفك لربط هذا الحاسوب.",
@@ -6152,5 +6152,14 @@
   "linkedDevicesLinked": "تم ربط الجهاز.",
   "linkedDevicesExpired": "انتهت صلاحية هذا الرمز. أعد تحميله على الحاسوب.",
   "linkedDevicesFailed": "فشل الربط. حاول مرة أخرى.",
-  "linkedDevicesDevNote": "خدمة ربط وهمية (للتطوير): لا يُرسل أي شيء إلى الخادم."
+  "linkedDevicesDevNote": "خدمة ربط وهمية (للتطوير): لا يُرسل أي شيء إلى الخادم.",
+  "deskLinkProvisioning": "جارٍ ربط هذا الحاسوب…",
+  "deskLinkSyncing": "جارٍ جلب رسائلك: {count}",
+  "deskLinkPhoneTooOld": "حدّث Pokou على هاتفك لربط هذا الحاسوب.",
+  "deskLinkTooManyDevices": "عدد الأجهزة المرتبطة كبير جدًا. افصل أحدها من هاتفك.",
+  "deskLinkUnlinkedRevoked": "تم فصل هذا الحاسوب من هاتفك.",
+  "deskLinkUnlinkedInactive": "تم فصل هذا الحاسوب بعد فترة طويلة من عدم النشاط.",
+  "linkedDevicesNotPrimary": "لا يمكن ربط جهاز إلا من هاتفك الرئيسي.",
+  "linkedDevicesTooMany": "عدد الأجهزة المرتبطة كبير جدًا. افصل أحدها أولًا.",
+  "linkedDevicesMain": "الهاتف الرئيسي"
 }

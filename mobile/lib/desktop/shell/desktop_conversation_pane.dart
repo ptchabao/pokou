@@ -62,15 +62,21 @@ class DesktopEmptyPane extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(bottom: 20),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.lock_outline, size: 14, color: AppColors.textMuted),
                 const SizedBox(width: 6),
-                Text(
-                  l.deskEncrypted,
-                  style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                Flexible(
+                  child: Text(
+                    l.deskEncrypted,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
                 ),
               ],
             ),

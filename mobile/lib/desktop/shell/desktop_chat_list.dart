@@ -306,6 +306,7 @@ class _SearchField extends StatelessWidget {
               IconButton(
                 iconSize: 16,
                 visualDensity: VisualDensity.compact,
+                tooltip: L.of(context).actionClear,
                 onPressed: controller.clear,
                 icon: Icon(Icons.close, color: AppColors.textMuted),
               ),

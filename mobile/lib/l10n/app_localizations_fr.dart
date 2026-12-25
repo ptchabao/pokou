@@ -20115,7 +20115,7 @@ class LFr extends L {
 
   @override
   String get deskLinkHelpBody =>
-      'Le code change toutes les 25 secondes. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.';
+      'Le code change régulièrement. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.';
 
   @override
   String deskLinkRefreshIn(int seconds) {
@@ -20247,4 +20247,39 @@ class LFr extends L {
   @override
   String get linkedDevicesDevNote =>
       'Service d\'association factice (développement) : rien n\'est envoyé au serveur.';
+
+  @override
+  String get deskLinkProvisioning => 'Connexion de cet ordinateur…';
+
+  @override
+  String deskLinkSyncing(int count) {
+    return 'Récupération de tes messages : $count';
+  }
+
+  @override
+  String get deskLinkPhoneTooOld =>
+      'Mets à jour Pokou sur ton téléphone pour connecter cet ordinateur.';
+
+  @override
+  String get deskLinkTooManyDevices =>
+      'Trop d\'appareils connectés. Déconnectes-en un depuis ton téléphone.';
+
+  @override
+  String get deskLinkUnlinkedRevoked =>
+      'Cet ordinateur a été déconnecté depuis ton téléphone.';
+
+  @override
+  String get deskLinkUnlinkedInactive =>
+      'Cet ordinateur a été déconnecté après une longue inactivité.';
+
+  @override
+  String get linkedDevicesNotPrimary =>
+      'Seul ton téléphone principal peut connecter un appareil.';
+
+  @override
+  String get linkedDevicesTooMany =>
+      'Trop d\'appareils connectés. Déconnectes-en un d\'abord.';
+
+  @override
+  String get linkedDevicesMain => 'Téléphone principal';
 }

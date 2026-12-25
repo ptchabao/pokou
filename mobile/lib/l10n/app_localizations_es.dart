@@ -20092,7 +20092,7 @@ class LEs extends L {
 
   @override
   String get deskLinkHelpBody =>
-      'El código cambia cada 25 segundos. Tu teléfono debe estar conectado a internet. Puedes cerrar la sesión de este ordenador en cualquier momento desde tu teléfono, en Ajustes > Dispositivos vinculados.';
+      'El código cambia con regularidad. Tu teléfono debe estar conectado a internet. Puedes cerrar la sesión de este ordenador en cualquier momento desde tu teléfono, en Ajustes > Dispositivos vinculados.';
 
   @override
   String deskLinkRefreshIn(int seconds) {
@@ -20224,4 +20224,39 @@ class LEs extends L {
   @override
   String get linkedDevicesDevNote =>
       'Servicio de vinculación ficticio (desarrollo): no se envía nada al servidor.';
+
+  @override
+  String get deskLinkProvisioning => 'Vinculando este ordenador…';
+
+  @override
+  String deskLinkSyncing(int count) {
+    return 'Recuperando tus mensajes: $count';
+  }
+
+  @override
+  String get deskLinkPhoneTooOld =>
+      'Actualiza Pokou en tu teléfono para vincular este ordenador.';
+
+  @override
+  String get deskLinkTooManyDevices =>
+      'Demasiados dispositivos vinculados. Cierra la sesión de uno desde tu teléfono.';
+
+  @override
+  String get deskLinkUnlinkedRevoked =>
+      'Se cerró la sesión de este ordenador desde tu teléfono.';
+
+  @override
+  String get deskLinkUnlinkedInactive =>
+      'Se cerró la sesión de este ordenador tras un largo periodo de inactividad.';
+
+  @override
+  String get linkedDevicesNotPrimary =>
+      'Solo tu teléfono principal puede vincular un dispositivo.';
+
+  @override
+  String get linkedDevicesTooMany =>
+      'Demasiados dispositivos vinculados. Cierra la sesión de uno primero.';
+
+  @override
+  String get linkedDevicesMain => 'Teléfono principal';
 }

@@ -174,13 +174,17 @@ Future<T?> showDesktopMenu<T>(
                     : AppColors.textSecondary,
               ),
               const SizedBox(width: 12),
-              Text(
-                entry.label,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: entry.destructive
-                      ? AppColors.securityCritical
-                      : AppColors.textPrimary,
+              Flexible(
+                child: Text(
+                  entry.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: entry.destructive
+                        ? AppColors.securityCritical
+                        : AppColors.textPrimary,
+                  ),
                 ),
               ),
             ],

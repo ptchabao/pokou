@@ -19948,7 +19948,7 @@ class LAr extends L {
 
   @override
   String get deskLinkHelpBody =>
-      'يتغيّر الرمز كل 25 ثانية. يجب أن يكون هاتفك متصلًا بالإنترنت. يمكنك فصل هذا الحاسوب في أي وقت من هاتفك، في الإعدادات > الأجهزة المرتبطة.';
+      'يتغيّر الرمز بانتظام. يجب أن يكون هاتفك متصلًا بالإنترنت. يمكنك فصل هذا الحاسوب في أي وقت من هاتفك، في الإعدادات > الأجهزة المرتبطة.';
 
   @override
   String deskLinkRefreshIn(int seconds) {
@@ -20075,4 +20075,37 @@ class LAr extends L {
   @override
   String get linkedDevicesDevNote =>
       'خدمة ربط وهمية (للتطوير): لا يُرسل أي شيء إلى الخادم.';
+
+  @override
+  String get deskLinkProvisioning => 'جارٍ ربط هذا الحاسوب…';
+
+  @override
+  String deskLinkSyncing(int count) {
+    return 'جارٍ جلب رسائلك: $count';
+  }
+
+  @override
+  String get deskLinkPhoneTooOld => 'حدّث Pokou على هاتفك لربط هذا الحاسوب.';
+
+  @override
+  String get deskLinkTooManyDevices =>
+      'عدد الأجهزة المرتبطة كبير جدًا. افصل أحدها من هاتفك.';
+
+  @override
+  String get deskLinkUnlinkedRevoked => 'تم فصل هذا الحاسوب من هاتفك.';
+
+  @override
+  String get deskLinkUnlinkedInactive =>
+      'تم فصل هذا الحاسوب بعد فترة طويلة من عدم النشاط.';
+
+  @override
+  String get linkedDevicesNotPrimary =>
+      'لا يمكن ربط جهاز إلا من هاتفك الرئيسي.';
+
+  @override
+  String get linkedDevicesTooMany =>
+      'عدد الأجهزة المرتبطة كبير جدًا. افصل أحدها أولًا.';
+
+  @override
+  String get linkedDevicesMain => 'الهاتف الرئيسي';
 }

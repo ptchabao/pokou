@@ -20005,7 +20005,7 @@ class LEn extends L {
 
   @override
   String get deskLinkHelpBody =>
-      'The code changes every 25 seconds. Your phone must be connected to the internet. You can log this computer out at any time from your phone, in Settings > Linked devices.';
+      'The code changes regularly. Your phone must be connected to the internet. You can log this computer out at any time from your phone, in Settings > Linked devices.';
 
   @override
   String deskLinkRefreshIn(int seconds) {
@@ -20133,4 +20133,39 @@ class LEn extends L {
   @override
   String get linkedDevicesDevNote =>
       'Fake linking service (development): nothing is sent to the server.';
+
+  @override
+  String get deskLinkProvisioning => 'Linking this computer…';
+
+  @override
+  String deskLinkSyncing(int count) {
+    return 'Getting your messages: $count';
+  }
+
+  @override
+  String get deskLinkPhoneTooOld =>
+      'Update Pokou on your phone to link this computer.';
+
+  @override
+  String get deskLinkTooManyDevices =>
+      'Too many linked devices. Log one out from your phone.';
+
+  @override
+  String get deskLinkUnlinkedRevoked =>
+      'This computer was logged out from your phone.';
+
+  @override
+  String get deskLinkUnlinkedInactive =>
+      'This computer was logged out after a long period of inactivity.';
+
+  @override
+  String get linkedDevicesNotPrimary =>
+      'Only your main phone can link a device.';
+
+  @override
+  String get linkedDevicesTooMany =>
+      'Too many linked devices. Log one out first.';
+
+  @override
+  String get linkedDevicesMain => 'Main phone';
 }

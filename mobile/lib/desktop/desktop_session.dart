@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/linking/device_linking.dart';
-import '../core/linking/linking_flags.dart';
-import '../core/linking/linking_providers.dart';
+import '../core/devices/linking/desktop_linking_service.dart';
+import '../core/devices/linking/fake_desktop_linking_service.dart';
+import '../core/devices/linking/linking_flags.dart';
+import '../core/devices/linking/linking_providers.dart';
 
 /// Où en est l'ordinateur.
 enum DesktopSessionMode {
@@ -34,9 +35,9 @@ class DesktopSessionController extends StateNotifier<DesktopSessionMode> {
     state = DesktopSessionMode.demo;
   }
 
-  /// Le service d'association a rendu une session.
-  void onLinked(LinkedSession session) {
-    if (session.isDemo) {
+  /// Le service d'association est arrivé à [LinkReady].
+  void onReady(LinkReady ready) {
+    if (_ref.read(desktopLinkingServiceProvider) is FakeDesktopLinkingService) {
       // Une session factice ne mène qu'à la démo — et jamais en release,
       // où le service factice n'existe de toute façon pas.
       if (!kReleaseMode) state = DesktopSessionMode.demo;
@@ -44,6 +45,9 @@ class DesktopSessionController extends StateNotifier<DesktopSessionMode> {
     }
     state = DesktopSessionMode.linked;
   }
+
+  /// L'ordinateur a été déconnecté (depuis le téléphone, par inactivité…).
+  void onUnlinked() => state = DesktopSessionMode.unlinked;
 
   /// « Déconnecter cet ordinateur ».
   Future<void> logout() async {
@@ -56,6 +60,12 @@ final desktopSessionProvider =
     StateNotifierProvider<DesktopSessionController, DesktopSessionMode>(
       (ref) => DesktopSessionController(ref),
     );
+
+/// La case « Rester connecté » de l'écran du QR. Le contrat §13 ne la
+/// porte pas : c'est une préférence locale de l'ordinateur — décochée, la
+/// session sera effacée à la fermeture de l'application (à brancher avec la
+/// vraie implémentation, qui détient les clés et la base locale).
+final desktopStayConnectedProvider = StateProvider<bool>((ref) => true);
 
 /// Vrai quand l'interface affiche des données de démonstration.
 final desktopDemoModeProvider = Provider<bool>(

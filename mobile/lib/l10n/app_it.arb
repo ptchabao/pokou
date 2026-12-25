@@ -6115,7 +6115,7 @@
   "deskLinkStayConnected": "Resta connesso",
   "deskLinkStayConnectedHint": "Questo computer resta collegato anche dopo la chiusura.",
   "deskLinkHelp": "Serve aiuto per collegarti?",
-  "deskLinkHelpBody": "Il codice cambia ogni 25 secondi. Il telefono deve essere connesso a internet. Puoi disconnettere questo computer in qualsiasi momento dal telefono, in Impostazioni > Dispositivi collegati.",
+  "deskLinkHelpBody": "Il codice cambia regolarmente. Il telefono deve essere connesso a internet. Puoi disconnettere questo computer in qualsiasi momento dal telefono, in Impostazioni > Dispositivi collegati.",
   "deskLinkRefreshIn": "Nuovo codice tra {seconds} s",
   "deskLinkScanned": "Codice scansionato",
   "deskLinkAwaiting": "Conferma sul telefono per collegare questo computer.",
@@ -6152,5 +6152,14 @@
   "linkedDevicesLinked": "Dispositivo collegato.",
   "linkedDevicesExpired": "Questo codice è scaduto. Ricaricalo sul computer.",
   "linkedDevicesFailed": "Collegamento non riuscito. Riprova.",
-  "linkedDevicesDevNote": "Servizio di collegamento fittizio (sviluppo): non viene inviato nulla al server."
+  "linkedDevicesDevNote": "Servizio di collegamento fittizio (sviluppo): non viene inviato nulla al server.",
+  "deskLinkProvisioning": "Collegamento di questo computer…",
+  "deskLinkSyncing": "Recupero dei tuoi messaggi: {count}",
+  "deskLinkPhoneTooOld": "Aggiorna Pokou sul telefono per collegare questo computer.",
+  "deskLinkTooManyDevices": "Troppi dispositivi collegati. Disconnettine uno dal telefono.",
+  "deskLinkUnlinkedRevoked": "Questo computer è stato disconnesso dal telefono.",
+  "deskLinkUnlinkedInactive": "Questo computer è stato disconnesso dopo un lungo periodo di inattività.",
+  "linkedDevicesNotPrimary": "Solo il telefono principale può collegare un dispositivo.",
+  "linkedDevicesTooMany": "Troppi dispositivi collegati. Prima disconnettine uno.",
+  "linkedDevicesMain": "Telefono principale"
 }

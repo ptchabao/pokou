@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/linking/device_linking.dart';
-import '../../core/linking/fake_device_linking.dart';
-import '../../core/linking/linking_flags.dart';
-import '../../core/linking/linking_providers.dart';
+import '../../core/devices/linking/desktop_linking_service.dart';
+import '../../core/devices/linking/fake_desktop_linking_service.dart';
+import '../../core/devices/linking/linking_flags.dart';
+import '../../core/devices/linking/linking_providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../features/parental/presentation/qr_view.dart' show PairingQr;
 import '../../l10n/app_localizations.dart';
@@ -16,10 +16,14 @@ import '../desktop_session.dart';
 /// code, les quatre étapes en clair, « Rester connecté » et un lien d'aide.
 ///
 /// L'écran ne sait RIEN du protocole : il affiche l'état que lui donne le
-/// [DesktopLinkingService] (QR, scanné, en attente d'accord, associé,
-/// expiré, erreur). Tant que le serveur ne sait pas associer un appareil,
-/// le service par défaut répond « pas encore disponible », et l'écran le dit
-/// au lieu d'afficher un QR qu'aucun téléphone ne pourrait honorer.
+/// [DesktopLinkingService] (docs/multi-appareil.md §13.1) et rend
+/// `qrPayload` tel quel. Tant que le serveur ne sait pas associer un
+/// appareil, le service par défaut répond `LinkFailed(linkingDisabled)`, et
+/// l'écran dit « bientôt disponible » au lieu d'afficher un QR qu'aucun
+/// téléphone ne pourrait honorer.
+///
+/// AUCUNE connexion par numéro ou SMS n'est proposée ici : elle remplacerait
+/// le trousseau du téléphone et fermerait sa session.
 class DesktopLinkScreen extends ConsumerStatefulWidget {
   const DesktopLinkScreen({super.key});
 
@@ -28,16 +32,31 @@ class DesktopLinkScreen extends ConsumerStatefulWidget {
 }
 
 class _DesktopLinkScreenState extends ConsumerState<DesktopLinkScreen> {
-  bool _stayConnected = true;
+  /// Pourquoi on revient ici (déconnecté depuis le téléphone…), lu avant de
+  /// relancer l'association.
+  UnlinkReason? _unlinkedBecause;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    final current = ref.read(desktopLinkingServiceProvider).current;
+    if (current is LinkUnlinked && current.reason != UnlinkReason.byUser) {
+      _unlinkedBecause = current.reason;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      ref
-          .read(desktopLinkingServiceProvider)
-          .start(stayConnected: _stayConnected);
+      final service = ref.read(desktopLinkingServiceProvider);
+      // Déjà associé (session gardée) : directement l'application.
+      if (_unlinkedBecause == null) {
+        await service.restore();
+        if (!mounted) return;
+        final restored = service.current;
+        if (restored is LinkReady) {
+          ref.read(desktopSessionProvider.notifier).onReady(restored);
+          return;
+        }
+      }
+      await service.start();
     });
   }
 
@@ -66,11 +85,12 @@ class _DesktopLinkScreenState extends ConsumerState<DesktopLinkScreen> {
     final l = L.of(context);
     final service = ref.watch(desktopLinkingServiceProvider);
     final state =
-        ref.watch(desktopLinkingStateProvider).valueOrNull ?? service.current;
-    ref.listen(desktopLinkingStateProvider, (previous, next) {
+        ref.watch(desktopLinkStateProvider).valueOrNull ?? service.current;
+    final stayConnected = ref.watch(desktopStayConnectedProvider);
+    ref.listen(desktopLinkStateProvider, (previous, next) {
       final value = next.valueOrNull;
-      if (value is LinkingLinked) {
-        ref.read(desktopSessionProvider.notifier).onLinked(value.session);
+      if (value is LinkReady) {
+        ref.read(desktopSessionProvider.notifier).onReady(value);
       }
     });
 
@@ -90,6 +110,21 @@ class _DesktopLinkScreenState extends ConsumerState<DesktopLinkScreen> {
                   children: [
                     const _BrandRow(),
                     const SizedBox(height: 28),
+                    if (_unlinkedBecause != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: Text(
+                          _unlinkedBecause == UnlinkReason.inactive
+                              ? l.deskLinkUnlinkedInactive
+                              : l.deskLinkUnlinkedRevoked,
+                          key: const Key('desktop-link-unlinked'),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.securityWarning,
+                          ),
+                        ),
+                      ),
                     Center(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 980),
@@ -102,11 +137,15 @@ class _DesktopLinkScreenState extends ConsumerState<DesktopLinkScreen> {
                                 flex: narrow ? 0 : 1,
                                 fit: FlexFit.loose,
                                 child: _Instructions(
-                                  stayConnected: _stayConnected,
-                                  onStayConnected: (value) {
-                                    setState(() => _stayConnected = value);
-                                    service.setStayConnected(value);
-                                  },
+                                  stayConnected: stayConnected,
+                                  onStayConnected: (value) =>
+                                      ref
+                                              .read(
+                                                desktopStayConnectedProvider
+                                                    .notifier,
+                                              )
+                                              .state =
+                                          value,
                                   onHelp: _showHelp,
                                 ),
                               ),
@@ -114,7 +153,7 @@ class _DesktopLinkScreenState extends ConsumerState<DesktopLinkScreen> {
                                 width: narrow ? 0 : 48,
                                 height: narrow ? 32 : 0,
                               ),
-                              _QrPanel(state: state, onRetry: service.retry),
+                              _QrPanel(state: state, onRetry: service.start),
                             ],
                           ),
                         ),
@@ -348,7 +387,7 @@ class _Instructions extends StatelessWidget {
 class _QrPanel extends StatefulWidget {
   const _QrPanel({required this.state, required this.onRetry});
 
-  final LinkingState state;
+  final DesktopLinkState state;
   final Future<void> Function() onRetry;
 
   @override
@@ -364,7 +403,7 @@ class _QrPanelState extends State<_QrPanel> {
   void initState() {
     super.initState();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted && widget.state is LinkingShowQr) setState(() {});
+      if (mounted && widget.state is LinkShowingCode) setState(() {});
     });
   }
 
@@ -433,15 +472,40 @@ class _QrPanelState extends State<_QrPanel> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final state = widget.state;
-    if (state is LinkingShowQr) _lastPayload = state.payload;
+    if (state is LinkShowingCode) _lastPayload = state.qrPayload;
+
+    Widget waiting(String text) => _faded(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(
+            width: 34,
+            height: 34,
+            child: CircularProgressIndicator(strokeWidth: 3),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: _size - 24,
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
 
     final Widget content = switch (state) {
-      LinkingStarting() => const SizedBox(
+      LinkIdle() || LinkCreatingCode() || LinkUnlinked() => const SizedBox(
         width: _size,
         height: _size,
         child: Center(child: CircularProgressIndicator()),
       ),
-      LinkingShowQr(:final payload, :final expiresAt) => Column(
+      LinkShowingCode(:final qrPayload, :final expiresAt) => Column(
         key: const Key('desktop-link-qr'),
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -454,7 +518,8 @@ class _QrPanelState extends State<_QrPanel> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.border),
               ),
-              child: PairingQr(data: payload, size: _size),
+              // Rendu TEL QUEL (contrat §13) : pas de logo par-dessus.
+              child: PairingQr(data: qrPayload, size: _size),
             ),
           ),
           const SizedBox(height: 14),
@@ -466,35 +531,28 @@ class _QrPanelState extends State<_QrPanel> {
           ),
         ],
       ),
-      LinkingScanned() => _faded(
-        _message(Icons.check_circle_outline, l.deskLinkScanned),
-      ),
-      LinkingAwaitingApproval() => _faded(
+      LinkScanned() => _faded(
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(
-              width: 34,
-              height: 34,
-              child: CircularProgressIndicator(strokeWidth: 3),
-            ),
-            const SizedBox(height: 14),
+            _message(Icons.check_circle_outline, l.deskLinkScanned),
             SizedBox(
               width: _size - 24,
               child: Text(
                 l.deskLinkAwaiting,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
+                style: TextStyle(color: AppColors.textSecondary),
               ),
             ),
           ],
         ),
       ),
-      LinkingLinked() => _faded(_message(Icons.check_circle, l.deskLinkLinked)),
-      LinkingExpired() => _faded(
+      LinkProvisioning() => waiting(l.deskLinkProvisioning),
+      LinkSyncingHistory(:final importedMessages) => waiting(
+        l.deskLinkSyncing(importedMessages),
+      ),
+      LinkReady() => _faded(_message(Icons.check_circle, l.deskLinkLinked)),
+      LinkExpired() => _faded(
         Column(
           key: const Key('desktop-link-expired'),
           mainAxisSize: MainAxisSize.min,
@@ -530,7 +588,7 @@ class _QrPanelState extends State<_QrPanel> {
           ],
         ),
       ),
-      LinkingFailed(code: LinkingErrorCode.serverNotReady) => Container(
+      LinkFailed(reason: LinkFailure.linkingDisabled) => Container(
         key: const Key('desktop-link-unavailable'),
         width: _size + 20,
         decoration: BoxDecoration(
@@ -543,18 +601,22 @@ class _QrPanelState extends State<_QrPanel> {
           body: l.deskLinkUnavailableBody,
         ),
       ),
-      LinkingFailed(:final code) => _faded(
+      LinkFailed(:final reason, :final retryable) => _faded(
         _message(
           Icons.error_outline,
-          switch (code) {
-            LinkingErrorCode.rejected => l.deskLinkRejected,
-            LinkingErrorCode.network => l.deskLinkNetwork,
+          switch (reason) {
+            LinkFailure.rejectedOnPhone => l.deskLinkRejected,
+            LinkFailure.network => l.deskLinkNetwork,
+            LinkFailure.phoneTooOld => l.deskLinkPhoneTooOld,
+            LinkFailure.tooManyDevices => l.deskLinkTooManyDevices,
             _ => l.deskLinkFailed,
           },
-          action: FilledButton(
-            onPressed: widget.onRetry,
-            child: Text(l.actionRetry),
-          ),
+          action: retryable
+              ? FilledButton(
+                  onPressed: widget.onRetry,
+                  child: Text(l.actionRetry),
+                )
+              : null,
         ),
       ),
     };

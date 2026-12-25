@@ -45,14 +45,26 @@ static void my_application_activate(GApplication* application) {
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "pokou");
+    gtk_header_bar_set_title(header_bar, "Pokou");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
   } else {
-    gtk_window_set_title(window, "pokou");
+    gtk_window_set_title(window, "Pokou");
   }
 
-  gtk_window_set_default_size(window, 1280, 720);
+  // Pokou pour ordinateur : 1280 x 820 par defaut, jamais moins de 960 x 640.
+  gtk_window_set_default_size(window, 1280, 820);
+  GdkGeometry geometry;
+  geometry.min_width = 960;
+  geometry.min_height = 640;
+  gtk_window_set_geometry_hints(window, nullptr, &geometry, GDK_HINT_MIN_SIZE);
+
+  // L'icone, installee a cote de l'executable (voir linux/CMakeLists.txt).
+  g_autofree gchar* exe_path = g_file_read_link("/proc/self/exe", nullptr);
+  g_autofree gchar* exe_dir =
+      g_path_get_dirname(exe_path != nullptr ? exe_path : ".");
+  g_autofree gchar* icon_path = g_build_filename(exe_dir, "data", "pokou.png", nullptr);
+  gtk_window_set_icon_from_file(window, icon_path, nullptr);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(

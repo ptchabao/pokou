@@ -6171,7 +6171,7 @@
   "deskLinkStayConnected": "Stay logged in",
   "deskLinkStayConnectedHint": "This computer stays linked after you close the app.",
   "deskLinkHelp": "Need help logging in?",
-  "deskLinkHelpBody": "The code changes every 25 seconds. Your phone must be connected to the internet. You can log this computer out at any time from your phone, in Settings > Linked devices.",
+  "deskLinkHelpBody": "The code changes regularly. Your phone must be connected to the internet. You can log this computer out at any time from your phone, in Settings > Linked devices.",
   "deskLinkRefreshIn": "New code in {seconds} s",
   "deskLinkScanned": "Code scanned",
   "deskLinkAwaiting": "Confirm on your phone to link this computer.",
@@ -6208,5 +6208,14 @@
   "linkedDevicesLinked": "Device linked.",
   "linkedDevicesExpired": "This code has expired. Reload it on the computer.",
   "linkedDevicesFailed": "Linking failed. Try again.",
-  "linkedDevicesDevNote": "Fake linking service (development): nothing is sent to the server."
+  "linkedDevicesDevNote": "Fake linking service (development): nothing is sent to the server.",
+  "deskLinkProvisioning": "Linking this computer…",
+  "deskLinkSyncing": "Getting your messages: {count}",
+  "deskLinkPhoneTooOld": "Update Pokou on your phone to link this computer.",
+  "deskLinkTooManyDevices": "Too many linked devices. Log one out from your phone.",
+  "deskLinkUnlinkedRevoked": "This computer was logged out from your phone.",
+  "deskLinkUnlinkedInactive": "This computer was logged out after a long period of inactivity.",
+  "linkedDevicesNotPrimary": "Only your main phone can link a device.",
+  "linkedDevicesTooMany": "Too many linked devices. Log one out first.",
+  "linkedDevicesMain": "Main phone"
 }

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'certified_screen.dart';
 
 import '../../../core/country/country_config.dart';
+import '../../../core/devices/linking/linking_flags.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/app_settings.dart';
@@ -31,6 +32,7 @@ import '../../profile/presentation/language_screen.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../settings/presentation/about_screen.dart';
 import '../../settings/presentation/help_screen.dart';
+import '../../settings/presentation/linked_devices_screen.dart';
 import '../../settings/presentation/notifications_settings_screen.dart';
 import '../../settings/presentation/privacy_settings_screen.dart';
 import '../../settings/presentation/storage_settings_screen.dart';
@@ -385,6 +387,14 @@ class MoreScreen extends ConsumerWidget {
               () => push(const LanguageScreen()),
               value: _languageName(context, ref),
             ),
+            // Utiliser Pokou sur un ordinateur (QR). Masqué tant que le
+            // protocole d'association n'est pas livré — voir linking_flags.dart.
+            if (LinkingFlags.linkedDevicesEntry)
+              _Row(
+                Icons.devices_outlined,
+                l.devicesTitle,
+                () => push(const LinkedDevicesScreen()),
+              ),
           ],
         ),
 

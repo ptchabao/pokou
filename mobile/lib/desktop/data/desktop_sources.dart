@@ -96,16 +96,31 @@ abstract class DesktopPanes {
   Widget community(BuildContext context, DesktopCommunityEntry community);
 }
 
+/// D'où viennent les données. Hors démo ET hors association (écran du QR,
+/// fondu de sortie après une déconnexion), RIEN : ni les données de démo —
+/// qui ne doivent jamais apparaître en release — ni les providers du
+/// compte, qui ouvriraient réseau et base locale sans session.
+enum _Source { demo, live, none }
+
+_Source _source(Ref ref) => switch (ref.watch(desktopSessionProvider)) {
+  DesktopSessionMode.demo => _Source.demo,
+  DesktopSessionMode.linked => _Source.live,
+  DesktopSessionMode.unlinked => _Source.none,
+};
+
 final desktopDiscussionsProvider =
     Provider<AsyncValue<List<ConversationSummary>>>((ref) {
-      if (ref.watch(desktopDemoModeProvider)) {
-        return AsyncData(ref.watch(desktopDemoStoreProvider).chats);
-      }
-      return ref.watch(discussionsProvider);
+      return switch (_source(ref)) {
+        _Source.demo => AsyncData(ref.watch(desktopDemoStoreProvider).chats),
+        _Source.live => ref.watch(discussionsProvider),
+        _Source.none => const AsyncData([]),
+      };
     });
 
 final desktopCommunitiesProvider = Provider<List<DesktopCommunityEntry>>((ref) {
-  if (ref.watch(desktopDemoModeProvider)) {
+  final source = _source(ref);
+  if (source == _Source.none) return const [];
+  if (source == _Source.demo) {
     return ref.watch(desktopDemoStoreProvider).communities;
   }
   final communities = ref.watch(myCommunitiesProvider).valueOrNull ?? const [];
@@ -127,14 +142,18 @@ final desktopCommunitiesProvider = Provider<List<DesktopCommunityEntry>>((ref) {
 });
 
 final desktopMissedCallsProvider = Provider<int>((ref) {
-  if (ref.watch(desktopDemoModeProvider)) {
+  final source = _source(ref);
+  if (source == _Source.none) return 0;
+  if (source == _Source.demo) {
     return ref.watch(desktopDemoStoreProvider).missedCalls;
   }
   return ref.watch(unseenMissedCallsProvider);
 });
 
 final desktopProfileProvider = Provider<DesktopProfile>((ref) {
-  if (ref.watch(desktopDemoModeProvider)) {
+  final source = _source(ref);
+  if (source == _Source.none) return const DesktopProfile(name: '');
+  if (source == _Source.demo) {
     return ref.watch(desktopDemoStoreProvider).profile;
   }
   final user = ref.watch(authControllerProvider).user;
@@ -146,7 +165,9 @@ final desktopProfileProvider = Provider<DesktopProfile>((ref) {
 });
 
 final desktopContactsProvider = Provider<List<DesktopContactEntry>>((ref) {
-  if (ref.watch(desktopDemoModeProvider)) {
+  final source = _source(ref);
+  if (source == _Source.none) return const [];
+  if (source == _Source.demo) {
     return ref.watch(desktopDemoStoreProvider).contacts;
   }
   final contacts = ref.watch(contactsProvider).valueOrNull ?? const [];
@@ -163,13 +184,13 @@ final desktopContactsProvider = Provider<List<DesktopContactEntry>>((ref) {
 });
 
 final desktopChatActionsProvider = Provider<DesktopChatActions>((ref) {
-  if (ref.watch(desktopDemoModeProvider)) {
+  if (_source(ref) == _Source.demo) {
     return ref.watch(desktopDemoStoreProvider.notifier);
   }
   return LiveDesktopChatActions(ref);
 });
 
 final desktopPanesProvider = Provider<DesktopPanes>((ref) {
-  if (ref.watch(desktopDemoModeProvider)) return const DemoDesktopPanes();
+  if (_source(ref) == _Source.demo) return const DemoDesktopPanes();
   return const LiveDesktopPanes();
 });

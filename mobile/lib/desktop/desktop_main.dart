@@ -15,7 +15,7 @@ import 'desktop_app.dart';
 /// - **Les services globaux** (pont d'appel natif, carnet d'adresses,
 ///   publication du trousseau de chiffrement…) : l'ordinateur ne publie
 ///   AUCUN trousseau tant que le protocole d'association n'existe pas (voir
-///   core/linking/device_linking.dart).
+///   core/devices/linking/desktop_linking_service.dart).
 ///
 /// La taille de la fenêtre (1280 × 820 par défaut, 960 × 640 au minimum) est
 /// réglée dans le code natif de chaque plateforme : macos/Runner/

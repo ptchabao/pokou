@@ -12594,7 +12594,7 @@
   "deskLinkStayConnected": "Rester connecté",
   "deskLinkStayConnectedHint": "Cet ordinateur reste associé après sa fermeture.",
   "deskLinkHelp": "Besoin d'aide pour te connecter ?",
-  "deskLinkHelpBody": "Le code change toutes les 25 secondes. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.",
+  "deskLinkHelpBody": "Le code change régulièrement. Ton téléphone doit être connecté à Internet. Tu peux déconnecter cet ordinateur à tout moment depuis ton téléphone, dans Réglages > Appareils connectés.",
   "deskLinkRefreshIn": "Nouveau code dans {seconds} s",
   "@deskLinkRefreshIn": {
     "placeholders": {
@@ -12653,5 +12653,21 @@
   "linkedDevicesLinked": "Appareil connecté.",
   "linkedDevicesExpired": "Ce code a expiré. Recharge-le sur l'ordinateur.",
   "linkedDevicesFailed": "La connexion a échoué. Réessaie.",
-  "linkedDevicesDevNote": "Service d'association factice (développement) : rien n'est envoyé au serveur."
+  "linkedDevicesDevNote": "Service d'association factice (développement) : rien n'est envoyé au serveur.",
+  "deskLinkProvisioning": "Connexion de cet ordinateur…",
+  "deskLinkSyncing": "Récupération de tes messages : {count}",
+  "@deskLinkSyncing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deskLinkPhoneTooOld": "Mets à jour Pokou sur ton téléphone pour connecter cet ordinateur.",
+  "deskLinkTooManyDevices": "Trop d'appareils connectés. Déconnectes-en un depuis ton téléphone.",
+  "deskLinkUnlinkedRevoked": "Cet ordinateur a été déconnecté depuis ton téléphone.",
+  "deskLinkUnlinkedInactive": "Cet ordinateur a été déconnecté après une longue inactivité.",
+  "linkedDevicesNotPrimary": "Seul ton téléphone principal peut connecter un appareil.",
+  "linkedDevicesTooMany": "Trop d'appareils connectés. Déconnectes-en un d'abord.",
+  "linkedDevicesMain": "Téléphone principal"
 }

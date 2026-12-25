@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/devices/linking/desktop_linking_service.dart';
+import '../../core/devices/linking/linking_providers.dart';
 import '../../core/platform/desktop_platform.dart';
 import '../../core/sync/live_refresh.dart';
 import '../../core/sync/outbox_service.dart';
@@ -111,16 +113,22 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   // ── Raccourcis ────────────────────────────────────────────────────────
 
   void _focusSearch() {
-    if (ref.read(desktopSectionProvider) != DesktopSection.chats) {
-      _selectSection(DesktopSection.chats);
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    void focus() {
       _searchFocus.requestFocus();
       _search.selection = TextSelection(
         baseOffset: 0,
         extentOffset: _search.text.length,
       );
-    });
+    }
+
+    if (ref.read(desktopSectionProvider) == DesktopSection.chats) {
+      focus();
+      return;
+    }
+    // La liste n'est pas affichée : on y revient, et le champ n'existe
+    // qu'à l'image suivante.
+    _selectSection(DesktopSection.chats);
+    WidgetsBinding.instance.addPostFrameCallback((_) => focus());
   }
 
   Future<void> _newChat() async {
@@ -229,7 +237,19 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
   @override
   Widget build(BuildContext context) {
     final demo = ref.watch(desktopDemoModeProvider);
-    if (!demo) {
+    // Déconnecté depuis le téléphone, par inactivité, session révoquée :
+    // retour à l'écran du QR, qui dit pourquoi (contrat §13).
+    ref.listen(desktopLinkStateProvider, (previous, next) {
+      if (next.valueOrNull is LinkUnlinked) {
+        ref.read(desktopSessionProvider.notifier).onUnlinked();
+      }
+    });
+    // « Associé », et non « pas en démo » : pendant le fondu de sortie vers
+    // l'écran du QR, la coquille se reconstruit une dernière fois hors démo,
+    // et aurait démarré les services du compte sans compte.
+    final linked =
+        ref.watch(desktopSessionProvider) == DesktopSessionMode.linked;
+    if (linked) {
       // Associé : la liste et le journal se tiennent à jour en direct,
       // comme sur le téléphone (voir main.dart). Rien de tout cela en démo.
       ref.watch(discussionsRealtimeProvider);
