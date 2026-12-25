@@ -4,16 +4,25 @@ Tarifs (section 4 du cahier des charges), visibilité des officines (BM-02,
 BM-11, BM-12, HON-35), registre des coursiers (BM-03, BM-04, BM-05, BM-07)
 et transitions de commande.
 """
+import calendar
 import math
 import secrets
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Optional
 
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.countries import country_config, demo_pharmacies_visible
-from app.models import CourierDefault, CourierLedgerEntry, CourierProfile, HonamOrder, HonamOrderEvent, Pharmacy
+from app.models import (
+    CourierDefault,
+    CourierLedgerEntry,
+    CourierProfile,
+    HonamOrder,
+    HonamOrderEvent,
+    MarketplacePayment,
+    Pharmacy,
+)
 from app.services.events.outbox import record_event
 
 EVENTS_TOPIC = "honam.events"
@@ -134,9 +143,49 @@ def pharmacy_prices(db: Session, country: str) -> dict:
     return {
         "WETRI": config.get("pharmacy_monthly_price"),
         "EPE": config.get("pharmacy_yearly_price"),
+        #: Après l'offre de lancement : Wétri au bout de `launch_months` mois,
+        #: ÉPÉ au renouvellement de la première année. `None` : non fixé.
+        "after": {
+            "WETRI": config.get("pharmacy_monthly_price_after"),
+            "EPE": config.get("pharmacy_yearly_price_after"),
+        },
+        "launch_months": config.get("pharmacy_launch_months"),
         "vat_rate": config.get("vat_rate") or 0,
         "delivery_price": config.get("delivery_price"),
     }
+
+
+def _add_months(at: datetime, months: int) -> datetime:
+    """Le même jour, `months` mois plus tard (le dernier jour du mois s'il
+    n'existe pas : 31 août + 6 mois → 28 ou 29 février)."""
+    index = at.month - 1 + months
+    year, month = at.year + index // 12, index % 12 + 1
+    day = min(at.day, calendar.monthrange(year, month)[1])
+    return at.replace(year=year, month=month, day=day)
+
+
+def pharmacy_launch_ends_on(db: Session, pharmacy: Pharmacy, launch_months: Optional[int]) -> Optional[date]:
+    """Fin de l'offre de lancement Wétri : `launch_months` mois après le
+    premier paiement Wétri confirmé de la pharmacie. Sans ce paiement (ou
+    sans durée configurée), elle ne se calcule pas : `None`, jamais une date
+    supposée."""
+    if not launch_months or launch_months <= 0:
+        return None
+    rows = (
+        db.query(MarketplacePayment.confirmed_at, MarketplacePayment.metadata_json)
+        .filter(
+            MarketplacePayment.kind == "HONAM_PHARMACY_SUB",
+            MarketplacePayment.status == "CONFIRMED",
+            MarketplacePayment.confirmed_at.isnot(None),
+        )
+        .order_by(MarketplacePayment.confirmed_at.asc())
+        .all()
+    )
+    for confirmed_at, metadata in rows:
+        metadata = metadata or {}
+        if metadata.get("pharmacy_id") == pharmacy.id and metadata.get("plan") == "WETRI":
+            return _add_months(confirmed_at, launch_months).date()
+    return None
 
 
 #: Décision du 7 décembre (maquette du 21 déc., Pharmacie 2, 8 et 9) : la

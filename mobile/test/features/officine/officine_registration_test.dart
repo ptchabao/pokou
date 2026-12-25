@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokou/core/api/api_client.dart';
 import 'package:pokou/core/theme/app_theme.dart';
+import 'package:pokou/features/kory/presentation/kory_controller.dart'
+    show formatFcfa;
 import 'package:pokou/features/officine/data/officine_models.dart';
 import 'package:pokou/features/officine/data/officine_repository.dart';
 import 'package:pokou/features/officine/presentation/officine_controller.dart';
@@ -18,6 +20,8 @@ Map<String, dynamic> _json(String status, {String plan = 'EPE'}) => {
   'status': status,
   'has_pharmacy': false,
   'prices_ht': {'WETRI': 5000, 'EPE': 50000},
+  'prices_after_ht': {'WETRI': 10000, 'EPE': 100000},
+  'launch_months': 6,
   'vat_rate': 0.18,
   'review_hours': 48,
   if (status != 'NONE') ...{
@@ -164,9 +168,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Choisissez votre formule'), findsOneWidget);
     expect(find.text('Étape 2 sur 3'), findsOneWidget);
-    // Les montants des formules ne s'affichent pas côté pharmacie.
+    // Les montants des formules, à titre d'information (Pharmacie 15) :
+    // sans HT ni TTC, et sans rien à payer ici.
     expect(find.text('2 mois offerts'), findsNothing);
-    expect(find.textContaining('FCFA'), findsNothing);
+    expect(find.text('${formatFcfa(5000)} par mois'), findsOneWidget);
+    expect(
+      find.text('pendant 6 mois, puis ${formatFcfa(10000)} par mois'),
+      findsOneWidget,
+    );
+    expect(find.text('${formatFcfa(50000)} la 1re année'), findsOneWidget);
+    expect(
+      find.text(
+        'pour les 12 premiers mois, puis ${formatFcfa(100000)} par an au '
+        'renouvellement',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('TTC'), findsNothing);
+    expect(find.textContaining(' HT'), findsNothing);
+    expect(find.textContaining('Offre de lancement réservée'), findsOneWidget);
     expect(find.text('Votre pharmacie visible des patients proches'), findsOne);
 
     await tester.tap(find.text('Wétri HONAM'));

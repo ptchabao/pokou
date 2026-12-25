@@ -5909,5 +5909,93 @@
     }
   },
   "courierEarnCaption": "لكل توصيلة حسب المسافة، تُدفع إلى حساب Mobile Money الخاص بك، متى شئت، قرب منزلك",
-  "courierOffered": "هدية"
+  "courierOffered": "هدية",
+  "offiPricePerMonth": "{amount} شهرياً",
+  "@offiPricePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchPerMonth": "{amount} شهرياً · عرض الإطلاق",
+  "@offiPriceLaunchPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThen": "{months, plural, one{لمدة شهر واحد} two{لمدة شهرين} few{لمدة {months} أشهر} many{لمدة {months} شهراً} other{لمدة {months} شهر}}، ثم {amount} شهرياً",
+  "@offiPriceWetriThen": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenFrom": "{months, plural, one{لمدة شهر واحد} two{لمدة شهرين} few{لمدة {months} أشهر} many{لمدة {months} شهراً} other{لمدة {months} شهر}}، ثم {amount} شهرياً ابتداءً من {date}",
+  "@offiPriceWetriThenFrom": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceWetriThenShort": "{months, plural, one{لمدة شهر واحد} two{لمدة شهرين} few{لمدة {months} أشهر} many{لمدة {months} شهراً} other{لمدة {months} شهر}}، ثم {amount} شهرياً",
+  "@offiPriceWetriThenShort": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPricePerYear": "{amount} سنوياً",
+  "@offiPricePerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThen": "{amount} للأشهر الاثني عشر الأولى، ثم {after} سنوياً عند التجديد",
+  "@offiPriceEpeThen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceFirstYear": "{amount} للسنة الأولى",
+  "@offiPriceFirstYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceEpeThenShort": "للأشهر الاثني عشر الأولى، ثم {after} سنوياً عند التجديد",
+  "@offiPriceEpeThenShort": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "offiPriceLaunchNote": "عرض الإطلاق مخصص للصيدليات المرخّص لها قانونياً بمزاولة النشاط، عند أول اشتراك خلال 90 يوماً من الإطلاق الرسمي لـ Honam. لا دفع داخل التطبيق: بعد التحقق، يرسل إليكم مندوبكم التجاري الفاتورة."
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4058,8 +4059,7 @@ class LEs extends L {
       locale: localeName,
       other:
           '$count mensajes retenidos por el Modo Escudo: desliza hacia abajo para verlos',
-      one:
-          '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
+      one: '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
     );
     return '$_temp0';
   }
@@ -14954,8 +14954,7 @@ class LEs extends L {
       locale: localeName,
       other:
           'Recibes $count carreras gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
-      one:
-          'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
+      one: 'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
     );
     return '$_temp0';
   }
@@ -19647,4 +19646,71 @@ class LEs extends L {
 
   @override
   String get courierOffered => 'Regalado';
+
+  @override
+  String offiPricePerMonth(String amount) {
+    return '$amount al mes';
+  }
+
+  @override
+  String offiPriceLaunchPerMonth(String amount) {
+    return '$amount al mes · oferta de lanzamiento';
+  }
+
+  @override
+  String offiPriceWetriThen(int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Durante $months meses',
+      one: 'Durante 1 mes',
+    );
+    return '$_temp0, luego $amount al mes';
+  }
+
+  @override
+  String offiPriceWetriThenFrom(int months, String amount, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Durante $months meses',
+      one: 'Durante 1 mes',
+    );
+    return '$_temp0, luego $amount al mes a partir del $date';
+  }
+
+  @override
+  String offiPriceWetriThenShort(int months, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'durante $months meses',
+      one: 'durante 1 mes',
+    );
+    return '$_temp0, luego $amount al mes';
+  }
+
+  @override
+  String offiPricePerYear(String amount) {
+    return '$amount al año';
+  }
+
+  @override
+  String offiPriceEpeThen(String amount, String after) {
+    return '$amount los 12 primeros meses, luego $after al año en la renovación';
+  }
+
+  @override
+  String offiPriceFirstYear(String amount) {
+    return '$amount el primer año';
+  }
+
+  @override
+  String offiPriceEpeThenShort(String after) {
+    return 'los 12 primeros meses, luego $after al año en la renovación';
+  }
+
+  @override
+  String get offiPriceLaunchNote =>
+      'Oferta de lanzamiento reservada a las farmacias legalmente autorizadas a ejercer, para una primera suscripción en los 90 días siguientes al lanzamiento oficial de Honam. Ningún pago en la aplicación: tras la verificación, su comercial le envía la factura.';
 }

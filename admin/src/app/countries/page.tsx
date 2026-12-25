@@ -24,6 +24,10 @@ type Config = {
   delivery_price: number | null
   pharmacy_monthly_price: number | null
   pharmacy_yearly_price: number | null
+  /** Après l'offre de lancement : null, non fixé (rien d'affiché dans l'app). */
+  pharmacy_monthly_price_after?: number | null
+  pharmacy_yearly_price_after?: number | null
+  pharmacy_launch_months?: number | null
   kory_plus_fee_ht: number
   honam_cities: string[]
   emergency_numbers: { police?: string; pompiers?: string; samu?: string; gendarmerie?: string; unique?: string }
@@ -46,6 +50,7 @@ type CountryDetail = {
 
 type Form = {
   currency: string; vat: string; delivery: string; monthly: string; yearly: string; koryFee: string
+  monthlyAfter: string; yearlyAfter: string; launchMonths: string
   cities: string; police: string; pompiers: string; samu: string; gendarmerie: string; unique: string
   modules: string[]; testOnly: boolean; testPayments: boolean; demoPharmacies: boolean; video: string
 }
@@ -78,6 +83,8 @@ function toForm(c: Config): Form {
     vat: String(Math.round((c.vat_rate ?? 0) * 10000) / 100),
     delivery: num(c.delivery_price), monthly: num(c.pharmacy_monthly_price), yearly: num(c.pharmacy_yearly_price),
     koryFee: num(c.kory_plus_fee_ht),
+    monthlyAfter: num(c.pharmacy_monthly_price_after), yearlyAfter: num(c.pharmacy_yearly_price_after),
+    launchMonths: num(c.pharmacy_launch_months),
     cities: (c.honam_cities ?? []).join("\n"),
     police: c.emergency_numbers?.police ?? "", pompiers: c.emergency_numbers?.pompiers ?? "",
     samu: c.emergency_numbers?.samu ?? "",
@@ -105,6 +112,9 @@ function validate(f: Form): { body?: Config; errors: Record<string, string> } {
   const monthly = optionalInt("monthly", f.monthly, 10_000_000)
   const yearly = optionalInt("yearly", f.yearly, 10_000_000)
   if (monthly !== null && yearly !== null && yearly < monthly) errors.yearly = "L'annuel ne peut coûter moins que le mensuel"
+  const monthlyAfter = optionalInt("monthlyAfter", f.monthlyAfter, 10_000_000)
+  const yearlyAfter = optionalInt("yearlyAfter", f.yearlyAfter, 10_000_000)
+  const launchMonths = optionalInt("launchMonths", f.launchMonths, 60)
   let koryFee = 0
   if (!INT.test(f.koryFee.trim()) || Number(f.koryFee) > 100_000) errors.koryFee = "Entier entre 0 et 100 000"
   else koryFee = Number(f.koryFee)
@@ -127,6 +137,8 @@ function validate(f: Form): { body?: Config; errors: Record<string, string> } {
     body: {
       currency: f.currency.trim(), vat_rate: Math.round(vat * 100) / 10000, delivery_price: delivery,
       pharmacy_monthly_price: monthly, pharmacy_yearly_price: yearly, kory_plus_fee_ht: koryFee,
+      pharmacy_monthly_price_after: monthlyAfter, pharmacy_yearly_price_after: yearlyAfter,
+      pharmacy_launch_months: launchMonths,
       honam_cities: cities,
       emergency_numbers: Object.fromEntries(EMERGENCY_KEYS.map((k) => [k, emergency[k] ?? null])) as Config["emergency_numbers"],
       modules: f.modules,
@@ -263,6 +275,15 @@ export default function CountriesPage() {
                 </Field>
                 <Field id="yearly" label="Pharmacie : annuel (FCFA)" error={errors.yearly}>
                   <Input id="yearly" inputMode="numeric" value={form.yearly} onChange={(e) => set({ yearly: e.target.value })} />
+                </Field>
+                <Field id="monthlyAfter" label="Mensuel après le lancement (FCFA)" error={errors.monthlyAfter} hint="Vide : non fixé, rien d'affiché">
+                  <Input id="monthlyAfter" inputMode="numeric" value={form.monthlyAfter} onChange={(e) => set({ monthlyAfter: e.target.value })} />
+                </Field>
+                <Field id="yearlyAfter" label="Annuel au renouvellement (FCFA)" error={errors.yearlyAfter} hint="Vide : non fixé, rien d'affiché">
+                  <Input id="yearlyAfter" inputMode="numeric" value={form.yearlyAfter} onChange={(e) => set({ yearlyAfter: e.target.value })} />
+                </Field>
+                <Field id="launchMonths" label="Offre de lancement (mois)" error={errors.launchMonths} hint="Durée du prix de lancement mensuel">
+                  <Input id="launchMonths" inputMode="numeric" value={form.launchMonths} onChange={(e) => set({ launchMonths: e.target.value })} />
                 </Field>
               </div>
               <Separator />

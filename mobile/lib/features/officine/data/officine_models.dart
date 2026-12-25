@@ -11,6 +11,20 @@ import '../../honam/data/honam_models.dart' show QuoteItem, TimelineStep;
 
 DateTime? _at(Object? value) => tryParseServerTime(value);
 
+/// Les montants des formules (WETRI au mois, EPE à l'année). Un prix que le
+/// pays n'a pas fixé (`null`) est absent : jamais « 0 FCFA ».
+Map<String, int> _planPrices(Object? json) {
+  final prices = json is Map ? json : const {};
+  return {
+    for (final plan in const ['WETRI', 'EPE'])
+      if (prices[plan] is num) plan: (prices[plan] as num).toInt(),
+  };
+}
+
+/// La durée de l'offre de lancement Wétri, en mois ; `null` si non fixée.
+int? _launchMonths(Object? value) =>
+    value is num && value > 0 ? value.toInt() : null;
+
 /// L'officine elle-même, telle que la renvoie `/honam/pharmacy/me`.
 class OfficinePharmacy {
   const OfficinePharmacy({
@@ -86,6 +100,9 @@ class OfficineMe {
     required this.rejected,
     this.plan,
     this.subscriptionUntil,
+    this.pricesAfterHt = const {},
+    this.launchMonths,
+    this.launchEndsOn,
     this.staffRole,
     this.ringOnOrder = true,
     this.phonesCount = 1,
@@ -109,7 +126,19 @@ class OfficineMe {
   /// WETRI (mois) | EPE (an), ou rien.
   final String? plan;
   final DateTime? subscriptionUntil;
+
+  /// Prix des formules pendant l'offre de lancement, à titre d'information
+  /// (la facture vient du commercial). Un prix non fixé est absent.
   final Map<String, int> pricesHt;
+
+  /// Prix après l'offre : Wétri au bout de [launchMonths] mois, ÉPÉ au
+  /// renouvellement de la première année. Un prix non fixé est absent.
+  final Map<String, int> pricesAfterHt;
+  final int? launchMonths;
+
+  /// Fin de l'offre Wétri, datée par le serveur d'après le premier paiement
+  /// Wétri ; `null` quand elle ne se calcule pas.
+  final DateTime? launchEndsOn;
   final double vatRate;
   final int creditBalanceHt;
   final int ordersLeft;
@@ -127,7 +156,6 @@ class OfficineMe {
     final sub = (json['subscription'] as Map?)?.cast<String, dynamic>() ?? {};
     final credit = (json['credit'] as Map?)?.cast<String, dynamic>() ?? {};
     final stats = (json['stats_month'] as Map?)?.cast<String, dynamic>() ?? {};
-    final prices = (sub['prices_ht'] as Map?)?.cast<String, dynamic>() ?? {};
     final staff = (json['staff'] as Map?)?.cast<String, dynamic>() ?? {};
     return OfficineMe(
       staffRole: staff['role'] as String?,
@@ -139,9 +167,10 @@ class OfficineMe {
       visible: json['visible'] as bool? ?? false,
       plan: sub['plan'] as String?,
       subscriptionUntil: _at(sub['until']),
-      pricesHt: {
-        for (final e in prices.entries) e.key: (e.value as num?)?.toInt() ?? 0,
-      },
+      pricesHt: _planPrices(sub['prices_ht']),
+      pricesAfterHt: _planPrices(sub['prices_after_ht']),
+      launchMonths: _launchMonths(sub['launch_months']),
+      launchEndsOn: DateTime.tryParse(sub['launch_ends_on'] as String? ?? ''),
       vatRate: (sub['vat_rate'] as num?)?.toDouble() ?? 0,
       creditBalanceHt: (credit['balance_ht'] as num?)?.toInt() ?? 0,
       ordersLeft: (credit['orders_left'] as num?)?.toInt() ?? 0,
@@ -542,6 +571,8 @@ class OfficineRegistration {
     this.submittedAt,
     this.reviewDueAt,
     this.dossier,
+    this.pricesAfterHt = const {},
+    this.launchMonths,
   });
 
   /// Dossier à reprendre (OFF-17 à OFF-22) : les points signalés par le
@@ -556,8 +587,13 @@ class OfficineRegistration {
   /// Le compte appartient déjà à l'équipe d'une officine.
   final bool hasPharmacy;
 
-  /// Prix HT des formules du pays : WETRI (mois), EPE (an).
+  /// Prix des formules du pays pendant l'offre de lancement : WETRI (mois),
+  /// EPE (an). Un prix non fixé est absent.
   final Map<String, int> pricesHt;
+
+  /// Prix après l'offre de lancement, et sa durée (Wétri), si fixés.
+  final Map<String, int> pricesAfterHt;
+  final int? launchMonths;
   final double vatRate;
 
   /// « Sous 48 h » : l'engagement du support.
@@ -586,14 +622,12 @@ class OfficineRegistration {
   int ttc(int ht) => (ht * (1 + vatRate)).round();
 
   factory OfficineRegistration.fromJson(Map<String, dynamic> json) {
-    final prices = (json['prices_ht'] as Map?) ?? const {};
     return OfficineRegistration(
       status: json['status'] as String? ?? 'NONE',
       hasPharmacy: json['has_pharmacy'] as bool? ?? false,
-      pricesHt: {
-        for (final plan in const ['WETRI', 'EPE'])
-          if (prices[plan] is num) plan: (prices[plan] as num).toInt(),
-      },
+      pricesHt: _planPrices(json['prices_ht']),
+      pricesAfterHt: _planPrices(json['prices_after_ht']),
+      launchMonths: _launchMonths(json['launch_months']),
       vatRate: (json['vat_rate'] as num?)?.toDouble() ?? 0,
       reviewHours: (json['review_hours'] as num?)?.toInt() ?? 48,
       name: json['name'] as String?,

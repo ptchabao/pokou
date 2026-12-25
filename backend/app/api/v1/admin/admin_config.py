@@ -70,6 +70,13 @@ class CountryBody(BaseModel):
     honam_demo_pharmacies: Optional[bool] = None
     #: « Découvrir Pokou » : la vidéo de présentation (YouTube), en https.
     discover_video_url: Optional[Annotated[str, Field(max_length=300)]] = None
+    #: Après l'offre de lancement (maquette du 21 déc., Pharmacie 5 et 15).
+    #: Absents : la valeur par défaut du pays reste ; `null` envoyé : non
+    #: fixé (la ligne « puis … » ne s'affiche pas dans l'application).
+    pharmacy_monthly_price_after: Price = None
+    pharmacy_yearly_price_after: Price = None
+    #: Durée de l'offre de lancement Wétri, en mois.
+    pharmacy_launch_months: Optional[Annotated[int, Field(strict=True, ge=0, le=60)]] = None
 
     @field_validator("discover_video_url")
     @classmethod
@@ -174,6 +181,10 @@ def put_country(
     # Facultatifs non renseignés : la valeur par défaut du pays reste.
     for key in ("test_only", "test_payments", "honam_demo_pharmacies", "discover_video_url"):
         if data.get(key) is None:
+            data.pop(key, None)
+    # Prix d'après-lancement : seulement s'ils sont envoyés ; `null` les efface.
+    for key in ("pharmacy_monthly_price_after", "pharmacy_yearly_price_after", "pharmacy_launch_months"):
+        if key not in body.model_fields_set:
             data.pop(key, None)
     if data.get("test_payments") and code in PRODUCTION_COUNTRIES:
         raise HTTPException(status_code=422, detail="Paiements simulés interdits dans un pays de lancement")

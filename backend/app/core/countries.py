@@ -30,6 +30,12 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "delivery_price": 1000,
         "pharmacy_monthly_price": 5000,
         "pharmacy_yearly_price": 50000,
+        #: Après l'offre de lancement (maquette du 21 déc., Pharmacie 5 et
+        #: 15) : 10 000 FCFA par mois après 6 mois, 100 000 FCFA par an au
+        #: renouvellement de la première année.
+        "pharmacy_monthly_price_after": 10000,
+        "pharmacy_yearly_price_after": 100000,
+        "pharmacy_launch_months": 6,
         #: Surcharge des numéros d'urgence depuis la console. La référence est
         #: le fichier app/data/emergency_numbers.csv (voir
         #: app/services/honam/emergency.py) : vide, c'est lui qui s'applique.
@@ -47,6 +53,11 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "delivery_price": 1500,
         "pharmacy_monthly_price": 7500,
         "pharmacy_yearly_price": 75000,
+        #: La maquette ne donne pas les prix d'après-lancement de la Côte
+        #: d'Ivoire : non fixés (la ligne « puis … » ne s'affiche pas).
+        "pharmacy_monthly_price_after": None,
+        "pharmacy_yearly_price_after": None,
+        "pharmacy_launch_months": 6,
         "emergency_numbers": {},
         "honam_cities": ["Abidjan"],
         "kory_plus_fee_ht": 1000,
@@ -75,6 +86,12 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "delivery_price": 1000,
         "pharmacy_monthly_price": 5000,
         "pharmacy_yearly_price": 50000,
+        #: Après l'offre de lancement (maquette du 21 déc., Pharmacie 5 et
+        #: 15) : 10 000 FCFA par mois après 6 mois, 100 000 FCFA par an au
+        #: renouvellement de la première année.
+        "pharmacy_monthly_price_after": 10000,
+        "pharmacy_yearly_price_after": 100000,
+        "pharmacy_launch_months": 6,
         "emergency_numbers": {},
         "honam_cities": ["Paris", "Lyon", "Marseille", "Toulouse", "Lille", "Bordeaux", "Nantes", "Strasbourg"],
         "kory_plus_fee_ht": 1000,
@@ -92,6 +109,10 @@ _FALLBACK: dict[str, Any] = {
     "delivery_price": None,
     "pharmacy_monthly_price": None,
     "pharmacy_yearly_price": None,
+    #: Prix après l'offre de lancement et sa durée (Wétri) : non fixés.
+    "pharmacy_monthly_price_after": None,
+    "pharmacy_yearly_price_after": None,
+    "pharmacy_launch_months": None,
     "emergency_numbers": {},
     "honam_cities": [],
     "kory_plus_fee_ht": 1000,
