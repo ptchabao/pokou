@@ -53,7 +53,7 @@ def test_sans_modele_baba_repond_par_la_faq(client):
     assert sent.status_code == 200, sent.text
     items = sent.json()["items"]
     assert [i["direction"] for i in items] == ["in", "out"]
-    assert "wallet" in items[1]["body"]
+    assert "compte Mobile Money" in items[1]["body"]
     assert sent.json()["provider"] == "faq"
     thread = client.get("/api/v1/baba/thread", headers=me).json()["items"]
     assert len(thread) == 2

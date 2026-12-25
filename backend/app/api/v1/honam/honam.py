@@ -1735,7 +1735,7 @@ def submit_pharmacy_registration(
         raise HTTPException(status_code=409, detail="Un dossier est déjà en cours ou validé")
     wallet = normalize_e164(body.wallet_phone, country)
     if wallet is None:
-        raise HTTPException(status_code=422, detail="Numéro de wallet invalide")
+        raise HTTPException(status_code=422, detail="Numéro de compte Mobile Money invalide")
     authorization_id = _check_media(db, user, body.authorization_media_id) or (
         application.authorization_media_id if application is not None else None
     )
@@ -2027,7 +2027,7 @@ def courier_join(body: CourierApplication, current_user: dict = Depends(get_curr
         raise HTTPException(status_code=422, detail="Indiquez au moins un quartier")
     wallet = normalize_e164(body.wallet_phone, country)
     if wallet is None:
-        raise HTTPException(status_code=422, detail="Numéro de wallet invalide")
+        raise HTTPException(status_code=422, detail="Numéro de compte Mobile Money invalide")
     # Le wallet vérifié par SMS pendant l'inscription (maquette Coursiers 5).
     wallet_checked = db.query(CourierWalletCheck.id).filter(
         CourierWalletCheck.user_id == user.id, CourierWalletCheck.phone == wallet,
@@ -2176,7 +2176,7 @@ def courier_wallet_send_code(body: WalletCodeBody, current_user: dict = Depends(
     user = _user(db, current_user)
     wallet = normalize_e164(body.wallet_phone, country_of_phone(user.phone) or "TG")
     if wallet is None:
-        raise HTTPException(status_code=422, detail="Numéro de wallet invalide")
+        raise HTTPException(status_code=422, detail="Numéro de compte Mobile Money invalide")
     try:
         ttl = otp_service.generate_and_send_otp(db, wallet, channel="sms")
     except otp_service.OTPError as exc:
@@ -2191,7 +2191,7 @@ def courier_wallet_verify(body: WalletVerifyBody, current_user: dict = Depends(g
     user = _user(db, current_user)
     wallet = normalize_e164(body.wallet_phone, country_of_phone(user.phone) or "TG")
     if wallet is None:
-        raise HTTPException(status_code=422, detail="Numéro de wallet invalide")
+        raise HTTPException(status_code=422, detail="Numéro de compte Mobile Money invalide")
     try:
         otp_service.consume_otp(db, wallet, body.code.strip())
     except otp_service.OTPError as exc:

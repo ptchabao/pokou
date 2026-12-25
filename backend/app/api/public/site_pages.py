@@ -210,7 +210,7 @@ def officine_page() -> str:
         {_steps([
             ("Le patient envoie son ordonnance", "Il la photographie dans Pokou et choisit votre pharmacie parmi les pharmacies proches."),
             ("Vous répondez par un devis", "Médicaments disponibles, prix, et course de livraison : le patient voit le total avant de payer."),
-            ("Le patient paie depuis son wallet", "Le paiement mobile money est confirmé dans votre espace. Vous préparez la commande."),
+            ("Le patient paie depuis son compte Mobile Money", "Le paiement mobile money est confirmé dans votre espace. Vous préparez la commande."),
             ("Un coursier livre, contre un code", "Vous demandez un coursier Pokou ; la livraison est confirmée par le code que le patient remet."),
         ])}
       </div>
@@ -281,7 +281,7 @@ def officine_page() -> str:
         {_faq([
             ("Qui peut s'inscrire ?", "Les pharmacies autorisées dans leur pays. L'équipe Pokou vérifie l'autorisation avant d'ouvrir la pharmacie aux patients."),
             ("Les médicaments sur ordonnance sont-ils contrôlés ?", "Oui : un médicament sur ordonnance n'est délivré que sur présentation de l'ordonnance, sous la responsabilité du pharmacien. L'original est récupéré à la livraison quand il le faut."),
-            ("Qui paie le coursier ?", "La course est comprise dans le devis payé par le patient. La pharmacie verse au coursier le prix de la course sur son wallet."),
+            ("Qui paie le coursier ?", "La course est comprise dans le devis payé par le patient. La pharmacie verse au coursier le prix de la course sur son compte Mobile Money."),
             ("Faut-il un ordinateur ?", "Non. Tout se fait depuis l'application ; l'espace pharmacie en ligne est un plus pour le comptoir."),
         ])}
       </div>
@@ -304,7 +304,7 @@ def livreur_page() -> str:
         <div class="hero__text">
           <span class="pill"><i class="ico ico--coursier" aria-hidden="true"></i>Honam · devenir livreur</span>
           <h1>Gagne de l'argent en livrant près de chez toi.</h1>
-          <p class="lead">Livre les médicaments des pharmacies de ton quartier, à moto, à vélo ou à pied. Tu choisis tes courses, la pharmacie te paie sur ton wallet.</p>
+          <p class="lead">Livre les médicaments des pharmacies de ton quartier, à moto, à vélo ou à pied. Tu choisis tes courses, la pharmacie te paie sur ton compte Mobile Money.</p>
           <div class="row">
             <a class="btn btn--dark" href="#inscription">Devenir livreur</a>
             <a class="btn btn--ghost" href="#comment">Comment ça marche</a>
@@ -336,7 +336,7 @@ def livreur_page() -> str:
             ("Une pharmacie demande un coursier", "Tu reçois la course si elle est à ta portée : adresse, distance et prix affichés."),
             ("Tu acceptes et tu récupères", "La commande t'attend au comptoir, prête et payée par le patient."),
             ("Tu livres le patient", "Il te remet son code de livraison : la course est confirmée tout de suite."),
-            ("La pharmacie te paie", f"Sur ton wallet mobile money : {earn}."),
+            ("La pharmacie te paie", f"Sur ton compte Mobile Money : {earn}."),
         ])}
       </div>
     </section>
@@ -348,7 +348,7 @@ def livreur_page() -> str:
           <ul class="ticks">
             <li>Avoir 18 ans ou plus.</li>
             <li>Une moto, un vélo, ou de bonnes jambes pour les courses à pied.</li>
-            <li>Un téléphone Android avec Pokou et un wallet mobile money.</li>
+            <li>Un téléphone Android avec Pokou et un compte Mobile Money.</li>
             <li>Une pièce d'identité, vérifiée par l'équipe Pokou.</li>
           </ul>
           <img class="phone phone--inline" src="/site/img/app/livraison.jpg" alt="Le suivi d'une livraison dans Pokou : le coursier en route et le code de remise." width="390" height="844" loading="lazy">
@@ -385,7 +385,7 @@ def livreur_page() -> str:
         <h2 class="center">Questions fréquentes</h2>
         {_faq([
             ("Je peux livrer quand je veux ?", "Oui. Tu te mets disponible quand tu veux, et tu acceptes seulement les courses qui t'arrangent."),
-            ("Qui me paie, et quand ?", "La pharmacie te verse le prix de la course sur ton wallet. Un paiement en retard se signale depuis la course."),
+            ("Qui me paie, et quand ?", "La pharmacie te verse le prix de la course sur ton compte Mobile Money. Un paiement en retard se signale depuis la course."),
             ("Que se passe-t-il en cas de problème ?", "Un retard ou une livraison manquée se signale dans l'application. Trois défauts entraînent une suspension, pour protéger les patients."),
             ("Je peux inviter un ami ?", "Oui : ton code de parrainage lui offre des courses simples pour commencer, et toi des courses offertes à sa première livraison."),
         ])}
@@ -444,9 +444,9 @@ def kory_page() -> str:
         </div>
         <div class="split__text">
           <span class="caps caps--light">Pokou ne touche pas l'argent</span>
-          <h2>Wallet à wallet, sans intermédiaire.</h2>
+          <h2>De compte Mobile Money à compte Mobile Money, sans intermédiaire.</h2>
           <ul class="ticks ticks--light">
-            <li>Chacun verse directement au collecteur, depuis son wallet mobile money.</li>
+            <li>Chacun verse directement au collecteur, depuis son compte Mobile Money.</li>
             <li>Le collecteur confirme ce qu'il reçoit : tout le monde voit le total confirmé.</li>
             <li>Aucune commission sur les cagnottes et les tontines.</li>
             <li>L'activité de la collecte s'affiche dans la discussion du groupe.</li>
@@ -475,7 +475,7 @@ def kory_page() -> str:
       <div class="wrap narrow">
         <h2 class="center">Questions fréquentes</h2>
         {_faq([
-            ("Pokou garde-t-il l'argent ?", "Non, jamais. Les versements vont directement d'un wallet à l'autre. Kory tient seulement le journal de ce que chacun annonce et de ce que le collecteur confirme."),
+            ("Pokou garde-t-il l'argent ?", "Non, jamais. Les versements vont directement d'un compte Mobile Money à l'autre. Kory tient seulement le journal de ce que chacun annonce et de ce que le collecteur confirme."),
             ("Et si quelqu'un ne paie pas ?", "Kory envoie des rappels avant et après l'échéance. Un désaccord se règle entre les membres et le collecteur, avec le journal comme référence."),
             ("Qui voit les montants ?", "Les membres de la collecte. Le collecteur peut masquer les montants individuels et n'afficher que le total."),
             ("Que devient une collecte terminée ?", "Elle passe dans les archives, consultables à tout moment, sans encombrer l'onglet."),
@@ -484,7 +484,7 @@ def kory_page() -> str:
     </section>
     {_cta("Ensemble, plus forts.", "Crée ta première cagnotte en une minute.", ("Créer une cagnotte", PLAY_URL))}"""
     return _page("Kory – cagnottes et tontines | Pokou",
-                 "Cagnottes, tontines et cotisations entre proches. Chacun verse depuis son wallet : Pokou ne touche pas l'argent.",
+                 "Cagnottes, tontines et cotisations entre proches. Chacun verse depuis son compte Mobile Money : Pokou ne touche pas l'argent.",
                  "kory", body)
 
 

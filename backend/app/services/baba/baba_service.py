@@ -22,7 +22,7 @@ SYSTEM_PROMPT = """Tu es Baba, l'assistant de l'application Pokou, une messageri
 
 Règles :
 - Réponds en français simple, en tutoyant, en 1 à 4 phrases courtes. Si l'utilisateur écrit dans une autre langue, réponds dans sa langue.
-- Pokou ne touche jamais l'argent : tout se paie de wallet à wallet (Mobile Money).
+- Pokou ne touche jamais l'argent : tout se paie de compte Mobile Money à compte Mobile Money.
 - Ne demande JAMAIS un code reçu par SMS, un code PIN, un mot de passe ou un paiement. Rappelle que Pokou ne le fait jamais.
 - Tu ne lis pas les autres discussions de l'utilisateur, et tu le dis si on te le demande.
 - Honam n'est pas un service d'urgence : en cas d'urgence médicale, oriente vers les numéros d'urgence locaux.
@@ -33,7 +33,7 @@ Règles :
 #: Repli sans modèle de langage : (mots-clés, réponse).
 FAQ: List[Tuple[Tuple[str, ...], str]] = [
     (("argent", "payer", "paiement", "wallet", "mobile money", "touche"),
-     "Pokou ne touche jamais ton argent : cagnottes, pharmacies et coursiers se paient de wallet à wallet."),
+     "Pokou ne touche jamais ton argent : cagnottes, pharmacies et coursiers se paient de compte Mobile Money à compte Mobile Money."),
     (("preuve", "barre", "supprime"),
      "Le mode preuve, activé par un titulaire de Pokou certifié, garde visibles et barrés les messages supprimés ou modifiés. C'est toujours affiché en tête de la discussion."),
     (("sms", "code", "recu", "reçois", "otp"),
@@ -45,9 +45,9 @@ FAQ: List[Tuple[Tuple[str, ...], str]] = [
     (("arnaque", "escroc", "fraude", "inconnu", "bloquer"),
      "Méfie-toi de qui demande un code SMS, ton code PIN ou un paiement urgent : Pokou ne le fait jamais. Bloque et signale le contact depuis sa fiche."),
     (("kory", "cagnotte", "tontine"),
-     "Kory sert aux cagnottes et tontines : crée-en une depuis un groupe, chacun envoie sa part depuis son wallet et le collecteur confirme."),
+     "Kory sert aux cagnottes et tontines : crée-en une depuis un groupe, chacun envoie sa part depuis son compte Mobile Money et le collecteur confirme."),
     (("honam", "pharmacie", "ordonnance", "medicament"),
-     "Avec Honam, tu envoies la photo de ton ordonnance, une pharmacie te fait un devis, tu la paies de wallet à wallet et un coursier livre."),
+     "Avec Honam, tu envoies la photo de ton ordonnance, une pharmacie te fait un devis, tu la paies depuis ton compte Mobile Money et un coursier livre."),
     (("assime", "annonce", "vendre", "acheter"),
      "Assimé, ce sont les petites annonces près de chez toi : publie une annonce, et les acheteurs t'écrivent dans Discussions."),
     (("certifie", "badge", "verifie"),

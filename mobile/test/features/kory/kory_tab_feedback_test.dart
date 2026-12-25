@@ -232,7 +232,8 @@ void main() {
       find.text(
         "Crée une cagnotte rapide pour organiser des évènements entre proches. "
         "C'est sans frais. Pokou ne touche pas à l'argent. Chacun verse "
-        "librement et directement sa participation sur le wallet du collecteur.",
+        "librement et directement sa participation sur le compte Mobile Money "
+        "du collecteur.",
       ),
       findsOneWidget,
     );
@@ -243,7 +244,7 @@ void main() {
         "Crée une collecte de fonds, avec un montant fixe, une échéance et une "
         "périodicité. C'est sans frais. Pokou ne touche pas à l'argent. À "
         "chaque échéance chacun verse directement sa participation sur le "
-        "wallet du collecteur.",
+        "compte Mobile Money du collecteur.",
       ),
       findsOneWidget,
     );

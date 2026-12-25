@@ -34,7 +34,7 @@ DEMO_PHARMACIES = [
     {
         "country": "TG",
         "name": "Pharmacie Démo du Grand Marché",
-        "address": "Rue du Grand Marché, Adawlato, Lomé (officine de démonstration)",
+        "address": "Rue du Grand Marché, Adawlato, Lomé (pharmacie de démonstration)",
         "phone": "+22800000001",
         "wallet_phone": "+22800000001",
         "opening_hours": "Lun-Sam 8h-21h",
@@ -45,7 +45,7 @@ DEMO_PHARMACIES = [
     {
         "country": "FR",
         "name": "Pharmacie Démo Bastille",
-        "address": "Place de la Bastille, 75011 Paris (officine de démonstration)",
+        "address": "Place de la Bastille, 75011 Paris (pharmacie de démonstration)",
         "phone": "+33639980001",
         "wallet_phone": "+33639980001",
         "opening_hours": "Lun-Dim 8h30-22h · de garde cette nuit",
@@ -56,7 +56,7 @@ DEMO_PHARMACIES = [
     {
         "country": "FR",
         "name": "Pharmacie Démo Château Rouge",
-        "address": "Rue Poulet, 75018 Paris (officine de démonstration)",
+        "address": "Rue Poulet, 75018 Paris (pharmacie de démonstration)",
         "phone": "+33639980002",
         "wallet_phone": "+33639980002",
         "opening_hours": "Lun-Sam 9h-20h",
@@ -109,7 +109,7 @@ def remove_demo_pharmacies(db: Session) -> dict:
     for pharmacy in db.query(Pharmacy).filter(Pharmacy.is_demo.is_(True)).all():
         if db.query(HonamOrder.id).filter(HonamOrder.pharmacy_id == pharmacy.id).first() is not None:
             pharmacy.status = "EXCLUDED"
-            pharmacy.suspension_reason = "Officine de démonstration retirée"
+            pharmacy.suspension_reason = "Pharmacie de démonstration retirée"
             excluded += 1
         else:
             db.delete(pharmacy)

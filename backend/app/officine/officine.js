@@ -154,7 +154,7 @@ async function showDashboard(tab = "") {
   const banner = !me.visible ? el("div", { class: "card", role: "status" },
     el("span", { class: "pill danger" }, "Non visible des patients"),
     el("p", {}, p.status !== "ACTIVE" ? `Pharmacie suspendue : ${p.suspension_reason || ""}` :
-      !p.wallet_verified ? "Votre wallet n'est pas encore vérifié par l'équipe Pokou." :
+      !p.wallet_verified ? "Votre compte Mobile Money n'est pas encore vérifié par l'équipe Pokou." :
       "Abonnement ou crédit à renouveler.")) : null;
 
   const duty = el("input", { type: "checkbox", id: "duty", checked: p.is_on_duty, class: "check" });
@@ -249,10 +249,10 @@ async function showOrder(id) {
   if (o.status === "ACCEPTED") {
     sections.push(el("div", { class: "card" },
       el("h2", { class: "mt0" }, "Paiement du patient"),
-      el("p", {}, `À recevoir sur votre wallet : `, el("span", { class: "amount" }, fcfa(o.total))),
+      el("p", {}, `À recevoir sur votre compte Mobile Money : `, el("span", { class: "amount" }, fcfa(o.total))),
       o.patient_paid_declared_at ? el("p", {}, el("span", { class: "pill warning" }, `Le patient dit avoir payé (${when(o.patient_paid_declared_at)})`)) : null,
       el("div", { class: "row" },
-        el("button", { class: "primary", on: { click: act("confirm-payment", null, "Confirmez-vous avoir reçu le paiement sur votre wallet ?") } }, "Paiement reçu"),
+        el("button", { class: "primary", on: { click: act("confirm-payment", null, "Confirmez-vous avoir reçu le paiement sur votre compte Mobile Money ?") } }, "Paiement reçu"),
         el("button", { on: { click: act("payment-not-received") } }, "Paiement non reçu"))));
   }
   if (o.status === "PAID" && (o.missing_amount == null || o.missing_choice === "KEEP")) {
@@ -321,7 +321,7 @@ async function showOrder(id) {
       o.patient_note ? el("p", {}, "Note du patient : ", o.patient_note) : null,
       o.courier_name ? el("p", {}, "Coursier : ", o.courier_name) : null,
       o.status === "DELIVERED" ? el("p", {}, o.courier_paid_at ? el("span", { class: "pill success" }, "Course payée au coursier") :
-        el("span", { class: "pill warning" }, `Payez ${fcfa(o.delivery_price)} au coursier depuis votre wallet`)) : null,
+        el("span", { class: "pill warning" }, `Payez ${fcfa(o.delivery_price)} au coursier depuis votre compte Mobile Money`)) : null,
       image),
     status,
     sections,

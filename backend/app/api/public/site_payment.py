@@ -493,9 +493,9 @@ def connect_return(pharmacy_id: int, db: Session = Depends(get_db)):
     db.commit()
     state = connect.account_status(row)["status"]
     if state == "ready":
-        return _message("Compte prêt", "Ton officine peut recevoir les paiements par carte.", tone="ok")
-    return _message("Inscription en cours", "Stripe vérifie les informations de ton officine. "
-                    "Tu peux revenir dans l'espace officine.")
+        return _message("Compte prêt", "Ta pharmacie peut recevoir les paiements par carte.", tone="ok")
+    return _message("Inscription en cours", "Stripe vérifie les informations de ta pharmacie. "
+                    "Tu peux revenir dans l'espace pharmacie.")
 
 
 @router.get("/paiement/connect/relance/{pharmacy_id}")
@@ -504,7 +504,7 @@ def connect_refresh(pharmacy_id: int):
 
     if not connect.enabled():
         raise HTTPException(status_code=404)
-    return _message("Lien expiré", "Le lien d'inscription Stripe a expiré. Relance l'inscription depuis l'espace officine.")
+    return _message("Lien expiré", "Le lien d'inscription Stripe a expiré. Relance l'inscription depuis l'espace pharmacie.")
 
 
 # ── Retour du fournisseur ───────────────────────────────────────────────
