@@ -163,3 +163,63 @@ def test_cinq_erreurs_verrouillent_le_numero_meme_avec_verify(client):
         # Même le bon code ne passe plus : le verrou est le nôtre.
         r = client.post("/api/v1/auth/phone/verify-otp", json={"phone": "+22890700005", "code": "424242"})
         assert r.status_code == 429
+
+
+def test_sans_whatsapp_le_renvoi_whatsapp_repart_par_sms_verify(client, monkeypatch):
+    """Verify n'a pas de WhatsApp et aucune autre voie n'existe : le bouton
+    « Envoyer par WhatsApp » renvoie le code par SMS au lieu de créer un
+    code que personne ne recevrait."""
+    from app.services.notifications import whatsapp_service
+
+    monkeypatch.setattr(whatsapp_service, "available", lambda: False)
+    fake = FakeTwilio()
+    real_post = fake.post
+
+    def post(url, data=None, auth=None, timeout=None):
+        if url.endswith("/Verifications") and data["Channel"] == "whatsapp":
+            return fake._resp(400, {"code": 60223, "message": "Delivery channel disabled: WHATSAPP"})
+        return real_post(url, data=data, auth=auth, timeout=timeout)
+
+    with patch.object(twilio_verify.httpx, "post", side_effect=post), \
+         patch.object(otp_service.sms_service, "send_sms") as sms:
+        assert _request(client, "+22890700010", channel="whatsapp").status_code == 200
+        sms.assert_not_called()
+        assert fake.started == [("+22890700010", "sms")]
+        ok = client.post("/api/v1/auth/phone/verify-otp", json={"phone": "+22890700010", "code": "424242"})
+    assert ok.status_code == 200, ok.text
+
+
+def test_le_sms_d_une_demande_precedente_passe_encore_apres_un_renvoi(client):
+    """Au Togo, le SMS de la première demande arrive souvent après le
+    renvoi. Si le renvoi a produit un code Pokou (Verify refusé), le code
+    Verify reçu en retard doit encore être accepté."""
+    from datetime import datetime, timedelta
+
+    fake = FakeTwilio()
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post):
+        assert _request(client, "+22890700011").status_code == 200
+    fake.fail_start = True
+    later = datetime.utcnow() + timedelta(seconds=70)
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post), \
+         patch.object(otp_service.sms_service, "send_sms", return_value=True), \
+         patch.object(otp_service, "datetime") as clock:
+        clock.utcnow.return_value = later
+        assert _request(client, "+22890700011", channel="sms").status_code == 200
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post):
+        ok = client.post("/api/v1/auth/phone/verify-otp", json={"phone": "+22890700011", "code": "424242"})
+    assert ok.status_code == 200, ok.text
+    with TestingSessionLocal() as db:
+        rows = db.query(PhoneOTP).filter(PhoneOTP.phone == "+22890700011").all()
+        assert len(rows) == 2 and all(r.consumed_at is not None for r in rows)
+
+
+def test_sans_verify_ni_whatsapp_le_renvoi_whatsapp_part_par_sms(client, monkeypatch):
+    from app.services.notifications import whatsapp_service
+
+    monkeypatch.setattr(twilio_verify, "configured", lambda: False)
+    monkeypatch.setattr(whatsapp_service, "available", lambda: False)
+    with patch.object(otp_service.sms_service, "send_sms", return_value=True) as sms, \
+         patch.object(otp_service, "_send_whatsapp_otp") as wa:
+        assert _request(client, "+22890700012", channel="whatsapp").status_code == 200
+    assert sms.call_count == 1
+    wa.assert_not_called()

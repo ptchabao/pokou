@@ -31,6 +31,13 @@ def _service_url() -> str:
     return (os.getenv("WHATSAPP_SERVICE_URL", "").strip() or (settings.whatsapp_service_url or "").strip())
 
 
+def available() -> bool:
+    """Une voie WhatsApp est-elle branchée (Twilio WhatsApp ou passerelle) ?
+    Sans elle, un message « par WhatsApp » ne part nulle part."""
+    twilio = bool(settings.twilio_account_sid and settings.twilio_auth_token and settings.twilio_whatsapp_from)
+    return twilio or bool(_service_url())
+
+
 def _send_via_twilio(destination: str, message: str) -> bool:
     url = f"https://api.twilio.com/2010-04-01/Accounts/{settings.twilio_account_sid}/Messages.json"
     data = {"From": settings.twilio_whatsapp_from, "To": f"whatsapp:{destination}", "Body": message}

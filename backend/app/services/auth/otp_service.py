@@ -249,7 +249,15 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
         # « call » : Twilio Verify lit le code à voix haute (INS-2, « Recevoir
         # le code par appel »). Sans Verify, pas d'appel possible (plus bas).
         verify_channel = channel if channel in ("whatsapp", "call") else "sms"
-        if twilio_verify.start(db, phone, verify_channel):
+        started = twilio_verify.start(db, phone, verify_channel)
+        if not started and verify_channel == "whatsapp" and not whatsapp_service.available():
+            # WhatsApp n'est branché ni chez Verify ni ailleurs : le renvoi
+            # « par WhatsApp » repart par SMS au lieu de créer un code que
+            # personne ne recevrait (et qui deviendrait le seul accepté).
+            logger.warning("[OTP] WhatsApp indisponible pour %s : renvoi par SMS (Verify)", phone)
+            verify_channel = "sms"
+            started = twilio_verify.start(db, phone, verify_channel)
+        if started:
             db.add(PhoneOTP(
                 phone=phone,
                 code_hash=VERIFY_MARKER,
@@ -280,6 +288,10 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
         # à personne, et l'envoi ne ferait que payer un message vers un
         # numéro qui ne le lira pas — ou, si le numéro finit par être attribué
         # à quelqu'un, lui envoyer nos codes.
+        if channel == "whatsapp" and not whatsapp_service.available():
+            # Même règle sans Verify : pas de voie WhatsApp, le code part par SMS.
+            logger.warning("[OTP] WhatsApp indisponible pour %s : code envoyé par SMS", phone)
+            channel = "sms"
         if channel != "whatsapp":
             sms_service.send_sms(db, phone, _otp_message(code), get_settings().sms_sender_id)
         if channel != "sms":
@@ -355,8 +367,9 @@ def verify_otp(db: Session, raw_phone: str, code: str) -> User:
 
 
 def consume_otp(db: Session, raw_phone: str, code: str) -> str:
-    """Verifies (and consumes) the most recent unconsumed code for this
-    phone, and returns the normalized number — WITHOUT creating any account:
+    """Verifies (and consumes) one of the last unconsumed codes still valid
+    for this phone (at most three: a late SMS must still pass after a
+    resend), and returns the normalized number — WITHOUT creating any account:
     a number change proves possession of a number that must not become a
     second account. Raises OTPInvalidError on any
     failure (wrong code, expired, too many attempts) — deliberately the
@@ -365,23 +378,44 @@ def consume_otp(db: Session, raw_phone: str, code: str) -> str:
     phone = normalize_phone(raw_phone)
     _ensure_not_locked(db, phone)
 
-    otp: Optional[PhoneOTP] = (
-        db.query(PhoneOTP)
-        .filter(PhoneOTP.phone == phone, PhoneOTP.consumed_at.is_(None))
-        .order_by(PhoneOTP.created_at.desc())
-        .first()
-    )
-    if otp is None or otp.expires_at < datetime.utcnow() or otp.attempts >= MAX_VERIFY_ATTEMPTS:
+    # Tous les codes encore valables, pas seulement le dernier : au Togo le
+    # SMS d'une demande arrive souvent APRÈS qu'on a redemandé un code, et
+    # il doit encore passer (Twilio Verify garde le même code 10 minutes).
+    now = datetime.utcnow()
+    pending = [
+        row
+        for row in (
+            db.query(PhoneOTP)
+            .filter(
+                PhoneOTP.phone == phone,
+                PhoneOTP.consumed_at.is_(None),
+                PhoneOTP.expires_at >= now,
+            )
+            .order_by(PhoneOTP.created_at.desc())
+            .limit(3)
+            .all()
+        )
+        if row.attempts < MAX_VERIFY_ATTEMPTS
+    ]
+    if not pending:
         raise OTPInvalidError("Code invalide ou expiré — redemandez un code.")
+    # Le compteur d'essais est porté par le code le plus récent.
+    otp = pending[0]
 
-    if otp.code_hash == VERIFY_MARKER:
+    correct = False
+    verify_down = False
+    if any(row.code_hash == VERIFY_MARKER for row in pending):
         verdict = twilio_verify.check(db, phone, (code or "").strip())
-        if verdict is None:
-            # Twilio injoignable : ni un succès ni une erreur de la personne.
-            raise OTPInvalidError("Vérification momentanément impossible — réessayez dans un instant.")
-        correct = verdict
-    else:
-        correct = verify_password(code, otp.code_hash)
+        verify_down = verdict is None
+        correct = bool(verdict)
+    if not correct:
+        correct = any(
+            row.code_hash != VERIFY_MARKER and verify_password(code, row.code_hash)
+            for row in pending
+        )
+    if not correct and verify_down:
+        # Twilio injoignable : ni un succès ni une erreur de la personne.
+        raise OTPInvalidError("Vérification momentanément impossible — réessayez dans un instant.")
 
     if not correct:
         otp.attempts += 1
@@ -399,7 +433,9 @@ def consume_otp(db: Session, raw_phone: str, code: str) -> str:
             attempts_left=left,
         )
 
-    otp.consumed_at = datetime.utcnow()
+    # Un code accepté clôt tous les codes encore en attente pour ce numéro.
+    for row in pending:
+        row.consumed_at = datetime.utcnow()
     db.commit()
 
     return phone
