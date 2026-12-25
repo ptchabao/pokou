@@ -56,6 +56,8 @@ class IdentityAvatar extends ConsumerWidget {
     this.fallbackIcon,
     this.fallbackBackgroundColor,
     this.onTapRing,
+    this.statusRingThickness = 3,
+    this.statusRingGap = 2,
   });
 
   /// `null` pour ce qui n'est pas une personne — un groupe, une chaîne.
@@ -79,6 +81,12 @@ class IdentityAvatar extends ConsumerWidget {
   /// Ouvrir les statuts de cette personne depuis sa photo, comme dans les
   /// messageries où l'anneau est lui-même la porte d'entrée.
   final VoidCallback? onTapRing;
+
+  /// L'épaisseur de l'anneau « statut non vu » et son écart à la photo. Plus
+  /// fins dans un en-tête de discussion, où l'anneau accompagne le nom au
+  /// lieu d'être la porte d'entrée vers les statuts.
+  final double statusRingThickness;
+  final double statusRingGap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -106,8 +114,8 @@ class IdentityAvatar extends ConsumerWidget {
     // L'anneau prend de la place AUTOUR de la photo : sans réduire celle-ci,
     // la ligne de liste s'élargirait quand un statut arrive, et tout le
     // contenu sauterait d'un cran. La photo rétrécit donc du même montant.
-    const epaisseur = 3.0;
-    const ecart = 2.0;
+    final epaisseur = statusRingThickness;
+    final ecart = statusRingGap;
     final tailleInterne = nonVu ? size - 2 * (epaisseur + ecart) : size;
 
     Widget photo = ContactAvatar(

@@ -182,59 +182,6 @@ class _Band extends StatelessWidget {
   }
 }
 
-/// La mention sous le nom, dans l'en-tête — discrète, mais toujours là.
-class EncryptionHeaderLabel extends StatelessWidget {
-  const EncryptionHeaderLabel({super.key, required this.state});
-
-  final ConversationEncryption state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final (icon, text, color) = switch (state) {
-      ConversationEncryption.encrypted => (
-        Icons.lock_outline,
-        l.e2eeEncrypted,
-        AppColors.textSecondary,
-      ),
-      ConversationEncryption.peerHasNoKeys => (
-        Icons.lock_open_outlined,
-        l.e2eeNotEncrypted,
-        AppColors.textSecondary,
-      ),
-      ConversationEncryption.identityChanged => (
-        Icons.warning_amber_rounded,
-        l.e2eeNotEncrypted,
-        AppColors.semanticError,
-      ),
-      // Tant qu'on ne sait pas, on n'affirme RIEN. Afficher « chiffré » par
-      // défaut serait la pire des options : c'est précisément l'affirmation
-      // qu'un attaquant voudrait nous voir faire à sa place.
-      ConversationEncryption.unknown => (null, null, null),
-    };
-    if (icon == null || text == null || color == null) {
-      return const SizedBox.shrink();
-    }
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 11, color: color),
-        const SizedBox(width: 3),
-        // L'en-tête est étroit (nom, boutons d'appel) : « Non chiffré » ou
-        // une traduction plus longue doit s'abréger, pas déborder.
-        Flexible(
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 11, color: color),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// Le message à montrer quand un envoi a été REFUSÉ faute de chiffrement.
 ///
 /// Chaque motif a sa phrase : « échec de l'envoi » ne dirait pas que le

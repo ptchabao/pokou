@@ -92,6 +92,10 @@ void main() {
     testWidgets(
       'le vrai clavier, une fois vu, vaut pour toute l\'application',
       (tester) async {
+        // Un téléphone (la hauteur rendue est bornée à 55 % de l'écran).
+        tester.view.physicalSize = const Size(1080, 2340);
+        tester.view.devicePixelRatio = 2.75;
+        addTearDown(tester.view.reset);
         KeyboardHeight.remember(366);
         KeyboardHeight.remember(40); // un encart minuscule n'est pas un clavier
         late double height;
