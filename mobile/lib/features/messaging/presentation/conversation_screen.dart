@@ -17,8 +17,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/identity/identity_providers.dart'
-    show Presence, presenceProvider;
+import '../../../core/identity/identity_providers.dart' show presenceProvider;
 import '../../../core/ws/ws_client.dart';
 
 import 'package:mime/mime.dart';
@@ -97,6 +96,7 @@ import 'unknown_sender_card.dart';
 import '../../presence/presentation/typing_controller.dart';
 import 'conversation_search_screen.dart';
 import 'bot_widgets.dart';
+import 'chat_header.dart';
 import 'day_separator.dart';
 import 'link_preview_card.dart';
 import 'location_bubble.dart';
@@ -175,22 +175,6 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 
   late final TypingSignal _typing;
   late final WsClient _presenceWs;
-
-  /// « en ligne » ou « vu aujourd'hui à 14:02 » ; `null` quand la personne
-  /// ne partage pas sa présence (ou qu'on ne la connaît pas encore).
-  String? _presenceLabel(Presence? presence) {
-    if (presence == null) return null;
-    if (presence.isOnline == true) return _l.presenceOnlineNow;
-    final seen = presence.lastSeenAt?.toLocal();
-    if (seen == null) return null;
-    final now = DateTime.now();
-    if (seen.year == now.year &&
-        seen.month == now.month &&
-        seen.day == now.day) {
-      return _l.presenceLastSeenToday(DateFormat.Hm().format(seen));
-    }
-    return _l.presenceLastSeenOn(DateFormat.MMMd().format(seen));
-  }
 
   final _scrollController = ScrollController();
 
@@ -313,15 +297,6 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
   /// parcourir le texte à chaque reconstruction de l'écran — y compris
   /// celles qu'un message reçu provoque — serait payé pour rien.
   String _trailingEmoji = '';
-
-  /// La hauteur du clavier, mémorisée pendant qu'il était visible.
-  ///
-  /// Le panneau emoji la reprend, pour que l'ouvrir ne fasse pas sauter
-  /// toute la conversation : sans cela, le clavier disparaît, la vue
-  /// remonte, le panneau apparaît, elle redescend — deux secousses pour un
-  /// geste. 280 est la hauteur moyenne d'un clavier Android, utilisée tant
-  /// qu'on n'en a pas vu un vrai.
-  double _keyboardHeight = 280;
 
   /// Bascule entre le clavier et le panneau emoji.
   ///
@@ -1900,7 +1875,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _rememberKeyboardHeight(context);
+    // À chaque image de l'animation du clavier : `KeyboardHeight` en retient
+    // le sommet, la hauteur que reprendra le panneau emoji.
+    KeyboardHeight.observe(context);
     final state = ref.watch(messagingControllerProvider(_key));
     final starredIds = ref.watch(starredControllerProvider(_starKey));
     ref.watch(pinsControllerProvider(_pinScope));
@@ -2051,176 +2028,76 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
             bottom: !_emojiOpen,
             child: Column(
               children: [
-                Container(
-                  // Barre opaque, et non plus transparente sur le papier
-                  // peint : elle porte le nom du contact, son état de saisie
-                  // et les boutons d'appel — de l'information qui doit rester
-                  // lisible quel que soit le motif qui défile dessous.
-                  color: AppColors.surface,
-                  padding: EdgeInsets.only(
-                    top: MediaQuery.paddingOf(context).top,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                    child: Row(
-                      children: [
-                        _ChatIconButton(
-                          icon: Icons.arrow_back,
-                          onPressed: () => context.canPop()
-                              ? context.pop()
-                              : Navigator.of(context).maybePop(),
-
-                          tooltip: L.of(context).a11yBack,
-                        ),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(AppRadius.md),
-                            onTap: () => _openContactProfile(),
-                            child: Row(
-                              children: [
-                                _AvatarRing(
-                                  size: 36,
-                                  // L'en-tête montre l'anneau et le point
-                                  // comme partout ailleurs : c'est le
-                                  // dernier endroit où l'on devrait avoir
-                                  // à deviner si quelqu'un est joignable.
-                                  child: IdentityAvatar(
-                                    userId: widget.contactUserId,
-                                    avatar: contactAvatar,
-                                    displayName: widget.contactName,
-                                    size: 36,
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              widget.contactName,
-                                              style: TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 16,
-                                                color: AppColors.textPrimary,
-                                              ),
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                          if (isContactVerified) ...[
-                                            const SizedBox(width: 5),
-                                            VerifiedBadge(
-                                              size: 15,
-                                              pro: isContactPro,
-                                            ),
-                                          ],
-                                          if (isContactBot) ...[
-                                            const SizedBox(width: 5),
-                                            const BotPill(),
-                                          ],
-                                        ],
-                                      ),
-                                      // « Discussion à deux · mode preuve
-                                      // actif » (maquette 5b) : prend la place
-                                      // de la ligne de chiffrement tant que le
-                                      // mode preuve est actif — les deux
-                                      // disent une garantie de la discussion,
-                                      // une seule à la fois suffit sous le nom.
-                                      if (proofOn)
-                                        Text(
-                                          _l.proofDirectHeaderSubtitle,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: AppColors.textSecondary,
-                                          ),
-                                        )
-                                      else
-                                        // L'état du chiffrement, sous le nom.
-                                        // Discret quand tout va bien, mais
-                                        // TOUJOURS là : c'est ce qui rend la
-                                        // garantie vérifiable par celui qui
-                                        // écrit, au lieu d'être une promesse
-                                        // faite ailleurs.
-                                        EncryptionHeaderLabel(
-                                          state: _encryption,
-                                        ),
-                                      // « écrit… » sous le nom, à la place
-                                      // qu'occupe le « vu à » dans les autres
-                                      // messageries. Il n'apparaît que
-                                      // lorsqu'il y a quelque chose à dire :
-                                      // une seconde ligne permanente et vide
-                                      // décalerait le nom pour rien.
-                                      if (ref
-                                          .watch(typingProvider)
-                                          .isTyping(
-                                            'contact',
-                                            widget.contactUserId,
-                                          ))
-                                        Text(
-                                          _l.chatsTyping,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: AppColors.accentPrimary,
-                                          ),
-                                        )
-                                      // « en ligne » / « vu à … », tenu à jour
-                                      // par `presence:update` — et seulement
-                                      // si la personne accepte de le dire :
-                                      // le serveur renvoie `null` sinon, et
-                                      // rien ne s'affiche.
-                                      else if (_presenceLabel(
-                                            ref.watch(
-                                              presenceProvider,
-                                            )[widget.contactUserId],
-                                          )
-                                          case final label?)
-                                        Text(
-                                          label,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: AppColors.textSecondary,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        // Pas de loupe dans l'en-tête (Lot 1 · 2b) : la
-                        // recherche passe par le ⋮ et par Infos du contact.
-                        _ChatIconButton(
-                          icon: Icons.call_outlined,
-                          onPressed: () => _startCall(startWithVideo: false),
-
-                          tooltip: L.of(context).a11yVoiceCall,
-                        ),
-                        _ChatIconButton(
-                          icon: Icons.videocam_outlined,
-                          onPressed: () => _startCall(startWithVideo: true),
-
-                          tooltip: L.of(context).a11yVideoCall,
-                        ),
-                        if (!isContactBot)
-                          // Le ⋮ reste un ⋮, mode preuve ou non : l'état du
-                          // mode est déjà dit par son bandeau.
-                          _ChatIconButton(
-                            icon: Icons.more_vert,
-                            onPressed: () =>
-                                _openProofMenu(proofOn, state.messages),
-                            tooltip: L.of(context).a11yMoreOptions,
-                          ),
-                      ],
+                // Lot 1 · 2b (maquette du 21 déc.) : petite photo sans
+                // anneau permanent, le nom, UNE ligne d'état. Le chiffrement
+                // n'y figure plus : l'encadré en tête du fil le dit en
+                // entier (voir chat_header.dart).
+                ChatHeaderBar(
+                  onBack: () => context.canPop()
+                      ? context.pop()
+                      : Navigator.of(context).maybePop(),
+                  backTooltip: L.of(context).a11yBack,
+                  title: ChatHeaderTitle(
+                    onTap: _openContactProfile,
+                    // L'anneau n'apparaît que pour un statut NON VU, fin ;
+                    // « en ligne » est dit par la ligne d'état, pas par un
+                    // point sur la photo.
+                    avatar: IdentityAvatar(
+                      userId: widget.contactUserId,
+                      avatar: contactAvatar,
+                      displayName: widget.contactName,
+                      size: 36,
+                      showPresence: false,
+                      statusRingThickness: 2,
+                      statusRingGap: 1.5,
+                    ),
+                    name: widget.contactName,
+                    badges: [
+                      if (isContactVerified)
+                        VerifiedBadge(size: 15, pro: isContactPro),
+                      if (isContactBot) const BotPill(),
+                      // Le mode preuve garde sa marque à côté du nom quand
+                      // la ligne d'état dit autre chose (présence, saisie).
+                      if (proofOn) const ChatHeaderProofBadge(),
+                    ],
+                    status: directChatStatusLine(
+                      _l,
+                      typing: ref
+                          .watch(typingProvider)
+                          .isTyping('contact', widget.contactUserId),
+                      // « en ligne » / « vu à … », tenu à jour par
+                      // `presence:update` — et seulement si la personne
+                      // accepte de le dire : le serveur renvoie `null`
+                      // sinon, et rien ne s'affiche.
+                      presence: ref.watch(
+                        presenceProvider,
+                      )[widget.contactUserId],
+                      proofOn: proofOn,
                     ),
                   ),
+                  actions: [
+                    // Pas de loupe dans l'en-tête (Lot 1 · 2b) : la
+                    // recherche passe par le ⋮ et par Infos du contact.
+                    ChatHeaderIconButton(
+                      icon: Icons.call_outlined,
+                      onPressed: () => _startCall(startWithVideo: false),
+                      tooltip: L.of(context).a11yVoiceCall,
+                    ),
+                    ChatHeaderIconButton(
+                      icon: Icons.videocam_outlined,
+                      onPressed: () => _startCall(startWithVideo: true),
+                      tooltip: L.of(context).a11yVideoCall,
+                    ),
+                    if (!isContactBot)
+                      // Le ⋮ reste un ⋮, mode preuve ou non : l'état du
+                      // mode est déjà dit par son bandeau.
+                      ChatHeaderIconButton(
+                        icon: Icons.more_vert,
+                        onPressed: () =>
+                            _openProofMenu(proofOn, state.messages),
+                        tooltip: L.of(context).a11yMoreOptions,
+                      ),
+                  ],
                 ),
                 Expanded(
                   // Mode Bouclier "shrine" — pas de couleur, un retrait
@@ -3048,18 +2925,6 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     );
   }
 
-  /// Retient la hauteur du clavier tant qu'il est visible.
-  ///
-  /// Appelé depuis `build` : c'est le seul endroit où `MediaQuery` donne
-  /// l'encart du bas, et il ne vaut que pendant que le clavier est ouvert.
-  void _rememberKeyboardHeight(BuildContext context) {
-    final inset = MediaQuery.viewInsetsOf(context).bottom;
-    if (inset > 120 && inset != _keyboardHeight) {
-      _keyboardHeight = inset;
-    }
-    KeyboardHeight.remember(inset);
-  }
-
   Widget _composerRow(MessagingState state) {
     final busy = state.sending || state.uploading;
     return Row(
@@ -3261,78 +3126,6 @@ class _OrderStatusBubble extends StatelessWidget {
               style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Icône minimaliste de l'en-tête et de la barre de saisie.
-class _ChatIconButton extends StatelessWidget {
-  const _ChatIconButton({required this.icon, this.onPressed, this.tooltip});
-
-  final IconData icon;
-  final VoidCallback? onPressed;
-
-  /// Le libellé lu par un lecteur d'écran, et affiché à l'appui long.
-  ///
-  /// Ces boutons enveloppent un `InkWell` nu : sans lui, TalkBack et
-  /// VoiceOver annoncent « bouton » sans dire lequel. Une seule propriété
-  /// couvre les deux besoins.
-  final String? tooltip;
-
-  @override
-  Widget build(BuildContext context) {
-    final button = Material(
-      color: Colors.transparent,
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        splashColor: AppColors.chatActionGreen.withValues(alpha: 0.3),
-        highlightColor: AppColors.chatActionGreen.withValues(alpha: 0.15),
-        onTap: onPressed,
-        child: SizedBox(
-          width: kMinInteractiveDimension,
-          height: kMinInteractiveDimension,
-          child: Icon(icon, size: 22, color: AppColors.chatIconMuted),
-        ),
-      ),
-    );
-    final label = tooltip;
-    return label == null ? button : Tooltip(message: label, child: button);
-  }
-}
-
-/// Anneau monochrome autour de l'avatar, marqueur visuel de la clé vérifiée.
-class _AvatarRing extends StatelessWidget {
-  const _AvatarRing({required this.child, required this.size});
-
-  final Widget child;
-  final double size;
-
-  static const _ringWidth = 2.0;
-  static const _gap = 2.0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size + (_ringWidth + _gap) * 2,
-      height: size + (_ringWidth + _gap) * 2,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        // Anneau plein, pas dégradé : c'est l'anneau de statut, un signal
-        // d'état binaire (vu / non vu), et un signal ne se nuance pas.
-        color: AppColors.chatAvatarRingStart,
-      ),
-      child: Center(
-        child: Container(
-          width: size + _gap * 2,
-          height: size + _gap * 2,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.surface,
-          ),
-          child: Center(child: child),
         ),
       ),
     );

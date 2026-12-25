@@ -271,6 +271,13 @@ class _KeyboardHandoffState extends State<_KeyboardHandoff>
   /// hauteur : certains téléphones continuent de signaler un encart de
   /// clavier après sa fermeture, et le panneau restait caché derrière la
   /// barre de saisie.
+  ///
+  /// Ce filet ne suffisait pas sur le Galaxy S21 Ultra : la hauteur reçue
+  /// (`height`) y était déjà fausse — la dernière image de la descente du
+  /// clavier, ≈ 130 points, au lieu du clavier entier. Elle vient désormais
+  /// du sommet du clavier (voir `KeyboardHeight`), et ne bouge plus pendant
+  /// le relais : à chaque image, clavier + panneau font bien la même
+  /// hauteur.
   bool _settled = false;
   Timer? _settleTimer;
 

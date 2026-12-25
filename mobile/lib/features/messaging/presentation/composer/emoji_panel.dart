@@ -20,9 +20,9 @@ import '../../../../l10n/app_localizations.dart';
 /// — le clavier disparaît, la vue remonte, le panneau apparaît, elle
 /// redescend. Deux secousses pour un geste.
 ///
-/// Repli à 280 points quand le clavier n'a jamais été ouvert : c'est la
-/// hauteur moyenne d'un clavier Android, assez proche pour que le saut soit
-/// imperceptible.
+/// Quand le clavier n'a jamais été ouvert, une estimation réaliste ; et
+/// dans tous les cas une hauteur bornée, qui laisse voir les catégories et
+/// plusieurs rangées au-dessus de la barre du bas (voir `KeyboardHeight`).
 class EmojiPanel extends StatelessWidget {
   const EmojiPanel({
     super.key,

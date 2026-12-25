@@ -50,6 +50,7 @@ import '../../contacts/presentation/contacts_controller.dart';
 import '../../messaging/data/direct_message_model.dart'
     show MessageReactionSummary, PollData;
 import '../../messaging/presentation/bubble_widgets.dart';
+import '../../messaging/presentation/chat_header.dart';
 import '../../pokoumoji/data/pokoumoji_runtime.dart';
 import '../../pokoumoji/domain/pokoumoji.dart';
 import '../../pokoumoji/presentation/pokoumoji_text_controller.dart';
@@ -169,11 +170,6 @@ class _GroupConversationScreenState
   /// suggestions de stickers.
   String _trailingEmoji = '';
 
-  /// La hauteur du clavier, mémorisée pendant qu'il était visible : le
-  /// panneau la reprend, sinon l'ouvrir ferait sauter toute la
-  /// conversation. 280 est la hauteur moyenne d'un clavier Android, tant
-  /// qu'on n'en a pas vu un vrai.
-  double _keyboardHeight = 280;
   final _scrollController = ScrollController();
 
   /// Même machine à états que le tête-à-tête : la barre d'écriture se
@@ -1053,14 +1049,48 @@ class _GroupConversationScreenState
     _scrollToBottom();
   }
 
-  /// La hauteur du clavier pendant qu'il est visible — le panneau la
-  /// reprendra une fois qu'il aura disparu.
-  void _rememberKeyboardHeight(BuildContext context) {
-    final inset = MediaQuery.viewInsetsOf(context).bottom;
-    if (inset > 120 && inset != _keyboardHeight) {
-      _keyboardHeight = inset;
+  /// La ligne unique sous le nom du groupe.
+  ///
+  /// Discussions · 1 — « 9 membres », et non la liste des prénoms : elle ne
+  /// tient pas sur une ligne passé 4. COM-10 : « Communauté · N membres »
+  /// sous Annonces. COM-22 : le nom de la communauté, qui ramène à son
+  /// accueil.
+  Widget? _groupHeaderStatus(Group? group) {
+    if (group == null) return null;
+    final communityName = group.communityName;
+    if (group.communityId != null && communityName != null) {
+      if (group.isAnnouncement) {
+        return ChatHeaderStatusLine(
+          text: _l.comAnnouncementsHeader(communityName, group.memberCount),
+        );
+      }
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _openCommunity(group),
+        child: Row(
+          children: [
+            Flexible(
+              child: ChatHeaderStatusLine(
+                text: communityName,
+                color: AppColors.accentPrimary,
+                emphasized: true,
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right,
+              size: 14,
+              color: AppColors.accentPrimary,
+            ),
+          ],
+        ),
+      );
     }
-    KeyboardHeight.remember(inset);
+    return ChatHeaderStatusLine(
+      text: group.proofMode
+          // « N membres · mode preuve actif » (maquette 5).
+          ? _l.proofGroupHeaderSubtitle('${group.memberCount}')
+          : _l.groupInvitationMembers(group.members.length),
+    );
   }
 
   /// Le nom d'un auteur, même règle que partout (voir
@@ -2070,10 +2100,10 @@ class _GroupConversationScreenState
     final activePins = ref
         .read(pinsControllerProvider(_pinScope).notifier)
         .active;
-    // Pendant que le clavier est là — c'est le seul moment où sa hauteur
-    // est lisible, et le panneau en aura besoin une fois qu'il aura
-    // disparu.
-    _rememberKeyboardHeight(context);
+    // À chaque reconstruction, donc à chaque image de l'animation du
+    // clavier : `KeyboardHeight` en retient le sommet, que le panneau
+    // reprendra une fois le clavier parti.
+    KeyboardHeight.observe(context);
     _scrollToBottom();
 
     return PopScope(
@@ -2099,168 +2129,60 @@ class _GroupConversationScreenState
             bottom: !_emojiOpen,
             child: Column(
               children: [
-                Container(
-                  color: AppColors.surface,
-                  padding: EdgeInsets.only(
-                    top: MediaQuery.paddingOf(context).top,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                    child: Row(
-                      children: [
-                        _ChatIconButton(
-                          icon: Icons.arrow_back,
-                          onPressed: () => Navigator.of(context).maybePop(),
-
-                          tooltip: L.of(context).a11yBack,
-                        ),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(AppRadius.md),
-                            onTap: () => _showGroupSheet(group),
-                            child: Row(
-                              children: [
-                                // La photo du groupe : elle n'apparaissait
-                                // pas, l'en-tête montrait toujours l'icône.
-                                group?.avatar != null
-                                    ? ContactAvatar(
-                                        avatar: group!.avatar,
-                                        displayName: group.name,
-                                        size: 36,
-                                      )
-                                    : Container(
-                                        width: 36,
-                                        height: 36,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AppColors.surfaceElevated,
-                                        ),
-                                        child: Icon(
-                                          Icons.groups,
-                                          size: 20,
-                                          color: AppColors.textMuted,
-                                        ),
-                                      ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        group?.name ?? widget.groupName,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 16,
-                                          color: AppColors.textPrimary,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      // Discussions · 1 — « 9 membres », et
-                                      // non la liste des prénoms : elle ne
-                                      // tient pas sur une ligne passé 4.
-                                      if (group != null &&
-                                          group.communityId != null &&
-                                          group.communityName != null)
-                                        // COM-10 : « Communauté · N membres » sous
-                                        // Annonces. COM-22 : le nom de la
-                                        // communauté, qui ramène à son accueil.
-                                        GestureDetector(
-                                          behavior: HitTestBehavior.opaque,
-                                          onTap: group.isAnnouncement
-                                              ? null
-                                              : () => _openCommunity(group),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Flexible(
-                                                child: Text(
-                                                  group.isAnnouncement
-                                                      ? _l.comAnnouncementsHeader(
-                                                          group.communityName!,
-                                                          group.memberCount,
-                                                        )
-                                                      : group.communityName!,
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: TextStyle(
-                                                    color: group.isAnnouncement
-                                                        ? AppColors
-                                                              .textSecondary
-                                                        : AppColors
-                                                              .accentPrimary,
-                                                    fontSize: 11,
-                                                    fontWeight:
-                                                        group.isAnnouncement
-                                                        ? FontWeight.w400
-                                                        : FontWeight.w600,
-                                                  ),
-                                                ),
-                                              ),
-                                              if (!group.isAnnouncement)
-                                                const Icon(
-                                                  Icons.chevron_right,
-                                                  size: 14,
-                                                  color:
-                                                      AppColors.accentPrimary,
-                                                ),
-                                            ],
-                                          ),
-                                        )
-                                      else if (group != null)
-                                        Text(
-                                          group.proofMode
-                                              // « N membres · mode preuve
-                                              // actif » (maquette 5).
-                                              ? _l.proofGroupHeaderSubtitle(
-                                                  '${group.memberCount}',
-                                                )
-                                              : _l.groupInvitationMembers(
-                                                  group.members.length,
-                                                ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            color: AppColors.textSecondary,
-                                            fontSize: 11,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                // Discussions · 1 (maquette du 21 déc.) : la photo du
+                // groupe, son nom, UNE ligne (« 9 membres »). Même en-tête
+                // qu'en tête-à-tête (voir chat_header.dart).
+                ChatHeaderBar(
+                  onBack: () => Navigator.of(context).maybePop(),
+                  backTooltip: L.of(context).a11yBack,
+                  title: ChatHeaderTitle(
+                    onTap: () => _showGroupSheet(group),
+                    // La photo du groupe : elle n'apparaissait pas,
+                    // l'en-tête montrait toujours l'icône.
+                    avatar: group?.avatar != null
+                        ? ContactAvatar(
+                            avatar: group!.avatar,
+                            displayName: group.name,
+                            size: 36,
+                          )
+                        : Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.surfaceElevated,
+                            ),
+                            child: Icon(
+                              Icons.groups,
+                              size: 20,
+                              color: AppColors.textMuted,
                             ),
                           ),
-                        ),
-                        // Vidéo puis audio, dans l'ordre de la maquette.
-                        _ChatIconButton(
-                          icon: Icons.videocam_outlined,
-                          onPressed: _startingCall
-                              ? null
-                              : () => _startOrJoinCall(withVideo: true),
-
-                          tooltip: L.of(context).a11yVideoCall,
-                        ),
-                        _ChatIconButton(
-                          icon: Icons.call_outlined,
-                          onPressed: _startingCall
-                              ? null
-                              : () => _startOrJoinCall(withVideo: false),
-
-                          tooltip: L.of(context).a11yVoiceCall,
-                        ),
-                        _ChatIconButton(
-                          icon: Icons.more_vert,
-                          onPressed: () => _showGroupSheet(group),
-
-                          tooltip: L.of(context).a11yMoreOptions,
-                        ),
-                      ],
-                    ),
+                    name: group?.name ?? widget.groupName,
+                    status: _groupHeaderStatus(group),
                   ),
+                  actions: [
+                    // Vidéo puis audio, dans l'ordre de la maquette.
+                    ChatHeaderIconButton(
+                      icon: Icons.videocam_outlined,
+                      onPressed: _startingCall
+                          ? null
+                          : () => _startOrJoinCall(withVideo: true),
+                      tooltip: L.of(context).a11yVideoCall,
+                    ),
+                    ChatHeaderIconButton(
+                      icon: Icons.call_outlined,
+                      onPressed: _startingCall
+                          ? null
+                          : () => _startOrJoinCall(withVideo: false),
+                      tooltip: L.of(context).a11yVoiceCall,
+                    ),
+                    ChatHeaderIconButton(
+                      icon: Icons.more_vert,
+                      onPressed: () => _showGroupSheet(group),
+                      tooltip: L.of(context).a11yMoreOptions,
+                    ),
+                  ],
                 ),
                 const OfflineBanner(),
                 GroupKoryBanner(groupId: widget.groupId),
@@ -2875,41 +2797,6 @@ class _ActiveCallBanner extends ConsumerWidget {
         ),
       ),
     );
-  }
-}
-
-/// Icône minimaliste de l'en-tête et de la barre de saisie (copie locale de
-/// celle de conversation_screen.dart, privée à ce fichier là-bas).
-class _ChatIconButton extends StatelessWidget {
-  const _ChatIconButton({required this.icon, this.onPressed, this.tooltip});
-
-  final IconData icon;
-  final VoidCallback? onPressed;
-
-  /// Le libellé lu par un lecteur d'écran, et affiché à l'appui long.
-  ///
-  /// Ces boutons enveloppent un `InkWell` nu : sans lui, TalkBack et
-  /// VoiceOver annoncent « bouton » sans dire lequel. Une seule propriété
-  /// couvre les deux besoins.
-  final String? tooltip;
-
-  @override
-  Widget build(BuildContext context) {
-    final button = Material(
-      color: Colors.transparent,
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onPressed,
-        child: SizedBox(
-          width: kMinInteractiveDimension,
-          height: kMinInteractiveDimension,
-          child: Icon(icon, size: 22, color: AppColors.chatIconMuted),
-        ),
-      ),
-    );
-    final label = tooltip;
-    return label == null ? button : Tooltip(message: label, child: button);
   }
 }
 
