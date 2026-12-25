@@ -1632,6 +1632,13 @@ enum LinkScanError { invalidCode, expired, alreadyUsed, tooManyDevices, notPrima
 
 ## 14. Questions ouvertes pour le propriétaire
 
+> **Décisions du propriétaire (25 décembre 2026).** Les 16 recommandations
+> ci-dessous sont validées telles quelles. Pour la question 8, la décision est
+> de **remplacer** les Sender Keys de `libsignal_protocol_dart` par une
+> construction sur `package:cryptography` (Apache-2.0), en chantier séparé
+> lancé tout de suite, sans attendre l'étape 3. Le lancement des étapes 0 et 1
+> attend la relecture de ce document par le propriétaire.
+
 1. **Déconnecter les compagnons si le téléphone est inactif depuis 14 jours ?**
    Recommandation : **oui**. Seul le téléphone re-signe la liste et la garde
    fraîche (30 jours), et c'est la règle de WhatsApp. Sans elle, un téléphone
