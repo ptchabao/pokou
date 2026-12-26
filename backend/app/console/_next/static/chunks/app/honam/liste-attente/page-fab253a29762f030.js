@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[1228],{3299:(e,s,t)=>{Promise.resolve().then(t.bind(t,37139))},37139:(e,s,t)=>{"use strict";t.r(s),t.d(s,{default:()=>u});var n=t(66090),r=t(6065);function u(){return(0,n.jsx)(r.n,{tab:"waitlist"})}}},e=>{e.O(0,[8923,8637,5999,7738,6909,1503,2606,6065,7747,7732,7358],()=>e(e.s=3299)),_N_E=e.O()}]);

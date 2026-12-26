@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[2746],{87673:(e,s,r)=>{"use strict";r.r(s),r.d(s,{default:()=>t});var n=r(66090),u=r(6065);function t(){return(0,n.jsx)(u.n,{tab:"couriers"})}},97917:(e,s,r)=>{Promise.resolve().then(r.bind(r,87673))}},e=>{e.O(0,[8923,8637,5999,7738,6909,1503,2606,6065,7747,7732,7358],()=>e(e.s=97917)),_N_E=e.O()}]);
