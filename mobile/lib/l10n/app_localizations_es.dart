@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4100,8 +4101,7 @@ class LEs extends L {
       locale: localeName,
       other:
           '$count mensajes retenidos por el Modo Escudo: desliza hacia abajo para verlos',
-      one:
-          '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
+      one: '1 mensaje retenido por el Modo Escudo: desliza hacia abajo para verlo',
     );
     return '$_temp0';
   }
@@ -6002,7 +6002,7 @@ class LEs extends L {
 
   @override
   String get certPaymentNote =>
-      'Pago con CashPay. Factura disponible en tu cuenta.';
+      'Pago seguro en pokou.app. Factura disponible en tu cuenta.';
 
   @override
   String certVerifyAndPay(String amount) {
@@ -12061,7 +12061,7 @@ class LEs extends L {
   String get offiChoose => 'Elegir este plan';
 
   @override
-  String get offiPaidByCashPay => 'Pago por CashPay: mobile money o tarjeta';
+  String get offiPaidByCashPay => 'Pago en pokou.app: mobile money o tarjeta';
 
   @override
   String offiFreeMonths(int months) {
@@ -13060,7 +13060,7 @@ class LEs extends L {
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'Pagar $amount por CashPay';
+    return 'Pagar $amount';
   }
 
   @override
@@ -15003,8 +15003,7 @@ class LEs extends L {
       locale: localeName,
       other:
           'Recibes $count carreras gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
-      one:
-          'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
+      one: 'Recibes 1 carrera gratis cuando tu amigo termina su primera entrega. La invitación solo llega a mayores de 18 años, en una ciudad donde Honam está abierto.',
     );
     return '$_temp0';
   }
@@ -15143,12 +15142,11 @@ class LEs extends L {
   String get officineRegBenefitCouriers => 'Los repartidores Honam de su zona';
 
   @override
-  String get officineRegBenefitInvoices =>
-      'Facturas CashPay para su contabilidad';
+  String get officineRegBenefitInvoices => 'Facturas para su contabilidad';
 
   @override
   String get officineRegNoPaymentYet =>
-      'Ningún pago antes de la verificación de su farmacia. Después paga con CashPay: mobile money o tarjeta.';
+      'Ningún pago antes de la verificación de su farmacia. Después paga en pokou.app: mobile money o tarjeta.';
 
   @override
   String get officineRegSend => 'Enviar para verificación';
@@ -15189,7 +15187,7 @@ class LEs extends L {
 
   @override
   String officineRegPaymentAmount(String amount) {
-    return '$amount con IVA por CashPay';
+    return '$amount con IVA';
   }
 
   @override

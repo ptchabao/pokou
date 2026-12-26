@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { IconLock } from "@tabler/icons-react"
 import { toast } from "sonner"
 
@@ -28,11 +29,6 @@ type Pricing = {
 
 /** Mêmes formats que ceux que l'API exige. */
 const PATTERNS: Record<string, { re: RegExp; hint: string }> = {
-  semoa_login: { re: /^\S{1,255}$/, hint: "Sans espace" },
-  semoa_api_key: { re: /^\S{4,255}$/, hint: "4 caractères au moins, sans espace" },
-  semoa_api_reference: { re: /^\S{1,255}$/, hint: "Sans espace" },
-  semoa_gateway_id: { re: /^\d{1,9}$/, hint: "Un nombre" },
-  semoa_webhook_secret: { re: /^[A-Za-z0-9_-]{16,255}$/, hint: "16 caractères au moins : lettres, chiffres, - et _" },
   twilio_verify_service_sid: { re: /^VA[0-9a-fA-F]{32}$/, hint: "VA suivi de 32 caractères hexadécimaux" },
 }
 
@@ -97,7 +93,8 @@ export default function SettingsPage() {
     <ConsoleShell title="Réglages système" permission="settings.manage">
       <p className="text-sm text-muted-foreground">
         Réglages lus par l&apos;API à chaque usage : un changement s&apos;applique sans redéploiement. Les valeurs
-        secrètes ne sont jamais réaffichées, même masquées ; on peut seulement les remplacer.
+        secrètes ne sont jamais réaffichées, même masquées ; on peut seulement les remplacer. Les clés PayDunya
+        (mobile money) se règlent sur la page <Link className="underline" href="/paiements/">Paiements</Link>.
       </p>
       {data.error && <p className="text-sm text-destructive">{data.error}</p>}
       {!data.data && !data.error && <p className="text-sm text-muted-foreground">Chargement…</p>}

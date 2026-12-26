@@ -2,7 +2,7 @@
 
 **Même réserve que Social Tax, en plus lourde** : le partage de revenus
 annoncé au créateur (70 %) suppose un virement sortant vers son Mobile
-Money, que Pokou n'a jamais fait et que le contrat Semoa actuel ne prévoit
+Money, que Pokou n'a jamais fait et que le contrat PayDunya actuel ne prévoit
 pas. Ici, `GET /vip/earnings` calcule et EXPOSE la somme due, sans
 prétendre la verser. Tant que le reversement n'est pas contractualisé, le
 module reste raisonnablement ouvert côté équipe.

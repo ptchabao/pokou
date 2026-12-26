@@ -1,12 +1,12 @@
-"""Rappels des prestataires de paiement (Semoa, PayDunya, Stripe).
+"""Rappels des prestataires de paiement : PayDunya (mobile money), Stripe
+(carte) — et, pour un temps, Semoa.
 
-Une commande Semoa porte son URL de rappel (voir
-services/payments/semoa_client.py::build_callback_url) : c'est ici qu'elle
-aboutit, et c'est le SEUL chemin par lequel un paiement est confirmé — boost,
-publicité, dossier vendeur, certification de chaîne, modules payants,
-recharge Pokou Business.
+Un webhook n'a d'effet qu'après vérification de son origine, et c'est
+`confirm_payment` qui pose l'effet (boost, publicité, dossier vendeur,
+certification de chaîne, modules payants, recharge Pokou Business…).
 """
 import hmac
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
@@ -16,6 +16,7 @@ from app.services import settings_service
 from app.services.marketplace import marketplace_monetization_service
 
 router = APIRouter(prefix="/webhooks", tags=["webhooks"])
+logger = logging.getLogger(__name__)
 
 _PAID_STATUSES = {"paid", "success", "completed", "confirmed"}
 
@@ -33,15 +34,42 @@ def _verify_webhook_secret(db: Session, request: Request) -> None:
         raise HTTPException(status_code=401, detail="Signature webhook invalide")
 
 
+# ── Semoa : SURSIS JUSQU'AU 25 JANVIER 2027, PUIS À RETIRER ──────────────
+#
+# Semoa (CashPay) a été remplacé par PayDunya le 26 décembre 2026 : plus
+# aucun paiement ne part chez Semoa (client supprimé, réglages retirés de la
+# console). Cette route reste 30 jours, pour une seule raison : une commande
+# Semoa ouverte AVANT la bascule peut encore être réglée par l'acheteur, et
+# Semoa rappelle son webhook en cas de doute ; la retirer tout de suite
+# perdrait la confirmation d'un argent déjà débité. Elle ne confirme donc
+# QUE un paiement Semoa existant, encore en attente — jamais un paiement
+# d'un autre fournisseur, ni un nouveau.
+#
+# À RETIRER après le 25 janvier 2027 : cette route, `_verify_webhook_secret`,
+# `_PAID_STATUSES`, le réglage `semoa_webhook_secret` en base et la ligne
+# correspondante de docs/paiements.md. Les paiements Semoa historiques
+# restent lisibles (colonne `provider` = « semoa »).
+SEMOA_WEBHOOK_SUNSET = "2027-01-25"
+
+
 @router.post("/marketplace-payment/semoa")
 async def semoa_marketplace_payment_webhook(request: Request, db: Session = Depends(get_db)):
-    """Confirme un paiement Mobile Money."""
+    """Confirme un paiement Semoa DÉJÀ en cours (voir le sursis ci-dessus)."""
+    from app.models import MarketplacePayment
+
     _verify_webhook_secret(db, request)
     body = await request.json()
     reference = body.get("reference") or body.get("order_reference") or request.query_params.get("reference")
     status_value = str(body.get("status") or "").lower()
     if not reference:
         raise HTTPException(status_code=400, detail="reference manquante")
+    payment = db.query(MarketplacePayment).filter(MarketplacePayment.provider_reference == str(reference)).first()
+    if payment is None or payment.provider != "semoa" or str(reference).startswith("test-payment-"):
+        # Pas un paiement Semoa : cette route n'a rien à y faire.
+        logger.warning("Webhook Semoa pour une référence inconnue ou non Semoa : %s", str(reference)[:80])
+        raise HTTPException(status_code=404, detail="Paiement Semoa introuvable")
+    if payment.status != "PENDING":
+        return {"status": payment.status.lower(), "payment_id": payment.id, "already_processed": True}
     if status_value and status_value not in _PAID_STATUSES:
         return {"status": "ignored", "reason": f"payment status is '{status_value}'"}
     # Le nom du titulaire du wallet, s'il est renvoyé : c'est lui qui vérifie
@@ -63,8 +91,8 @@ async def semoa_marketplace_payment_webhook(request: Request, db: Session = Depe
 
 # ── Stripe et PayDunya (voir services/payments/ et docs/paiements.md) ────
 #
-# Même règle que Semoa : un webhook n'a d'effet qu'après vérification de sa
-# signature, et c'est `confirm_payment` qui pose l'effet. Idempotence par
+# Un webhook n'a d'effet qu'après vérification de sa signature, et c'est
+# `confirm_payment` qui pose l'effet. Idempotence par
 # identifiant d'évènement (table payment_webhook_events).
 
 
@@ -76,8 +104,17 @@ def _apply(db: Session, event) -> dict:
         return checkout.apply_event(db, event)
     except PaymentProviderError as exc:
         # Le fournisseur n'a pas pu confirmer (relecture PayDunya en échec) :
-        # 503 pour qu'il rappelle plus tard. L'évènement n'est pas retenu.
+        # 503 pour qu'il rappelle plus tard. L'évènement n'est pas retenu —
+        # effacé explicitement : sous SQLite, la libération du point de
+        # sauvegarde qui l'a inscrit peut l'avoir déjà validé.
         db.rollback()
+        if getattr(event, "event_id", None):
+            from app.models import PaymentWebhookEvent
+
+            db.query(PaymentWebhookEvent).filter(
+                PaymentWebhookEvent.provider == event.provider,
+                PaymentWebhookEvent.event_id == event.event_id[:255]).delete(synchronize_session=False)
+            db.commit()
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
@@ -124,7 +161,8 @@ async def paydunya_webhook(request: Request, db: Session = Depends(get_db)):
 
     body = await request.body()
     try:
-        event = paydunya_client.provider.parse_webhook(body, request.headers)
+        event = paydunya_client.provider.parse_webhook(body, request.headers, db)
     except WebhookVerificationError as exc:
+        logger.warning("IPN PayDunya refusée : %s", exc)
         raise HTTPException(status_code=401, detail=str(exc)) from exc
     return _apply(db, event)

@@ -74,7 +74,7 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
     # Togo et se lisent de la même façon que dans les maquettes.
     "FR": {
         "test_only": True,
-        #: Paiements SIMULÉS (aucun appel à Semoa, aucun débit) : l'effet du
+        #: Paiements SIMULÉS (aucun appel au fournisseur, aucun débit) : l'effet du
         #: paiement est posé tout de suite, et la réponse le signale
         #: (`test_mode`). Jamais pour un pays de lancement : voir
         #: `simulated_payments_enabled`.

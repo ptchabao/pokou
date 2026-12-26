@@ -67,4 +67,7 @@ def payment_json(payment: MarketplacePayment) -> dict:
         "payment_url": payment.payment_url,
         # Pays de test : paiement simulé, déjà confirmé, sans page à ouvrir.
         "test_mode": bool((payment.metadata_json or {}).get("test_mode")),
+        # Paiement non ouvert : la raison, en clair (« Paiement mobile money
+        # momentanément indisponible »…).
+        "error": (payment.metadata_json or {}).get("error") if payment.status == "FAILED" else None,
     }

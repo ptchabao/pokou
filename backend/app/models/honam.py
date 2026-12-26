@@ -4,7 +4,7 @@ Pokou ne touche jamais l'argent des médicaments ni des courses : le patient
 paie l'officine de wallet à wallet, l'officine paie le coursier de la même
 façon (BM-09). Pokou encaisse seulement ce que les professionnels lui
 doivent — abonnement d'officine, crédit par commande, adhésion et packs des
-coursiers — par CashPay.
+coursiers — sur pokou.app (PayDunya pour le mobile money, Stripe pour la carte).
 
 Les officines sont présentées au format ANNUAIRE (BM-12) : mêmes champs pour
 toutes, triées par distance, sans aucune mise en avant. Les Ordres des

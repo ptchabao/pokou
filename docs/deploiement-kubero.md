@@ -51,7 +51,7 @@ section 7.
 - **Kafka**, facultatif : celui de `deploy/k8s/kafka` (Strimzi). Sans Kafka,
   les évènements restent en base et le worker est mis à 0.
 - Les comptes externes de [mise-en-service.md](mise-en-service.md) : Twilio,
-  Firebase, LiveKit, CashPay.
+  Firebase, LiveKit, PayDunya, Stripe.
 
 ## 3. Créer le pipeline dans Kubero
 

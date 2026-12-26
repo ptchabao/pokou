@@ -160,7 +160,7 @@ class OfficineRepository {
       CounterPhone.fromJson((p as Map).cast<String, dynamic>()),
   ];
 
-  /// Ouvre un paiement CashPay ; renvoie la réponse du serveur : l'adresse
+  /// Ouvre un paiement (page pokou.app) ; renvoie la réponse du serveur : l'adresse
   /// de la page de paiement (`payment_url`), ou `test_mode` quand le pays de
   /// test a simulé le paiement (abonnement déjà actif).
   Future<Map<String, dynamic>> subscribe(String plan) async =>

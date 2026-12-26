@@ -5,8 +5,8 @@ Le parcours (écrans de la section 9.5 du cahier des charges) :
 1. **Essai** : le mode preuve s'ouvre aussitôt, le badge non (CERT-11). Un
    badge s'affiche à côté d'un nom ; il ne peut le faire que si quelqu'un a
    vérifié ce nom, et c'est le paiement qui le vérifie.
-2. **Paiement** CashPay (Semoa) : le webhook renvoie le nom du titulaire du
-   wallet. Il est comparé au nom affiché.
+2. **Paiement** mobile money (PayDunya) : la confirmation renvoie le nom du payeur
+   (`customer.name`). Il est comparé au nom affiché.
 3. **Noms concordants** : badge actif. **Noms différents** : le badge
    attend, et la personne corrige le nom qu'elle a saisi. Le nom du
    titulaire n'est JAMAIS montré (maquette « 2b. Noms différents ») : le

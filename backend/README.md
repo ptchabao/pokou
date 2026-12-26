@@ -62,5 +62,5 @@ facturation de Pokou Business, purge des statuts expirés.
 | Firebase | `FCM_ENABLED`, `FIREBASE_CREDENTIALS_*` | notifications push |
 | LiveKit Cloud | `LIVEKIT_*` | appels audio/vidéo |
 | S3 / MinIO | `S3_*` | pièces jointes |
-| Semoa | réglages système `semoa_*`, `PUBLIC_API_URL` | Mobile Money |
+| PayDunya | console → Paiements (`paydunya_*`), repli `PAYDUNYA_*`, `PUBLIC_API_URL` | Mobile Money |
 | Ollama / Gemini / Groq… | `OLLAMA_*`, `GEMINI_*`… | Mode Bouclier |

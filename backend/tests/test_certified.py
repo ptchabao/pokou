@@ -44,14 +44,9 @@ def client():
 
 @pytest.fixture(autouse=True)
 def stub_mobile_money():
-    from app.services.marketplace import marketplace_monetization_service as service
+    from tests.paydunya_stub import simulated_paydunya
 
-    with patch.object(service, "semoa_client") as gateway:
-        gateway.create_order.side_effect = lambda db, **kw: {
-            "order_reference": kw["merchant_reference"],
-            "payment_url": "https://exemple.test/payer",
-        }
-        gateway.build_callback_url.return_value = "https://exemple.test/webhook"
+    with simulated_paydunya() as gateway:
         yield gateway
 
 
@@ -189,8 +184,8 @@ def test_payer_avec_un_autre_wallet(client, stub_mobile_money):
     ok = client.post("/api/v1/certified/subscribe",
                      json={"plan": "PARTICULIER_MONTHLY", "wallet_phone": "99 00 00 12"}, headers=headers)
     assert ok.status_code == 200
-    # La commande CashPay part au nom du wallet choisi, pas du compte.
-    assert stub_mobile_money.create_order.call_args.kwargs["client_phone"] == "+22899000012"
+    # La facture PayDunya part au nom du wallet choisi, pas du compte.
+    assert stub_mobile_money.create_invoice.call_args.args[0]["invoice"]["customer"]["phone"] == "+22899000012"
 
 
 def test_facture_du_dernier_paiement(client):

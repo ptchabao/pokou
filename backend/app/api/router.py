@@ -14,7 +14,7 @@ from app.api.v1.e2ee_retry import e2ee_retry
 from app.api.v1.notifications import notifications as service_notifications
 from app.api.v1.backup import backup as user_backup
 from app.api.v1.admin import admin as admin_space
-from app.api.v1.admin import admin_config
+from app.api.v1.admin import admin_config, admin_payments
 from app.api.v1.admin import accounting as accounting_admin, accounting_ops as accounting_ops_admin
 from app.api.v1.admin import admin_services
 from app.api.v1.admin import projects as admin_projects
@@ -94,6 +94,7 @@ for router in (
     user_backup.router,
     admin_space.router,
     admin_config.router,
+    admin_payments.router,
     accounting_admin.router,
     accounting_ops_admin.router,
     media.router,

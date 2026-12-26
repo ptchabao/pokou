@@ -10476,7 +10476,7 @@ abstract class L {
   /// No description provided for @certPaymentNote.
   ///
   /// In fr, this message translates to:
-  /// **'Paiement par CashPay. Facture disponible dans ton compte.'**
+  /// **'Paiement sécurisé sur pokou.app. Facture disponible dans ton compte.'**
   String get certPaymentNote;
 
   /// No description provided for @certVerifyAndPay.
@@ -19954,7 +19954,7 @@ abstract class L {
   /// No description provided for @offiPaidByCashPay.
   ///
   /// In fr, this message translates to:
-  /// **'Paiement par CashPay : mobile money ou carte'**
+  /// **'Paiement sur pokou.app : mobile money ou carte'**
   String get offiPaidByCashPay;
 
   /// No description provided for @offiFreeMonths.
@@ -21532,7 +21532,7 @@ abstract class L {
   /// No description provided for @courierPayByCashPay.
   ///
   /// In fr, this message translates to:
-  /// **'Payer {amount} par CashPay'**
+  /// **'Payer {amount}'**
   String courierPayByCashPay(String amount);
 
   /// No description provided for @courierPending.
@@ -24814,13 +24814,13 @@ abstract class L {
   /// No description provided for @officineRegBenefitInvoices.
   ///
   /// In fr, this message translates to:
-  /// **'Factures CashPay pour votre comptabilité'**
+  /// **'Factures pour votre comptabilité'**
   String get officineRegBenefitInvoices;
 
   /// No description provided for @officineRegNoPaymentYet.
   ///
   /// In fr, this message translates to:
-  /// **'Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite par CashPay : mobile money ou carte.'**
+  /// **'Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite sur pokou.app : mobile money ou carte.'**
   String get officineRegNoPaymentYet;
 
   /// No description provided for @officineRegSend.
@@ -24880,7 +24880,7 @@ abstract class L {
   /// No description provided for @officineRegPaymentAmount.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} TTC par CashPay'**
+  /// **'{amount} TTC'**
   String officineRegPaymentAmount(String amount);
 
   /// No description provided for @officineRegPrepareNote.

@@ -2819,7 +2819,7 @@
     }
   },
   "certTotalLabel": "Total",
-  "certPaymentNote": "Paiement par CashPay. Facture disponible dans ton compte.",
+  "certPaymentNote": "Paiement sécurisé sur pokou.app. Facture disponible dans ton compte.",
   "certVerifyAndPay": "Vérifier et payer {amount}",
   "@certVerifyAndPay": {
     "placeholders": {
@@ -7010,7 +7010,7 @@
   },
   "offiRenewNow": "Renouveler maintenant",
   "offiChoose": "Choisir cette formule",
-  "offiPaidByCashPay": "Paiement par CashPay : mobile money ou carte",
+  "offiPaidByCashPay": "Paiement sur pokou.app : mobile money ou carte",
   "offiFreeMonths": "{months} mois offerts",
   "@offiFreeMonths": {
     "placeholders": {
@@ -7904,7 +7904,7 @@
       }
     }
   },
-  "courierPayByCashPay": "Payer {amount} par CashPay",
+  "courierPayByCashPay": "Payer {amount}",
   "@courierPayByCashPay": {
     "placeholders": {
       "amount": {
@@ -9392,8 +9392,8 @@
   "officineRegBenefitVisible": "Votre pharmacie visible des patients proches",
   "officineRegBenefitPrescriptions": "Ordonnances et devis sur téléphone",
   "officineRegBenefitCouriers": "Les coursiers Honam de votre zone",
-  "officineRegBenefitInvoices": "Factures CashPay pour votre comptabilité",
-  "officineRegNoPaymentYet": "Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite par CashPay : mobile money ou carte.",
+  "officineRegBenefitInvoices": "Factures pour votre comptabilité",
+  "officineRegNoPaymentYet": "Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite sur pokou.app : mobile money ou carte.",
   "officineRegSend": "Envoyer pour vérification",
   "officineRegPendingTitle": "Vérification en cours",
   "officineRegPendingText": "Le support de Pokou vérifie votre autorisation et votre compte Mobile Money sous {hours} h. Vous recevez une notification dès la décision.",
@@ -9444,7 +9444,7 @@
       }
     }
   },
-  "officineRegPaymentAmount": "{amount} TTC par CashPay",
+  "officineRegPaymentAmount": "{amount} TTC",
   "@officineRegPaymentAmount": {
     "placeholders": {
       "amount": {

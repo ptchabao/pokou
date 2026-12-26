@@ -437,7 +437,7 @@ class HonamRepository {
     Map<String, dynamic>? body,
   }) => _api.post('/honam/courier/rides/$id/$action', body: body ?? const {});
 
-  /// Ouvre un paiement CashPay ; renvoie la réponse du serveur
+  /// Ouvre un paiement (page pokou.app) ; renvoie la réponse du serveur
   /// (`payment_url`, ou `test_mode` pour un paiement simulé).
   Future<Map<String, dynamic>> pay(
     String path, {

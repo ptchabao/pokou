@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5982,7 +5983,7 @@ class LEn extends L {
 
   @override
   String get certPaymentNote =>
-      'Payment by CashPay. Invoice available in your account.';
+      'Secure payment on pokou.app. Invoice available in your account.';
 
   @override
   String certVerifyAndPay(String amount) {
@@ -12015,7 +12016,7 @@ class LEn extends L {
   String get offiChoose => 'Choose this plan';
 
   @override
-  String get offiPaidByCashPay => 'Paid with CashPay: mobile money or card';
+  String get offiPaidByCashPay => 'Paid on pokou.app: mobile money or card';
 
   @override
   String offiFreeMonths(int months) {
@@ -13012,7 +13013,7 @@ class LEn extends L {
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'Pay $amount with CashPay';
+    return 'Pay $amount';
   }
 
   @override
@@ -14951,8 +14952,7 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one:
-          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -15091,11 +15091,11 @@ class LEn extends L {
   String get officineRegBenefitCouriers => 'Honam couriers in your area';
 
   @override
-  String get officineRegBenefitInvoices => 'CashPay invoices for your accounts';
+  String get officineRegBenefitInvoices => 'Invoices for your accounts';
 
   @override
   String get officineRegNoPaymentYet =>
-      'No payment before your pharmacy is verified. You then pay with CashPay: mobile money or card.';
+      'No payment before your pharmacy is verified. You then pay on pokou.app: mobile money or card.';
 
   @override
   String get officineRegSend => 'Send for verification';
@@ -15136,7 +15136,7 @@ class LEn extends L {
 
   @override
   String officineRegPaymentAmount(String amount) {
-    return '$amount incl. VAT via CashPay';
+    return '$amount incl. VAT';
   }
 
   @override

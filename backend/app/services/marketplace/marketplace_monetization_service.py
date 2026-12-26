@@ -6,7 +6,6 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from app.models import ChannelCertificationApplication, MarketplaceAd, MarketplaceBoost, MarketplacePayment, MarketplaceProduct, SellerVerificationApplication, User
-from app.services.payments import semoa_client
 
 logger = logging.getLogger(__name__)
 
@@ -98,12 +97,13 @@ def create_payment(
       numériques se règlent sur le site, pas dans l'appli.
     - `method` donné (« mobile_money » | « card »), ou mode « direct » : la
       session est ouverte tout de suite chez le fournisseur — carte →
-      Stripe ; mobile money → PayDunya, ou Semoa tant que PayDunya n'est pas
-      configuré.
+      Stripe ; mobile money → PayDunya, seul fournisseur. Sans PayDunya
+      configuré, le paiement échoue avec un message clair (`error`),
+      journalisé — jamais de repli silencieux.
     """
     from app.core.config import get_settings
-    from app.services.payments import checkout, paydunya_client
-    from app.services.payments.base import METHOD_MOBILE_MONEY
+    from app.services.payments import checkout
+    from app.services.payments.base import METHOD_MOBILE_MONEY, PaymentProviderError
 
     if not user.phone:
         raise ValueError("Un numéro de téléphone est nécessaire pour Mobile Money")
@@ -121,17 +121,17 @@ def create_payment(
     db.add(payment)
     db.flush()
     if test_mode:
-        # COMPTE OU PAYS DE TEST : aucun appel à Semoa, aucun débit. Le paiement est
+        # COMPTE OU PAYS DE TEST : aucun appel au fournisseur, aucun débit. Le paiement est
         # confirmé ici, par le même chemin que le webhook signé — l'effet
         # (abonnement, crédit, badge) est donc exactement celui d'un vrai
         # paiement. `test_mode` le signale à l'app, qui l'affiche.
+        payment.provider = "test"
         payment.provider_reference = f"test-payment-{payment.id}"
         db.flush()
         logger.warning("Paiement SIMULÉ (compte ou pays de test) %s : %s, %s FCFA", payment.id, kind, amount)
         confirm_payment(db, payment.provider_reference)
         db.refresh(payment)
         return payment
-    payer_phone = client_phone or user.phone
     payment.metadata_json = {**metadata, "checkout_label": description[:200],
                              **({"checkout_phone": client_phone} if client_phone else {})}
     if method is None and get_settings().payment_checkout_mode == "web":
@@ -142,32 +142,17 @@ def create_payment(
         db.refresh(payment)
         return payment
     method = method or METHOD_MOBILE_MONEY
-    if method != METHOD_MOBILE_MONEY or paydunya_client.provider.is_configured():
-        try:
-            checkout.start_checkout(db, payment, method, user)
-        except Exception:
-            logger.exception("Échec de l'initiation du paiement %s (%s)", payment.id, method)
-            payment.status = "FAILED"
-        db.commit()
-        db.refresh(payment)
-        return payment
-    # Repli historique : Semoa (CashPay), tant que PayDunya n'est pas configuré.
+    # Le fournisseur du moyen choisi, et lui seul : PayDunya pour le mobile
+    # money (Semoa est retiré), Stripe pour la carte.
+    payment.provider = "paydunya" if method == METHOD_MOBILE_MONEY else "stripe"
     try:
-        body = semoa_client.create_order(
-            db,
-            amount=amount,
-            description=description,
-            merchant_reference=f"marketplace-payment-{payment.id}",
-            client_phone=payer_phone,
-            client_firstname=user.full_name or user.phone,
-            client_lastname=user.full_name or user.phone,
-            callback_url=semoa_client.build_callback_url(db, "marketplace-payment"),
-        )
-        payment.provider_reference = body.get("order_reference") or f"marketplace-payment-{payment.id}"
-        payment.payment_url = body.get("payment_url")
-        payment.metadata_json = {**(payment.metadata_json or {}), "method": METHOD_MOBILE_MONEY}
+        checkout.start_checkout(db, payment, method, user)
+    except PaymentProviderError as exc:
+        logger.error("Paiement %s (%s) non ouvert : %s", payment.id, method, exc)
+        payment.status = "FAILED"
+        payment.metadata_json = {**(payment.metadata_json or {}), "error": str(exc)[:200]}
     except Exception:
-        logger.exception("Échec de l'initiation du paiement Marketplace %s", payment.id)
+        logger.exception("Échec de l'initiation du paiement %s (%s)", payment.id, method)
         payment.status = "FAILED"
     db.commit()
     db.refresh(payment)
@@ -177,7 +162,7 @@ def create_payment(
 #: Les paiements qu'un pays de test peut SIMULER : ceux des parcours que les
 #: testeurs doivent pouvoir mener jusqu'au bout (abonnement et crédit d'une
 #: officine, adhésion et packs coursier, Pokou certifié). Les autres passent
-#: par Semoa comme partout.
+#: par le fournisseur comme partout.
 TEST_MODE_KINDS = frozenset({
     "HONAM_PHARMACY_SUB",
     "HONAM_CREDIT",
@@ -207,7 +192,7 @@ def is_test_payment(db: Session, user: User, kind: str) -> bool:
 
 
 def _test_payer(user: User, metadata: dict[str, Any], kind: str) -> dict[str, Any]:
-    """Ce que le webhook de Semoa aurait apporté. Pour Pokou certifié, le
+    """Ce que la confirmation du fournisseur aurait apporté. Pour Pokou certifié, le
     titulaire du wallet est le nom déclaré : sans lui, le badge resterait
     bloqué sur « noms différents », sans moyen d'en sortir."""
     extra: dict[str, Any] = {"test_mode": True}

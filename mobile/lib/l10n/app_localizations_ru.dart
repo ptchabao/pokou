@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6056,7 +6057,7 @@ class LRu extends L {
 
   @override
   String get certPaymentNote =>
-      'Оплата через CashPay. Счёт доступен в вашем аккаунте.';
+      'Безопасная оплата на pokou.app. Счёт доступен в вашем аккаунте.';
 
   @override
   String certVerifyAndPay(String amount) {
@@ -12128,8 +12129,7 @@ class LRu extends L {
   String get offiChoose => 'Выбрать этот тариф';
 
   @override
-  String get offiPaidByCashPay =>
-      'Оплата через CashPay: Mobile Money или карта';
+  String get offiPaidByCashPay => 'Оплата на pokou.app: Mobile Money или карта';
 
   @override
   String offiFreeMonths(int months) {
@@ -13133,7 +13133,7 @@ class LRu extends L {
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'Оплатить $amount через CashPay';
+    return 'Оплатить $amount';
   }
 
   @override
@@ -15113,8 +15113,7 @@ class LRu extends L {
           'Ты получишь $count бесплатных поездок, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
       few:
           'Ты получишь $count бесплатные поездки, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
-      one:
-          'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
+      one: 'Ты получишь 1 бесплатную поездку, когда друг выполнит первую доставку. Приглашение получат только люди от 18 лет в городе, где работает Honam.',
     );
     return '$_temp0';
   }
@@ -15257,12 +15256,11 @@ class LRu extends L {
   String get officineRegBenefitCouriers => 'Курьеры Honam в вашем районе';
 
   @override
-  String get officineRegBenefitInvoices =>
-      'Счета CashPay для вашей бухгалтерии';
+  String get officineRegBenefitInvoices => 'Счета для вашей бухгалтерии';
 
   @override
   String get officineRegNoPaymentYet =>
-      'Никаких платежей до проверки аптеки. Затем вы платите через CashPay: Mobile Money или карта.';
+      'Никаких платежей до проверки аптеки. Затем вы платите на pokou.app: Mobile Money или карта.';
 
   @override
   String get officineRegSend => 'Отправить на проверку';
@@ -15303,7 +15301,7 @@ class LRu extends L {
 
   @override
   String officineRegPaymentAmount(String amount) {
-    return '$amount с НДС через CashPay';
+    return '$amount с НДС';
   }
 
   @override

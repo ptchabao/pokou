@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5985,7 +5986,8 @@ class LAr extends L {
   String get certTotalLabel => 'المجموع';
 
   @override
-  String get certPaymentNote => 'الدفع عبر CashPay. الفاتورة متاحة في حسابك.';
+  String get certPaymentNote =>
+      'دفع آمن على pokou.app. الفاتورة متاحة في حسابك.';
 
   @override
   String certVerifyAndPay(String amount) {
@@ -12006,7 +12008,8 @@ class LAr extends L {
   String get offiChoose => 'اختيار هذه الباقة';
 
   @override
-  String get offiPaidByCashPay => 'الدفع عبر CashPay: Mobile Money أو البطاقة';
+  String get offiPaidByCashPay =>
+      'الدفع على pokou.app: Mobile Money أو البطاقة';
 
   @override
   String offiFreeMonths(int months) {
@@ -12998,7 +13001,7 @@ class LAr extends L {
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'دفع $amount عبر CashPay';
+    return 'دفع $amount';
   }
 
   @override
@@ -14946,8 +14949,7 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one:
-          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -15083,11 +15085,11 @@ class LAr extends L {
   String get officineRegBenefitCouriers => 'مندوبو توصيل Honam في منطقتك';
 
   @override
-  String get officineRegBenefitInvoices => 'فواتير CashPay لمحاسبتك';
+  String get officineRegBenefitInvoices => 'فواتير لمحاسبتك';
 
   @override
   String get officineRegNoPaymentYet =>
-      'لا دفع قبل التحقق من صيدليتك. بعدها تدفع عبر CashPay: الدفع بالهاتف أو البطاقة.';
+      'لا دفع قبل التحقق من صيدليتك. بعدها تدفع على pokou.app: الدفع بالهاتف أو البطاقة.';
 
   @override
   String get officineRegSend => 'إرسال للتحقق';
@@ -15128,7 +15130,7 @@ class LAr extends L {
 
   @override
   String officineRegPaymentAmount(String amount) {
-    return '$amount شاملة الضريبة عبر CashPay';
+    return '$amount شاملة الضريبة';
   }
 
   @override

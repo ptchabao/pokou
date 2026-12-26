@@ -155,7 +155,7 @@ class Settings(BaseSettings):
     allowed_hosts: list[str] = ["*"]
 
     # Adresse publique de cette API, telle que la joignent les tiers : sert à
-    # construire les URL de rappel des paiements (voir semoa_client).
+    # construire l'URL de l'IPN PayDunya (voir paydunya_settings.ipn_url).
     public_api_url: str = "https://api.pokou.app"
 
     # ── Paiements (voir docs/paiements.md) ───────────────────────────────
@@ -163,7 +163,7 @@ class Settings(BaseSettings):
     # (pokou.app/paiement/{jeton}), où l'on choisit mobile money ou carte —
     # les achats numériques se règlent sur le site, pas dans l'appli.
     # « direct » : l'ancien parcours, une commande mobile money ouverte tout
-    # de suite (PayDunya, ou Semoa en repli).
+    # de suite chez PayDunya.
     payment_checkout_mode: str = "web"
     # Stripe (carte bancaire). Vide : la carte n'est pas proposée.
     stripe_secret_key: str = ""
@@ -176,11 +176,16 @@ class Settings(BaseSettings):
     # Frais prélevés par Pokou sur une commande payée par Connect, en
     # pourcentage du montant (0 : aucun).
     stripe_connect_fee_percent: float = 0.0
-    # PayDunya (mobile money UEMOA). Vides : Semoa reprend le mobile money.
+    # PayDunya (mobile money), seul fournisseur mobile money. Ces variables
+    # sont le REPLI des réglages de la console (page « Paiements ») : une
+    # valeur saisie dans la console passe avant. Sans clés nulle part, le
+    # mobile money est indisponible (erreur claire, journalisée).
     paydunya_master_key: str = ""
     paydunya_private_key: str = ""
     paydunya_token: str = ""
     paydunya_mode: str = "test"
+    # Nom affiché sur la page de paiement PayDunya (défaut : « Pokou »).
+    paydunya_store_name: str = ""
 
     # Domaine public des invitations et liens profonds, servi par l'API.
     public_link_base_url: str = "https://deep.pokou.app"

@@ -180,35 +180,34 @@ def test_pays_validation(client, patch_):
 
 # ── Réglages système ─────────────────────────────────────────────────────
 
-def test_reglages_secrets_jamais_renvoyes(client):
+def test_reglages_droits_et_semoa_retire(client):
     admin, _ = _signup(client, "+22890600005", UserRole.ADMIN)
     support, _ = _signup(client, "+22890600006", UserRole.SUPPORT)
     assert client.get("/api/v1/admin/settings", headers=support).status_code == 403
-    assert client.put("/api/v1/admin/settings/semoa_api_key", json={"value": "abcd1234"}, headers=support).status_code == 403
-
-    done = client.put("/api/v1/admin/settings/semoa_api_key", json={"value": "cle-tres-secrete-42"}, headers=admin)
-    assert done.status_code == 200 and done.json()["value"] is None and done.json()["configured"] is True
+    sid = "VA" + "b" * 32
+    assert client.put("/api/v1/admin/settings/twilio_verify_service_sid", json={"value": sid},
+                      headers=support).status_code == 403
+    # Semoa est retiré : ses réglages ne sont plus ni listés ni modifiables
+    # (PayDunya a sa propre page, voir test_paydunya_console.py).
     listing = client.get("/api/v1/admin/settings", headers=admin)
-    assert "cle-tres-secrete-42" not in listing.text
-    audit = _last_audit()
-    assert audit.action == "setting_update" and "cle-tres-secrete-42" not in json.dumps(audit.changes)
-    with TestingSessionLocal() as db:
-        assert db.query(SystemSetting).filter(SystemSetting.key == "semoa_api_key").one().value == "cle-tres-secrete-42"
+    assert "semoa" not in listing.text.lower() and "cashpay" not in listing.text.lower()
+    for key in ("semoa_api_key", "semoa_login", "semoa_api_reference", "semoa_gateway_id", "semoa_webhook_secret"):
+        assert client.put(f"/api/v1/admin/settings/{key}", json={"value": "abcd1234abcd1234"},
+                          headers=admin).status_code == 404
 
-    plain = client.put("/api/v1/admin/settings/semoa_gateway_id", json={"value": "12"}, headers=admin)
-    assert plain.status_code == 200 and plain.json()["value"] == "12"
-    assert _last_audit().changes == {"key": "semoa_gateway_id", "from": None, "to": "12"}
+    plain = client.put("/api/v1/admin/settings/twilio_verify_service_sid", json={"value": sid}, headers=admin)
+    assert plain.status_code == 200 and plain.json()["value"] == sid
+    assert _last_audit().changes == {"key": "twilio_verify_service_sid", "from": None, "to": sid}
 
 
 def test_reglages_validation(client):
     admin, _ = _signup(client, "+22890600007", UserRole.ADMIN)
     assert client.put("/api/v1/admin/settings/inexistant", json={"value": "x"}, headers=admin).status_code == 404
     assert client.put("/api/v1/admin/settings/country.TG", json={"value": "{}"}, headers=admin).status_code == 404
-    assert client.put("/api/v1/admin/settings/semoa_gateway_id", json={"value": "abc"}, headers=admin).status_code == 422
     assert client.put("/api/v1/admin/settings/twilio_verify_service_sid", json={"value": "VA123"}, headers=admin).status_code == 422
     assert client.put("/api/v1/admin/settings/twilio_verify_service_sid",
                       json={"value": "VA" + "a" * 32}, headers=admin).status_code == 200
-    assert client.put("/api/v1/admin/settings/semoa_webhook_secret", json={"value": ""}, headers=admin).status_code == 422
+    assert client.put("/api/v1/admin/settings/twilio_verify_service_sid", json={"value": ""}, headers=admin).status_code == 422
 
 
 def test_tarifs_business(client):

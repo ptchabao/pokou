@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4108,8 +4109,7 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one:
-          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -6017,7 +6017,7 @@ class LFr extends L {
 
   @override
   String get certPaymentNote =>
-      'Paiement par CashPay. Facture disponible dans ton compte.';
+      'Paiement sécurisé sur pokou.app. Facture disponible dans ton compte.';
 
   @override
   String certVerifyAndPay(String amount) {
@@ -12089,7 +12089,7 @@ class LFr extends L {
 
   @override
   String get offiPaidByCashPay =>
-      'Paiement par CashPay : mobile money ou carte';
+      'Paiement sur pokou.app : mobile money ou carte';
 
   @override
   String offiFreeMonths(int months) {
@@ -13089,7 +13089,7 @@ class LFr extends L {
 
   @override
   String courierPayByCashPay(String amount) {
-    return 'Payer $amount par CashPay';
+    return 'Payer $amount';
   }
 
   @override
@@ -15032,8 +15032,7 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one:
-          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }
@@ -15173,12 +15172,11 @@ class LFr extends L {
   String get officineRegBenefitCouriers => 'Les coursiers Honam de votre zone';
 
   @override
-  String get officineRegBenefitInvoices =>
-      'Factures CashPay pour votre comptabilité';
+  String get officineRegBenefitInvoices => 'Factures pour votre comptabilité';
 
   @override
   String get officineRegNoPaymentYet =>
-      'Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite par CashPay : mobile money ou carte.';
+      'Aucun paiement avant la vérification de votre pharmacie. Vous payez ensuite sur pokou.app : mobile money ou carte.';
 
   @override
   String get officineRegSend => 'Envoyer pour vérification';
@@ -15219,7 +15217,7 @@ class LFr extends L {
 
   @override
   String officineRegPaymentAmount(String amount) {
-    return '$amount TTC par CashPay';
+    return '$amount TTC';
   }
 
   @override

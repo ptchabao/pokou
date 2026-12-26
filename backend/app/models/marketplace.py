@@ -138,7 +138,10 @@ class MarketplacePayment(Base):
     kind = Column(String(32), nullable=False, index=True)  # PRODUCT_BOOST | STATUS_BOOST | AD | VERIFICATION
     amount = Column(Integer, nullable=False)
     currency = Column(String(8), nullable=False, default="XOF")
-    provider = Column(String(32), nullable=False, default="semoa")
+    #: « paydunya » | « stripe » | « web » (page pokou.app pas encore choisie) |
+    #: « test » (simulé) ; « semoa » pour les paiements HISTORIQUES (avant le
+    #: 26 déc. 2026) — gardés lisibles, plus aucun nouveau.
+    provider = Column(String(32), nullable=False, default="paydunya")
     provider_reference = Column(String(255), nullable=True, unique=True, index=True)
     payment_url = Column(String(500), nullable=True)
     status = Column(String(16), nullable=False, default="PENDING", index=True)

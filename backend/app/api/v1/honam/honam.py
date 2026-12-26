@@ -1731,7 +1731,7 @@ def submit_pharmacy_registration(
     body: PharmacyRegistrationBody, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
 ):
     """Envoyer (ou renvoyer, après un refus) le dossier. Rien n'est payé
-    avant la vérification : la formule choisie se règle ensuite par CashPay
+    avant la vérification : la formule choisie se règle ensuite sur pokou.app
     depuis l'espace pharmacie."""
     user = _user(db, current_user)
     if db.query(PharmacyStaff.id).filter(PharmacyStaff.user_id == user.id).first() is not None:

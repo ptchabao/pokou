@@ -12,14 +12,14 @@ Les offres sont vendues par P & Associés, dont les coordonnées figurent à l'a
 ### A2. Les offres
 
 - **Pokou certifié** : pour les utilisateurs. 500 FCFA par mois, ou 5 000 FCFA par an (2 mois offerts) ; en Europe, 2,49 € HT par mois ou 24,99 € HT par an ; essai gratuit d'un mois. Paiement : pokou.app ; sur iPhone, App Store : 600 FCFA ou 2,99 € par mois, ou 6 000 FCFA ou 29,99 € par an.
-- **Pokou certifié Pro** : pour les commerçants, les vendeurs professionnels d'Assimé et les organisateurs de Djembé. 3 500 FCFA par mois ou 35 000 FCFA par an ; en Europe, 6,99 € HT par mois ou 69,90 € HT par an. Paiement : CashPay, par lien de paiement.
+- **Pokou certifié Pro** : pour les commerçants, les vendeurs professionnels d'Assimé et les organisateurs de Djembé. 3 500 FCFA par mois ou 35 000 FCFA par an ; en Europe, 6,99 € HT par mois ou 69,90 € HT par an. Paiement : PayDunya, par lien de paiement.
 - **Pokou certifié Voyageur** : pour les voyageurs qui vendent leurs kilos sur Tinda. 3 000 FCFA, ou 5,99 € HT en Europe, pour le mois du voyage ; premier mois offert au lancement. Paiement : pokou.app ; sur iPhone, App Store : 3 600 FCFA ou 7,49 €.
 - **Kory Plus** : pour les membres d'une tontine en rotation. 1 500 FCFA par membre, une seule fois par tontine ; en Europe, 16,49 € HT. Paiement : pokou.app ; sur iPhone, App Store : 1 800 FCFA ou 22,49 €.
 - **Mise en avant Assimé** : pour les vendeurs qui ont un badge payant. 600 FCFA pour 3 jours ; 1 300 FCFA pour 7 jours, avec une place parmi les statuts ; en Europe, 5,99 € HT et 10,99 € HT. Paiement : pokou.app ; sur iPhone, App Store : 750 FCFA ou 7,49 €, et 1 600 FCFA ou 14,99 €.
-- **Wétri Honam** : pour les pharmacies d'Afrique ; au lancement, au Togo. Togo : 5 000 FCFA par mois les 6 premiers mois, puis 10 000 FCFA ; Côte d'Ivoire : 7 500 FCFA par mois. Paiement : CashPay, par lien de paiement.
-- **ÉPÉ Honam** : pour les pharmacies d'Afrique ; au lancement, au Togo. Togo : 50 000 FCFA la 1re année, puis 100 000 FCFA par an ; Côte d'Ivoire : 75 000 FCFA par an. Paiement : CashPay, par lien de paiement.
-- **Agenda Honam Médecin** : pour les médecins d'Afrique (pas en Europe au lancement). 3 mois offerts, puis 10 000 FCFA par mois ou 100 000 FCFA par an. Paiement : CashPay, par lien de paiement.
-- **Tinda Pro** : pour les transporteurs de colis. 3 mois offerts, puis 25 000 FCFA par mois ; en Europe, 42,99 € HT par mois. Paiement : CashPay, par lien de paiement.
+- **Wétri Honam** : pour les pharmacies d'Afrique ; au lancement, au Togo. Togo : 5 000 FCFA par mois les 6 premiers mois, puis 10 000 FCFA ; Côte d'Ivoire : 7 500 FCFA par mois. Paiement : PayDunya, par lien de paiement.
+- **ÉPÉ Honam** : pour les pharmacies d'Afrique ; au lancement, au Togo. Togo : 50 000 FCFA la 1re année, puis 100 000 FCFA par an ; Côte d'Ivoire : 75 000 FCFA par an. Paiement : PayDunya, par lien de paiement.
+- **Agenda Honam Médecin** : pour les médecins d'Afrique (pas en Europe au lancement). 3 mois offerts, puis 10 000 FCFA par mois ou 100 000 FCFA par an. Paiement : PayDunya, par lien de paiement.
+- **Tinda Pro** : pour les transporteurs de colis. 3 mois offerts, puis 25 000 FCFA par mois ; en Europe, 42,99 € HT par mois. Paiement : PayDunya, par lien de paiement.
 - **Win Pokou** : pour les coursiers. 1 000 FCFA par mois, après les 5 courses d'essai. Paiement : pokou.app.
 - **Packs de courses** : pour les coursiers. Voir l'article D4. Paiement : pokou.app.
 - **Commissions** : pour les voyageurs, les transporteurs, les vendeurs Assimé et les organisateurs. Tinda : 12 % HT pour un voyageur (2,10 € HT minimum par colis), 8 % HT pour un transporteur ; achat Assimé livré : 10 % ; Djembé : 8 % ; toujours hors frais de paiement. Retenues au versement.
@@ -35,11 +35,11 @@ Les prix s'affichent dans la devise du pays de l'utilisateur, établi d'après l
 
 ### A4. Le paiement
 
-Les options des utilisateurs (Pokou certifié et ses badges, Kory Plus, mises en avant) s'achètent sur pokou.app, par Mobile Money ou par carte ; l'application n'en affiche que le statut. Sur iPhone, elles s'achètent aussi dans l'application, par l'achat intégré de l'App Store, au prix affiché par l'App Store. L'adhésion Win Pokou et les packs des coursiers s'achètent sur pokou.app ; l'application n'en affiche que le statut. Les offres des professionnels se paient par un lien de paiement CashPay, la passerelle de SEMOA, envoyé par leur commercial. Les paiements de biens et de services réels (Honam Livraison, achats Assimé livrés, Tinda, Djembé, Grocery) se font dans l'application et sont exécutés par un prestataire de services de paiement agréé [nom à préciser]. Pokou ne voit jamais ton code secret ni le solde de ton compte.
+Les options des utilisateurs (Pokou certifié et ses badges, Kory Plus, mises en avant) s'achètent sur pokou.app, par Mobile Money ou par carte ; l'application n'en affiche que le statut. Sur iPhone, elles s'achètent aussi dans l'application, par l'achat intégré de l'App Store, au prix affiché par l'App Store. L'adhésion Win Pokou et les packs des coursiers s'achètent sur pokou.app ; l'application n'en affiche que le statut. Les offres des professionnels se paient par un lien de paiement PayDunya, envoyé par leur commercial. Les paiements de biens et de services réels (Honam Livraison, achats Assimé livrés, Tinda, Djembé, Grocery) se font dans l'application et sont exécutés par un prestataire de services de paiement agréé [nom à préciser]. Pokou ne voit jamais ton code secret ni le solde de ton compte.
 
 ### A5. Renouvellement et résiliation
 
-- Paiement sur pokou.app ou par CashPay. [Chaque période se paie d'avance ; sans nouveau paiement à l'échéance, l'option s'arrête. Renouvellement automatique : à confirmer.] Tu peux arrêter à tout moment dans [Réglages > Abonnements].
+- Paiement sur pokou.app, par Mobile Money (PayDunya) ou par carte (Stripe). [Chaque période se paie d'avance ; sans nouveau paiement à l'échéance, l'option s'arrête. Renouvellement automatique : à confirmer.] Tu peux arrêter à tout moment dans [Réglages > Abonnements].
 - Achat dans un store. L'abonnement se renouvelle automatiquement, pour la même durée et au même prix, sauf résiliation au moins 24 heures avant la fin de la période en cours. Pour résilier : sur iPhone, dans Réglages, touche ton nom, puis Abonnements ; sur Android, dans Google Play, Paiements et abonnements, puis Abonnements.
 - Supprimer l'application ou ton compte Pokou ne résilie pas l'abonnement.
 - Après résiliation, tu gardes l'option jusqu'à la fin de la période déjà payée.
@@ -50,7 +50,7 @@ Les formules annuelles comprennent deux mois offerts : Pokou certifié, Pokou ce
 
 ### A7. Rétractation et remboursement
 
-- Achats sur pokou.app ou par CashPay. [Remboursement d'une période non commencée : modalités à préciser.]
+- Achats sur pokou.app, par Mobile Money (PayDunya) ou par carte (Stripe). [Remboursement d'une période non commencée : modalités à préciser.]
 - Achats dans un store. Les remboursements sont demandés à Apple ou à Google, selon leurs règles : Pokou ne peut pas rembourser directement un achat fait dans un store.
 - Si tu résides dans l'Union européenne, tu disposes de 14 jours pour te rétracter, sans motif. Si tu as demandé à profiter de l'option tout de suite, le montant de la période déjà utilisée peut être retenu.
 - Au Togo et en Côte d'Ivoire, tu disposes aussi de 14 jours pour te rétracter, dans les mêmes conditions.
@@ -115,7 +115,7 @@ Votre pharmacie doit être autorisée à exercer, avoir un pharmacien titulaire 
 
 Les prix de lancement sont réservés aux pharmacies légalement autorisées, pour une première souscription pendant la période de lancement. ÉPÉ comprend le badge Pokou certifié Pro. Les deux formules incluent les statistiques et la présence dans l'annuaire, qui présente les pharmacies de façon équitable, sans mise en avant, selon les règles de l'Ordre des pharmaciens. Pokou ne prélève rien sur les commandes des patients.
 
-L'abonnement est facturé par CashPay, par un lien de paiement, et payable [avant le début de la période]. Aucune TVA n'est facturée au Togo (article A3). Sans paiement [8 jours] après une relance, le référencement est suspendu jusqu'au règlement.
+L'abonnement est facturé par PayDunya, par un lien de paiement, et payable [avant le début de la période]. Aucune TVA n'est facturée au Togo (article A3). Sans paiement [8 jours] après une relance, le référencement est suspendu jusqu'au règlement.
 
 ### C4. Durée et résiliation
 
@@ -153,7 +153,7 @@ Pokou n'est pas une pharmacie et ne répond pas de la dispensation. Vous garanti
 
 ### C10. Agenda Honam Médecin
 
-Cet article s'adresse aux médecins. L'agenda Honam Médecin te permet d'afficher tes horaires et la durée de tes consultations, de recevoir des rendez-vous sans avoir à les valider, d'ajouter ceux pris par téléphone, de bloquer un moment et de prévenir tes patients d'un changement. Ton compte est ouvert sur place par un commercial Pokou, qui voit ta carte de l'Ordre. L'agenda est offert 3 mois, puis coûte 10 000 FCFA par mois, ou 100 000 FCFA par an, payé par un lien de paiement CashPay. Au lancement, il est proposé aux médecins d'Afrique, pas en Europe. Tu fixes le prix de tes consultations, payées au cabinet : Pokou ne prélève rien sur les consultations et n'achète pas de place dans les résultats. Tu restes seul responsable des soins. Tu es responsable du traitement des données de tes patients ; Pokou les traite pour la prise de rendez-vous [accord de traitement à annexer ; autorisations de l'IPDCP et de l'ARTCI à obtenir].
+Cet article s'adresse aux médecins. L'agenda Honam Médecin te permet d'afficher tes horaires et la durée de tes consultations, de recevoir des rendez-vous sans avoir à les valider, d'ajouter ceux pris par téléphone, de bloquer un moment et de prévenir tes patients d'un changement. Ton compte est ouvert sur place par un commercial Pokou, qui voit ta carte de l'Ordre. L'agenda est offert 3 mois, puis coûte 10 000 FCFA par mois, ou 100 000 FCFA par an, payé par un lien de paiement PayDunya. Au lancement, il est proposé aux médecins d'Afrique, pas en Europe. Tu fixes le prix de tes consultations, payées au cabinet : Pokou ne prélève rien sur les consultations et n'achète pas de place dans les résultats. Tu restes seul responsable des soins. Tu es responsable du traitement des données de tes patients ; Pokou les traite pour la prise de rendez-vous [accord de traitement à annexer ; autorisations de l'IPDCP et de l'ARTCI à obtenir].
 
 ## D. Adhésion et packs des coursiers
 

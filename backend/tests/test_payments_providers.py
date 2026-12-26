@@ -108,12 +108,13 @@ def test_routage_carte_stripe_mobile_money_paydunya(configured, monkeypatch):
     assert registry.provider_for("card").name == "stripe"
     assert registry.provider_for("mobile_money").name == "paydunya"
     monkeypatch.setattr(configured, "paydunya_token", "")
-    # PayDunya non configuré : Semoa reprend le mobile money.
-    assert registry.provider_for("mobile_money").name == "semoa"
+    # PayDunya non configuré : le mobile money est indisponible (plus de
+    # repli Semoa).
+    assert registry.provider_for("mobile_money") is None
     monkeypatch.setattr(configured, "stripe_secret_key", "")
     # Pas de clé Stripe : la carte n'est pas proposée.
     assert registry.provider_for("card") is None
-    assert registry.available_methods() == {"mobile_money": "semoa", "card": None}
+    assert registry.available_methods() == {"mobile_money": None, "card": None}
 
 
 def test_devises_zone_franc_et_euro():
@@ -365,8 +366,8 @@ def _ipn(payment_id, status="completed", hash_value=None, token="test_tok_ipn"):
 
 def _confirm_response(status="completed", payment_id=None):
     response = MagicMock(status_code=200)
-    response.json.return_value = {"response_code": "00", "status": status,
-                                  "invoice": {"token": "test_tok_ipn"},
+    response.json.return_value = {"response_code": "00", "status": status, "mode": "test",
+                                  "invoice": {"token": "test_tok_ipn", "total_amount": 590},
                                   "custom_data": {"payment_id": payment_id},
                                   "customer": {"name": "Kossi Amegan"}}
     return response
@@ -407,19 +408,25 @@ def test_ipn_paydunya_hash_faux_refuse(client, configured):
 
 
 def test_ipn_paydunya_non_confirme_a_la_relecture(client, configured):
-    """Un IPN « completed » que PayDunya ne confirme pas n'accorde rien."""
+    """Un IPN « completed » que PayDunya ne confirme pas n'accorde rien, et
+    n'est pas retenu : le rappel suivant sera traité."""
     db = TestingSessionLocal()
     payment_id = _paydunya_payment(db, _user(db)).id
     db.close()
     with patch("app.services.payments.paydunya_client.httpx.get",
                return_value=_confirm_response(status="pending", payment_id=payment_id)):
-        assert _post_ipn(client, _ipn(payment_id)).json()["status"] == "pending"
+        assert _post_ipn(client, _ipn(payment_id)).status_code == 503
     with TestingSessionLocal() as db:
         assert db.get(MarketplacePayment, payment_id).status == "PENDING"
+    with patch("app.services.payments.paydunya_client.httpx.get",
+               return_value=_confirm_response(payment_id=payment_id)):
+        assert _post_ipn(client, _ipn(payment_id)).json()["status"] == "confirmed"
 
 
 def test_ipn_paydunya_annule(client, configured):
     db = TestingSessionLocal()
     payment_id = _paydunya_payment(db, _user(db)).id
     db.close()
-    assert _post_ipn(client, _ipn(payment_id, status="cancelled")).json()["status"] == "failed"
+    with patch("app.services.payments.paydunya_client.httpx.get",
+               return_value=_confirm_response(status="cancelled", payment_id=payment_id)):
+        assert _post_ipn(client, _ipn(payment_id, status="cancelled")).json()["status"] == "failed"

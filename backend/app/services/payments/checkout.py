@@ -26,9 +26,10 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.models import MarketplacePayment, PaymentCheckoutToken, PaymentSubscription, PaymentWebhookEvent, User
-from app.services.payments import registry
+from app.services.payments import paydunya_settings, registry
 from app.services.payments.base import (
-    STATUS_FAILED, STATUS_PAID, CheckoutRequest, CheckoutSession, PaymentProviderError, ProviderEvent, Recurrence,
+    STATUS_FAILED, STATUS_PAID, STATUS_PENDING, CheckoutRequest, CheckoutSession, PaymentProviderError, ProviderEvent,
+    Recurrence,
 )
 
 logger = logging.getLogger(__name__)
@@ -133,9 +134,7 @@ def start_checkout(db: Session, payment: MarketplacePayment, method: str, user: 
 
     if payment.status != "PENDING":
         raise PaymentProviderError("Ce paiement n'est plus en attente")
-    provider = registry.provider_for(method)
-    if provider is None:
-        raise PaymentProviderError("Ce moyen de paiement n'est pas disponible")
+    provider = registry.require_provider(method, db)
     metadata = dict(payment.metadata_json or {})
     buyer_currency = country_config(db, country_of_phone(user.phone)).get("currency")
     currency = registry.charge_currency(provider.name, buyer_currency)
@@ -146,8 +145,7 @@ def start_checkout(db: Session, payment: MarketplacePayment, method: str, user: 
         payment_id=payment.id, kind=payment.kind, amount=amount, currency=currency,
         description=metadata.get("checkout_label") or payment.kind,
         success_url=success_url, cancel_url=cancel_url,
-        callback_url=f"{get_settings().public_api_url.rstrip('/')}/api/v1/webhooks/paydunya"
-        if provider.name == "paydunya" else None,
+        callback_url=paydunya_settings.ipn_url() if provider.name == "paydunya" else None,
         customer_phone=metadata.get("checkout_phone") or user.phone,
         customer_name=user.full_name,
         customer_email=user.email,
@@ -337,23 +335,55 @@ def _handle_paydunya(db: Session, event: ProviderEvent) -> dict[str, Any]:
     if payment is None:
         db.commit()
         return {"status": "ignored", "reason": "unknown payment"}
-    if event.status == STATUS_FAILED:
-        return _fail(db, payment)
-    if event.status != STATUS_PAID:
+    if event.status not in (STATUS_PAID, STATUS_FAILED):
         db.commit()
         return {"status": "pending", "payment_id": payment.id}
-    # L'IPN n'est signée que par un hash constant : l'état est relu chez
-    # PayDunya avant de rien accorder.
-    confirmed = registry.get_provider("paydunya").fetch_status(event.reference)
-    if confirmed.status != STATUS_PAID:
-        db.commit()
-        return {"status": "pending", "payment_id": payment.id}
-    if payment.provider_reference != event.reference:
+    if payment.provider != "paydunya" or payment.provider_reference != event.reference:
         logger.warning("IPN PayDunya %s ne correspond pas au paiement %s", event.reference, payment.id)
         db.commit()
         return {"status": "ignored", "reason": "reference mismatch"}
-    confirmed.payer_name = confirmed.payer_name or event.payer_name
-    confirmed.payer_operator = confirmed.payer_operator or event.payer_operator
+    # L'IPN n'est signée que par un hash constant : l'état est relu chez
+    # PayDunya avant de rien accorder (ni de rien refuser).
+    confirmed = registry.get_provider("paydunya").fetch_status(event.reference, db)
+    return _confirm_paydunya(db, payment, confirmed, event)
+
+
+def _paydunya_mismatch(payment: MarketplacePayment, confirmed: ProviderEvent) -> Optional[str]:
+    """Ce qui empêche d'accorder un paiement que PayDunya dit réglé : une
+    facture d'un autre paiement, d'un autre montant, ou de l'autre mode."""
+    if confirmed.payment_id is not None and confirmed.payment_id != payment.id:
+        return "payment mismatch"
+    expected = (payment.metadata_json or {}).get("charged_amount")
+    paid = confirmed.data.get("total_amount")
+    if expected is not None and (paid is None or int(paid) != int(expected)):
+        return "amount mismatch"
+    mode = str(confirmed.data.get("mode") or "").lower()
+    if mode and confirmed.data.get("expected_mode") and mode != confirmed.data["expected_mode"]:
+        return "mode mismatch"
+    return None
+
+
+def _confirm_paydunya(db: Session, payment: MarketplacePayment, confirmed: ProviderEvent,
+                      ipn: Optional[ProviderEvent] = None) -> dict[str, Any]:
+    """Applique l'état RELU chez PayDunya (jamais celui de l'IPN seule)."""
+    if confirmed.status == STATUS_FAILED:
+        return _fail(db, payment)
+    if confirmed.status != STATUS_PAID:
+        if ipn is not None and ipn.status != STATUS_PENDING:
+            # L'IPN annonce un état final que PayDunya ne confirme pas encore :
+            # l'évènement n'est pas retenu (503, PayDunya rappellera ; la page
+            # de retour relit aussi).
+            raise PaymentProviderError("PayDunya ne confirme pas encore cet état")
+        db.commit()
+        return {"status": "pending", "payment_id": payment.id}
+    reason = _paydunya_mismatch(payment, confirmed)
+    if reason:
+        logger.error("Facture PayDunya %s refusée pour le paiement %s : %s (%s FCFA attendus, %s lus, mode %s)",
+                     confirmed.reference, payment.id, reason, (payment.metadata_json or {}).get("charged_amount"),
+                     confirmed.data.get("total_amount"), confirmed.data.get("mode"))
+        db.commit()
+        return {"status": "ignored", "reason": reason}
+    # Le nom du payeur vient de la facture RELUE, jamais de l'IPN seule.
     return _confirm(db, payment, confirmed)
 
 
@@ -376,8 +406,18 @@ def refresh_from_provider(db: Session, payment: MarketplacePayment) -> Marketpla
     if payment.status != "PENDING" or payment.provider not in ("stripe", "paydunya") or not payment.provider_reference:
         return payment
     try:
-        event = registry.get_provider(payment.provider).fetch_status(payment.provider_reference)
+        if payment.provider == "paydunya":
+            event = registry.get_provider("paydunya").fetch_status(payment.provider_reference, db)
+        else:
+            event = registry.get_provider(payment.provider).fetch_status(payment.provider_reference)
     except PaymentProviderError:
+        return payment
+    if payment.provider == "paydunya":
+        # Mêmes contrôles que l'IPN (paiement, montant, mode). Un refus ou une
+        # annulation n'est pas appliqué ici : le webhook s'en charge.
+        if event.status == STATUS_PAID and _paydunya_mismatch(payment, event) is None:
+            _confirm(db, payment, event)
+            db.refresh(payment)
         return payment
     if event.status == STATUS_PAID and event.payment_id in (None, payment.id):
         if payment.provider == "stripe" and event.data.get("mode") == "subscription" and event.data.get("subscription"):

@@ -225,23 +225,12 @@ def reset_country(
 # réglages pays (country.*) ont leur page ; ceux du marché Assimé (listes de
 # catégories, devises, formules) ont leur propre route d'administration.
 
+#
+# PayDunya (clés, mode, boutique) a sa propre page, « Paiements »
+# (admin_payments.py) : secrets masqués aux 4 derniers caractères, test de
+# connexion, URL de l'IPN. Les réglages Semoa sont retirés (26 déc. 2026).
+
 _SETTINGS: list[dict[str, Any]] = [
-    {"key": "semoa_login", "group": "Paiements (Semoa)", "label": "Identifiant Semoa", "secret": False,
-     "pattern": r"^\S{1,255}$",
-     "help": "Identifiant « Cashpay Auth » qui signe nos appels vers Semoa (paiements Mobile Money)."},
-    {"key": "semoa_api_key", "group": "Paiements (Semoa)", "label": "Clé d'API Semoa", "secret": True,
-     "pattern": r"^\S{4,255}$",
-     "help": "Clé « Cashpay Auth » qui signe chaque appel sortant vers Semoa."},
-    {"key": "semoa_api_reference", "group": "Paiements (Semoa)", "label": "Référence d'API Semoa", "secret": False,
-     "pattern": r"^\S{1,255}$",
-     "help": "Référence de l'intégration Semoa, envoyée avec chaque commande."},
-    {"key": "semoa_gateway_id", "group": "Paiements (Semoa)", "label": "Passerelle Mobile Money", "secret": False,
-     "pattern": r"^[0-9]{1,9}$",
-     "help": "Numéro de la passerelle Semoa utilisée pour créer une commande (liste : GET /gateways chez Semoa)."},
-    {"key": "semoa_webhook_secret", "group": "Paiements (Semoa)", "label": "Secret des notifications Semoa",
-     "secret": True, "pattern": r"^[A-Za-z0-9_\-]{16,255}$",
-     "help": "Secret ajouté à l'URL de rappel de chaque paiement et vérifié à chaque notification entrante. "
-             "Sans lui, aucune URL de rappel n'est envoyée à Semoa. Lettres, chiffres, - et _, 16 caractères au moins."},
     {"key": "twilio_verify_service_sid", "group": "Codes de connexion (Twilio Verify)",
      "label": "Service Twilio Verify", "secret": False, "pattern": r"^VA[0-9a-fA-F]{32}$",
      "help": "Identifiant du service Verify (VA…) qui envoie les codes. Retrouvé ou créé automatiquement "
