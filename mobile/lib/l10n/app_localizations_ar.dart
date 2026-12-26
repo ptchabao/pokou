@@ -6956,9 +6956,6 @@ class LAr extends L {
   String get aboutAssime => '«في السوق» بلغة الإيوي';
 
   @override
-  String get aboutAblavi => '«أبلا» تعني بلغة الإيوي المولودات يوم الثلاثاء.';
-
-  @override
   String get aboutKimia => '«السلام» بلغة اللينغالا';
 
   @override

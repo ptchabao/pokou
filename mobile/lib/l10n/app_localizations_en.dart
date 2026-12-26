@@ -6969,9 +6969,6 @@ class LEn extends L {
       '“at the market” in Ewe. It is the classifieds marketplace service.';
 
   @override
-  String get aboutAblavi => '“Abla” refers in Ewe to girls born on Tuesday.';
-
-  @override
   String get aboutKimia => '“peace” in Lingala.';
 
   @override

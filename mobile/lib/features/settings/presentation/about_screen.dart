@@ -139,7 +139,6 @@ class _NamesScreen extends StatelessWidget {
         ('Kory', l.aboutKory),
         ('HONAM', l.aboutHonam),
         ('Assimé', l.aboutAssime),
-        ('ABLAVI 1er', l.aboutAblavi),
         ('Kimia', l.aboutKimia),
         ('Komi', l.aboutKomi),
         ('Nana Ohene', l.aboutNanaOhene),

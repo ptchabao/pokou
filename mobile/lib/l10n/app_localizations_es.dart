@@ -6994,9 +6994,6 @@ class LEs extends L {
   String get aboutAssime => '«en el mercado», en ewe';
 
   @override
-  String get aboutAblavi => '«Abla» designa en ewe a las nacidas en martes.';
-
-  @override
   String get aboutKimia => '«la paz» en lingala';
 
   @override

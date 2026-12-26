@@ -7016,9 +7016,6 @@ class LFr extends L {
       '« au marché » en éwé. C\'est le service de petites annonces.';
 
   @override
-  String get aboutAblavi => '“Abla” désigne en éwé les natives du mardi.';
-
-  @override
   String get aboutKimia => '“la paix” en lingala';
 
   @override

@@ -7042,10 +7042,6 @@ class LRu extends L {
   String get aboutAssime => '«на рынке» на эве';
 
   @override
-  String get aboutAblavi =>
-      '«Абла» на языке эве — так называют девочек, родившихся во вторник.';
-
-  @override
   String get aboutKimia => '«мир» на лингала';
 
   @override

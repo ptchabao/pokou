@@ -12123,12 +12123,6 @@ abstract class L {
   /// **'« au marché » en éwé. C\'est le service de petites annonces.'**
   String get aboutAssime;
 
-  /// No description provided for @aboutAblavi.
-  ///
-  /// In fr, this message translates to:
-  /// **'“Abla” désigne en éwé les natives du mardi.'**
-  String get aboutAblavi;
-
   /// No description provided for @aboutKimia.
   ///
   /// In fr, this message translates to:

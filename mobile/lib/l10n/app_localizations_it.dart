@@ -7008,9 +7008,6 @@ class LIt extends L {
   String get aboutAssime => '«al mercato», in ewe';
 
   @override
-  String get aboutAblavi => '«Abla» indica in ewe le nate di martedì.';
-
-  @override
   String get aboutKimia => '«la pace» in lingala';
 
   @override

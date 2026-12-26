@@ -37,7 +37,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Abla Pokou'), findsOneWidget);
-    expect(find.text('ABLAVI 1er'), findsOneWidget);
+    // ABLAVI 1er n'est plus dans « Le sens de nos noms » (26 déc. 2026).
+    expect(find.text('ABLAVI 1er'), findsNothing);
     await tester.scrollUntilVisible(find.text('Nana'), 300);
     expect(find.text('Nana Ohemaa'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -800));
