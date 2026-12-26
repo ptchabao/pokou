@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_title">Чаты</string>
+    <string name="phone_unreachable">Телефон недоступен</string>
+    <string name="phone_unreachable_hint">Поднесите часы к телефону и проверьте, что в Pokou выполнен вход.</string>
+    <string name="empty">Чатов пока нет. Откройте Pokou на телефоне.</string>
+    <string name="syncing">Синхронизация…</string>
+    <string name="reply">Ответить</string>
+    <string name="dictate">Надиктовать или ввести</string>
+    <string name="emoji">Эмодзи</string>
+    <string name="react">Реакция</string>
+    <string name="mark_read">Отметить как прочитанное</string>
+    <string name="quick_replies">Быстрые ответы</string>
+    <string name="preview_off">Предпросмотр выключен на телефоне. Ответить всё равно можно.</string>
+    <string name="loading_messages">Загрузка сообщений…</string>
+    <string name="sent">Отправлено</string>
+    <string name="not_sent">Не отправлено: телефон недоступен</string>
+    <string name="incoming_call">Входящий вызов</string>
+    <string name="incoming_video_call">Входящий видеовызов</string>
+    <string name="answer_on_phone">Ответить на телефоне</string>
+    <string name="decline">Отклонить</string>
+    <string name="calls_channel">Звонки</string>
+    <string name="me">Я</string>
+    <string name="sender_line">%1$s: %2$s</string>
+    <string name="group">Группа</string>
+</resources>

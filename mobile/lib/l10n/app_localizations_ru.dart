@@ -20369,4 +20369,89 @@ class LRu extends L {
 
   @override
   String get griotPause => 'Пауза';
+
+  @override
+  String get watchTitle => 'Часы';
+
+  @override
+  String get watchConnected => 'Pokou установлен на ваших часах';
+
+  @override
+  String get watchNotInstalled =>
+      'Установите Pokou на часы, чтобы пользоваться им';
+
+  @override
+  String get watchSectionContent => 'Содержимое';
+
+  @override
+  String get watchShowContent => 'Показывать текст сообщений на часах';
+
+  @override
+  String get watchShowContentNote =>
+      'Если выключено, часы показывают только имена, время и непрочитанные. Отвечать по-прежнему можно.';
+
+  @override
+  String get watchSectionReplies => 'Быстрые ответы';
+
+  @override
+  String get watchRepliesNote =>
+      'Предлагаются на часах и в кнопке «Ответить» уведомлений.';
+
+  @override
+  String get watchReplyAdd => 'Добавить ответ';
+
+  @override
+  String get watchReplyEdit => 'Изменить ответ';
+
+  @override
+  String get watchReplyHint => 'Ваш ответ';
+
+  @override
+  String get watchRepliesReset => 'Вернуть ответы Pokou';
+
+  @override
+  String get watchSectionData => 'Данные на часах';
+
+  @override
+  String get watchPurge => 'Стереть данные на часах';
+
+  @override
+  String get watchPurgeConfirm =>
+      'Чаты на часах будут стерты. Они вернутся при следующей синхронизации.';
+
+  @override
+  String get watchPurgeDone => 'Данные на часах стерты';
+
+  @override
+  String get watchPrivacyNote =>
+      'У часов нет ключей: телефон передаёт им уже расшифрованные сообщения по защищённому каналу часов. Они работают только рядом с телефоном. Сообщения хранятся на часах под защитой их блокировки, пока вы их не сотрёте.';
+
+  @override
+  String get watchReplyOnMyWay => 'Уже иду';
+
+  @override
+  String get watchReplyYes => 'Да';
+
+  @override
+  String get watchReplyNo => 'Нет';
+
+  @override
+  String get watchReplyLater => 'Отвечу позже';
+
+  @override
+  String get watchReplyThanks => 'Спасибо!';
+
+  @override
+  String get watchReplyCallMe => 'Позвони мне';
+
+  @override
+  String get watchMessageLocked => '🔒 Откройте сообщение на телефоне';
+
+  @override
+  String get watchViewOnce => '👁 Одноразовый просмотр';
+
+  @override
+  String watchRepliesMax(int count) {
+    return 'Не более $count ответов';
+  }
 }

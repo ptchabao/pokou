@@ -43,7 +43,13 @@ class MessageNotificationHandler {
     required this.sendDirect,
     required this.sendGroup,
     this.myUserId,
+    this.echoReplies = true,
   });
+
+  /// Republier la notification avec la réponse écrite (Android, où Pokou
+  /// construit ses notifications). `false` sur iPhone : la notification
+  /// est celle du système, il n'y a pas de fil local à reconstruire.
+  final bool echoReplies;
 
   final MessageNotificationPresenter presenter;
   final ApiClient api;
@@ -227,8 +233,9 @@ class MessageNotificationHandler {
     final key = groupId != null ? 'group:$groupId' : 'contact:$contactUserId';
     if (groupId == null && contactUserId == null) return;
 
+    final messageId = payload['message_id']?.toString();
     if (actionId == kMarkReadActionId) {
-      await _markRead(key, isGroup: groupId != null);
+      await _markRead(key, isGroup: groupId != null, messageId: messageId);
       await presenter.clear(key);
       return;
     }
@@ -245,11 +252,16 @@ class MessageNotificationHandler {
       }
     } catch (exc) {
       debugPrint('[Notif] Réponse impossible: $exc');
-      await _appendOwnLine(key, payload, l.notifReplyFailed);
+      if (echoReplies) {
+        await _appendOwnLine(key, payload, l.notifReplyFailed);
+      }
       return;
     }
     // Répondre, c'est avoir lu.
-    if (sent) await _markRead(key, isGroup: groupId != null);
+    if (sent) {
+      await _markRead(key, isGroup: groupId != null, messageId: messageId);
+    }
+    if (!echoReplies) return;
     await _appendOwnLine(
       key,
       payload,
@@ -305,10 +317,25 @@ class MessageNotificationHandler {
 
   /// Les messages privés notifiés passent à « lu » chez l'expéditeur. Un
   /// groupe n'a pas d'accusé de lecture : effacer la notification suffit.
-  Future<void> _markRead(String key, {required bool isGroup}) async {
+  ///
+  /// Sans fil local (iPhone : la notification est celle du système), le
+  /// message notifié et tout ce qui le précède passent à « lu ».
+  Future<void> _markRead(
+    String key, {
+    required bool isGroup,
+    String? messageId,
+  }) async {
     if (isGroup) return;
     final thread = await presenter.thread(key);
-    if (thread == null) return;
+    if (thread == null) {
+      if (messageId == null) return;
+      try {
+        await messaging.markReadBatch([messageId], upToMessageId: messageId);
+      } catch (exc) {
+        debugPrint('[Notif] Accusé de lecture non envoyé: $exc');
+      }
+      return;
+    }
     for (final line in thread.lines) {
       if (line.fromMe) continue;
       try {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le téléphone cherche cette capacité pour savoir que Pokou est installé
+     sur la montre (WatchBridgePlugin.kt, CapabilityClient). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@array/android_wear_capabilities">
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>pokou_watch</item>
+    </string-array>
+</resources>

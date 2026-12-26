@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Français : la langue de référence de Pokou. -->
+<resources>
+    <string name="app_name" translatable="false">Pokou</string>
+    <string name="chats_title">Discussions</string>
+    <string name="phone_unreachable">Téléphone non joignable</string>
+    <string name="phone_unreachable_hint">Rapproche ta montre du téléphone et vérifie que Pokou y est connecté.</string>
+    <string name="empty">Aucune discussion pour l\'instant. Ouvre Pokou sur ton téléphone.</string>
+    <string name="syncing">Synchronisation…</string>
+    <string name="reply">Répondre</string>
+    <string name="dictate">Dicter ou écrire</string>
+    <string name="emoji">Emoji</string>
+    <string name="react">Réagir</string>
+    <string name="mark_read">Marquer comme lu</string>
+    <string name="quick_replies">Réponses rapides</string>
+    <string name="preview_off">Aperçu désactivé sur le téléphone. Tu peux quand même répondre.</string>
+    <string name="loading_messages">Chargement des messages…</string>
+    <string name="sent">Envoyé</string>
+    <string name="not_sent">Non envoyé : téléphone non joignable</string>
+    <string name="incoming_call">Appel entrant</string>
+    <string name="incoming_video_call">Appel vidéo entrant</string>
+    <string name="answer_on_phone">Décrocher sur le téléphone</string>
+    <string name="decline">Refuser</string>
+    <string name="calls_channel">Appels</string>
+    <string name="me">Moi</string>
+    <string name="sender_line">%1$s : %2$s</string>
+    <string name="group">Groupe</string>
+</resources>

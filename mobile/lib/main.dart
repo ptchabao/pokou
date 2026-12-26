@@ -25,6 +25,7 @@ import 'core/sync/pokou_sync_engine.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/brightness_repaint.dart';
+import 'core/watch/watch_providers.dart';
 import 'features/calls/presentation/call_controller.dart';
 import 'features/calls/presentation/native_call_gate.dart';
 import 'features/channels/presentation/channel_controller.dart';
@@ -162,6 +163,9 @@ class PokouApp extends ConsumerWidget {
     ref.watch(outboxServiceProvider);
     // Journal local et rattrapage cursorisé des événements durables.
     ref.watch(pokouSyncEngineProvider);
+    // La montre compagnon (Wear OS, Apple Watch) : inactive sans montre
+    // appairée équipée de Pokou — voir core/watch/ et docs/montres.md.
+    ref.watch(watchBridgeProvider);
 
     // La langue : celle choisie dans le profil, ou `null` pour suivre le
     // téléphone. `null` n'est PAS « français » — Flutter résout alors la

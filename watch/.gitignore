@@ -1,0 +1,4 @@
+# Les binaires construits localement (APK de la montre) : pas dans git.
+build-out/
+# Le DerivedData de la cible watchOS construite en ligne de commande.
+DerivedData/

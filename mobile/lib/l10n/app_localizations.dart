@@ -33082,6 +33082,162 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Mettre en pause'**
   String get griotPause;
+
+  /// No description provided for @watchTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montre'**
+  String get watchTitle;
+
+  /// No description provided for @watchConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou est installé sur ta montre'**
+  String get watchConnected;
+
+  /// No description provided for @watchNotInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installe Pokou sur ta montre pour l\'utiliser'**
+  String get watchNotInstalled;
+
+  /// No description provided for @watchSectionContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu'**
+  String get watchSectionContent;
+
+  /// No description provided for @watchShowContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu du contenu sur la montre'**
+  String get watchShowContent;
+
+  /// No description provided for @watchShowContentNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coupé, la montre ne montre que les noms, les heures et les non-lus. Tu peux toujours répondre.'**
+  String get watchShowContentNote;
+
+  /// No description provided for @watchSectionReplies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponses rapides'**
+  String get watchSectionReplies;
+
+  /// No description provided for @watchRepliesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposées sur la montre et sous « Répondre » dans les notifications.'**
+  String get watchRepliesNote;
+
+  /// No description provided for @watchReplyAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une réponse'**
+  String get watchReplyAdd;
+
+  /// No description provided for @watchReplyEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la réponse'**
+  String get watchReplyEdit;
+
+  /// No description provided for @watchReplyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta réponse'**
+  String get watchReplyHint;
+
+  /// No description provided for @watchRepliesReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rétablir les réponses de Pokou'**
+  String get watchRepliesReset;
+
+  /// No description provided for @watchSectionData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données sur la montre'**
+  String get watchSectionData;
+
+  /// No description provided for @watchPurge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer les données de la montre'**
+  String get watchPurge;
+
+  /// No description provided for @watchPurgeConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les discussions affichées sur la montre seront effacées. Elles reviendront à la prochaine synchronisation.'**
+  String get watchPurgeConfirm;
+
+  /// No description provided for @watchPurgeDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données de la montre effacées'**
+  String get watchPurgeDone;
+
+  /// No description provided for @watchPrivacyNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La montre n\'a pas de clés : ton téléphone lui transmet les messages déjà déchiffrés, par la liaison sécurisée de la montre. Elle ne fonctionne qu\'avec ton téléphone à portée. Les messages restent sur la montre, protégés par son verrouillage, jusqu\'à ce que tu les effaces.'**
+  String get watchPrivacyNote;
+
+  /// No description provided for @watchReplyOnMyWay.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'arrive'**
+  String get watchReplyOnMyWay;
+
+  /// No description provided for @watchReplyYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get watchReplyYes;
+
+  /// No description provided for @watchReplyNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get watchReplyNo;
+
+  /// No description provided for @watchReplyLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je te réponds plus tard'**
+  String get watchReplyLater;
+
+  /// No description provided for @watchReplyThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci !'**
+  String get watchReplyThanks;
+
+  /// No description provided for @watchReplyCallMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appelle-moi'**
+  String get watchReplyCallMe;
+
+  /// No description provided for @watchMessageLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'🔒 Message à ouvrir sur le téléphone'**
+  String get watchMessageLocked;
+
+  /// No description provided for @watchViewOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'👁 Vue unique'**
+  String get watchViewOnce;
+
+  /// No description provided for @watchRepliesMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} réponses au plus'**
+  String watchRepliesMax(int count);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

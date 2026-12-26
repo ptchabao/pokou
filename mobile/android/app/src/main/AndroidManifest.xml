@@ -255,6 +255,22 @@
         <!-- Intégration Telecom (self-managed) : un appel Pokou actif fait
              mettre en attente l'appel téléphonique / WhatsApp en cours.
              Voir call/PokouTelecom.kt. -->
+        <!-- Les actions de la montre Wear OS (Data Layer), application fermée
+             comprise. Exporté pour Google Play services seulement : le
+             filtre n'accepte que les messages `wear://` sur `/pokou`, que
+             seuls les appareils appairés peuvent émettre. -->
+        <service
+            android:name=".watch.PokouWearListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/>
+                <data
+                    android:scheme="wear"
+                    android:host="*"
+                    android:pathPrefix="/pokou"/>
+            </intent-filter>
+        </service>
+
         <service
             android:name=".call.PokouConnectionService"
             android:exported="true"

@@ -22,6 +22,7 @@ import com.pokou.pokou.call.IncomingCall
 import com.pokou.pokou.call.RingVibration
 import com.pokou.pokou.call.PokouApi
 import com.pokou.pokou.messaging.ReplyQueue
+import com.pokou.pokou.watch.WatchBridgePlugin
 
 class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -119,8 +120,13 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private var watchBridge: WatchBridgePlugin? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        // La montre Wear OS compagnon — voir watch/WatchBridgePlugin.kt.
+        watchBridge = WatchBridgePlugin.register(applicationContext, flutterEngine)
 
         // Le pays de la carte SIM, pour préremplir l'indicatif téléphonique.
         //
@@ -350,6 +356,8 @@ class MainActivity : FlutterActivity() {
         // laisser le téléphone vibrer sans écran pour l'arrêter.
         RingVibration.stop()
         CallManager.removeListener(lockScreenObserver)
+        watchBridge?.detach()
+        watchBridge = null
         super.onDestroy()
     }
 

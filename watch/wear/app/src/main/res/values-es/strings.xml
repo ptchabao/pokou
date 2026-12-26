@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chats_title">Chats</string>
+    <string name="phone_unreachable">Teléfono no disponible</string>
+    <string name="phone_unreachable_hint">Acerca el reloj al teléfono y comprueba que Pokou tiene la sesión iniciada.</string>
+    <string name="empty">Aún no hay chats. Abre Pokou en tu teléfono.</string>
+    <string name="syncing">Sincronizando…</string>
+    <string name="reply">Responder</string>
+    <string name="dictate">Dictar o escribir</string>
+    <string name="emoji">Emoji</string>
+    <string name="react">Reaccionar</string>
+    <string name="mark_read">Marcar como leído</string>
+    <string name="quick_replies">Respuestas rápidas</string>
+    <string name="preview_off">Vista previa desactivada en el teléfono. Puedes responder igualmente.</string>
+    <string name="loading_messages">Cargando mensajes…</string>
+    <string name="sent">Enviado</string>
+    <string name="not_sent">No enviado: teléfono no disponible</string>
+    <string name="incoming_call">Llamada entrante</string>
+    <string name="incoming_video_call">Videollamada entrante</string>
+    <string name="answer_on_phone">Contestar en el teléfono</string>
+    <string name="decline">Rechazar</string>
+    <string name="calls_channel">Llamadas</string>
+    <string name="me">Yo</string>
+    <string name="sender_line">%1$s: %2$s</string>
+    <string name="group">Grupo</string>
+</resources>

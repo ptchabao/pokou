@@ -154,6 +154,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   mockito: ^5.4.4
+  # Le délai du pont de la montre, vérifié sans attendre (déjà tiré par
+  # flutter_test).
+  fake_async: ^1.3.3
   build_runner: ^2.4.13
   flutter_secure_storage_platform_interface: ^1.1.2
   sqflite_common_ffi: ^2.3.4+4

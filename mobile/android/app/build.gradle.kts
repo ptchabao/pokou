@@ -125,4 +125,9 @@ dependencies {
     // les extensions Kotlin ; `core` seul suffirait, mais les deux sont déjà
     // tirées par Flutter et les séparer n'apporterait rien.
     implementation("androidx.core:core-ktx:1.13.1")
+
+    // La montre Wear OS compagnon (voir docs/montres.md) : Data Layer —
+    // DataClient pour l'instantané, MessageClient pour les actions,
+    // CapabilityClient pour savoir si Pokou est installé sur la montre.
+    implementation("com.google.android.gms:play-services-wearable:19.0.0")
 }

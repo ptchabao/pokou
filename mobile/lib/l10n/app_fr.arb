@@ -12675,5 +12675,38 @@
   "griotRewind": "Reculer de 10 secondes",
   "griotForward": "Avancer de 10 secondes",
   "griotPlay": "Lire",
-  "griotPause": "Mettre en pause"
+  "griotPause": "Mettre en pause",
+  "watchTitle": "Montre",
+  "watchConnected": "Pokou est installé sur ta montre",
+  "watchNotInstalled": "Installe Pokou sur ta montre pour l'utiliser",
+  "watchSectionContent": "Contenu",
+  "watchShowContent": "Aperçu du contenu sur la montre",
+  "watchShowContentNote": "Coupé, la montre ne montre que les noms, les heures et les non-lus. Tu peux toujours répondre.",
+  "watchSectionReplies": "Réponses rapides",
+  "watchRepliesNote": "Proposées sur la montre et sous « Répondre » dans les notifications.",
+  "watchReplyAdd": "Ajouter une réponse",
+  "watchReplyEdit": "Modifier la réponse",
+  "watchReplyHint": "Ta réponse",
+  "watchRepliesReset": "Rétablir les réponses de Pokou",
+  "watchSectionData": "Données sur la montre",
+  "watchPurge": "Effacer les données de la montre",
+  "watchPurgeConfirm": "Les discussions affichées sur la montre seront effacées. Elles reviendront à la prochaine synchronisation.",
+  "watchPurgeDone": "Données de la montre effacées",
+  "watchPrivacyNote": "La montre n'a pas de clés : ton téléphone lui transmet les messages déjà déchiffrés, par la liaison sécurisée de la montre. Elle ne fonctionne qu'avec ton téléphone à portée. Les messages restent sur la montre, protégés par son verrouillage, jusqu'à ce que tu les effaces.",
+  "watchReplyOnMyWay": "J'arrive",
+  "watchReplyYes": "Oui",
+  "watchReplyNo": "Non",
+  "watchReplyLater": "Je te réponds plus tard",
+  "watchReplyThanks": "Merci !",
+  "watchReplyCallMe": "Appelle-moi",
+  "watchMessageLocked": "🔒 Message à ouvrir sur le téléphone",
+  "watchViewOnce": "👁 Vue unique",
+  "watchRepliesMax": "{count} réponses au plus",
+  "@watchRepliesMax": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

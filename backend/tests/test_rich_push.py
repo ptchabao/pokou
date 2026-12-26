@@ -152,3 +152,37 @@ def test_un_message_de_groupe_se_relit_par_son_identifiant(client):
     assert lu.json()["ciphertext"] == "chiffre-opaque"
     assert lu.json()["content"] is None
     assert client.get(f"/api/v1/groups/{groupe['id']}/messages/{message['id']}", headers=headers_c).status_code == 403
+
+
+def test_la_notification_ios_porte_repondre_et_marquer_comme_lu(client):
+    """iPhone et Apple Watch : le push « notification » d'un message est rangé
+    dans la catégorie POKOU_MESSAGE (actions Répondre / Marquer comme lu),
+    par conversation, sans aucun contenu en plus."""
+    headers_a, _ = _signup(client, "+22890200009")
+    headers_b, user_id_b = _signup(client, "+22890200010")
+    client.post("/api/v1/contacts", json={"phone": "+22890200010", "display_name": "Bob"}, headers=headers_a)
+    client.post("/api/v1/devices/register", json={"token": "iphone", "platform": "ios"}, headers=headers_b)
+
+    envoyes, send_each = _envois_captures()
+    with patch.object(push_service, "_get_firebase_app", return_value=object()), patch(
+        "firebase_admin.messaging.send_each", side_effect=send_each
+    ):
+        reponse = client.post(
+            "/api/v1/messages",
+            json={"recipient_id": user_id_b, "content": "Rendez-vous à 18 h"},
+            headers=headers_a,
+        )
+    assert reponse.status_code == 200, reponse.text
+    (message,) = envoyes
+    assert message.notification is not None
+    aps = message.apns.payload.aps
+    assert aps.category == push_service.APNS_MESSAGE_CATEGORY
+    assert aps.thread_id.startswith("contact:")
+    assert "Rendez-vous" not in str(vars(aps))
+
+
+def test_un_push_silencieux_ou_hors_message_n_a_pas_de_categorie():
+    assert push_service._apns_message_config({"type": "call"}) is None
+    assert push_service._apns_message_config(None) is None
+    groupe = push_service._apns_message_config({"type": "group_message", "group_id": "7"})
+    assert groupe.payload.aps.thread_id == "group:7"

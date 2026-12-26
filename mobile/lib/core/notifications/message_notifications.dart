@@ -277,11 +277,17 @@ class MessageNotificationPresenter {
     required this.plugin,
     required this.l,
     NotificationThreads? threads,
+    this.replyChoices = const [],
   }) : threads = threads ?? NotificationThreads();
 
   final FlutterLocalNotificationsPlugin plugin;
   final L l;
   final NotificationThreads threads;
+
+  /// Les réponses rapides (Réglages › Montre), proposées sous « Répondre ».
+  /// Une montre Wear OS les affiche en boutons, à côté de la dictée et des
+  /// emojis ; le téléphone, en suggestions au-dessus du clavier.
+  final List<String> replyChoices;
 
   AndroidNotificationChannel get channel => AndroidNotificationChannel(
     'pokou_messages',
@@ -400,7 +406,12 @@ class MessageNotificationPresenter {
             AndroidNotificationAction(
               kReplyActionId,
               l.notifReply,
-              inputs: [AndroidNotificationActionInput(label: l.notifReplyHint)],
+              inputs: [
+                AndroidNotificationActionInput(
+                  label: l.notifReplyHint,
+                  choices: replyChoices,
+                ),
+              ],
               cancelNotification: false,
             ),
             AndroidNotificationAction(kMarkReadActionId, l.notifMarkRead),
