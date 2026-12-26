@@ -91,14 +91,26 @@ private val replyEmojis = listOf("👍", "❤️", "😂", "🙏", "👌", "🔥
 private const val REMOTE_INPUT_KEY = "pokou_reply"
 
 @Composable
-fun PokouWearApp() {
+fun PokouWearApp(demoScreen: String? = null) {
     val context = LocalContext.current
     val snapshot by PhoneLink.snapshot.collectAsStateWithLifecycle()
     val reachable by PhoneLink.reachable.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val navController = rememberSwipeDismissableNavController()
+    // Captures (build DEBUG) : ouvrir directement l'écran demandé.
+    LaunchedEffect(demoScreen) {
+        val key = "contact:2".encoded()
+        when (demoScreen) {
+            "chat" -> navController.navigate("chat/$key")
+            "reply" -> {
+                navController.navigate("chat/$key")
+                navController.navigate("reply/$key")
+            }
+        }
+    }
 
     fun send(action: JSONObject, confirm: Boolean = false, then: () -> Unit = {}) {
+        if (demoScreen != null) return
         scope.launch {
             val ok = PhoneLink.send(context.applicationContext, action)
             if (confirm || !ok) toast(context, if (ok) R.string.sent else R.string.not_sent)
@@ -334,7 +346,8 @@ fun ConversationScreen(
     val state = rememberScalingLazyListState()
     LaunchedEffect(messages?.size) {
         // Le message le plus récent en vue, comme dans le téléphone.
-        if (!messages.isNullOrEmpty()) state.scrollToItem(messages.size + 1)
+        // (l'en-tête occupe l'indice 0, le dernier message l'indice size).
+        if (!messages.isNullOrEmpty()) state.scrollToItem(messages.size)
     }
     ListScaffold(state) {
         ScalingLazyColumn(state = state, modifier = Modifier.fillMaxSize()) {
@@ -504,14 +517,14 @@ fun CallScreen(call: Call, onAnswer: () -> Unit, onDecline: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onAnswer,
                 label = { Text(stringResource(R.string.answer_on_phone), maxLines = 2) },
-                colors = ChipDefaults.chipColors(backgroundColor = PokouColors.success),
+                colors = ChipDefaults.chipColors(backgroundColor = PokouColors.success, contentColor = Color.White),
             )
             Spacer(Modifier.height(6.dp))
             Chip(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onDecline,
                 label = { Text(stringResource(R.string.decline)) },
-                colors = ChipDefaults.chipColors(backgroundColor = PokouColors.danger),
+                colors = ChipDefaults.chipColors(backgroundColor = PokouColors.danger, contentColor = Color.White),
             )
         }
     }

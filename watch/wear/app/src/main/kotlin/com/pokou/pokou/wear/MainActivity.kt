@@ -30,18 +30,27 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener,
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    private var demo: DemoData.Request? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        lifecycleScope.launch { PhoneLink.load(applicationContext) }
-        // L'appel entrant passe par une notification de la montre.
-        if (Build.VERSION.SDK_INT >= 33) {
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        demo = DemoData.from(intent)
+        val demo = demo
+        if (demo != null) {
+            PhoneLink.demo(applicationContext, demo)
+        } else {
+            lifecycleScope.launch { PhoneLink.load(applicationContext) }
+            // L'appel entrant passe par une notification de la montre.
+            if (Build.VERSION.SDK_INT >= 33) {
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
-        setContent { PokouWearApp() }
+        setContent { PokouWearApp(demoScreen = demo?.screen) }
     }
 
     override fun onResume() {
         super.onResume()
+        if (demo != null) return
         Wearable.getDataClient(this).addListener(this)
         Wearable.getMessageClient(this).addListener(this)
         // Un instantané frais à chaque ouverture, et la liaison surveillée
@@ -56,6 +65,10 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener,
     }
 
     override fun onPause() {
+        if (demo != null) {
+            super.onPause()
+            return
+        }
         reachabilityJob?.cancel()
         Wearable.getDataClient(this).removeListener(this)
         Wearable.getMessageClient(this).removeListener(this)

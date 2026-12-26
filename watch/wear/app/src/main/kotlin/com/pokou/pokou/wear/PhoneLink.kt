@@ -86,6 +86,12 @@ object PhoneLink {
         CallNotifier.update(context, parsed.call)
     }
 
+    /** Les données fictives des captures (build DEBUG, voir DemoData). */
+    fun demo(context: Context, request: DemoData.Request) {
+        accept(context, request.snapshot, persist = false)
+        _reachable.value = request.reachable
+    }
+
     /** Efface tout ce que la montre garde de Pokou. */
     fun purge(context: Context) {
         _snapshot.value = null
