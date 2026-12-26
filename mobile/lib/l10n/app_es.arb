@@ -6161,5 +6161,11 @@
   "deskLinkUnlinkedInactive": "Se cerró la sesión de este ordenador tras un largo periodo de inactividad.",
   "linkedDevicesNotPrimary": "Solo tu teléfono principal puede vincular un dispositivo.",
   "linkedDevicesTooMany": "Demasiados dispositivos vinculados. Cierra la sesión de uno primero.",
-  "linkedDevicesMain": "Teléfono principal"
+  "linkedDevicesMain": "Teléfono principal",
+  "foldEmptyTitle": "Elige un chat",
+  "foldEmptyBody": "Se abrirá aquí, junto a la lista.",
+  "griotRewind": "Retroceder 10 segundos",
+  "griotForward": "Avanzar 10 segundos",
+  "griotPlay": "Reproducir",
+  "griotPause": "Pausar"
 }

@@ -20351,4 +20351,22 @@ class LRu extends L {
 
   @override
   String get linkedDevicesMain => 'Основной телефон';
+
+  @override
+  String get foldEmptyTitle => 'Выберите чат';
+
+  @override
+  String get foldEmptyBody => 'Он откроется здесь, рядом со списком.';
+
+  @override
+  String get griotRewind => 'Назад на 10 секунд';
+
+  @override
+  String get griotForward => 'Вперёд на 10 секунд';
+
+  @override
+  String get griotPlay => 'Воспроизвести';
+
+  @override
+  String get griotPause => 'Пауза';
 }

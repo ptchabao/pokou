@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backup/backup_service.dart';
 import '../../../core/country/country_config.dart';
+import '../../../core/layout/window_class.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/providers.dart';
 import '../../settings/presentation/backup_screens.dart';
 import '../../../core/widgets/pokou_background.dart';
@@ -19,6 +21,7 @@ import '../../home/presentation/more_screen.dart';
 import '../../kory/presentation/kory_screen.dart';
 import '../../parental/application/age_gate.dart';
 import '../../status/presentation/status_list_screen.dart';
+import 'adaptive_discussions.dart';
 
 /// Coquille persistante de l'app — Accueil | Discussions | Kory | Honam |
 /// Plus dans l'application complète (section 6.1), Discussions | Statuts |
@@ -46,9 +49,17 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   /// faire démarrer tous les écrans — et toutes leurs requêtes — d'un coup.
   final Set<PokouTab> _visited = {};
 
+  /// La coquille et ses onglets, sous une clé stable : plier ou déplier la
+  /// déplace dans l'arbre (seule, à côté d'un rail, à gauche d'une
+  /// discussion) sans rien reconstruire — chaque onglet garde son état.
+  final _shellKey = GlobalKey(debugLabel: 'inbox-shell');
+
+  late final AdaptiveDiscussionsHost _host;
+
   @override
   void initState() {
     super.initState();
+    _host = ref.read(adaptiveDiscussionsHostProvider)..attach();
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _offerRestoreOrBackup(),
     );
@@ -84,8 +95,27 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     }
   }
 
+  @override
+  void dispose() {
+    _host.detach();
+    super.dispose();
+  }
+
   void _open(PokouTab tab) {
     ref.read(pokouCurrentTabProvider.notifier).state = tab;
+  }
+
+  /// Un onglet. Hors Discussions, son contenu est centré et limité en
+  /// largeur sur un grand écran (classe étendue) : l'Accueil, Kory, Honam
+  /// ou les Réglages ne s'étirent pas sur un iPad. Sur un téléphone, sans
+  /// effet.
+  Widget _tabBody(PokouTab tab, bool wide) {
+    final screen = _build(tab);
+    if (tab == PokouTab.discussions) return screen;
+    return ContentWidth(
+      maxWidth: wide ? AdaptiveLayout.contentMaxWidth : double.infinity,
+      child: screen,
+    );
   }
 
   Widget _build(PokouTab tab) => switch (tab) {
@@ -135,35 +165,159 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       }
     });
 
-    return PopScope(
-      canPop: !backToHome,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _open(PokouTab.home);
-      },
-      child: PokouBackground(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          extendBody: true,
-          body: SafeArea(
-            bottom: false,
-            child: IndexedStack(
-              index: index,
-              children: [
-                for (final tab in tabs)
-                  if (_visited.contains(tab))
-                    KeyedSubtree(key: ValueKey(tab), child: _build(tab))
-                  else
-                    SizedBox.shrink(key: ValueKey(tab)),
-              ],
-            ),
-          ),
-          bottomNavigationBar: PokouBottomNav(
-            currentIndex: bar.indexOf(current),
-            tabs: bar,
-            onTap: (i) => _open(bar[i]),
+    // ── Grands écrans (voir adaptive_discussions.dart) ─────────────────
+    final layout = WindowLayout.of(context);
+    final wide = layout.isTwoPane;
+    final rail = layout.usesRail;
+    _host.twoPane = wide;
+    final selection = ref.watch(adaptiveDiscussionProvider);
+    // La coquille affiche la discussion ouverte : toujours sur un grand
+    // écran, et sur un téléphone seulement quand elle n'est pas dans une
+    // route (on vient de plier).
+    final placed = selection != null && (wide || !selection.inRoute);
+    final showPane = wide && current == PokouTab.discussions;
+
+    final shell = KeyedSubtree(
+      key: _shellKey,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBody: true,
+        body: SafeArea(
+          bottom: false,
+          child: IndexedStack(
+            index: index,
+            children: [
+              for (final tab in tabs)
+                if (_visited.contains(tab))
+                  KeyedSubtree(key: ValueKey(tab), child: _tabBody(tab, rail))
+                else
+                  SizedBox.shrink(key: ValueKey(tab)),
+            ],
           ),
         ),
+        bottomNavigationBar: rail
+            ? null
+            : PokouBottomNav(
+                currentIndex: bar.indexOf(current),
+                tabs: bar,
+                onTap: (i) => _open(bar[i]),
+              ),
       ),
+    );
+
+    final Widget body;
+    if (!wide && !placed) {
+      // Le téléphone, tel qu'il a toujours été.
+      body = shell;
+    } else if (!wide) {
+      // Plié pendant une discussion : elle seule, en plein écran ; les
+      // onglets restent montés en dessous, à l'arrêt.
+      body = Stack(
+        fit: StackFit.expand,
+        children: [
+          Offstage(child: TickerMode(enabled: false, child: shell)),
+          AdaptiveDiscussionView(selection: selection!),
+        ],
+      );
+    } else {
+      body = _wideBody(
+        layout: layout,
+        rail: rail,
+        showPane: showPane,
+        shell: shell,
+        selection: placed ? selection : null,
+        bar: bar,
+        current: current,
+      );
+    }
+
+    return PopScope(
+      // Une discussion ouverte dans la coquille se referme d'abord.
+      canPop: !backToHome && !placed,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (placed) {
+          ref.read(adaptiveDiscussionProvider.notifier).state = null;
+          return;
+        }
+        _open(PokouTab.home);
+      },
+      child: PokouBackground(child: body),
+    );
+  }
+
+  /// Fold déplié, tablette : le rail (classe étendue), la coquille, et à
+  /// droite la discussion — quand les Discussions sont affichées. Ailleurs,
+  /// la discussion ouverte reste montée, cachée, pour la retrouver telle
+  /// quelle (brouillon compris) en revenant aux Discussions.
+  Widget _wideBody({
+    required WindowLayout layout,
+    required bool rail,
+    required bool showPane,
+    required Widget shell,
+    required AdaptiveSelection? selection,
+    required List<PokouTab> bar,
+    required PokouTab current,
+  }) {
+    final direction = Directionality.of(context);
+    final ltr = direction == TextDirection.ltr;
+    final leading = rail ? AdaptiveLayout.railWidth : 0.0;
+    final geometry = layout.twoPane(leading: leading, direction: direction);
+    final pane = selection != null
+        ? AdaptiveDiscussionView(selection: selection)
+        : const AdaptiveEmptyPane();
+    final row = Row(
+      children: [
+        if (rail)
+          SizedBox(
+            width: leading,
+            child: SubWindow(
+              touchesLeft: ltr,
+              touchesRight: !ltr,
+              child: PokouNavRail(
+                currentIndex: bar.indexOf(current),
+                tabs: bar,
+                onTap: (i) => _open(bar[i]),
+              ),
+            ),
+          ),
+        if (showPane) ...[
+          SizedBox(
+            key: const Key('adaptive-list-pane'),
+            width: geometry.listWidth,
+            child: SubWindow(
+              touchesLeft: ltr && !rail,
+              touchesRight: !ltr && !rail,
+              child: shell,
+            ),
+          ),
+          // La charnière, quand il y en a une : rien n'y est posé. Sinon,
+          // un filet d'un point.
+          if (geometry.gap > 0)
+            SizedBox(key: const Key('adaptive-hinge-gap'), width: geometry.gap)
+          else
+            Container(width: 1, color: AppColors.border),
+          Expanded(
+            key: const Key('adaptive-detail-pane'),
+            child: SubWindow(touchesLeft: !ltr, touchesRight: ltr, child: pane),
+          ),
+        ] else
+          Expanded(
+            child: SubWindow(
+              touchesLeft: !ltr || !rail,
+              touchesRight: ltr || !rail,
+              child: shell,
+            ),
+          ),
+      ],
+    );
+    if (showPane || selection == null) return row;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        row,
+        Offstage(child: TickerMode(enabled: false, child: pane)),
+      ],
     );
   }
 }

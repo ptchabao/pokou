@@ -11,8 +11,7 @@ import '../../features/communities/presentation/community_detail_screen.dart';
 import '../../features/contacts/data/conversation_summary.dart';
 import '../../features/contacts/presentation/contacts_controller.dart';
 import '../../features/contacts/presentation/discussions_controller.dart';
-import '../../features/groups/presentation/group_conversation_screen.dart';
-import '../../features/messaging/presentation/conversation_screen.dart';
+import '../../features/contacts/presentation/open_discussion.dart';
 import '../../features/messaging/starred/starred_messages.dart';
 import '../../features/status/presentation/status_list_screen.dart';
 import '../../l10n/app_localizations.dart';
@@ -36,30 +35,9 @@ class LiveDesktopPanes implements DesktopPanes {
       builder: (context, ref, _) {
         final me = ref.watch(authControllerProvider).user?.id;
         if (me == null) return const _Unavailable();
-        if (chat.isCommunity ||
-            (chat.isAnnouncement && chat.communityId != null)) {
-          return CommunityDetailScreen(
-            key: ValueKey('community-${chat.communityId ?? chat.id}'),
-            communityId: chat.isCommunity ? chat.id! : chat.communityId!,
-            myUserId: me,
-          );
-        }
-        if (chat.kind == 'group' && chat.id != null) {
-          return GroupConversationScreen(
-            key: ValueKey('group-${chat.id}'),
-            myUserId: me,
-            groupId: chat.id!,
-            groupName: chat.name,
-          );
-        }
-        final contactUserId = chat.contactUserId;
-        if (contactUserId == null) return const _Unavailable();
-        return ConversationScreen(
-          key: ValueKey('contact-$contactUserId'),
-          myUserId: me,
-          contactUserId: contactUserId,
-          contactName: chat.name,
-        );
+        // Le même aiguillage que le téléphone et la colonne de droite des
+        // grands écrans (voir open_discussion.dart).
+        return buildDiscussionScreen(chat, me) ?? const _Unavailable();
       },
     );
   }

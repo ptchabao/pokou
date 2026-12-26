@@ -8,6 +8,8 @@ import 'package:livekit_client/livekit_client.dart';
 
 import '../../../core/settings/app_settings.dart';
 import '../../../core/calls/native_call_bridge.dart';
+import '../../../core/layout/wide_page_frame.dart';
+import '../../../core/layout/window_class.dart';
 import '../../../core/providers.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/theme/app_colors.dart';
@@ -364,8 +366,12 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     super.dispose();
   }
 
+  /// Plein cadre, même sur un grand écran (voir `FullBleedPage`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      FullBleedPage(child: Builder(builder: _buildCall));
+
+  Widget _buildCall(BuildContext context) {
     if (_s.connecting) {
       final currentUser = ref.watch(authControllerProvider).user;
       final contacts = ref
@@ -552,225 +558,228 @@ class _CallScreenState extends ConsumerState<CallScreen> {
               ),
             ),
           ),
-          SafeArea(
-            child: Column(
-              children: [
-                // ── En-tête : ⌄ réduire, titre, durée, ajouter ───────────
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+          // En mode « table » (téléphone posé à moitié plié) : la vidéo en
+          // haut, les commandes en bas, de part et d'autre de la charnière.
+          _CallLayout(
+            top: [
+              // ── En-tête : ⌄ réduire, titre, durée, ajouter ───────────
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+                child: Row(
+                  children: [
+                    IconButton(
+                      // Réduire ne raccroche pas : le bandeau « Appel en
+                      // cours » ramène ici (voir dispose).
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: const Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Colors.white,
+                      ),
+                      tooltip: l.callMinimize,
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Outfit',
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: _s.inviting ? null : _addParticipants,
+                      icon: const Icon(
+                        Icons.person_add_alt,
+                        color: Colors.white,
+                      ),
+                      tooltip: l.callInviteLabel,
+                    ),
+                  ],
+                ),
+              ),
+              if (networkNotice != null)
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.neutralCreme,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   child: Row(
                     children: [
-                      IconButton(
-                        // Réduire ne raccroche pas : le bandeau « Appel en
-                        // cours » ramène ici (voir dispose).
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: Colors.white,
-                        ),
-                        tooltip: l.callMinimize,
+                      const Icon(
+                        Icons.network_check,
+                        size: 16,
+                        color: AppColors.brandEbene,
                       ),
+                      const SizedBox(width: 8),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontFamily: 'Outfit',
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            Text(
-                              subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
+                        child: Text(
+                          networkNotice,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: AppColors.brandEbene,
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        onPressed: _s.inviting ? null : _addParticipants,
-                        icon: const Icon(
-                          Icons.person_add_alt,
-                          color: Colors.white,
-                        ),
-                        tooltip: l.callInviteLabel,
                       ),
                     ],
                   ),
                 ),
-                if (networkNotice != null)
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 9,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.neutralCreme,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.network_check,
-                          size: 16,
-                          color: AppColors.brandEbene,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            networkNotice,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              color: AppColors.brandEbene,
+              Expanded(
+                child: remotes.isEmpty
+                    ? Stack(
+                        children: [
+                          Center(
+                            child: Text(
+                              l.callWaiting,
+                              style: const TextStyle(color: Colors.white70),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                Expanded(
-                  child: remotes.isEmpty
-                      ? Stack(
-                          children: [
-                            Center(
-                              child: Text(
-                                l.callWaiting,
-                                style: const TextStyle(color: Colors.white70),
-                              ),
-                            ),
-                            if (local != null)
-                              Positioned(
-                                top: 16,
-                                right: 16,
-                                width: 110,
-                                height: 150,
-                                child: _ParticipantTile(
-                                  participant: local,
-                                  displayName: localName,
-                                  avatar: localAvatar,
-                                  isMe: true,
-                                ),
-                              ),
-                          ],
-                        )
-                      : remote != null && widget.groupId == null
-                      ? Stack(
-                          children: [
-                            Positioned.fill(
+                          if (local != null)
+                            Positioned(
+                              top: 16,
+                              right: 16,
+                              width: 110,
+                              height: 150,
                               child: _ParticipantTile(
-                                participant: remote,
-                                displayName: nameForParticipant(remote),
-                                isVerified: verifiedParticipant(remote),
-                                avatar: avatarForParticipant(remote),
-                                large: true,
-                                onTap: () => _openParticipantConversation(
-                                  remote,
-                                  nameForParticipant(remote),
-                                ),
+                                participant: local,
+                                displayName: localName,
+                                avatar: localAvatar,
+                                isMe: true,
                               ),
                             ),
-                            if (_s.encrypted || _s.encryptionDowngraded)
-                              Positioned(
-                                top: 8,
-                                left: 16,
-                                child: _EncryptedCallLabel(
-                                  encrypted: _s.encrypted,
+                        ],
+                      )
+                    : remote != null && widget.groupId == null
+                    ? Stack(
+                        children: [
+                          Positioned.fill(
+                            child: _ParticipantTile(
+                              participant: remote,
+                              displayName: nameForParticipant(remote),
+                              isVerified: verifiedParticipant(remote),
+                              avatar: avatarForParticipant(remote),
+                              large: true,
+                              onTap: () => _openParticipantConversation(
+                                remote,
+                                nameForParticipant(remote),
+                              ),
+                            ),
+                          ),
+                          if (_s.encrypted || _s.encryptionDowngraded)
+                            Positioned(
+                              top: 8,
+                              left: 16,
+                              child: _EncryptedCallLabel(
+                                encrypted: _s.encrypted,
+                              ),
+                            ),
+                          // Ma vignette, seulement quand je filme.
+                          if (local != null && videoOn)
+                            Positioned(
+                              top: 8,
+                              right: 16,
+                              width: 110,
+                              height: 150,
+                              child: _ParticipantTile(
+                                participant: local,
+                                displayName: localName,
+                                avatar: localAvatar,
+                                isMe: true,
+                              ),
+                            ),
+                        ],
+                      )
+                    : _WithSecurityNote(
+                        encrypted: _s.encrypted,
+                        child: GridView.count(
+                          crossAxisCount: 2,
+                          padding: const EdgeInsets.all(12),
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 0.9,
+                          children: [
+                            for (final p in remotes)
+                              _ParticipantTile(
+                                participant: p,
+                                displayName: nameForParticipant(p),
+                                isVerified: verifiedParticipant(p),
+                                avatar: avatarForParticipant(p),
+                                showMuteButton: true,
+                                onTap: () => _openParticipantConversation(
+                                  p,
+                                  nameForParticipant(p),
                                 ),
                               ),
-                            // Ma vignette, seulement quand je filme.
-                            if (local != null && videoOn)
-                              Positioned(
-                                top: 8,
-                                right: 16,
-                                width: 110,
-                                height: 150,
-                                child: _ParticipantTile(
-                                  participant: local,
-                                  displayName: localName,
-                                  avatar: localAvatar,
-                                  isMe: true,
-                                ),
+                            if (local != null)
+                              _ParticipantTile(
+                                participant: local,
+                                displayName: localName,
+                                avatar: localAvatar,
+                                isMe: true,
+                                onFlipCamera: _s.cameraEnabled
+                                    ? _flipCamera
+                                    : null,
                               ),
                           ],
-                        )
-                      : _WithSecurityNote(
-                          encrypted: _s.encrypted,
-                          child: GridView.count(
-                            crossAxisCount: 2,
-                            padding: const EdgeInsets.all(12),
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 0.9,
-                            children: [
-                              for (final p in remotes)
-                                _ParticipantTile(
-                                  participant: p,
-                                  displayName: nameForParticipant(p),
-                                  isVerified: verifiedParticipant(p),
-                                  avatar: avatarForParticipant(p),
-                                  showMuteButton: true,
-                                  onTap: () => _openParticipantConversation(
-                                    p,
-                                    nameForParticipant(p),
-                                  ),
-                                ),
-                              if (local != null)
-                                _ParticipantTile(
-                                  participant: local,
-                                  displayName: localName,
-                                  avatar: localAvatar,
-                                  isMe: true,
-                                  onFlipCamera: _s.cameraEnabled
-                                      ? _flipCamera
-                                      : null,
-                                ),
-                            ],
-                          ),
                         ),
-                ),
-                if (isGroup && speaker != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      l.callSpeaking(speaker),
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12.5,
                       ),
+              ),
+            ],
+            bottom: [
+              if (isGroup && speaker != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    l.callSpeaking(speaker),
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12.5,
                     ),
                   ),
-                // ── Les commandes, comme la maquette ─────────────────────
-                //
-                // Appel audio à deux : Haut-parleur, Micro, Vidéo,
-                // Raccrocher. Caméra allumée : Retourner, Caméra, Micro,
-                // Raccrocher. Groupe : Haut-parleur, Micro, Vidéo, Quitter.
-                // Raccrocher reste rouge et à droite : la seule action
-                // irréversible ne prend pas la couleur de ses voisines.
-                Container(
-                  margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.25),
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    // Cinq commandes avec « Réagir » : chacune cède de la
-                    // largeur plutôt que de déborder sur un petit écran.
-                    children: [
-                      for (final control in <Widget>[
+                ),
+              // ── Les commandes, comme la maquette ─────────────────────
+              //
+              // Appel audio à deux : Haut-parleur, Micro, Vidéo,
+              // Raccrocher. Caméra allumée : Retourner, Caméra, Micro,
+              // Raccrocher. Groupe : Haut-parleur, Micro, Vidéo, Quitter.
+              // Raccrocher reste rouge et à droite : la seule action
+              // irréversible ne prend pas la couleur de ses voisines.
+              Container(
+                margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  // Cinq commandes avec « Réagir » : chacune cède de la
+                  // largeur plutôt que de déborder sur un petit écran.
+                  children: [
+                    for (final control in <Widget>[
                       if (videoOn && !isGroup) ...[
                         _CallRoundControl(
                           icon: Icons.flip_camera_ios_outlined,
@@ -820,13 +829,12 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                         danger: true,
                         onTap: _confirmHangUp,
                       ),
-                      ])
-                        Flexible(child: control),
-                    ],
-                  ),
+                    ])
+                      Flexible(child: control),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           if (_visibleReaction != null)
             Positioned(
@@ -895,6 +903,35 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     final m = d.inMinutes.remainder(60);
     final s = d.inSeconds.remainder(60);
     return h > 0 ? '$h:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}';
+  }
+}
+
+/// L'écran d'appel en cours, en une colonne — ou, téléphone posé à moitié
+/// plié (mode « table »), en deux moitiés : l'en-tête et la vidéo au-dessus
+/// de la charnière, la ligne « X parle » et les commandes en dessous, à
+/// portée de doigt.
+class _CallLayout extends StatelessWidget {
+  const _CallLayout({required this.top, required this.bottom});
+
+  /// L'en-tête, l'avis de réseau et la vidéo (qui s'étend).
+  final List<Widget> top;
+
+  /// « X parle » et la barre de commandes.
+  final List<Widget> bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return TabletopLayout(
+      top: SafeArea(child: Column(children: top)),
+      bottom: SafeArea(
+        child: Column(
+          key: const Key('call-tabletop-controls'),
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: bottom,
+        ),
+      ),
+      child: SafeArea(child: Column(children: [...top, ...bottom])),
+    );
   }
 }
 

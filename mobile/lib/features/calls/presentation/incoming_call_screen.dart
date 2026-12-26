@@ -7,6 +7,7 @@ import '../../../core/crypto/call_keys.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/layout/wide_page_frame.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
@@ -326,231 +327,265 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> {
     final displayName = widget.groupName ?? callerName;
 
     final l = L.of(context);
-    return Scaffold(
-      backgroundColor: _incomingBottom,
-      body: DecoratedBox(
-        // Le même dégradé brun que l'écran d'appel (Discussions · 17).
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [_incomingTop, _incomingBottom],
+    final narrow = MediaQuery.sizeOf(context).width < 320;
+    // Plein cadre, même sur un grand écran (voir `FullBleedPage`).
+    return FullBleedPage(
+      child: Scaffold(
+        backgroundColor: _incomingBottom,
+        body: DecoratedBox(
+          // Le même dégradé brun que l'écran d'appel (Discussions · 17).
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [_incomingTop, _incomingBottom],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 24),
-              Text(
-                widget.isVideo
-                    ? l.callIncomingVideoTitle
-                    : l.callIncomingAudioTitle,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const Spacer(),
-              if (widget.groupName != null)
-                // Appel de groupe : la photo du GROUPE, et en médaillon celle
-                // de la personne qui appelle.
-                SizedBox(
-                  width: 112,
-                  height: 104,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Positioned(
-                        left: 8,
-                        top: 0,
-                        child: widget.groupAvatar != null
-                            ? ContactAvatar(
-                                avatar: widget.groupAvatar,
-                                displayName: widget.groupName!,
-                                size: 96,
-                                fallbackBackgroundColor: Colors.white24,
-                              )
-                            : Container(
-                                width: 96,
-                                height: 96,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Colors.white24,
-                                ),
-                                child: const Icon(
-                                  Icons.groups,
-                                  size: 44,
-                                  color: Colors.white,
-                                ),
-                              ),
-                      ),
-                      Positioned(
-                        right: 0,
-                        bottom: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.accentPrimaryDark,
-                          ),
-                          child: ContactAvatar(
-                            avatar: widget.callerAvatar ?? contact?.avatar,
-                            displayName: callerName,
-                            size: 40,
-                            fallbackBackgroundColor: Colors.white24,
+          // Sur un écran trop bas pour tout montrer (Flex Window du Z Flip,
+          // environ 260 × 320 dp), la colonne défile au lieu de déborder ;
+          // ailleurs, elle remplit l'écran comme avant (les `Spacer` gardent
+          // leur place) et rien ne défile.
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 24),
+                        Text(
+                          widget.isVideo
+                              ? l.callIncomingVideoTitle
+                              : l.callIncomingAudioTitle,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                )
-              else
-                ContactAvatar(
-                  avatar: widget.callerAvatar ?? contact?.avatar,
-                  displayName: displayName,
-                  size: 96,
-                  fallbackBackgroundColor: Colors.white24,
-                ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      displayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  // Sur le nom de l'APPELANT seulement : sous un nom de
-                  // groupe, le ✓ dirait que le groupe est certifié.
-                  if (callerVerified && widget.groupName == null) ...[
-                    const SizedBox(width: 6),
-                    const VerifiedBadge(size: 20),
-                  ],
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                isGroup
-                    ? (widget.groupName != null
-                          // Dans un groupe, savoir QUI appelle compte autant que
-                          // le nom du groupe affiché juste au-dessus.
-                          ? L.of(context).callIncomingFrom(callerName)
-                          : L.of(context).callIncomingGroup)
-                    : (widget.isVideo
-                          ? l.callIncomingPokouVideo
-                          : l.callIncomingPokouAudio),
-                style: const TextStyle(color: Colors.white70),
-              ),
-              if (_busy) ...[
-                const SizedBox(height: 16),
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 32),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white12,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    L.of(context).callWaitingNotice,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ),
-              ],
-              const Spacer(),
-              if (!_responding) ...[
-                Text(
-                  l.callReplyWithMessage,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final text in [
-                        l.callReplyCallBack,
-                        l.callReplyCantTalk,
-                        l.callReplyWriteMe,
-                      ])
-                        // Pastille dessinée à la main : un `ActionChip`
-                        // Material 3 ignore le fond demandé et reprend la
-                        // surface claire du thème — le texte blanc devenait
-                        // illisible sur fond blanc.
-                        Material(
-                          color: Colors.black.withValues(alpha: 0.35),
-                          shape: const StadiumBorder(
-                            side: BorderSide(color: Colors.white54),
+                        const Spacer(),
+                        if (widget.groupName != null)
+                          // Appel de groupe : la photo du GROUPE, et en médaillon celle
+                          // de la personne qui appelle.
+                          SizedBox(
+                            width: 112,
+                            height: 104,
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                Positioned(
+                                  left: 8,
+                                  top: 0,
+                                  child: widget.groupAvatar != null
+                                      ? ContactAvatar(
+                                          avatar: widget.groupAvatar,
+                                          displayName: widget.groupName!,
+                                          size: 96,
+                                          fallbackBackgroundColor:
+                                              Colors.white24,
+                                        )
+                                      : Container(
+                                          width: 96,
+                                          height: 96,
+                                          decoration: const BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.white24,
+                                          ),
+                                          child: const Icon(
+                                            Icons.groups,
+                                            size: 44,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                ),
+                                Positioned(
+                                  right: 0,
+                                  bottom: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(2),
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: AppColors.accentPrimaryDark,
+                                    ),
+                                    child: ContactAvatar(
+                                      avatar:
+                                          widget.callerAvatar ??
+                                          contact?.avatar,
+                                      displayName: callerName,
+                                      size: 40,
+                                      fallbackBackgroundColor: Colors.white24,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        else
+                          ContactAvatar(
+                            avatar: widget.callerAvatar ?? contact?.avatar,
+                            displayName: displayName,
+                            size: 96,
+                            fallbackBackgroundColor: Colors.white24,
                           ),
-                          clipBehavior: Clip.antiAlias,
-                          child: InkWell(
-                            onTap: () => _replyWithMessage(text),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 9,
-                              ),
+                        const SizedBox(height: 20),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
                               child: Text(
-                                text,
+                                displayName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
-                          ),
+                            // Sur le nom de l'APPELANT seulement : sous un nom de
+                            // groupe, le ✓ dirait que le groupe est certifié.
+                            if (callerVerified && widget.groupName == null) ...[
+                              const SizedBox(width: 6),
+                              const VerifiedBadge(size: 20),
+                            ],
+                          ],
                         ),
-                    ],
+                        const SizedBox(height: 8),
+                        Text(
+                          isGroup
+                              ? (widget.groupName != null
+                                    // Dans un groupe, savoir QUI appelle compte autant que
+                                    // le nom du groupe affiché juste au-dessus.
+                                    ? L.of(context).callIncomingFrom(callerName)
+                                    : L.of(context).callIncomingGroup)
+                              : (widget.isVideo
+                                    ? l.callIncomingPokouVideo
+                                    : l.callIncomingPokouAudio),
+                          style: const TextStyle(color: Colors.white70),
+                        ),
+                        if (_busy) ...[
+                          const SizedBox(height: 16),
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 32),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white12,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              L.of(context).callWaitingNotice,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ],
+                        const Spacer(),
+                        if (!_responding) ...[
+                          Text(
+                            l.callReplyWithMessage,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                for (final text in [
+                                  l.callReplyCallBack,
+                                  l.callReplyCantTalk,
+                                  l.callReplyWriteMe,
+                                ])
+                                  // Pastille dessinée à la main : un `ActionChip`
+                                  // Material 3 ignore le fond demandé et reprend la
+                                  // surface claire du thème — le texte blanc devenait
+                                  // illisible sur fond blanc.
+                                  Material(
+                                    color: Colors.black.withValues(alpha: 0.35),
+                                    shape: const StadiumBorder(
+                                      side: BorderSide(color: Colors.white54),
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: InkWell(
+                                      onTap: () => _replyWithMessage(text),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 14,
+                                          vertical: 9,
+                                        ),
+                                        child: Text(
+                                          text,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        if (_responding)
+                          const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 52),
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          )
+                        else
+                          Padding(
+                            // Sur un petit écran extérieur (Flex Window), les deux
+                            // boutons se rapprochent des bords pour tenir côte à côte.
+                            padding: EdgeInsets.fromLTRB(
+                              narrow ? 12 : 40,
+                              20,
+                              narrow ? 12 : 40,
+                              narrow ? 16 : 32,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _ResponseButton(
+                                  icon: Icons.call_end,
+                                  color: AppColors.semanticError,
+                                  label: l.callDecline,
+                                  onTap: _decline,
+                                ),
+                                _ResponseButton(
+                                  icon: _busy
+                                      ? Icons.phone_forwarded
+                                      : Icons.call,
+                                  color: _acceptGreen,
+                                  label: _busy
+                                      ? l.callEndAndAccept
+                                      : l.callAccept,
+                                  onTap: _accept,
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ],
-              if (_responding)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 52),
-                  child: CircularProgressIndicator(color: Colors.white),
-                )
-              else
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(40, 20, 40, 32),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _ResponseButton(
-                        icon: Icons.call_end,
-                        color: AppColors.semanticError,
-                        label: l.callDecline,
-                        onTap: _decline,
-                      ),
-                      _ResponseButton(
-                        icon: _busy ? Icons.phone_forwarded : Icons.call,
-                        color: _acceptGreen,
-                        label: _busy ? l.callEndAndAccept : l.callAccept,
-                        onTap: _accept,
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+              ),
+            ),
           ),
         ),
       ),

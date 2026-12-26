@@ -12,6 +12,8 @@ import 'package:video_player/video_player.dart';
 
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
+import '../../../core/layout/wide_page_frame.dart';
+import '../../../core/layout/window_class.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -390,370 +392,362 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
     final status = widget.item.statuses[_index];
     final mine =
         widget.item.userId == ref.watch(authControllerProvider).user?.id;
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: SafeArea(
-        child: Stack(
+    // Téléphone posé à moitié plié (mode « table ») : le statut au-dessus
+    // de la charnière, la légende et la réponse en dessous.
+    final tabletop = WindowLayout.of(context).isTabletop;
+    final Widget bottomPanel = DecoratedBox(
+      // Voile dégradé : la légende reste lisible sur une photo
+      // claire.
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x00000000), Color(0xB3000000)],
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 28, 12, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Positioned.fill(
-              child: _StoryContent(
-                // Une clé par statut : sans elle, deux vidéos à la suite
-                // partageaient le même lecteur, et la seconde montrait la
-                // première.
-                key: ValueKey(status.id),
-                status: status,
-                authorName: widget.item.displayName,
-                onVideoReady: (duration) => _onVideoReady(status.id, duration),
-              ),
-            ),
-            // La musique d'un statut photo : lue pendant qu'il s'affiche,
-            // coupée par le bouton haut-parleur.
-            if (status.audio != null && !status.contentUnavailable)
-              StatusAudioPlayer(
-                key: ValueKey('audio-${status.id}'),
-                media: status.audio!,
-                start: status.audioStart,
-                duration: status.audioDuration,
-                muted: _muted,
-              ),
-            Positioned.fill(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: _previous,
-                      behavior: HitTestBehavior.translucent,
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: GestureDetector(
-                      onTap: _next,
-                      behavior: HitTestBehavior.translucent,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              top: 8,
-              left: 8,
-              right: 8,
-              child: Row(
-                children: [
-                  for (var i = 0; i < widget.item.statuses.length; i++)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        child: AnimatedBuilder(
-                          animation: _controller,
-                          builder: (context, _) => ClipRRect(
-                            borderRadius: BorderRadius.circular(4),
-                            child: LinearProgressIndicator(
-                              value: i < _index
-                                  ? 1
-                                  : (i == _index ? _controller.value : 0),
-                              backgroundColor: Colors.white24,
+            if (_captionOf(status) case final caption?)
+              _StoryCaption(text: caption, style: status.textStyle),
+            if (mine)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Center(
+                  child: InkWell(
+                    onTap: () {
+                      // La progression continue pendant la feuille : on la
+                      // met en pause, sinon le statut défile derrière elle.
+                      _controller.stop();
+                      final navigator = Navigator.of(context);
+                      StatusViewersSheet.show(context, status: status).then((
+                        deleted,
+                      ) {
+                        if (deleted == true && mounted) {
+                          ref.invalidate(statusFeedProvider);
+                          navigator.maybePop();
+                          return;
+                        }
+                        if (mounted) _controller.forward();
+                      });
+                    },
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black54,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.visibility_outlined,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            L.of(context).statusSeenBy(status.viewCount),
+                            style: const TextStyle(
                               color: Colors.white,
-                              minHeight: 3,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            else
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          contextMenuBuilder: pokouContextMenuBuilder,
+                          controller: _reply,
+                          focusNode: _replyFocus,
+                          onTap: _controller.stop,
+                          onSubmitted: (_) => _sendReply(),
+                          textInputAction: TextInputAction.send,
+                          style: const TextStyle(color: Colors.white),
+                          decoration: InputDecoration(
+                            hintText: L
+                                .of(context)
+                                .statusReplyHint(widget.item.displayName),
+                            hintStyle: const TextStyle(color: Colors.white70),
+                            filled: true,
+                            fillColor: Colors.black54,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(24),
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10,
                             ),
                           ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            ),
-            // Le bas de l'écran, EMPILÉ et non superposé : la légende
-            // au-dessus de « Vu par » / Booster (mes statuts) ou de la barre
-            // de réponse et de « Ta réponse arrive en privé » (ceux des
-            // autres). Positionnés chacun à une hauteur fixe, ils se
-            // chevauchaient dès que la légende dépassait une ligne.
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: DecoratedBox(
-                // Voile dégradé : la légende reste lisible sur une photo
-                // claire.
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x00000000), Color(0xB3000000)],
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 28, 12, 12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (_captionOf(status) case final caption?)
-                        _StoryCaption(text: caption, style: status.textStyle),
-                      if (mine)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Center(
-                            child: InkWell(
-                              onTap: () {
-                                // La progression continue pendant la feuille : on la
-                                // met en pause, sinon le statut défile derrière elle.
-                                _controller.stop();
-                                final navigator = Navigator.of(context);
-                                StatusViewersSheet.show(
-                                  context,
-                                  status: status,
-                                ).then((deleted) {
-                                  if (deleted == true && mounted) {
-                                    ref.invalidate(statusFeedProvider);
-                                    navigator.maybePop();
-                                    return;
-                                  }
-                                  if (mounted) _controller.forward();
-                                });
-                              },
-                              borderRadius: BorderRadius.circular(20),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 8,
+                      // Le cœur fait un commentaire rapide sans écrire ;
+                      // dès qu'on tape, c'est l'envoi qui prend sa place.
+                      AnimatedBuilder(
+                        animation: _reply,
+                        builder: (context, _) => _reply.text.trim().isEmpty
+                            ? IconButton(
+                                tooltip: L.of(context).statusLikeAction,
+                                onPressed: _toggleLike,
+                                icon: Icon(
+                                  _liking
+                                      ? Icons.favorite
+                                      : Icons.favorite_border,
+                                  color: _liking
+                                      ? AppColors.semanticError
+                                      : Colors.white,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black54,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.visibility_outlined,
-                                      size: 16,
-                                      color: Colors.white,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      L
-                                          .of(context)
-                                          .statusSeenBy(status.viewCount),
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ],
+                              )
+                            : IconButton(
+                                tooltip: L.of(context).actionSend,
+                                onPressed: _sendingReply ? null : _sendReply,
+                                icon: const Icon(
+                                  Icons.send,
+                                  color: Colors.white,
                                 ),
                               ),
-                            ),
-                          ),
-                        )
-                      else
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: TextField(
-                                    contextMenuBuilder: pokouContextMenuBuilder,
-                                    controller: _reply,
-                                    focusNode: _replyFocus,
-                                    onTap: _controller.stop,
-                                    onSubmitted: (_) => _sendReply(),
-                                    textInputAction: TextInputAction.send,
-                                    style: const TextStyle(color: Colors.white),
-                                    decoration: InputDecoration(
-                                      hintText: L
-                                          .of(context)
-                                          .statusReplyHint(
-                                            widget.item.displayName,
-                                          ),
-                                      hintStyle: const TextStyle(
-                                        color: Colors.white70,
-                                      ),
-                                      filled: true,
-                                      fillColor: Colors.black54,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(24),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                            vertical: 10,
-                                          ),
-                                    ),
-                                  ),
-                                ),
-                                // Le cœur fait un commentaire rapide sans écrire ;
-                                // dès qu'on tape, c'est l'envoi qui prend sa place.
-                                AnimatedBuilder(
-                                  animation: _reply,
-                                  builder: (context, _) =>
-                                      _reply.text.trim().isEmpty
-                                      ? IconButton(
-                                          tooltip: L
-                                              .of(context)
-                                              .statusLikeAction,
-                                          onPressed: _toggleLike,
-                                          icon: Icon(
-                                            _liking
-                                                ? Icons.favorite
-                                                : Icons.favorite_border,
-                                            color: _liking
-                                                ? AppColors.semanticError
-                                                : Colors.white,
-                                          ),
-                                        )
-                                      : IconButton(
-                                          tooltip: L.of(context).actionSend,
-                                          onPressed: _sendingReply
-                                              ? null
-                                              : _sendReply,
-                                          icon: const Icon(
-                                            Icons.send,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              L.of(context).statusReplyPrivate,
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
+                      ),
                     ],
                   ),
-                ),
-              ),
-            ),
-            Positioned(
-              top: 20,
-              left: 4,
-              right: 4,
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    onPressed: () => Navigator.of(context).maybePop(),
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
+                  const SizedBox(height: 4),
+                  Text(
+                    L.of(context).statusReplyPrivate,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
                   ),
-                  StatusHalo(
-                    size: 42,
-                    thickness: 3,
-                    gap: 2,
-                    onDark: true,
-                    child: CircleAvatar(
-                      radius: 16,
-                      backgroundColor: AppColors.accentPrimaryLight,
-                      child: Text(
-                        widget.item.displayName.isNotEmpty
-                            ? widget.item.displayName[0].toUpperCase()
-                            : '?',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                widget.item.displayName,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            if (widget.item.isVerified) ...[
-                              const SizedBox(width: 4),
-                              const VerifiedBadge(size: 13),
-                            ],
-                          ],
-                        ),
-                        Text(
-                          statusAgo(L.of(context), status.createdAt),
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (status.audio != null && !status.contentUnavailable)
-                    IconButton(
-                      icon: Icon(
-                        _muted ? Icons.volume_off : Icons.volume_up,
-                        color: Colors.white,
-                      ),
-                      onPressed: () => setState(() => _muted = !_muted),
-                      tooltip: _muted
-                          ? L.of(context).statusAudioUnmute
-                          : L.of(context).statusAudioMute,
-                    ),
-                  if (widget.item.userId ==
-                      ref.watch(authControllerProvider).user?.id)
-                    IconButton(
-                      icon: _deleting
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Icon(
-                              Icons.delete_outline,
-                              color: Colors.white,
-                            ),
-                      onPressed: _deleting ? null : _deleteCurrent,
-                      tooltip: L.of(context).statusDeleteTitle,
-                    ),
-                  // Menu ⋮ : signaler — pas sur MON statut, se signaler
-                  // soi-même n'a pas de sens (même règle que report_conversation).
-                  if (widget.item.userId !=
-                      ref.watch(authControllerProvider).user?.id)
-                    PopupMenuButton<void>(
-                      icon: const Icon(Icons.more_vert, color: Colors.white),
-                      onSelected: (_) {},
-                      itemBuilder: (context) => [
-                        PopupMenuItem<void>(
-                          onTap: _report,
-                          child: Row(
-                            children: [
-                              const Icon(Icons.flag_outlined, size: 18),
-                              const SizedBox(width: 10),
-                              Text(L.of(context).helpReport),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
                 ],
               ),
-            ),
           ],
         ),
+      ),
+    );
+    final stack = Stack(
+      children: [
+        Positioned.fill(
+          child: _StoryContent(
+            // Une clé par statut : sans elle, deux vidéos à la suite
+            // partageaient le même lecteur, et la seconde montrait la
+            // première.
+            key: ValueKey(status.id),
+            status: status,
+            authorName: widget.item.displayName,
+            onVideoReady: (duration) => _onVideoReady(status.id, duration),
+          ),
+        ),
+        // La musique d'un statut photo : lue pendant qu'il s'affiche,
+        // coupée par le bouton haut-parleur.
+        if (status.audio != null && !status.contentUnavailable)
+          StatusAudioPlayer(
+            key: ValueKey('audio-${status.id}'),
+            media: status.audio!,
+            start: status.audioStart,
+            duration: status.audioDuration,
+            muted: _muted,
+          ),
+        Positioned.fill(
+          child: Row(
+            children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: _previous,
+                  behavior: HitTestBehavior.translucent,
+                ),
+              ),
+              Expanded(
+                flex: 2,
+                child: GestureDetector(
+                  onTap: _next,
+                  behavior: HitTestBehavior.translucent,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 8,
+          left: 8,
+          right: 8,
+          child: Row(
+            children: [
+              for (var i = 0; i < widget.item.statuses.length; i++)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, _) => ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: i < _index
+                              ? 1
+                              : (i == _index ? _controller.value : 0),
+                          backgroundColor: Colors.white24,
+                          color: Colors.white,
+                          minHeight: 3,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        // Le bas de l'écran, EMPILÉ et non superposé : la légende
+        // au-dessus de « Vu par » / Booster (mes statuts) ou de la barre
+        // de réponse et de « Ta réponse arrive en privé » (ceux des
+        // autres). Positionnés chacun à une hauteur fixe, ils se
+        // chevauchaient dès que la légende dépassait une ligne.
+        if (!tabletop)
+          Positioned(left: 0, right: 0, bottom: 0, child: bottomPanel),
+        Positioned(
+          top: 20,
+          left: 4,
+          right: 4,
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () => Navigator.of(context).maybePop(),
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              ),
+              StatusHalo(
+                size: 42,
+                thickness: 3,
+                gap: 2,
+                onDark: true,
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: AppColors.accentPrimaryLight,
+                  child: Text(
+                    widget.item.displayName.isNotEmpty
+                        ? widget.item.displayName[0].toUpperCase()
+                        : '?',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            widget.item.displayName,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (widget.item.isVerified) ...[
+                          const SizedBox(width: 4),
+                          const VerifiedBadge(size: 13),
+                        ],
+                      ],
+                    ),
+                    Text(
+                      statusAgo(L.of(context), status.createdAt),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (status.audio != null && !status.contentUnavailable)
+                IconButton(
+                  icon: Icon(
+                    _muted ? Icons.volume_off : Icons.volume_up,
+                    color: Colors.white,
+                  ),
+                  onPressed: () => setState(() => _muted = !_muted),
+                  tooltip: _muted
+                      ? L.of(context).statusAudioUnmute
+                      : L.of(context).statusAudioMute,
+                ),
+              if (widget.item.userId ==
+                  ref.watch(authControllerProvider).user?.id)
+                IconButton(
+                  icon: _deleting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.delete_outline, color: Colors.white),
+                  onPressed: _deleting ? null : _deleteCurrent,
+                  tooltip: L.of(context).statusDeleteTitle,
+                ),
+              // Menu ⋮ : signaler — pas sur MON statut, se signaler
+              // soi-même n'a pas de sens (même règle que report_conversation).
+              if (widget.item.userId !=
+                  ref.watch(authControllerProvider).user?.id)
+                PopupMenuButton<void>(
+                  icon: const Icon(Icons.more_vert, color: Colors.white),
+                  onSelected: (_) {},
+                  itemBuilder: (context) => [
+                    PopupMenuItem<void>(
+                      onTap: _report,
+                      child: Row(
+                        children: [
+                          const Icon(Icons.flag_outlined, size: 18),
+                          const SizedBox(width: 10),
+                          Text(L.of(context).helpReport),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+    return FullBleedPage(
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: tabletop
+            ? TabletopLayout(
+                top: SafeArea(child: stack),
+                bottom: SafeArea(
+                  child: Align(
+                    key: const Key('story-tabletop-bottom'),
+                    alignment: Alignment.topCenter,
+                    child: SingleChildScrollView(child: bottomPanel),
+                  ),
+                ),
+                child: const SizedBox.shrink(),
+              )
+            : SafeArea(child: stack),
       ),
     );
   }

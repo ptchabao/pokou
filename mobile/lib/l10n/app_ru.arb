@@ -6161,5 +6161,11 @@
   "deskLinkUnlinkedInactive": "Этот компьютер отвязан после долгого бездействия.",
   "linkedDevicesNotPrimary": "Привязать устройство можно только с основного телефона.",
   "linkedDevicesTooMany": "Слишком много привязанных устройств. Сначала отвяжи одно.",
-  "linkedDevicesMain": "Основной телефон"
+  "linkedDevicesMain": "Основной телефон",
+  "foldEmptyTitle": "Выберите чат",
+  "foldEmptyBody": "Он откроется здесь, рядом со списком.",
+  "griotRewind": "Назад на 10 секунд",
+  "griotForward": "Вперёд на 10 секунд",
+  "griotPlay": "Воспроизвести",
+  "griotPause": "Пауза"
 }

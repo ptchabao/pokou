@@ -20295,4 +20295,22 @@ class LIt extends L {
 
   @override
   String get linkedDevicesMain => 'Telefono principale';
+
+  @override
+  String get foldEmptyTitle => 'Scegli una chat';
+
+  @override
+  String get foldEmptyBody => 'Si aprirà qui, accanto all\'elenco.';
+
+  @override
+  String get griotRewind => 'Indietro di 10 secondi';
+
+  @override
+  String get griotForward => 'Avanti di 10 secondi';
+
+  @override
+  String get griotPlay => 'Riproduci';
+
+  @override
+  String get griotPause => 'Metti in pausa';
 }

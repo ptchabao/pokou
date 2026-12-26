@@ -6217,5 +6217,11 @@
   "deskLinkUnlinkedInactive": "This computer was logged out after a long period of inactivity.",
   "linkedDevicesNotPrimary": "Only your main phone can link a device.",
   "linkedDevicesTooMany": "Too many linked devices. Log one out first.",
-  "linkedDevicesMain": "Main phone"
+  "linkedDevicesMain": "Main phone",
+  "foldEmptyTitle": "Choose a chat",
+  "foldEmptyBody": "It will open here, next to the list.",
+  "griotRewind": "Back 10 seconds",
+  "griotForward": "Forward 10 seconds",
+  "griotPlay": "Play",
+  "griotPause": "Pause"
 }

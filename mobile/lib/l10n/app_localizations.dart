@@ -33046,6 +33046,42 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Téléphone principal'**
   String get linkedDevicesMain;
+
+  /// No description provided for @foldEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis une discussion'**
+  String get foldEmptyTitle;
+
+  /// No description provided for @foldEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle s\'ouvrira ici, à côté de la liste.'**
+  String get foldEmptyBody;
+
+  /// No description provided for @griotRewind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reculer de 10 secondes'**
+  String get griotRewind;
+
+  /// No description provided for @griotForward.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avancer de 10 secondes'**
+  String get griotForward;
+
+  /// No description provided for @griotPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire'**
+  String get griotPlay;
+
+  /// No description provided for @griotPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get griotPause;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
