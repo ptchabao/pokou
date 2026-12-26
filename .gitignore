@@ -46,3 +46,6 @@ pokou-visuels-stores/
 
 # Clés privées Apple (App Store Connect, APNs) : jamais dans le dépôt.
 *.p8
+
+# Clé du compte de service Google Play (publication) : jamais dans le dépôt.
+pokou-518510-*.json
