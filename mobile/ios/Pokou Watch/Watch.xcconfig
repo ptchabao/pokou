@@ -1,0 +1,6 @@
+// La montre porte la version de l'app iPhone (exigé par l'App Store) :
+// celle que Flutter écrit dans Generated.xcconfig à chaque build.
+#include? "../Flutter/Generated.xcconfig"
+
+MARKETING_VERSION = $(FLUTTER_BUILD_NAME)
+CURRENT_PROJECT_VERSION = $(FLUTTER_BUILD_NUMBER)

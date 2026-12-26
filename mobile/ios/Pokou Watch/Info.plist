@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Une application watchOS moderne, en une seule cible, COMPAGNON de
+	     l'app iPhone (docs/montres.md). Flutter la reconnaît à cette clé
+	     et construit l'iPhone sans forcer le SDK iOS sur la montre. -->
+	<key>WKApplication</key>
+	<true/>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>com.pokou.pokou</string>
+	<key>WKRunsIndependentlyOfCompanionApp</key>
+	<false/>
+	<key>CFBundleDisplayName</key>
+	<string>Pokou</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>fr</string>
+</dict>
+</plist>

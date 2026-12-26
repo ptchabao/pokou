@@ -8,27 +8,50 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // La montre compagnon : la session WatchConnectivity s'active tout de
+    // suite — une action de la montre peut être la raison du réveil.
+    WatchSessionBridge.shared.registerPlugins = { [weak self] registry in
+      self?.registerPlugins(registry)
+    }
+    WatchSessionBridge.shared.activate()
+    // « Répondre » / « Marquer comme lu » des notifications de message,
+    // avec les libellés du dernier lancement.
+    PokouNotificationActions.shared.registerSavedCategory()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
-    // flutter_contacts lit `delegate.window!!.rootViewController!` pendant son
-    // enregistrement, et plante si elle est absente. Avec les scènes, les
-    // greffons s'enregistrent pendant la création de la vue Flutter, avant
-    // qu'aucune fenêtre n'existe. Une fenêtre provisoire le temps de
-    // l'enregistrement, retirée aussitôt : les autres greffons, qui lisent
-    // la fenêtre au moment de s'en servir, trouvent alors la vraie.
+    registerPlugins(engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouStoreKit") {
+      PokouStoreKit.register(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouWatch") {
+      WatchSessionBridge.shared.register(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouNotificationActions") {
+      PokouNotificationActions.shared.register(messenger: registrar.messenger())
+    }
+    // Après les greffons : Firebase Messaging vient de se poser en délégué
+    // du centre de notifications, on se place devant lui.
+    PokouNotificationActions.shared.takeOverDelegate()
+  }
+
+  /// flutter_contacts lit `delegate.window!!.rootViewController!` pendant son
+  /// enregistrement, et plante si elle est absente. Avec les scènes, les
+  /// greffons s'enregistrent pendant la création de la vue Flutter, avant
+  /// qu'aucune fenêtre n'existe — et le moteur sans écran de la montre n'en a
+  /// jamais. Une fenêtre provisoire le temps de l'enregistrement, retirée
+  /// aussitôt : les autres greffons, qui lisent la fenêtre au moment de s'en
+  /// servir, trouvent alors la vraie.
+  func registerPlugins(_ registry: FlutterPluginRegistry) {
     let placeholder = window == nil
     if placeholder {
       let provisoire = UIWindow(frame: UIScreen.main.bounds)
       provisoire.rootViewController = UIViewController()
       window = provisoire
     }
-    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    GeneratedPluginRegistrant.register(with: registry)
     if placeholder { window = nil }
-    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouStoreKit") {
-      PokouStoreKit.register(messenger: registrar.messenger())
-    }
   }
 }
 
