@@ -158,6 +158,26 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_pokou" />
+        <!-- Téléphones pliants Samsung (Galaxy Z Fold, Z Flip). L'activité
+             est déjà redimensionnable et déclare screenSize,
+             smallestScreenSize, screenLayout, orientation et density dans
+             configChanges : plier ou déplier ne la relance pas, Flutter
+             reçoit seulement une nouvelle taille (et garde la discussion
+             ouverte et son brouillon). Ces deux clés empêchent en plus One
+             UI de tuer le processus au passage de l'écran extérieur à
+             l'écran intérieur, qui n'ont pas la même densité. -->
+        <meta-data
+            android:name="com.samsung.android.keepalive.density"
+            android:value="true" />
+        <meta-data
+            android:name="com.samsung.android.multidisplay.keep_process_alive"
+            android:value="true" />
+        <!-- Écran partagé et fenêtres multiples (Android 10+) : Pokou reste
+             actif, et non en pause, quand une autre application a le focus
+             à côté (une discussion continue de s'afficher en direct). -->
+        <meta-data
+            android:name="android.allow_multiple_resumed_activities"
+            android:value="true" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

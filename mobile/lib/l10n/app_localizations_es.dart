@@ -20259,4 +20259,22 @@ class LEs extends L {
 
   @override
   String get linkedDevicesMain => 'Teléfono principal';
+
+  @override
+  String get foldEmptyTitle => 'Elige un chat';
+
+  @override
+  String get foldEmptyBody => 'Se abrirá aquí, junto a la lista.';
+
+  @override
+  String get griotRewind => 'Retroceder 10 segundos';
+
+  @override
+  String get griotForward => 'Avanzar 10 segundos';
+
+  @override
+  String get griotPlay => 'Reproducir';
+
+  @override
+  String get griotPause => 'Pausar';
 }

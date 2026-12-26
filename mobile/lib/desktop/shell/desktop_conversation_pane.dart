@@ -8,7 +8,11 @@ import '../../l10n/app_localizations.dart';
 /// l'écran d'accueil de WhatsApp Desktop, avec la garantie de chiffrement
 /// en pied.
 class DesktopEmptyPane extends StatelessWidget {
-  const DesktopEmptyPane({super.key, this.message});
+  const DesktopEmptyPane({super.key, this.title, this.message});
+
+  /// Remplace le titre (« Pokou pour ordinateur ») — la colonne de droite
+  /// d'un Fold déplié ou d'une tablette reprend cet écran.
+  final String? title;
 
   /// Remplace le texte d'accueil (« Choisis un élément dans la liste »).
   final String? message;
@@ -36,7 +40,7 @@ class DesktopEmptyPane extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        l.deskEmptyTitle,
+                        title ?? l.deskEmptyTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Outfit',

@@ -20108,4 +20108,22 @@ class LAr extends L {
 
   @override
   String get linkedDevicesMain => 'الهاتف الرئيسي';
+
+  @override
+  String get foldEmptyTitle => 'اختر محادثة';
+
+  @override
+  String get foldEmptyBody => 'ستُفتح هنا، بجانب القائمة.';
+
+  @override
+  String get griotRewind => 'الرجوع 10 ثوانٍ';
+
+  @override
+  String get griotForward => 'التقدم 10 ثوانٍ';
+
+  @override
+  String get griotPlay => 'تشغيل';
+
+  @override
+  String get griotPause => 'إيقاف مؤقت';
 }

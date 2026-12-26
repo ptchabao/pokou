@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/identity/identity_providers.dart' show Presence;
+import '../../../core/layout/window_class.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../l10n/app_localizations.dart';
@@ -90,6 +91,9 @@ class ChatHeaderTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sur un petit écran extérieur, le nom passe avant la photo : avec elle,
+    // il n'en restait que quelques points.
+    final showAvatar = !WindowLayout.of(context).isCoverScreen;
     return InkWell(
       borderRadius: BorderRadius.circular(AppRadius.md),
       onTap: onTap,
@@ -97,8 +101,7 @@ class ChatHeaderTitle extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         child: Row(
           children: [
-            avatar,
-            const SizedBox(width: 10),
+            if (showAvatar) ...[avatar, const SizedBox(width: 10)],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,6 +248,9 @@ class ChatHeaderIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final side = WindowLayout.of(context).isCoverScreen
+        ? 40.0
+        : kMinInteractiveDimension;
     final button = Material(
       color: Colors.transparent,
       shape: const CircleBorder(),
@@ -254,8 +260,10 @@ class ChatHeaderIconButton extends StatelessWidget {
         highlightColor: AppColors.chatActionGreen.withValues(alpha: 0.15),
         onTap: onPressed,
         child: SizedBox(
-          width: kMinInteractiveDimension,
-          height: kMinInteractiveDimension,
+          // Sur un petit écran extérieur (Flex Window), 40 points au lieu
+          // de 48 : quatre boutons y laissent encore la place du nom.
+          width: side,
+          height: side,
           child: Icon(icon, size: 22, color: AppColors.chatIconMuted),
         ),
       ),

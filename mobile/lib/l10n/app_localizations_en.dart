@@ -20168,4 +20168,22 @@ class LEn extends L {
 
   @override
   String get linkedDevicesMain => 'Main phone';
+
+  @override
+  String get foldEmptyTitle => 'Choose a chat';
+
+  @override
+  String get foldEmptyBody => 'It will open here, next to the list.';
+
+  @override
+  String get griotRewind => 'Back 10 seconds';
+
+  @override
+  String get griotForward => 'Forward 10 seconds';
+
+  @override
+  String get griotPlay => 'Play';
+
+  @override
+  String get griotPause => 'Pause';
 }

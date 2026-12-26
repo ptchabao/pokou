@@ -31,10 +31,8 @@ import '../../chat/presentation/chat_controller.dart'
     show kNoMonitor, minouStatusProvider;
 import '../../chat/presentation/daily_digest_service.dart';
 import '../../communities/presentation/communities_filter_view.dart';
-import '../../communities/presentation/community_detail_screen.dart';
 import '../../communities/presentation/community_widgets.dart';
 import '../../presence/presentation/typing_controller.dart';
-import '../../groups/presentation/group_conversation_screen.dart';
 import '../../messaging/presentation/conversation_screen.dart';
 import '../../messaging/presentation/delete_discussion.dart';
 import 'add_contact_screen.dart';
@@ -48,6 +46,8 @@ import 'discovery_strip.dart';
 import 'new_chat_screen.dart';
 import '../../status/presentation/status_controller.dart';
 import 'discussions_controller.dart';
+import 'open_discussion.dart';
+import '../../inbox/presentation/adaptive_discussions.dart';
 import '../data/conversation_summary.dart';
 import '../../../core/sharing/invite_sharing.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
@@ -1318,82 +1318,17 @@ class _DiscussionTile extends ConsumerWidget {
   final int? myUserId;
   final VoidCallback onLongPress;
 
-  /// Ouvre la conversation touchée.
+  /// Ouvre la conversation touchée — en plein écran sur un téléphone, dans
+  /// la colonne de droite sur un grand écran (voir [openDiscussion]).
   ///
   /// Le `return` muet sur `myUserId == null` était le symptôme signalé :
   /// toucher une ligne ne produisait RIEN — ni écran, ni requête, ni
-  /// message. On retente donc de charger le profil, et si ça ne suffit pas,
-  /// on le dit. Un geste sans réponse laisse croire que l'application est
-  /// figée.
-  Future<void> _open(BuildContext context, WidgetRef ref) async {
-    var userId = myUserId;
-    if (userId == null) {
-      final messenger = ScaffoldMessenger.of(context);
-      final failed = L.of(context).chatsProfileMissing;
-      userId =
-          (await ref.read(authControllerProvider.notifier).ensureProfile())?.id;
-      if (userId == null) {
-        messenger.showSnackBar(SnackBar(content: Text(failed)));
-        return;
-      }
-      if (!context.mounted) return;
-    }
-    _openWith(context, userId);
-  }
-
-  void _openWith(BuildContext context, int myUserId) {
-    // Une communauté s'OUVRE sur ses groupes : elle n'a pas de fil à elle.
-    // C'est ce qui justifie que ses groupes n'apparaissent pas séparément
-    // dans la liste — ils sont ici, et nulle part ailleurs.
-    // COM-1 : la ligne Annonces ouvre l'accueil de sa communauté.
-    if (discussion.isCommunity ||
-        (discussion.isAnnouncement && discussion.communityId != null)) {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => CommunityDetailScreen(
-            communityId: discussion.isCommunity
-                ? discussion.id!
-                : discussion.communityId!,
-            myUserId: myUserId,
-          ),
-        ),
-      );
-      return;
-    }
-    if (discussion.kind == 'group') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => GroupConversationScreen(
-            myUserId: myUserId,
-            groupId: discussion.id!,
-            groupName: discussion.name,
-          ),
-        ),
-      );
-      return;
-    }
-    final contactUserId = discussion.contactUserId;
-    if (contactUserId == null) {
-      // Deuxième `return` muet du même genre : une ligne de contact sans
-      // `contact_user_id` ne peut pas s'ouvrir, et ne disait rien non plus.
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(L.of(context).chatsProfileMissing)),
-      );
-      return;
-    }
-    // Fonctionne aussi pour un inconnu (`id == null`) : GET /messages/{id}
-    // n'exige que d'être authentifié, pas d'avoir cette personne en contact
-    // (voir api/app/routes/messages.py::get_conversation).
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ConversationScreen(
-          myUserId: myUserId,
-          contactUserId: contactUserId,
-          contactName: discussion.name,
-        ),
-      ),
-    );
-  }
+  /// message. [openDiscussion] retente de charger le profil, et si ça ne
+  /// suffit pas, le dit ; de même pour une ligne de contact sans
+  /// `contact_user_id`. Un geste sans réponse laisse croire que
+  /// l'application est figée.
+  Future<void> _open(BuildContext context, WidgetRef ref) =>
+      openDiscussion(context, ref, discussion);
 
   /// Motifs numériques uniquement — le reste de l'app ne charge pas les
   /// données de locale (`initializeDateFormatting`), un motif à mois nommé
@@ -1467,6 +1402,11 @@ class _DiscussionTile extends ConsumerWidget {
     // (rounded-xl, p-3.5, ombre d'un point) posée sur le fond crème.
     // Liste continue, sans espace entre deux discussions : un filet d'un
     // point les sépare.
+    // Grand écran : la ligne de la discussion affichée à droite se
+    // distingue. Sur un téléphone, une discussion ouverte l'est dans une
+    // route (`inRoute`) et la liste n'en montre rien.
+    final shown = ref.watch(adaptiveDiscussionProvider);
+    final selected = shown != null && !shown.inRoute && shown.shows(discussion);
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border(
@@ -1474,8 +1414,14 @@ class _DiscussionTile extends ConsumerWidget {
         ),
       ),
       child: Material(
-        color: AppColors.surface,
+        color: selected
+            ? Color.alphaBlend(
+                AppColors.accentPrimary.withValues(alpha: 0.10),
+                AppColors.surface,
+              )
+            : AppColors.surface,
         child: InkWell(
+          key: selected ? const Key('discussion-tile-selected') : null,
           onTap: () => _open(context, ref),
           onLongPress: onLongPress,
           child: Container(

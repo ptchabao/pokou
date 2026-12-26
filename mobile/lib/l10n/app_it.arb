@@ -6161,5 +6161,11 @@
   "deskLinkUnlinkedInactive": "Questo computer è stato disconnesso dopo un lungo periodo di inattività.",
   "linkedDevicesNotPrimary": "Solo il telefono principale può collegare un dispositivo.",
   "linkedDevicesTooMany": "Troppi dispositivi collegati. Prima disconnettine uno.",
-  "linkedDevicesMain": "Telefono principale"
+  "linkedDevicesMain": "Telefono principale",
+  "foldEmptyTitle": "Scegli una chat",
+  "foldEmptyBody": "Si aprirà qui, accanto all'elenco.",
+  "griotRewind": "Indietro di 10 secondi",
+  "griotForward": "Avanti di 10 secondi",
+  "griotPlay": "Riproduci",
+  "griotPause": "Metti in pausa"
 }

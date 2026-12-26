@@ -12669,5 +12669,11 @@
   "deskLinkUnlinkedInactive": "Cet ordinateur a été déconnecté après une longue inactivité.",
   "linkedDevicesNotPrimary": "Seul ton téléphone principal peut connecter un appareil.",
   "linkedDevicesTooMany": "Trop d'appareils connectés. Déconnectes-en un d'abord.",
-  "linkedDevicesMain": "Téléphone principal"
+  "linkedDevicesMain": "Téléphone principal",
+  "foldEmptyTitle": "Choisis une discussion",
+  "foldEmptyBody": "Elle s'ouvrira ici, à côté de la liste.",
+  "griotRewind": "Reculer de 10 secondes",
+  "griotForward": "Avancer de 10 secondes",
+  "griotPlay": "Lire",
+  "griotPause": "Mettre en pause"
 }

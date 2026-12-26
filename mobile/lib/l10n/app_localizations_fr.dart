@@ -20282,4 +20282,22 @@ class LFr extends L {
 
   @override
   String get linkedDevicesMain => 'Téléphone principal';
+
+  @override
+  String get foldEmptyTitle => 'Choisis une discussion';
+
+  @override
+  String get foldEmptyBody => 'Elle s\'ouvrira ici, à côté de la liste.';
+
+  @override
+  String get griotRewind => 'Reculer de 10 secondes';
+
+  @override
+  String get griotForward => 'Avancer de 10 secondes';
+
+  @override
+  String get griotPlay => 'Lire';
+
+  @override
+  String get griotPause => 'Mettre en pause';
 }

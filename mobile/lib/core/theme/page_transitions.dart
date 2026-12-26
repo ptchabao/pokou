@@ -3,6 +3,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../layout/wide_page_frame.dart';
+
 /// La transition entre deux écrans de Pokou.
 ///
 /// ── Ce qu'elle remplace ────────────────────────────────────────────────
@@ -37,7 +39,9 @@ class PokouPageTransitionsBuilder extends PageTransitionsBuilder {
     end: Offset.zero,
   ).chain(CurveTween(curve: Curves.fastOutSlowIn));
 
-  static final _enterFade = CurveTween(curve: const Interval(0, 0.7, curve: Curves.easeOut));
+  static final _enterFade = CurveTween(
+    curve: const Interval(0, 0.7, curve: Curves.easeOut),
+  );
 
   static final _exitSlide = Tween<Offset>(
     begin: Offset.zero,
@@ -58,18 +62,48 @@ class PokouPageTransitionsBuilder extends PageTransitionsBuilder {
         position: animation.drive(_enterSlide),
         child: FadeTransition(
           opacity: animation.drive(_enterFade),
-          child: child,
+          child: framePageForWideScreens(route, child),
         ),
       ),
     );
   }
 }
 
+/// La transition d'iOS, telle quelle (retour par glissement compris), avec
+/// le cadre des grands écrans (voir [framePageForWideScreens]).
+class PokouCupertinoPageTransitionsBuilder
+    extends CupertinoPageTransitionsBuilder {
+  const PokouCupertinoPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    return super.buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      framePageForWideScreens(route, child),
+    );
+  }
+}
+
+/// Sur un grand écran (Fold déplié en paysage, iPad), une page à une
+/// colonne est centrée au lieu de s'étirer : voir [WidePageFrame]. Sur un
+/// téléphone, le cadre n'a aucun effet.
+Widget framePageForWideScreens(PageRoute<dynamic> route, Widget child) =>
+    shouldFrameRoute(route) ? WidePageFrame(child: child) : child;
+
 /// Le thème de transition de l'application : le nôtre sur Android, celui du
 /// système sur iOS (où le retour par glissement est le geste attendu).
 const pokouPageTransitionsTheme = PageTransitionsTheme(
   builders: {
     TargetPlatform.android: PokouPageTransitionsBuilder(),
-    TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+    TargetPlatform.iOS: PokouCupertinoPageTransitionsBuilder(),
   },
 );

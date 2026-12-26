@@ -6161,5 +6161,11 @@
   "deskLinkUnlinkedInactive": "تم فصل هذا الحاسوب بعد فترة طويلة من عدم النشاط.",
   "linkedDevicesNotPrimary": "لا يمكن ربط جهاز إلا من هاتفك الرئيسي.",
   "linkedDevicesTooMany": "عدد الأجهزة المرتبطة كبير جدًا. افصل أحدها أولًا.",
-  "linkedDevicesMain": "الهاتف الرئيسي"
+  "linkedDevicesMain": "الهاتف الرئيسي",
+  "foldEmptyTitle": "اختر محادثة",
+  "foldEmptyBody": "ستُفتح هنا، بجانب القائمة.",
+  "griotRewind": "الرجوع 10 ثوانٍ",
+  "griotForward": "التقدم 10 ثوانٍ",
+  "griotPlay": "تشغيل",
+  "griotPause": "إيقاف مؤقت"
 }
