@@ -211,6 +211,16 @@ def send_push(
         ),
     )
 
+    # ── iPhone et Apple Watch : « Répondre » et « Marquer comme lu » ─────
+    #
+    # Sur iOS, la notification de message est celle du système. Rangée dans
+    # la catégorie POKOU_MESSAGE, elle porte les actions que l'application
+    # a déclarées (mobile/ios/Runner/PokouNotificationActions.swift) — et
+    # l'Apple Watch les reprend : dictée, griffonnage, emoji. La réponse est
+    # chiffrée par le téléphone ; ce bloc ne transporte aucun contenu.
+    # `thread-id` regroupe les notifications par conversation.
+    apns_message = _apns_message_config(data)
+
     def _message(t: DeviceToken) -> "messaging.Message":
         # `rich_data` : l'appareil construit lui-même sa notification (groupée
         # par conversation, contenu récupéré par lui) — un push de données,
@@ -223,7 +233,7 @@ def send_push(
             data=_firebase_safe_data({**(data or {}), **(rich_data or {})} if riche else (data or {})),
             token=t.token,
             android=messaging.AndroidConfig(priority="high"),
-            apns=apns_silencieux if silencieux else None,
+            apns=apns_silencieux if silencieux else apns_message,
         )
 
     messages = [_message(t) for t in tokens]
@@ -307,6 +317,37 @@ def _token_is_dead(exc) -> bool:
 #: notification entière (« Invalid data payload key »). C'est ainsi que TOUTES
 #: les notifications de message échouaient, avec `message_type`.
 _FIREBASE_RESERVED_KEYS = {"from": "from_user", "message_type": "msg_type", "notification": "notif"}
+
+
+#: La catégorie iOS des notifications de message (voir
+#: mobile/ios/Runner/PokouNotificationActions.swift).
+APNS_MESSAGE_CATEGORY = "POKOU_MESSAGE"
+
+#: Les types de push auxquels on peut répondre depuis la notification.
+_REPLYABLE_TYPES = {"message", "group_message", "group_mention"}
+
+
+def _apns_message_config(data: Optional[Dict[str, str]]):
+    """Le bloc APNs d'une notification de message : sa catégorie (actions
+    « Répondre » et « Marquer comme lu ») et son fil de conversation.
+    `None` pour tout autre push."""
+    if not data or data.get("type") not in _REPLYABLE_TYPES:
+        return None
+    if data.get("group_id"):
+        thread = f"group:{data['group_id']}"
+    elif data.get("contact_user_id"):
+        thread = f"contact:{data['contact_user_id']}"
+    else:
+        return None
+    try:
+        from firebase_admin import messaging
+    except Exception:  # pragma: no cover - module absent
+        return None
+    return messaging.APNSConfig(
+        payload=messaging.APNSPayload(
+            aps=messaging.Aps(category=APNS_MESSAGE_CATEGORY, thread_id=thread),
+        ),
+    )
 
 
 def _firebase_safe_data(data):
