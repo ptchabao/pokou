@@ -85,7 +85,7 @@ def render_invoice(
         page.drawRightString(largeur - marge, y, fcfa(montant))
 
     page.setFont("Helvetica", 8)
-    pied = f"Payé par Mobile Money (CashPay). Montants en francs CFA ({currency})."
+    pied = f"Payé en ligne sur pokou.app. Montants en francs CFA ({currency})."
     if reference:
         pied += f" Référence : {reference}."
     page.drawString(marge, marge, pied)

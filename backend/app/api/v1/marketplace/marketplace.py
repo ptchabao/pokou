@@ -770,6 +770,7 @@ def _payment_json(payment: MarketplacePayment) -> dict:
         "amount": payment.amount,
         "currency": payment.currency,
         "payment_url": payment.payment_url,
+        "error": (payment.metadata_json or {}).get("error") if payment.status == "FAILED" else None,
     }
 
 

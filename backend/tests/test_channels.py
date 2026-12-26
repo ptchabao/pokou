@@ -747,7 +747,7 @@ def test_two_pending_requests_are_refused(client):
 
 def _confirmer_paiement(application_id):
     """Marque comme CONFIRMÉ le paiement du dossier. L'approbation l'exige
-    désormais (409 sinon) : en test, Semoa n'est pas joignable et le paiement
+    désormais (409 sinon) : en test, aucune passerelle n'est joignable et le paiement
     reste donc en échec, ce que ces tests ne cherchent pas à vérifier."""
     from app.models import ChannelCertificationApplication, MarketplacePayment
 

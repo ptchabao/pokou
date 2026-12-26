@@ -1,7 +1,7 @@
 # Par défaut, rien n'entre dans le namespace ; seul le contrôleur d'Ingress
 # joint l'API, et le scraping Prometheus si le namespace `monitoring` existe.
 # Les sorties restent ouvertes : PostgreSQL et Redis managés, S3, FCM,
-# LiveKit, SMS et Semoa sont hors du cluster, à des adresses qui changent.
+# LiveKit, SMS et PayDunya sont hors du cluster, à des adresses qui changent.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

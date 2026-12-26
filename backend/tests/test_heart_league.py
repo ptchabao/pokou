@@ -50,21 +50,16 @@ def client():
 
 @pytest.fixture(autouse=True)
 def stub_mobile_money():
-    """Semoa n'est pas configuré en test, et n'a rien à faire ici.
+    """PayDunya est simulé : aucun appel réseau.
 
     Ces tests vérifient ce que Pokou fait d'un paiement CONFIRMÉ, pas la
     passerelle qui l'encaisse. Sans ce double, ils échoueraient sur une
     absence d'identifiants — c'est-à-dire pour une raison sans rapport avec
     ce qu'ils décrivent.
     """
-    from app.services.marketplace import marketplace_monetization_service as service
+    from tests.paydunya_stub import simulated_paydunya
 
-    with patch.object(service, "semoa_client") as gateway:
-        gateway.create_order.return_value = {
-            "reference": "ref-test",
-            "payment_url": "https://exemple.test/payer",
-        }
-        gateway.build_callback_url.return_value = "https://exemple.test/webhook"
+    with simulated_paydunya() as gateway:
         yield gateway
 
 

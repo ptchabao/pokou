@@ -57,14 +57,9 @@ def client():
 
 @pytest.fixture(autouse=True)
 def stub_mobile_money():
-    from app.services.marketplace import marketplace_monetization_service as service
+    from tests.paydunya_stub import simulated_paydunya
 
-    with patch.object(service, "semoa_client") as gateway:
-        gateway.create_order.return_value = {
-            "reference": "ref-test",
-            "payment_url": "https://exemple.test/payer",
-        }
-        gateway.build_callback_url.return_value = "https://exemple.test/webhook"
+    with simulated_paydunya() as gateway:
         yield gateway
 
 

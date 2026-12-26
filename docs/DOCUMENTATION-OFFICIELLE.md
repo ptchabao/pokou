@@ -68,7 +68,7 @@ quotidien. Identifiant de l'application : `com.pokou.pokou`.
      │        │        │             │            │
  PostgreSQL  Redis   Kafka     ┌─────▼─────┐   Services externes :
   (données) (débit, (événements│  LiveKit  │   Firebase (push), Twilio
-            verrous) métier)   │ + relais  │   (SMS, WhatsApp), Semoa
+            verrous) métier)   │ + relais  │   (SMS, WhatsApp), PayDunya
                                │   TURN    │   (paiement), IA (Baba),
                                └───────────┘   Google Drive (sauvegarde)
 ```
@@ -244,7 +244,7 @@ Toutes sous `/api/v1`. Le nombre indique les routes du fichier.
 | `/business`, `/admin/business`, `/bot/v1` (46) | `business/` | Pokou Business |
 | `/admin` (19) | `admin/admin.py` | console : connexion, tableau de bord, utilisateurs, équipe, signalements, audit |
 | `/config` (1) | `config/country.py` | modules ouverts dans le pays de l'utilisateur |
-| `/webhooks` (1) | `payments/webhooks.py` | retour de paiement Semoa |
+| `/webhooks` | `payments/webhooks.py` | IPN PayDunya, webhooks Stripe (et Semoa en sursis jusqu'au 25 janv. 2027) |
 | `/shield` (2) | `safety/shield.py` | Mode Bouclier (retiré de l'app, voir § 14) |
 
 Hors `/api/v1` (`app/api/public/`) : `/console/*`, `/officine/*`,
@@ -331,12 +331,13 @@ l'app le déchiffre à la réception.
 
 ### 4.10 Paiements
 
-Semoa (CashPay) est le prestataire (`services/payments/semoa_client.py`). Ses
-identifiants sont dans la table `system_settings` (`semoa_login`,
-`semoa_api_key`, `semoa_api_reference`, `semoa_gateway_id`,
-`semoa_webhook_secret`), pas dans l'environnement. Le retour de paiement arrive
-sur `/api/v1/webhooks/marketplace-payment/semoa` et reste fermé tant que
-`semoa_webhook_secret` n'est pas renseigné.
+PayDunya est le seul prestataire mobile money (`services/payments/paydunya_client.py`),
+Stripe celui de la carte ; Semoa (CashPay) est retiré depuis le 26 déc. 2026.
+Les clés PayDunya se règlent dans la console (page « Paiements », réglages
+`paydunya_*` de `system_settings`), avec repli sur les variables
+`PAYDUNYA_*`. L'IPN arrive sur `/api/v1/webhooks/paydunya` ; elle est
+vérifiée (SHA-512 de la clé principale) puis relue chez PayDunya avant toute
+confirmation. Détails : [paiements.md](paiements.md).
 
 Sont payants : badge vendeur vérifié (3 000 FCFA par mois, 30 000 FCFA par an,
 réglable), mise en avant d'annonce et de statut, publicités, Pokou certifié,
@@ -807,7 +808,7 @@ Kubero.
 | Configuration LiveKit générée | `deploy/kubero/livekit.json` (ignoré, contient la clé LiveKit) |
 | Clé de signature Android | `mobile/android/upload-keystore.jks` et `key.properties` (ignorés) ; sauvegarde dans `~/Documents/pokou-signing/` du Mac de build |
 | Fichiers Firebase de l'app | `mobile/android/app/google-services.json`, `mobile/ios/Runner/GoogleService-Info.plist` (ignorés) |
-| Identifiants Semoa | table `system_settings` de la base de production |
+| Clés PayDunya | console → Paiements (table `system_settings`), repli `PAYDUNYA_*` |
 | Mot de passe du super-administrateur | connu de son titulaire ; l'initial est passé par les journaux |
 
 `deploy/kubero/secrets.example.env` liste les clés attendues, sans valeurs.
@@ -877,7 +878,7 @@ avant une publication est coché dans [mise-en-service.md](mise-en-service.md).
 | Notifications iPhone | clé APNs à déposer dans Firebase |
 | Sauvegarde Google Drive | activer l'API Drive, écran de consentement, identifiants OAuth Android et iOS |
 | Lien court | aucun domaine acheté ; les liens utilisent le domaine de l'API |
-| Paiements | identifiants Semoa à renseigner et à vérifier en production |
+| Paiements | clés PayDunya à saisir dans la console, IPN à déclarer, passage en live |
 | Pharmacies | aucune officine partenaire enregistrée |
 
 ### Fonctions fermées ou incomplètes
@@ -971,7 +972,7 @@ pourquoi de chaque changement.
 | Kubero | la plateforme qui héberge l'API et LiveKit |
 | LiveKit | le serveur des appels audio et vidéo |
 | TURN | relais qui fait passer un appel quand le réseau bloque la liaison directe |
-| Semoa (CashPay) | prestataire de paiement mobile |
+| PayDunya | prestataire de paiement mobile money |
 | Terre de Confiance | nom du système de design |
 
 ---
@@ -979,7 +980,7 @@ pourquoi de chaque changement.
 ## 17. Première semaine de reprise
 
 1. Obtenir les accès : dépôt GitHub, Kubero, Firebase (`pokou-3b047`), Google
-   Cloud, Twilio, Cloudflare, Contabo, Semoa, comptes Play et Apple.
+   Cloud, Twilio, Cloudflare, Contabo, PayDunya, Stripe, comptes Play et Apple.
 2. Récupérer `deploy/kubero/secrets.env`, le compte de service Firebase et la
    clé de signature Android.
 3. Changer les secrets (§ 12) et le mot de passe du super-administrateur.

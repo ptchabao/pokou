@@ -61,7 +61,7 @@ _HEADERS = {
 }
 
 _METHOD_LABELS = {
-    METHOD_MOBILE_MONEY: ("Mobile money", "Orange Money, Wave, Moov, MTN, T-Money… avec PayDunya"),
+    METHOD_MOBILE_MONEY: ("Mobile money", "T-Money, Flooz, Orange Money, Wave, MTN… avec PayDunya"),
     METHOD_CARD: ("Carte bancaire", "Visa, Mastercard… avec Stripe"),
 }
 
@@ -198,13 +198,11 @@ def _price_block(db: Session, payment: MarketplacePayment, user: User) -> str:
 
 def _checkout_page(db: Session, token: str, payment: MarketplacePayment, user: User, error: str = "") -> HTMLResponse:
     label = (payment.metadata_json or {}).get("checkout_label") or "Achat Pokou"
-    methods = registry.available_methods()
+    methods = registry.available_methods(db)
     buttons = []
     for method in (METHOD_MOBILE_MONEY, METHOD_CARD):
         title, detail = _METHOD_LABELS[method]
         provider = methods.get(method)
-        if method == METHOD_MOBILE_MONEY and provider == "semoa":
-            detail = "Flooz, Mixx by Yas… avec CashPay"
         disabled = "" if provider else " disabled"
         detail = detail if provider else "Bientôt disponible"
         buttons.append(f"""        <button class="pay__method" type="submit" name="methode" value="{method}"{disabled}>
@@ -514,6 +512,9 @@ def connect_refresh(pharmacy_id: int):
 def payment_return(payment_id: int, signature: str, issue: str = "", db: Session = Depends(get_db)):
     import hmac
 
+    # PayDunya ajoute « ?token=… » à l'adresse de retour, qui porte déjà
+    # « ?issue=… » : seul ce qui précède un éventuel « ? » compte.
+    issue = issue.split("?", 1)[0]
     if not hmac.compare_digest(signature, checkout.return_signature(payment_id)):
         return _message("Lien invalide", "Ce lien de retour n'est pas valable.", status_code=404)
     payment = db.get(MarketplacePayment, payment_id)
@@ -554,7 +555,10 @@ def payment_choose(token: str, request: Request, methode: str = Form(...), db: S
         return error
     if methode not in (METHOD_MOBILE_MONEY, METHOD_CARD):
         return _checkout_page(db, token, payment, user, "Choisis un moyen de paiement.")
-    if registry.provider_for(methode) is None:
+    if registry.provider_for(methode, db) is None:
+        if methode == METHOD_MOBILE_MONEY:
+            logger.error("Paiement %s : mobile money demandé mais PayDunya n'est pas configuré", payment.id)
+            return _checkout_page(db, token, payment, user, registry.MOBILE_MONEY_UNAVAILABLE + ".")
         return _checkout_page(db, token, payment, user, "Ce moyen de paiement n'est pas disponible pour le moment.")
     row =checkout.consume_token(db, token)
     if row is None:

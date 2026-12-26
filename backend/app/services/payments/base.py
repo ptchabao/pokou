@@ -1,6 +1,6 @@
 """L'interface commune des fournisseurs de paiement.
 
-Trois fournisseurs, une seule forme : créer une session de paiement, lire
+Deux fournisseurs (Stripe, PayDunya), une seule forme : créer une session de paiement, lire
 un webhook (signature vérifiée), relire l'état d'un paiement. Le reste de
 Pokou ne parle qu'à cette forme — c'est `registry` qui choisit le
 fournisseur, et `checkout` qui relie les évènements au modèle de paiement
@@ -55,8 +55,8 @@ class CheckoutRequest:
 @dataclass
 class CheckoutSession:
     provider: str
-    #: Référence du fournisseur (session Stripe, jeton PayDunya, commande
-    #: Semoa) — devient `MarketplacePayment.provider_reference`.
+    #: Référence du fournisseur (session Stripe, jeton de facture PayDunya)
+    #: — devient `MarketplacePayment.provider_reference`.
     reference: str
     redirect_url: Optional[str]
     raw: dict[str, Any] = field(default_factory=dict)

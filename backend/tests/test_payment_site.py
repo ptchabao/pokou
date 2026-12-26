@@ -83,8 +83,10 @@ def test_page_affiche_l_achat_et_les_moyens(client):
     # Togo : TVA de 18 % dans la configuration du pays → « TTC ».
     assert "TTC" in text
     assert 'value="card"' in text and 'value="mobile_money"' in text
-    # PayDunya non configuré : le mobile money passe par CashPay (Semoa).
-    assert "CashPay" in text
+    # PayDunya non configuré : le mobile money est indisponible — ni Semoa
+    # ni CashPay en repli.
+    assert "CashPay" not in text and "Semoa" not in text
+    assert 'value="mobile_money" disabled' in text
     assert page.headers["Referrer-Policy"] == "no-referrer"
     assert "script-src 'none'" in page.headers["Content-Security-Policy"]
     assert "noindex" in text
@@ -125,16 +127,34 @@ def test_echec_du_fournisseur_garde_le_jeton(client):
     assert client.get(f"/paiement/{token}").status_code == 200
 
 
-def test_mobile_money_semoa_en_repli(client):
+def test_mobile_money_sans_paydunya_erreur_claire_sans_repli(client, caplog):
+    """Sans PayDunya, aucun paiement ne part (ni chez Semoa, ni ailleurs) :
+    la page dit clairement que le mobile money est indisponible, et le
+    journal le note."""
     payment_id, _, token = _purchase()
-    with patch("app.services.payments.registry.semoa_client") as semoa:
-        semoa.create_order.return_value = {"order_reference": "ord_1", "payment_url": "https://semoa.test/p"}
-        semoa.build_callback_url.return_value = None
+    with patch("httpx.post") as post, caplog.at_level("ERROR"):
         response = client.post(f"/paiement/{token}", data={"methode": "mobile_money"})
-    assert response.headers["location"] == "https://semoa.test/p"
-    assert semoa.create_order.call_args.kwargs["merchant_reference"] == f"marketplace-payment-{payment_id}"
+    post.assert_not_called()
+    assert response.status_code == 200
+    assert "Paiement mobile money momentanément indisponible" in response.text
+    assert any("PayDunya n'est pas configuré" in r.getMessage() for r in caplog.records)
     with TestingSessionLocal() as db:
-        assert db.get(MarketplacePayment, payment_id).provider_reference == "ord_1"
+        payment = db.get(MarketplacePayment, payment_id)
+        assert payment.status == "PENDING" and payment.provider == "web"
+    # Le lien reste valable : il resservira dès que PayDunya sera configuré.
+    assert client.get(f"/paiement/{token}").status_code == 200
+
+
+def test_retour_paydunya_avec_token_ajoute(client):
+    """PayDunya ajoute « ?token=… » à l'adresse de retour, qui porte déjà
+    « ?issue=annule » : l'annulation reste reconnue."""
+    from app.services.payments import checkout
+
+    payment_id, _, _ = _purchase()
+    _, cancel_url = checkout.return_urls(payment_id)
+    path = cancel_url.replace("https://pokou.app", "") + "?token=test_tok"
+    page = client.get(path)
+    assert page.status_code == 200 and "Paiement annulé" in page.text
 
 
 def test_carte_absente_bouton_desactive(client, configured, monkeypatch):

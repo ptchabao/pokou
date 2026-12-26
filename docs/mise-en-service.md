@@ -45,9 +45,21 @@ Ce que le code ne peut pas faire seul. À cocher avant la première publication.
 - [ ] Firebase : compte de service (`FIREBASE_CREDENTIALS_JSON`), `FCM_ENABLED=true`.
 - [x] LiveKit auto-hébergé sur Kubero, avec relais TURN (voir
       [deploiement-kubero.md](deploiement-kubero.md) § 9).
-- [ ] Semoa : réglages système `semoa_login`, `semoa_api_key`,
-      `semoa_webhook_secret`… ; les rappels arrivent sur
-      `/api/v1/webhooks/marketplace-payment/semoa`.
+- [ ] Mobile money par **PayDunya** (seul fournisseur ; Semoa est retiré) :
+      console → **Paiements** (`/console/paiements/`) : clé principale, clé
+      privée, jeton, mode (**Test** d'abord, **Live** ensuite), nom de la
+      boutique ; puis **Tester la connexion**. Les variables
+      `PAYDUNYA_MASTER_KEY`, `PAYDUNYA_PRIVATE_KEY`, `PAYDUNYA_TOKEN`,
+      `PAYDUNYA_MODE` restent un repli si un champ de la console est vide.
+      Déclarer dans l'application PayDunya l'URL de l'IPN affichée par la
+      console : `https://api.pokou.app/api/v1/webhooks/paydunya`. Sans clés,
+      le mobile money est indisponible (message clair). Détails :
+      [paiements.md](paiements.md).
+- [ ] Carte par **Stripe** : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+      (voir [paiements.md](paiements.md)).
+- [ ] Après le 25 janv. 2027 : retirer le webhook Semoa en sursis
+      (`/api/v1/webhooks/marketplace-payment/semoa`) et les réglages
+      `semoa_*` restés en base (voir [paiements.md](paiements.md)).
 - [x] Premier administrateur : créé au déploiement par le seed
       (`admin@pokou.app`, mot de passe dans les journaux du premier
       déploiement, à changer). Voir [administration.md](administration.md).

@@ -32,7 +32,7 @@ Messages, photos, vidéos, documents, notes vocales, statuts, groupes et leurs m
 
 ### Pokou certifié et Pro
 
-Nom affiché, comparé au nom du titulaire du compte Mobile Money qui paie l'abonnement ; pour Pro, nom commercial et [justificatifs] ; état de l'abonnement ; messages supprimés gardés par le mode preuve ; exports PDF. Source : toi, CashPay.
+Nom affiché, comparé au nom du titulaire du compte Mobile Money qui paie l'abonnement ; pour Pro, nom commercial et [justificatifs] ; état de l'abonnement ; messages supprimés gardés par le mode preuve ; exports PDF. Source : toi, PayDunya.
 
 ### Kory
 
@@ -44,11 +44,11 @@ Photo de l'ordonnance, médicaments du devis, adresse ou position de livraison, 
 
 ### Honam, pharmacies
 
-Nom de la pharmacie, autorisation d'exercer, pharmacien responsable, horaires, gardes, coordonnées de facturation, commandes et crédit pharmacie. Source : la pharmacie, CashPay.
+Nom de la pharmacie, autorisation d'exercer, pharmacien responsable, horaires, gardes, coordonnées de facturation, commandes et crédit pharmacie. Source : la pharmacie, PayDunya.
 
 ### Honam, coursiers
 
-Identité, [pièce d'identité, permis, engin], [position pendant une course], courses effectuées, défauts de livraison, adhésion et packs. Source : le coursier, CashPay.
+Identité, [pièce d'identité, permis, engin], [position pendant une course], courses effectuées, défauts de livraison, adhésion et packs. Source : le coursier, PayDunya.
 
 ### Assimé
 
@@ -64,7 +64,7 @@ Tes questions à Baba et ses réponses. Source : toi.
 
 ### Achats
 
-Offre choisie, date, montant, état de l'abonnement, nom du titulaire et numéro du compte Mobile Money qui a payé. Jamais ton code secret. Source : CashPay, Apple, Google.
+Offre choisie, date, montant, état de l'abonnement, nom du titulaire et numéro du compte Mobile Money qui a payé. Jamais ton code secret. Source : PayDunya, Apple, Google.
 
 ### Données techniques
 
@@ -104,7 +104,7 @@ Une ordonnance révèle ta santé. Elle est donc traitée avec des règles plus 
 
 Tu peux retirer ton accord à tout moment dans [Réglages > Honam]. Les commandes déjà envoyées restent chez la pharmacie, qui les garde selon ses propres obligations.
 
-Pour Pokou certifié, nous comparons ton nom affiché au nom du titulaire du compte Mobile Money qui paie l'abonnement, tel que CashPay nous le transmet. Nous ne te demandons pas de pièce d'identité. Pokou ne te demande jamais ton origine, ta religion ni tes opinions.
+Pour Pokou certifié, nous comparons ton nom affiché au nom du titulaire du compte Mobile Money qui paie l'abonnement, tel que PayDunya nous le transmet. Nous ne te demandons pas de pièce d'identité. Pokou ne te demande jamais ton origine, ta religion ni tes opinions.
 
 ## 5. Qui voit tes données
 
@@ -114,7 +114,7 @@ Nous ne vendons ni ne louons tes données. Elles ne sont partagées qu'avec les 
 - Les participants d'une collecte Kory. Ils voient les noms des participants, [les engagements et les contributions confirmées].
 - La pharmacie et le coursier, chacun pour sa part de la commande (voir l'article 4).
 - Les utilisateurs d'Assimé. Une annonce est visible par [tous les utilisateurs, ou ceux de ta zone], avec ton nom affiché, ton quartier et, si tu as Pokou certifié Pro, ton badge.
-- Nos prestataires techniques, liés par contrat, qui n'utilisent tes données que pour nous rendre service : hébergement : Contabo GmbH, Munich, Allemagne [région du serveur à confirmer] ; envoi des codes SMS : Twilio, Inc., San Francisco, États-Unis ; notifications : [Firebase Cloud Messaging, Google, à confirmer] ; intelligence artificielle de Baba : [nom] ; paiement des offres payantes : CashPay (SEMOA) ; suivi des erreurs : [nom].
+- Nos prestataires techniques, liés par contrat, qui n'utilisent tes données que pour nous rendre service : hébergement : Contabo GmbH, Munich, Allemagne [région du serveur à confirmer] ; envoi des codes SMS : Twilio, Inc., San Francisco, États-Unis ; notifications : [Firebase Cloud Messaging, Google, à confirmer] ; intelligence artificielle de Baba : [nom] ; paiement des offres payantes : PayDunya, Dakar, Sénégal (Mobile Money) ; Stripe (carte bancaire) ; suivi des erreurs : [nom].
 - Apple et Google, pour les achats faits dans leurs stores, selon leurs propres politiques.
 - Les autorités, seulement sur demande fondée sur la loi.
 

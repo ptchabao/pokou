@@ -3,7 +3,7 @@
 **Le reversement à l'organisateur n'est pas automatisé, et ne peut pas
 l'être ici.** L'argent arrive sur le compte marchand de Pokou ; le renvoyer
 vers un compte Mobile Money tiers est un transfert sortant, que le contrat
-Semoa actuel ne couvre pas. Les routes exposent donc `payout` en clair
+PayDunya actuel ne couvre pas (API de déboursement non souscrite). Les routes exposent donc `payout` en clair
 (« à reverser », mode manuel) plutôt que de laisser croire à un virement
 qui n'arrivera pas. C'est le point à régler avant d'ouvrir ce module au
 public, pas un détail d'implémentation.

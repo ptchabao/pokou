@@ -1,76 +1,39 @@
 """Le choix du fournisseur et de la devise.
 
 - Carte → Stripe.
-- Mobile money → PayDunya ; Semoa (CashPay) en repli tant que PayDunya
-  n'est pas configuré.
+- Mobile money → PayDunya, SEUL fournisseur (Semoa est retiré le
+  26 déc. 2026). Sans PayDunya configuré, le mobile money est indisponible
+  — une erreur claire et journalisée, jamais un repli silencieux.
 - Devise : les montants de Pokou sont en francs CFA. PayDunya facture en
   XOF/XAF ; Stripe facture en XOF/XAF (devises sans décimales) pour un
   acheteur de la zone franc, en EUR (centimes) pour les autres — la
   diaspora — au taux fixe de la parité.
 """
-from typing import Mapping, Optional
+import logging
+from typing import Optional
 
-from sqlalchemy.orm import Session
-
-from app.services.payments import paydunya_client, semoa_client, stripe_client
+from app.services.payments import paydunya_client, stripe_client
 from app.services.payments.base import (
-    METHOD_CARD, METHOD_MOBILE_MONEY, STATUS_PAID, CheckoutRequest, CheckoutSession, PaymentProviderError,
-    ProviderEvent, WebhookVerificationError,
+    METHOD_CARD, METHOD_MOBILE_MONEY, STATUS_PAID, PaymentProviderError, ProviderEvent,
 )
+
+logger = logging.getLogger(__name__)
+
+#: Le message montré quand le mobile money ne peut pas partir.
+MOBILE_MONEY_UNAVAILABLE = "Paiement mobile money momentanément indisponible"
 
 #: Parité fixe du franc CFA : 1 EUR = 655,957 XOF (= 655,957 XAF).
 XOF_PER_EUR = 655.957
 CFA_CURRENCIES = frozenset({"XOF", "XAF"})
 
 
-class SemoaProvider:
-    """Semoa (CashPay), conservé comme repli du mobile money."""
-    name = "semoa"
-
-    def is_configured(self) -> bool:
-        # Les identifiants Semoa vivent dans les réglages de la console : leur
-        # absence ne se voit qu'à l'appel (SemoaAuthError). Repli toujours
-        # proposé, comme avant.
-        return True
-
-    def create_checkout(self, db: Session, request: CheckoutRequest) -> CheckoutSession:
-        if not request.customer_phone:
-            raise PaymentProviderError("Un numéro de téléphone est nécessaire pour Mobile Money")
-        try:
-            body = semoa_client.create_order(
-                db,
-                amount=request.amount,
-                description=request.description,
-                merchant_reference=f"marketplace-payment-{request.payment_id}",
-                client_phone=request.customer_phone,
-                client_firstname=request.customer_name or request.customer_phone,
-                client_lastname=request.customer_name or request.customer_phone,
-                callback_url=semoa_client.build_callback_url(db, "marketplace-payment"),
-            )
-        except Exception as exc:  # noqa: BLE001 — Semoa lève des Exception nues
-            raise PaymentProviderError("Échec de la création de commande Semoa") from exc
-        return CheckoutSession(
-            provider=self.name,
-            reference=body.get("order_reference") or f"marketplace-payment-{request.payment_id}",
-            redirect_url=body.get("payment_url"),
-            raw=body,
-        )
-
-    def parse_webhook(self, body: bytes, headers: Mapping[str, str]) -> ProviderEvent:
-        # Le webhook Semoa garde sa route historique (api/v1/payments/webhooks.py).
-        raise WebhookVerificationError("Voir /api/v1/webhooks/marketplace-payment/semoa")
-
-    def fetch_status(self, reference: str) -> ProviderEvent:
-        raise PaymentProviderError("Semoa ne se relit pas : seul son webhook confirme")
-
-
-semoa_provider = SemoaProvider()
-
 PROVIDERS = {
     "stripe": stripe_client.provider,
     "paydunya": paydunya_client.provider,
-    "semoa": semoa_provider,
 }
+#: « semoa » n'y est plus : aucun paiement ne part chez Semoa. Les lignes
+#: historiques (provider = "semoa") restent lisibles en base et dans la
+#: console ; leur webhook vit encore jusqu'au 25 janv. 2027 (webhooks.py).
 
 
 def get_provider(name: str):
@@ -80,20 +43,33 @@ def get_provider(name: str):
         raise PaymentProviderError(f"Fournisseur inconnu : {name}") from None
 
 
-def provider_for(method: str):
-    """Le fournisseur d'un moyen de paiement, ou None s'il n'est pas offert."""
+def provider_for(method: str, db=None):
+    """Le fournisseur d'un moyen de paiement, ou None s'il n'est pas offert.
+    `db` : la session courante, pour lire la configuration PayDunya de la
+    console."""
     if method == METHOD_CARD:
         return stripe_client.provider if stripe_client.provider.is_configured() else None
     if method == METHOD_MOBILE_MONEY:
-        if paydunya_client.provider.is_configured():
-            return paydunya_client.provider
-        return semoa_provider
+        return paydunya_client.provider if paydunya_client.provider.is_configured(db) else None
     raise PaymentProviderError(f"Moyen de paiement inconnu : {method}")
 
 
-def available_methods() -> dict[str, Optional[str]]:
+def require_provider(method: str, db=None):
+    """Comme `provider_for`, mais lève une erreur claire — et journalisée —
+    quand le moyen n'est pas offert."""
+    provider = provider_for(method, db)
+    if provider is None:
+        if method == METHOD_MOBILE_MONEY:
+            logger.error("Mobile money demandé mais PayDunya n'est pas configuré (console ou environnement)")
+            raise PaymentProviderError(MOBILE_MONEY_UNAVAILABLE)
+        logger.warning("Moyen de paiement %s demandé mais non configuré", method)
+        raise PaymentProviderError("Ce moyen de paiement n'est pas disponible")
+    return provider
+
+
+def available_methods(db=None) -> dict[str, Optional[str]]:
     """{moyen: fournisseur} pour la page de paiement (None : indisponible)."""
-    return {m: (p.name if (p := provider_for(m)) else None) for m in (METHOD_MOBILE_MONEY, METHOD_CARD)}
+    return {m: (p.name if (p := provider_for(m, db)) else None) for m in (METHOD_MOBILE_MONEY, METHOD_CARD)}
 
 
 def charge_currency(provider_name: str, buyer_currency: Optional[str]) -> str:
@@ -102,7 +78,7 @@ def charge_currency(provider_name: str, buyer_currency: Optional[str]) -> str:
     currency = (buyer_currency or "XOF").upper()
     if provider_name == "stripe":
         return currency if currency in CFA_CURRENCIES else "EUR"
-    # PayDunya et Semoa : francs CFA seulement.
+    # PayDunya : francs CFA seulement.
     return currency if currency in CFA_CURRENCIES else "XOF"
 
 

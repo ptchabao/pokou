@@ -36,7 +36,7 @@ def test_paiement_simule_active_le_badge_avec_le_nom_declare(client, stub_mobile
     paid = client.post("/api/v1/certified/subscribe", json={
         "plan": "PARTICULIER_MONTHLY", "full_name": "Ama Mensah"}, headers=headers).json()
     assert paid["test_mode"] is True and paid["status"] == "confirmed"
-    stub_mobile_money.create_order.assert_not_called()
+    stub_mobile_money.create_invoice.assert_not_called()
     me = client.get("/api/v1/certified/me", headers=headers).json()
     assert me["status"] == "ACTIVE" and me["badge_visible"] is True
     assert me["wallet_operator"] == "Mode test"

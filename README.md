@@ -52,7 +52,7 @@ backend/
 │       ├── modules/        Heart League, séries, Truth, cérémonies, VIP, Hype
 │   │       ├── spark/          rencontres
 │   │       ├── business/       Pokou Business : portail et API des bots
-│   │       └── payments/       rappels Mobile Money (Semoa)
+│   │       └── payments/       PayDunya (mobile money), Stripe (carte)
 │   ├── core/               config, base, sécurité, RBAC, audit, scheduler,
 │   │                       verrou distribué, métriques, garde-fous de démarrage
 │   ├── middleware/         limitation de débit

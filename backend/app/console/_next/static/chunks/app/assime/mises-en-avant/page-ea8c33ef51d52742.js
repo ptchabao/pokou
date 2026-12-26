@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[7822],{1109:(e,s,t)=>{Promise.resolve().then(t.bind(t,35757))},35757:(e,s,t)=>{"use strict";t.r(s),t.d(s,{default:()=>u});var n=t(66090),r=t(60150);function u(){return(0,n.jsx)(r.i,{tab:"boosts"})}}},e=>{e.O(0,[8923,8637,5999,7738,8405,1503,2606,150,7747,7732,7358],()=>e(e.s=1109)),_N_E=e.O()}]);

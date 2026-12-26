@@ -259,14 +259,17 @@ def test_production_consentement_fenetre_de_24h_et_debit(client):
 def test_la_recharge_credite_a_la_confirmation_et_emet_une_facture(client):
     owner, _ = _signup(client, "+22890100012")
     org, _ = _org_et_bot(client, owner)
-    with patch("app.services.payments.semoa_client.create_order", return_value={"order_reference": "ref-vb-1", "payment_url": "https://pay.example/1"}):
+    from tests.paydunya_stub import simulated_paydunya
+
+    with simulated_paydunya("https://pay.example/1"):
         reponse = client.post(f"/api/v1/business/organizations/{org['id']}/recharges", json={"amount": 5000}, headers=owner)
     assert reponse.status_code == 201, reponse.text
     assert reponse.json()["payment_url"] == "https://pay.example/1"
+    ref = f"pd-test-{reponse.json()['payment_id']}"
     with TestingSessionLocal() as db:
         assert db.query(BusinessOrganization).filter(BusinessOrganization.id == org["id"]).one().credit_balance == 0
-        confirm_payment(db, "ref-vb-1")
-        confirm_payment(db, "ref-vb-1")  # la passerelle rappelle : sans effet
+        confirm_payment(db, ref)
+        confirm_payment(db, ref)  # la passerelle rappelle : sans effet
     with TestingSessionLocal() as db:
         assert db.query(BusinessOrganization).filter(BusinessOrganization.id == org["id"]).one().credit_balance == 5000
         facture = db.query(Invoice).one()
@@ -316,10 +319,13 @@ def test_postpaye_facture_mensuelle_echeance_suspension_et_reglement(client):
 
     assert _envoyer(client, cle, client_id, text="Suspendu ?").status_code == 403
 
-    with patch("app.services.payments.semoa_client.create_order", return_value={"order_reference": "ref-vb-2", "payment_url": "https://pay.example/2"}):
-        assert client.post(f"/api/v1/business/organizations/{org['id']}/invoices/{facture_id}/pay", headers=owner).status_code == 201
+    from tests.paydunya_stub import simulated_paydunya
+
+    with simulated_paydunya("https://pay.example/2"):
+        payee = client.post(f"/api/v1/business/organizations/{org['id']}/invoices/{facture_id}/pay", headers=owner)
+        assert payee.status_code == 201
     with TestingSessionLocal() as db:
-        confirm_payment(db, "ref-vb-2")
+        confirm_payment(db, f"pd-test-{payee.json()['payment_id']}")
     with TestingSessionLocal() as db:
         assert db.query(Invoice).filter(Invoice.id == facture_id).one().status == "PAID"
         assert db.query(BusinessOrganization).filter(BusinessOrganization.id == org["id"]).one().status == "VERIFIED"

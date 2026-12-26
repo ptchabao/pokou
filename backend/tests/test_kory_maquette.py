@@ -155,13 +155,9 @@ def test_les_rappels_ne_concernent_que_les_membres_d_une_cotisation(client):
 
 @pytest.fixture
 def cashpay():
-    from app.services.marketplace import marketplace_monetization_service as service
+    from tests.paydunya_stub import simulated_paydunya
 
-    with patch.object(service, "semoa_client") as gateway:
-        gateway.create_order.side_effect = lambda db, **kw: {
-            "order_reference": kw["merchant_reference"], "payment_url": "https://exemple.test/payer",
-        }
-        gateway.build_callback_url.return_value = "https://exemple.test/webhook"
+    with simulated_paydunya() as gateway:
         yield gateway
 
 
@@ -232,7 +228,7 @@ def test_un_compte_de_test_paie_ses_frais_sans_passerelle_meme_au_togo(client, c
     assert client.get(url, headers=people[1][0]).json()["plus_fee"]["test_mode"] is True
     paid = client.post(f"{url}/fee", headers=people[1][0]).json()
     assert paid["test_mode"] is True and paid["status"] == "confirmed" and paid["payment_url"] is None
-    cashpay.create_order.assert_not_called()
+    cashpay.create_invoice.assert_not_called()
     me = next(m for m in client.get(url, headers=people[1][0]).json()["members"] if m["user_id"] == people[1][1])
     assert me["fee_paid"] and me["accepted"]
     # Un compte ordinaire, lui, passe toujours par la passerelle.

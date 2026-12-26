@@ -208,7 +208,7 @@ def test_formules_avec_montants_et_souscription_simulee_en_pays_de_test(client, 
     paid = client.post("/api/v1/honam/pharmacy/subscribe", json={"plan": "EPE"}, headers=pharmacist).json()
     assert paid["test_mode"] is True and paid["status"] == "confirmed" and paid["payment_url"] is None
     assert paid["amount"] == 59000
-    stub_mobile_money.create_order.assert_not_called()
+    stub_mobile_money.create_invoice.assert_not_called()
     me = client.get("/api/v1/honam/pharmacy/me", headers=pharmacist).json()
     assert me["subscription"]["plan"] == "EPE" and me["subscription"]["until"]
 
@@ -218,6 +218,6 @@ def test_au_togo_la_souscription_passe_toujours_par_mobile_money(client, stub_mo
     _pharmacy(pid)
     paid = client.post("/api/v1/honam/pharmacy/subscribe", json={"plan": "WETRI"}, headers=pharmacist).json()
     assert paid["test_mode"] is False and paid["status"] == "pending" and paid["payment_url"]
-    stub_mobile_money.create_order.assert_called_once()
+    stub_mobile_money.create_invoice.assert_called_once()
     with TestingSessionLocal() as db:
         assert db.query(MarketplacePayment).one().status == "PENDING"

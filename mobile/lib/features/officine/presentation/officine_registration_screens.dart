@@ -21,7 +21,7 @@ import '../../../core/widgets/pokou_sheet.dart';
 /// « Référencer votre officine » en trois écrans (maquettes p.94 et p.95,
 /// Officine 14, 15 et 16) : les informations et l'arrêté, la formule, puis
 /// la vérification par le support. Rien n'est payé avant la validation :
-/// la formule se règle ensuite par CashPay depuis l'espace officine.
+/// la formule se règle ensuite sur pokou.app depuis l'espace officine.
 
 /// Officine · 14. Référencer votre officine (étape 1 sur 3).
 ///
