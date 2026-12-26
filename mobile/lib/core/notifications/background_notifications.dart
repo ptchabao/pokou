@@ -17,6 +17,7 @@ import '../l10n/l10n_standalone.dart';
 import '../settings/app_settings.dart';
 import '../storage/secure_token_storage.dart';
 import '../storage/pokou_message_store.dart';
+import '../watch/watch_settings.dart';
 import 'message_notification_handler.dart';
 import 'message_notifications.dart';
 import 'notification_policy.dart';
@@ -172,7 +173,11 @@ class _StandaloneNotifications {
     final l = await loadStandaloneL();
     final plugin = FlutterLocalNotificationsPlugin();
     await initializeMessageNotificationsPlugin(plugin);
-    final presenter = MessageNotificationPresenter(plugin: plugin, l: l);
+    final presenter = MessageNotificationPresenter(
+      plugin: plugin,
+      l: l,
+      replyChoices: (await readWatchSettings()).repliesFor(l),
+    );
     await plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -261,15 +266,8 @@ class _StandaloneNotifications {
     );
   }
 
-  static Future<int?> _myUserId(SecureTokenStorage tokens) async {
-    try {
-      final raw = await tokens.readProfile();
-      if (raw == null) return null;
-      return (jsonDecode(raw) as Map<String, dynamic>)['id'] as int?;
-    } catch (_) {
-      return null;
-    }
-  }
+  static Future<int?> _myUserId(SecureTokenStorage tokens) =>
+      readStandaloneUserId(tokens);
 
   static Future<AppSettings> _settings() async {
     try {
@@ -281,5 +279,17 @@ class _StandaloneNotifications {
     } catch (_) {
       return const AppSettings();
     }
+  }
+}
+
+/// L'utilisateur connecté, relu depuis le coffre — pour un isolat sans
+/// Riverpod (notifications, montre).
+Future<int?> readStandaloneUserId(SecureTokenStorage tokens) async {
+  try {
+    final raw = await tokens.readProfile();
+    if (raw == null) return null;
+    return (jsonDecode(raw) as Map<String, dynamic>)['id'] as int?;
+  } catch (_) {
+    return null;
   }
 }

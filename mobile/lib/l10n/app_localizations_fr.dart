@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4108,8 +4109,7 @@ class LFr extends L {
       locale: localeName,
       other:
           '$count messages mis en attente par le Mode Bouclier — glisser vers le bas pour les afficher',
-      one:
-          '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
+      one: '1 message mis en attente par le Mode Bouclier — glisser vers le bas pour l\'afficher',
     );
     return '$_temp0';
   }
@@ -15032,8 +15032,7 @@ class LFr extends L {
       locale: localeName,
       other:
           'Tu reçois $count courses offertes quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
-      one:
-          'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
+      one: 'Tu reçois 1 course offerte quand ton ami termine sa première livraison. L’invitation part seulement vers les 18 ans et plus, dans une ville où Honam est ouvert.',
     );
     return '$_temp0';
   }
@@ -20282,4 +20281,89 @@ class LFr extends L {
 
   @override
   String get linkedDevicesMain => 'Téléphone principal';
+
+  @override
+  String get watchTitle => 'Montre';
+
+  @override
+  String get watchConnected => 'Pokou est installé sur ta montre';
+
+  @override
+  String get watchNotInstalled =>
+      'Installe Pokou sur ta montre pour l\'utiliser';
+
+  @override
+  String get watchSectionContent => 'Contenu';
+
+  @override
+  String get watchShowContent => 'Aperçu du contenu sur la montre';
+
+  @override
+  String get watchShowContentNote =>
+      'Coupé, la montre ne montre que les noms, les heures et les non-lus. Tu peux toujours répondre.';
+
+  @override
+  String get watchSectionReplies => 'Réponses rapides';
+
+  @override
+  String get watchRepliesNote =>
+      'Proposées sur la montre et sous « Répondre » dans les notifications.';
+
+  @override
+  String get watchReplyAdd => 'Ajouter une réponse';
+
+  @override
+  String get watchReplyEdit => 'Modifier la réponse';
+
+  @override
+  String get watchReplyHint => 'Ta réponse';
+
+  @override
+  String get watchRepliesReset => 'Rétablir les réponses de Pokou';
+
+  @override
+  String get watchSectionData => 'Données sur la montre';
+
+  @override
+  String get watchPurge => 'Effacer les données de la montre';
+
+  @override
+  String get watchPurgeConfirm =>
+      'Les discussions affichées sur la montre seront effacées. Elles reviendront à la prochaine synchronisation.';
+
+  @override
+  String get watchPurgeDone => 'Données de la montre effacées';
+
+  @override
+  String get watchPrivacyNote =>
+      'La montre n\'a pas de clés : ton téléphone lui transmet les messages déjà déchiffrés, par la liaison sécurisée de la montre. Elle ne fonctionne qu\'avec ton téléphone à portée. Les messages restent sur la montre, protégés par son verrouillage, jusqu\'à ce que tu les effaces.';
+
+  @override
+  String get watchReplyOnMyWay => 'J\'arrive';
+
+  @override
+  String get watchReplyYes => 'Oui';
+
+  @override
+  String get watchReplyNo => 'Non';
+
+  @override
+  String get watchReplyLater => 'Je te réponds plus tard';
+
+  @override
+  String get watchReplyThanks => 'Merci !';
+
+  @override
+  String get watchReplyCallMe => 'Appelle-moi';
+
+  @override
+  String get watchMessageLocked => '🔒 Message à ouvrir sur le téléphone';
+
+  @override
+  String get watchViewOnce => '👁 Vue unique';
+
+  @override
+  String watchRepliesMax(int count) {
+    return '$count réponses au plus';
+  }
 }

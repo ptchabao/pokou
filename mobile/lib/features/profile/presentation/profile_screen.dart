@@ -35,6 +35,8 @@ import '../../settings/presentation/notifications_settings_screen.dart';
 import '../../settings/presentation/privacy_settings_screen.dart';
 import '../../settings/presentation/chat_wallpaper_screen.dart';
 import '../../settings/presentation/storage_settings_screen.dart';
+import '../../settings/presentation/watch_settings_screen.dart';
+import '../../../core/watch/watch_providers.dart';
 import '../../status/presentation/status_privacy_screen.dart';
 import '../data/profile_repository.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
@@ -663,6 +665,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             label: L.of(context).profileDevices,
                             onTap: () => _push(const DevicesScreen()),
                           ),
+                          // La montre compagnon : la ligne n'existe qu'avec
+                          // une montre appairée à ce téléphone.
+                          if (ref.watch(watchStatusProvider).valueOrNull?.paired ??
+                              false)
+                            _SettingsRow(
+                              icon: Icons.watch_outlined,
+                              label: L.of(context).watchTitle,
+                              onTap: () => _push(const WatchSettingsScreen()),
+                            ),
                           // MSG-12 : la sauvegarde chiffrée des discussions.
                           _SettingsRow(
                             icon: Icons.backup_outlined,

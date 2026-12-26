@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4107,8 +4108,7 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one:
-          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -15035,8 +15035,7 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one:
-          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }
@@ -20295,4 +20294,88 @@ class LIt extends L {
 
   @override
   String get linkedDevicesMain => 'Telefono principale';
+
+  @override
+  String get watchTitle => 'Orologio';
+
+  @override
+  String get watchConnected => 'Pokou è installato sul tuo orologio';
+
+  @override
+  String get watchNotInstalled => 'Installa Pokou sul tuo orologio per usarlo';
+
+  @override
+  String get watchSectionContent => 'Contenuto';
+
+  @override
+  String get watchShowContent => 'Mostra il contenuto sull\'orologio';
+
+  @override
+  String get watchShowContentNote =>
+      'Se disattivato, l\'orologio mostra solo nomi, orari e messaggi non letti. Puoi comunque rispondere.';
+
+  @override
+  String get watchSectionReplies => 'Risposte rapide';
+
+  @override
+  String get watchRepliesNote =>
+      'Proposte sull\'orologio e sotto «Rispondi» nelle notifiche.';
+
+  @override
+  String get watchReplyAdd => 'Aggiungi una risposta';
+
+  @override
+  String get watchReplyEdit => 'Modifica la risposta';
+
+  @override
+  String get watchReplyHint => 'La tua risposta';
+
+  @override
+  String get watchRepliesReset => 'Ripristina le risposte di Pokou';
+
+  @override
+  String get watchSectionData => 'Dati sull\'orologio';
+
+  @override
+  String get watchPurge => 'Cancella i dati dell\'orologio';
+
+  @override
+  String get watchPurgeConfirm =>
+      'Le chat mostrate sull\'orologio verranno cancellate. Torneranno alla prossima sincronizzazione.';
+
+  @override
+  String get watchPurgeDone => 'Dati dell\'orologio cancellati';
+
+  @override
+  String get watchPrivacyNote =>
+      'L\'orologio non ha chiavi: il telefono gli invia i messaggi già decifrati tramite il collegamento sicuro dell\'orologio. Funziona solo con il telefono vicino. I messaggi restano sull\'orologio, protetti dal suo blocco, finché non li cancelli.';
+
+  @override
+  String get watchReplyOnMyWay => 'Arrivo';
+
+  @override
+  String get watchReplyYes => 'Sì';
+
+  @override
+  String get watchReplyNo => 'No';
+
+  @override
+  String get watchReplyLater => 'Ti rispondo più tardi';
+
+  @override
+  String get watchReplyThanks => 'Grazie!';
+
+  @override
+  String get watchReplyCallMe => 'Chiamami';
+
+  @override
+  String get watchMessageLocked => '🔒 Apri questo messaggio sul telefono';
+
+  @override
+  String get watchViewOnce => '👁 Visualizza una volta';
+
+  @override
+  String watchRepliesMax(int count) {
+    return 'Al massimo $count risposte';
+  }
 }

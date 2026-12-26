@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14951,8 +14952,7 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one:
-          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -20168,4 +20168,88 @@ class LEn extends L {
 
   @override
   String get linkedDevicesMain => 'Main phone';
+
+  @override
+  String get watchTitle => 'Watch';
+
+  @override
+  String get watchConnected => 'Pokou is installed on your watch';
+
+  @override
+  String get watchNotInstalled => 'Install Pokou on your watch to use it';
+
+  @override
+  String get watchSectionContent => 'Content';
+
+  @override
+  String get watchShowContent => 'Show message content on the watch';
+
+  @override
+  String get watchShowContentNote =>
+      'When off, the watch only shows names, times and unread counts. You can still reply.';
+
+  @override
+  String get watchSectionReplies => 'Quick replies';
+
+  @override
+  String get watchRepliesNote =>
+      'Offered on the watch and under “Reply” in notifications.';
+
+  @override
+  String get watchReplyAdd => 'Add a reply';
+
+  @override
+  String get watchReplyEdit => 'Edit reply';
+
+  @override
+  String get watchReplyHint => 'Your reply';
+
+  @override
+  String get watchRepliesReset => 'Restore Pokou\'s replies';
+
+  @override
+  String get watchSectionData => 'Data on the watch';
+
+  @override
+  String get watchPurge => 'Erase watch data';
+
+  @override
+  String get watchPurgeConfirm =>
+      'The chats shown on the watch will be erased. They come back at the next sync.';
+
+  @override
+  String get watchPurgeDone => 'Watch data erased';
+
+  @override
+  String get watchPrivacyNote =>
+      'The watch has no keys: your phone sends it messages already decrypted, over the watch\'s secure link. It only works with your phone nearby. Messages stay on the watch, protected by its lock, until you erase them.';
+
+  @override
+  String get watchReplyOnMyWay => 'On my way';
+
+  @override
+  String get watchReplyYes => 'Yes';
+
+  @override
+  String get watchReplyNo => 'No';
+
+  @override
+  String get watchReplyLater => 'I\'ll reply later';
+
+  @override
+  String get watchReplyThanks => 'Thanks!';
+
+  @override
+  String get watchReplyCallMe => 'Call me';
+
+  @override
+  String get watchMessageLocked => '🔒 Open this message on your phone';
+
+  @override
+  String get watchViewOnce => '👁 View once';
+
+  @override
+  String watchRepliesMax(int count) {
+    return '$count replies at most';
+  }
 }

@@ -43,6 +43,10 @@ import '../l10n/l10n_standalone.dart';
 import '../providers.dart';
 import '../router/app_router.dart';
 import '../settings/app_settings.dart';
+import '../watch/watch_background.dart';
+import '../watch/watch_providers.dart';
+import '../watch/watch_settings.dart';
+import 'ios_message_actions.dart';
 import 'push_repository.dart';
 
 /// Doit être une fonction top-level (ou statique) — FCM l'exécute dans un
@@ -298,7 +302,28 @@ class PushService {
   void setSession({required bool authenticated, int? userId}) {
     _authenticated = authenticated;
     _myUserId = userId;
-    if (authenticated) unawaited(_drainPendingReplies());
+    if (authenticated) {
+      unawaited(_drainPendingReplies());
+      _startIosMessageActions();
+    }
+  }
+
+  bool _iosActionsStarted = false;
+
+  /// « Répondre » et « Marquer comme lu » des notifications iPhone (et
+  /// Apple Watch) — une fois la session ouverte : une réponse de groupe a
+  /// besoin de savoir qui écrit. Voir ios_message_actions.dart.
+  void _startIosMessageActions() {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
+    if (_iosActionsStarted) return;
+    _iosActionsStarted = true;
+    unawaited(
+      IosMessageActions().start(
+        _ref.read(appL10nProvider),
+        onAction: (actionId, payload, input) =>
+            _messageHandler().onAction(actionId, payload, input: input),
+      ),
+    );
   }
 
   /// Pourquoi cet appareil ne peut pas recevoir de notification, ou `null`
@@ -718,11 +743,18 @@ class PushService {
   MessageNotificationHandler _messageHandler() {
     final api = _ref.read(apiClientProvider);
     final messaging = _ref.read(messagingRepositoryProvider);
+    final l = _ref.read(appL10nProvider);
     return MessageNotificationHandler(
       presenter: MessageNotificationPresenter(
         plugin: _localNotifications,
-        l: _ref.read(appL10nProvider),
+        l: l,
+        // Les réponses rapides des Réglages › Montre : proposées sous
+        // « Répondre », sur le téléphone comme sur la montre.
+        replyChoices: _ref.read(watchSettingsProvider).repliesFor(l),
       ),
+      // Sur iPhone, la notification est celle du système (push
+      // « notification ») : il n'y a pas de fil local à republier.
+      echoReplies: defaultTargetPlatform != TargetPlatform.iOS,
       api: api,
       messaging: messaging,
       groups: _ref.read(groupRepositoryProvider),
@@ -802,6 +834,13 @@ class PushService {
           );
         case kE2eeRetryPushType:
           unawaited(_ref.read(e2eeRetryServiceProvider).process());
+        // Une action de la montre reçue par le moteur d'arrière-plan alors
+        // que l'application tournait : c'est elle qui l'exécute — voir
+        // watch_background.dart.
+        case kWatchActionHandOffKind:
+          final raw = event['action'] as String?;
+          if (raw == null) return;
+          unawaited(_ref.read(watchBridgeProvider)?.handleRaw(raw));
         case 'action':
           final payload = event['payload'] as String?;
           if (payload == null) return;

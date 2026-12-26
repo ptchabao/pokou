@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/media/media_repository.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/watch/watch_call.dart';
+import '../../../core/watch/watch_protocol.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../contacts/data/contact_model.dart';
 import '../../contacts/presentation/contacts_controller.dart';
@@ -125,6 +127,27 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> {
     } else {
       unawaited(_ringtonePlayer.playRingtone());
     }
+    // La montre affiche l'appelant ; ses boutons appellent les mêmes
+    // réponses que ceux de cet écran (voir core/watch/watch_call.dart).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _responding) return;
+      announceRingingCall(
+        WatchRingingCall(
+          call: WatchCall(
+            id: widget.room,
+            callerName: widget.callerName ?? L.of(context).callIncoming,
+            isVideo: widget.isVideo,
+            groupName: widget.groupName,
+          ),
+          answer: () async {
+            if (mounted && !_responding) await _accept();
+          },
+          decline: () async {
+            if (mounted && !_responding) await _decline();
+          },
+        ),
+      );
+    });
   }
 
   /// L'appelant a renoncé avant qu'on décroche : le serveur pousse
@@ -140,6 +163,7 @@ class _IncomingCallScreenState extends ConsumerState<IncomingCallScreen> {
 
   @override
   void dispose() {
+    clearRingingCall(widget.room);
     _giveUpTimer?.cancel();
     _waitingVibration?.cancel();
     _signalSubscription?.cancel();

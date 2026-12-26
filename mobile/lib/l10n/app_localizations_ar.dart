@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14946,8 +14947,7 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one:
-          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -20108,4 +20108,87 @@ class LAr extends L {
 
   @override
   String get linkedDevicesMain => 'الهاتف الرئيسي';
+
+  @override
+  String get watchTitle => 'الساعة';
+
+  @override
+  String get watchConnected => 'تطبيق Pokou مثبّت على ساعتك';
+
+  @override
+  String get watchNotInstalled => 'ثبّت Pokou على ساعتك لاستخدامه';
+
+  @override
+  String get watchSectionContent => 'المحتوى';
+
+  @override
+  String get watchShowContent => 'عرض محتوى الرسائل على الساعة';
+
+  @override
+  String get watchShowContentNote =>
+      'عند الإيقاف، تعرض الساعة الأسماء والأوقات وعدد غير المقروء فقط. ويمكنك الرد دائمًا.';
+
+  @override
+  String get watchSectionReplies => 'ردود سريعة';
+
+  @override
+  String get watchRepliesNote => 'تظهر على الساعة وتحت «رد» في الإشعارات.';
+
+  @override
+  String get watchReplyAdd => 'إضافة رد';
+
+  @override
+  String get watchReplyEdit => 'تعديل الرد';
+
+  @override
+  String get watchReplyHint => 'ردّك';
+
+  @override
+  String get watchRepliesReset => 'استعادة ردود Pokou';
+
+  @override
+  String get watchSectionData => 'البيانات على الساعة';
+
+  @override
+  String get watchPurge => 'مسح بيانات الساعة';
+
+  @override
+  String get watchPurgeConfirm =>
+      'ستُمسح المحادثات المعروضة على الساعة. وستعود عند المزامنة التالية.';
+
+  @override
+  String get watchPurgeDone => 'تم مسح بيانات الساعة';
+
+  @override
+  String get watchPrivacyNote =>
+      'لا تملك الساعة مفاتيح: يرسل هاتفك إليها الرسائل بعد فك تشفيرها عبر الاتصال الآمن للساعة. ولا تعمل إلا وهاتفك قريب. وتبقى الرسائل على الساعة، محمية بقفلها، حتى تمسحها.';
+
+  @override
+  String get watchReplyOnMyWay => 'أنا في الطريق';
+
+  @override
+  String get watchReplyYes => 'نعم';
+
+  @override
+  String get watchReplyNo => 'لا';
+
+  @override
+  String get watchReplyLater => 'سأرد عليك لاحقًا';
+
+  @override
+  String get watchReplyThanks => 'شكرًا!';
+
+  @override
+  String get watchReplyCallMe => 'اتصل بي';
+
+  @override
+  String get watchMessageLocked => '🔒 افتح هذه الرسالة على الهاتف';
+
+  @override
+  String get watchViewOnce => '👁 عرض لمرة واحدة';
+
+  @override
+  String watchRepliesMax(int count) {
+    return '$count ردود كحد أقصى';
+  }
 }
