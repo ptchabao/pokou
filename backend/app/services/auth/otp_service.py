@@ -15,6 +15,7 @@ from app.core.config import get_settings
 from app.models import User, PhoneOTP
 from app.services.auth import twilio_verify
 from app.services.notifications import sms_service, whatsapp_service
+from app.services.settings_service import get_setting
 from app.core.security import hash_password, verify_password
 
 logger = logging.getLogger(__name__)
@@ -180,6 +181,24 @@ def _send_whatsapp_otp(phone: str, code: str) -> None:
 OTP_CHANNELS = ("both", "sms", "whatsapp", "call")
 
 
+#: Indicatifs dont les codes par SMS partent sous l'expéditeur « POKOU »
+#: (service de messagerie Twilio), avec un code généré par Pokou, et non par
+#: Twilio Verify. Au Togo, les SMS de Verify (expéditeur « AUTHMSG ») sont
+#: déclarés remis par Moov mais arrivent en retard ou pas du tout ; ceux de
+#: « POKOU » étaient remis. Réglage système `otp_direct_sms_prefixes`
+#: (indicatifs séparés par des virgules ; vide = Verify pour tous).
+DIRECT_SMS_PREFIXES_SETTING = "otp_direct_sms_prefixes"
+DEFAULT_DIRECT_SMS_PREFIXES = "+228"
+
+
+def _direct_sms(db: Session, phone: str) -> bool:
+    """Ce numéro reçoit-il ses codes SMS sous « POKOU » plutôt que par Verify ?"""
+    raw = get_setting(db, DIRECT_SMS_PREFIXES_SETTING)
+    raw = DEFAULT_DIRECT_SMS_PREFIXES if raw is None else raw
+    prefixes = [p.strip() for p in raw.split(",") if p.strip()]
+    return any(phone.startswith(p) for p in prefixes) and sms_service.twilio_configured()
+
+
 def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") -> int:
     """Returns the TTL in seconds. Raises OTPRateLimitError if this phone
     has requested too many codes recently.
@@ -245,7 +264,10 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
     # Twilio Verify d'abord : il génère, envoie et vérifie le code. Le délai
     # affiché reste le nôtre (le renvoi est permis au bout de 50 s), mais le
     # code reste valable tant que Twilio l'accepte (10 minutes).
-    if not is_review and twilio_verify.configured():
+    # Indicatifs « SMS POKOU » : le code SMS ne passe pas par Verify. L'appel
+    # et WhatsApp, eux, restent chez Verify (seul à savoir les faire).
+    direct = channel in ("both", "sms") and not is_review and _direct_sms(db, phone)
+    if not is_review and not direct and twilio_verify.configured():
         # « call » : Twilio Verify lit le code à voix haute (INS-2, « Recevoir
         # le code par appel »). Sans Verify, pas d'appel possible (plus bas).
         verify_channel = channel if channel in ("whatsapp", "call") else "sms"
@@ -294,7 +316,7 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
             channel = "sms"
         if channel != "whatsapp":
             sms_service.send_sms(db, phone, _otp_message(code), get_settings().sms_sender_id)
-        if channel != "sms":
+        if channel != "sms" and whatsapp_service.available():
             _send_whatsapp_otp(phone, code)
 
     # Le code n'est JAMAIS journalisé, nulle part, dans aucun environnement.

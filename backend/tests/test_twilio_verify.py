@@ -223,3 +223,54 @@ def test_sans_verify_ni_whatsapp_le_renvoi_whatsapp_part_par_sms(client, monkeyp
         assert _request(client, "+22890700012", channel="whatsapp").status_code == 200
     assert sms.call_count == 1
     wa.assert_not_called()
+
+
+def test_au_togo_le_code_sms_part_sous_pokou_et_non_par_verify(client):
+    """+228 : le SMS part par le service de messagerie (expéditeur POKOU)
+    avec un code Pokou ; Verify n'est pas appelé, et le code reçu passe."""
+    import re
+
+    fake = FakeTwilio()
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post), \
+         patch.object(otp_service.sms_service, "twilio_configured", return_value=True), \
+         patch.object(otp_service.sms_service, "send_sms", return_value=True) as sms:
+        assert _request(client, "+22890700020").status_code == 200
+    assert fake.started == []
+    assert sms.call_count == 1
+    code = re.search(r"\b(\d{6})\b", sms.call_args.args[2]).group(1)
+    ok = client.post("/api/v1/auth/phone/verify-otp", json={"phone": "+22890700020", "code": code})
+    assert ok.status_code == 200, ok.text
+
+
+def test_au_togo_l_appel_reste_chez_verify(client):
+    fake = FakeTwilio()
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post), \
+         patch.object(otp_service.sms_service, "twilio_configured", return_value=True), \
+         patch.object(otp_service.sms_service, "send_sms") as sms:
+        assert _request(client, "+22890700021", channel="call").status_code == 200
+    assert fake.started == [("+22890700021", "call")]
+    sms.assert_not_called()
+
+
+def test_reglage_vide_tout_repasse_par_verify(client):
+    from app.services.settings_service import set_setting
+
+    with TestingSessionLocal() as db:
+        set_setting(db, otp_service.DIRECT_SMS_PREFIXES_SETTING, "")
+    fake = FakeTwilio()
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post), \
+         patch.object(otp_service.sms_service, "twilio_configured", return_value=True), \
+         patch.object(otp_service.sms_service, "send_sms") as sms:
+        assert _request(client, "+22890700022").status_code == 200
+    assert fake.started == [("+22890700022", "sms")]
+    sms.assert_not_called()
+
+
+def test_hors_togo_le_sms_reste_chez_verify(client):
+    fake = FakeTwilio()
+    with patch.object(twilio_verify.httpx, "post", side_effect=fake.post), \
+         patch.object(otp_service.sms_service, "twilio_configured", return_value=True), \
+         patch.object(otp_service.sms_service, "send_sms") as sms:
+        assert _request(client, "+33612345678").status_code == 200
+    assert fake.started == [("+33612345678", "sms")]
+    sms.assert_not_called()

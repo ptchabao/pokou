@@ -149,7 +149,8 @@ def test_otp_is_also_sent_over_whatsapp(client):
         sent.set()
         return True
 
-    with patch.object(otp_service.sms_service, "send_sms", return_value=True) as mock_sms:
+    with patch.object(otp_service.sms_service, "send_sms", return_value=True) as mock_sms, \
+         patch.object(otp_service.whatsapp_service, "available", return_value=True):
         with patch(
             "app.services.notifications.whatsapp_service.send_whatsapp",
             side_effect=fake_whatsapp,
@@ -180,7 +181,8 @@ def test_whatsapp_failure_does_not_break_the_otp_request(client):
         attempted.set()
         raise RuntimeError("passerelle injoignable")
 
-    with patch.object(otp_service.sms_service, "send_sms", return_value=True):
+    with patch.object(otp_service.sms_service, "send_sms", return_value=True), \
+         patch.object(otp_service.whatsapp_service, "available", return_value=True):
         with patch(
             "app.services.notifications.whatsapp_service.send_whatsapp",
             side_effect=exploding_whatsapp,
