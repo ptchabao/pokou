@@ -66,6 +66,8 @@ OUTCOME_LABELS = {
     "refused": "Refusé",
 }
 REFUSAL_LABELS = {
+    "web_signup": "Web : numéro sans compte (inscription réservée à l'appli)",
+    "ip_limit": "Plafond de demandes par adresse IP",
     "rate_limit": "Limite de demandes atteinte",
     "locked": "Numéro verrouillé (codes faux)",
     "resend_too_soon": "Renvoi trop rapproché",
@@ -75,6 +77,18 @@ REFUSAL_LABELS = {
 
 
 # ── Écriture (appelée par otp_service) ──────────────────────────────────
+
+from contextvars import ContextVar
+
+#: Origine de la requête en cours (adresse, navigateur, app ou web), posée
+#: par les routes d'authentification et recopiée sur chaque ligne écrite.
+_origin: ContextVar[dict] = ContextVar("otp_journal_origin", default={})
+
+
+def set_origin(ip: Optional[str], user_agent: Optional[str], client_kind: Optional[str]) -> None:
+    _origin.set({"ip": (ip or None) and ip[:64], "user_agent": (user_agent or None) and user_agent[:200],
+                 "client_kind": (client_kind or None) and client_kind[:8]})
+
 
 def _safely(db: Session, what: str, fn: Callable[[], None]) -> None:
     """Exécute une écriture du journal sans jamais la laisser remonter."""
@@ -133,6 +147,7 @@ def record_request(
             phone_otp_id=phone_otp_id,
             expires_at=expires_at,
             created_at=datetime.utcnow(),
+            **_origin.get(),
         ))
 
     _safely(db, "Écriture d'une demande", write)
@@ -162,6 +177,7 @@ def record_refusal(
             error=(error or None) and error[:255],
             outcome="refused",
             created_at=datetime.utcnow(),
+            **_origin.get(),
         ))
 
     _safely(db, "Écriture d'un refus", write)
@@ -592,6 +608,9 @@ def phone_detail(db: Session, phone: str, now: Optional[datetime] = None) -> Opt
                 "verified_at": _iso(e.verified_at),
                 "expires_at": _iso(e.expires_at),
                 "backfilled": bool(e.backfilled),
+                "ip": e.ip,
+                "user_agent": e.user_agent,
+                "client_kind": e.client_kind,
             }
             for e in events
         ],

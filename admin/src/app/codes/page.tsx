@@ -395,6 +395,13 @@ export default function OtpCodesPage() {
                           {e.provider_sid && <span className="font-mono">{e.provider_sid}</span>}
                           {e.backfilled && <> · repris de l&apos;ancien historique</>}
                         </div>
+                        {(e.ip || e.client_kind) && (
+                          <div className="text-xs text-muted-foreground break-words">
+                            {e.client_kind === "web" ? "Web" : e.client_kind === "app" ? "Appli" : e.client_kind}
+                            {e.ip && <> · IP <span className="font-mono">{e.ip}</span></>}
+                            {e.user_agent && <> · {e.user_agent}</>}
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ol>

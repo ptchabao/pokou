@@ -186,6 +186,11 @@ class OtpRequestLog(Base):
     send_ok = Column(Boolean, nullable=True)
     #: Réponse d'erreur de Twilio (code et message), jamais le code envoyé.
     error = Column(String(255), nullable=True)
+    #: D'où vient la demande (27 déc. 2026, robot d'inscriptions) : adresse
+    #: derrière Cloudflare, navigateur, et « app » ou « web ».
+    ip = Column(String(64), nullable=True, index=True)
+    user_agent = Column(String(200), nullable=True)
+    client_kind = Column(String(8), nullable=True)
     #: pending, verified, wrong_code, superseded, refused. « Expiré » se
     #: déduit à la lecture : pending ou wrong_code passé `expires_at`.
     outcome = Column(String(16), nullable=False, default="pending")

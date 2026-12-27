@@ -16,7 +16,7 @@ from app.core.audit import AuditLogger
 # qui empêche cette route d'être une porte de devinage non protégée.
 from app.api.v1.account.account_privacy import _check_pin, _reject_if_throttled, two_step_required
 from app.core.config import get_settings
-from app.services.auth import contact_linking, otp_guard, otp_service
+from app.services.auth import contact_linking, otp_guard, otp_journal, otp_service
 from app.api.v1.messaging.ws import manager
 from pydantic import BaseModel, Field
 import logging
@@ -103,6 +103,13 @@ REFRESH_GRACE = timedelta(seconds=60)
 WEB_SIGNUP_REFUSED = (
     "Ce numéro n'a pas de compte Pokou. Pour t'inscrire, télécharge l'application Pokou."
 )
+
+
+def _journal_phone(raw_phone: str) -> str:
+    try:
+        return otp_service.normalize_phone(raw_phone)
+    except Exception:
+        return (raw_phone or "")[:32]
 
 
 def _phone_has_account(db: Session, raw_phone: str) -> bool:
@@ -217,13 +224,18 @@ async def request_phone_otp(payload: PhoneOTPRequest, request: Request, db: Sess
     même quel que soit le canal — sinon elle se contournerait en alternant."""
     ip, agent = otp_guard.client_ip(request), otp_guard.user_agent(request)
     kind = _client_kind(request)
+    otp_journal.set_origin(ip, agent, kind)
     if kind == "web" and not _phone_has_account(db, payload.phone):
+        otp_journal.record_refusal(db, _journal_phone(payload.phone), purpose="login",
+                                   requested_channel=payload.channel, reason="web_signup")
         # Seule l'application crée un compte (robot du 27 déc. 2026) : un
         # client web ne reçoit un code que pour un compte existant — et
         # aucun SMS n'est payé pour rien.
         logger.warning("[OTP] Demande web refusée pour un numéro sans compte (ip=%s, ua=%s)", ip, agent)
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=WEB_SIGNUP_REFUSED)
     if await otp_guard.ip_over_limit(db, ip):
+        otp_journal.record_refusal(db, _journal_phone(payload.phone), purpose="login",
+                                   requested_channel=payload.channel, reason="ip_limit")
         logger.warning("[OTP] Plafond par IP atteint (ip=%s, ua=%s, client=%s)", ip, agent, kind)
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -246,6 +258,7 @@ async def verify_phone_otp(
     db: Session = Depends(get_db),
     request: Request = None,
 ):
+    otp_journal.set_origin(otp_guard.client_ip(request), otp_guard.user_agent(request), _client_kind(request))
     if _client_kind(request) == "web" and not _phone_has_account(db, payload.phone):
         # Même règle à la vérification : le web ne crée jamais de compte.
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=WEB_SIGNUP_REFUSED)

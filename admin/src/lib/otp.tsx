@@ -41,6 +41,9 @@ export type OtpEvent = {
   channel_used: string
   refusal_reason: string | null
   provider_sid: string | null
+  ip?: string | null
+  user_agent?: string | null
+  client_kind?: string | null
   send_ok: boolean | null
   error: string | null
   outcome: string
@@ -141,6 +144,8 @@ export function OutcomeBadge({ outcome }: { outcome: string | null }) {
 }
 
 export const REFUSAL_LABELS: Record<string, string> = {
+  web_signup: "Web : numéro sans compte (inscription réservée à l'appli)",
+  ip_limit: "Plafond de demandes par adresse IP",
   rate_limit: "Limite de demandes atteinte",
   locked: "Numéro verrouillé (codes faux)",
   resend_too_soon: "Renvoi trop rapproché",

@@ -94,3 +94,17 @@ def test_l_ip_vient_de_cloudflare():
             self.client = None
     assert otp_guard.client_ip(R({"cf-connecting-ip": "41.1.1.1", "x-forwarded-for": "6.6.6.6, 1.2.3.4"})) == "41.1.1.1"
     assert otp_guard.client_ip(R({"x-forwarded-for": "7.7.7.7, 1.2.3.4"})) == "7.7.7.7"
+
+
+def test_le_journal_note_l_ip_le_navigateur_et_les_refus(client):
+    from app.models.auth import OtpRequestLog
+    web = {"X-Pokou-Crypto": "", "CF-Connecting-IP": "41.207.5.5", "User-Agent": "robot/1.0"}
+    with patch.object(otp_service.sms_service, "send_sms", return_value=True):
+        assert client.post("/api/v1/auth/phone/request-otp", json={"phone": "+22890800201"}, headers=web).status_code == 403
+        app_h = {"CF-Connecting-IP": "41.207.6.6", "User-Agent": "Dart/3.9 (dart:io)"}
+        assert client.post("/api/v1/auth/phone/request-otp", json={"phone": "+22890800202"}, headers=app_h).status_code == 200
+    with TestingSessionLocal() as db:
+        refused = db.query(OtpRequestLog).filter(OtpRequestLog.phone == "+22890800201").one()
+        assert (refused.refusal_reason, refused.ip, refused.user_agent, refused.client_kind) == ("web_signup", "41.207.5.5", "robot/1.0", "web")
+        ok = db.query(OtpRequestLog).filter(OtpRequestLog.phone == "+22890800202").one()
+        assert (ok.ip, ok.client_kind) == ("41.207.6.6", "app")
