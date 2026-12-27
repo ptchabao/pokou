@@ -167,6 +167,9 @@ class Settings(BaseSettings):
     payment_checkout_mode: str = "web"
     # Stripe (carte bancaire). Vide : la carte n'est pas proposée.
     stripe_secret_key: str = ""
+    #: Autorise des clés Stripe de TEST en production (déconseillé : la carte
+    #: de test publique donnerait les badges sans débit). Faux par défaut.
+    stripe_allow_test_keys: bool = False
     stripe_publishable_key: str = ""
     stripe_webhook_secret: str = ""
     # Stripe Connect — préparé, FERMÉ : l'ouvrir est une décision de la

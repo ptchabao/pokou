@@ -917,6 +917,12 @@ def app_store_verify(body: AppStoreBody, current_user: dict = Depends(get_curren
     if tx.get("revocationDate"):
         # Remboursé par Apple ou retiré du partage familial.
         raise HTTPException(status_code=422, detail="Achat non vérifié : cet achat a été annulé par Apple")
+    if str(tx.get("environment") or "").lower() == "sandbox" and not (
+        getattr(user, "is_test_account", False) or getattr(user, "is_store_review_account", False)
+    ):
+        # Un achat du bac à sable d'Apple (TestFlight, Xcode) ne coûte rien :
+        # il ne certifie que les comptes de test et celui de la revue Apple.
+        raise HTTPException(status_code=403, detail="Achat de test refusé : seul un achat réel sur l'App Store certifie ce compte")
     plan_code = products[tx["productId"]]
     plan = PLANS[plan_code]
     transaction_id = str(tx.get("originalTransactionId") or tx.get("transactionId"))[:64]

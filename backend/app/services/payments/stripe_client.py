@@ -77,7 +77,18 @@ class StripeProvider:
     name = NAME
 
     def is_configured(self) -> bool:
-        return bool(get_settings().stripe_secret_key)
+        s = get_settings()
+        key = s.stripe_secret_key
+        if not key:
+            return False
+        # Des clés de TEST en production laisseraient n'importe qui « payer »
+        # avec la carte de test publique de Stripe (4242…) et obtenir le badge
+        # sans débit : la carte reste coupée tant que les clés live ne sont
+        # pas posées, sauf choix explicite (STRIPE_ALLOW_TEST_KEYS).
+        if key.startswith("sk_test_") and s.environment == "production" and not s.stripe_allow_test_keys:
+            logger.warning("Stripe : clés de test en production, paiement par carte coupé")
+            return False
+        return True
 
     # ── Catalogue (Stripe Billing) ──────────────────────────────────────
 

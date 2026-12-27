@@ -259,3 +259,48 @@ def test_supprimer_son_compte_efface_la_piece_et_le_nom_verifie(client):
         assert db.query(CertifiedIdentity).filter_by(user_id=user_id).first() is None
         assert db.get(User, user_id).verified_name is None
         assert db.query(MediaAsset).filter_by(uploader_id=user_id).count() == 0
+
+
+def test_achat_du_bac_a_sable_refuse_sauf_compte_de_test(client):
+    """Un achat Sandbox (TestFlight) ne coûte rien : il ne certifie que les
+    comptes de test et celui de la revue Apple."""
+    expires = int((datetime.utcnow() + timedelta(days=30)).replace(tzinfo=timezone.utc).timestamp() * 1000)
+    base = {"bundleId": "com.pokou.pokou", "productId": "com.pokou.certified.monthly", "expiresDate": expires,
+            "environment": "Sandbox"}
+    signed, root = _signed({**base, "originalTransactionId": "91"})
+    signed2, root2 = _signed({**base, "originalTransactionId": "92"})
+    real = verify_signed_transaction
+    with patch("app.services.certified.app_store.verify_signed_transaction",
+               lambda s, **kw: real(s, root_fingerprints=[root, root2], **kw)):
+        headers, user_id = _signup(client, "+22890300031", "Afi Koffi")
+        _submit(client, headers, user_id)
+        _approve(client)
+        out = client.post(f"{API}/app-store/verify", headers=headers, json={"signed_transaction": signed})
+        assert out.status_code == 403, out.text
+        tester, tester_id = _signup(client, "+22890300032", "Kodjo Test")
+        with TestingSessionLocal() as db:
+            db.get(User, tester_id).is_test_account = True
+            db.commit()
+        _submit(client, tester, tester_id)
+        _approve(client)
+        ok = client.post(f"{API}/app-store/verify", headers=tester, json={"signed_transaction": signed2})
+        assert ok.status_code == 200, ok.text
+
+
+def test_cles_stripe_de_test_coupees_en_production(monkeypatch):
+    from app.core.config import get_settings
+    from app.services.payments import stripe_client
+
+    s = get_settings()
+    monkeypatch.setattr(s, "stripe_secret_key", "sk_test_x")
+    monkeypatch.setattr(s, "environment", "production")
+    monkeypatch.setattr(s, "stripe_allow_test_keys", False)
+    assert stripe_client.provider.is_configured() is False
+    monkeypatch.setattr(s, "stripe_allow_test_keys", True)
+    assert stripe_client.provider.is_configured() is True
+    monkeypatch.setattr(s, "stripe_allow_test_keys", False)
+    monkeypatch.setattr(s, "stripe_secret_key", "sk_live_x")
+    assert stripe_client.provider.is_configured() is True
+    monkeypatch.setattr(s, "environment", "development")
+    monkeypatch.setattr(s, "stripe_secret_key", "sk_test_x")
+    assert stripe_client.provider.is_configured() is True
