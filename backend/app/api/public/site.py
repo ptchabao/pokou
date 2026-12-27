@@ -43,8 +43,10 @@ _TYPES = {".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".png": "imag
 #: Les pages du site, pour le plan (sitemap.xml) : chemin, priorité, fréquence.
 SITEMAP = [("/", "1.0", "weekly"), ("/kory", "0.8", "monthly"), ("/officine", "0.8", "monthly"),
            ("/livreur", "0.8", "monthly"), ("/confidentialite", "0.4", "yearly"), ("/conditions", "0.4", "yearly"),
-           ("/ventes", "0.4", "yearly"),
-           ("/compte/suppression/", "0.3", "yearly")]
+           ("/ventes", "0.4", "yearly")]
+#: La page de suppression de compte (/compte/suppression/) reste en ligne —
+#: c'est l'adresse déclarée aux stores — mais n'apparaît ni dans les menus du
+#: site ni dans le plan (demande du propriétaire, 27 déc. 2026).
 
 
 def _host(request: Request) -> str:
