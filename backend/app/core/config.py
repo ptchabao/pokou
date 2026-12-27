@@ -155,7 +155,7 @@ class Settings(BaseSettings):
     allowed_hosts: list[str] = ["*"]
 
     # Adresse publique de cette API, telle que la joignent les tiers : sert à
-    # construire l'URL de l'IPN PayDunya (voir paydunya_settings.ipn_url).
+    # construire les URL de rappel PayDunya et PayGate (voir *_settings.ipn_url).
     public_api_url: str = "https://api.pokou.app"
 
     # ── Paiements (voir docs/paiements.md) ───────────────────────────────
@@ -186,6 +186,20 @@ class Settings(BaseSettings):
     paydunya_mode: str = "test"
     # Nom affiché sur la page de paiement PayDunya (défaut : « Pokou »).
     paydunya_store_name: str = ""
+    # PayGate Global (Togo : Flooz et T-Money). Mêmes règles : REPLI des
+    # réglages de la console (page « Paiements »). Clé API secrète, jamais
+    # dans une URL ; identifiant de lien de paiement public (redirection).
+    paygate_auth_token: str = ""
+    paygate_payment_link_id: str = ""
+    # « direct » (demande de validation sur le téléphone) ou « redirect »
+    # (page PayGate, avec l'identifiant de lien).
+    paygate_method: str = "direct"
+    # Fournisseur mobile money : « auto » (Togo → PayGate s'il est configuré,
+    # sinon PayDunya ; autres pays → PayDunya), « paydunya » ou « paygate ».
+    mobile_money_provider: str = "auto"
+    # L'adresse IP sortante du serveur, à inscrire dans la liste blanche du
+    # profil PayGate (obligatoire pour la consultation du solde).
+    paygate_whitelist_ip: str = "169.58.195.18"
 
     # Domaine public des invitations et liens profonds, servi par l'API.
     public_link_base_url: str = "https://deep.pokou.app"

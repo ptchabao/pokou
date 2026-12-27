@@ -93,13 +93,15 @@ def create_payment(
     Routage (voir services/payments/ et docs/paiements.md) :
     - mode « web » (PAYMENT_CHECKOUT_MODE, par défaut) et `method` absent :
       `payment_url` est la page pokou.app/paiement/{jeton}, où l'acheteur
-      choisit mobile money (PayDunya) ou carte (Stripe). Les achats
-      numériques se règlent sur le site, pas dans l'appli.
+      choisit mobile money (PayDunya, ou PayGate pour le Togo) ou carte
+      (Stripe). Les achats numériques se règlent sur le site, pas dans
+      l'appli.
     - `method` donné (« mobile_money » | « card »), ou mode « direct » : la
       session est ouverte tout de suite chez le fournisseur — carte →
-      Stripe ; mobile money → PayDunya, seul fournisseur. Sans PayDunya
-      configuré, le paiement échoue avec un message clair (`error`),
-      journalisé — jamais de repli silencieux.
+      Stripe ; mobile money → le fournisseur choisi par
+      `registry.mobile_money_provider` (PayDunya ou PayGate). Sans
+      fournisseur adapté configuré, le paiement échoue avec un message clair
+      (`error`), journalisé — jamais de repli silencieux.
     """
     from app.core.config import get_settings
     from app.services.payments import checkout
@@ -142,9 +144,14 @@ def create_payment(
         db.refresh(payment)
         return payment
     method = method or METHOD_MOBILE_MONEY
-    # Le fournisseur du moyen choisi, et lui seul : PayDunya pour le mobile
-    # money (Semoa est retiré), Stripe pour la carte.
-    payment.provider = "paydunya" if method == METHOD_MOBILE_MONEY else "stripe"
+    # Le fournisseur du moyen choisi, et lui seul : PayDunya ou PayGate pour
+    # le mobile money (Semoa est retiré), Stripe pour la carte.
+    # `start_checkout` inscrit le fournisseur réellement retenu.
+    from app.services.payments import registry
+
+    chosen = registry.provider_for(method, db, checkout.payer_phone(payment, user)) \
+        if method in (METHOD_MOBILE_MONEY, "card") else None
+    payment.provider = chosen.name if chosen else ("paydunya" if method == METHOD_MOBILE_MONEY else "stripe")
     try:
         checkout.start_checkout(db, payment, method, user)
     except PaymentProviderError as exc:

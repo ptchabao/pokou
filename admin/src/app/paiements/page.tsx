@@ -49,6 +49,254 @@ function SourceBadge({ source }: { source: Source }) {
   return <Badge variant="destructive">Non renseigné</Badge>
 }
 
+type ProviderChoice = "auto" | "paydunya" | "paygate"
+type PaygateMethod = "direct" | "redirect"
+type PaygateConfig = {
+  configured: boolean
+  redirect_available: boolean
+  auth_token: Field
+  payment_link_id: string | null
+  payment_link_id_source: Source
+  method: PaygateMethod
+  method_source: Source
+  provider_choice: ProviderChoice
+  provider_choice_source: Source
+  paydunya_configured: boolean
+  callback_url: string
+  server_ip: string
+  updated_at: string | null
+  updated_by: string | null
+}
+type BalanceResult = {
+  ok: boolean; reason?: string | null; message: string; ip: string
+  flooz?: number | string | null; tmoney?: number | string | null
+}
+/** Même formats que ceux que l'API exige. */
+const LINK_RE = /^[A-Za-z0-9_-]{4,255}$/
+
+const CHOICE_HELP: Record<ProviderChoice, string> = {
+  auto: "Togo (+228) : PayGate s'il est configuré, sinon PayDunya. Autres pays : PayDunya.",
+  paydunya: "Tous les payeurs passent par PayDunya.",
+  paygate: "Tous les payeurs passent par PayGate (Flooz et T-Money du Togo uniquement).",
+}
+
+function balance(v: number | string | null | undefined) {
+  const n = Number(v)
+  return v === null || v === undefined || Number.isNaN(n) ? "—" : fcfa(n)
+}
+
+async function copy(text: string, what: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    toast.success(`${what} copiée`)
+  } catch { toast.error("Copie impossible : sélectionne l'adresse à la main") }
+}
+
+function PaygateSection() {
+  const config = useApi<PaygateConfig>("/admin/payments/paygate")
+  const [token, setToken] = React.useState("")
+  const [link, setLink] = React.useState("")
+  const [method, setMethod] = React.useState<PaygateMethod>("direct")
+  const [choice, setChoice] = React.useState<ProviderChoice>("auto")
+  const [busy, setBusy] = React.useState(false)
+  const [test, setTest] = React.useState<BalanceResult | null>(null)
+
+  React.useEffect(() => {
+    if (config.data) {
+      setLink(config.data.payment_link_id ?? "")
+      setMethod(config.data.method)
+      setChoice(config.data.provider_choice)
+    }
+  }, [config.data])
+
+  const c = config.data
+  const tokenError = token.trim() && !KEY_RE.test(token.trim()) ? "8 caractères au moins : lettres, chiffres, - et _" : null
+  const linkError = link.trim() && !LINK_RE.test(link.trim()) ? "Lettres, chiffres, - et _" : null
+  const willHaveLink = !!link.trim()
+  const willHaveToken = !!token.trim() || !!c?.auth_token.configured
+  const methodError = method === "redirect" && !willHaveLink ? "La redirection demande l'identifiant de lien de paiement" : null
+  const choiceError = choice === "paygate" && !willHaveToken ? "PayGate imposé sans clé API : le mobile money serait indisponible" : null
+  const dirty = !!token.trim() || (c && (link.trim() !== (c.payment_link_id ?? "") || method !== c.method || choice !== c.provider_choice))
+  const invalid = !!(tokenError || linkError || methodError || choiceError)
+
+  async function save() {
+    setBusy(true)
+    try {
+      const body: Record<string, unknown> = { method, provider_choice: choice }
+      if (token.trim()) body.auth_token = token.trim()
+      if (link.trim()) body.payment_link_id = link.trim()
+      else if (c?.payment_link_id_source === "console") body.clear = ["payment_link_id"]
+      await api("/admin/payments/paygate", { method: "PUT", body })
+      toast.success("Configuration PayGate enregistrée : elle s'applique au prochain paiement")
+      setToken("")
+      setTest(null)
+      config.reload()
+    } catch (e) { toast.error((e as Error).message) } finally { setBusy(false) }
+  }
+
+  async function clearToken() {
+    if (!c) return
+    setBusy(true)
+    try {
+      await api("/admin/payments/paygate", {
+        method: "PUT", body: { method: c.method, provider_choice: c.provider_choice, clear: ["auth_token"] },
+      })
+      toast.success("Clé de la console effacée : la variable d'environnement reprend la main")
+      config.reload()
+    } catch (e) { toast.error((e as Error).message) } finally { setBusy(false) }
+  }
+
+  async function runTest() {
+    setBusy(true)
+    setTest(null)
+    try {
+      setTest(await api<BalanceResult>("/admin/payments/paygate/test", { method: "POST" }))
+    } catch (e) { toast.error((e as Error).message) } finally { setBusy(false) }
+  }
+
+  if (config.error) return <p className="text-sm text-destructive">{config.error}</p>
+  if (!c) return null
+  return (
+    <>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex flex-wrap items-center gap-2">
+            PayGate Global
+            {c.configured
+              ? <Badge variant="secondary">Configuré</Badge>
+              : <Badge variant="outline">Non configuré</Badge>}
+            <Badge variant="outline">Togo : Flooz, T-Money</Badge>
+          </CardTitle>
+          <CardDescription>
+            Clé API et identifiant de lien de paiement : profil PayGate (paygateglobal.com, espace marchand).
+            Laisse la clé vide pour garder la valeur actuelle.
+            {c.updated_at && <> Modifié le {when(c.updated_at)}{c.updated_by ? ` par ${c.updated_by}` : ""}.</>}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-5">
+          <div className="grid gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Label>Fournisseur mobile money</Label>
+              {c.provider_choice_source
+                ? <SourceBadge source={c.provider_choice_source} />
+                : <Badge variant="outline">Par défaut</Badge>}
+            </div>
+            <Select value={choice} onValueChange={(v) => setChoice(v as ProviderChoice)}>
+              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="auto">Automatique (par défaut)</SelectItem>
+                <SelectItem value="paydunya">PayDunya pour tous</SelectItem>
+                <SelectItem value="paygate">PayGate pour tous</SelectItem>
+              </SelectContent>
+            </Select>
+            {choiceError
+              ? <p className="text-xs text-destructive">{choiceError}</p>
+              : <p className="text-xs text-muted-foreground">
+                  {CHOICE_HELP[choice]} Sans fournisseur adapté configuré, la page affiche « Paiement mobile money
+                  momentanément indisponible », jamais de repli silencieux.
+                  {!c.paydunya_configured && " PayDunya n'est pas configuré."}
+                </p>}
+          </div>
+          <div className="grid gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Label htmlFor="paygate_token">{c.auth_token.label}</Label>
+              <Badge variant="outline"><IconLock className="size-3" />Secret</Badge>
+              <SourceBadge source={c.auth_token.source} />
+              {c.auth_token.last4 && <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{c.auth_token.last4}</code>}
+              {c.auth_token.source === "console" && (
+                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs" disabled={busy}
+                  onClick={clearToken}>Revenir à l&apos;environnement</Button>
+              )}
+            </div>
+            <Input id="paygate_token" type="password" autoComplete="off"
+              placeholder={c.auth_token.configured ? "Inchangée" : "À renseigner"}
+              value={token} onChange={(e) => setToken(e.target.value)} />
+            {tokenError && <p className="text-xs text-destructive">{tokenError}</p>}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-1.5">
+              <div className="flex items-center gap-2">
+                <Label htmlFor="paygate_link">Identifiant de lien de paiement</Label>
+                {c.payment_link_id_source && <SourceBadge source={c.payment_link_id_source} />}
+              </div>
+              <Input id="paygate_link" autoComplete="off" placeholder="Facultatif" value={link}
+                onChange={(e) => setLink(e.target.value)} />
+              {linkError
+                ? <p className="text-xs text-destructive">{linkError}</p>
+                : <p className="text-xs text-muted-foreground">Public (il figure dans l&apos;adresse de la page PayGate). Ce n&apos;est pas la clé API.</p>}
+            </div>
+            <div className="grid gap-1.5">
+              <div className="flex items-center gap-2"><Label>Méthode</Label>{c.method_source && <SourceBadge source={c.method_source} />}</div>
+              <Select value={method} onValueChange={(v) => setMethod(v as PaygateMethod)}>
+                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="direct">Directe : validation sur le téléphone</SelectItem>
+                  <SelectItem value="redirect">Redirection : page PayGate</SelectItem>
+                </SelectContent>
+              </Select>
+              {methodError
+                ? <p className="text-xs text-destructive">{methodError}</p>
+                : <p className="text-xs text-muted-foreground">
+                    {method === "direct"
+                      ? "La page pokou.app demande Flooz ou T-Money et le numéro. Avec l'identifiant de lien, la page PayGate est aussi proposée."
+                      : "Le client paie sur la page PayGate. Sans montant dans la relecture, rien n'est accordé : préfère la méthode directe."}
+                  </p>}
+            </div>
+          </div>
+          {test && (
+            <div className={`rounded-md border px-3 py-2 text-sm ${test.ok ? "border-green-600/40 text-green-700 dark:text-green-400" : "border-destructive/40 text-destructive"}`}
+              role="status">
+              {test.ok
+                ? <>Connexion réussie. Solde Flooz : <strong>{balance(test.flooz)}</strong> · Solde T-Money : <strong>{balance(test.tmoney)}</strong></>
+                : <>Connexion refusée. {test.message}</>}
+              {!test.ok && test.reason === "ip_not_allowed" && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">{test.ip}</code>
+                  <Button size="sm" variant="outline" className="h-7" onClick={() => copy(c.server_ip, "Adresse IP")}>
+                    <IconCopy className="size-4" />Copier
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
+        </CardContent>
+        <CardFooter className="flex flex-wrap justify-end gap-2">
+          <Button variant="outline" disabled={busy || !c.configured || !!dirty} onClick={runTest}
+            title={dirty ? "Enregistre d'abord tes changements" : "Consulte les soldes Flooz et T-Money ; ne crée aucun paiement"}>
+            <IconPlugConnected className="size-4" />Tester la connexion
+          </Button>
+          <Button disabled={busy || !dirty || invalid} onClick={save}>Enregistrer</Button>
+        </CardFooter>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>PayGate : URL de rappel et liste blanche</CardTitle>
+          <CardDescription>
+            À déclarer dans le profil PayGate. Ses notifications ne sont pas signées : Pokou relit toujours l&apos;état
+            chez PayGate et contrôle le montant avant d&apos;accorder quoi que ce soit. L&apos;adresse IP du serveur doit
+            figurer dans la liste blanche du profil (obligatoire pour la consultation du solde).
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <code className="min-w-0 flex-1 break-all rounded bg-muted px-2 py-1.5 text-sm">{c.callback_url}</code>
+            <Button variant="outline" size="sm" onClick={() => copy(c.callback_url, "URL de rappel")}>
+              <IconCopy className="size-4" />Copier
+            </Button>
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <span className="text-sm text-muted-foreground">IP du serveur</span>
+            <code className="min-w-0 flex-1 break-all rounded bg-muted px-2 py-1.5 text-sm">{c.server_ip}</code>
+            <Button variant="outline" size="sm" onClick={() => copy(c.server_ip, "Adresse IP")}>
+              <IconCopy className="size-4" />Copier
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </>
+  )
+}
+
 export default function PaymentsPage() {
   const config = useApi<Config>("/admin/payments/paydunya")
   const [filter, setFilter] = React.useState("all")
@@ -121,7 +369,8 @@ export default function PaymentsPage() {
   return (
     <ConsoleShell title="Paiements" permission="settings.manage">
       <p className="text-sm text-muted-foreground">
-        PayDunya encaisse le mobile money (T-Money, Flooz, Orange Money, Wave, MTN…) ; la carte passe par Stripe.
+        PayDunya encaisse le mobile money (T-Money, Flooz, Orange Money, Wave, MTN…), et PayGate Global celui du Togo
+        (Flooz, T-Money) selon le fournisseur choisi plus bas ; la carte passe par Stripe.
         Les réglages saisis ici passent avant les variables d&apos;environnement et s&apos;appliquent au paiement
         suivant, sans redéploiement. Les clés ne sont jamais réaffichées : seuls leurs 4 derniers caractères.
       </p>
@@ -134,7 +383,7 @@ export default function PaymentsPage() {
               PayDunya
               {c.configured
                 ? <Badge variant="secondary">Configuré</Badge>
-                : <Badge variant="destructive">Non configuré : mobile money indisponible</Badge>}
+                : <Badge variant="destructive">Non configuré : mobile money indisponible hors PayGate</Badge>}
               <Badge variant={c.mode === "live" ? "default" : "outline"}>{c.mode === "live" ? "Live" : "Test (bac à sable)"}</Badge>
             </CardTitle>
             <CardDescription>
@@ -218,6 +467,7 @@ export default function PaymentsPage() {
           </CardContent>
         </Card>
       )}
+      <PaygateSection />
       <Card>
         <CardHeader>
           <CardTitle>Paiements récents</CardTitle>

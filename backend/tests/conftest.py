@@ -47,7 +47,7 @@ os.environ["TWILIO_VERIFY_ENABLED"] = "false"
 # développement porte des clés Stripe de test). Les suites des modules
 # testent le parcours mobile money direct, celui qu'elles simulent ;
 # test_payments_providers.py et test_payment_site.py couvrent la page web,
-# Stripe et PayDunya avec des réponses simulées.
+# Stripe et PayDunya avec des réponses simulées, test_paygate.py PayGate.
 for _key in (
     "STRIPE_SECRET_KEY",
     "STRIPE_PUBLISHABLE_KEY",
@@ -56,8 +56,11 @@ for _key in (
     "PAYDUNYA_MASTER_KEY",
     "PAYDUNYA_PRIVATE_KEY",
     "PAYDUNYA_TOKEN",
+    "PAYGATE_AUTH_TOKEN",
+    "PAYGATE_PAYMENT_LINK_ID",
 ):
     os.environ[_key] = ""
+os.environ["MOBILE_MONEY_PROVIDER"] = "auto"
 os.environ["STRIPE_CONNECT_ENABLED"] = "false"
 os.environ["PAYMENT_CHECKOUT_MODE"] = "direct"
 

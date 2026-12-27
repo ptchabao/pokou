@@ -5,11 +5,16 @@ mises en avant, modules…) se règlent ICI, sur le web, et non dans
 l'application : l'appli Android ouvre `payment_url` — l'adresse de cette
 page — dans le navigateur, puis relit l'état au retour.
 
-- `/paiement/{jeton}` : l'achat (libellé, prix), le choix « Mobile money
-  (PayDunya) » ou « Carte bancaire (Stripe) », puis la redirection vers le
-  fournisseur. Le jeton est à usage unique, lié à l'utilisateur et à
-  l'achat, et expire en 30 minutes (services/payments/checkout.py).
-- `/paiement/retour/…` : le retour du fournisseur (succès ou abandon).
+- `/paiement/{jeton}` : l'achat (libellé, prix), le choix « Mobile money »
+  (PayDunya, ou PayGate Global pour le Togo — voir registry.py) ou « Carte
+  bancaire (Stripe) », puis la redirection vers le fournisseur. Avec PayGate
+  en paiement direct, une étape de plus : Flooz ou T-Money et le numéro qui
+  paie, puis l'attente de la validation sur le téléphone. Le jeton est à
+  usage unique, lié à l'utilisateur et à l'achat, et expire en 30 minutes
+  (services/payments/checkout.py).
+- `/paiement/retour/…` : le retour du fournisseur (succès ou abandon), et
+  l'attente « Valide le paiement sur ton téléphone » de PayGate (la page se
+  recharge toutes les 5 s, le serveur relit l'état chez PayGate).
 - `/paiement/connexion` puis `/paiement/compte` : un utilisateur peut aussi
   acheter depuis le site seul (l'iPhone n'affiche pas les achats
   numériques) — connexion par le code SMS habituel, puis ses achats en
@@ -31,14 +36,14 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.models import MarketplacePayment, PaymentSubscription, User
-from app.services.payments import checkout, registry
+from app.services.payments import checkout, paygate_client, paygate_settings, registry
 from app.services.payments.base import METHOD_CARD, METHOD_MOBILE_MONEY, PaymentProviderError
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["paiement"], include_in_schema=False)
 
-CSS_VERSION = "20261202p"
+CSS_VERSION = "20261227g"
 SESSION_COOKIE = "pokou_paiement"
 PENDING_COOKIE = "pokou_paiement_pin"
 SESSION_TTL = timedelta(hours=2)
@@ -64,6 +69,8 @@ _METHOD_LABELS = {
     METHOD_MOBILE_MONEY: ("Mobile money", "T-Money, Flooz, Orange Money, Wave, MTN… avec PayDunya"),
     METHOD_CARD: ("Carte bancaire", "Visa, Mastercard… avec Stripe"),
 }
+#: Le libellé du mobile money quand le payeur passe par PayGate (Togo).
+_PAYGATE_LABEL = ("Mobile money", "Flooz ou T-Money, avec PayGate Global")
 
 
 # ── Rendu ───────────────────────────────────────────────────────────────
@@ -105,7 +112,7 @@ def _page(title: str, body: str, status_code: int = 200, refresh: Optional[int] 
 {body}
     </div>
     <p class="pay__legal">Pokou ne conserve aucune donnée de carte ni de compte mobile money : le paiement
-    se fait chez Stripe ou PayDunya. <a href="/conditions">Conditions</a> · <a href="mailto:support@pokou.app">support@pokou.app</a></p>
+    se fait chez Stripe, PayDunya ou PayGate. <a href="/conditions">Conditions</a> · <a href="mailto:support@pokou.app">support@pokou.app</a></p>
   </main>
 </body>
 </html>"""
@@ -171,7 +178,7 @@ def _country(db: Session, user: User) -> dict:
     return country_config(db, country_of_phone(user.phone))
 
 
-def _price_block(db: Session, payment: MarketplacePayment, user: User) -> str:
+def _price_block(db: Session, payment: MarketplacePayment, user: User, mobile_provider: Optional[str] = None) -> str:
     """Le prix tel que la configuration du pays le donne. « TTC » seulement
     si ce pays applique une TVA : les CGV annoncent une facturation sans TVA
     ailleurs, et la page ne doit pas dire autre chose."""
@@ -191,18 +198,24 @@ def _price_block(db: Session, payment: MarketplacePayment, user: User) -> str:
                      f'tu peux le résilier à tout moment depuis <a href="/paiement/compte">ton compte</a>. '
                      f'En mobile money, tu paies une période à la fois.</p>')
     if payment.kind == "CERTIFIED_SUBSCRIPTION":
-        lines.append('<p class="pay__note">Pokou certifié : le mobile money vérifie ton nom automatiquement. '
-                     'Par carte, tu confirmeras ton nom ensuite dans l\'application.</p>')
+        if mobile_provider == paygate_client.NAME:
+            # PayGate ne transmet pas le nom du titulaire du compte Flooz /
+            # T-Money : il ne vérifie rien (docs/paiements.md).
+            lines.append('<p class="pay__note">Pokou certifié : tu confirmeras ton nom ensuite dans '
+                         'l\'application.</p>')
+        else:
+            lines.append('<p class="pay__note">Pokou certifié : le mobile money vérifie ton nom automatiquement. '
+                         'Par carte, tu confirmeras ton nom ensuite dans l\'application.</p>')
     return "\n      ".join(lines)
 
 
 def _checkout_page(db: Session, token: str, payment: MarketplacePayment, user: User, error: str = "") -> HTMLResponse:
     label = (payment.metadata_json or {}).get("checkout_label") or "Achat Pokou"
-    methods = registry.available_methods(db)
+    methods = registry.available_methods(db, checkout.payer_phone(payment, user))
     buttons = []
     for method in (METHOD_MOBILE_MONEY, METHOD_CARD):
-        title, detail = _METHOD_LABELS[method]
         provider = methods.get(method)
+        title, detail = _PAYGATE_LABEL if provider == paygate_client.NAME else _METHOD_LABELS[method]
         disabled = "" if provider else " disabled"
         detail = detail if provider else "Bientôt disponible"
         buttons.append(f"""        <button class="pay__method" type="submit" name="methode" value="{method}"{disabled}>
@@ -211,12 +224,54 @@ def _checkout_page(db: Session, token: str, payment: MarketplacePayment, user: U
     alert = f'\n      <p class="pay__error" role="alert">{_e(error)}</p>' if error else ""
     body = f"""      <p class="caps">Ton achat</p>
       <h1>{_e(label)}</h1>
-      {_price_block(db, payment, user)}{alert}
+      {_price_block(db, payment, user, methods.get(METHOD_MOBILE_MONEY))}{alert}
       <form class="pay__methods" method="post" action="/paiement/{_e(token)}">
         <p class="pay__choose">Choisis ton moyen de paiement</p>
 {chr(10).join(buttons)}
       </form>
       <p class="pay__note">Ce lien est personnel et valable 30 minutes.</p>"""
+    return _page("Paiement", body)
+
+
+def _paygate_page(db: Session, token: str, payment: MarketplacePayment, user: User, error: str = "",
+                  network: str = "", phone: str = "") -> HTMLResponse:
+    """PayGate, paiement direct : Flooz ou T-Money et le numéro qui paie
+    (celui du compte, modifiable). Le jeton n'est consommé qu'à l'envoi."""
+    label = (payment.metadata_json or {}).get("checkout_label") or "Achat Pokou"
+    config = paygate_settings.load(db)
+    if not phone:
+        local = paygate_client.normalize_phone(checkout.payer_phone(payment, user))
+        phone = paygate_client.display_phone(local) if local else ""
+        network = network or (paygate_client.guess_network(local) or "")
+    choices = "\n".join(
+        f"""          <label class="pay__network"><input type="radio" name="reseau" value="{code}"{" checked" if code == network else ""} required> {_e(name)}</label>"""
+        for code, name in paygate_client.NETWORKS.items())
+    alert = f'\n      <p class="pay__error" role="alert">{_e(error)}</p>' if error else ""
+    redirect = ""
+    if config.redirect_available:
+        redirect = f"""
+      <form class="pay__alt" method="post" action="/paiement/{_e(token)}">
+        <input type="hidden" name="methode" value="{METHOD_MOBILE_MONEY}">
+        <input type="hidden" name="voie" value="{paygate_settings.METHOD_REDIRECT}">
+        <button class="pay__link" type="submit">Payer plutôt sur la page PayGate</button>
+      </form>"""
+    body = f"""      <p class="caps">Ton achat</p>
+      <h1>{_e(label)}</h1>
+      {_price_block(db, payment, user, paygate_client.NAME)}{alert}
+      <form class="pay__form" method="post" action="/paiement/{_e(token)}">
+        <input type="hidden" name="methode" value="{METHOD_MOBILE_MONEY}">
+        <input type="hidden" name="voie" value="{paygate_settings.METHOD_DIRECT}">
+        <fieldset class="pay__networks">
+          <legend>Ton réseau</legend>
+{choices}
+        </fieldset>
+        <label for="numero">Numéro qui paie</label>
+        <input id="numero" name="numero" type="tel" inputmode="tel" autocomplete="tel" placeholder="+228 90 00 00 00" value="{_e(phone)}" required>
+        <p class="pay__hint">Numéro Flooz ou T-Money du Togo, 8 chiffres.</p>
+        <button class="btn btn--dark" type="submit">Payer {_money(payment.amount)}</button>
+      </form>{redirect}
+      <p class="pay__note">Tu valideras le paiement sur ton téléphone, avec ton code Flooz ou T-Money.
+      <a href="/paiement/{_e(token)}">Changer de moyen de paiement</a></p>"""
     return _page("Paiement", body)
 
 
@@ -533,6 +588,19 @@ def payment_return(payment_id: int, signature: str, issue: str = "", db: Session
     if issue == "annule":
         return _message("Paiement annulé", "Aucun montant n'a été prélevé. Tu peux relancer l'achat depuis "
                         "l'application ou depuis ton compte.", link=("/paiement/compte", "Mon compte"), tone="ko")
+    metadata = payment.metadata_json or {}
+    if payment.provider == paygate_client.NAME and metadata.get("paygate_flow") == paygate_settings.METHOD_DIRECT:
+        # PayGate, paiement direct : la demande est partie vers le téléphone.
+        # La page se recharge toute seule (sans script) ; le serveur relit
+        # chez PayGate au plus toutes les 5 s.
+        network = paygate_client.NETWORKS.get(metadata.get("paygate_network") or "", "Flooz / T-Money")
+        number = paygate_client.display_phone(metadata.get("paygate_phone"))
+        return _page("Validation", f"""      <div class="pay__state pay__state--wait" aria-hidden="true"></div>
+      <h1>Valide le paiement sur ton téléphone</h1>
+      <p class="pay__lead">Une demande de {_money(int(metadata.get('charged_amount') or payment.amount))} est
+      envoyée au {_e(number)} ({_e(network)}). Valide-la avec ton code Flooz / T-Money.</p>
+      <p class="pay__note" role="status">En attente de la confirmation de l'opérateur… Cette page se met à jour
+      toute seule.</p>""", refresh=5)
     return _message("Confirmation en cours", f"Le paiement est en cours de confirmation par l'opérateur. {back}",
                     refresh=5)
 
@@ -548,28 +616,64 @@ def payment_page(token: str, request: Request, db: Session = Depends(get_db)):
     return _checkout_page(db, token, payment, user)
 
 
+def _paygate_options(db: Session, token: str, payment: MarketplacePayment, user: User, voie: str, reseau: str,
+                     numero: str):
+    """PayGate : (options de `start_checkout`, None) quand on peut payer, ou
+    (None, page à afficher) — le formulaire Flooz / T-Money, ou une erreur.
+    Le jeton n'est pas encore consommé."""
+    config = paygate_settings.load(db)
+    if voie == paygate_settings.METHOD_REDIRECT or (not voie and config.uses_redirect):
+        if not config.redirect_available:
+            return None, _paygate_page(db, token, payment, user, "La page PayGate n'est pas disponible : "
+                                                                 "paie directement depuis ton téléphone.")
+        return {"flow": paygate_settings.METHOD_REDIRECT}, None
+    if voie != paygate_settings.METHOD_DIRECT:
+        # Premier appui sur « Mobile money » : le choix du réseau et du numéro.
+        return None, _paygate_page(db, token, payment, user)
+    network = (reseau or "").strip().upper()
+    phone = paygate_client.normalize_phone(numero)
+    if network not in paygate_client.NETWORKS:
+        return None, _paygate_page(db, token, payment, user, "Choisis Flooz ou T-Money.", network, numero)
+    if phone is None:
+        return None, _paygate_page(db, token, payment, user, "Numéro invalide : un numéro du Togo à 8 chiffres "
+                                   "(par exemple +228 90 00 00 00).", network, numero)
+    return {"flow": paygate_settings.METHOD_DIRECT, "network": network, "phone": phone}, None
+
+
 @router.post("/paiement/{token}")
-def payment_choose(token: str, request: Request, methode: str = Form(...), db: Session = Depends(get_db)):
+def payment_choose(token: str, request: Request, methode: str = Form(...), voie: str = Form(""),
+                   reseau: str = Form(""), numero: str = Form(""), db: Session = Depends(get_db)):
     payment, user, error = _load(db, request, token)
     if error is not None:
         return error
     if methode not in (METHOD_MOBILE_MONEY, METHOD_CARD):
         return _checkout_page(db, token, payment, user, "Choisis un moyen de paiement.")
-    if registry.provider_for(methode, db) is None:
+    provider = registry.provider_for(methode, db, checkout.payer_phone(payment, user))
+    if provider is None:
         if methode == METHOD_MOBILE_MONEY:
-            logger.error("Paiement %s : mobile money demandé mais PayDunya n'est pas configuré", payment.id)
+            logger.error("Paiement %s : mobile money demandé mais aucun fournisseur adapté n'est configuré "
+                         "(PayDunya n'est pas configuré, ou PayGate imposé sans clé)", payment.id)
             return _checkout_page(db, token, payment, user, registry.MOBILE_MONEY_UNAVAILABLE + ".")
         return _checkout_page(db, token, payment, user, "Ce moyen de paiement n'est pas disponible pour le moment.")
-    row =checkout.consume_token(db, token)
+    options = None
+    if provider.name == paygate_client.NAME:
+        options, page = _paygate_options(db, token, payment, user, voie, reseau, numero)
+        if page is not None:
+            return page
+    row = checkout.consume_token(db, token)
     if row is None:
         return _message("Lien expiré", "Ce lien de paiement a déjà servi ou a expiré.", status_code=410)
     try:
-        session = checkout.start_checkout(db, payment, methode, user)
+        session = checkout.start_checkout(db, payment, methode, user, options)
     except PaymentProviderError as exc:
         logger.warning("Paiement %s : ouverture impossible (%s) — %s", payment.id, methode, exc)
         # Le jeton n'a servi à rien : l'annulation le rend valable pour
         # réessayer (la consommation n'était pas encore validée).
         db.rollback()
+        if options and options.get("flow") == paygate_settings.METHOD_DIRECT:
+            return _paygate_page(db, token, payment, user, "PayGate n'a pas pu envoyer la demande de paiement. "
+                                 "Vérifie le numéro et le réseau, puis réessaie.", options["network"],
+                                 paygate_client.display_phone(options["phone"]))
         return _checkout_page(db, token, payment, user,
                               "Ce moyen de paiement ne répond pas pour le moment. Réessaie, ou choisis l'autre.")
     if not session.redirect_url:

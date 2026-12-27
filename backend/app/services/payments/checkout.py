@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.models import MarketplacePayment, PaymentCheckoutToken, PaymentSubscription, PaymentWebhookEvent, User
-from app.services.payments import paydunya_settings, registry
+from app.services.payments import paydunya_settings, paygate_settings, registry
 from app.services.payments.base import (
     STATUS_FAILED, STATUS_PAID, STATUS_PENDING, CheckoutRequest, CheckoutSession, PaymentProviderError, ProviderEvent,
     Recurrence,
@@ -49,7 +49,12 @@ RECURRING_PLANS: dict[tuple[str, str], Recurrence] = {
 #: Les clés de métadonnées propres au paiement, à ne pas recopier sur une
 #: échéance de renouvellement.
 _PER_PAYMENT_KEYS = {"test_mode", "charged_amount", "charged_currency", "method", "renewal_of", "stripe_invoice",
-                     "payer_name", "payer_operator"}
+                     "payer_name", "payer_operator", "paygate_flow", "paygate_tx_reference", "paygate_network",
+                     "paygate_phone", "paygate_requested_amount", "paygate_checked_at", "paygate_payment_reference",
+                     "paygate_attempts", "paygate_paid_identifier"}
+
+#: La page relit l'état chez PayGate au plus toutes les 5 secondes.
+PAYGATE_REFRESH_INTERVAL = timedelta(seconds=5)
 
 
 # ── Jeton de la page de paiement ────────────────────────────────────────
@@ -126,16 +131,26 @@ def recurrence_for(payment: MarketplacePayment) -> Optional[Recurrence]:
     return RECURRING_PLANS.get((payment.kind, plan)) if plan else None
 
 
-def start_checkout(db: Session, payment: MarketplacePayment, method: str, user: User) -> CheckoutSession:
+def payer_phone(payment: MarketplacePayment, user: User) -> Optional[str]:
+    """Le numéro qui paie : le wallet choisi (« Payer avec »), sinon celui du
+    compte. Il décide du fournisseur mobile money (Togo → PayGate en auto)."""
+    return (payment.metadata_json or {}).get("checkout_phone") or user.phone
+
+
+def start_checkout(db: Session, payment: MarketplacePayment, method: str, user: User,
+                   options: Optional[dict[str, Any]] = None) -> CheckoutSession:
     """Ouvre la session chez le fournisseur du moyen choisi. Lève
     PaymentProviderError si le moyen n'est pas offert ou si le fournisseur
-    refuse ; le paiement reste alors EN ATTENTE."""
+    refuse ; le paiement reste alors EN ATTENTE.
+
+    `options` : ce que la page a recueilli pour PayGate (`flow` direct ou
+    redirect, `network` FLOOZ | TMONEY, `phone`)."""
     from app.core.countries import country_config, country_of_phone
 
     if payment.status != "PENDING":
         raise PaymentProviderError("Ce paiement n'est plus en attente")
-    provider = registry.require_provider(method, db)
     metadata = dict(payment.metadata_json or {})
+    provider = registry.require_provider(method, db, payer_phone(payment, user))
     buyer_currency = country_config(db, country_of_phone(user.phone)).get("currency")
     currency = registry.charge_currency(provider.name, buyer_currency)
     amount = registry.charge_amount(payment.amount, currency)
@@ -145,18 +160,36 @@ def start_checkout(db: Session, payment: MarketplacePayment, method: str, user: 
         payment_id=payment.id, kind=payment.kind, amount=amount, currency=currency,
         description=metadata.get("checkout_label") or payment.kind,
         success_url=success_url, cancel_url=cancel_url,
-        callback_url=paydunya_settings.ipn_url() if provider.name == "paydunya" else None,
+        callback_url={"paydunya": paydunya_settings.ipn_url(), "paygate": paygate_settings.ipn_url()}.get(provider.name),
         customer_phone=metadata.get("checkout_phone") or user.phone,
         customer_name=user.full_name,
         customer_email=user.email,
         recurrence=recurrence,
         catalog_key=f"{payment.kind}-{metadata.get('plan')}" if recurrence else None,
+        metadata=dict(options or {}) if provider.name == "paygate" else {},
     )
     session = provider.create_checkout(db, request)
+    previous_reference = payment.provider_reference if payment.provider == "paygate" else None
     payment.provider = provider.name
     payment.provider_reference = session.reference
     payment.payment_url = session.redirect_url
-    payment.metadata_json = {**metadata, "method": method, "charged_currency": currency, "charged_amount": amount}
+    extra: dict[str, Any] = {}
+    attempts = list(metadata.get("paygate_attempts") or [])
+    if previous_reference and previous_reference != session.reference:
+        # Une tentative PayGate précédente (relance depuis le compte) : elle
+        # peut encore aboutir. Gardée pour que son IPN soit reconnue.
+        attempts.append(_paygate_attempt(previous_reference, metadata))
+    if attempts:
+        extra["paygate_attempts"] = attempts[-PAYGATE_MAX_ATTEMPTS:]
+    # Rien de la tentative précédente ne doit se mélanger à la nouvelle.
+    metadata = {k: v for k, v in metadata.items() if not k.startswith("paygate_")}
+    if provider.name == "paygate":
+        # Ce que PayGate a enregistré : rapproché à la relecture (montant
+        # demandé par NOTRE appel, référence de transaction).
+        extra.update({f"paygate_{k}": v for k, v in session.raw.items()
+                      if k in ("flow", "tx_reference", "network", "phone", "requested_amount") and v is not None})
+    payment.metadata_json = {**metadata, "method": method, "charged_currency": currency, "charged_amount": amount,
+                             **extra}
     db.flush()
     return session
 
@@ -387,6 +420,168 @@ def _confirm_paydunya(db: Session, payment: MarketplacePayment, confirmed: Provi
     return _confirm(db, payment, confirmed)
 
 
+# ── PayGate : IPN NON signée, état toujours relu ───────────────────────
+
+#: Les tentatives PayGate précédentes d'un même paiement gardées (relances).
+PAYGATE_MAX_ATTEMPTS = 5
+
+
+def _paygate_attempt(identifier: str, metadata: dict[str, Any]) -> dict[str, Any]:
+    """Ce qu'il faut pour contrôler une tentative : son identifiant, son
+    parcours, sa transaction et le montant demandé par notre appel."""
+    return {"identifier": identifier, "flow": metadata.get("paygate_flow"),
+            "tx_reference": metadata.get("paygate_tx_reference"),
+            "requested_amount": metadata.get("paygate_requested_amount")}
+
+
+def _paygate_attempt_for(payment: MarketplacePayment, identifier: Optional[str]) -> Optional[dict[str, Any]]:
+    """La tentative désignée par cet identifiant : l'actuelle, ou une
+    précédente encore susceptible d'aboutir ; None sinon."""
+    from app.services.payments.paygate_client import payment_id_of
+
+    if not identifier or payment_id_of(identifier) != payment.id:
+        return None
+    metadata = payment.metadata_json or {}
+    if payment.provider == "paygate" and identifier == payment.provider_reference:
+        return {**_paygate_attempt(identifier, metadata), "current": True}
+    for attempt in metadata.get("paygate_attempts") or []:
+        if isinstance(attempt, dict) and attempt.get("identifier") == identifier:
+            return {**attempt, "current": False}
+    return None
+
+
+def _paygate_mismatch(payment: MarketplacePayment, confirmed: ProviderEvent,
+                      ipn: Optional[ProviderEvent] = None) -> Optional[str]:
+    """Ce qui empêche d'appliquer l'état RELU chez PayGate : un autre
+    paiement, une autre transaction, ou un montant qui ne correspond pas."""
+    attempt = _paygate_attempt_for(payment, confirmed.reference)
+    if attempt is None:
+        return "payment mismatch"
+    if confirmed.data.get("identifier") and str(confirmed.data["identifier"]) != attempt["identifier"]:
+        return "identifier mismatch"
+    known_tx, read_tx = attempt.get("tx_reference"), confirmed.data.get("tx_reference")
+    if known_tx and read_tx and str(known_tx) != str(read_tx):
+        return "transaction mismatch"
+    if confirmed.status != STATUS_PAID:
+        # Une tentative ANCIENNE expirée ou annulée ne fait pas échouer le
+        # paiement : la tentative en cours peut encore aboutir.
+        return None if attempt["current"] else "stale attempt"
+    expected = (payment.metadata_json or {}).get("charged_amount")
+    if expected is None:
+        return "amount unknown"
+    announced = ipn.data.get("announced_amount") if ipn is not None else None
+    if announced is not None and int(announced) != int(expected):
+        return "amount mismatch"
+    read = confirmed.data.get("amount")
+    if read is not None:
+        return None if int(read) == int(expected) else "amount mismatch"
+    # Le statut relu ne donne pas le montant : il n'est sûr que si la
+    # transaction a été créée par NOTRE appel `pay` (paiement direct), avec
+    # ce montant. En redirection, le montant de l'adresse est modifiable par
+    # l'acheteur : sans montant relu, rien n'est accordé.
+    requested = attempt.get("requested_amount")
+    if attempt.get("flow") == paygate_settings.METHOD_DIRECT and requested is not None \
+            and int(requested) == int(expected):
+        return None
+    return "amount unverifiable"
+
+
+def _apply_paygate(db: Session, payment: MarketplacePayment, confirmed: ProviderEvent,
+                   ipn: Optional[ProviderEvent] = None) -> dict[str, Any]:
+    """Applique l'état RELU chez PayGate (jamais celui de l'IPN) : 0 accorde
+    (si le montant correspond), 4 et 6 font échouer, 2 attend."""
+    if payment.status != "PENDING":
+        db.commit()
+        return {"status": "duplicate", "payment_id": payment.id, "already_processed": True}
+    if confirmed.status == STATUS_PENDING:
+        db.commit()
+        return {"status": "pending", "payment_id": payment.id}
+    reason = _paygate_mismatch(payment, confirmed, ipn)
+    if reason:
+        log = logger.info if reason == "stale attempt" else logger.error
+        log("Transaction PayGate %s refusée pour le paiement %s : %s (%s FCFA attendus, %s relus, "
+            "%s annoncés, statut %s)", confirmed.reference, payment.id, reason,
+            (payment.metadata_json or {}).get("charged_amount"), confirmed.data.get("amount"),
+            ipn.data.get("announced_amount") if ipn is not None else None,
+            confirmed.data.get("status_code"))
+        db.commit()
+        return {"status": "ignored", "reason": reason}
+    # Idempotence : un même état relu n'est appliqué qu'une fois, y compris
+    # entre une IPN et la relecture de la page arrivées en même temps.
+    if _already_processed(db, confirmed):
+        db.commit()
+        return {"status": "duplicate", "payment_id": payment.id}
+    if confirmed.status == STATUS_FAILED:
+        return _fail(db, payment)
+    metadata = dict(payment.metadata_json or {})
+    metadata["paygate_paid_identifier"] = confirmed.reference
+    for key in ("tx_reference", "payment_reference"):
+        if confirmed.data.get(key) and not metadata.get(f"paygate_{key}"):
+            metadata[f"paygate_{key}"] = confirmed.data[key]
+    payment.metadata_json = metadata
+    db.flush()
+    return _confirm(db, payment, confirmed)
+
+
+def _handle_paygate(db: Session, ipn: ProviderEvent) -> dict[str, Any]:
+    from app.services.payments.paygate_client import payment_id_of
+
+    payment = (db.query(MarketplacePayment).filter(MarketplacePayment.provider_reference == ipn.reference).first()
+               if ipn.reference else None)
+    if payment is None and payment_id_of(ipn.reference) is not None:
+        # Une tentative précédente du même paiement (relance) ?
+        payment = db.get(MarketplacePayment, payment_id_of(ipn.reference))
+    if payment is None or _paygate_attempt_for(payment, ipn.reference) is None:
+        # Rien à faire, mais 2xx : PayGate ne doit pas rappeler sans fin.
+        logger.warning("IPN PayGate pour un identifiant inconnu : %s", str(ipn.reference or "")[:80])
+        db.commit()
+        return {"status": "ignored", "reason": "unknown payment"}
+    if payment.status != "PENDING":
+        db.commit()
+        return {"status": "duplicate", "payment_id": payment.id, "already_processed": True}
+    # L'IPN n'est PAS signée : l'état est relu chez PayGate (v2, par
+    # l'identifier) avant de rien accorder ni refuser. Une relecture en échec
+    # lève PaymentProviderError (503 : PayGate rappellera).
+    confirmed = registry.get_provider("paygate").fetch_status(ipn.reference, db)
+    if ipn.reference == payment.provider_reference:
+        _mark_paygate_checked(payment)
+    return _apply_paygate(db, payment, confirmed, ipn)
+
+
+def _mark_paygate_checked(payment: MarketplacePayment) -> None:
+    payment.metadata_json = {**(payment.metadata_json or {}), "paygate_checked_at": datetime.utcnow().isoformat()}
+
+
+def _paygate_recently_checked(payment: MarketplacePayment) -> bool:
+    raw = (payment.metadata_json or {}).get("paygate_checked_at")
+    try:
+        last = datetime.fromisoformat(raw) if raw else None
+    except (TypeError, ValueError):
+        last = None
+    return last is not None and datetime.utcnow() - last < PAYGATE_REFRESH_INTERVAL
+
+
+def reconcile_paygate(db: Session, max_age: timedelta = timedelta(hours=24), limit: int = 50) -> dict[str, int]:
+    """Relecture périodique des paiements PayGate encore en attente (au cas où
+    l'IPN se perd et où l'acheteur a fermé la page)."""
+    since = datetime.utcnow() - max_age
+    ids = [row.id for row in db.query(MarketplacePayment.id).filter(
+        MarketplacePayment.provider == "paygate", MarketplacePayment.status == "PENDING",
+        MarketplacePayment.created_at >= since).order_by(MarketplacePayment.id).limit(limit).all()]
+    counts = {"checked": 0, "confirmed": 0, "failed": 0}
+    for payment_id in ids:
+        payment = db.get(MarketplacePayment, payment_id)
+        if payment is None:
+            continue
+        refresh_from_provider(db, payment)
+        counts["checked"] += 1
+        if payment.status == "CONFIRMED":
+            counts["confirmed"] += 1
+        elif payment.status == "FAILED":
+            counts["failed"] += 1
+    return counts
+
+
 def apply_event(db: Session, event: ProviderEvent) -> dict[str, Any]:
     """Applique un webhook VÉRIFIÉ. Un évènement déjà vu ne fait rien."""
     if _already_processed(db, event):
@@ -396,6 +591,8 @@ def apply_event(db: Session, event: ProviderEvent) -> dict[str, Any]:
         return _handle_stripe(db, event)
     if event.provider == "paydunya":
         return _handle_paydunya(db, event)
+    if event.provider == "paygate":
+        return _handle_paygate(db, event)
     db.commit()
     return {"status": "ignored", "reason": event.provider}
 
@@ -403,8 +600,11 @@ def apply_event(db: Session, event: ProviderEvent) -> dict[str, Any]:
 def refresh_from_provider(db: Session, payment: MarketplacePayment) -> MarketplacePayment:
     """Au retour de l'acheteur : relit l'état chez le fournisseur, au cas où
     le webhook tarde. Même chemin de confirmation, même idempotence."""
-    if payment.status != "PENDING" or payment.provider not in ("stripe", "paydunya") or not payment.provider_reference:
+    if payment.status != "PENDING" or payment.provider not in ("stripe", "paydunya", "paygate") \
+            or not payment.provider_reference:
         return payment
+    if payment.provider == "paygate":
+        return _refresh_paygate(db, payment)
     try:
         if payment.provider == "paydunya":
             event = registry.get_provider("paydunya").fetch_status(payment.provider_reference, db)
@@ -424,4 +624,22 @@ def refresh_from_provider(db: Session, payment: MarketplacePayment) -> Marketpla
             _upsert_subscription(db, payment, event.data["subscription"], event.data.get("customer"))
         _confirm(db, payment, event)
         db.refresh(payment)
+    return payment
+
+
+def _refresh_paygate(db: Session, payment: MarketplacePayment) -> MarketplacePayment:
+    """La page (ou la relecture périodique) interroge le serveur, qui relit
+    chez PayGate au plus toutes les 5 s. Mêmes contrôles que l'IPN ; l'état
+    relu étant celui de PayGate, un « expiré » ou « annulé » est appliqué."""
+    if _paygate_recently_checked(payment):
+        return payment
+    _mark_paygate_checked(payment)
+    db.commit()
+    try:
+        event = registry.get_provider("paygate").fetch_status(payment.provider_reference, db)
+    except PaymentProviderError as exc:
+        logger.warning("Relecture PayGate du paiement %s impossible : %s", payment.id, exc)
+        return payment
+    _apply_paygate(db, payment, event)
+    db.refresh(payment)
     return payment

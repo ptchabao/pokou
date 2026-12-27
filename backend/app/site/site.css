@@ -495,3 +495,14 @@ a.store:hover { transform: translateY(-1px); }
 .pay__state--ok { background: var(--green); }
 .pay__state--ko { background: var(--terracotta); }
 .pay__legal { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
+/* PayGate (Flooz / T-Money) : choix du réseau, attente de validation. */
+.pay__state--wait { background: none; border: 4px solid var(--line); border-top-color: var(--terracotta); animation: pay-spin 1s linear infinite; }
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pay__state--wait { animation: none; border-top-color: var(--gold); } }
+.pay__networks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; margin: 0; }
+.pay__networks legend { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; padding: 0; }
+.pay__network { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border: 1.5px solid var(--line);
+  border-radius: var(--radius-md); background: #FFFFFF; cursor: pointer; }
+.pay__network:has(input:checked) { border-color: var(--terracotta); }
+.pay__hint { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
+.pay__alt { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }

@@ -1,10 +1,15 @@
-# Paiements — PayDunya (mobile money) et Stripe (carte)
+# Paiements — PayDunya et PayGate (mobile money), Stripe (carte)
 
-> **26 déc. 2026** : PayDunya remplace Semoa (CashPay). PayDunya est le SEUL
-> fournisseur mobile money ; Stripe reste pour la carte. Les clés PayDunya se
-> règlent dans la console (page **Paiements**). Les paiements Semoa
-> historiques restent lisibles ; leur webhook vit jusqu'au **25 janv. 2027**
-> (voir « Semoa : sursis » plus bas).
+> **27 déc. 2026** : **PayGate Global** (Togo : Flooz, T-Money) rejoint
+> PayDunya comme fournisseur mobile money, choisi par le réglage
+> « Fournisseur mobile money » de la console (voir « Choix du fournisseur »).
+> Aucune mise à jour des applis : tout passe par la page `pokou.app/paiement`
+> et l'état est relu par le serveur, comme avant.
+>
+> **26 déc. 2026** : PayDunya remplace Semoa (CashPay) ; Stripe reste pour
+> la carte. Les clés se règlent dans la console (page **Paiements**). Les
+> paiements Semoa historiques restent lisibles ; leur webhook vit jusqu'au
+> **25 janv. 2027** (voir « Semoa : sursis » plus bas).
 
 Les ventes de Pokou elle-même (Pokou certifié, Pro, Kory+, abonnements
 officine Wétri/ÉPÉ, packs coursier, mise en avant Assimé, certification de
@@ -27,9 +32,11 @@ appli ── POST /certified/subscribe, /honam/…, /kory/… ──► create_p
                                                          │ MarketplacePayment PENDING
                                                          │ payment_url = https://pokou.app/paiement/{jeton}
 navigateur ── GET /paiement/{jeton} ── choix ──► POST /paiement/{jeton}
-                     mobile money ──► PayDunya (seul fournisseur ; sans clés : « indisponible »)
+                     mobile money ──► PayDunya, ou PayGate (Togo) — sans fournisseur adapté : « indisponible »
+                                      PayGate direct : Flooz / T-Money + numéro → validation sur le téléphone
                      carte        ──► Stripe Checkout (Billing si abonnement)
-fournisseur ── webhook signé ──► /api/v1/webhooks/{stripe|paydunya}
+fournisseur ── webhook ──► /api/v1/webhooks/{stripe|paydunya|paygate}
+                     (PayGate : non signé → état RELU chez PayGate, montant contrôlé)
                      └─► confirm_payment() : mêmes effets qu'avant (badge, abonnement, frais Kory+…)
 navigateur ◄── /paiement/retour/{id}/{signature}?issue=succes|annule
 appli (retour au premier plan) ── GET /marketplace/payments/{id} ──► état
@@ -42,6 +49,9 @@ Code :
 | Interface commune (session, webhook, état) | `backend/app/services/payments/base.py` |
 | PayDunya (checkout-invoice, IPN, test de connexion) | `backend/app/services/payments/paydunya_client.py` |
 | Configuration PayDunya (console puis environnement) | `backend/app/services/payments/paydunya_settings.py` |
+| PayGate Global (pay, page, statut v2, solde, IPN) | `backend/app/services/payments/paygate_client.py` |
+| Configuration PayGate et choix du fournisseur mobile money | `backend/app/services/payments/paygate_settings.py` |
+| Relecture périodique des paiements PayGate en attente | `checkout.reconcile_paygate`, lancée par `backend/app/core/scheduler.py` (2 min) |
 | Page « Paiements » de la console (API) | `backend/app/api/v1/admin/admin_payments.py` ; écran `admin/src/app/paiements/page.tsx` |
 | Stripe (Checkout, Billing, webhooks) | `backend/app/services/payments/stripe_client.py` |
 | Choix du fournisseur, devises | `backend/app/services/payments/registry.py` |
@@ -54,13 +64,27 @@ Code :
 ## Choix du fournisseur et devises
 
 - **Carte → Stripe.** Proposée seulement si `STRIPE_SECRET_KEY` est posée.
-- **Mobile money → PayDunya**, et lui seul (les trois clés sont
-  nécessaires). Sans PayDunya configuré, la page affiche « Paiement mobile
-  money momentanément indisponible », l'erreur est journalisée (niveau
-  ERROR) et, en parcours direct, le paiement passe en échec avec ce message
-  (`error` dans la réponse) — **jamais de repli silencieux**.
+- **Mobile money → PayDunya ou PayGate Global**, selon le réglage
+  « Fournisseur mobile money » de la console (`mobile_money_provider`,
+  repli `MOBILE_MONEY_PROVIDER`, `auto` par défaut) —
+  `registry.mobile_money_provider` :
+
+  | Réglage | Payeur du Togo (`+228`, pays TG) | Autres pays |
+  |---|---|---|
+  | `auto` | PayGate s'il est configuré, sinon PayDunya | PayDunya |
+  | `paydunya` | PayDunya | PayDunya |
+  | `paygate` | PayGate | PayGate (Flooz / T-Money du Togo seulement) |
+
+  Le « payeur », c'est le numéro qui paie (`checkout_phone`, « Payer
+  avec »), sinon celui du compte. Un fournisseur n'est retenu que s'il est
+  **configuré** (PayDunya : les trois clés ; PayGate : la clé API). Sans
+  fournisseur adapté, la page affiche « Paiement mobile money momentanément
+  indisponible », l'erreur est journalisée (niveau ERROR, avec ce qui
+  manque) et, en parcours direct, le paiement passe en échec avec ce message
+  (`error` dans la réponse) — **jamais de repli silencieux**, ni vers un
+  fournisseur non configuré, ni vers l'autre quand le choix est forcé.
 - Les montants de Pokou sont en francs CFA (`MarketplacePayment.amount`).
-  - PayDunya facture en FCFA entiers (XOF ; XAF à parité).
+  - PayDunya et PayGate facturent en FCFA entiers (XOF ; XAF à parité).
   - Stripe facture en **XOF/XAF** (devises sans décimales : le montant part
     tel quel) pour un acheteur de la zone franc, et en **EUR** (centimes,
     parité fixe 655,957, arrondi au centime supérieur) pour les autres pays
@@ -157,6 +181,162 @@ pokou.app, et le nom envoyé est encore celui que le marchand fournit. La
 redirection reste la voie principale ; la confirmation (IPN + relecture)
 serait la même.
 
+## PayGate Global (Togo : Flooz, T-Money)
+
+API de PayGate (documentation fournie par la cliente ; la documentation
+complète est dans l'espace marchand) :
+
+| Appel | Adresse | Corps (JSON) |
+|---|---|---|
+| Paiement direct | `POST https://paygateglobal.com/api/v1/pay` | `auth_token`, `phone_number`, `amount`, `description`, `identifier`, `network` (`FLOOZ` / `TMONEY`) |
+| Statut (v2, par notre identifiant) | `POST https://paygateglobal.com/api/v2/status` | `auth_token`, `identifier` |
+| Solde | `POST https://paygateglobal.com/api/v1/check-balance` | `auth_token` → `{flooz, tmoney}` |
+| Page de paiement (redirection) | `GET https://paygateglobal.com/v1/page?token=<identifiant de lien>&amount=…&description=…&identifier=…` (+ `url` de retour) | — |
+
+### Configuration depuis la console
+
+Console → **Paiements**, section **PayGate Global**, permission
+`settings.manage` (comme PayDunya). API : `GET|PUT
+/api/v1/admin/payments/paygate`, `POST /api/v1/admin/payments/paygate/test`.
+
+| Champ | Réglage système | Repli (environnement) |
+|---|---|---|
+| Clé API (secret) | `paygate_auth_token` | `PAYGATE_AUTH_TOKEN` |
+| Identifiant de lien de paiement (public, facultatif) | `paygate_payment_link_id` | `PAYGATE_PAYMENT_LINK_ID` |
+| Méthode (`direct` / `redirect`) | `paygate_method` | `PAYGATE_METHOD` (défaut `direct`) |
+| Fournisseur mobile money (`auto` / `paydunya` / `paygate`) | `mobile_money_provider` | `MOBILE_MONEY_PROVIDER` (défaut `auto`) |
+
+- Mêmes règles que PayDunya : la console passe avant l'environnement ;
+  relu **à chaque paiement** (sans redéploiement ni cache) ; la clé n'est
+  **jamais** renvoyée en clair (4 derniers caractères) ; un champ vide la
+  **conserve** ; chaque enregistrement est inscrit au journal d'audit
+  (`paygate_settings_update` : clé remplacée ou effacée, identifiant de lien,
+  méthode et fournisseur avant/après) **sans la valeur de la clé**.
+  L'identifiant de lien, public, y figure en clair.
+- **La clé API ne quitte le serveur que dans le corps JSON** des appels à
+  PayGate : jamais dans une URL (la page PayGate reçoit l'identifiant de
+  lien, pas la clé), jamais dans un journal ; un message d'erreur de PayGate
+  qui la contiendrait est masqué (`paygate_client._safe`).
+- Garde-fous (422) : *redirection* sans identifiant de lien ; *PayGate pour
+  tous* sans clé API (le mobile money serait indisponible).
+- **Tester la connexion** appelle `check-balance` et affiche les soldes
+  Flooz et T-Money — **aucun paiement n'est créé**. En cas d'échec : clé
+  refusée, ou **IP non autorisée** (la console affiche alors l'IP du serveur
+  à ajouter, avec un bouton « Copier »). Journalisé
+  (`paygate_connection_test` : succès, motif).
+- **URL de rappel** affichée avec un bouton « Copier » :
+  `https://api.pokou.app/api/v1/webhooks/paygate`.
+- **Liste blanche d'IP** : obligatoire chez PayGate (au moins pour le
+  solde). IP sortante du serveur : **`169.58.195.18`** (réglage
+  `PAYGATE_WHITELIST_IP` si elle change ; affichée dans la console).
+
+Aucune migration : réglages dans `system_settings` ; l'`identifier` est la
+`provider_reference` du paiement (colonne existante, unique) et la
+référence de transaction PayGate (`tx_reference`) est notée dans ses
+métadonnées (`paygate_tx_reference`).
+
+### Parcours du client
+
+Commun : l'appli ouvre `pokou.app/paiement/{jeton}` (jeton 30 min, usage
+unique, connexion par code possible, compte) ; « Mobile money » y affiche
+« Flooz ou T-Money, avec PayGate Global » quand le payeur passe par PayGate.
+
+**Direct** (méthode `direct`, par défaut) :
+1. « Mobile money » → une étape de plus sur pokou.app : **Flooz** ou
+   **T-Money** (pré-choisi d'après le préfixe : 70–73, 90–93 → T-Money ;
+   78–79, 94–99 → Flooz) et le **numéro qui paie**, pré-rempli avec celui du
+   compte (`+228 90 00 00 00`), modifiable. Le jeton n'est pas encore
+   consommé. Si l'identifiant de lien est configuré, un lien « Payer plutôt
+   sur la page PayGate » est proposé.
+2. « Payer » → le jeton est consommé, Pokou appelle `pay` avec
+   `identifier = pk-<n° du paiement>-<12 hex aléatoires>` (unique, lié au
+   paiement et vérifiable), le numéro en **8 chiffres** (format de la
+   documentation, « 90000000 »), le montant en FCFA entiers. Tout `status`
+   autre que 0 (2 jeton invalide, 4 paramètres invalides, 6 doublon) est un
+   échec, journalisé sans la clé ; le jeton est rendu et la page le dit.
+3. La page « **Valide le paiement sur ton téléphone** (code Flooz /
+   T-Money) » s'affiche, avec un indicateur ; elle se recharge toutes les
+   5 s (sans script : CSP `script-src 'none'`). À chaque chargement, le
+   serveur relit l'état chez PayGate (`/api/v2/status`), **au plus toutes
+   les 5 s** par paiement (`paygate_checked_at`).
+4. Statut relu 0 et montant correct → l'écran « Paiement confirmé » habituel,
+   qui renvoie vers l'appli ; 4 (expiré) ou 6 (annulé) → « Paiement non
+   abouti ».
+
+**Redirection** (méthode `redirect`, ou le lien de l'étape 1) : Pokou
+envoie le client sur `https://paygateglobal.com/v1/page?token=<identifiant
+de lien>&amount=…&description=…&identifier=…&url=<retour pokou.app>`.
+Au retour (si PayGate suit `url`) ou par l'IPN, l'état est relu de la même
+façon. **Attention** : l'adresse de la page est modifiable par le client
+(montant compris). Si le statut relu ne donne pas le montant, rien n'est
+accordé en redirection (`amount unverifiable`, journalisé) : à vérifier
+dans le tableau de bord PayGate. **La méthode directe est recommandée.**
+
+La relecture périodique (`reconcile_paygate`, toutes les 2 minutes, sur
+l'instance qui ordonnance) relit aussi les paiements PayGate encore en
+attente depuis moins de 24 h, au cas où l'IPN se perd et où le client a
+fermé la page.
+
+### IPN : aucune signature, relecture obligatoire
+
+PayGate POSTe (JSON) à l'URL de rappel du profil : `tx_reference`,
+`identifier`, `amount`, `payment_method`, `payment_reference`,
+`phone_number`, `datetime`. **Rien n'est signé** : n'importe qui peut
+appeler cette adresse. Son contenu ne sert donc qu'à retrouver le paiement :
+
+1. `identifier` → le paiement (`provider_reference`, fournisseur
+   `paygate`). Inconnu → **200** `{"status": "ignored"}`, journalisé, rien
+   d'autre (PayGate ne rappelle pas sans fin). Déjà confirmé ou échoué →
+   200 `duplicate`, sans relecture.
+2. **Relecture** `POST /api/v2/status` (`auth_token`, `identifier`). Échec
+   de la relecture → **503** (PayGate rappellera), rien n'est retenu.
+3. Statut relu : **0** réussi → accordé seulement si le **montant
+   correspond** ; **2** en cours → rien ; **4** expiré, **6** annulé → échec
+   du paiement. Un autre code est traité comme « en cours » (journalisé).
+4. Contrôle du montant (`checkout._paygate_mismatch`) : le montant annoncé
+   par l'IPN, s'il est présent, doit valoir le montant facturé
+   (`charged_amount`) ; le montant **relu**, s'il est présent, aussi. S'il
+   est absent de la relecture, le paiement n'est accordé que si la
+   transaction a été créée par **notre** appel `pay` (direct) avec ce
+   montant ; sinon (redirection) rien n'est accordé. Également refusés : un
+   `identifier` relu différent, une `tx_reference` différente de celle de
+   notre `pay`, un identifiant qui ne désigne pas ce paiement. Un refus est
+   journalisé (niveau ERROR) et **n'est pas retenu** comme traité : une
+   vraie notification sera encore appliquée.
+5. Relance : si le client relance le même achat depuis son compte, une
+   nouvelle tentative (nouvel `identifier`) remplace l'ancienne, qui reste
+   connue (`paygate_attempts` : identifiant, parcours, transaction, montant
+   demandé ; 5 au plus). Une IPN de l'ancienne est relue et, si elle est
+   **payée** avec le bon montant, le paiement est accordé (l'argent a été
+   débité) ; si elle est expirée ou annulée, elle est ignorée (`stale
+   attempt`) : la tentative en cours peut encore aboutir.
+6. Idempotence : le couple `identifier:statut relu` est inscrit dans
+   `payment_webhook_events` avant d'appliquer (la contrainte d'unicité
+   tranche entre une IPN et la relecture de la page simultanées) ;
+   `confirm_payment` n'a d'effet qu'une fois. Réponse 2xx dès que c'est
+   traité.
+
+### Nom du payeur (Pokou certifié)
+
+PayGate **ne fournit pas le nom** du titulaire du compte Flooz / T-Money
+(seulement `payment_method` et le numéro). Pour Pokou certifié, rien n'est
+donc retenu comme « nom du titulaire » : comme par carte, le premier
+paiement aboutit à « noms différents » (résolution dans l'appli), sauf pièce
+d'identité déjà vérifiée ; la page le signale. **Ne jamais** se fier à
+PayGate pour le nom. L'opérateur relu (`FLOOZ`, `T-Money`) n'est pas non
+plus une preuve d'identité.
+
+### À vérifier en test avec PayGate
+
+- le format du numéro attendu par `pay` (8 chiffres, d'après l'exemple de
+  la documentation) — centralisé dans `paygate_client.normalize_phone` ;
+- la présence du montant dans la réponse de `/api/v2/status` (sinon la
+  redirection n'accorde rien, voir plus haut) ;
+- la prise en compte du paramètre `url` de retour par `/v1/page` ;
+- la forme exacte de l'erreur « IP non autorisée » de `check-balance` (la
+  console la reconnaît à un HTTP 403 ou à « IP » / « whitelist » dans le
+  message).
+
 ## Abonnements récurrents (Stripe Billing)
 
 Par carte, ces achats deviennent des abonnements Stripe (`checkout.RECURRING_PLANS`) :
@@ -196,13 +376,15 @@ vérifié par l'opérateur : pour Pokou certifié, la facture n'est donc **pas
 pré-remplie** avec le nom du compte (sinon PayDunya nous renverrait notre
 propre saisie). **À confirmer avec PayDunya** : sans nom de titulaire
 vérifié, la vérification automatique du badge par le paiement est à revoir.
+**PayGate** ne renvoie aucun nom : un paiement Pokou certifié par PayGate
+se comporte comme par carte (voir « PayGate Global › Nom du payeur »).
 
 ## Page de paiement du site
 
 | Chemin | Rôle |
 |---|---|
-| `GET/POST /paiement/{jeton}` | l'achat (libellé, prix), choix du moyen, redirection |
-| `GET /paiement/retour/{id}/{signature}` | retour du fournisseur (relit l'état chez Stripe/PayDunya si le webhook tarde ; PayDunya y ajoute `?token=…`, toléré) |
+| `GET/POST /paiement/{jeton}` | l'achat (libellé, prix), choix du moyen, redirection ; avec PayGate direct, l'étape Flooz / T-Money + numéro (champs `voie`, `reseau`, `numero`) |
+| `GET /paiement/retour/{id}/{signature}` | retour du fournisseur (relit l'état chez Stripe/PayDunya/PayGate si le webhook tarde ; PayDunya y ajoute `?token=…`, toléré) ; pour PayGate direct, l'attente « Valide le paiement sur ton téléphone », rechargée toutes les 5 s |
 | `/paiement/connexion` | connexion par le code SMS habituel (+ code PIN si la vérification en deux étapes est active) ; ne crée pas de compte |
 | `/paiement/compte` | achats en attente (24 h), Pokou certifié, abonnements par carte (résiliation), déconnexion |
 | `/paiement/connect/retour|relance/{officine}` | retours d'inscription Stripe Connect (404 tant que fermé) |
@@ -262,6 +444,17 @@ production, `SameSite=Lax`, chemin `/paiement`).
 - Mode **test** → bac à sable (`https://app.paydunya.com/sandbox-api/v1`) ;
   **live** → production (`https://app.paydunya.com/api/v1`).
 
+### PayGate Global (profil marchand)
+
+- **URL de rappel** (affichée dans la console avec un bouton « Copier ») :
+  `https://api.pokou.app/api/v1/webhooks/paygate`. PayGate n'en reçoit pas
+  par paiement : elle se déclare dans le profil.
+- **Liste blanche d'IP** : y ajouter l'IP du serveur, `169.58.195.18`.
+- **Aucune signature** : chaque IPN est relue chez PayGate (`/api/v2/status`)
+  et le montant contrôlé avant toute décision ; idempotente ; identifiant
+  inconnu → 200 sans effet (journalisé). Détails dans « PayGate Global ›
+  IPN » plus haut.
+
 ### Semoa : sursis jusqu'au 25 janv. 2027
 
 Aucun paiement ne part plus chez Semoa : client (`semoa_client.py`) et
@@ -297,6 +490,11 @@ Semoa historiques restent lisibles (colonne `provider` = `semoa`, libellé
 | `PAYDUNYA_TOKEN` | vide | jeton — repli |
 | `PAYDUNYA_MODE` | `test` | `test` ou `live` — repli |
 | `PAYDUNYA_STORE_NAME` | vide (« Pokou ») | nom affiché par PayDunya — repli |
+| `PAYGATE_AUTH_TOKEN` | vide | clé API PayGate — **repli** du réglage de la console |
+| `PAYGATE_PAYMENT_LINK_ID` | vide | identifiant de lien de paiement (public) — repli |
+| `PAYGATE_METHOD` | `direct` | `direct` ou `redirect` — repli |
+| `MOBILE_MONEY_PROVIDER` | `auto` | `auto`, `paydunya` ou `paygate` — repli |
+| `PAYGATE_WHITELIST_IP` | `169.58.195.18` | IP sortante du serveur, affichée dans la console (liste blanche PayGate) |
 | `PUBLIC_API_URL` | `https://api.pokou.app` | base des URL de rappel |
 | `SITE_HOST` | `pokou.app` | hôte de la page de paiement et des retours |
 
@@ -366,7 +564,11 @@ dans l'appli ni dans HONAM ne l'appelle.
   fictifs dans le tableau de bord PayDunya (Intégrez notre API → Clients
   fictifs) et payer une facture avec l'un d'eux ; « Données internes
   fictives » montre ce que PayDunya a reçu.
-- Tests automatiques (sans réseau) : `tests/test_paydunya_console.py`,
+- PayGate : saisir la clé, **Tester la connexion** (soldes), puis un
+  paiement réel de petit montant depuis un numéro +228 (il n'y a pas de bac
+  à sable documenté) ; vérifier dans le profil PayGate que l'IPN est bien
+  arrivée (la page confirme de toute façon par la relecture).
+- Tests automatiques (sans réseau) : `tests/test_paygate.py`, `tests/test_paydunya_console.py`,
   `tests/test_payments_providers.py`, `tests/test_payment_site.py`,
   `tests/test_stripe_connect.py` ; les suites des modules simulent PayDunya
   avec `tests/paydunya_stub.py`.

@@ -45,7 +45,7 @@ Ce que le code ne peut pas faire seul. À cocher avant la première publication.
 - [ ] Firebase : compte de service (`FIREBASE_CREDENTIALS_JSON`), `FCM_ENABLED=true`.
 - [x] LiveKit auto-hébergé sur Kubero, avec relais TURN (voir
       [deploiement-kubero.md](deploiement-kubero.md) § 9).
-- [ ] Mobile money par **PayDunya** (seul fournisseur ; Semoa est retiré) :
+- [ ] Mobile money par **PayDunya** (Semoa est retiré) :
       console → **Paiements** (`/console/paiements/`) : clé principale, clé
       privée, jeton, mode (**Test** d'abord, **Live** ensuite), nom de la
       boutique ; puis **Tester la connexion**. Les variables
@@ -55,6 +55,25 @@ Ce que le code ne peut pas faire seul. À cocher avant la première publication.
       console : `https://api.pokou.app/api/v1/webhooks/paydunya`. Sans clés,
       le mobile money est indisponible (message clair). Détails :
       [paiements.md](paiements.md).
+- [ ] Mobile money du Togo par **PayGate Global** (Flooz, T-Money) :
+      console → **Paiements**, section PayGate Global :
+  - [ ] **Clé API** (profil PayGate ; secrète, repli `PAYGATE_AUTH_TOKEN`) ;
+  - [ ] **Identifiant de lien de paiement** (facultatif, public : il sert à
+        la redirection vers la page PayGate ; ce n'est pas la clé) ;
+  - [ ] **Méthode** : *directe* (recommandée) ou *redirection* ;
+  - [ ] **Fournisseur mobile money** : *Automatique* (Togo → PayGate, autres
+        pays → PayDunya), ou PayDunya / PayGate pour tous ;
+  - [ ] dans le profil PayGate : l'**URL de rappel**
+        `https://api.pokou.app/api/v1/webhooks/paygate` (bouton « Copier »
+        dans la console) et l'**IP du serveur** `169.58.195.18` en liste
+        blanche (obligatoire pour le solde ; réglable par
+        `PAYGATE_WHITELIST_IP` si l'IP sortante change) ;
+  - [ ] **Tester la connexion** : affiche les soldes Flooz et T-Money (aucun
+        paiement créé), ou l'erreur (clé refusée, IP non autorisée) ;
+  - [ ] un premier paiement réel de petit montant depuis un numéro +228,
+        jusqu'à l'écran « Paiement confirmé ».
+      Aucune mise à jour des applis : tout passe par `pokou.app/paiement`.
+      Détails : [paiements.md](paiements.md#paygate-global-togo--flooz-t-money).
 - [ ] Carte par **Stripe** : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
       (voir [paiements.md](paiements.md)).
 - [ ] Après le 25 janv. 2027 : retirer le webhook Semoa en sursis
