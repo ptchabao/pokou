@@ -15,6 +15,7 @@ from app.models import User, UserRole
 ALL = {
     "dashboard.view",
     "users.view", "users.manage",
+    "otp.view", "otp.manage",
     "team.view", "team.manage",
     "reports.view", "reports.manage",
     "kory.view", "kory.manage",
@@ -35,7 +36,9 @@ ALL = {
 #: Ce que chaque permission autorise, regroupé comme dans la console.
 PERMISSION_CATALOG = [
     ("Général", [("dashboard.view", "Voir le tableau de bord"), ("audit.view", "Voir le journal d'audit")]),
-    ("Utilisateurs", [("users.view", "Voir les comptes"), ("users.manage", "Suspendre, réactiver, modifier les comptes")]),
+    ("Utilisateurs", [("users.view", "Voir les comptes"), ("users.manage", "Suspendre, réactiver, modifier les comptes"),
+                      ("otp.view", "Voir les codes de connexion demandés (journal, statut de remise Twilio)"),
+                      ("otp.manage", "Débloquer un numéro (limite de demandes, verrouillage)")]),
     ("Équipe", [("team.view", "Voir l'équipe"), ("team.manage", "Ajouter des membres, changer leur rôle"),
                 ("roles.manage", "Créer et modifier les rôles")]),
     ("Signalements", [("reports.view", "Voir les signalements"), ("reports.manage", "Traiter les signalements")]),
@@ -69,7 +72,7 @@ ROLE_PERMISSIONS = {
         "dashboard.view", "users.view", "users.manage", "team.view",
         "reports.view", "reports.manage", "kory.view", "honam.view",
         "assime.view", "certified.view", "banners.view", "griot.view", "countries.view",
-        "honam.manage", "audit.view",
+        "honam.manage", "audit.view", "otp.view", "otp.manage",
     },
     UserRole.AI_OPERATOR: {
         "dashboard.view", "reports.view", "assime.view", "assime.manage",

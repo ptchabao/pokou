@@ -2174,7 +2174,7 @@ def courier_wallet_send_code(body: WalletCodeBody, current_user: dict = Depends(
     if wallet is None:
         raise HTTPException(status_code=422, detail="Numéro de compte Mobile Money invalide")
     try:
-        ttl = otp_service.generate_and_send_otp(db, wallet, channel="sms")
+        ttl = otp_service.generate_and_send_otp(db, wallet, channel="sms", purpose="courier_wallet")
     except otp_service.OTPError as exc:
         raise HTTPException(status_code=429, detail=str(exc)) from exc
     return {"wallet_phone": wallet, "expires_in": ttl}

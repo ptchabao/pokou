@@ -37,6 +37,8 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   user_avatar_removed: "Photo de profil retirée",
   user_device_removed: "Appareil retiré",
   user_delete: "Compte supprimé",
+  otp_unblock: "Codes de connexion : numéro débloqué",
+  otp_export: "Codes de connexion : export CSV",
   team_profile_update: "Membre de l'équipe modifié",
   console_access_disabled: "Accès console coupé",
   console_password_change: "Mot de passe changé",
@@ -90,6 +92,7 @@ export const AUDIT_ACTIONS: Record<string, string> = {
 
 export const AUDIT_TYPES: Record<string, string> = {
   user: "Compte",
+  otp_phone: "Numéro (codes de connexion)",
   abuse_report: "Signalement",
   kory_pot: "Collecte Kory",
   honam_order: "Commande Honam",
