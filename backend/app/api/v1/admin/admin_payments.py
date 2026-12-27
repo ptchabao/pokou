@@ -1,12 +1,13 @@
-"""Console : la configuration de PayDunya et les paiements récents.
+"""Console : la configuration de PayDunya et de PayGate Global, le choix du
+fournisseur mobile money, et les paiements récents.
 
-PayDunya est le seul fournisseur mobile money (Semoa retiré le 26 déc. 2026,
-Stripe reste pour la carte). Ses clés, son mode et le nom de boutique se
-règlent ici ; à défaut, les variables d'environnement `PAYDUNYA_*` servent
-(voir services/payments/paydunya_settings.py). Relues à chaque paiement :
-aucun redéploiement.
+Mobile money : PayDunya, et PayGate Global pour le Togo (Flooz, T-Money) —
+Semoa retiré le 26 déc. 2026, Stripe reste pour la carte. Les clés se
+règlent ici ; à défaut, les variables d'environnement `PAYDUNYA_*` et
+`PAYGATE_*` servent (voir services/payments/paydunya_settings.py et
+paygate_settings.py). Relues à chaque paiement : aucun redéploiement.
 
-Règles des secrets (clé principale, clé privée, jeton) :
+Règles des secrets (clés PayDunya, clé API PayGate) :
 - jamais renvoyés en clair : seuls les 4 derniers caractères ;
 - un champ vide à l'enregistrement CONSERVE la valeur existante ;
 - chaque modification est inscrite au journal d'audit, sans la valeur ;
@@ -22,11 +23,13 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.api.v1.admin.admin import _audit
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.permissions import require_permission
 from app.models import MarketplacePayment, SystemSetting, User
-from app.services.payments import paydunya_settings
+from app.services.payments import paydunya_settings, paygate_settings
 from app.services.payments.paydunya_client import provider as paydunya
+from app.services.payments.paygate_client import provider as paygate
 from app.services.settings_service import set_setting
 
 router = APIRouter(prefix="/admin/payments", tags=["Administration"])
@@ -39,6 +42,7 @@ _FIELD_LABELS = {"master_key": "Clé principale", "private_key": "Clé privée",
 #: HISTORIQUES, toujours affichés.
 PROVIDER_LABELS = {
     "paydunya": "PayDunya",
+    "paygate": "PayGate Global",
     "stripe": "Stripe",
     "web": "Page pokou.app (moyen non choisi)",
     "test": "Simulé",
@@ -167,6 +171,133 @@ def test_paydunya(request: Request, user: User = Depends(require_permission(MANA
     result = paydunya.test_connection(db)
     _audit(db, user, "paydunya_connection_test", "system_setting", None,
            {"mode": result["mode"], "ok": result["ok"]}, request)
+    db.commit()
+    return result
+
+
+# ── PayGate Global (Togo : Flooz, T-Money) ──────────────────────────────
+
+_LINK_PATTERN = re.compile(r"^[A-Za-z0-9_\-]{4,255}$")
+
+
+def _paygate_rows(db: Session) -> list[SystemSetting]:
+    return db.query(SystemSetting).filter(SystemSetting.key.in_(paygate_settings.ALL_KEYS)).all()
+
+
+def _paygate_json(db: Session) -> dict[str, Any]:
+    config = paygate_settings.load(db)
+    rows = _paygate_rows(db)
+    latest = max((r for r in rows if r.updated_at), key=lambda r: r.updated_at, default=None)
+    updated_by = None
+    if latest is not None and latest.updated_by_admin_id:
+        admin = db.get(User, latest.updated_by_admin_id)
+        updated_by = (admin.full_name or admin.email or admin.phone) if admin else None
+    return {
+        "configured": config.is_configured(),
+        "redirect_available": config.redirect_available,
+        "auth_token": {
+            "label": "Clé API",
+            "configured": bool(config.auth_token),
+            # Les 4 derniers caractères, jamais plus.
+            "last4": paygate_settings.masked(config.auth_token),
+            "source": config.sources.get("auth_token"),
+        },
+        # Public : il figure dans l'adresse de la page PayGate.
+        "payment_link_id": config.payment_link_id or None,
+        "payment_link_id_source": config.sources.get("payment_link_id"),
+        "method": config.method,
+        "method_source": config.sources.get("method"),
+        "provider_choice": config.provider_choice,
+        "provider_choice_source": config.sources.get("provider_choice"),
+        "paydunya_configured": paydunya.is_configured(db),
+        "callback_url": paygate_settings.ipn_url(),
+        "server_ip": paygate_settings.whitelist_ip(),
+        "updated_at": latest.updated_at.isoformat() if latest is not None else None,
+        "updated_by": updated_by,
+    }
+
+
+@router.get("/paygate")
+def get_paygate(user: User = Depends(require_permission(MANAGE)), db: Session = Depends(get_db)):
+    return _paygate_json(db)
+
+
+class PaygateBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    #: Vide ou absent : la valeur existante est conservée.
+    auth_token: Optional[Annotated[str, Field(max_length=255)]] = None
+    payment_link_id: Optional[Annotated[str, Field(max_length=255)]] = None
+    method: Literal["direct", "redirect"]
+    provider_choice: Literal["auto", "paydunya", "paygate"]
+    #: Valeurs de la console à effacer (retour à la variable d'environnement).
+    clear: Annotated[list[Literal["auth_token", "payment_link_id"]], Field(max_length=2)] = []
+
+
+@router.put("/paygate")
+def put_paygate(
+    body: PaygateBody, request: Request,
+    user: User = Depends(require_permission(MANAGE)),
+    db: Session = Depends(get_db),
+):
+    before = paygate_settings.load(db)
+    keys = {**paygate_settings.SETTING_KEYS, "provider_choice": paygate_settings.PROVIDER_CHOICE_KEY}
+    token = (body.auth_token or "").strip()
+    if token and not _KEY_PATTERN.fullmatch(token):
+        raise HTTPException(status_code=422, detail="Clé API : format invalide "
+                                                    "(8 caractères au moins : lettres, chiffres, - et _)")
+    link = (body.payment_link_id or "").strip()
+    if link and not _LINK_PATTERN.fullmatch(link):
+        raise HTTPException(status_code=422, detail="Identifiant de lien : format invalide "
+                                                    "(lettres, chiffres, - et _)")
+    # Ce qui sera en vigueur après l'enregistrement (effacer = revenir à
+    # la variable d'environnement).
+    env = get_settings()
+    effective_token = token or ((env.paygate_auth_token or "").strip() if "auth_token" in body.clear
+                                else before.auth_token)
+    effective_link = link or ((env.paygate_payment_link_id or "").strip() if "payment_link_id" in body.clear
+                              else before.payment_link_id)
+    if body.method == "redirect" and not effective_link:
+        raise HTTPException(status_code=422, detail="Redirection : renseigne d'abord l'identifiant de lien de paiement")
+    if body.provider_choice == "paygate" and not effective_token:
+        raise HTTPException(status_code=422, detail="PayGate imposé sans clé API : le mobile money serait indisponible")
+
+    stored = {r.key: r for r in _paygate_rows(db)}
+    changes: dict[str, Any] = {}
+    cleared = []
+    for name in body.clear:
+        row = stored.get(keys[name])
+        if row is not None and not (name == "auth_token" and token) and not (name == "payment_link_id" and link):
+            db.delete(row)
+            cleared.append(name)
+    if cleared:
+        changes["cleared"] = cleared
+    if token:
+        set_setting(db, keys["auth_token"], token, updated_by_admin_id=user.id)
+        # Le journal dit QUE la clé a changé, jamais sa valeur.
+        changes["replaced"] = ["auth_token"]
+    if link and link != before.payment_link_id:
+        set_setting(db, keys["payment_link_id"], link, updated_by_admin_id=user.id)
+        # Public (il figure dans l'adresse de la page PayGate) : noté tel quel.
+        changes["payment_link_id"] = {"from": before.payment_link_id or None, "to": link}
+    for name, value, previous in (("method", body.method, before.method),
+                                  ("provider_choice", body.provider_choice, before.provider_choice)):
+        current = stored.get(keys[name])
+        if (current.value if current is not None else None) != value:
+            set_setting(db, keys[name], value, updated_by_admin_id=user.id)
+            if previous != value:
+                changes[name] = {"from": previous, "to": value}
+    _audit(db, user, "paygate_settings_update", "system_setting", None, changes or {"unchanged": True}, request)
+    db.commit()
+    return _paygate_json(db)
+
+
+@router.post("/paygate/test")
+def test_paygate(request: Request, user: User = Depends(require_permission(MANAGE)), db: Session = Depends(get_db)):
+    """Consulte le solde (`check-balance`) : dit si la clé est valide et si
+    l'IP du serveur est en liste blanche. Ne crée jamais de paiement."""
+    result = paygate.check_balance(db)
+    _audit(db, user, "paygate_connection_test", "system_setting", None,
+           {"ok": result["ok"], "reason": result.get("reason")}, request)
     db.commit()
     return result
 

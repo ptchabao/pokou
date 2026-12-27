@@ -6,7 +6,8 @@ core/distributed_lock.py) :
 - ménage des appels : clôt les appels abandonnés, purge les jetons d'action ;
 - Pokou Business : remise des webhooks des bots, facturation mensuelle ;
 - purge des statuts expirés (24 h) et de leurs médias orphelins ;
-- purge des évènements de synchronisation de plus de 30 jours.
+- purge des évènements de synchronisation de plus de 30 jours ;
+- relecture des paiements PayGate encore en attente (toutes les 2 minutes).
 """
 import asyncio
 import logging
@@ -65,6 +66,7 @@ class Scheduler:
             asyncio.create_task(self._sync_events_purge_loop()),
             asyncio.create_task(self._honam_dossier_loop()),
             asyncio.create_task(self._assime_expiry_reminders_loop()),
+            asyncio.create_task(self._paygate_reconcile_loop()),
         ]
 
     async def stop(self):
@@ -218,6 +220,31 @@ class Scheduler:
         db = SessionLocal()
         try:
             return send_due_expiry_reminders(db)
+        finally:
+            db.close()
+
+    async def _paygate_reconcile_loop(self):
+        """PayGate : relit les paiements encore « en cours » (moins de 24 h)
+        toutes les 2 minutes — l'IPN n'est pas signée et peut se perdre ; la
+        relecture fait foi (services/payments/checkout.reconcile_paygate)."""
+        await self._sleep_interval(90)
+        while not self.stop_event.is_set():
+            try:
+                counts = await asyncio.to_thread(self._reconcile_paygate)
+                if counts.get("confirmed") or counts.get("failed"):
+                    logger.info("[PAYGATE] relecture : %s", counts)
+            except Exception as exc:
+                logger.error("PayGate reconcile error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(120)
+
+    def _reconcile_paygate(self) -> dict:
+        from app.services.payments import checkout, paygate_client
+
+        db = SessionLocal()
+        try:
+            if not paygate_client.provider.is_configured(db):
+                return {}
+            return checkout.reconcile_paygate(db)
         finally:
             db.close()
 

@@ -1,4 +1,4 @@
-"""Rappels des prestataires de paiement : PayDunya (mobile money), Stripe
+"""Rappels des prestataires de paiement : PayDunya et PayGate (mobile money), Stripe
 (carte) — et, pour un temps, Semoa.
 
 Un webhook n'a d'effet qu'après vérification de son origine, et c'est
@@ -165,4 +165,23 @@ async def paydunya_webhook(request: Request, db: Session = Depends(get_db)):
     except WebhookVerificationError as exc:
         logger.warning("IPN PayDunya refusée : %s", exc)
         raise HTTPException(status_code=401, detail=str(exc)) from exc
+    return _apply(db, event)
+
+
+@router.post("/paygate")
+async def paygate_webhook(request: Request, db: Session = Depends(get_db)):
+    """IPN PayGate Global (Flooz, T-Money). AUCUNE signature : son contenu ne
+    sert qu'à retrouver le paiement par l'`identifier`. L'état est RELU chez
+    PayGate (`/api/v2/status`) et le montant contrôlé avant toute décision ;
+    idempotent. Un identifiant inconnu répond 2xx sans rien faire
+    (journalisé). Une relecture impossible répond 503 (PayGate rappellera)."""
+    from app.services.payments import paygate_client
+    from app.services.payments.base import WebhookVerificationError
+
+    body = await request.body()
+    try:
+        event = paygate_client.provider.parse_webhook(body, request.headers, db)
+    except WebhookVerificationError as exc:
+        logger.warning("IPN PayGate illisible : %s", exc)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     return _apply(db, event)
