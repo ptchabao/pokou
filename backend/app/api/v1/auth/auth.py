@@ -16,7 +16,7 @@ from app.core.audit import AuditLogger
 # qui empêche cette route d'être une porte de devinage non protégée.
 from app.api.v1.account.account_privacy import _check_pin, _reject_if_throttled, two_step_required
 from app.core.config import get_settings
-from app.services.auth import contact_linking, otp_service
+from app.services.auth import contact_linking, otp_guard, otp_service
 from app.api.v1.messaging.ws import manager
 from pydantic import BaseModel, Field
 import logging
@@ -98,6 +98,19 @@ def _token_digest(token: str) -> str:
 #: secondes qui suivent —, trop court pour qu'un jeton intercepté serve
 #: longtemps. Et la grâce ne se consomme qu'UNE fois, voir `grace_used_at`.
 REFRESH_GRACE = timedelta(seconds=60)
+
+
+WEB_SIGNUP_REFUSED = (
+    "Ce numéro n'a pas de compte Pokou. Pour t'inscrire, télécharge l'application Pokou."
+)
+
+
+def _phone_has_account(db: Session, raw_phone: str) -> bool:
+    try:
+        phone = otp_service.normalize_phone(raw_phone)
+    except Exception:
+        return False
+    return db.query(User.id).filter(User.phone == phone).first() is not None
 
 
 def _client_kind(request: Optional[Request]) -> str:
@@ -193,7 +206,7 @@ class PhoneOTPVerify(BaseModel):
 
 
 @router.post("/phone/request-otp", responses={400: {"model": ErrorResponse}, 429: {"model": ErrorResponse}})
-async def request_phone_otp(payload: PhoneOTPRequest, db: Session = Depends(get_db)):
+async def request_phone_otp(payload: PhoneOTPRequest, request: Request, db: Session = Depends(get_db)):
     """Inscription/connexion façon WhatsApp : envoie un code à usage unique
     par SMS, aucun mot de passe. Un numéro validé par SMS est une preuve de
     possession suffisante pour ouvrir un compte.
@@ -202,6 +215,21 @@ async def request_phone_otp(payload: PhoneOTPRequest, db: Session = Depends(get_
     jamais arriver peut redemander par WhatsApp seul, plutôt que de repayer
     un SMS sur le chemin qui vient d'échouer. La limite de débit reste la
     même quel que soit le canal — sinon elle se contournerait en alternant."""
+    ip, agent = otp_guard.client_ip(request), otp_guard.user_agent(request)
+    kind = _client_kind(request)
+    if kind == "web" and not _phone_has_account(db, payload.phone):
+        # Seule l'application crée un compte (robot du 27 déc. 2026) : un
+        # client web ne reçoit un code que pour un compte existant — et
+        # aucun SMS n'est payé pour rien.
+        logger.warning("[OTP] Demande web refusée pour un numéro sans compte (ip=%s, ua=%s)", ip, agent)
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=WEB_SIGNUP_REFUSED)
+    if await otp_guard.ip_over_limit(db, ip):
+        logger.warning("[OTP] Plafond par IP atteint (ip=%s, ua=%s, client=%s)", ip, agent, kind)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Trop de demandes de code depuis ce réseau — réessaie dans un moment.",
+        )
+    logger.info("[OTP] Demande de code (ip=%s, ua=%s, client=%s)", ip, agent, kind)
     try:
         expires_in = otp_service.generate_and_send_otp(db, payload.phone, payload.channel)
     except otp_service.OTPRateLimitError as exc:
@@ -218,6 +246,9 @@ async def verify_phone_otp(
     db: Session = Depends(get_db),
     request: Request = None,
 ):
+    if _client_kind(request) == "web" and not _phone_has_account(db, payload.phone):
+        # Même règle à la vérification : le web ne crée jamais de compte.
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=WEB_SIGNUP_REFUSED)
     try:
         user = otp_service.verify_otp(db, payload.phone, payload.code)
         # Inscription en un écran (maquette « 1. Bienvenue et numéro ») : les

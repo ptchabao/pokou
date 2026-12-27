@@ -18,6 +18,7 @@ engine = create_engine("sqlite:///./test_pokou_single_phone.db", connect_args={"
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 APP = {"X-Pokou-Crypto": "2"}
+WEB = {"X-Pokou-Crypto": ""}  # officine, page de suppression : pas d'en-tête de l'app
 
 
 def _db():
@@ -78,7 +79,8 @@ def test_un_nouveau_telephone_deconnecte_l_ancien(client):
 
 
 def test_le_web_et_la_console_ne_sont_pas_fermes(client):
-    web = _login(client, "+22890600002")  # officine : pas d'en-tête de l'app
+    _login(client, "+22890600002", APP)  # le compte naît dans l'application
+    web = _login(client, "+22890600002", WEB)  # officine : pas d'en-tête de l'app
     with TestingSessionLocal() as db:
         db.query(User).filter(User.id == web["user"]["id"]).update({User.role: UserRole.ADMIN})
         db.commit()
@@ -92,7 +94,7 @@ def test_le_web_et_la_console_ne_sont_pas_fermes(client):
 
 def test_une_connexion_web_ne_deconnecte_pas_le_telephone(client):
     phone = _login(client, "+22890600003", APP)
-    _login(client, "+22890600003")
+    _login(client, "+22890600003", WEB)
     assert client.get("/api/v1/auth/me", headers=_bearer(phone)).status_code == 200
 
 

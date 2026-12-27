@@ -274,7 +274,7 @@ def test_une_ancienne_application_ne_peut_plus_ecrire_dans_un_groupe(client):
         "crypto_epoch": group["crypto_epoch"],
     }
     url = f"/api/v1/groups/{group['id']}/messages"
-    old = client.post(url, json=body, headers={**headers, "User-Agent": "Dart/3.5 (dart:io)"})
+    old = client.post(url, json=body, headers={**headers, "User-Agent": "Dart/3.5 (dart:io)", "X-Pokou-Crypto": ""})
     assert old.status_code == 426
     current = client.post(
         url,

@@ -88,3 +88,36 @@ def _rate_limit_per_test(request, monkeypatch):
     original = rate_limit.client_key
     test_id = request.node.nodeid
     monkeypatch.setattr(rate_limit, "client_key", lambda req: f"{original(req)}|{test_id}")
+
+
+# Les clients de test se présentent comme l'APPLICATION (en-tête
+# X-Pokou-Crypto) : depuis le 27 déc. 2026, seule l'application crée un compte
+# par code SMS. Un test qui simule un client web passe `{"X-Pokou-Crypto": ""}`.
+import starlette.testclient as _starlette_testclient
+
+_original_testclient_init = _starlette_testclient.TestClient.__init__
+
+
+def _testclient_init_as_app(self, *args, headers=None, **kwargs):
+    merged = {"X-Pokou-Crypto": "2"}
+    merged.update(headers or {})
+    _original_testclient_init(self, *args, headers=merged, **kwargs)
+
+
+_starlette_testclient.TestClient.__init__ = _testclient_init_as_app
+
+
+import pytest as _pytest
+
+
+@_pytest.fixture(autouse=True)
+def _otp_ip_counters_reset():
+    """Le plafond de codes par IP (otp_guard) compte en mémoire pendant les
+    tests, et tous les clients de test partagent la même adresse : il repart
+    de zéro à chaque test."""
+    from app.services.auth import otp_guard
+
+    otp_guard._redis_checked, otp_guard._redis = True, None
+    otp_guard._local.clear()
+    yield
+    otp_guard._local.clear()
