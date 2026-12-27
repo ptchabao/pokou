@@ -17,6 +17,8 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "dashboard.view": "Voir le tableau de bord",
   "users.view": "Voir les utilisateurs",
   "users.manage": "Gérer les comptes (suspendre, déconnecter, supprimer…)",
+  "otp.view": "Voir les codes de connexion demandés",
+  "otp.manage": "Débloquer un numéro (codes de connexion)",
   "team.view": "Voir l'équipe",
   "team.manage": "Gérer l'équipe et les rôles",
   "reports.view": "Voir les signalements",

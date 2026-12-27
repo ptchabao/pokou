@@ -103,10 +103,15 @@ def _describe(exc: Exception) -> str:
     return f"{type(exc).__name__}: {exc}"
 
 
-def start(db: Session, phone: str, channel: str = "sms", locale: str = "fr") -> bool:
-    """Demande à Twilio d'envoyer un code. `True` si Twilio l'a accepté."""
+def start(db: Session, phone: str, channel: str = "sms", locale: str = "fr", receipt: Optional[dict] = None) -> bool:
+    """Demande à Twilio d'envoyer un code. `True` si Twilio l'a accepté.
+
+    `receipt`, s'il est fourni, reçoit `sid` (la vérification `VE…`) ou
+    `error` (la réponse de Twilio) pour le journal des demandes de code."""
     sid = service_sid(db)
     if not sid:
+        if receipt is not None:
+            receipt["error"] = "Service Verify introuvable"
         return False
     try:
         response = httpx.post(
@@ -118,8 +123,15 @@ def start(db: Session, phone: str, channel: str = "sms", locale: str = "fr") -> 
         response.raise_for_status()
     except Exception as exc:  # noqa: BLE001
         logger.error("[Verify] Envoi refusé pour %s (canal %s) — %s", _e164(phone), channel, _describe(exc))
+        if receipt is not None:
+            receipt["error"] = _describe(exc)[:255]
         return False
     logger.info("[Verify] Code envoyé par Twilio Verify à %s (canal %s)", _e164(phone), channel)
+    if receipt is not None:
+        try:
+            receipt["sid"] = response.json().get("sid")
+        except Exception:  # noqa: BLE001
+            pass
     return True
 
 
@@ -157,3 +169,32 @@ def check(db: Session, phone: str, code: str) -> Optional[bool]:
         )
         return None
     return response.json().get("status") == "approved"
+
+
+def attempts_for(phone: str, since: Optional[str] = None) -> list[dict]:
+    """Les tentatives d'envoi Verify vers ce numéro (API Attempts), pour la
+    console : canal, état de remise, code d'erreur, opérateur. Appelée À LA
+    DEMANDE seulement (bouton « Voir chez Twilio »), jamais en masse.
+
+    Lève en cas d'échec : la console affiche l'erreur."""
+    params = {"ChannelData.To": _e164(phone), "PageSize": 50}
+    if since:
+        params["DateCreatedAfter"] = since
+    response = httpx.get(f"{VERIFY_BASE}/Attempts", params=params, auth=_auth(), timeout=15)
+    response.raise_for_status()
+    out = []
+    for item in response.json().get("attempts", []) or []:
+        data = item.get("channel_data") or {}
+        out.append({
+            "sid": item.get("sid"),
+            "verification_sid": item.get("verification_sid"),
+            "date_created": item.get("date_created"),
+            "channel": item.get("channel"),
+            "conversion_status": item.get("conversion_status"),
+            "status": data.get("message_status") or data.get("status"),
+            "error_code": data.get("error_code"),
+            "carrier": data.get("carrier") or data.get("carrier_name"),
+            "mcc": data.get("mcc"),
+            "mnc": data.get("mnc"),
+        })
+    return out

@@ -14,6 +14,7 @@ from app.models.auth import (  # noqa: F401
     WSTicket,
     ActionToken,
     PhoneOTP,
+    OtpRequestLog,
     DeviceToken,
     DeviceKeyBundle,
     OneTimePrekey,

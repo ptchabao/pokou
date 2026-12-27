@@ -8,6 +8,7 @@ core/distributed_lock.py) :
 - purge des statuts expirés (24 h) et de leurs médias orphelins ;
 - purge des évènements de synchronisation de plus de 30 jours ;
 - relecture des paiements PayGate encore en attente (toutes les 2 minutes).
+- purge du journal des demandes de code de plus de 90 jours.
 """
 import asyncio
 import logging
@@ -67,6 +68,7 @@ class Scheduler:
             asyncio.create_task(self._honam_dossier_loop()),
             asyncio.create_task(self._assime_expiry_reminders_loop()),
             asyncio.create_task(self._paygate_reconcile_loop()),
+            asyncio.create_task(self._otp_journal_purge_loop()),
         ]
 
     async def stop(self):
@@ -389,6 +391,31 @@ class Scheduler:
         db = SessionLocal()
         try:
             return purge_old_sync_events(db)
+        finally:
+            db.close()
+
+    #: Intervalle entre deux purges du journal des demandes de code.
+    OTP_JOURNAL_PURGE_INTERVAL_SECONDS = 6 * 3600
+
+    async def _otp_journal_purge_loop(self):
+        """Supprime les lignes du journal des demandes de code de plus de
+        90 jours (voir services/auth/otp_journal.py)."""
+        await self._sleep_interval(1800)
+        while not self.stop_event.is_set():
+            try:
+                purged = await asyncio.to_thread(self._purge_otp_journal)
+                if purged:
+                    logger.info("[OTP_JOURNAL_PURGE] %d demande(s) de code purgée(s)", purged)
+            except Exception as exc:
+                logger.error("OTP journal purge error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(self.OTP_JOURNAL_PURGE_INTERVAL_SECONDS)
+
+    def _purge_otp_journal(self) -> int:
+        from app.services.auth.otp_journal import purge_old
+
+        db = SessionLocal()
+        try:
+            return purge_old(db)
         finally:
             db.close()
 

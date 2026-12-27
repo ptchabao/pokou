@@ -357,7 +357,7 @@ def login_send_code(phone: str = Form(...), db: Session = Depends(get_db)):
 
     try:
         normalized = otp_service.normalize_phone(phone)
-        otp_service.generate_and_send_otp(db, normalized)
+        otp_service.generate_and_send_otp(db, normalized, purpose="site_login")
     except otp_service.OTPRateLimitError as exc:
         return _login_form(str(exc), phone)
     except otp_service.OTPInvalidError as exc:

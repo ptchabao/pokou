@@ -12,6 +12,7 @@ import {
   IconChevronRight,
   IconCreditCard,
   IconDashboard,
+  IconDeviceMobileMessage,
   IconFirstAidKit,
   IconFlag,
   IconHistory,
@@ -43,6 +44,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   ] },
   { group: "Communauté", items: [
     { title: "Utilisateurs", url: "/users/", icon: IconUsers, perm: "users.view" },
+    { title: "Codes de connexion", url: "/codes/", icon: IconDeviceMobileMessage, perm: "otp.view" },
     { title: "Signalements", url: "/reports/", icon: IconFlag, perm: "reports.view", items: [
       { title: "À traiter", url: "/reports/" },
       { title: "Sanctionnés", url: "/reports/sanctionnes/" },

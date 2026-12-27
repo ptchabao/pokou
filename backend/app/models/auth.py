@@ -144,6 +144,64 @@ class PhoneOTP(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
 
+class OtpRequestLog(Base):
+    """Journal durable des demandes de code de connexion : une ligne par
+    demande, acceptée OU refusée, conservée 90 jours (purge planifiée, voir
+    services/auth/otp_journal.py).
+
+    Pourquoi une table à part plutôt que `phone_otps` : une ligne `PhoneOTP`
+    n'existe que pour une demande ACCEPTÉE, ne dit ni le canal ni la
+    réponse de Twilio, et le déblocage depuis la console la neutralise.
+    Le support doit pouvoir répondre à « je ne reçois jamais le code »
+    avec des faits : combien de demandes, par quel canal, ce que Twilio a
+    répondu, et si un code a fini par être saisi.
+
+    Le code n'y figure JAMAIS, ni son empreinte, ni rien qui permette de le
+    retrouver."""
+    __tablename__ = "otp_request_log"
+
+    id = Column(Integer, primary_key=True, index=True)
+    phone = Column(String(32), nullable=False, index=True)
+    #: Le compte qui porte ce numéro, s'il existait à la demande (ou dès sa
+    #: création, à la première vérification réussie). SET NULL : le journal
+    #: survit à la suppression définitive d'une ligne `users`.
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    #: Pays ISO-2 déduit de l'indicatif (TG, CI…), pour les filtres.
+    country = Column(String(2), nullable=True, index=True)
+    #: login, phone_change, site_login, courier_wallet.
+    purpose = Column(String(20), nullable=False, default="login")
+    #: Le canal demandé par l'appli : both, sms, whatsapp, call.
+    requested_channel = Column(String(16), nullable=True)
+    #: Le canal réellement emprunté : verify-sms, verify-call,
+    #: verify-whatsapp, pokou-sms, pokou-whatsapp, pokou-sms+whatsapp,
+    #: demo (compte de revue, rien n'est envoyé) ou « refused ».
+    channel_used = Column(String(24), nullable=False)
+    #: Motif d'un refus : rate_limit, locked, resend_too_soon,
+    #: call_unavailable.
+    refusal_reason = Column(String(24), nullable=True)
+    #: Identifiant Twilio : `SM…` (message) ou `VE…` (vérification Verify).
+    provider_sid = Column(String(64), nullable=True)
+    #: Twilio a-t-il accepté l'envoi ? (Remis ou non au téléphone : à relire
+    #: chez Twilio, à la demande, depuis la console.)
+    send_ok = Column(Boolean, nullable=True)
+    #: Réponse d'erreur de Twilio (code et message), jamais le code envoyé.
+    error = Column(String(255), nullable=True)
+    #: pending, verified, wrong_code, superseded, refused. « Expiré » se
+    #: déduit à la lecture : pending ou wrong_code passé `expires_at`.
+    outcome = Column(String(16), nullable=False, default="pending")
+    wrong_attempts = Column(Integer, nullable=False, default=0)
+    last_attempt_at = Column(DateTime, nullable=True)
+    verified_at = Column(DateTime, nullable=True)
+    expires_at = Column(DateTime, nullable=True)
+    #: La ligne `phone_otps` créée par cette demande (sans clé étrangère :
+    #: les deux tables vivent chacune leur vie).
+    phone_otp_id = Column(Integer, nullable=True, index=True)
+    #: Ligne reprise de l'historique `phone_otps` à la mise en service du
+    #: journal : date, numéro, consommé ou non — canal inconnu.
+    backfilled = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
+
+
 class DeviceToken(Base):
     """Pokou — jeton FCM d'un appareil, pour les notifications push quand
     l'app est fermée/en arrière-plan (le WebSocket ne fonctionne que tant

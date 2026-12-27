@@ -76,7 +76,7 @@ async def request_phone_change(
     user = _me(db, current_user)
     phone = _normalized_free_number(db, user, payload.new_phone)
     try:
-        expires_in = otp_service.generate_and_send_otp(db, phone)
+        expires_in = otp_service.generate_and_send_otp(db, phone, purpose="phone_change")
     except otp_service.OTPRateLimitError as exc:
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(exc)) from exc
     except otp_service.OTPInvalidError as exc:

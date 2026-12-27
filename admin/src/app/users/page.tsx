@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { ConsoleShell } from "@/components/console-shell"
 import { SimpleTable } from "@/components/simple-table"
 import { ReasonDialog } from "@/components/reason-dialog"
+import { OtpUserCard } from "@/components/otp-user-card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -185,6 +186,12 @@ export default function UsersPage() {
                   ))
                 )}
               </div>
+              {d.phone && can("otp.view") && (
+                <>
+                  <Separator />
+                  <OtpUserCard phone={d.phone} />
+                </>
+              )}
               <Separator />
               <div className="grid grid-cols-2 gap-y-1">
                 {Object.entries(d.stats).map(([k, v]) => (

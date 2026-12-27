@@ -13,6 +13,7 @@ services/auth/otp_service.py).
 import logging
 import re
 from datetime import datetime
+from typing import Optional
 
 import httpx
 from sqlalchemy.orm import Session
@@ -23,6 +24,7 @@ logger = logging.getLogger(__name__)
 settings = get_settings()
 
 TWILIO_MESSAGES_URL = "https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json"
+TWILIO_MESSAGE_URL = "https://api.twilio.com/2010-04-01/Accounts/{account}/Messages/{sid}.json"
 
 
 def twilio_configured() -> bool:
@@ -33,13 +35,18 @@ def twilio_configured() -> bool:
     )
 
 
-def _send_via_twilio(to: str, text: str) -> bool:
+def _send_via_twilio(to: str, text: str, receipt: Optional[dict] = None) -> bool:
     """Un SMS par l'API Messages de Twilio. Renvoie `True` si Twilio l'a
-    accepté (HTTP 201). Le texte n'est jamais journalisé : il porte le code."""
+    accepté (HTTP 201). Le texte n'est jamais journalisé : il porte le code.
+
+    `receipt`, s'il est fourni, reçoit le `sid` du message (`SM…`) ou
+    l'`error` de Twilio, pour le journal des demandes de code."""
+    receipt = receipt if receipt is not None else {}
     s = get_settings()
     destination = "+" + _gateway_msisdn(to)
     if destination == "+":
         logger.error("[SMS] Numéro inexploitable, envoi Twilio abandonné (reçu: %r)", to)
+        receipt["error"] = "Numéro inexploitable"
         return False
     data = {"To": destination, "Body": text}
     # Un service de messagerie choisit lui-même l'expéditeur selon le pays ;
@@ -55,8 +62,9 @@ def _send_via_twilio(to: str, text: str) -> bool:
             auth=(s.twilio_account_sid, s.twilio_auth_token),
             timeout=15,
         )
-    except Exception:
+    except Exception as exc:
         logger.exception("[SMS] Twilio injoignable pour %s", destination)
+        receipt["error"] = f"Twilio injoignable : {type(exc).__name__}"
         return False
     if response.status_code >= 400:
         try:
@@ -67,21 +75,51 @@ def _send_via_twilio(to: str, text: str) -> bool:
             "[SMS] Twilio a refusé le message pour %s — HTTP %s, code=%s, message=%s",
             destination, response.status_code, body.get("code"), body.get("message"),
         )
+        receipt["error"] = f"HTTP {response.status_code}, code={body.get('code')}, message={body.get('message')}"[:255]
         return False
     try:
         sid = response.json().get("sid")
     except Exception:
         sid = None
     logger.info("[SMS] Accepté par Twilio pour %s — sid=%s", destination, sid)
+    receipt["sid"] = sid
     return True
 
 
-def send_sms(db: Session, to: str, text: str, from_sender: str) -> bool:
+def send_sms(db: Session, to: str, text: str, from_sender: str, receipt: Optional[dict] = None) -> bool:
     """Le SMS part par Twilio, et seulement par lui : aucune autre passerelle."""
     if not twilio_configured():
         logger.error("[SMS] Twilio n'est pas configuré : SMS non envoyé à %s", _gateway_msisdn(to))
+        if receipt is not None:
+            receipt["error"] = "Twilio n'est pas configuré"
         return False
-    return _send_via_twilio(to, text)
+    return _send_via_twilio(to, text, receipt)
+
+
+def message_status(sid: str) -> dict:
+    """L'état de remise d'un message Twilio (`SM…`), relu À LA DEMANDE depuis
+    la console (bouton « Voir chez Twilio »). Ne renvoie jamais le corps du
+    message : il porte le code. Lève en cas d'échec."""
+    s = get_settings()
+    response = httpx.get(
+        TWILIO_MESSAGE_URL.format(account=s.twilio_account_sid, sid=sid),
+        auth=(s.twilio_account_sid, s.twilio_auth_token),
+        timeout=15,
+    )
+    response.raise_for_status()
+    body = response.json()
+    return {
+        "sid": body.get("sid") or sid,
+        "status": body.get("status"),
+        "error_code": body.get("error_code"),
+        "error_message": body.get("error_message"),
+        "date_created": body.get("date_created"),
+        "date_sent": body.get("date_sent"),
+        "date_updated": body.get("date_updated"),
+        "from": body.get("from"),
+        "num_segments": body.get("num_segments"),
+        "price": body.get("price"),
+    }
 
 
 def _gateway_msisdn(number: str) -> str:

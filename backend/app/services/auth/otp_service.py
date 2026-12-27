@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.models import User, PhoneOTP
-from app.services.auth import twilio_verify
+from app.services.auth import otp_journal, twilio_verify
 from app.services.notifications import sms_service, whatsapp_service
 from app.services.settings_service import get_setting
 from app.core.security import hash_password, verify_password
@@ -199,14 +199,26 @@ def _direct_sms(db: Session, phone: str) -> bool:
     return any(phone.startswith(p) for p in prefixes) and sms_service.twilio_configured()
 
 
-def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") -> int:
+def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both", purpose: str = "login") -> int:
     """Returns the TTL in seconds. Raises OTPRateLimitError if this phone
     has requested too many codes recently.
 
     `channel` choisit la voie de livraison — voir OTP_CHANNELS. Un canal
     inconnu est traité comme « both » plutôt que rejeté : un code qui part
-    trop largement reste préférable à une connexion impossible."""
+    trop largement reste préférable à une connexion impossible.
+
+    Chaque demande, acceptée ou refusée, laisse une ligne dans le journal
+    des demandes de code (otp_journal) — jamais le code. `purpose` y dit
+    d'où vient la demande (login, phone_change, site_login,
+    courier_wallet)."""
     phone = normalize_phone(raw_phone)
+    requested_channel = channel
+
+    def refuse(reason: str, error: Optional[str] = None) -> None:
+        otp_journal.record_refusal(
+            db, phone, purpose=purpose, requested_channel=requested_channel, reason=reason, error=error,
+        )
+
     # Le numéro de démonstration des stores n'envoie aucun SMS : la limite de
     # demandes (qui protège la facture d'envoi) ne le concerne pas. Sans
     # cette exception, l'équipe de vérification d'Apple, qui se connecte et
@@ -215,16 +227,27 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
     review = is_review_phone(phone)
 
     since = datetime.utcnow() - timedelta(minutes=RATE_LIMIT_WINDOW_MINUTES)
+    # Les codes neutralisés par le support (« Débloquer ce numéro ») ne
+    # comptent plus : c'est tout l'objet du déblocage.
     recent_count = (
         db.query(PhoneOTP)
-        .filter(PhoneOTP.phone == phone, PhoneOTP.created_at >= since)
+        .filter(
+            PhoneOTP.phone == phone,
+            PhoneOTP.created_at >= since,
+            PhoneOTP.code_hash != otp_journal.NEUTRALIZED_MARKER,
+        )
         .count()
     )
     if recent_count >= RATE_LIMIT_MAX_REQUESTS and not review:
+        refuse("rate_limit")
         raise OTPRateLimitError(
             f"Trop de demandes de code pour ce numéro — réessayez dans {RATE_LIMIT_WINDOW_MINUTES} minutes."
         )
-    _ensure_not_locked(db, phone)
+    try:
+        _ensure_not_locked(db, phone)
+    except OTPRateLimitError:
+        refuse("locked")
+        raise
     # Seul un code ENCORE EN ATTENTE impose le délai : après une connexion
     # réussie, se reconnecter aussitôt (autre appareil) reste possible.
     last = (
@@ -239,6 +262,7 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
         and (datetime.utcnow() - last[0]).total_seconds() < RESEND_MIN_SECONDS
     ):
         wait = RESEND_MIN_SECONDS - int((datetime.utcnow() - last[0]).total_seconds())
+        refuse("resend_too_soon")
         raise OTPRateLimitError(f"Patientez {wait} s avant de redemander un code.")
 
     # Compte de démonstration pour la revue des stores : code FIXE, aucun SMS.
@@ -267,33 +291,45 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
     # Indicatifs « SMS POKOU » : le code SMS ne passe pas par Verify. L'appel
     # et WhatsApp, eux, restent chez Verify (seul à savoir les faire).
     direct = channel in ("both", "sms") and not is_review and _direct_sms(db, phone)
+    verify_error = None
     if not is_review and not direct and twilio_verify.configured():
         # « call » : Twilio Verify lit le code à voix haute (INS-2, « Recevoir
         # le code par appel »). Sans Verify, pas d'appel possible (plus bas).
         verify_channel = channel if channel in ("whatsapp", "call") else "sms"
-        started = twilio_verify.start(db, phone, verify_channel)
+        receipt: dict = {}
+        started = twilio_verify.start(db, phone, verify_channel, receipt=receipt)
         if not started and verify_channel == "whatsapp" and not whatsapp_service.available():
             # WhatsApp n'est branché ni chez Verify ni ailleurs : le renvoi
             # « par WhatsApp » repart par SMS au lieu de créer un code que
             # personne ne recevrait (et qui deviendrait le seul accepté).
             logger.warning("[OTP] WhatsApp indisponible pour %s : renvoi par SMS (Verify)", phone)
             verify_channel = "sms"
-            started = twilio_verify.start(db, phone, verify_channel)
+            receipt = {}
+            started = twilio_verify.start(db, phone, verify_channel, receipt=receipt)
         if started:
-            db.add(PhoneOTP(
+            verify_row = PhoneOTP(
                 phone=phone,
                 code_hash=VERIFY_MARKER,
                 expires_at=datetime.utcnow() + timedelta(seconds=twilio_verify.CODE_TTL_SECONDS),
-            ))
+            )
+            db.add(verify_row)
             db.commit()
             logger.info("[OTP] Code confié à Twilio Verify pour %s (canal: %s)", phone, verify_channel)
+            otp_journal.record_request(
+                db, phone, purpose=purpose, requested_channel=requested_channel,
+                channel_used=f"verify-{verify_channel}", provider_sid=receipt.get("sid"), send_ok=True,
+                phone_otp_id=verify_row.id, expires_at=verify_row.expires_at,
+            )
             return ttl_seconds
         if channel == "call":
+            refuse("provider_refused", receipt.get("error"))
             raise OTPInvalidError("L'appel n'est pas disponible pour le moment. Réessaie par SMS.")
+        verify_error = receipt.get("error") or "refus de Twilio Verify"
         logger.warning("[OTP] Twilio Verify indisponible pour %s : code Pokou par SMS", phone)
     elif channel == "call" and not is_review:
         # Pas de Verify : aucune voie d'appel vocal, et ne PAS retomber sur
         # un SMS que la personne n'a pas demandé.
+        refuse("call_unavailable")
         raise OTPInvalidError("L'appel n'est pas disponible pour le moment. Réessaie par SMS.")
 
     validity = REVIEW_OTP_TTL_MINUTES * 60 if is_review else OTP_CODE_VALIDITY_SECONDS
@@ -304,7 +340,11 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
     )
     db.add(otp)
     db.commit()
+    otp_id, otp_expires_at = otp.id, otp.expires_at
 
+    channel_used = "demo"
+    sms_receipt: dict = {}
+    send_ok: Optional[bool] = None
     if not is_review:
         # Ni SMS ni WhatsApp pour un numéro de démonstration : il n'appartient
         # à personne, et l'envoi ne ferait que payer un message vers un
@@ -314,10 +354,24 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both") ->
             # Même règle sans Verify : pas de voie WhatsApp, le code part par SMS.
             logger.warning("[OTP] WhatsApp indisponible pour %s : code envoyé par SMS", phone)
             channel = "sms"
+        routes = []
         if channel != "whatsapp":
-            sms_service.send_sms(db, phone, _otp_message(code), get_settings().sms_sender_id)
+            send_ok = bool(sms_service.send_sms(
+                db, phone, _otp_message(code), get_settings().sms_sender_id, receipt=sms_receipt,
+            ))
+            routes.append("sms")
         if channel != "sms" and whatsapp_service.available():
             _send_whatsapp_otp(phone, code)
+            routes.append("whatsapp")
+        channel_used = "pokou-" + ("+".join(routes) or "aucun")
+
+    errors = [f"Verify : {verify_error}" if verify_error else None, sms_receipt.get("error")]
+    otp_journal.record_request(
+        db, phone, purpose=purpose, requested_channel=requested_channel, channel_used=channel_used,
+        provider_sid=sms_receipt.get("sid"), send_ok=send_ok,
+        error="; ".join(e for e in errors if e) or None,
+        phone_otp_id=otp_id, expires_at=otp_expires_at,
+    )
 
     # Le code n'est JAMAIS journalisé, nulle part, dans aucun environnement.
     #
@@ -385,7 +439,12 @@ def _accept_kory_invites(db: Session, user: User) -> None:
 
 
 def verify_otp(db: Session, raw_phone: str, code: str) -> User:
-    return get_or_create_user_by_phone(db, consume_otp(db, raw_phone, code))
+    phone = consume_otp(db, raw_phone, code)
+    user = get_or_create_user_by_phone(db, phone)
+    # Le compte vient peut-être de naître : ses demandes de code s'y
+    # rattachent dans le journal.
+    otp_journal.attach_user(db, phone, user.id)
+    return user
 
 
 def consume_otp(db: Session, raw_phone: str, code: str) -> str:
@@ -420,21 +479,30 @@ def consume_otp(db: Session, raw_phone: str, code: str) -> str:
         if row.attempts < MAX_VERIFY_ATTEMPTS
     ]
     if not pending:
+        otp_journal.record_no_valid_code(db, phone)
         raise OTPInvalidError("Code invalide ou expiré — redemandez un code.")
     # Le compteur d'essais est porté par le code le plus récent.
     otp = pending[0]
+    pending_ids = [row.id for row in pending]
+    otp_id = otp.id
 
     correct = False
     verify_down = False
-    if any(row.code_hash == VERIFY_MARKER for row in pending):
+    # La demande dont le code a été accepté, pour le journal.
+    matched_id = None
+    verify_rows = [row for row in pending if row.code_hash == VERIFY_MARKER]
+    if verify_rows:
         verdict = twilio_verify.check(db, phone, (code or "").strip())
         verify_down = verdict is None
         correct = bool(verdict)
+        if correct:
+            matched_id = verify_rows[0].id
     if not correct:
-        correct = any(
-            row.code_hash != VERIFY_MARKER and verify_password(code, row.code_hash)
-            for row in pending
-        )
+        for row in pending:
+            if row.code_hash != VERIFY_MARKER and verify_password(code, row.code_hash):
+                correct = True
+                matched_id = row.id
+                break
     if not correct and verify_down:
         # Twilio injoignable : ni un succès ni une erreur de la personne.
         raise OTPInvalidError("Vérification momentanément impossible — réessayez dans un instant.")
@@ -442,6 +510,7 @@ def consume_otp(db: Session, raw_phone: str, code: str) -> str:
     if not correct:
         otp.attempts += 1
         db.commit()
+        otp_journal.record_wrong_code(db, phone, otp_id)
         # Le nombre d'essais restants, comme le demande l'état « erreur avec
         # essais restants » du composant de saisie (section 7.6). Il ne dit
         # rien du code lui-même.
@@ -459,5 +528,6 @@ def consume_otp(db: Session, raw_phone: str, code: str) -> str:
     for row in pending:
         row.consumed_at = datetime.utcnow()
     db.commit()
+    otp_journal.record_verified(db, phone, matched_id, pending_ids)
 
     return phone
