@@ -102,6 +102,9 @@ final class ShareViewController: UIViewController {
             self?.store(text: text, at: index)
           } else if let data = data as? Data, let text = String(data: data, encoding: .utf8) {
             self?.store(text: text, at: index)
+          } else if let url = data as? URL, url.isFileURL {
+            // Un fichier .txt de l'app Fichiers : un fichier, pas un texte.
+            self?.copy(url, suggested: provider.suggestedName, kind: "file", index: index, folder: folder)
           }
           group.leave()
         }
