@@ -20267,4 +20267,123 @@ class LEn extends L {
   String watchRepliesMax(int count) {
     return '$count replies at most';
   }
+
+  @override
+  String get shareInTitle => 'Send to…';
+
+  @override
+  String get shareInMyStatus => 'My status';
+
+  @override
+  String get shareInMyStatusSubtitle => 'Post as a status for 24 h';
+
+  @override
+  String get shareInGroups => 'Groups';
+
+  @override
+  String get shareInGroupsBlockedByParent =>
+      'Groups are turned off by your parent.';
+
+  @override
+  String get shareInContactNotToGroup =>
+      'A contact card can\'t go to a group: every member would see the number.';
+
+  @override
+  String get shareInChooseHint => 'Choose up to 5 chats';
+
+  @override
+  String shareInSendTo(String names) {
+    return 'Send to $names';
+  }
+
+  @override
+  String shareInSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sent to $count chats.',
+      one: 'Sent to 1 chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Could not send to $count chats.',
+      one: 'Could not send to 1 chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files are over 25 MB and won\'t be sent.',
+      one: '1 file is over 25 MB and won\'t be sent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '30 files at most: $count files were left out.',
+      one: '30 files at most: 1 file was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInTextTruncated =>
+      'The text was over 4,000 characters and has been shortened.';
+
+  @override
+  String get shareInNothingToSend =>
+      'Nothing to send: every file is over 25 MB.';
+
+  @override
+  String get shareInCaptionHint => 'Add a caption…';
+
+  @override
+  String get shareInMessageHint => 'Write your message…';
+
+  @override
+  String get shareInEncryptionBlocked =>
+      'End-to-end encryption couldn\'t be guaranteed for one chat, so nothing was sent there.';
+
+  @override
+  String shareInFilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInContactCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contact cards',
+      one: '1 contact card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInNoContactInCard =>
+      'This card has no phone number: nothing to send.';
+
+  @override
+  String get shareInNoResults => 'No chat matches.';
 }

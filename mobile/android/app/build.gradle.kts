@@ -126,6 +126,12 @@ dependencies {
     // tirées par Flutter et les séparer n'apporterait rien.
     implementation("androidx.core:core-ktx:1.13.1")
 
+    // Raccourcis de partage (les discussions récentes en tête de la feuille
+    // de partage) : ShortcutManagerCompat vient de `core` ; ceci ajoute le
+    // service de compatibilité qui les montre sur Android 9 et avant.
+    // Apache-2.0, AndroidX.
+    implementation("androidx.sharetarget:sharetarget:1.2.0")
+
     // La montre Wear OS compagnon (voir docs/montres.md) : Data Layer —
     // DataClient pour l'instantané, MessageClient pour les actions,
     // CapabilityClient pour savoir si Pokou est installé sur la montre.

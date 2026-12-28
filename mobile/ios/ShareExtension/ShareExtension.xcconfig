@@ -1,0 +1,8 @@
+// L'extension de partage porte la version de l'application (App Store
+// Connect refuse une extension dont la version diffère) : celle que Flutter
+// écrit dans Generated.xcconfig à chaque build. Comme la montre, et SANS les
+// réglages CocoaPods de Runner : l'extension ne lie ni Flutter ni aucun pod.
+#include? "../Flutter/Generated.xcconfig"
+
+MARKETING_VERSION = $(FLUTTER_BUILD_NAME)
+CURRENT_PROJECT_VERSION = $(FLUTTER_BUILD_NUMBER)

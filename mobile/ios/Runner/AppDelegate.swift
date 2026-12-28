@@ -31,6 +31,11 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouNotificationActions") {
       PokouNotificationActions.shared.register(messenger: registrar.messenger())
     }
+    // Le partage reçu (extension ShareExtension) : la discussion choisie,
+    // les fichiers écartés, et les suggestions de partage.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PokouShareTarget") {
+      ShareTargetBridge.shared.register(messenger: registrar.messenger())
+    }
     // Après les greffons : Firebase Messaging vient de se poser en délégué
     // du centre de notifications, on se place devant lui.
     PokouNotificationActions.shared.takeOverDelegate()

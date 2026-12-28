@@ -20381,4 +20381,123 @@ class LFr extends L {
   String watchRepliesMax(int count) {
     return '$count réponses au plus';
   }
+
+  @override
+  String get shareInTitle => 'Envoyer à…';
+
+  @override
+  String get shareInMyStatus => 'Mon statut';
+
+  @override
+  String get shareInMyStatusSubtitle => 'Publier en statut pendant 24 h';
+
+  @override
+  String get shareInGroups => 'Groupes';
+
+  @override
+  String get shareInGroupsBlockedByParent =>
+      'Les groupes sont désactivés par ton parent.';
+
+  @override
+  String get shareInContactNotToGroup =>
+      'Une fiche contact ne part pas dans un groupe : son numéro y serait vu de tous les membres.';
+
+  @override
+  String get shareInChooseHint => 'Choisis jusqu\'à 5 discussions';
+
+  @override
+  String shareInSendTo(String names) {
+    return 'Envoyer à $names';
+  }
+
+  @override
+  String shareInSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Envoyé à $count discussions.',
+      one: 'Envoyé à 1 discussion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Envoi impossible vers $count discussions.',
+      one: 'Envoi impossible vers 1 discussion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers dépassent 25 Mo : ils ne seront pas envoyés.',
+      one: '1 fichier dépasse 25 Mo : il ne sera pas envoyé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '30 fichiers au plus : $count fichiers ont été laissés de côté.',
+      one: '30 fichiers au plus : 1 fichier a été laissé de côté.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInTextTruncated =>
+      'Le texte dépassait 4 000 caractères : il a été raccourci.';
+
+  @override
+  String get shareInNothingToSend =>
+      'Rien à envoyer : chaque fichier dépasse 25 Mo.';
+
+  @override
+  String get shareInCaptionHint => 'Ajouter une légende…';
+
+  @override
+  String get shareInMessageHint => 'Écris ton message…';
+
+  @override
+  String get shareInEncryptionBlocked =>
+      'Le chiffrement de bout en bout n\'a pas pu être garanti pour une discussion : rien n\'y a été envoyé.';
+
+  @override
+  String shareInFilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers',
+      one: '1 fichier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInContactCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fiches contact',
+      one: '1 fiche contact',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInNoContactInCard =>
+      'Cette fiche ne contient aucun numéro : rien à envoyer.';
+
+  @override
+  String get shareInNoResults => 'Aucune discussion ne correspond.';
 }

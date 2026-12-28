@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raccourcis de partage (Android Sharing Shortcuts).
+
+     Aucun raccourci statique ici : les discussions récentes sont publiées à
+     l'exécution par share/ShareTargetBridge.kt, avec la catégorie déclarée
+     ci-dessous. Android les montre alors en tête de sa feuille de partage
+     quand le type partagé correspond à l'un de ces types MIME, et un appui
+     ouvre ShareTargetActivity avec l'identifiant du raccourci
+     (Intent.EXTRA_SHORTCUT_ID) : Pokou ouvre directement l'aperçu pour
+     cette discussion. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="com.pokou.pokou.share.ShareTargetActivity">
+        <data android:mimeType="text/plain" />
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="application/*" />
+        <data android:mimeType="*/*" />
+        <category android:name="com.pokou.pokou.category.SHARE_TARGET" />
+    </share-target>
+</shortcuts>

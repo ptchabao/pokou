@@ -134,6 +134,48 @@
                 <data android:scheme="https" android:host="deep.pokou.app" android:pathPrefix="/honam/order/"/>
                 <data android:scheme="https" android:host="deep.pokou.app" android:pathPrefix="/honam/coursier/"/>
             </intent-filter>
+            <!-- Les raccourcis de partage : les discussions récentes en tête
+                 de la feuille de partage d'Android (catégorie déclarée dans
+                 res/xml/shortcuts.xml, raccourcis publiés par
+                 share/ShareTargetBridge.kt). Sur l'activité du lanceur, comme
+                 Android l'exige. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+        <!-- Pokou comme CIBLE DE PARTAGE (Galerie, navigateur, Fichiers,
+             YouTube, Contacts…) : « Pokou » dans la feuille de partage.
+             Une activité de passage, et non MainActivity : elle copie les
+             fichiers hors du fil principal (25 Mo et 30 fichiers au plus),
+             puis rouvre MainActivity dans SA tâche — un seul moteur Flutter,
+             jamais un second dans la tâche de l'application qui partage.
+             Voir share/ShareTargetActivity.kt. -->
+        <activity
+            android:name=".share.ShareTargetActivity"
+            android:exported="true"
+            android:label="Pokou"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:theme="@style/ShareTargetTheme"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <!-- Android 9 et avant : les raccourcis de partage passent par ce
+                 service de compatibilité (androidx.sharetarget). -->
+            <meta-data
+                android:name="android.service.chooser.chooser_target_service"
+                android:value="androidx.sharetarget.ChooserTargetServiceCompat" />
         </activity>
         <!-- Éditeur de recadrage d'image (uCrop), requis par image_cropper.
              Sans cette déclaration, toucher « Rogner » lève une

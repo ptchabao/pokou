@@ -20394,4 +20394,123 @@ class LIt extends L {
   String watchRepliesMax(int count) {
     return 'Al massimo $count risposte';
   }
+
+  @override
+  String get shareInTitle => 'Invia a…';
+
+  @override
+  String get shareInMyStatus => 'Il mio stato';
+
+  @override
+  String get shareInMyStatusSubtitle => 'Pubblica come stato per 24 h';
+
+  @override
+  String get shareInGroups => 'Gruppi';
+
+  @override
+  String get shareInGroupsBlockedByParent =>
+      'I gruppi sono disattivati dal tuo genitore.';
+
+  @override
+  String get shareInContactNotToGroup =>
+      'Una scheda contatto non va in un gruppo: tutti i membri vedrebbero il numero.';
+
+  @override
+  String get shareInChooseHint => 'Scegli fino a 5 chat';
+
+  @override
+  String shareInSendTo(String names) {
+    return 'Invia a $names';
+  }
+
+  @override
+  String shareInSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inviato a $count chat.',
+      one: 'Inviato a 1 chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Invio impossibile verso $count chat.',
+      one: 'Invio impossibile verso 1 chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file superano i 25 MB e non verranno inviati.',
+      one: '1 file supera i 25 MB e non verrà inviato.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Al massimo 30 file: $count file sono stati esclusi.',
+      one: 'Al massimo 30 file: 1 file è stato escluso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInTextTruncated =>
+      'Il testo superava i 4000 caratteri ed è stato accorciato.';
+
+  @override
+  String get shareInNothingToSend =>
+      'Niente da inviare: ogni file supera i 25 MB.';
+
+  @override
+  String get shareInCaptionHint => 'Aggiungi una didascalia…';
+
+  @override
+  String get shareInMessageHint => 'Scrivi il tuo messaggio…';
+
+  @override
+  String get shareInEncryptionBlocked =>
+      'Non è stato possibile garantire la crittografia end-to-end per una chat: lì non è stato inviato nulla.';
+
+  @override
+  String shareInFilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInContactCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede contatto',
+      one: '1 scheda contatto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInNoContactInCard =>
+      'Questa scheda non contiene alcun numero: niente da inviare.';
+
+  @override
+  String get shareInNoResults => 'Nessuna chat corrisponde.';
 }

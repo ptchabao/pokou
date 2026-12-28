@@ -129,6 +129,11 @@ dependencies:
   # Feuille de partage du système — laisse choisir l'application
   # d'envoi au lieu d'imposer WhatsApp (voir core/sharing/).
   share_plus: ^10.1.4
+  # L'inverse : Pokou comme CIBLE de partage (feuille de partage d'Android et
+  # d'iOS). Apache-2.0, maintenu (1.9.0, juin 2026) — et non `share_handler`
+  # (MIT, dernière version iOS en 2024). Voir core/sharing/incoming/ et
+  # docs/partage-entrant.md.
+  receive_sharing_intent: ^1.9.0
   geolocator: ^14.0.2
   sqflite_sqlcipher: ^3.4.1
   gal: ^2.3.3
