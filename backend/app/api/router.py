@@ -14,7 +14,7 @@ from app.api.v1.e2ee_retry import e2ee_retry
 from app.api.v1.notifications import notifications as service_notifications
 from app.api.v1.backup import backup as user_backup
 from app.api.v1.admin import admin as admin_space
-from app.api.v1.admin import admin_config, admin_otp, admin_payments
+from app.api.v1.admin import admin_config, admin_otp, admin_payments, admin_pilotage
 from app.api.v1.admin import accounting as accounting_admin, accounting_ops as accounting_ops_admin
 from app.api.v1.admin import admin_services
 from app.api.v1.admin import projects as admin_projects
@@ -35,6 +35,7 @@ from app.api.v1.honam import honam
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
+from app.api.v1.pilotage import mahizu_webhook
 from app.api.v1.payments import connect as payment_connect
 from app.api.v1.modules import heart_league, hype_train, modules, social_tax, streak_lock, truth_market, vip_room
 from app.api.v1.safety import shield
@@ -96,6 +97,7 @@ for router in (
     admin_config.router,
     admin_payments.router,
     admin_otp.router,
+    admin_pilotage.router,
     accounting_admin.router,
     accounting_ops_admin.router,
     media.router,
@@ -127,6 +129,7 @@ for router in (
     e2ee.router,
     stickers.router,
     payment_webhooks.router,
+    mahizu_webhook.router,
     payment_connect.router,
     country.router,
     banners.router,

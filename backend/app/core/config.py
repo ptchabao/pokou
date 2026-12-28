@@ -204,6 +204,16 @@ class Settings(BaseSettings):
     # profil PayGate (obligatoire pour la consultation du solde).
     paygate_whitelist_ip: str = "169.58.195.18"
 
+    # ── Mahizu, plateforme de pilotage et d'alertes (compte « Pokou
+    # Messenger ») : voir services/mahizu_pilotage et docs/mahizu-pilotage.md.
+    # Sans rapport avec l'intégration Mahizu de l'appli mobile
+    # (MAHIZU_API_BASE_URL côté Flutter). Ces variables sont le REPLI des
+    # réglages de la console (page « Pilotage Mahizu ») ; sans clé nulle
+    # part, l'envoi des indicateurs est désactivé.
+    mahizu_pilotage_api_key: str = ""
+    mahizu_pilotage_webhook_secret: str = ""
+    mahizu_pilotage_base_url: str = "https://mahizu.com/api/v1"
+
     # Domaine public des invitations et liens profonds, servi par l'API.
     public_link_base_url: str = "https://deep.pokou.app"
 

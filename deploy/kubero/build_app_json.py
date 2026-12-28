@@ -58,6 +58,10 @@ if env.get("REPORTS_ENCRYPTION_KEY"):
 for k in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM", "TWILIO_MESSAGING_SERVICE_SID"):
     if env.get(k):
         app_env[k] = env[k]
+# Pilotage Mahizu (facultatif) : repli des réglages de la console.
+for k in ("MAHIZU_PILOTAGE_API_KEY", "MAHIZU_PILOTAGE_WEBHOOK_SECRET"):
+    if env.get(k):
+        app_env[k] = env[k]
 
 # Notifications push (FCM) : allumées dès qu'une clé de compte de service
 # Firebase est fournie — soit en JSON sur une ligne dans secrets.env
