@@ -18,6 +18,8 @@ import 'core/router/app_router.dart';
 import 'core/security/app_lock.dart';
 import 'core/l10n/app_locales.dart';
 import 'core/settings/app_settings.dart';
+import 'core/sharing/incoming/incoming_share_controller.dart';
+import 'core/sharing/incoming/share_shortcuts.dart';
 import 'l10n/app_localizations.dart';
 import 'core/sync/outbox_service.dart';
 import 'core/sync/live_refresh.dart';
@@ -38,6 +40,7 @@ import 'features/settings/presentation/account_pin_reminder.dart';
 import 'features/communities/presentation/community_controller.dart';
 import 'features/calls/presentation/ongoing_call_banner.dart';
 import 'features/modules/verses/verse_controller.dart';
+import 'features/messaging/presentation/share_flow.dart';
 import 'desktop/desktop_main.dart';
 import 'firebase_options.dart';
 
@@ -94,7 +97,23 @@ void main() async {
   // Préchauffer le répertoire de cache pour accélérer la résolution synchrone des médias.
   unawaited(MediaRepository.warmup());
 
-  runApp(const ProviderScope(child: PokouApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        // Le partage reçu d'une autre application : l'écran « Envoyer à… »
+        // et les raccourcis du lanceur (voir core/sharing/incoming/).
+        sharePresenterProvider.overrideWith(
+          (ref) =>
+              (share) => presentIncomingShare(ref, share),
+        ),
+        shareConversationOpenerProvider.overrideWith(
+          (ref) =>
+              (key) => openSharedConversation(ref, key),
+        ),
+      ],
+      child: const PokouApp(),
+    ),
+  );
 }
 
 class PokouApp extends ConsumerWidget {
@@ -166,6 +185,11 @@ class PokouApp extends ConsumerWidget {
     // La montre compagnon (Wear OS, Apple Watch) : inactive sans montre
     // appairée équipée de Pokou — voir core/watch/ et docs/montres.md.
     ref.watch(watchBridgeProvider);
+    // Pokou comme cible de partage (Galerie, navigateur, Fichiers…) : le
+    // contenu reçu attend la connexion et le verrou, puis « Envoyer à… ».
+    // Et les discussions récentes publiées en raccourcis de partage.
+    ref.watch(incomingShareControllerProvider);
+    ref.watch(shareShortcutsProvider);
 
     // La langue : celle choisie dans le profil, ou `null` pour suivre le
     // téléphone. `null` n'est PAS « français » — Flutter résout alors la

@@ -33232,6 +33232,132 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'{count} réponses au plus'**
   String watchRepliesMax(int count);
+
+  /// No description provided for @shareInTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à…'**
+  String get shareInTitle;
+
+  /// No description provided for @shareInMyStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon statut'**
+  String get shareInMyStatus;
+
+  /// No description provided for @shareInMyStatusSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier en statut pendant 24 h'**
+  String get shareInMyStatusSubtitle;
+
+  /// No description provided for @shareInGroups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes'**
+  String get shareInGroups;
+
+  /// No description provided for @shareInGroupsBlockedByParent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les groupes sont désactivés par ton parent.'**
+  String get shareInGroupsBlockedByParent;
+
+  /// No description provided for @shareInContactNotToGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fiche contact ne part pas dans un groupe : son numéro y serait vu de tous les membres.'**
+  String get shareInContactNotToGroup;
+
+  /// No description provided for @shareInChooseHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis jusqu\'à 5 discussions'**
+  String get shareInChooseHint;
+
+  /// No description provided for @shareInSendTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à {names}'**
+  String shareInSendTo(String names);
+
+  /// No description provided for @shareInSentCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Envoyé à 1 discussion.} other{Envoyé à {count} discussions.}}'**
+  String shareInSentCount(int count);
+
+  /// No description provided for @shareInPartial.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Envoi impossible vers 1 discussion.} other{Envoi impossible vers {count} discussions.}}'**
+  String shareInPartial(int count);
+
+  /// No description provided for @shareInTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 fichier dépasse 25 Mo : il ne sera pas envoyé.} other{{count} fichiers dépassent 25 Mo : ils ne seront pas envoyés.}}'**
+  String shareInTooLarge(int count);
+
+  /// No description provided for @shareInTooMany.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{30 fichiers au plus : 1 fichier a été laissé de côté.} other{30 fichiers au plus : {count} fichiers ont été laissés de côté.}}'**
+  String shareInTooMany(int count);
+
+  /// No description provided for @shareInTextTruncated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le texte dépassait 4 000 caractères : il a été raccourci.'**
+  String get shareInTextTruncated;
+
+  /// No description provided for @shareInNothingToSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à envoyer : chaque fichier dépasse 25 Mo.'**
+  String get shareInNothingToSend;
+
+  /// No description provided for @shareInCaptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une légende…'**
+  String get shareInCaptionHint;
+
+  /// No description provided for @shareInMessageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris ton message…'**
+  String get shareInMessageHint;
+
+  /// No description provided for @shareInEncryptionBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le chiffrement de bout en bout n\'a pas pu être garanti pour une discussion : rien n\'y a été envoyé.'**
+  String get shareInEncryptionBlocked;
+
+  /// No description provided for @shareInFilesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 fichier} other{{count} fichiers}}'**
+  String shareInFilesCount(int count);
+
+  /// No description provided for @shareInContactCards.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 fiche contact} other{{count} fiches contact}}'**
+  String shareInContactCards(int count);
+
+  /// No description provided for @shareInNoContactInCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette fiche ne contient aucun numéro : rien à envoyer.'**
+  String get shareInNoContactInCard;
+
+  /// No description provided for @shareInNoResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune discussion ne correspond.'**
+  String get shareInNoResults;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

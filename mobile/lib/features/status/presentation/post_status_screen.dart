@@ -55,9 +55,23 @@ class _AudioDraft {
 /// caméra) avec légende optionnelle. Retourne `true` via `Navigator.pop`
 /// quand la publication a réussi, pour que l'appelant rafraîchisse le feed.
 class PostStatusScreen extends ConsumerStatefulWidget {
-  const PostStatusScreen({super.key, this.start = StatusComposerStart.text});
+  const PostStatusScreen({
+    super.key,
+    this.start = StatusComposerStart.text,
+    this.initialText,
+    this.initialMediaPath,
+    this.initialMediaIsVideo = false,
+  });
 
   final StatusComposerStart start;
+
+  /// Contenu reçu d'une autre application (« Mon statut » dans l'écran
+  /// « Envoyer à… ») : le texte, ou la photo/vidéo, déjà choisis. Le reste
+  /// — style, légende, contrôle des 60 secondes — est celui d'un statut
+  /// composé ici.
+  final String? initialText;
+  final String? initialMediaPath;
+  final bool initialMediaIsVideo;
 
   @override
   ConsumerState<PostStatusScreen> createState() => _PostStatusScreenState();
@@ -105,7 +119,17 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
     ref.read(statusRepositoryProvider).getPrivacy().then((privacy) {
       if (mounted) setState(() => _audience = privacy.audience);
     });
-    if (widget.start != StatusComposerStart.text) {
+    final initialText = widget.initialText?.trim() ?? '';
+    if (initialText.isNotEmpty) _textController.text = initialText;
+    final initialMedia = widget.initialMediaPath;
+    if (initialMedia != null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _usePicked(
+          XFile(initialMedia),
+          video: widget.initialMediaIsVideo,
+        ),
+      );
+    } else if (widget.start != StatusComposerStart.text) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => _chooseSource(video: widget.start == StatusComposerStart.video),
       );
@@ -212,7 +236,12 @@ class _PostStatusScreenState extends ConsumerState<PostStatusScreen> {
         // tel quel.
         : await picker.pickImage(source: source);
     if (picked == null) return;
+    await _usePicked(picked, video: video);
+  }
 
+  /// Le média choisi (galerie, caméra, ou reçu d'une autre application)
+  /// devient l'aperçu du statut.
+  Future<void> _usePicked(XFile picked, {required bool video}) async {
     if (video) {
       final controller = VideoPlayerController.file(File(picked.path));
       await controller.initialize();

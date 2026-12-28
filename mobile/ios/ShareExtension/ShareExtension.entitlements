@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Le conteneur partagé avec l'application : l'extension y dépose ce
+	     qu'on partage, Pokou le relit (voir ShareViewController.swift).
+	     ⚠️ L'App Group doit exister sur developer.apple.com et figurer dans
+	     les profils de l'application ET de l'extension. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.pokou.pokou</string>
+	</array>
+</dict>
+</plist>

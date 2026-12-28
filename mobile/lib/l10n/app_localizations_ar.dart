@@ -20208,4 +20208,133 @@ class LAr extends L {
   String watchRepliesMax(int count) {
     return '$count ردود كحد أقصى';
   }
+
+  @override
+  String get shareInTitle => 'إرسال إلى…';
+
+  @override
+  String get shareInMyStatus => 'حالتي';
+
+  @override
+  String get shareInMyStatusSubtitle => 'النشر كحالة لمدة 24 ساعة';
+
+  @override
+  String get shareInGroups => 'المجموعات';
+
+  @override
+  String get shareInGroupsBlockedByParent => 'عطّل وليّ أمرك المجموعات.';
+
+  @override
+  String get shareInContactNotToGroup =>
+      'لا تُرسل بطاقة جهة الاتصال إلى مجموعة: سيرى جميع الأعضاء الرقم.';
+
+  @override
+  String get shareInChooseHint => 'اختر حتى 5 محادثات';
+
+  @override
+  String shareInSendTo(String names) {
+    return 'إرسال إلى $names';
+  }
+
+  @override
+  String shareInSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أُرسل إلى $count محادثة.',
+      few: 'أُرسل إلى $count محادثات.',
+      two: 'أُرسل إلى محادثتين.',
+      one: 'أُرسل إلى محادثة واحدة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر الإرسال إلى $count محادثة.',
+      few: 'تعذّر الإرسال إلى $count محادثات.',
+      two: 'تعذّر الإرسال إلى محادثتين.',
+      one: 'تعذّر الإرسال إلى محادثة واحدة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ملفًا تتجاوز 25 ميغابايت ولن تُرسل.',
+      few: '$count ملفات تتجاوز 25 ميغابايت ولن تُرسل.',
+      two: 'ملفان يتجاوزان 25 ميغابايت ولن يُرسلا.',
+      one: 'ملف واحد يتجاوز 25 ميغابايت ولن يُرسل.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '30 ملفًا كحد أقصى: استُبعد $count ملفًا.',
+      few: '30 ملفًا كحد أقصى: استُبعدت $count ملفات.',
+      two: '30 ملفًا كحد أقصى: استُبعد ملفان.',
+      one: '30 ملفًا كحد أقصى: استُبعد ملف واحد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInTextTruncated => 'تجاوز النص 4000 حرف فتم اختصاره.';
+
+  @override
+  String get shareInNothingToSend =>
+      'لا شيء للإرسال: كل الملفات تتجاوز 25 ميغابايت.';
+
+  @override
+  String get shareInCaptionHint => 'أضف تعليقًا…';
+
+  @override
+  String get shareInMessageHint => 'اكتب رسالتك…';
+
+  @override
+  String get shareInEncryptionBlocked =>
+      'تعذّر ضمان التشفير التام بين الطرفين في إحدى المحادثات، فلم يُرسل إليها شيء.';
+
+  @override
+  String shareInFilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ملفًا',
+      few: '$count ملفات',
+      two: 'ملفان',
+      one: 'ملف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInContactCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بطاقة جهة اتصال',
+      few: '$count بطاقات جهات اتصال',
+      two: 'بطاقتا جهة اتصال',
+      one: 'بطاقة جهة اتصال واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInNoContactInCard =>
+      'لا تحتوي هذه البطاقة على أي رقم: لا شيء للإرسال.';
+
+  @override
+  String get shareInNoResults => 'لا توجد محادثة مطابقة.';
 }

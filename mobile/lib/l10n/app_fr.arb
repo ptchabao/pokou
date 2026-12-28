@@ -12707,5 +12707,75 @@
         "type": "int"
       }
     }
-  }
+  },
+  "shareInTitle": "Envoyer à…",
+  "shareInMyStatus": "Mon statut",
+  "shareInMyStatusSubtitle": "Publier en statut pendant 24 h",
+  "shareInGroups": "Groupes",
+  "shareInGroupsBlockedByParent": "Les groupes sont désactivés par ton parent.",
+  "shareInContactNotToGroup": "Une fiche contact ne part pas dans un groupe : son numéro y serait vu de tous les membres.",
+  "shareInChooseHint": "Choisis jusqu'à 5 discussions",
+  "shareInSendTo": "Envoyer à {names}",
+  "@shareInSendTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shareInSentCount": "{count, plural, =1{Envoyé à 1 discussion.} other{Envoyé à {count} discussions.}}",
+  "@shareInSentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInPartial": "{count, plural, =1{Envoi impossible vers 1 discussion.} other{Envoi impossible vers {count} discussions.}}",
+  "@shareInPartial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInTooLarge": "{count, plural, =1{1 fichier dépasse 25 Mo : il ne sera pas envoyé.} other{{count} fichiers dépassent 25 Mo : ils ne seront pas envoyés.}}",
+  "@shareInTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInTooMany": "{count, plural, =1{30 fichiers au plus : 1 fichier a été laissé de côté.} other{30 fichiers au plus : {count} fichiers ont été laissés de côté.}}",
+  "@shareInTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInTextTruncated": "Le texte dépassait 4 000 caractères : il a été raccourci.",
+  "shareInNothingToSend": "Rien à envoyer : chaque fichier dépasse 25 Mo.",
+  "shareInCaptionHint": "Ajouter une légende…",
+  "shareInMessageHint": "Écris ton message…",
+  "shareInEncryptionBlocked": "Le chiffrement de bout en bout n'a pas pu être garanti pour une discussion : rien n'y a été envoyé.",
+  "shareInFilesCount": "{count, plural, =1{1 fichier} other{{count} fichiers}}",
+  "@shareInFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInContactCards": "{count, plural, =1{1 fiche contact} other{{count} fiches contact}}",
+  "@shareInContactCards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInNoContactInCard": "Cette fiche ne contient aucun numéro : rien à envoyer.",
+  "shareInNoResults": "Aucune discussion ne correspond."
 }

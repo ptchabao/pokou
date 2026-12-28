@@ -22,6 +22,7 @@ import com.pokou.pokou.call.IncomingCall
 import com.pokou.pokou.call.RingVibration
 import com.pokou.pokou.call.PokouApi
 import com.pokou.pokou.messaging.ReplyQueue
+import com.pokou.pokou.share.ShareTargetBridge
 import com.pokou.pokou.watch.WatchBridgePlugin
 
 class MainActivity : FlutterActivity() {
@@ -41,6 +42,21 @@ class MainActivity : FlutterActivity() {
         // (view_once) devient donc une promesse de convenance, pas une
         // garantie technique — elle l'était déjà à moitié, iOS n'offrant
         // aucun équivalent de ce drapeau.
+        //
+        // Rouverte depuis les applications récentes après la mort du
+        // processus, l'activité reçoit de nouveau l'intention qui l'avait
+        // lancée : un partage déjà envoyé (ou abandonné) repartirait. On le
+        // remplace par une ouverture ordinaire, AVANT que les greffons ne la
+        // lisent (pendant super.onCreate).
+        if (intent != null &&
+            (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0 &&
+            (intent.action == Intent.ACTION_SEND ||
+                intent.action == Intent.ACTION_SEND_MULTIPLE ||
+                intent.action == ShareTargetBridge.ACTION_OPEN_CONVERSATION)
+        ) {
+            intent = Intent(this, MainActivity::class.java).setAction(Intent.ACTION_MAIN)
+        }
+        shareBridge.capture(intent)
         super.onCreate(savedInstanceState)
         CallManager.addListener(lockScreenObserver)
         if (isCallIntent(intent) && !CallManager.currentState().isTerminal) {
@@ -122,11 +138,19 @@ class MainActivity : FlutterActivity() {
 
     private var watchBridge: WatchBridgePlugin? = null
 
+    /** Le partage reçu et les raccourcis de partage — voir share/ShareTargetBridge.kt. */
+    private val shareBridge by lazy { ShareTargetBridge(applicationContext) }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
         // La montre Wear OS compagnon — voir watch/WatchBridgePlugin.kt.
         watchBridge = WatchBridgePlugin.register(applicationContext, flutterEngine)
+
+        // Pokou comme cible de partage : ce que le greffon
+        // receive_sharing_intent ne transmet pas (raccourci visé, fichiers
+        // écartés), et la publication des raccourcis de partage.
+        shareBridge.register(flutterEngine)
 
         // Le pays de la carte SIM, pour préremplir l'indicatif téléphonique.
         //
@@ -336,6 +360,10 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onNewIntent(intent: Intent) {
+        // Avant super : le greffon de partage transmet le contenu à Flutter
+        // depuis super.onNewIntent, et Flutter vient alors chercher ici le
+        // raccourci visé et les fichiers écartés.
+        shareBridge.capture(intent)
         super.onNewIntent(intent)
         if (isCallIntent(intent) && !CallManager.currentState().isTerminal) {
             showOverLockScreen(true)
@@ -358,6 +386,7 @@ class MainActivity : FlutterActivity() {
         CallManager.removeListener(lockScreenObserver)
         watchBridge?.detach()
         watchBridge = null
+        shareBridge.detach()
         super.onDestroy()
     }
 

@@ -24,5 +24,16 @@
 	<array>
 		<string>applinks:deep.pokou.app</string>
 	</array>
+
+	<!-- Pokou comme cible de partage : le conteneur partagé avec
+	     l'extension ShareExtension, qui y dépose ce qu'on partage depuis
+	     Photos, Safari, Fichiers… (voir ios/ShareExtension/).
+	     ⚠️ Exige que l'App Group group.com.pokou.pokou existe sur
+	     developer.apple.com, soit coché pour com.pokou.pokou ET
+	     com.pokou.pokou.ShareExtension, et figure dans leurs profils. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.pokou.pokou</string>
+	</array>
 </dict>
 </plist>

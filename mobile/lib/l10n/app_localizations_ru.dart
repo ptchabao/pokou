@@ -20448,4 +20448,135 @@ class LRu extends L {
   String watchRepliesMax(int count) {
     return 'Не более $count ответов';
   }
+
+  @override
+  String get shareInTitle => 'Отправить…';
+
+  @override
+  String get shareInMyStatus => 'Мой статус';
+
+  @override
+  String get shareInMyStatusSubtitle => 'Опубликовать в статусе на 24 ч';
+
+  @override
+  String get shareInGroups => 'Группы';
+
+  @override
+  String get shareInGroupsBlockedByParent =>
+      'Группы отключены твоим родителем.';
+
+  @override
+  String get shareInContactNotToGroup =>
+      'Карточку контакта нельзя отправить в группу: номер увидят все участники.';
+
+  @override
+  String get shareInChooseHint => 'Выбери до 5 чатов';
+
+  @override
+  String shareInSendTo(String names) {
+    return 'Отправить: $names';
+  }
+
+  @override
+  String shareInSentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отправлено в $count чата.',
+      many: 'Отправлено в $count чатов.',
+      few: 'Отправлено в $count чата.',
+      one: 'Отправлено в $count чат.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInPartial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не удалось отправить в $count чата.',
+      many: 'Не удалось отправить в $count чатов.',
+      few: 'Не удалось отправить в $count чата.',
+      one: 'Не удалось отправить в $count чат.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count файла больше 25 МБ и не будут отправлены.',
+      many: '$count файлов больше 25 МБ и не будут отправлены.',
+      few: '$count файла больше 25 МБ и не будут отправлены.',
+      one: '$count файл больше 25 МБ и не будет отправлен.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не больше 30 файлов: $count файла пропущено.',
+      many: 'Не больше 30 файлов: $count файлов пропущено.',
+      few: 'Не больше 30 файлов: $count файла пропущено.',
+      one: 'Не больше 30 файлов: $count файл пропущен.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInTextTruncated =>
+      'Текст был длиннее 4000 символов и сокращён.';
+
+  @override
+  String get shareInNothingToSend =>
+      'Нечего отправить: все файлы больше 25 МБ.';
+
+  @override
+  String get shareInCaptionHint => 'Добавь подпись…';
+
+  @override
+  String get shareInMessageHint => 'Напиши сообщение…';
+
+  @override
+  String get shareInEncryptionBlocked =>
+      'Для одного чата не удалось гарантировать сквозное шифрование — туда ничего не отправлено.';
+
+  @override
+  String shareInFilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count файла',
+      many: '$count файлов',
+      few: '$count файла',
+      one: '$count файл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareInContactCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count карточки контакта',
+      many: '$count карточек контакта',
+      few: '$count карточки контакта',
+      one: '$count карточка контакта',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareInNoContactInCard =>
+      'В этой карточке нет номера — нечего отправить.';
+
+  @override
+  String get shareInNoResults => 'Нет подходящих чатов.';
 }

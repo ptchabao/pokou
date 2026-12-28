@@ -6,4 +6,11 @@
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@color/pokou_launch_background</item>
     </style>
+    <!-- L'activité de passage des partages : transparente, sans animation —
+         on ne voit que la roue de progression le temps de copier, puis
+         Pokou. -->
+    <style name="ShareTargetTheme" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
 </resources>
