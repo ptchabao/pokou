@@ -217,6 +217,10 @@ from app.models.banners import (  # noqa: F401
 from app.models.support import (  # noqa: F401
     SupportTicket,
 )
+from app.models.mahizu_pilotage import (  # noqa: F401
+    MahizuPilotageRow,
+    MahizuSignal,
+)
 from app.models.payments import (  # noqa: F401,E402
     PaymentCheckoutToken,
     PaymentSubscription,

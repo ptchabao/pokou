@@ -8,7 +8,10 @@ core/distributed_lock.py) :
 - purge des statuts expirés (24 h) et de leurs médias orphelins ;
 - purge des évènements de synchronisation de plus de 30 jours ;
 - relecture des paiements PayGate encore en attente (toutes les 2 minutes).
-- purge du journal des demandes de code de plus de 90 jours.
+- purge du journal des demandes de code de plus de 90 jours ;
+- envoi des indicateurs agrégés à Mahizu (pilotage et alertes) : les heures
+  terminées chaque heure, la veille à 00 h 15 UTC (Twilio à 2 h), et le
+  rattrapage de ce qui manque sur 30 jours.
 """
 import asyncio
 import logging
@@ -69,6 +72,7 @@ class Scheduler:
             asyncio.create_task(self._assime_expiry_reminders_loop()),
             asyncio.create_task(self._paygate_reconcile_loop()),
             asyncio.create_task(self._otp_journal_purge_loop()),
+            asyncio.create_task(self._mahizu_pilotage_loop()),
         ]
 
     async def stop(self):
@@ -418,6 +422,34 @@ class Scheduler:
             return purge_old(db)
         finally:
             db.close()
+
+    #: Le tour de l'envoi Mahizu. Chaque tour envoie ce qui est DÛ et manque
+    #: encore : une heure part dans les 5 minutes qui suivent sa fin (+ 2 min
+    #: de marge), la veille vers 00 h 15 UTC, Twilio vers 2 h UTC.
+    MAHIZU_PILOTAGE_INTERVAL_SECONDS = 300
+
+    async def _mahizu_pilotage_loop(self):
+        """Indicateurs agrégés vers Mahizu (services/mahizu_pilotage/push.py).
+
+        Sans clé : rien n'est tenté. Une panne de Mahizu est journalisée par
+        push_due, qui ne lève jamais ; le tour suivant réessaie."""
+        await self._sleep_interval(120)
+        while not self.stop_event.is_set():
+            try:
+                result = await asyncio.to_thread(self._push_mahizu_pilotage)
+                if result.get("rows"):
+                    logger.info("[MAHIZU] %d ligne(s) envoyée(s)", result["rows"])
+            except Exception as exc:
+                logger.error("Mahizu pilotage error: %s", str(exc), exc_info=True)
+            await self._sleep_interval(self.MAHIZU_PILOTAGE_INTERVAL_SECONDS)
+
+    def _push_mahizu_pilotage(self) -> dict:
+        from app.services.mahizu_pilotage import config as pilotage_config
+        from app.services.mahizu_pilotage import push
+
+        if not pilotage_config.load().enabled:
+            return {"enabled": False}
+        return push.run_locked(self._owner)
 
     # ── Helpers ───────────────────────────────────────────────────────────────
 

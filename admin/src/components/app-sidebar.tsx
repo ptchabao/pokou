@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  IconActivityHeartbeat,
   IconBriefcase,
   IconBuildingStore,
   IconScale,
@@ -41,6 +42,7 @@ type NavItem = { title: string; url: string; icon: React.ComponentType<{ classNa
 export const NAV: { group: string; items: NavItem[] }[] = [
   { group: "Pilotage", items: [
     { title: "Tableau de bord", url: "/dashboard/", icon: IconDashboard, perm: "dashboard.view" },
+    { title: "Pilotage Mahizu", url: "/pilotage/", icon: IconActivityHeartbeat, perm: "pilotage.view" },
   ] },
   { group: "Communauté", items: [
     { title: "Utilisateurs", url: "/users/", icon: IconUsers, perm: "users.view" },
