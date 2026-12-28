@@ -44,7 +44,11 @@ class MessageNotificationHandler {
     required this.sendGroup,
     this.myUserId,
     this.echoReplies = true,
+    this.replyTimeout = const Duration(seconds: 30),
   });
+
+  /// Au-delà, la réponse est donnée pour non envoyée — voir [onAction].
+  final Duration replyTimeout;
 
   /// Republier la notification avec la réponse écrite (Android, où Pokou
   /// construit ses notifications). `false` sur iPhone : la notification
@@ -245,11 +249,14 @@ class MessageNotificationHandler {
 
     var sent = false;
     try {
-      if (groupId != null) {
-        sent = await sendGroup(groupId, text);
-      } else {
-        sent = await sendDirect(contactUserId!, text);
-      }
+      // Borné : tant que la notification n'est pas republiée, Android garde
+      // le sablier sur le champ de réponse. Un envoi qui ne revient pas
+      // (réseau coupé par la veille, clé en attente) doit finir en « non
+      // envoyé » visible, jamais en sablier éternel.
+      sent = await (groupId != null
+              ? sendGroup(groupId, text)
+              : sendDirect(contactUserId!, text))
+          .timeout(replyTimeout);
     } catch (exc) {
       debugPrint('[Notif] Réponse impossible: $exc');
       if (echoReplies) {

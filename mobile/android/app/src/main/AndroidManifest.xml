@@ -236,6 +236,14 @@
             </intent-filter>
         </receiver>
 
+        <!-- Les boutons des notifications de message (« Répondre », « Marquer
+             comme lu ») : le greffon livre le texte tapé à Dart par ce
+             receveur. Sans lui, Android n'a personne à qui remettre la
+             réponse : le champ garde son sablier et rien ne part. -->
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
+
         <!-- Les notifications planifiées (versets de 6 h et 18 h) : l'un les
              déclenche à l'heure, l'autre les repose après un redémarrage —
              Android efface toutes les alarmes quand le téléphone s'éteint. -->

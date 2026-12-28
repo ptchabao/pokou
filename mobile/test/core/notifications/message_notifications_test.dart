@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -160,6 +161,7 @@ void main() {
     Future<http.Response> Function(http.Request) respond, {
     Future<bool> Function(int, String)? sendDirect,
     Future<bool> Function(int, String)? sendGroup,
+    Duration replyTimeout = const Duration(seconds: 30),
   }) {
     final requests = <http.Request>[];
     final api = ApiClient(
@@ -184,6 +186,7 @@ void main() {
       groupStore: groupStore,
       sendDirect: sendDirect ?? (_, _) async => true,
       sendGroup: sendGroup ?? (_, _) async => true,
+      replyTimeout: replyTimeout,
     );
     return (handler: handler, requests: requests);
   }
@@ -397,6 +400,34 @@ void main() {
         expect(
           plugin.visible[push.notificationId]!.lines.last.text,
           'Oui · ${l.notifReplyQueued}',
+        );
+      },
+    );
+
+    test(
+      'une réponse qui ne revient pas finit en « non envoyé », jamais en sablier',
+      () async {
+        final h = handlerWith(
+          (_) async => http.Response(_directJson('Tu passes ?'), 200),
+          sendDirect: (_, _) => Completer<bool>().future,
+          replyTimeout: const Duration(milliseconds: 50),
+        );
+        final push = MessagePush.tryParse(_directPush())!;
+        await h.handler.handle(
+          push,
+          presentation: NotificationPresentation.standard,
+          withSound: true,
+        );
+        final payload =
+            jsonDecode(plugin.visible[push.notificationId]!.payload!)
+                as Map<String, dynamic>;
+
+        await h.handler.onAction(kReplyActionId, payload, input: 'Oui');
+
+        // La notification est republiée : Android retire le sablier.
+        expect(
+          plugin.visible[push.notificationId]!.lines.last.text,
+          l.notifReplyFailed,
         );
       },
     );

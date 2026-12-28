@@ -761,8 +761,18 @@ class PushService {
       groupStore: _ref.read(pokouMessageStoreProvider),
       myUserId: _myUserId,
       sendDirect: (recipientId, text) async {
-        await _sendDirectReply(recipientId, text);
-        return true;
+        // Comme hors de l'application : un échec met la réponse en file,
+        // renvoyée à la prochaine ouverture de session, au lieu de la perdre.
+        // Pas de délai ici : une réponse lente mais partie, mise en file en
+        // plus, arriverait deux fois.
+        try {
+          await _sendDirectReply(recipientId, text);
+          return true;
+        } catch (exc) {
+          debugPrint('[Notif] Réponse mise en attente: $exc');
+          await PendingReplies().add(recipientId, text);
+          return false;
+        }
       },
       sendGroup: _sendGroupReply,
     );
