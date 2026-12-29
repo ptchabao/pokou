@@ -103,6 +103,17 @@ async def _hit(key: str, window: int) -> int:
     return count
 
 
+async def count_hit(key: str, window: int) -> int:
+    """Le même compteur (Redis, sinon mémoire), pour d'autres plafonds que
+    ceux des codes : l'inscription du site (api/public/inscription.py)."""
+    return await _hit(key, window)
+
+
+def setting_limit(db: Session, key: str, default: int) -> int:
+    """Un plafond lu dans les réglages système (0 = pas de plafond)."""
+    return _limit(db, key, default)
+
+
 async def ip_over_limit(db: Session, ip: str) -> bool:
     """Vrai si cette adresse a dépassé son plafond horaire ou journalier."""
     if not ip or ip == "inconnu":
