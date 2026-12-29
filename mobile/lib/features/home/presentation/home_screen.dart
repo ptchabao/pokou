@@ -15,7 +15,10 @@ import '../../contacts/presentation/discussions_controller.dart';
 import '../../contacts/presentation/open_discussion.dart';
 import '../../griot/data/griot_providers.dart';
 import '../../griot/presentation/griot_home_card.dart';
+import '../../../core/country/service_modules.dart';
 import '../../honam/data/honam_models.dart';
+import '../../honam/medecin/presentation/medecin_entry_widgets.dart';
+import '../../honam/medecin/presentation/medecin_providers.dart';
 import '../../honam/presentation/honam_controller.dart';
 import '../../honam/presentation/honam_order_screen.dart';
 import '../../kory/data/kory_model.dart';
@@ -59,6 +62,8 @@ class HomeScreen extends ConsumerWidget {
           ref.invalidate(serviceNotificationsProvider);
           ref.invalidate(homeBannersProvider);
           ref.invalidate(griotLatestProvider);
+          ref.invalidate(openServicesProvider);
+          ref.invalidate(medecinStatusProvider);
           if (config.has('kory')) refreshKory(ref);
         },
         child: ListView(
@@ -77,7 +82,18 @@ class HomeScreen extends ConsumerWidget {
             _DiscussionsCard(onSeeAll: () => onOpenTab(PokouTab.discussions)),
             if (!minor && config.has('kory'))
               _KoryCard(onSeeAll: () => onOpenTab(PokouTab.kory)),
-            if (!minor && config.has('honam'))
+            // Honam Médecin (lot 2, module fermé par défaut) : l'agenda du
+            // jour pour un médecin (Rendez-vous 0d), la carte « Honam ·
+            // Médecins » pour les autres (0a). Fermé : la carte du lot 1.
+            if (!minor && ref.watch(isDoctorProvider))
+              const DoctorHomeAgendaCard()
+            else if (ref.watch(medecinOpenProvider))
+              MedecinHomeCard(
+                onPrescription: config.has('honam')
+                    ? () => onOpenTab(PokouTab.honam)
+                    : null,
+              )
+            else if (!minor && config.has('honam'))
               _HonamCard(onSeeAll: () => onOpenTab(PokouTab.honam)),
             if (!minor && config.has('assime'))
               Padding(

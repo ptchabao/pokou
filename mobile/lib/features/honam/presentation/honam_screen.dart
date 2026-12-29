@@ -12,6 +12,9 @@ import '../../../l10n/app_localizations.dart';
 import '../../home/presentation/pokou_page_header.dart';
 import '../../kory/presentation/kory_controller.dart' show formatFcfa;
 import '../data/honam_models.dart';
+import '../medecin/data/medecin_models.dart';
+import '../medecin/presentation/medecin_entry_widgets.dart';
+import '../medecin/presentation/medecin_providers.dart';
 import 'courier_join_screen.dart' show CourierOfferPrompt;
 import 'honam_controller.dart';
 import 'honam_emergency_screen.dart';
@@ -61,6 +64,7 @@ class _HonamScreenState extends ConsumerState<HonamScreen> {
           ref.invalidate(honamOrdersProvider);
           ref.invalidate(honamNearbyProvider);
           ref.invalidate(honamEmergencyProvider);
+          ref.invalidate(myAppointmentsProvider);
         },
         child: ListView(
           padding: const EdgeInsets.only(bottom: 120),
@@ -88,10 +92,31 @@ class _HonamScreenState extends ConsumerState<HonamScreen> {
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
-              child: _SendHero(onSend: _openSend),
-            ),
+            // Rendez-vous 0b / Honam Livraison 1 : quand Médecin ou Livraison
+            // est ouvert, les trois tuiles remplacent l'aplat d'envoi ; sinon
+            // l'onglet reste celui du lot 1.
+            if (honamShowsServiceTiles(ref))
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+                child: HonamServiceTiles(
+                  pharmacyOpen: true,
+                  onPharmacy: _openSend,
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+                child: _SendHero(onSend: _openSend),
+              ),
+            // Les rendez-vous à venir, dans « En cours ».
+            if (ref.watch(medecinOpenProvider))
+              for (final appointment
+                  in ref.watch(myAppointmentsProvider).valueOrNull?.upcoming ??
+                      const <MedecinAppointment>[])
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: MedecinInProgressRow(appointment: appointment),
+                ),
             // Maquette Coursiers 0 : le bandeau de l'offre coursier.
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 12, 16, 0),

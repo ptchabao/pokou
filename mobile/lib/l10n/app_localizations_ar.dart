@@ -20208,4 +20208,606 @@ class LAr extends L {
   String watchRepliesMax(int count) {
     return '$count ردود كحد أقصى';
   }
+
+  @override
+  String get medecinServiceName => 'هونام طبيب';
+
+  @override
+  String get medecinHonamDoctors => 'هونام · الأطباء';
+
+  @override
+  String get medecinHomeTitle => 'هونام · الأطباء';
+
+  @override
+  String get medecinBookTitle => 'حجز موعد';
+
+  @override
+  String get medecinPrescription => 'وصفة طبية';
+
+  @override
+  String medecinHomeNext(String day, String time) {
+    return 'موعد $day · $time';
+  }
+
+  @override
+  String get medecinSearchHint => 'طبيب أو تخصص أو حي';
+
+  @override
+  String get medecinAroundMe => 'بالقرب مني';
+
+  @override
+  String get medecinTapSlot => 'اضغط على موعد لحجزه.';
+
+  @override
+  String get medecinNoDoctor => 'لا يوجد طبيب هنا حاليًا.';
+
+  @override
+  String get medecinNoSlotSoon => 'لا توجد مواعيد متاحة خلال 14 يومًا القادمة.';
+
+  @override
+  String get medecinNoSlotThatDay => 'لا توجد مواعيد متاحة في هذا اليوم.';
+
+  @override
+  String medecinSlotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متاح: $count',
+      zero: 'ممتلئ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medecinDistanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get medecinLoadFailed => 'تعذّر التحميل. تحقّق من اتصالك.';
+
+  @override
+  String get medecinActionFailed => 'لم ينجح ذلك. حاول مرة أخرى.';
+
+  @override
+  String get medecinSlotTaken => 'هذا الموعد لم يعد متاحًا. اختر موعدًا آخر.';
+
+  @override
+  String get medecinTooLate => 'قبل أقل من ساعتين من الموعد، اتصل بالعيادة.';
+
+  @override
+  String medecinConsultationPaid(String price) {
+    return 'الاستشارة: $price، تُدفع في العيادة';
+  }
+
+  @override
+  String get medecinOnlineClosed =>
+      'لا تقبل هذه العيادة الحجز عبر الإنترنت حاليًا. اتصل بها مباشرة.';
+
+  @override
+  String get medecinMoveChoose => 'اختر موعدًا آخر';
+
+  @override
+  String get medecinMoveTitle => 'تغيير الموعد؟';
+
+  @override
+  String medecinMoveBody(String when) {
+    return 'الموعد الجديد: $when. سيتم إبلاغ الطبيب.';
+  }
+
+  @override
+  String get medecinMoved => 'تم تغيير الموعد. تم إبلاغ الطبيب.';
+
+  @override
+  String get medecinConfirmTitle => 'تأكيد';
+
+  @override
+  String get medecinConfirmButton => 'تأكيد الموعد';
+
+  @override
+  String get medecinForWhom => 'لمن؟';
+
+  @override
+  String get medecinForMe => 'أنا';
+
+  @override
+  String get medecinForRelative => 'شخص قريب';
+
+  @override
+  String get medecinRelativeName => 'اسم قريبك';
+
+  @override
+  String get medecinRelativeNameNeeded => 'اكتب اسم قريبك.';
+
+  @override
+  String get medecinCabinetSees =>
+      'لا ترى العيادة سوى اسمك ورقمك. تذكير في اليوم السابق وقبل ساعتين. لا دفع في Pokou: تُدفع الاستشارة في العيادة.';
+
+  @override
+  String get medecinConsentTitle => 'موافقتك قبل الحجز';
+
+  @override
+  String get medecinConsentBody =>
+      'قد يكشف موعد عند الطبيب معلومة عن صحتك. لا ينقل Pokou إلى العيادة إلا ما يلزم للموعد: اسمك (أو اسم قريبك)، رقمك، اليوم والساعة. لا سبب للزيارة ولا ملف طبي. تُحذف المواعيد بعد المدة المحددة في سياسة الخصوصية. يمكنك سحب موافقتك في أي وقت؛ وتبقى المواعيد المحجوزة.';
+
+  @override
+  String get medecinConsentAccept => 'أوافق وأحجز';
+
+  @override
+  String get medecinAppointmentTitle => 'موعد';
+
+  @override
+  String get medecinBooked => 'تم الحجز';
+
+  @override
+  String get medecinReminders => 'التذكيرات';
+
+  @override
+  String get medecinRemindersWhen => 'في اليوم السابق وقبل ساعتين';
+
+  @override
+  String get medecinDirections => 'الاتجاهات';
+
+  @override
+  String get medecinChangeRule =>
+      'يمكنك تغيير الموعد أو إلغاؤه حتى ساعتين قبله، من «مواعيدي».';
+
+  @override
+  String get medecinAddToCalendar => 'إضافة إلى تقويمي';
+
+  @override
+  String get medecinSeeMyAppointments => 'عرض مواعيدي';
+
+  @override
+  String medecinCalendarTitle(String doctor) {
+    return 'موعد · $doctor';
+  }
+
+  @override
+  String get medecinMyAppointments => 'مواعيدي';
+
+  @override
+  String get medecinUpcoming => 'القادمة';
+
+  @override
+  String get medecinPast => 'السابقة';
+
+  @override
+  String get medecinNoUpcoming => 'لا توجد مواعيد قادمة.';
+
+  @override
+  String get medecinStatusBooked => 'محجوز';
+
+  @override
+  String get medecinStatusCancelledByYou => 'ألغيته أنت';
+
+  @override
+  String get medecinStatusCancelledByPatient => 'ألغاه المريض';
+
+  @override
+  String get medecinStatusCancelledByCabinet => 'ألغته العيادة';
+
+  @override
+  String get medecinStatusNoShow => 'غائب';
+
+  @override
+  String medecinForName(String name) {
+    return 'لـ $name';
+  }
+
+  @override
+  String get medecinMove => 'تغيير';
+
+  @override
+  String get medecinCancelAction => 'إلغاء';
+
+  @override
+  String get medecinKeep => 'الإبقاء';
+
+  @override
+  String get medecinCancelTitle => 'إلغاء الموعد؟';
+
+  @override
+  String get medecinCancelBody => 'يصبح الموعد متاحًا من جديد ويُبلَّغ الطبيب.';
+
+  @override
+  String get medecinCancelled => 'تم إلغاء الموعد.';
+
+  @override
+  String get medecinBookAgain => 'حجز مجددًا';
+
+  @override
+  String medecinInProgressTitle(String doctor) {
+    return 'طبيب · $doctor';
+  }
+
+  @override
+  String get medecinTilePharmacy => 'صيدلية';
+
+  @override
+  String get medecinTilePharmacySub => 'إرسال وصفة';
+
+  @override
+  String get medecinTileDoctor => 'طبيب';
+
+  @override
+  String get medecinTileDoctorSub => 'حجز موعد';
+
+  @override
+  String get medecinTileDelivery => 'توصيل';
+
+  @override
+  String get medecinTileDeliverySub => 'توصيل طرد';
+
+  @override
+  String get medecinAgendaToday => 'جدولي · اليوم';
+
+  @override
+  String get medecinOpen => 'فتح';
+
+  @override
+  String get medecinNoNextToday => 'لا مزيد من المواعيد اليوم';
+
+  @override
+  String medecinNextAt(String time, String name) {
+    return 'التالي: $time · $name';
+  }
+
+  @override
+  String get medecinPatient => 'مريض';
+
+  @override
+  String get medecinLoading => 'جارٍ التحميل…';
+
+  @override
+  String medecinAppointmentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'المواعيد: $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medecinFreeSlotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مواعيد متاحة: $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medecinNewOnlineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'جديدة على Pokou: $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medecinSpaceTitle => 'مساحة الطبيب';
+
+  @override
+  String get medecinSpaceSub => 'Pokou certifié Pro · الصحة · جدولك';
+
+  @override
+  String get medecinMyAgenda => 'جدولي';
+
+  @override
+  String medecinSubOffered(String date) {
+    return 'جدولك مجاني حتى $date.';
+  }
+
+  @override
+  String medecinSubActive(String date) {
+    return 'الاشتراك ساري حتى $date.';
+  }
+
+  @override
+  String get medecinSubLate =>
+      'اشتراكك متأخر: سيرسل لك مندوب Pokou رابط الدفع.';
+
+  @override
+  String get medecinOpenAgendaTitle => 'فتح جدولي';
+
+  @override
+  String medecinWithCommercial(String name) {
+    return 'مع $name، مندوبك في Pokou';
+  }
+
+  @override
+  String get medecinOpenAgendaIntro =>
+      'يفتح مندوب Pokou جدولك معك في العيادة. لا تظهر مساحة الطبيب إلا في الحسابات الموثّقة.';
+
+  @override
+  String get medecinOrdreNumber => 'رقم التسجيل في نقابة الأطباء';
+
+  @override
+  String medecinOrdreSeen(String name) {
+    return 'اطّلع $name على بطاقة النقابة · Pokou certifié Pro · الصحة';
+  }
+
+  @override
+  String get medecinSpecialtyLabel => 'التخصص';
+
+  @override
+  String get medecinCabinetAddress => 'عنوان العيادة';
+
+  @override
+  String get medecinConsultationPrice => 'سعر الاستشارة';
+
+  @override
+  String get medecinPriceHelp => 'يظهر للمرضى ويُدفع في العيادة.';
+
+  @override
+  String get medecinHoursTitle => 'مواعيد عملي';
+
+  @override
+  String get medecinDaysAndHours => 'الأيام والساعات';
+
+  @override
+  String get medecinClosed => 'مغلق';
+
+  @override
+  String get medecinAddRange => 'إضافة فترة';
+
+  @override
+  String get medecinOnlineBooking => 'الحجز عبر الإنترنت';
+
+  @override
+  String get medecinSlotDuration => 'مدة الاستشارة';
+
+  @override
+  String medecinMinutes(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String get medecinBookUntil => 'الحجز حتى';
+
+  @override
+  String get medecinCutoffNone => 'حتى الموعد نفسه';
+
+  @override
+  String medecinCutoffHours(int hours) {
+    return 'قبل $hours س';
+  }
+
+  @override
+  String medecinCutoffMinutes(int minutes) {
+    return 'قبل $minutes د';
+  }
+
+  @override
+  String get medecinHoursSaved => 'تم حفظ المواعيد.';
+
+  @override
+  String get medecinHoursInvalid =>
+      'تحقّق من مواعيدك: بعض الفترات متداخلة أو فارغة.';
+
+  @override
+  String get medecinMonday => 'الاثنين';
+
+  @override
+  String get medecinTuesday => 'الثلاثاء';
+
+  @override
+  String get medecinWednesday => 'الأربعاء';
+
+  @override
+  String get medecinThursday => 'الخميس';
+
+  @override
+  String get medecinFriday => 'الجمعة';
+
+  @override
+  String get medecinSaturday => 'السبت';
+
+  @override
+  String get medecinSunday => 'الأحد';
+
+  @override
+  String get medecinAddAbsence => 'إضافة غياب';
+
+  @override
+  String get medecinAbsenceHelp =>
+      'إجازة أو تدريب: تُغلق المواعيد ويُبلَّغ المرضى الذين حجزوا.';
+
+  @override
+  String get medecinAbsenceLabel => 'سبب الغياب (لك وحدك)';
+
+  @override
+  String medecinAbsenceCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حفظ الغياب. عدد المرضى المبلَّغين: $count.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medecinBlockMoment => 'حجب وقت';
+
+  @override
+  String get medecinBlockHelp =>
+      'زيارة منزلية أو اجتماع: لم يعد هذا الوقت قابلًا للحجز عبر الإنترنت.';
+
+  @override
+  String get medecinBlockLabel => 'ما تريد رؤيته في جدولك';
+
+  @override
+  String get medecinBlockSaved => 'تم حجب الوقت.';
+
+  @override
+  String get medecinBlockConflict =>
+      'يوجد موعد في هذا الوقت: غيّره أو ألغه أولًا.';
+
+  @override
+  String get medecinFrom => 'من';
+
+  @override
+  String get medecinTo => 'إلى';
+
+  @override
+  String get medecinUnblockTitle => 'تحرير هذا الوقت؟';
+
+  @override
+  String get medecinUnblock => 'تحرير';
+
+  @override
+  String get medecinAddAppointment => 'إضافة موعد';
+
+  @override
+  String get medecinAppointmentAdded => 'تمت إضافة الموعد.';
+
+  @override
+  String get medecinPatientName => 'اسم المريض';
+
+  @override
+  String get medecinPatientPhoneOptional => 'الرقم (اختياري)';
+
+  @override
+  String get medecinPickDate => 'اختيار يوم';
+
+  @override
+  String get medecinPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get medecinNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get medecinClosedDay => 'العيادة مغلقة في هذا اليوم.';
+
+  @override
+  String get medecinFree => 'متاح';
+
+  @override
+  String get medecinBookableOnline => 'قابل للحجز عبر الإنترنت';
+
+  @override
+  String get medecinNotBookable => 'لم يعد قابلًا للحجز عبر الإنترنت';
+
+  @override
+  String get medecinBlocked => 'محجوب';
+
+  @override
+  String get medecinBlockedSub => 'وقت محجوب';
+
+  @override
+  String get medecinTakenByPhone => 'حُجز بالهاتف';
+
+  @override
+  String get medecinBookedOnPokou => 'حُجز على Pokou';
+
+  @override
+  String get medecinBookedOnPokouNew => 'حُجز على Pokou · جديد';
+
+  @override
+  String get medecinBookedFirstVisit => 'حُجز على Pokou · أول زيارة';
+
+  @override
+  String get medecinWrite => 'مراسلة';
+
+  @override
+  String get medecinWriteSub => 'في محادثة Pokou';
+
+  @override
+  String get medecinCall => 'اتصال';
+
+  @override
+  String get medecinCallSub => 'عبر Pokou، دون رؤية رقمه';
+
+  @override
+  String medecinMoveSub(String name) {
+    return 'سيُبلَّغ $name بالموعد الجديد';
+  }
+
+  @override
+  String medecinCancelSub(String name) {
+    return 'سيُبلَّغ $name فورًا';
+  }
+
+  @override
+  String get medecinDoctorCancelBody =>
+      'يُبلَّغ المريض فورًا ويمكنه حجز موعد آخر.';
+
+  @override
+  String get medecinAbsent => 'غائب';
+
+  @override
+  String get medecinAbsentSub => 'يُحدَّد بعد وقت الموعد';
+
+  @override
+  String get medecinEachChangeSent =>
+      'يرسل Pokou كل تغيير إلى المريض. لا بيانات طبية في Pokou.';
+
+  @override
+  String get medecinPatientWarned => 'تم: أُبلِغ المريض.';
+
+  @override
+  String medecinWeekOf(String date) {
+    return 'أسبوع $date';
+  }
+
+  @override
+  String get medecinPickAppointment => 'اضغط على موعد لعرضه هنا.';
+
+  @override
+  String get medecinMenuAgenda => 'الجدول';
+
+  @override
+  String get medecinMenuAppointments => 'المواعيد';
+
+  @override
+  String get medecinMenuAccount => 'الحساب';
+
+  @override
+  String get medecinOnlineOpen => 'الحجز عبر الإنترنت مفتوح';
+
+  @override
+  String get medecinOnlineClosedShort => 'الحجز عبر الإنترنت مغلق';
+
+  @override
+  String medecinUntilCutoff(int hours) {
+    return 'حتى $hours س قبل الموعد';
+  }
+
+  @override
+  String get medecinLegendPokou => 'Pokou';
+
+  @override
+  String get medecinLegendPhone => 'هاتف';
+
+  @override
+  String get medecinSpecGeneralist => 'طبيب عام';
+
+  @override
+  String get medecinSpecPediatrician => 'طبيب أطفال';
+
+  @override
+  String get medecinSpecGynecologist => 'طبيب نسائي';
+
+  @override
+  String get medecinSpecDentist => 'طبيب أسنان';
+
+  @override
+  String get medecinSpecOphthalmologist => 'طبيب عيون';
+
+  @override
+  String get medecinSpecCardiologist => 'طبيب قلب';
+
+  @override
+  String get medecinSpecDermatologist => 'طبيب جلدية';
+
+  @override
+  String get medecinSpecEnt => 'أنف وأذن وحنجرة';
+
+  @override
+  String get medecinSpecOther => 'تخصص آخر';
 }

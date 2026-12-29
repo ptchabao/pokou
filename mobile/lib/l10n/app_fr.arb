@@ -12707,5 +12707,351 @@
         "type": "int"
       }
     }
-  }
+  },
+  "medecinServiceName": "Honam Médecin",
+  "medecinHonamDoctors": "Honam · médecins",
+  "medecinHomeTitle": "Honam · Médecins",
+  "medecinBookTitle": "Prendre rendez-vous",
+  "medecinPrescription": "Ordonnance",
+  "medecinHomeNext": "Rendez-vous {day} · {time}",
+  "@medecinHomeNext": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinSearchHint": "Médecin, spécialité ou quartier",
+  "medecinAroundMe": "Autour de moi",
+  "medecinTapSlot": "Touche un créneau pour le réserver.",
+  "medecinNoDoctor": "Aucun médecin trouvé ici pour l'instant.",
+  "medecinNoSlotSoon": "Pas de créneau libre dans les 14 prochains jours.",
+  "medecinNoSlotThatDay": "Pas de créneau libre ce jour-là.",
+  "medecinSlotsCount": "{count, plural, =0{complet} =1{1 libre} other{{count} libres}}",
+  "@medecinSlotsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinDistanceKm": "{km} km",
+  "@medecinDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinLoadFailed": "Impossible de charger. Vérifie ta connexion.",
+  "medecinActionFailed": "Ça n'a pas marché. Réessaie.",
+  "medecinSlotTaken": "Ce créneau n'est plus libre. Choisis-en un autre.",
+  "medecinTooLate": "À moins de 2 h du rendez-vous, appelle le cabinet.",
+  "medecinConsultationPaid": "Consultation : {price}, payée au cabinet",
+  "@medecinConsultationPaid": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinOnlineClosed": "Ce cabinet ne prend pas de rendez-vous en ligne pour l'instant. Appelle-le directement.",
+  "medecinMoveChoose": "Choisis un autre créneau",
+  "medecinMoveTitle": "Déplacer le rendez-vous ?",
+  "medecinMoveBody": "Nouveau rendez-vous : {when}. Le médecin est prévenu.",
+  "@medecinMoveBody": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinMoved": "Rendez-vous déplacé. Le médecin est prévenu.",
+  "medecinConfirmTitle": "Confirmer",
+  "medecinConfirmButton": "Confirmer le rendez-vous",
+  "medecinForWhom": "Pour qui ?",
+  "medecinForMe": "Moi",
+  "medecinForRelative": "Un proche",
+  "medecinRelativeName": "Nom de ton proche",
+  "medecinRelativeNameNeeded": "Écris le nom de ton proche.",
+  "medecinCabinetSees": "Le cabinet voit seulement ton nom et ton numéro. Rappel la veille et 2 h avant. Aucun paiement dans Pokou : la consultation se paie au cabinet.",
+  "medecinConsentTitle": "Ton accord avant de réserver",
+  "medecinConsentBody": "Un rendez-vous chez un médecin peut révéler une information sur ta santé. Pokou transmet au cabinet seulement ce qui sert au rendez-vous : ton nom (ou celui de ton proche), ton numéro, le jour et l'heure. Aucun motif, aucun dossier médical. Les rendez-vous sont effacés après la durée prévue par la politique de confidentialité. Tu peux retirer ton accord à tout moment ; tes rendez-vous déjà pris restent.",
+  "medecinConsentAccept": "J'accepte et je réserve",
+  "medecinAppointmentTitle": "Rendez-vous",
+  "medecinBooked": "C'est réservé",
+  "medecinReminders": "Rappels",
+  "medecinRemindersWhen": "La veille et 2 h avant",
+  "medecinDirections": "Itinéraire",
+  "medecinChangeRule": "Tu peux déplacer ou annuler jusqu'à 2 h avant, depuis « Mes rendez-vous ».",
+  "medecinAddToCalendar": "Ajouter à mon calendrier",
+  "medecinSeeMyAppointments": "Voir mes rendez-vous",
+  "medecinCalendarTitle": "Rendez-vous · {doctor}",
+  "@medecinCalendarTitle": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinMyAppointments": "Mes rendez-vous",
+  "medecinUpcoming": "À venir",
+  "medecinPast": "Passés",
+  "medecinNoUpcoming": "Aucun rendez-vous à venir.",
+  "medecinStatusBooked": "Réservé",
+  "medecinStatusCancelledByYou": "Annulé par toi",
+  "medecinStatusCancelledByPatient": "Annulé par le patient",
+  "medecinStatusCancelledByCabinet": "Annulé par le cabinet",
+  "medecinStatusNoShow": "Absent",
+  "medecinForName": "pour {name}",
+  "@medecinForName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinMove": "Déplacer",
+  "medecinCancelAction": "Annuler",
+  "medecinKeep": "Garder",
+  "medecinCancelTitle": "Annuler le rendez-vous ?",
+  "medecinCancelBody": "Le créneau redevient libre et le médecin est prévenu.",
+  "medecinCancelled": "Rendez-vous annulé.",
+  "medecinBookAgain": "Reprendre",
+  "medecinInProgressTitle": "Médecin · {doctor}",
+  "@medecinInProgressTitle": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinTilePharmacy": "Pharmacie",
+  "medecinTilePharmacySub": "Envoyer une ordonnance",
+  "medecinTileDoctor": "Médecin",
+  "medecinTileDoctorSub": "Prendre un rendez-vous",
+  "medecinTileDelivery": "Livraison",
+  "medecinTileDeliverySub": "Faire livrer un colis",
+  "medecinAgendaToday": "Mon agenda · aujourd'hui",
+  "medecinOpen": "Ouvrir",
+  "medecinNoNextToday": "Plus de rendez-vous aujourd'hui",
+  "medecinNextAt": "Prochain : {time} · {name}",
+  "@medecinNextAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinPatient": "Patient",
+  "medecinLoading": "Chargement…",
+  "medecinAppointmentsCount": "{count, plural, =0{aucun rendez-vous} =1{1 rendez-vous} other{{count} rendez-vous}}",
+  "@medecinAppointmentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinFreeSlotsCount": "{count, plural, =0{aucun créneau libre} =1{1 créneau libre} other{{count} créneaux libres}}",
+  "@medecinFreeSlotsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinNewOnlineCount": "{count, plural, =1{1 nouveau sur Pokou} other{{count} nouveaux sur Pokou}}",
+  "@medecinNewOnlineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinSpaceTitle": "Espace médecin",
+  "medecinSpaceSub": "Pokou certifié Pro · Santé · ton agenda",
+  "medecinMyAgenda": "Mon agenda",
+  "medecinSubOffered": "Ton agenda est offert jusqu'au {date}.",
+  "@medecinSubOffered": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinSubActive": "Abonnement actif jusqu'au {date}.",
+  "@medecinSubActive": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinSubLate": "Ton abonnement est en retard : ton commercial Pokou t'envoie le lien de paiement.",
+  "medecinOpenAgendaTitle": "Ouvrir mon agenda",
+  "medecinWithCommercial": "Avec {name}, ton commercial Pokou",
+  "@medecinWithCommercial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinOpenAgendaIntro": "Ton commercial Pokou ouvre ton agenda avec toi, au cabinet. L'espace médecin n'apparaît que sur les comptes vérifiés.",
+  "medecinOrdreNumber": "Numéro d'inscription à l'Ordre",
+  "medecinOrdreSeen": "Carte de l'Ordre vue par {name} · Pokou certifié Pro · Santé",
+  "@medecinOrdreSeen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinSpecialtyLabel": "Spécialité",
+  "medecinCabinetAddress": "Adresse du cabinet",
+  "medecinConsultationPrice": "Prix de la consultation",
+  "medecinPriceHelp": "Affiché aux patients, payé au cabinet.",
+  "medecinHoursTitle": "Mes horaires",
+  "medecinDaysAndHours": "Jours et heures",
+  "medecinClosed": "Fermé",
+  "medecinAddRange": "Ajouter une plage",
+  "medecinOnlineBooking": "Réservation en ligne",
+  "medecinSlotDuration": "Durée d'une consultation",
+  "medecinMinutes": "{minutes} min",
+  "@medecinMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinBookUntil": "Réserver jusqu'à",
+  "medecinCutoffNone": "L'heure même",
+  "medecinCutoffHours": "{hours} h avant",
+  "@medecinCutoffHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinCutoffMinutes": "{minutes} min avant",
+  "@medecinCutoffMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinHoursSaved": "Horaires enregistrés.",
+  "medecinHoursInvalid": "Vérifie tes horaires : des plages se chevauchent ou sont vides.",
+  "medecinMonday": "Lundi",
+  "medecinTuesday": "Mardi",
+  "medecinWednesday": "Mercredi",
+  "medecinThursday": "Jeudi",
+  "medecinFriday": "Vendredi",
+  "medecinSaturday": "Samedi",
+  "medecinSunday": "Dimanche",
+  "medecinAddAbsence": "Ajouter une absence",
+  "medecinAbsenceHelp": "Congés, formation : les créneaux se ferment et les patients déjà réservés sont prévenus.",
+  "medecinAbsenceLabel": "Motif de l'absence (pour toi seul)",
+  "medecinAbsenceCancelled": "{count, plural, =1{Absence enregistrée : 1 patient prévenu.} other{Absence enregistrée : {count} patients prévenus.}}",
+  "@medecinAbsenceCancelled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinBlockMoment": "Bloquer un moment",
+  "medecinBlockHelp": "Visite à domicile, réunion : ce moment ne se réserve plus en ligne.",
+  "medecinBlockLabel": "Ce que tu veux lire dans ton agenda",
+  "medecinBlockSaved": "Moment bloqué.",
+  "medecinBlockConflict": "Un rendez-vous est pris à ce moment : déplace-le ou annule-le d'abord.",
+  "medecinFrom": "Du",
+  "medecinTo": "Au",
+  "medecinUnblockTitle": "Libérer ce moment ?",
+  "medecinUnblock": "Libérer",
+  "medecinAddAppointment": "Ajouter un rendez-vous",
+  "medecinAppointmentAdded": "Rendez-vous ajouté.",
+  "medecinPatientName": "Nom du patient",
+  "medecinPatientPhoneOptional": "Numéro (facultatif)",
+  "medecinPickDate": "Choisir un jour",
+  "medecinPreviousWeek": "Semaine précédente",
+  "medecinNextWeek": "Semaine suivante",
+  "medecinClosedDay": "Cabinet fermé ce jour-là.",
+  "medecinFree": "Libre",
+  "medecinBookableOnline": "Réservable en ligne",
+  "medecinNotBookable": "Plus réservable en ligne",
+  "medecinBlocked": "Bloqué",
+  "medecinBlockedSub": "Moment bloqué",
+  "medecinTakenByPhone": "Pris par téléphone",
+  "medecinBookedOnPokou": "Réservé sur Pokou",
+  "medecinBookedOnPokouNew": "Réservé sur Pokou · nouveau",
+  "medecinBookedFirstVisit": "Réservé sur Pokou · première visite",
+  "medecinWrite": "Écrire",
+  "medecinWriteSub": "Dans une discussion Pokou",
+  "medecinCall": "Appeler",
+  "medecinCallSub": "Par Pokou, sans voir son numéro",
+  "medecinMoveSub": "{name} est prévenu du nouveau créneau",
+  "@medecinMoveSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinCancelSub": "{name} est prévenu tout de suite",
+  "@medecinCancelSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinDoctorCancelBody": "Le patient est prévenu tout de suite et peut reprendre un créneau.",
+  "medecinAbsent": "Absent",
+  "medecinAbsentSub": "À marquer après l'heure du rendez-vous",
+  "medecinEachChangeSent": "Chaque changement est envoyé au patient par Pokou. Aucune donnée médicale dans Pokou.",
+  "medecinPatientWarned": "C'est fait : le patient est prévenu.",
+  "medecinWeekOf": "Semaine du {date}",
+  "@medecinWeekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "medecinPickAppointment": "Touche un rendez-vous pour le voir ici.",
+  "medecinMenuAgenda": "Agenda",
+  "medecinMenuAppointments": "Rendez-vous",
+  "medecinMenuAccount": "Compte",
+  "medecinOnlineOpen": "Réservation en ligne ouverte",
+  "medecinOnlineClosedShort": "Réservation en ligne fermée",
+  "medecinUntilCutoff": "Jusqu'à {hours} h avant le créneau",
+  "@medecinUntilCutoff": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "medecinLegendPokou": "Pokou",
+  "medecinLegendPhone": "Téléphone",
+  "medecinSpecGeneralist": "Médecin généraliste",
+  "medecinSpecPediatrician": "Pédiatre",
+  "medecinSpecGynecologist": "Gynécologue",
+  "medecinSpecDentist": "Dentiste",
+  "medecinSpecOphthalmologist": "Ophtalmologue",
+  "medecinSpecCardiologist": "Cardiologue",
+  "medecinSpecDermatologist": "Dermatologue",
+  "medecinSpecEnt": "ORL",
+  "medecinSpecOther": "Autre spécialité"
 }
