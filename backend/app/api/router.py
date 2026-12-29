@@ -41,6 +41,8 @@ from app.api.v1.modules import heart_league, hype_train, modules, social_tax, st
 from app.api.v1.safety import shield
 from app.api.v1.spark import spark, spark_admin, spark_dates
 from app.api.v1.support import support
+from app.api.v1.tinda import tinda, tinda_admin, tinda_pro
+from app.services.tinda.service import require_tinda_open, require_tinda_pro_open
 from app.core import metrics
 
 API_V1_PREFIX = "/api/v1"
@@ -63,6 +65,11 @@ _GATES = {
     id(status_rewrap.router): [Depends(require_service("statuses"))],
     id(baba.router): [Depends(require_service("baba"))],
     id(groups.router): [Depends(require_service("groups"))],
+    # Tinda (lot 2) : fermé tant que le module l'est (404, AVANT le contrôle
+    # d'âge), puis réservé aux 18 ans et plus. L'espace Pro demande aussi le
+    # module `tinda_pro`.
+    id(tinda.router): [Depends(require_tinda_open), Depends(require_adult)],
+    id(tinda_pro.router): [Depends(require_tinda_pro_open), Depends(require_adult)],
 }
 
 for router in (
@@ -146,6 +153,11 @@ for router in (
     honam.admin_router,
     support.router,
     support.admin_router,
+    # L'espace Pro d'abord : `/tinda/pro/...` est plus précis que
+    # `/tinda/{...}`.
+    tinda_pro.router,
+    tinda.router,
+    tinda_admin.router,
     # Après les routeurs d'administration des services : leurs chemins
     # fixes (« /couriers/pending », « /pro/pending ») passent avant les
     # chemins à identifiant de la console.

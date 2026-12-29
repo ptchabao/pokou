@@ -264,3 +264,14 @@ from app.models.parental import (  # noqa: F401,E402
     ParentalRequest,
     ParentalAlert,
 )
+from app.models.tinda import (  # noqa: F401,E402
+    TindaAlert,
+    TindaBooking,
+    TindaBookingEvent,
+    TindaCarrier,
+    TindaIncident,
+    TindaOffer,
+    TindaPayout,
+    TindaTravelerBadge,
+    TindaTravelerRecord,
+)

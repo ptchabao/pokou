@@ -6,6 +6,7 @@ vendeur s'arrangent ensuite dans la conversation. C'est ce qui explique que
 la confiance se joue sur le VENDEUR (avis, note, certification) plutôt que
 sur une transaction qui n'existe pas.
 """
+import re
 from datetime import datetime
 from datetime import timedelta
 from decimal import Decimal
@@ -625,18 +626,49 @@ def require_adult_for_assime(db: Session, user_id: int) -> None:
         )
 
 
-def _refuse_kilos(category: Optional[str], name: Optional[str] = None, description: Optional[str] = None) -> None:
+#: Quand Tinda est ouvert (écran K7) : les annonces du type « 2 × 32 kg
+#: dispo Paris → Lomé » sont reconnues aussi, et renvoyées vers Tinda.
+#: Fermé, le refus reste exactement celui du lot 1.
+_TINDA_KILO_PATTERN = re.compile(
+    r"\b\d+\s*(?:x|×)?\s*\d*\s*(?:kg|kilos?)\s+(?:dispo|disponibles?|libres?|à vendre|a vendre)\b"
+    r"|place dans (?:un|ma|mon) (?:bagage|valise)",
+    re.IGNORECASE,
+)
+
+
+def _refuse_kilos(
+    category: Optional[str], name: Optional[str] = None, description: Optional[str] = None,
+    db: Optional[Session] = None,
+) -> None:
     """Assimé refuse les annonces de kilos : la vente de kilos entre
-    voyageurs n'a pas sa place ici."""
+    voyageurs n'a pas sa place ici. Tinda ouvert, le refus y renvoie
+    (TIN-K7, ASM-19)."""
+    from app.services.tinda.service import MODULE_SLUG, module_enabled
+
     text = f"{name or ''} {description or ''}".lower()
-    if (category or "").upper() in {"KILOS", "KILO", "BAGAGES"} or any(word in text for word in KILO_WORDS):
+    tinda = db is not None and module_enabled(db, MODULE_SLUG)
+    matched = (category or "").upper() in {"KILOS", "KILO", "BAGAGES"} or any(word in text for word in KILO_WORDS)
+    if not matched and tinda:
+        matched = bool(_TINDA_KILO_PATTERN.search(text))
+    if not matched:
+        return
+    if tinda:
         raise HTTPException(
             status_code=422,
             detail={
                 "code": "kilos_refused",
-                "message": "Assimé n'accepte pas les annonces de kilos de bagages. Publie plutôt un article à vendre.",
+                "redirect": "tinda",
+                "message": "Les kilos se vendent sur Tinda : Assimé n'accepte pas les annonces de kilos "
+                           "ou de place dans un bagage.",
             },
         )
+    raise HTTPException(
+        status_code=422,
+        detail={
+            "code": "kilos_refused",
+            "message": "Assimé n'accepte pas les annonces de kilos de bagages. Publie plutôt un article à vendre.",
+        },
+    )
 
 
 @router.post("")
@@ -651,7 +683,7 @@ async def create_product(payload: ProductPayload, db: Session = Depends(get_db),
     fields["currency"] = currency
     fields["category"] = marketplace_config_service.slug_categorie(db, payload.category)
     _refuse_medicines(fields["category"], payload.name)
-    _refuse_kilos(fields["category"], payload.name, payload.description)
+    _refuse_kilos(fields["category"], payload.name, payload.description, db)
     item = MarketplaceProduct(
         seller_id=user_id, expires_at=datetime.utcnow() + timedelta(days=LISTING_DAYS), **fields
     )
@@ -710,7 +742,7 @@ async def update_product(product_id: int, payload: ProductPayload, db: Session =
     updates = payload.model_dump(exclude={"gallery_media_ids"}, exclude_unset=True)
     if payload.category is not None or "name" in payload.model_fields_set:
         _refuse_medicines(payload.category, payload.name)
-        _refuse_kilos(payload.category, payload.name, payload.description)
+        _refuse_kilos(payload.category, payload.name, payload.description, db)
     if payload.category is None:
         updates.pop("category", None)
     else:

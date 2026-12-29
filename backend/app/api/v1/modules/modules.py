@@ -87,7 +87,10 @@ async def list_modules(
     user_id = current_user["user_id"]
     modules = (
         db.query(AppModule)
-        .filter(AppModule.is_enabled.is_(True))
+        # Les services des lots 2 et 3 (Tinda…) ont leur propre entrée dans
+        # l'appli et s'ouvrent sans activation : ils ne sont pas des
+        # extensions de ce catalogue.
+        .filter(AppModule.is_enabled.is_(True), AppModule.category != "SERVICE")
         .order_by(AppModule.position, AppModule.name)
         .all()
     )
@@ -124,7 +127,7 @@ async def list_modules(
 
 def _enabled_module(db: Session, slug: str) -> AppModule:
     module = db.query(AppModule).filter(AppModule.slug == slug).first()
-    if not module or not module.is_enabled:
+    if not module or not module.is_enabled or module.category == "SERVICE":
         # Même réponse pour « n'existe pas » et « fermé par l'équipe » : un
         # 403 distinct révélerait l'existence d'un module non publié.
         raise HTTPException(status_code=404, detail="Module introuvable")

@@ -178,6 +178,8 @@ TEST_MODE_KINDS = frozenset({
     "CERTIFIED_SUBSCRIPTION",
     # Kory Plus : les frais d'ouverture d'une tontine.
     "KORY_PLUS_FEE",
+    # Tinda (lot 2, fermé par défaut) : le transport d'un colis.
+    "TINDA_SHIPMENT",
 })
 
 
@@ -244,6 +246,10 @@ _MODULE_PAYMENT_KINDS = {
     # Kory Plus : les frais d'ouverture d'une tontine. Le seul argent que
     # Pokou encaisse dans Kory — les mises, elles, vont de wallet à wallet.
     "KORY_PLUS_FEE": "app.api.v1.kory.kory",
+    # Tinda : le transport d'un colis (la séquestre commence à la
+    # confirmation) et le badge Voyageur réglé sur pokou.app.
+    "TINDA_SHIPMENT": "app.api.v1.tinda.tinda",
+    "TINDA_TRAVELER_BADGE": "app.api.v1.tinda.tinda",
 }
 
 
