@@ -396,6 +396,10 @@ class CourierLedgerEntry(Base):
     rides = Column(Integer, nullable=False)
     pack = Column(String(10), nullable=True)
     order_id = Column(Integer, ForeignKey("honam_orders.id", ondelete="SET NULL"), nullable=True)
+    #: Une course Grocery (chantier 28E) : la ligne RIDE qui la décompte.
+    #: Point de jonction avec Honam Livraison (28C), qui généralise les
+    #: types de courses : à fondre dans sa référence de course générique.
+    grocery_order_id = Column(Integer, ForeignKey("grocery_orders.id", ondelete="SET NULL"), nullable=True)
     payment_id = Column(Integer, nullable=True)
     #: Fin de validité du pack auquel la ligne appartient.
     period_end = Column(DateTime, nullable=True)

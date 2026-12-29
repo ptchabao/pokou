@@ -21,7 +21,16 @@ from app.services.settings_service import get_setting
 from app.utils.phone import country_for_e164
 
 #: Les modules connus. Un module absent du réglage d'un pays y est fermé.
-MODULES = ("discussions", "kory", "kory_plus", "honam", "assime", "certified")
+MODULES = ("discussions", "kory", "kory_plus", "honam", "assime", "certified", "djembe", "grocery")
+
+#: Lot 3 (chantier 28E) : les services ouverts pays par pays ET par un
+#: interrupteur d'équipe (`AppModule`, catégorie SERVICE, fermé par défaut).
+#: Le pays seul ne suffit pas : tant que l'équipe n'a pas ouvert le module
+#: dans la console (Modules), il n'apparaît dans aucun pays.
+SWITCHED_MODULES = ("djembe", "grocery")
+#: Les interrupteurs d'équipe sans réglage par pays : la mise en page
+#: tablette de l'espace pharmacie (Honam, lui, reste réglé par pays).
+TEAM_ONLY_MODULES = ("pharmacie_tablette",)
 
 _DEFAULTS: dict[str, dict[str, Any]] = {
     "TG": {
@@ -45,7 +54,7 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "honam_cities": ["Lomé"],
         #: Frais d'ouverture d'une tontine Kory Plus, HT, par membre, une fois.
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified", "djembe", "grocery"],
     },
     "CI": {
         "currency": "XOF",
@@ -61,7 +70,7 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "emergency_numbers": {},
         "honam_cities": ["Abidjan"],
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified", "djembe", "grocery"],
     },
     # ── PAYS DE TEST ──────────────────────────────────────────────────────
     # La France n'est PAS un pays de lancement : elle sert aux testeurs qui
@@ -95,7 +104,7 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "emergency_numbers": {},
         "honam_cities": ["Paris", "Lyon", "Marseille", "Toulouse", "Lille", "Bordeaux", "Nantes", "Strasbourg"],
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified", "djembe", "grocery"],
     },
 }
 
@@ -144,7 +153,7 @@ def country_name(code: Optional[str]) -> Optional[str]:
     return entry["name"] if entry else None
 
 
-def country_config(db: Session, country: Optional[str]) -> dict[str, Any]:
+def country_config(db: Session, country: Optional[str], *, apply_switches: bool = True) -> dict[str, Any]:
     code = (country or "").upper()
     # Les clés ajoutées après coup (pays de test, vidéo…) existent partout,
     # même pour un pays écrit avant elles. La monnaie d'un pays sans réglage
@@ -171,8 +180,28 @@ def country_config(db: Session, country: Optional[str]) -> dict[str, Any]:
         if isinstance(module, str) and module in MODULES
     }
     config["modules"] = [module for module in MODULES if module in enabled]
+    if apply_switches:
+        # Djembé, Grocery : ouverts dans le pays ET par l'équipe. La console
+        # (Pays) lit la fiche SANS ce filtre (`apply_switches=False`), pour
+        # qu'enregistrer un pays ne retire pas un module encore fermé.
+        team_open = team_open_modules(db)
+        config["modules"] = [
+            m for m in config["modules"] if m not in SWITCHED_MODULES or m in team_open
+        ] + [m for m in TEAM_ONLY_MODULES if m in team_open]
     config["country"] = code or None
     return config
+
+
+def team_open_modules(db: Session) -> set[str]:
+    """Les services du lot 3 que l'équipe a ouverts (`AppModule.is_enabled`)."""
+    from app.models import AppModule
+
+    slugs = SWITCHED_MODULES + TEAM_ONLY_MODULES
+    return {
+        slug for (slug,) in db.query(AppModule.slug).filter(
+            AppModule.slug.in_(slugs), AppModule.is_enabled.is_(True),
+        )
+    }
 
 
 def country_of_phone(phone: Optional[str]) -> Optional[str]:

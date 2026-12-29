@@ -264,3 +264,19 @@ from app.models.parental import (  # noqa: F401,E402
     ParentalRequest,
     ParentalAlert,
 )
+# Lot 3 (chantier 28E) : Djembé et Grocery.
+from app.models.djembe import (  # noqa: F401,E402
+    DjembeOrganizer,
+    DjembeShow,
+    DjembeTicketCategory,
+    DjembeOrder,
+    DjembeTicket,
+    DjembeEntry,
+    DjembePayout,
+    DjembeCharge,
+)
+from app.models.grocery import (  # noqa: F401,E402
+    GroceryStore,
+    GroceryOrder,
+    GroceryStorePayout,
+)

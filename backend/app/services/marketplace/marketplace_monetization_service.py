@@ -178,6 +178,9 @@ TEST_MODE_KINDS = frozenset({
     "CERTIFIED_SUBSCRIPTION",
     # Kory Plus : les frais d'ouverture d'une tontine.
     "KORY_PLUS_FEE",
+    # Djembé et Grocery (lot 3) : billets et courses, pour les testeurs.
+    "DJEMBE_TICKETS",
+    "GROCERY_ORDER",
 })
 
 
@@ -244,6 +247,10 @@ _MODULE_PAYMENT_KINDS = {
     # Kory Plus : les frais d'ouverture d'une tontine. Le seul argent que
     # Pokou encaisse dans Kory — les mises, elles, vont de wallet à wallet.
     "KORY_PLUS_FEE": "app.api.v1.kory.kory",
+    # Lot 3 (chantier 28E) : des biens et services réels, payés dans
+    # l'application ; l'argent part au SÉQUESTRE (registre), jamais à Pokou.
+    "DJEMBE_TICKETS": "app.api.v1.djembe.djembe",
+    "GROCERY_ORDER": "app.api.v1.grocery.grocery",
 }
 
 

@@ -32,6 +32,8 @@ ALL = {
     "accounting.view", "accounting.entry", "accounting.validate", "accounting.close", "accounting.settings",
     "projects.view", "projects.manage", "projects.finance",
     "pilotage.view", "pilotage.manage",
+    "djembe.view", "djembe.manage",
+    "grocery.view", "grocery.manage",
 }
 
 #: Ce que chaque permission autorise, regroupé comme dans la console.
@@ -59,6 +61,10 @@ PERMISSION_CATALOG = [
                        ("settings.manage", "Modifier les réglages système")]),
     ("Pilotage", [("pilotage.view", "Voir le pilotage Mahizu (état de l'envoi, alertes reçues, règles)"),
                   ("pilotage.manage", "Régler la clé Mahizu et le secret du webhook, envoyer, traiter les alertes")]),
+    ("Djembé", [("djembe.view", "Voir organisateurs, spectacles, billets, séquestre et versements"),
+                ("djembe.manage", "Ouvrir un espace organisateur, verser, rembourser, régler les sommes dues")]),
+    ("Grocery", [("grocery.view", "Voir magasins, commandes, séquestre et versements"),
+                 ("grocery.manage", "Ouvrir un espace magasin, verser aux magasins et aux coursiers, rembourser")]),
     ("Projets", [("projects.view", "Voir les projets"), ("projects.manage", "Créer et modifier les projets et leurs objets"),
                  ("projects.finance", "Voir et gérer le budget, les engagements et les dépenses")]),
 ]
