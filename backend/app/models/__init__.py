@@ -264,3 +264,4 @@ from app.models.parental import (  # noqa: F401,E402
     ParentalRequest,
     ParentalAlert,
 )
+from app.models.site_inscription import SiteInscription  # noqa: F401,E402

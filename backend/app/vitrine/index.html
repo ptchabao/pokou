@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokou, la super application panafricaine</title>
+<meta name="description" content="Discussions et appels, cagnottes et tontines avec Kory, ordonnances livrées avec Honam, petites annonces avec Assimé, et les Pokoumoji. Pokou arrive bientôt sur Android et iPhone.">
+<link rel="canonical" href="https://pokou.app/">
+<meta name="theme-color" content="#FFF7EC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Pokou">
+<meta property="og:title" content="Pokou, la super application panafricaine">
+<meta property="og:description" content="Parle, cotise, et soigne-toi. Avec tes proches. Laisse ton e-mail pour être prévenu de la sortie officielle.">
+<meta property="og:url" content="https://pokou.app/">
+<meta property="og:image" content="https://pokou.app/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logos/symbole.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logos/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/pokou.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pokou","url":"https://pokou.app/","logo":"https://pokou.app/assets/img/logos/apple-touch-icon.png","email":"contact@pokou.app","parentOrganization":{"@type":"Organization","name":"P & Associés"}}</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="site-entete">
+<div class="conteneur barre">
+<a class="logo" href="#contenu" aria-label="Pokou, haut de page"><img src="assets/img/logos/pokou-terracotta.png" alt="Pokou" width="124" height="30"></a>
+<nav class="nav-principale" id="menu" aria-label="Navigation principale">
+<ul>
+<li><a href="#discussions">Discussions</a></li>
+<li><a href="#pokoumoji">Pokoumoji</a></li>
+<li><a href="#kory">Kory</a></li>
+<li><a href="#honam">Honam</a></li>
+<li><a href="#assime">Assimé</a></li>
+<li><a href="#offres">Offres</a></li>
+<li class="lien-pharmacie-mobile"><a href="#pharmacies">Espace pharmacie</a></li>
+</ul>
+</nav>
+<div class="actions-entete">
+<a class="bouton bouton-contour bouton-petit lien-pharmacie" href="#pharmacies">Espace pharmacie</a>
+<a class="bouton bouton-plein bouton-petit bouton-prevenir" href="#inscription">Me prévenir</a>
+<button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div>
+</div>
+</header>
+
+<main id="contenu">
+
+<section class="conteneur accueil" aria-labelledby="titre-accueil">
+<div class="accueil-texte">
+<span class="pastille-marque"><img src="assets/img/logos/symbole.svg" alt="" width="28" height="22">La super application panafricaine</span>
+<h1 id="titre-accueil">Parle, cotise, et soigne-toi. <span class="accent">Avec tes proches.</span></h1>
+<p class="chapeau">Discussions et appels, cagnottes et tontines, ordonnances livrées et petites annonces : Pokou réunit tout dans une seule application, gratuite et chiffrée, faite pour nos communautés, d'un pays à l'autre.</p>
+<div class="inscription" data-inscription>
+<form action="/api/inscription" method="post" novalidate>
+<label for="email-haut">Reçois un e-mail à la sortie officielle</label>
+<input id="email-haut" type="email" name="email" autocomplete="email" inputmode="email" placeholder="ton.adresse@mail.com" required>
+<span class="piege" aria-hidden="true"><label for="site-haut">Ne pas remplir</label><input id="site-haut" type="text" name="site_web" tabindex="-1" autocomplete="off"></span>
+<input type="hidden" name="source" value="accueil">
+<button type="submit">Me prévenir</button>
+</form>
+<p class="erreur" role="alert" hidden></p>
+<p class="mention">On t'écrit le jour de la sortie officielle. Tu peux te désinscrire à tout moment. <a href="confidentialite.html">Politique de confidentialité</a></p>
+<p class="merci" role="status" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>C'est noté ! Tu recevras un e-mail à la sortie officielle de Pokou.</p>
+</div>
+<div class="stores"><span class="stores-titre">Disponible sur</span><span class="badges-stores"><a href="https://play.google.com/store/apps/details?id=com.pokou.pokou"><img src="assets/img/stores/google-play.png" alt="Google Play" width="145" height="50"></a><a href="https://apps.apple.com/app/id6839792695"><img src="assets/img/stores/app-store.png" alt="App Store" width="167" height="50"></a></span></div>
+<ul class="atouts">
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Chiffrement de bout en bout</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Choisis qui voit ou non ton numéro de téléphone</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>0 commission sur tes cagnottes et cotisations</li>
+</ul>
+</div>
+<div class="visuel-accueil">
+<img class="photo" src="assets/img/photos/ambassadrice.jpg" alt="Une femme sourit, son téléphone Pokou à la main, sous les baobabs" width="1200" height="803" fetchpriority="high">
+<div class="telephone"><img src="assets/img/ecrans/ecran-accueil.jpg" alt="L'accueil de Pokou : Discussions, Kory, Honam et Assimé" width="560" height="1212"></div>
+</div>
+</section>
+
+<div class="frise frise-terra" aria-hidden="true"></div>
+
+<section class="fond-beige section" aria-labelledby="titre-services">
+<div class="conteneur">
+<div class="entete-section">
+<span class="surtitre">Une application, quatre services</span>
+<h2 class="titre" id="titre-services">Tout ce qui nous relie, désormais au même endroit.</h2>
+<p class="chapeau">Nos services portent des noms de nos langues. Ils servent les gestes de tous les jours : se parler, cotiser, se soigner, vendre et acheter près de chez soi.</p>
+</div>
+<div class="services">
+<a class="carte-service" href="#discussions"><img src="assets/img/logos/symbole.svg" alt="" width="57" height="60"><span><span class="nom-module">Discussions</span><br><span class="signature">LE CŒUR DE POKOU</span></span><p>Messages, appels audio et vidéo, statuts, groupes, communautés et Pokoumoji.</p><span class="lien">Découvrir →</span></a>
+<a class="carte-service" href="#kory"><img src="assets/img/logos/kory.svg" alt="" width="57" height="60"><span><span class="nom-module">Kory</span><br><span class="signature">PAR POKOU · « CAURIS »</span></span><p>Cagnottes, cotisations et tontines, suivies en toute transparence.</p><span class="lien">Découvrir →</span></a>
+<a class="carte-service" href="#honam"><img src="assets/img/logos/honam.svg" alt="" width="57" height="60"><span><span class="nom-module">Honam</span><br><span class="signature">PAR POKOU · « AIDE-MOI »</span></span><p>Ton ordonnance transmise à une pharmacie proche, tes médicaments livrés chez toi.</p><span class="lien">Découvrir →</span></a>
+<a class="carte-service" href="#assime"><img src="assets/img/logos/assime.svg" alt="" width="57" height="60"><span><span class="nom-module">Assimé</span><br><span class="signature">PAR POKOU · « AU MARCHÉ »</span></span><p>Les petites annonces près de chez toi, vendues en main propre.</p><span class="lien">Découvrir →</span></a>
+</div>
+</div>
+</section>
+
+<section class="fond-ebene section" id="film" aria-labelledby="titre-film">
+<div class="conteneur film">
+<div class="entete-section">
+<span class="surtitre">Le film</span>
+<h2 class="titre" id="titre-film" style="font-size:clamp(30px,3.8vw,48px)">Pour une fois, l'outil vient de chez nous.</h2>
+<p class="chapeau">Une minute vingt pour découvrir Pokou, des baobabs au marché, de la famille au quartier.</p>
+</div>
+<video controls preload="none" playsinline poster="assets/img/photos/film-affiche.jpg" aria-label="Film de présentation de Pokou" width="1280" height="720"><source src="assets/video/film-pokou.mp4" type="video/mp4"></video>
+</div>
+</section>
+
+<section class="section" id="discussions" aria-labelledby="titre-discussions">
+<div class="conteneur module">
+<div class="visuel visuel-large inverse">
+<img class="photo" src="assets/img/photos/photo-discussions.jpg" alt="Deux amies rient en appel vidéo à la terrasse d'un café" width="1280" height="720" loading="lazy">
+<div class="telephone"><img src="assets/img/ecrans/ecran-discussion.jpg" alt="La discussion de groupe Famille Koffi, avec une cagnotte Kory et une note vocale" width="560" height="1212" loading="lazy"></div>
+</div>
+<div class="module-texte">
+<div class="entete-section">
+<span class="surtitre">Discussions</span>
+<h2 class="titre" id="titre-discussions">Garde le lien avec les tiens, où qu'ils soient.</h2>
+<p class="chapeau">La famille, le quartier, l'association, le bureau : chacun a sa place dans Pokou.</p>
+</div>
+<div class="fonctions">
+<div class="fonction"><span class="pictogramme"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8A4520" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.3 8.3 0 0 1-.9-4.1A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></span><div><h3>Messages et groupes</h3><p>Texte, photos, documents et notes vocales. Des groupes et des communautés pour réunir tout le monde.</p></div></div>
+<div class="fonction"><span class="pictogramme"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8A4520" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10.5 20 7v10l-5-3.5"/><rect x="3" y="6" width="12" height="12" rx="2.5"/></svg></span><div><h3>Appels audio et vidéo</h3><p>À deux ou en groupe. Rejoins un appel en cours depuis l'onglet Appels.</p></div></div>
+<div class="fonction"><span class="pictogramme"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8A4520" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Chiffrement de bout en bout</h3><p>Tes messages, tes fichiers et tes appels sont chiffrés sur ton téléphone.</p></div></div>
+<div class="fonction"><span class="pictogramme"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8A4520" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="4.5"/></svg></span><div><h3>Statuts et fonds d'écran</h3><p>Partage ta journée et habille tes discussions de motifs qui nous ressemblent.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="fond-terra section" id="pokoumoji" aria-labelledby="titre-pokoumoji">
+<div class="conteneur">
+<div class="vitrine-pokoumoji">
+<div class="entete-section">
+<span class="pastille-claire">Nouveau dans Pokou</span>
+<h2 class="titre" id="titre-pokoumoji">Pokoumoji. Des emoji aux couleurs de nos réalités.</h2>
+<p class="chapeau">Kimia, ses amis et nos masques : des emoji pour dire les choses comme on les dit chez nous. Le reste, tu le découvriras dans l'application.</p>
+
+</div>
+<figure class="personnage vedette"><img src="assets/img/pokoumoji/perso-kimia.jpg" alt="Kimia rit aux éclats" width="372" height="465" loading="lazy"><figcaption><strong>Kimia</strong><span>L'amie malicieuse</span></figcaption></figure>
+<figure class="masques"><div class="cadre-creme"><img src="assets/img/pokoumoji/masques.jpg" alt="Masques Dan, Gouro, Punu, Kifwebe et Pwo en Pokoumoji" width="753" height="221" loading="lazy"></div><figcaption>Masques et patrimoine</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="fond-ebene section" id="kory" aria-labelledby="titre-kory">
+<div class="conteneur module">
+<div class="module-texte">
+<div class="entete-section">
+<span class="marque-module"><img src="assets/img/logos/kory.svg" alt="" width="52" height="55"><span><span class="nom-module">Kory</span><span class="signature">PAR POKOU</span></span></span>
+<h2 class="titre" id="titre-kory">Cotiser ensemble, <span class="accent-or">en toute transparence.</span></h2>
+<p class="chapeau">Anniversaire, mariage, funérailles, association, tontine : Kory tient le compte, chacun garde la main sur son argent.</p>
+</div>
+<ol class="etapes">
+<li><span class="numero">1</span><span><strong>Crée une collecte</strong> avec une date de fin et invite les tiens par leur numéro.</span></li>
+<li><span class="numero">2</span><span><strong>Chacun s'engage</strong> sur un montant, modifiable pendant 8 heures, puis ferme.</span></li>
+<li><span class="numero">3</span><span><strong>Verse depuis ton compte Mobile Money</strong> et déclare ta contribution. L'argent ne passe jamais par Pokou.</span></li>
+<li><span class="numero">4</span><span><strong>Suis tout dans le journal</strong> : déclaré, confirmé, reste à collecter.</span></li>
+</ol>
+<div class="formules">
+<div class="formule"><strong>Cagnotte</strong><span class="prix">Gratuite</span><span>Un collecteur désigné, une date de fin.</span></div>
+<div class="formule"><strong>Cotisation récurrente</strong><span class="prix">Gratuite</span><span>Pour l'association ou la famille.</span></div>
+<div class="formule"><strong>Tontine · Kory Plus</strong><span class="prix">En option</span><span>Chacun reçoit la collecte un mois, à tour de rôle.</span></div>
+</div>
+<p class="note-sombre">0 % de commission sur les sommes collectées, quelle que soit la formule.</p>
+<p class="mention-zone sombre"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Kory fonctionne avec les comptes Mobile Money en francs CFA : il est disponible dans les pays de l'UEMOA et de la CEMAC.</span></p>
+</div>
+<div class="visuel visuel-large inverse">
+<img class="photo" src="assets/img/photos/photo-kory.jpg" alt="Trois amis organisent une cagnotte Kory autour d'un téléphone" width="1280" height="720" loading="lazy">
+<div class="telephone"><img src="assets/img/ecrans/ecran-kory.jpg" alt="La cagnotte Anniversaire de Papa : 75 000 FCFA confirmés sur 100 000, et le journal des contributions" width="560" height="1212" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="honam" aria-labelledby="titre-honam">
+<div class="conteneur">
+<div class="module">
+<div class="visuel visuel-large">
+<img class="photo" src="assets/img/photos/photo-honam.jpg" alt="Un coursier remet un colis de la pharmacie à une femme en fauteuil roulant, devant chez elle" width="1280" height="720" loading="lazy">
+<div class="telephone"><img src="assets/img/ecrans/ecran-honam.jpg" alt="L'écran Envoyer une ordonnance : photo nette, choix de la pharmacie, adresse de livraison" width="560" height="1212" loading="lazy"></div>
+</div>
+<div class="module-texte">
+<div class="entete-section">
+<span class="marque-module"><img src="assets/img/logos/honam.svg" alt="" width="52" height="55"><span><span class="nom-module">Honam</span><span class="signature">PAR POKOU</span></span></span>
+<h2 class="titre" id="titre-honam">Ton ordonnance, livrée chez toi.</h2>
+<p class="chapeau">« Honam » veut dire « aide-moi » en éwé. Envoie ton ordonnance à une pharmacie proche : elle prépare ta commande et un coursier te l'apporte. Pensé aussi pour les personnes en situation de handicap ou à mobilité réduite.</p>
+</div>
+<div class="rangee-boutons">
+<a class="bouton bouton-plein" href="#inscription">Me prévenir de la sortie</a>
+<a class="bouton bouton-contour" href="#pharmacies">Vous êtes pharmacien ?</a>
+<a class="bouton bouton-contour" href="#coursiers">Deviens coursier</a>
+</div>
+</div>
+</div>
+<ol class="etapes-cartes">
+<li><span class="chiffre">1</span><strong>Photographie ton ordonnance</strong><p>Choisis une pharmacie dans l'annuaire Honam et envoie-lui la photo. Elle seule la voit.</p></li>
+<li><span class="chiffre">2</span><strong>Reçois le devis</strong><p>Le pharmacien vérifie l'ordonnance et te répond : médicaments et course compris.</p></li>
+<li><span class="chiffre">3</span><strong>Paie depuis ton compte Mobile Money</strong><p>Directement à la pharmacie. La préparation commence après le paiement.</p></li>
+<li><span class="chiffre">4</span><strong>Reçois ta commande</strong><p>Donne ton code de livraison seulement quand le colis est entre tes mains.</p></li>
+</ol>
+<div class="avertissement"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8A4520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><p>Un médicament sur ordonnance n'est délivré que sur une ordonnance valable, sous la responsabilité du pharmacien. Pokou n'est pas une pharmacie : Pokou ne vend pas de médicaments et ne donne pas d'avis médical. Pokou n'est pas un service d'urgence : en cas d'urgence, appelle les secours de ton pays.</p></div>
+<p class="mention-zone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Honam est disponible dans les villes de la zone franc CFA (UEMOA et CEMAC) où le service est ouvert.</span></p>
+</div>
+</section>
+
+<div class="frise frise-ebene" aria-hidden="true"></div>
+
+<section class="fond-beige section" id="assime" aria-labelledby="titre-assime">
+<div class="conteneur module">
+<div class="module-texte">
+<div class="entete-section">
+<span class="marque-module"><img src="assets/img/logos/assime.svg" alt="" width="52" height="55"><span><span class="nom-module" style="color:#1A1615">Assimé</span><span class="signature">PAR POKOU</span></span></span>
+<h2 class="titre" id="titre-assime">Le marché du quartier, dans ta poche.</h2>
+<p class="chapeau">« Assimé » veut dire « au marché » en éwé. Vends ce qui dort chez toi, trouve ce qu'il te faut près de chez toi.</p>
+</div>
+<ul class="liste-icones">
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>Publier une annonce est gratuit : jusqu'à 5 photos, en ligne pendant 30 jours.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.3 8.3 0 0 1-.9-4.1A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>Contacte le vendeur sans quitter Pokou, sans donner ton numéro.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Rencontre-toi dans un lieu public et vérifie l'article avant de payer : Pokou n'encaisse rien.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Mets ton annonce en avant, en option : en tête des résultats, ou parmi les statuts.</li>
+</ul>
+<p class="mention-zone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>La mise en avant payante est réservée aux pays de l'UEMOA et de la CEMAC, où elle se paie en francs CFA.</span></p>
+<a class="bouton bouton-ebene" href="#inscription" style="align-self:flex-start">Me prévenir de la sortie</a>
+</div>
+<div class="visuel visuel-large inverse">
+<img class="photo" src="assets/img/photos/photo-assime.jpg" alt="Au marché, un jeune vendeur montre une annonce sur son téléphone à une cliente" width="1280" height="720" loading="lazy">
+<div class="telephone"><img src="assets/img/ecrans/ecran-assime.jpg" alt="L'annonce Pagne wax 6 yards, motif calebasse, à 12 000 FCFA, et le bouton Contacter le vendeur" width="560" height="1212" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-label="Baba et confidentialité">
+<div class="conteneur duo">
+<div class="carte-duo claire" id="baba">
+<div class="baba-tete">
+<picture><source srcset="assets/img/baba/baba.webp" type="image/webp"><img class="baba-portrait" src="assets/img/baba/baba.png" alt="Baba, l'IA de Pokou : un sage à la barbe blanche, les yeux fermés, qui sourit" width="406" height="406" loading="lazy"></picture>
+<div class="baba-titres">
+<span class="surtitre">L'IA de Pokou</span>
+<h2 class="titre-moyen">Baba, ton guide dans Pokou.</h2>
+<p class="baba-devise">La sagesse au service de tes besoins.</p>
+</div>
+</div>
+<p>Baba, l'assistant intégré, t'aide à faire tes premiers pas et répond à tes questions sur l'application, à toute heure.</p>
+<ul class="baba-usages">
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.3 8.3 0 0 1-.9-4.1A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>Poser une question</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Obtenir des conseils</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Trouver des informations</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explorer l'écosystème Pokou</li>
+</ul>
+<ul class="liste-icones">
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1E7A46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Baba ne lit pas tes autres discussions.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1E7A46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Baba ne te demandera jamais ton code SMS.</li>
+</ul>
+</div>
+<div class="carte-duo sombre" id="confidentialite">
+<span class="rond" style="background:#2A2320"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#E8A57C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
+<h2 class="titre-moyen">Ta vie privée, tes règles.</h2>
+<ul class="liste-icones">
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#E8A57C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Choisis qui voit ta photo, ton « vu à », tes statuts et ton numéro.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#E8A57C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 8h5M19.5 5.5v5"/></svg>Personne ne t'ajoute à un groupe sans ton accord.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#E8A57C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Pokou ne vend pas tes données et ne s'en sert pas pour la publicité.</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#E8A57C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Verrouille Pokou avec un code PIN.</li>
+</ul>
+<a href="confidentialite.html">Lire la politique de confidentialité</a>
+</div>
+</div>
+</section>
+
+<section class="fond-beige section" id="offres" aria-labelledby="titre-offres">
+<div class="conteneur">
+<div class="entete-section">
+<span class="surtitre">Offres</span>
+<h2 class="titre" id="titre-offres">Gratuit pour l'essentiel. Certifié si tu veux plus.</h2>
+</div>
+<div class="offres offres-duo">
+<div class="offre gratuite">
+<div><span class="nom-offre">Pokou</span><div class="montant">Gratuit</div><span class="precision">Pour tout le monde</span></div>
+<ul>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Messages, appels, statuts et Pokoumoji</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Cagnottes et cotisations Kory</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Ordonnances Honam</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#A65527" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Annonces Assimé</span></li>
+</ul>
+<a class="bouton bouton-contour" href="#inscription">Me prévenir de la sortie</a>
+</div>
+<div class="offre certifie">
+<div><span class="nom-offre">En option <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#FFF7EC"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#A65527" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="precision">Dans l'application, quand tu en as besoin</span></div>
+<ul>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFF7EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Pokou certifié</strong> : ton nom vérifié, et le mode preuve. Un message supprimé par son auteur reste visible, barré.</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFF7EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Pokou certifié Pro</strong> : ton nom commercial vérifié et le badge Pro sur tes annonces Assimé.</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFF7EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Kory Plus</strong> : la tontine en rotation, chacun reçoit la collecte à tour de rôle.</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFF7EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Mise en avant Assimé</strong> : ton annonce en tête des résultats, ou parmi les statuts.</span></li>
+</ul>
+<span class="message-preuve"><s>Je n'ai jamais promis ça.</s><span>Message supprimé · 14:36 · mode preuve</span></span>
+</div>
+</div>
+<div class="zone-cfa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8A4520" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><div><strong>Options payantes disponibles dans la zone franc CFA</strong><p>Elles se règlent par Mobile Money et ne sont proposées que dans les pays de l'UEMOA (Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, Mali, Niger, Sénégal, Togo) et de la CEMAC (Cameroun, Centrafrique, Congo, Gabon, Guinée équatoriale, Tchad). Ailleurs, les discussions, les appels, les statuts et les Pokoumoji restent gratuits.</p></div></div>
+<p class="note-prix">Le prix de chaque option s'affiche dans l'application avant tout paiement. Il figure aussi dans les <a href="cgv.html">conditions générales de vente</a>. Pokou ne conserve aucun fonds.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="titre-pros">
+<div class="conteneur">
+<div class="entete-section">
+<span class="surtitre">Professionnels de Honam</span>
+<h2 class="titre" id="titre-pros">Pharmacies et coursiers, rejoignez Honam.</h2>
+<p class="chapeau">Honam est proposé aux pharmacies et aux coursiers des pays de l'UEMOA et de la CEMAC, là où le service est ouvert. Tous les prix sont en francs CFA.</p>
+</div>
+<div class="pros">
+<div class="carte-pro claire" id="pharmacies">
+<span class="surtitre">Pharmacies</span>
+<h3>Référencez votre pharmacie sur Honam.</h3>
+<p>Recevez les ordonnances que les patients vous adressent, envoyez votre devis et faites livrer par un coursier inscrit. L'annuaire présente toutes les pharmacies de façon équitable : nom, adresse, téléphone et horaires, sans mise en avant.</p>
+<span class="pastille-offre">Offre de lancement</span>
+<div class="formules-pharmacie">
+<div class="formule-pharmacie"><span class="nom">Wétri</span><span class="sens">« le mois », en éwé · mensuel</span><span class="prix">5 000 FCFA <small>/ mois</small></span><p>pendant 6 mois, puis 10 000 FCFA par mois. Résiliable chaque mois.</p></div>
+<div class="formule-pharmacie"><span class="nom">ÉPÉ</span><span class="sens">« l'année », en éwé · annuel</span><span class="prix">50 000 FCFA <small>la 1re année</small></span><p>puis 100 000 FCFA par an. 2 mois offerts et badge Pokou certifié Pro inclus.</p></div>
+</div>
+<p class="petite-note">Annuaire et statistiques inclus. Offre réservée aux pharmacies légalement autorisées, pour une première souscription pendant la période de lancement.</p>
+<div class="inscription inscription-pro" data-inscription>
+<form action="/api/inscription" method="post" novalidate>
+<label for="email-pharmacie">L'e-mail de votre pharmacie</label>
+<input id="email-pharmacie" type="email" name="email" autocomplete="email" inputmode="email" placeholder="contact@pharmacie.com" required>
+<span class="piege" aria-hidden="true"><label for="site-pharmacie">Ne pas remplir</label><input id="site-pharmacie" type="text" name="site_web" tabindex="-1" autocomplete="off"></span>
+<input type="hidden" name="source" value="pharmacie">
+<button type="submit">Inscrire ma pharmacie</button>
+</form>
+<p class="erreur" role="alert" hidden></p>
+<p class="mention">Nous vous écrivons dès l'ouverture des inscriptions des pharmacies. <a href="confidentialite.html">Politique de confidentialité</a></p>
+<p class="merci" role="status" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>C'est noté ! Nous vous écrirons dès l'ouverture des inscriptions des pharmacies.</p>
+</div>
+</div>
+<div class="carte-pro sombre" id="coursiers">
+<span class="surtitre">Coursiers · Win Pokou</span>
+<h3>Deviens coursier Honam.</h3>
+<p>Livre les commandes des pharmacies près de chez toi. Le prix de la course te revient en entier : 1 000 FCFA au Togo, 1 500 FCFA en Côte d'Ivoire.</p>
+<div class="essai-coursier"><span class="chiffre">5</span><p><strong>courses offertes pour commencer.</strong> Sans frais ni commission.</p></div>
+<p>Une fois tes 5 courses offertes utilisées, tu recharges ton compte avec le pack de ton choix et tu passes à l'abonnement Win Pokou : 1 000 FCFA par mois, sans engagement.</p>
+<p class="petite-note">Les packs sont détaillés dans l'application. Forfait épuisé ? L'application t'invite à recharger ton compte pour continuer à livrer. Parraine un ami : 2 courses te sont offertes après sa première livraison.</p>
+<div class="inscription inscription-pro" data-inscription>
+<form action="/api/inscription" method="post" novalidate>
+<label for="email-coursier">Ton adresse e-mail</label>
+<input id="email-coursier" type="email" name="email" autocomplete="email" inputmode="email" placeholder="ton.adresse@mail.com" required>
+<span class="piege" aria-hidden="true"><label for="site-coursier">Ne pas remplir</label><input id="site-coursier" type="text" name="site_web" tabindex="-1" autocomplete="off"></span>
+<input type="hidden" name="source" value="coursier">
+<button type="submit">Devenir coursier</button>
+</form>
+<p class="erreur" role="alert" hidden></p>
+<p class="mention">On t'écrit dès l'ouverture des inscriptions des coursiers. <a href="confidentialite.html">Politique de confidentialité</a></p>
+<p class="merci" role="status" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>C'est noté ! On t'écrit dès l'ouverture des inscriptions des coursiers.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="fond-terra-fonce section" id="inscription" aria-labelledby="titre-inscription">
+<div class="conteneur bandeau">
+<div class="bandeau-marque">
+<img class="bulles" src="assets/img/logos/icone-bulles.png" alt="" width="320" height="220" loading="lazy">
+<div class="texte">
+<img class="logo-creme" src="assets/img/logos/pokou-creme.png" alt="Pokou" width="200" height="48" loading="lazy">
+<h2 id="titre-inscription">Nos racines. Nos liens. Notre avenir.</h2>
+<p>Pokou arrive bientôt sur Android et iPhone. Laisse ton e-mail : on te prévient le jour de la sortie officielle.</p>
+</div>
+</div>
+<div class="inscription" data-inscription>
+<form action="/api/inscription" method="post" novalidate>
+<label for="email-bas">Ton adresse e-mail</label>
+<input id="email-bas" type="email" name="email" autocomplete="email" inputmode="email" placeholder="ton.adresse@mail.com" required>
+<span class="piege" aria-hidden="true"><label for="site-bas">Ne pas remplir</label><input id="site-bas" type="text" name="site_web" tabindex="-1" autocomplete="off"></span>
+<input type="hidden" name="source" value="bandeau">
+<button type="submit">Me prévenir</button>
+</form>
+<p class="erreur" role="alert" hidden></p>
+<p class="mention">On t'écrit le jour de la sortie officielle. Tu peux te désinscrire à tout moment. <a href="confidentialite.html">Politique de confidentialité</a></p>
+<p class="merci" role="status" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>C'est noté ! Tu recevras un e-mail à la sortie officielle de Pokou.</p>
+<div class="stores"><span class="stores-titre">Disponible sur</span><span class="badges-stores"><a href="https://play.google.com/store/apps/details?id=com.pokou.pokou"><img src="assets/img/stores/google-play.png" alt="Google Play" width="145" height="50"></a><a href="https://apps.apple.com/app/id6839792695"><img src="assets/img/stores/app-store.png" alt="App Store" width="167" height="50"></a></span></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="pied">
+<div class="conteneur">
+<div class="pied-colonnes">
+<div class="pied-marque">
+<img src="assets/img/logos/pokou-creme.png" alt="Pokou" width="140" height="34" loading="lazy">
+<p>La super application panafricaine, adaptée aux nouveaux usages des communautés.</p>
+</div>
+<nav aria-label="Pokou"><span class="titre-col">Pokou</span><a href="#discussions">Discussions</a><a href="#pokoumoji">Pokoumoji</a><a href="#kory">Kory</a><a href="#honam">Honam</a><a href="#assime">Assimé</a><a href="#offres">Offres</a></nav>
+<nav aria-label="Professionnels"><span class="titre-col">Professionnels</span><a href="#pharmacies">Espace pharmacie</a><a href="#coursiers">Devenir coursier</a><a href="#offres">Pokou certifié Pro</a></nav>
+<nav aria-label="Aide et informations légales"><span class="titre-col">Aide et légal</span><a href="mailto:hotline@pokou.app">hotline@pokou.app</a><a href="mailto:contact@pokou.app">contact@pokou.app</a><a href="cgu.html">Conditions générales d'utilisation</a><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Politique de confidentialité</a><a href="confidentialite.html#tes-droits">Supprimer mon compte</a></nav>
+</div>
+<div class="mentions">
+<p>Pokou est édité par P &amp; Associés, SARL au capital de 2 000 000 FCFA, RCCM Lomé TG-LFW-01-2026-B12-00635, quartier Totsi, Lomé, Togo. Les paiements sont exécutés par des prestataires de services de paiement habilités : Pokou n'émet pas de monnaie électronique, ne tient pas de comptes de paiement et ne conserve pas de fonds. Les fonctionnalités payantes et les montants en francs CFA concernent uniquement les pays de l'UEMOA et de la CEMAC.</p>
+<p>© 2026 Pokou · Nos racines. Nos liens. Notre avenir.</p>
+</div>
+</div>
+</footer>
+
+<script src="assets/js/pokou.js" defer></script>
+</body>
+</html>

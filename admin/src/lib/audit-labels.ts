@@ -44,6 +44,7 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   mahizu_signal_handled: "Pilotage Mahizu : alerte traitée",
   mahizu_signals_replay: "Pilotage Mahizu : relecture des alertes",
   otp_export: "Codes de connexion : export CSV",
+  site_inscriptions_export: "Inscriptions du site : export CSV",
   team_profile_update: "Membre de l'équipe modifié",
   console_access_disabled: "Accès console coupé",
   console_password_change: "Mot de passe changé",

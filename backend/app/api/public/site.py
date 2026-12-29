@@ -3,9 +3,14 @@
 Tous les noms de pokou.app arrivent sur cette même API (un seul Ingress) ;
 c'est le nom demandé qui décide de ce qu'on sert :
 
-- `pokou.app` : le site vitrine (`app/site/`), plus les pages
-  « Conditions » et « Confidentialité », rendues depuis `app/legal/` — le
-  même texte que dans l'application, une seule source ;
+- `pokou.app` : le site vitrine (`app/vitrine/`, copie de la maquette
+  pokou-site : page d'accueil, `assets/`), et les pages légales
+  `cgu.html`, `cgv.html`, `confidentialite.html`, rendues depuis
+  `app/legal/` — le même texte que dans l'application, une seule source
+  (voir site_legal.py). Les anciennes adresses `/conditions`, `/ventes` et
+  `/confidentialite` (déclarées aux stores et dans l'appli) y redirigent
+  (301) ; les pages « projet » `/kory`, `/officine`, `/livreur` et les
+  images `/site/…` (e-mails, manifeste, partage) restent servies ;
 - `www.pokou.app` : redirige vers `pokou.app` ;
 - `extranet.pokou.app` : la console d'administration (la racine y mène),
   et l'espace officine sous `/officine/` ; ailleurs, `/console/` y renvoie ;
@@ -20,15 +25,16 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
+from app.api.public import site_legal
 from app.core.config import get_settings
 
 router = APIRouter(tags=["site"], include_in_schema=False)
 
 _SITE = (Path(__file__).resolve().parents[2] / "site").resolve()
-_LEGAL = Path(__file__).resolve().parents[2] / "legal"
-_DOCS = {"conditions": "conditions.md", "confidentialite": "confidentialite.md", "ventes": "ventes.md"}
+_VITRINE = (Path(__file__).resolve().parents[2] / "vitrine").resolve()
+_ASSETS = (_VITRINE / "assets").resolve()
 _HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; "
@@ -38,15 +44,58 @@ _HEADERS = {
     "Referrer-Policy": "strict-origin-when-cross-origin",
 }
 _TYPES = {".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png", ".html": "text/html; charset=utf-8",
-          ".woff2": "font/woff2", ".svg": "image/svg+xml", ".ico": "image/x-icon"}
+          ".woff2": "font/woff2", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webp": "image/webp",
+          ".mp4": "video/mp4", ".js": "text/javascript; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
+
+#: Les anciennes adresses des documents légaux → les pages de la maquette.
+LEGACY_LEGAL = {"conditions": "/cgu.html", "ventes": "/cgv.html", "confidentialite": "/confidentialite.html"}
 
 #: Les pages du site, pour le plan (sitemap.xml) : chemin, priorité, fréquence.
 SITEMAP = [("/", "1.0", "weekly"), ("/kory", "0.8", "monthly"), ("/officine", "0.8", "monthly"),
-           ("/livreur", "0.8", "monthly"), ("/confidentialite", "0.4", "yearly"), ("/conditions", "0.4", "yearly"),
-           ("/ventes", "0.4", "yearly")]
+           ("/livreur", "0.8", "monthly"), ("/cgu.html", "0.4", "yearly"), ("/cgv.html", "0.4", "yearly"),
+           ("/confidentialite.html", "0.4", "yearly")]
 #: La page de suppression de compte (/compte/suppression/) reste en ligne —
 #: c'est l'adresse déclarée aux stores — mais n'apparaît ni dans les menus du
 #: site ni dans le plan (demande du propriétaire, 27 déc. 2026).
+
+
+def _vitrine_csp() -> str:
+    """La politique de sécurité des pages de la vitrine.
+
+    Scripts : seulement des fichiers du site (`assets/js/pokou.js`, menu et
+    inscription) et le script en ligne des pages légales, autorisé par son
+    empreinte (le bloc JSON-LD de l'accueil est une donnée, jamais exécutée).
+    Styles : les feuilles du site, le `<style>` des pages légales (empreinte)
+    et les quelques attributs `style="…"` de la maquette, autorisés un par un
+    par leur empreinte (`'unsafe-hashes'`) plutôt que par `'unsafe-inline'`.
+    Formulaires et requêtes : vers le site seulement (`/api/inscription`).
+    """
+    import base64
+    import hashlib
+
+    def digest(chunk: str) -> str:
+        return "'sha256-" + base64.b64encode(hashlib.sha256(chunk.encode("utf-8")).digest()).decode() + "'"
+
+    styles, scripts = site_legal.inline_hashes()
+    attributes: list[str] = []
+    for page in (_VITRINE / "index.html", site_legal.TEMPLATE):
+        for value in re.findall(r'\sstyle="([^"]*)"', page.read_text(encoding="utf-8")):
+            if digest(value) not in attributes:
+                attributes.append(digest(value))
+    return (
+        "default-src 'self'; "
+        f"script-src 'self' {' '.join(scripts)}; "
+        f"style-src 'self' {' '.join(styles)} 'unsafe-hashes' {' '.join(attributes)}; "
+        "img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; "
+        "manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    )
+
+
+_VITRINE_HEADERS = {
+    "Content-Security-Policy": _vitrine_csp(),
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
 
 
 def _host(request: Request) -> str:
@@ -79,17 +128,28 @@ def site_redirect(request: Request) -> Optional[Response]:
         return RedirectResponse(f"https://{site}/", status_code=302)
     if path == "/robots.txt":
         return _robots(host == site, site)
-    if host == site and path == "/":
-        return _file("index.html")
-    if host == site and path == "/favicon.ico":
+    if host != site:
+        return None
+    if path in ("/", "/index.html"):
+        return _vitrine_file(_VITRINE / "index.html")
+    if path.startswith("/assets/"):
+        return _vitrine_file(_ASSETS / path[len("/assets/"):], root=_ASSETS)
+    if path.lstrip("/") in site_legal.PAGES:
+        headers = dict(_VITRINE_HEADERS)
+        headers["Cache-Control"] = "no-cache"
+        return HTMLResponse(site_legal.page_html(path.lstrip("/")), headers=headers)
+    if path.strip("/") in LEGACY_LEGAL:
+        target = LEGACY_LEGAL[path.strip("/")]
+        if request.url.query:
+            target += f"?{request.url.query}"
+        return RedirectResponse(target, status_code=301)
+    if path == "/favicon.ico":
         return _file("favicon.ico")
-    if host == site and path == "/sitemap.xml":
+    if path == "/sitemap.xml":
         return _sitemap(site)
-    if host == site and path == "/site.webmanifest":
+    if path == "/site.webmanifest":
         return _manifest()
-    if host == site and path.strip("/") in _DOCS:
-        return _legal_page(path.strip("/"))
-    if host == site and path.rstrip("/") in ("/officine", "/livreur", "/kory"):
+    if path.rstrip("/") in ("/officine", "/livreur", "/kory"):
         from app.api.public.site_pages import PAGES
 
         headers = dict(_HEADERS)
@@ -131,9 +191,39 @@ def _manifest() -> Response:
                   {"src": "/site/img/favicon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "/site/img/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
         "related_applications": [{"platform": "play", "id": "com.pokou.pokou",
-                                  "url": "https://play.google.com/store/apps/details?id=com.pokou.pokou"}],
+                                  "url": "https://play.google.com/store/apps/details?id=com.pokou.pokou"},
+                                 {"platform": "itunes", "url": "https://apps.apple.com/app/id6839792695"}],
     }, ensure_ascii=False)
     return Response(body, media_type="application/manifest+json; charset=utf-8", headers={"Cache-Control": "public, max-age=86400"})
+
+
+def _cache_control(suffix: str) -> str:
+    """Les noms de fichiers de la maquette ne changent pas d'une version à
+    l'autre (pas d'empreinte dans le nom) : HTML revalidé à chaque fois,
+    CSS et JS gardés une heure, images, polices et film une semaine."""
+    if suffix == ".html":
+        return "no-cache"
+    if suffix in (".css", ".js"):
+        return "public, max-age=3600"
+    return "public, max-age=604800"
+
+
+def _vitrine_file(target: Path, root: Path = _VITRINE) -> Response:
+    """Un fichier de la vitrine. Même garde que `_file` : le chemin résolu
+    doit rester sous le dossier servi (pas de `..`, pas de lien qui en
+    sort), et seuls les types connus sont servis. Le film est servi par
+    morceaux (requêtes `Range`, 206) : FileResponse s'en charge.
+
+    Appelé depuis l'intergiciel (main.py), où une HTTPException ne serait
+    pas convertie en réponse : le 404 est donc rendu ici, au même format
+    que celui de l'API."""
+    resolved = target.resolve()
+    if not resolved.is_file() or root not in resolved.parents or resolved.suffix not in _TYPES:
+        return JSONResponse({"error_code": "not_found", "message": "Resource not found"}, status_code=404,
+                            headers={"X-Content-Type-Options": "nosniff"})
+    headers = dict(_VITRINE_HEADERS)
+    headers["Cache-Control"] = _cache_control(resolved.suffix)
+    return FileResponse(resolved, media_type=_TYPES[resolved.suffix], headers=headers)
 
 
 def _file(name: str) -> FileResponse:
@@ -206,35 +296,3 @@ def markdown_to_html(source: str) -> str:
     flush()
     return "\n".join(blocks)
 
-
-# `email_off` : Cloudflare remplace sinon chaque adresse par « [email protected] »
-# et compte sur un script pour la rétablir — que notre CSP interdit.
-def _legal_page(name: str) -> HTMLResponse:
-    source = (_LEGAL / _DOCS[name]).read_text(encoding="utf-8")
-    title = html.escape(source.splitlines()[0].lstrip("# ").strip())
-    body = markdown_to_html(source)
-    from app.api.public.site_pages import head_tags
-
-    summary = {
-        "confidentialite": "Comment Pokou utilise, protège et partage tes données, et comment exercer tes droits.",
-        "ventes": "Les conditions générales de vente des offres payantes de Pokou.",
-    }.get(name, "Les conditions d'utilisation de l'application Pokou.")
-    page = f"""<!doctype html>
-<html lang="fr">
-<head>
-  {head_tags(html.unescape(title) + " | Pokou", summary, "/" + name)}
-</head>
-<body>
-<!--email_off-->
-  <main class="doc">
-    <div class="wrap narrow">
-      <a class="back" href="/" aria-label="Pokou, accueil"><img class="brand__logo" src="/site/img/pokou-logotype.svg" alt="Pokou" width="108" height="32"></a>
-      {body}
-    </div>
-  </main>
-<!--/email_off-->
-</body>
-</html>"""
-    headers = dict(_HEADERS)
-    headers["Cache-Control"] = "no-cache"
-    return HTMLResponse(page, headers=headers)
