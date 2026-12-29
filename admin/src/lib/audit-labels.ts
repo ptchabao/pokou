@@ -93,6 +93,13 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   griot_episode_delete: "Épisode Griot supprimé",
   update: "Modification",
   audit_export: "Export du journal",
+  medecin_doctor_activate: "Médecin : agenda ouvert (carte de l'Ordre vue)",
+  medecin_doctor_update: "Médecin : fiche modifiée",
+  medecin_doctor_deactivate: "Médecin : agenda désactivé",
+  medecin_doctor_reactivate: "Médecin : agenda réactivé",
+  medecin_piece_add: "Médecin : pièce versée au dossier",
+  medecin_payment_link: "Médecin : lien de paiement créé",
+  medecin_payment_record: "Médecin : paiement enregistré",
 }
 
 export const AUDIT_TYPES: Record<string, string> = {
@@ -103,6 +110,7 @@ export const AUDIT_TYPES: Record<string, string> = {
   abuse_report: "Signalement",
   kory_pot: "Collecte Kory",
   honam_order: "Commande Honam",
+  medecin_doctor: "Médecin (Honam Médecin)",
   pharmacy: "Pharmacie",
   courier: "Coursier",
   seller_verification: "Vérification vendeur",
