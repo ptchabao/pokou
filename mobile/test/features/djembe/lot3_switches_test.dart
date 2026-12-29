@@ -157,8 +157,9 @@ void main() {
       // police ne fait pas. Seuls ces débordements-là sont tolérés ici.
       final previous = FlutterError.onError;
       FlutterError.onError = (details) {
-        if (details.exceptionAsString().contains('RenderFlex overflowed'))
+        if (details.exceptionAsString().contains('RenderFlex overflowed')) {
           return;
+        }
         previous?.call(details);
       };
       addTearDown(() => FlutterError.onError = previous);
