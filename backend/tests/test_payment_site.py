@@ -80,8 +80,8 @@ def test_page_affiche_l_achat_et_les_moyens(client):
     text = page.text
     assert "Vérification vendeur" in text
     assert "5 000 F CFA" in text
-    # Togo : TVA de 18 % dans la configuration du pays → « TTC ».
-    assert "TTC" in text
+    # Togo : aucune TVA (décision du 28 déc.) → ni « TTC », mais la mention.
+    assert "TTC" not in text and "TVA non applicable" in text
     assert 'value="card"' in text and 'value="mobile_money"' in text
     # PayDunya non configuré : le mobile money est indisponible — ni Semoa
     # ni CashPay en repli.

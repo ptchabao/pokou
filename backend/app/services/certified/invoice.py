@@ -67,25 +67,31 @@ def render_invoice(
     page.line(marge, y, largeur - marge, y)
     page.setFont("Helvetica", 10)
     y -= 6 * mm
+    euros = (currency or "").upper() == "EUR"
+    # En euros, les montants sont en centimes (comme chez Stripe).
+    money = (lambda v: f"{v / 100:,.2f}".replace(",", " ").replace(".", ",") + " €") if euros else fcfa
     page.drawString(marge, y, label[:70])
-    page.drawRightString(largeur - marge, y, fcfa(price_ht) + " HT")
+    page.drawRightString(largeur - marge, y, money(price_ht) + " HT")
     y -= 4 * mm
     page.line(marge, y, largeur - marge, y)
 
     # La TVA se déduit du total réellement payé : un arrondi du pays ne doit
-    # pas faire mentir la facture d'un franc.
+    # pas faire mentir la facture d'un franc. Sans TVA (Togo : P & Associés
+    # n'y est pas assujettie), la facture le dit (CGV, article A3).
+    vat_label = f"TVA ({vat_rate * 100:g} %)" if vat_rate > 0 else "TVA non applicable"
     for libelle, montant, gras in (
         ("Sous-total HT", price_ht, False),
-        (f"TVA ({vat_rate * 100:g} %)", total_ttc - price_ht, False),
-        ("Total TTC", total_ttc, True),
+        (vat_label, total_ttc - price_ht, False),
+        ("Total TTC" if vat_rate > 0 else "Total", total_ttc, True),
     ):
         y -= 6 * mm
         page.setFont("Helvetica-Bold" if gras else "Helvetica", 10)
         page.drawRightString(largeur - marge - 45 * mm, y, libelle)
-        page.drawRightString(largeur - marge, y, fcfa(montant))
+        page.drawRightString(largeur - marge, y, money(montant))
 
     page.setFont("Helvetica", 8)
-    pied = f"Payé en ligne sur pokou.app. Montants en francs CFA ({currency})."
+    pied = ("Payé en ligne sur pokou.app. Montants en euros (EUR)." if euros
+            else f"Payé en ligne sur pokou.app. Montants en francs CFA ({currency}).")
     if reference:
         pied += f" Référence : {reference}."
     page.drawString(marge, marge, pied)

@@ -400,13 +400,13 @@ def _pay(client, headers, pot_id):
     return opened.json()
 
 
-def test_les_frais_kory_plus_sont_de_1180_fcfa_ttc_au_togo(client, mobile_money):
+def test_les_frais_kory_plus_sans_tva_au_togo(client, mobile_money):
     people, pot = _paid_tontine(client)
     assert pot["plus_fee"]["amount_ht"] == 1000
-    assert pot["plus_fee"]["amount_ttc"] == 1180
+    assert pot["plus_fee"]["amount_ttc"] == 1000  # aucune TVA au Togo (28 déc.)
     assert pot["plus_fee"]["paid_count"] == 0 and pot["plus_fee"]["i_paid"] is False
     payment = _pay(client, people[1][0], pot["id"])
-    assert payment["amount"] == 1180 and payment["payment_url"]
+    assert payment["amount"] == 1000 and payment["payment_url"]
 
 
 def test_accepter_sans_payer_est_refuse(client, mobile_money):

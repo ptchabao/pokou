@@ -49,13 +49,21 @@ TRIAL_DAYS = 30
 PRO_REVIEW_HOURS = 48
 PRO_PLANS = {"PRO_MONTHLY", "PRO_YEARLY"}
 
+#: Prix HORS TAXES. `price_ht` en francs CFA ; `price_ht_eur` en centimes
+#: d'euro, pour un acheteur hors de la zone franc (Europe : BM-17), qui paie
+#: par carte en euros. Pokou certifié : 590 FCFA HT par mois ou 5 900 par an,
+#: 2,99 € HT ou 29,99 € HT (décision du 28 déc.). La TVA du pays s'ajoute là
+#: où la loi l'exige — aucune au Togo (BM-10, `_vat_rate`). Les prix de
+#: l'App Store (750 FCFA ou 3,99 € par mois, 7 500 FCFA ou 39,99 € par an,
+#: TVA comprise) se règlent dans App Store Connect, pas ici.
 PLANS = {
-    "PARTICULIER_MONTHLY": {"label": "Particulier, mensuel", "price_ht": 500, "days": 30},
-    "PARTICULIER_YEARLY": {"label": "Particulier, annuel", "price_ht": 5000, "days": 365},
+    "PARTICULIER_MONTHLY": {"label": "Particulier, mensuel", "price_ht": 590, "price_ht_eur": 299, "days": 30},
+    "PARTICULIER_YEARLY": {"label": "Particulier, annuel", "price_ht": 5900, "price_ht_eur": 2999, "days": 365},
     # Pro : 3 500 FCFA par mois ou 35 000 par an (décision du 17 déc.),
-    # facturé par le commercial — jamais payé dans l'application.
-    "PRO_MONTHLY": {"label": "Pro, mensuel", "price_ht": 3500, "days": 30},
-    "PRO_YEARLY": {"label": "Pro, annuel", "price_ht": 35000, "days": 365},
+    # 6,99 € HT ou 69,90 € HT ; facturé par le commercial — jamais payé dans
+    # l'application.
+    "PRO_MONTHLY": {"label": "Pro, mensuel", "price_ht": 3500, "price_ht_eur": 699, "days": 30},
+    "PRO_YEARLY": {"label": "Pro, annuel", "price_ht": 35000, "price_ht_eur": 6990, "days": 365},
 }
 
 
@@ -128,11 +136,54 @@ def names_match(profile_name: Optional[str], wallet_name: Optional[str]) -> bool
     return bool(_normalize(wallet_name)) and _normalize(profile_name) == _normalize(wallet_name)
 
 
+def _vat_rate(db: Session, user: User) -> float:
+    """La TVA du pays de l'acheteur, d'après l'indicatif de son numéro
+    (décision du 28 déc., BM-10) : aucune au Togo, 18 % en Côte d'Ivoire (à
+    confirmer), la TVA de l'État membre pour un particulier de l'Union
+    européenne. Le taux vient de la configuration du pays (console)."""
+    try:
+        rate = float(country_config(db, country_of_phone(user.phone)).get("vat_rate") or 0)
+    except (TypeError, ValueError):
+        rate = 0.0
+    return rate if 0 <= rate <= 0.5 else 0.0
+
+
 def _ttc(db: Session, user: User, price_ht: int) -> tuple[float, int]:
-    """Aucune TVA (décision du 21 déc.) : P & Associés ne la collecte pas, le
-    prix est le prix. Les champs `vat_rate` et `price_ttc` restent dans les
-    réponses pour les anciennes versions de l'application."""
-    return 0, int(price_ht)
+    """(taux de TVA, prix TTC en francs CFA) pour cet acheteur."""
+    rate = _vat_rate(db, user)
+    return rate, int(round(int(price_ht) * (1 + rate)))
+
+
+def pays_en_euros(db: Session, user: User) -> bool:
+    """L'acheteur paie-t-il en euros ? Hors de la zone franc, la carte est
+    débitée en euros (registry.charge_currency) : le prix est alors celui
+    fixé en euros, et non la conversion du prix en francs CFA."""
+    from app.services.payments import registry
+
+    currency = (country_config(db, country_of_phone(user.phone)).get("currency") or "XOF").upper()
+    return currency not in registry.CFA_CURRENCIES
+
+
+def price_quote(db: Session, user: User, price_ht: int, price_ht_eur: Optional[int]) -> dict:
+    """Le prix d'une formule pour cet acheteur, TVA de son pays comprise.
+
+    - `amount` : le montant du paiement en francs CFA (unité du registre) ;
+      pour un acheteur en euros, l'équivalent à la parité fixe du prix en
+      euros, arrondi au franc supérieur ;
+    - `amount_eur_cents` : ce que la carte débite, en centimes d'euro, pour un
+      acheteur hors zone franc (sinon `None`)."""
+    from app.services.payments import registry
+
+    rate = _vat_rate(db, user)
+    if price_ht_eur is not None and pays_en_euros(db, user):
+        eur_ttc = int(round(int(price_ht_eur) * (1 + rate)))
+        amount = int(-(-(eur_ttc * registry.XOF_PER_EUR) // 100))
+        return {"currency": "EUR", "vat_rate": rate, "price_ht": int(price_ht), "price_ttc": amount,
+                "amount": amount, "price_ht_eur": int(price_ht_eur), "price_ttc_eur": eur_ttc,
+                "amount_eur_cents": eur_ttc}
+    ttc = int(round(int(price_ht) * (1 + rate)))
+    return {"currency": "XOF", "vat_rate": rate, "price_ht": int(price_ht), "price_ttc": ttc,
+            "amount": ttc, "price_ht_eur": None, "price_ttc_eur": None, "amount_eur_cents": None}
 
 
 def _user(db: Session, user_id: int) -> User:
@@ -224,7 +275,10 @@ def _status_json(db: Session, user: User, sub: Optional[CertifiedSubscription]) 
         # Écran « 3. Badge actif » : qui a vérifié le nom, et le montant du
         # prochain paiement (sa date est `current_period_end`).
         "wallet_operator": sub.wallet_operator if sub else None,
-        "plan_price_ttc": _ttc(db, user, PLANS[sub.plan]["price_ht"])[1] if sub and sub.plan in PLANS else None,
+        "plan_price_ttc": (
+            price_quote(db, user, PLANS[sub.plan]["price_ht"], PLANS[sub.plan].get("price_ht_eur"))["price_ttc"]
+            if sub and sub.plan in PLANS else None
+        ),
         "invoice_available": _last_payment(db, user.id) is not None,
         # Pause volontaire, nom vérifié ou pseudo, pièce d'identité.
         "on_hold": bool(sub and sub.status == "ON_HOLD"),
@@ -254,10 +308,12 @@ def offer(current_user: dict = Depends(get_current_user), db: Session = Depends(
     user = _user(db, current_user["user_id"])
     plans = []
     for code, plan in PLANS.items():
-        rate, ttc = _ttc(db, user, plan["price_ht"])
+        quote = price_quote(db, user, plan["price_ht"], plan.get("price_ht_eur"))
         plans.append({
             "code": code, "label": plan["label"], "days": plan["days"],
-            "price_ht": plan["price_ht"], "vat_rate": rate, "price_ttc": ttc,
+            "price_ht": plan["price_ht"], "vat_rate": quote["vat_rate"], "price_ttc": quote["price_ttc"],
+            "currency": quote["currency"], "price_ht_eur": quote["price_ht_eur"],
+            "price_ttc_eur": quote["price_ttc_eur"],
         })
     return {"trial_days": TRIAL_DAYS, "plans": plans}
 
@@ -282,8 +338,18 @@ def invoice(current_user: dict = Depends(get_current_user), db: Session = Depend
         raise HTTPException(status_code=404, detail="Aucun paiement à facturer")
     metadata = payment.metadata_json or {}
     plan = PLANS.get(metadata.get("plan"), {})
-    price_ht = int(metadata.get("price_ht") or plan.get("price_ht") or payment.amount)
-    rate, _ = _ttc(db, user, price_ht)
+    # Le taux retenu À L'ACHAT fait foi ; à défaut (paiements d'avant le
+    # 28 déc.), celui du pays aujourd'hui.
+    rate = float(metadata["vat_rate"]) if metadata.get("vat_rate") is not None else _vat_rate(db, user)
+    euros = str(metadata.get("charged_currency") or "").upper() == "EUR" and metadata.get("price_ht_eur") is not None
+    if euros:
+        price_ht = int(metadata["price_ht_eur"])
+        total = int(metadata.get("charged_amount") or metadata.get("amount_eur_cents") or 0)
+        currency = "EUR"
+    else:
+        price_ht = int(metadata.get("price_ht") or plan.get("price_ht") or payment.amount)
+        total = payment.amount
+        currency = payment.currency
     pdf = render_invoice(
         number=f"PC-{payment.id:06d}",
         issued_at=payment.confirmed_at or payment.created_at,
@@ -291,8 +357,8 @@ def invoice(current_user: dict = Depends(get_current_user), db: Session = Depend
         label=f"Pokou certifié — {plan.get('label', metadata.get('plan', ''))}",
         price_ht=price_ht,
         vat_rate=rate,
-        total_ttc=payment.amount,
-        currency=payment.currency,
+        total_ttc=total,
+        currency=currency,
         reference=payment.provider_reference,
     )
     return RawResponse(pdf, media_type="application/pdf",
@@ -333,8 +399,12 @@ def subscribe(body: SubscribeBody, current_user: dict = Depends(get_current_user
     current = _paid_running_plan(_subscription(db, user.id))
     upgrade = _is_upgrade(current, body.plan)
     price_ht = upgrade_price_ht(db, user.id, body.plan)
-    _, ttc = _ttc(db, user, price_ht)
-    metadata = {"plan": body.plan, "price_ht": price_ht}
+    quote = price_quote(db, user, price_ht, upgrade_price_ht_eur(db, user.id, body.plan))
+    ttc = quote["amount"]
+    metadata = {"plan": body.plan, "price_ht": price_ht, "vat_rate": quote["vat_rate"]}
+    if quote["amount_eur_cents"] is not None:
+        # La carte débitera ce montant exact en euros (checkout.start_checkout).
+        metadata.update(price_ht_eur=quote["price_ht_eur"], amount_eur_cents=quote["amount_eur_cents"])
     if upgrade:
         metadata["upgrade_from"] = current
     if body.full_name and body.full_name.strip():
@@ -440,6 +510,16 @@ def upgrade_price_ht(db: Session, user_id: int, target_plan: str) -> int:
     return max(PLANS[target_plan]["price_ht"] - already, 0)
 
 
+def upgrade_price_ht_eur(db: Session, user_id: int, target_plan: str) -> Optional[int]:
+    """La même différence, en centimes d'euro (acheteur hors zone franc)."""
+    target = PLANS[target_plan].get("price_ht_eur")
+    if target is None:
+        return None
+    current = _paid_running_plan(_subscription(db, user_id))
+    already = PLANS[current].get("price_ht_eur") or 0 if _is_upgrade(current, target_plan) else 0
+    return max(target - already, 0)
+
+
 def upgrade_offer(db: Session, user_id: int, target_tier: str) -> Optional[dict]:
     """L'offre à proposer pour atteindre `target_tier`, au format de
     `/certified/offer` (le parcours de paiement existant la prend telle
@@ -450,11 +530,12 @@ def upgrade_offer(db: Session, user_id: int, target_tier: str) -> Optional[dict]
         return None
     plan = PLANS[code]
     price_ht = upgrade_price_ht(db, user_id, code)
-    rate, ttc = _ttc(db, user, price_ht)
+    quote = price_quote(db, user, price_ht, upgrade_price_ht_eur(db, user_id, code))
     return {
         "code": code, "label": plan["label"], "days": plan["days"],
-        "price_ht": price_ht, "vat_rate": rate, "price_ttc": ttc,
+        "price_ht": price_ht, "vat_rate": quote["vat_rate"], "price_ttc": quote["price_ttc"],
         "full_price_ht": plan["price_ht"],
+        "price_ht_eur": quote["price_ht_eur"], "price_ttc_eur": quote["price_ttc_eur"],
         "currency": country_config(db, country_of_phone(user.phone)).get("currency") or "XOF",
     }
 

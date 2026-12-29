@@ -193,7 +193,7 @@ def test_payer_pour_les_restants_regle_leurs_frais_sans_accepter_a_leur_place(cl
     # Un membre paie pour lui-même ; l'administrateur règle les 3 autres.
     _confirm(client.post(f"{url}/fee", headers=people[1][0]).json())
     opened = client.post(f"{url}/fee", json={"for_others": True}, headers=people[0][0])
-    assert opened.status_code == 200 and opened.json()["amount"] == 3 * 1180
+    assert opened.status_code == 200 and opened.json()["amount"] == 3 * 1000
     _confirm(opened.json())
 
     seen = client.get(url, headers=people[0][0]).json()

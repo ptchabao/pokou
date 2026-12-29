@@ -88,7 +88,8 @@ class CountryConfig {
           'assime',
           'certified',
         },
-        vatRate: 0.18,
+        // Aucune TVA au Togo (décision du 28 déc., BM-10).
+        vatRate: 0,
         deliveryPrice: 1000,
         discoverVideoUrl: defaultDiscoverVideoUrl,
       );
@@ -121,7 +122,7 @@ class CountryConfig {
           'assime',
           'certified',
         },
-        vatRate: 0.18,
+        vatRate: 0,
         deliveryPrice: 1000,
         testOnly: true,
         discoverVideoUrl: defaultDiscoverVideoUrl,

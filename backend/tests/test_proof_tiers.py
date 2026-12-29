@@ -134,7 +134,7 @@ def test_offre_superieure_a_la_main(client):
     upgrade = state["upgrade"]
     assert upgrade["code"] == "PARTICULIER_YEARLY"
     # La différence : 5000 - 500 HT, TVA du pays en sus.
-    assert upgrade["price_ht"] == 4500
+    assert upgrade["price_ht"] == 5310  # 5 900 - 590
     refused = _proof(client, a, b_id, True)
     assert refused.status_code == 403
     assert refused.json()["detail"]["code"] == "proof_upgrade_required"
@@ -151,7 +151,7 @@ def test_non_certifie_face_a_un_certifie_invite_a_son_offre(client):
     state = _proof(client, a, b_id).json()
     assert state["blocked_reason"] == "NOT_CERTIFIED"
     # Rien payé : le prix entier de l'offre de l'autre.
-    assert state["upgrade"]["code"] == "PARTICULIER_YEARLY" and state["upgrade"]["price_ht"] == 5000
+    assert state["upgrade"]["code"] == "PARTICULIER_YEARLY" and state["upgrade"]["price_ht"] == 5900
 
 
 def test_passer_a_l_annuel_ne_coute_que_la_difference(client):
@@ -162,7 +162,7 @@ def test_passer_a_l_annuel_ne_coute_que_la_difference(client):
     payment = client.post("/api/v1/certified/subscribe", json={"plan": "PARTICULIER_YEARLY"}, headers=a).json()
     with TestingSessionLocal() as db:
         row = db.query(MarketplacePayment).get(payment["payment_id"])
-        assert row.metadata_json["price_ht"] == 4500 and row.metadata_json["upgrade_from"] == "PARTICULIER_MONTHLY"
+        assert row.metadata_json["price_ht"] == 5310 and row.metadata_json["upgrade_from"] == "PARTICULIER_MONTHLY"
         reference = row.provider_reference
     confirm_payment(TestingSessionLocal(), reference)
     with TestingSessionLocal() as db:

@@ -183,13 +183,27 @@ def _price_block(db: Session, payment: MarketplacePayment, user: User, mobile_pr
     si ce pays applique une TVA : les CGV annoncent une facturation sans TVA
     ailleurs, et la page ne doit pas dire autre chose."""
     config = _country(db, user)
-    vat = float(config.get("vat_rate") or 0)
+    metadata = payment.metadata_json or {}
+    # Le taux retenu à l'ouverture de l'achat fait foi (Pokou certifié) ;
+    # sinon celui du pays (aucun au Togo : décision du 28 déc.).
+    vat = float(metadata["vat_rate"] if metadata.get("vat_rate") is not None else (config.get("vat_rate") or 0))
     suffix = " TTC" if vat > 0 else ""
-    lines = [f'<p class="pay__price">{_money(payment.amount)}<small>{suffix}</small></p>']
+    buyer_currency = (config.get("currency") or "XOF").upper()
+    fixed_euros = metadata.get("amount_eur_cents")
+    euro_buyer = registry.charge_currency("stripe", buyer_currency) == "EUR"
+    if fixed_euros and euro_buyer:
+        # Un prix fixé en euros : c'est lui qu'on annonce ; le mobile money,
+        # en francs CFA, débite l'équivalent.
+        lines = [f'<p class="pay__price">{_money(int(fixed_euros), "EUR")}<small>{suffix}</small></p>',
+                 f'<p class="pay__note">Par mobile money : {_money(payment.amount)}.</p>']
+    else:
+        lines = [f'<p class="pay__price">{_money(payment.amount)}<small>{suffix}</small></p>']
+    if vat <= 0 and config.get("country") == "TG":
+        # CGV, article A3 : au Togo, P & Associés n'est pas assujettie.
+        lines.append('<p class="pay__note">TVA non applicable.</p>')
     if vat > 0:
         lines.append(f'<p class="pay__note">TVA de {vat * 100:g} % comprise.</p>')
-    buyer_currency = (config.get("currency") or "XOF").upper()
-    if registry.charge_currency("stripe", buyer_currency) == "EUR":
+    if euro_buyer and not fixed_euros:
         euros = registry.charge_amount(payment.amount, "EUR")
         lines.append(f'<p class="pay__note">Par carte : {_money(euros, "EUR")} (parité fixe 1 € = 655,957 F CFA).</p>')
     if checkout.recurrence_for(payment):
@@ -435,10 +449,19 @@ def account_page(request: Request, db: Session = Depends(get_db)):
 
     certified_block = ""
     if module_open(db, user.phone, "certified"):
-        from app.api.v1.certified.certified import PLANS, PRO_PLANS
+        from app.api.v1.certified.certified import PLANS, PRO_PLANS, price_quote
+
+        def _plan_price(plan: dict) -> str:
+            # Le prix du site, TVA du pays comprise là où la loi l'exige
+            # (590 FCFA ou 2,99 € HT par mois : décision du 28 déc.).
+            quote = price_quote(db, user, plan["price_ht"], plan.get("price_ht_eur"))
+            if quote["currency"] == "EUR":
+                return _money(quote["price_ttc_eur"], "EUR") + (" TTC" if quote["vat_rate"] > 0 else "")
+            return _money(quote["price_ttc"]) + (" TTC" if quote["vat_rate"] > 0 else "")
 
         options = "".join(
-            f'<label class="pay__option"><input type="radio" name="plan" value="{code}"{" checked" if i == 0 else ""}> {_e(plan["label"])}</label>'
+            f'<label class="pay__option"><input type="radio" name="plan" value="{code}"{" checked" if i == 0 else ""}> '
+            f'{_e(plan["label"])} · {_e(_plan_price(plan))}</label>'
             for i, (code, plan) in enumerate(PLANS.items()) if code not in PRO_PLANS
         )
         certified_block = f"""
