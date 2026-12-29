@@ -540,6 +540,36 @@ def recipient_confirm(shipment_id: int, body: ConfirmBody, current_user: dict = 
     return _shipment_json(db, shipment, user.id)
 
 
+class PayerBody(BaseModel):
+    payer: Literal["SENDER", "RECIPIENT"]
+
+
+@router.post("/shipments/{shipment_id}/payer")
+def choose_payer(shipment_id: int, body: PayerBody, current_user: dict = Depends(get_current_user),
+                 db: Session = Depends(get_db)):
+    """« Qui paie ? » (LIV-5) : moi maintenant, ou le destinataire avant le
+    départ du coursier (HLV-04, destinataire sur Pokou seulement)."""
+    user = _user(db, current_user)
+    rules.require_enabled(db)
+    shipment = _shipment_for(db, shipment_id, user.id)
+    if user.id != shipment.sender_id or shipment.kind != "COLIS":
+        raise HTTPException(status_code=403, detail="Seul l'expéditeur choisit qui paie")
+    if shipment.status not in ("AWAITING_RECIPIENT", "AWAITING_PAYMENT") or shipment.escrow_status != "NONE":
+        raise HTTPException(status_code=409, detail="Le paiement est déjà engagé")
+    if body.payer == "RECIPIENT" and shipment.recipient_id is None:
+        raise HTTPException(status_code=422, detail="Sans Pokou, le destinataire ne peut pas payer : paie maintenant")
+    shipment.payer = body.payer
+    shipment.payer_id = user.id if body.payer == "SENDER" else shipment.recipient_id
+    rules.quote(db, shipment, db.get(User, shipment.payer_id))
+    if body.payer == "RECIPIENT" and shipment.status == "AWAITING_PAYMENT":
+        sender = _first_name(db, user.id) or "Quelqu'un"
+        _notify(db, [shipment.recipient_id], "Honam Livraison",
+                f"{sender} te demande de payer la livraison de ton colis avant le départ du coursier.",
+                route=f"livraison/{shipment.id}")
+    db.commit()
+    return _shipment_json(db, shipment, user.id)
+
+
 @router.post("/shipments/{shipment_id}/pay")
 def pay_shipment(shipment_id: int, body: PayBody, current_user: dict = Depends(get_current_user),
                  db: Session = Depends(get_db)):

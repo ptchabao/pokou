@@ -630,3 +630,16 @@ def test_autorisations_entre_parties(client):
     assert client.post(f"{API}/shipments/{sid}/cancel", headers=stranger).status_code == 404
     courier, _ = _courier()
     assert client.post(f"{API}/courier/rides/{sid}/deliver", json={"code": "1234"}, headers=courier).status_code == 404
+
+
+def test_qui_paie_se_choisit_avant_le_paiement(client):
+    sender, _ = _user()
+    recipient, recipient_id = _user("Kossi")
+    created = _colis(client, sender, recipient_id, dropoff=NEAR).json()
+    changed = client.post(f"{API}/shipments/{created['id']}/payer", json={"payer": "RECIPIENT"}, headers=sender)
+    assert changed.status_code == 200 and not changed.json()["i_pay"]
+    assert client.post(f"{API}/shipments/{created['id']}/payer", json={"payer": "SENDER"},
+                       headers=recipient).status_code == 403
+    assert _pay(client, recipient, created["id"])["status"] == "SEARCHING"
+    assert client.post(f"{API}/shipments/{created['id']}/payer", json={"payer": "SENDER"},
+                       headers=sender).status_code == 409
