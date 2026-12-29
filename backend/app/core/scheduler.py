@@ -73,6 +73,7 @@ class Scheduler:
             asyncio.create_task(self._paygate_reconcile_loop()),
             asyncio.create_task(self._otp_journal_purge_loop()),
             asyncio.create_task(self._mahizu_pilotage_loop()),
+            asyncio.create_task(self._medecin_loop()),
         ]
 
     async def stop(self):
@@ -420,6 +421,37 @@ class Scheduler:
         db = SessionLocal()
         try:
             return purge_old(db)
+        finally:
+            db.close()
+
+    async def _medecin_loop(self):
+        """Honam Médecin : rappels des rendez-vous (la veille à 18 h, heure du
+        cabinet, et 2 h avant), relances J-7/J-1 de l'abonnement du médecin,
+        et purge des rendez-vous anciens — toutes les 5 minutes. Sans
+        rendez-vous (service fermé), chaque tour ne lit que des tables vides."""
+        await self._sleep_interval(200)
+        tours = 0
+        while not self.stop_event.is_set():
+            try:
+                sent = await asyncio.to_thread(self._run_medecin_jobs, tours % 72 == 0)
+                if any(sent.values()):
+                    logger.info("[MEDECIN] %s", sent)
+            except Exception as exc:
+                logger.error("Medecin jobs error: %s", str(exc), exc_info=True)
+            tours += 1
+            await self._sleep_interval(300)
+
+    def _run_medecin_jobs(self, daily: bool) -> dict:
+        from app.services.medecin import jobs
+
+        db = SessionLocal()
+        try:
+            result = dict(jobs.send_due_reminders(db))
+            if daily:
+                # Toutes les 6 heures : relances d'abonnement et purge.
+                result.update(jobs.send_subscription_reminders(db))
+                result["purged"] = jobs.purge_old_appointments(db)
+            return result
         finally:
             db.close()
 

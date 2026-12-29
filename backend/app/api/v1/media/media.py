@@ -135,6 +135,16 @@ def _can_access(db: Session, asset: MediaAsset, user_id: int) -> bool:
         viewer = db.query(User).filter(User.id == user_id).first()
         return viewer is not None and "honam.view" in permissions_of(viewer)
 
+    # Les pièces du dossier d'un médecin (carte de l'Ordre vue sur place) :
+    # l'équipe qui ouvre les agendas (medecin.view), et personne d'autre.
+    from app.models.medecin import MedecinDoctorPiece
+
+    if db.query(MedecinDoctorPiece.id).filter(MedecinDoctorPiece.media_asset_id == asset.id).first():
+        from app.core.permissions import permissions_of
+
+        viewer = db.query(User).filter(User.id == user_id).first()
+        return viewer is not None and "medecin.view" in permissions_of(viewer)
+
     # Capture du SMS jointe à une contribution Kory contestée (KOR-5) : celui
     # qui doit la confirmer — le collecteur, ou le bénéficiaire du tour —,
     # et personne d'autre dans le groupe.

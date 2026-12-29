@@ -32,6 +32,7 @@ from app.api.v1.marketplace import assime, handover as assime_handover, marketpl
 from app.api.v1.marketplace import threads as assime_threads
 from app.api.v1.media import media, stickers, status, status_rewrap
 from app.api.v1.honam import honam
+from app.api.v1.medecin import admin_medecin, medecin
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
@@ -55,6 +56,8 @@ _GATES = {
     id(kory.router): _ADULT,
     id(certified.router): _ADULT,
     id(honam.router): _ADULT,
+    # Honam Médecin : réservé aux 18 ans et plus, comme Honam.
+    id(medecin.router): _ADULT,
     id(marketplace.router): _ADULT,
     id(assime_handover.router): _ADULT,
     id(assime_threads.router): _ADULT,
@@ -144,6 +147,8 @@ for router in (
     certified.admin_router,
     honam.router,
     honam.admin_router,
+    medecin.router,
+    admin_medecin.router,
     support.router,
     support.admin_router,
     # Après les routeurs d'administration des services : leurs chemins
