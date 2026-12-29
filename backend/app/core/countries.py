@@ -26,7 +26,9 @@ MODULES = ("discussions", "kory", "kory_plus", "honam", "assime", "certified")
 _DEFAULTS: dict[str, dict[str, Any]] = {
     "TG": {
         "currency": "XOF",
-        "vat_rate": 0.18,
+        #: Aucune TVA au Togo (décision du 28 déc., BM-10) : P & Associés n'y
+        #: est pas assujettie, les prix sont nets.
+        "vat_rate": 0.0,
         "delivery_price": 1000,
         "pharmacy_monthly_price": 5000,
         "pharmacy_yearly_price": 50000,
@@ -49,6 +51,8 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
     },
     "CI": {
         "currency": "XOF",
+        #: 18 % sur les services numériques des entreprises non résidentes
+        #: (BM-10, à confirmer avec l'expert-comptable avant l'ouverture).
         "vat_rate": 0.18,
         "delivery_price": 1500,
         "pharmacy_monthly_price": 7500,
@@ -82,7 +86,9 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         #: Les trois officines « Démo » créées par le seed sont visibles.
         "honam_demo_pharmacies": True,
         "currency": "XOF",
-        "vat_rate": 0.18,
+        #: Les tarifs du Togo, donc sa TVA (aucune) : le pays de test ne
+        #: facture rien de réel.
+        "vat_rate": 0.0,
         "delivery_price": 1000,
         "pharmacy_monthly_price": 5000,
         "pharmacy_yearly_price": 50000,
@@ -97,6 +103,20 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "kory_plus_fee_ht": 1000,
         "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
     },
+}
+
+#: TVA d'un particulier de l'Union européenne (BM-10 : « TVA du pays pour un
+#: particulier ») : le taux normal de chaque État membre, appliqué aux
+#: options vendues à un utilisateur dont le numéro est de ce pays. Valeurs
+#: de décembre 2026, à faire vérifier par l'expert-comptable ; chacune se
+#: surcharge depuis la console (réglage `country.<CC>`, clé `vat_rate`). Un
+#: professionnel autoliquide : ses offres passent par le commercial. La
+#: France, pays de test, garde son réglage propre (`_DEFAULTS["FR"]`).
+EU_VAT_RATES: dict[str, float] = {
+    "AT": 0.20, "BE": 0.21, "BG": 0.20, "HR": 0.25, "CY": 0.19, "CZ": 0.21, "DK": 0.25,
+    "EE": 0.24, "FI": 0.255, "FR": 0.20, "DE": 0.19, "GR": 0.24, "HU": 0.27, "IE": 0.23,
+    "IT": 0.22, "LV": 0.21, "LT": 0.21, "LU": 0.17, "MT": 0.18, "NL": 0.21, "PL": 0.23,
+    "PT": 0.23, "RO": 0.21, "SK": 0.23, "SI": 0.22, "ES": 0.21, "SE": 0.25,
 }
 
 #: Les pays de lancement : jamais de paiement simulé, quoi que dise leur
@@ -151,6 +171,7 @@ def country_config(db: Session, country: Optional[str]) -> dict[str, Any]:
     # est la sienne (EUR, NGN…), pas le franc CFA du marché de lancement.
     local = world().get(code, {})
     config = {**_FALLBACK, **({"currency": local["currency"]} if local.get("currency") else {}),
+              **({"vat_rate": EU_VAT_RATES[code]} if code in EU_VAT_RATES else {}),
               **_DEFAULTS.get(code, {})}
     override = get_setting(db, f"country.{code}") if code else None
     if override:

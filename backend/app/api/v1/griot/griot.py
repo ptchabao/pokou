@@ -9,6 +9,12 @@ Deux routeurs :
 
 Rien n'est codé dans l'application : sans épisode publié, Griot n'apparaît
 nulle part (ni carte sur l'accueil, ni écran).
+
+Évolutions 2 à 6 (maquette du 28 déc.) : catégories, langue, mots-clés et
+nombre de vues des épisodes ; reprise de la lecture, « Vu » et « Ma liste »
+par personne (`griot_progress`, `griot_list_items`). Derrière l'interrupteur
+`griot_v2` (réglage système, ALLUMÉ par défaut) : éteint depuis la console,
+l'application revient à Griot 1 et les routes de progression répondent 404.
 """
 import re
 from datetime import datetime
@@ -22,8 +28,14 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.permissions import require_permission
 from app.core.security import get_current_user
-from app.models import AuditLog, GriotEpisode, GriotSeries, MediaAsset, User
+from app.models import AuditLog, GriotEpisode, GriotListItem, GriotProgress, GriotSeries, MediaAsset, User
 from app.services.parental import service as parental
+from app.services.settings_service import get_setting, set_setting
+
+#: Le réglage système de l'interrupteur Griot 2 à 6.
+V2_SETTING = "griot_v2"
+#: Au-delà de 90 % de la durée, l'épisode est « Vu ».
+WATCHED_RATIO = 0.9
 
 router = APIRouter(prefix="/griot", tags=["Griot"])
 admin_router = APIRouter(prefix="/admin/griot", tags=["Administration"])
@@ -45,8 +57,24 @@ def _media(asset: Optional[MediaAsset]) -> Optional[dict]:
     }
 
 
-def _episode_json(ep: GriotEpisode) -> dict:
-    return {
+def v2_enabled(db: Session) -> bool:
+    """Griot 2 à 6 : allumé sauf si la console a éteint `griot_v2`."""
+    value = get_setting(db, V2_SETTING)
+    return value is None or value.strip().lower() not in ("0", "false", "off", "non", "no")
+
+
+def _keywords(raw: Optional[str]) -> list[str]:
+    return [k.strip() for k in (raw or "").split(",") if k.strip()]
+
+
+def _category(series: Optional[GriotSeries]) -> Optional[str]:
+    if series is None:
+        return None
+    return (series.category or "").strip() or series.title
+
+
+def _episode_json(ep: GriotEpisode, progress: Optional[GriotProgress] = None, in_list: Optional[bool] = None) -> dict:
+    data = {
         "id": ep.id,
         "series_id": ep.series_id,
         "series_title": ep.series.title if ep.series else None,
@@ -58,7 +86,20 @@ def _episode_json(ep: GriotEpisode) -> dict:
         "video": _media(ep.video),
         "duration_seconds": ep.duration_seconds,
         "published_at": ep.published_at.isoformat() if ep.published_at else None,
+        # Griot 2 à 6 (champs ignorés par les anciennes versions).
+        "category": _category(ep.series),
+        "language": ep.language,
+        "keywords": _keywords(ep.keywords),
+        "views_count": int(ep.views_count or 0),
     }
+    if progress is not None or in_list is not None:
+        data["progress"] = (
+            {"position_seconds": progress.position_seconds, "completed": bool(progress.completed),
+             "updated_at": progress.updated_at.isoformat() if progress.updated_at else None}
+            if progress is not None else None
+        )
+        data["in_my_list"] = bool(in_list)
+    return data
 
 
 def _published_episodes(db: Session):
@@ -109,16 +150,121 @@ def my_griot(current_user: dict = Depends(get_current_user), db: Session = Depen
         .order_by(GriotSeries.position.asc(), GriotSeries.id.asc())
         .all()
     )
+    v2 = v2_enabled(db)
+    user_id = current_user["user_id"]
+    progress: dict[int, GriotProgress] = {}
+    listed: set[int] = set()
+    if v2:
+        progress = {p.episode_id: p for p in db.query(GriotProgress).filter(GriotProgress.user_id == user_id)}
+        listed = {i.episode_id for i in db.query(GriotListItem.episode_id).filter(GriotListItem.user_id == user_id)}
     return {
+        # Griot 2 à 6 : `false` ramène l'application à Griot 1.
+        "v2": v2,
         "series": [
             {
                 "id": s.id, "title": s.title, "description": s.description,
                 "thumbnail": _media(s.thumbnail), "episodes_count": counts.get(s.id, 0),
+                "category": _category(s),
             }
             for s in series
         ],
-        "episodes": [_episode_json(e) for e in episodes],
+        "episodes": [
+            _episode_json(e, progress.get(e.id), e.id in listed) if v2 else _episode_json(e) for e in episodes
+        ],
+        "continue": _continue(db, episodes, progress) if v2 else None,
+        "my_list": [i.episode_id for i in db.query(GriotListItem).filter(GriotListItem.user_id == user_id)
+                    .order_by(GriotListItem.created_at.desc())] if v2 else [],
     }
+
+
+def _continue(db: Session, episodes: list[GriotEpisode], progress: dict[int, GriotProgress]) -> Optional[dict]:
+    """« Reprendre » (Griot 2) : le dernier épisode commencé s'il n'est pas
+    fini ; fini, l'épisode suivant de sa série qui n'est pas « Vu »."""
+    published = {e.id: e for e in episodes}
+    recent = sorted((p for p in progress.values() if p.episode_id in published),
+                    key=lambda p: p.updated_at or datetime.min, reverse=True)
+    if not recent:
+        return None
+    last = recent[0]
+    episode = published[last.episode_id]
+    if not last.completed:
+        return {"episode_id": episode.id, "position_seconds": last.position_seconds}
+    following = sorted(
+        (e for e in episodes if e.series_id == episode.series_id and e.position > episode.position
+         and not (progress.get(e.id) and progress[e.id].completed)),
+        key=lambda e: (e.position, e.id),
+    )
+    return {"episode_id": following[0].id, "position_seconds": 0} if following else None
+
+
+def _require_v2(db: Session, user_id: int) -> None:
+    if not v2_enabled(db):
+        raise HTTPException(status_code=404, detail="Not Found")
+    if not _griot_allowed(db, user_id):
+        raise parental.forbid("parental_restricted", "Griot est fermé sur ce compte par le contrôle parental.", service="griot")
+
+
+def _published_or_404(db: Session, episode_id: int) -> GriotEpisode:
+    ep = _published_episodes(db).filter(GriotEpisode.id == episode_id).first()
+    if ep is None:
+        raise HTTPException(status_code=404, detail="Épisode introuvable")
+    return ep
+
+
+class ProgressBody(BaseModel):
+    position_seconds: int = Field(0, ge=0, le=6 * 3600)
+    #: « Vu » sans attendre la fin (épisode YouTube ouvert hors de l'appli).
+    completed: bool = False
+
+
+@router.post("/episodes/{episode_id}/progress")
+def save_progress(
+    episode_id: int, body: ProgressBody,
+    current_user: dict = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """La reprise de la lecture et « Vu » (Griot 4 et 6). La première
+    lecture d'une personne compte une vue (« Plus regardés »)."""
+    user_id = current_user["user_id"]
+    _require_v2(db, user_id)
+    ep = _published_or_404(db, episode_id)
+    row = db.query(GriotProgress).filter(GriotProgress.user_id == user_id, GriotProgress.episode_id == ep.id).first()
+    if row is None:
+        row = GriotProgress(user_id=user_id, episode_id=ep.id, position_seconds=0, completed=False)
+        db.add(row)
+        ep.views_count = int(ep.views_count or 0) + 1
+    position = body.position_seconds
+    if ep.duration_seconds:
+        position = min(position, ep.duration_seconds)
+    done = body.completed or bool(ep.duration_seconds and position >= ep.duration_seconds * WATCHED_RATIO)
+    # « Vu » ne se perd pas en relisant le début.
+    row.completed = bool(row.completed or done)
+    row.position_seconds = 0 if done else position
+    row.updated_at = datetime.utcnow()
+    db.commit()
+    return {"episode_id": ep.id, "position_seconds": row.position_seconds, "completed": row.completed,
+            "views_count": int(ep.views_count or 0)}
+
+
+@router.put("/episodes/{episode_id}/my-list")
+def add_to_my_list(episode_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """« Ma liste » (Griot 6)."""
+    user_id = current_user["user_id"]
+    _require_v2(db, user_id)
+    ep = _published_or_404(db, episode_id)
+    exists = db.query(GriotListItem).filter(GriotListItem.user_id == user_id, GriotListItem.episode_id == ep.id).first()
+    if exists is None:
+        db.add(GriotListItem(user_id=user_id, episode_id=ep.id))
+        db.commit()
+    return {"episode_id": ep.id, "in_my_list": True}
+
+
+@router.delete("/episodes/{episode_id}/my-list")
+def remove_from_my_list(episode_id: int, current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    user_id = current_user["user_id"]
+    _require_v2(db, user_id)
+    db.query(GriotListItem).filter(GriotListItem.user_id == user_id, GriotListItem.episode_id == episode_id).delete()
+    db.commit()
+    return {"episode_id": episode_id, "in_my_list": False}
 
 
 @router.get("/latest")
@@ -148,11 +294,13 @@ def get_episode(episode_id: int, current_user: dict = Depends(get_current_user),
 class SeriesBody(BaseModel):
     title: str = Field(..., min_length=1, max_length=80)
     description: Optional[str] = Field(None, max_length=400)
+    #: Griot 2 : la catégorie (vide : la série sert de catégorie).
+    category: Optional[str] = Field(None, max_length=60)
     thumbnail_media_id: Optional[int] = None
     position: int = Field(0, ge=0, le=999)
     is_published: bool = False
 
-    @field_validator("description", mode="before")
+    @field_validator("description", "category", mode="before")
     @classmethod
     def _blank(cls, value):
         return (value.strip() or None) if isinstance(value, str) else value
@@ -165,10 +313,13 @@ class EpisodeBody(BaseModel):
     youtube_url: Optional[str] = Field(None, max_length=300)
     video_media_id: Optional[int] = None
     duration_seconds: Optional[int] = Field(None, ge=1, le=6 * 3600)
+    #: Griot 3 et 5 : la langue et les mots-clés (séparés par des virgules).
+    language: Optional[str] = Field(None, max_length=40)
+    keywords: Optional[str] = Field(None, max_length=300)
     position: int = Field(1, ge=1, le=9999)
     is_published: bool = False
 
-    @field_validator("description", "youtube_url", mode="before")
+    @field_validator("description", "youtube_url", "language", "keywords", mode="before")
     @classmethod
     def _blank(cls, value):
         return (value.strip() or None) if isinstance(value, str) else value
@@ -199,7 +350,7 @@ def _check_media(db: Session, media_id: Optional[int], prefix: str, label: str) 
 
 def _series_admin(s: GriotSeries) -> dict:
     return {
-        "id": s.id, "title": s.title, "description": s.description,
+        "id": s.id, "title": s.title, "description": s.description, "category": s.category,
         "thumbnail": _media(s.thumbnail), "thumbnail_media_id": s.thumbnail_media_id,
         "position": s.position, "is_published": s.is_published,
         "episodes": [_episode_admin(e) for e in s.episodes],
@@ -215,7 +366,29 @@ def _episode_admin(e: GriotEpisode) -> dict:
         "youtube_url": e.youtube_url, "video": _media(e.video), "video_media_id": e.video_media_id,
         "duration_seconds": e.duration_seconds, "is_published": e.is_published,
         "published_at": e.published_at.isoformat() if e.published_at else None,
+        "language": e.language, "keywords": e.keywords, "views_count": int(e.views_count or 0),
     }
+
+
+class GriotSettingsBody(BaseModel):
+    #: Griot 2 à 6 (recherche, reprise, séries, tri, Ma liste) ; `false`
+    #: ramène l'application à Griot 1, tel qu'en production le 28 déc.
+    v2: bool
+
+
+@admin_router.get("/settings")
+def griot_settings(user: User = Depends(require_permission("griot.view")), db: Session = Depends(get_db)):
+    return {"v2": v2_enabled(db)}
+
+
+@admin_router.put("/settings")
+def update_griot_settings(
+    body: GriotSettingsBody, request: Request,
+    user: User = Depends(require_permission("griot.manage")), db: Session = Depends(get_db),
+):
+    _audit(db, user, "griot_settings_update", "system_setting", None, {V2_SETTING: body.v2}, request)
+    set_setting(db, V2_SETTING, "true" if body.v2 else "false", updated_by_admin_id=user.id)
+    return {"v2": v2_enabled(db)}
 
 
 @admin_router.get("/series")

@@ -434,54 +434,9 @@ class MoreScreen extends ConsumerWidget {
           ],
         ),
 
-        // Lot 1 : encart « Bientôt : Kory, Honam, Assimé » EN BAS (maquette
-        // p.52, LOT-4 / NAV-12).
-        if (lot1 && isLot1(config.modules))
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceElevated,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.lot1SoonTitle,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          l.lot1SoonBody,
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 12.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  OutlinedButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(l.lot1SoonNoted)));
-                    },
-                    child: Text(l.lot1SoonNotify),
-                  ),
-                ],
-              ),
-            ),
-          ),
+        // Plus d'encart « Bientôt : Kory, Honam, Assimé » ni de « Me
+        // prévenir » (LOT-4, NAV-11, règle des stores) : un service non ouvert
+        // n'apparaît pas.
         const MinorServicesNote(),
       ],
     );

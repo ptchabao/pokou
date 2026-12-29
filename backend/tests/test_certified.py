@@ -101,9 +101,12 @@ def test_noms_compares_sans_accents_casse_ni_ordre():
 def test_offre_affiche_ht_et_ttc(client):
     headers, _ = _signup(client, "+22890200001")
     plans = {p["code"]: p for p in client.get("/api/v1/certified/offer", headers=headers).json()["plans"]}
-    assert plans["PARTICULIER_MONTHLY"]["price_ht"] == 500
-    assert plans["PARTICULIER_MONTHLY"]["price_ttc"] == 500  # aucune TVA
-    assert plans["PARTICULIER_YEARLY"]["price_ht"] == 5000
+    # Décision du 28 déc. : 590 FCFA HT par mois, 5 900 par an ; aucune TVA
+    # au Togo.
+    assert plans["PARTICULIER_MONTHLY"]["price_ht"] == 590
+    assert plans["PARTICULIER_MONTHLY"]["price_ttc"] == 590
+    assert plans["PARTICULIER_MONTHLY"]["currency"] == "XOF"
+    assert plans["PARTICULIER_YEARLY"]["price_ht"] == 5900
     assert plans["PRO_MONTHLY"]["price_ht"] == 3500
     assert plans["PRO_YEARLY"]["price_ht"] == 35000
 
@@ -162,7 +165,7 @@ def test_le_nom_saisi_devient_le_nom_affiche_une_fois_verifie(client):
     assert status["profile_name"] == "Afi Koffi"
     # Écran « Badge actif » : l'opérateur qui a vérifié, le prochain paiement.
     assert status["wallet_operator"] == "Mixx by Yas"
-    assert status["plan_price_ttc"] == 500 and status["current_period_end"] is not None
+    assert status["plan_price_ttc"] == 590 and status["current_period_end"] is not None
     # La forme du badge accompagne `is_verified` : la rosette.
     profile = client.get("/api/v1/users/me/profile", headers=headers).json()
     assert profile["is_verified"] is True and profile["badge"] == "CERTIFIED"

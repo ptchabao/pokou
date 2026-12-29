@@ -20579,4 +20579,206 @@ class LRu extends L {
 
   @override
   String get shareInNoResults => 'Нет подходящих чатов.';
+
+  @override
+  String get griotSearchHint => 'Название, серия, язык…';
+
+  @override
+  String get griotResumeKicker => 'Продолжить';
+
+  @override
+  String griotRemainingMinSec(int minutes, int seconds) {
+    return 'Осталось $minutes мин $seconds с';
+  }
+
+  @override
+  String griotRemainingMin(int minutes) {
+    return 'Осталось $minutes мин';
+  }
+
+  @override
+  String get griotUpNext => 'Смотреть дальше';
+
+  @override
+  String get griotNewest => 'Новинки';
+
+  @override
+  String get griotMyList => 'Мой список';
+
+  @override
+  String get griotSend => 'Отправить';
+
+  @override
+  String get griotShare => 'Поделиться';
+
+  @override
+  String get griotNextEpisode => 'Следующая серия';
+
+  @override
+  String griotNextIn(int seconds) {
+    return 'Через $seconds с';
+  }
+
+  @override
+  String get griotCancel => 'Отмена';
+
+  @override
+  String get griotSameSeries => 'В этой же серии';
+
+  @override
+  String get griotSeeSeries => 'Открыть серию';
+
+  @override
+  String get griotSeen => 'Просмотрено';
+
+  @override
+  String griotEpisodeInProgress(String series, int number) {
+    return '$series · серия $number · смотрю';
+  }
+
+  @override
+  String griotEpisodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count серии',
+      many: '$count серий',
+      few: '$count серии',
+      one: '1 серия',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSeriesLabel(String episodes) {
+    return 'Серия · $episodes';
+  }
+
+  @override
+  String griotResumeEpisode(int number) {
+    return 'Продолжить серию $number';
+  }
+
+  @override
+  String griotStartEpisode(int number) {
+    return 'Смотреть серию $number';
+  }
+
+  @override
+  String get griotSeriesNote =>
+      'По порядку серий воспроизведение переходит к следующей. «Просмотрено» и место остановки сохраняются в твоём аккаунте.';
+
+  @override
+  String get griotSortFilterTitle => 'Сортировка и фильтры';
+
+  @override
+  String get griotClear => 'Сбросить';
+
+  @override
+  String get griotSortBy => 'Сортировать';
+
+  @override
+  String get griotSortOrder => 'По порядку серий';
+
+  @override
+  String get griotSortRecent => 'Сначала новые';
+
+  @override
+  String get griotSortPopular => 'Самые популярные';
+
+  @override
+  String get griotSortShortest => 'Самые короткие';
+
+  @override
+  String get griotLanguage => 'Язык';
+
+  @override
+  String get griotAllLanguagesShort => 'Все';
+
+  @override
+  String get griotAllLanguages => 'Все языки';
+
+  @override
+  String get griotDuration => 'Длительность';
+
+  @override
+  String get griotDurationShort => 'Меньше 3 мин';
+
+  @override
+  String get griotDurationMedium => 'От 3 до 10 мин';
+
+  @override
+  String get griotDurationLong => 'Больше 10 мин';
+
+  @override
+  String griotShowEpisodes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показать $count серии',
+      many: 'Показать $count серий',
+      few: 'Показать $count серии',
+      one: 'Показать 1 серию',
+      zero: 'Нет серий',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get griotFilter => 'Фильтр';
+
+  @override
+  String griotSearchSeries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сериала',
+      many: '$count сериалов',
+      few: '$count сериала',
+      one: '1 сериал',
+      zero: 'Нет серий',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSearchSummary(String series, String episodes) {
+    return '$series и $episodes';
+  }
+
+  @override
+  String get griotSearchNote =>
+      'Поиск идёт по названиям, сериям, языкам и ключевым словам каждой серии.';
+
+  @override
+  String get griotSearchEmpty => 'Ничего не найдено.';
+
+  @override
+  String get griotSearchClear => 'Очистить поиск';
+
+  @override
+  String get griotAddedToList => 'Добавлено в мой список';
+
+  @override
+  String get griotRemovedFromList => 'Удалено из моего списка';
+
+  @override
+  String griotShareText(String title, String series) {
+    return '«$title» · $series, в Griot — сериалах Pokou';
+  }
+
+  @override
+  String get griotActionFailed => 'Сейчас не получается. Попробуй ещё раз.';
+
+  @override
+  String griotEpisodeNumber(int number) {
+    return 'Серия $number';
+  }
+
+  @override
+  String get griotOpenMyList => 'Открыть мой список';
+
+  @override
+  String get griotMyListEmpty =>
+      'Твой список пуст. Нажми «Мой список» во время просмотра серии, чтобы добавить её.';
 }

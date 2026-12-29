@@ -204,10 +204,10 @@ def test_formules_avec_montants_et_souscription_simulee_en_pays_de_test(client, 
         db.commit()
     me = client.get("/api/v1/honam/pharmacy/me", headers=pharmacist).json()
     assert me["subscription"]["prices_ht"] == {"WETRI": 5000, "EPE": 50000}
-    assert me["subscription"]["vat_rate"] == 0.18
+    assert me["subscription"]["vat_rate"] == 0
     paid = client.post("/api/v1/honam/pharmacy/subscribe", json={"plan": "EPE"}, headers=pharmacist).json()
     assert paid["test_mode"] is True and paid["status"] == "confirmed" and paid["payment_url"] is None
-    assert paid["amount"] == 59000
+    assert paid["amount"] == 50000
     stub_mobile_money.create_invoice.assert_not_called()
     me = client.get("/api/v1/honam/pharmacy/me", headers=pharmacist).json()
     assert me["subscription"]["plan"] == "EPE" and me["subscription"]["until"]

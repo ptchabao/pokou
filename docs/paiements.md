@@ -90,10 +90,24 @@ Code :
     parité fixe 655,957, arrondi au centime supérieur) pour les autres pays
     (diaspora). La devise et le montant réellement facturés sont notés dans
     les métadonnées du paiement (`charged_currency`, `charged_amount`).
-- **Prix affiché** : celui de la configuration du pays, tel quel. La page
-  n'écrit « TTC » (et « TVA de x % comprise ») que si la configuration du
-  pays de l'acheteur a une TVA (`vat_rate > 0`) — sinon aucune mention, en
-  accord avec les CGV (« facturation sans TVA »).
+- **Prix fixés en euros** (décision du 28 déc.) : Pokou certifié coûte
+  2,99 € HT par mois ou 29,99 € HT par an hors de la zone franc (et le Pro
+  6,99 € ou 69,90 €). Le paiement garde son montant en francs CFA
+  (l'équivalent, pour le registre et le mobile money), et porte le montant
+  exact en euros dans `amount_eur_cents` : Stripe débite ce montant, pas la
+  conversion (`checkout.start_checkout`). La page l'annonce en euros.
+- **TVA** (BM-10, décision du 28 déc.) : ajoutée là où la loi l'exige, au
+  taux `vat_rate` de la configuration du pays. Togo : aucune (« TVA non
+  applicable » sur la page et la facture) ; Côte d'Ivoire : 18 % (à
+  confirmer) ; Union européenne : taux normal de l'État membre pour un
+  particulier (`countries.EU_VAT_RATES`, surchargeable dans la console). Le
+  taux retenu à l'achat est noté dans les métadonnées (`vat_rate`).
+- **Prix affiché** : celui de la configuration du pays. La page n'écrit
+  « TTC » (et « TVA de x % comprise ») que si le taux est positif ; au Togo,
+  elle écrit « TVA non applicable » (CGV, article A3).
+- **App Store** (iPhone) : 750 FCFA ou 3,99 € par mois, 7 500 FCFA ou
+  39,99 € par an, TVA comprise — réglés dans App Store Connect pour les
+  produits `com.pokou.certified.monthly` et `com.pokou.certified.yearly`.
 - `create_payment(..., method="card"|"mobile_money")` ouvre directement la
   session chez le fournisseur, sans passer par la page (utile au site, ou à
   un module qui le voudrait).

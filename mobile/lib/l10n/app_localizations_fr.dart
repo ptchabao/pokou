@@ -20500,4 +20500,200 @@ class LFr extends L {
 
   @override
   String get shareInNoResults => 'Aucune discussion ne correspond.';
+
+  @override
+  String get griotSearchHint => 'Titre, série, langue…';
+
+  @override
+  String get griotResumeKicker => 'Reprendre';
+
+  @override
+  String griotRemainingMinSec(int minutes, int seconds) {
+    return 'Encore $minutes min $seconds';
+  }
+
+  @override
+  String griotRemainingMin(int minutes) {
+    return 'Encore $minutes min';
+  }
+
+  @override
+  String get griotUpNext => 'À regarder ensuite';
+
+  @override
+  String get griotNewest => 'Nouveautés';
+
+  @override
+  String get griotMyList => 'Ma liste';
+
+  @override
+  String get griotSend => 'Envoyer';
+
+  @override
+  String get griotShare => 'Partager';
+
+  @override
+  String get griotNextEpisode => 'Épisode suivant';
+
+  @override
+  String griotNextIn(int seconds) {
+    return 'Dans $seconds s';
+  }
+
+  @override
+  String get griotCancel => 'Annuler';
+
+  @override
+  String get griotSameSeries => 'Dans la même série';
+
+  @override
+  String get griotSeeSeries => 'Voir la série';
+
+  @override
+  String get griotSeen => 'Vu';
+
+  @override
+  String griotEpisodeInProgress(String series, int number) {
+    return '$series · épisode $number · en cours';
+  }
+
+  @override
+  String griotEpisodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count épisodes',
+      one: '1 épisode',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSeriesLabel(String episodes) {
+    return 'Série · $episodes';
+  }
+
+  @override
+  String griotResumeEpisode(int number) {
+    return 'Reprendre l\'épisode $number';
+  }
+
+  @override
+  String griotStartEpisode(int number) {
+    return 'Regarder l\'épisode $number';
+  }
+
+  @override
+  String get griotSeriesNote =>
+      'Dans l\'ordre des épisodes, la lecture enchaîne le suivant. « Vu » et la reprise suivent ton compte.';
+
+  @override
+  String get griotSortFilterTitle => 'Trier et filtrer';
+
+  @override
+  String get griotClear => 'Effacer';
+
+  @override
+  String get griotSortBy => 'Trier par';
+
+  @override
+  String get griotSortOrder => 'Ordre des épisodes';
+
+  @override
+  String get griotSortRecent => 'Plus récents';
+
+  @override
+  String get griotSortPopular => 'Plus regardés';
+
+  @override
+  String get griotSortShortest => 'Plus courts';
+
+  @override
+  String get griotLanguage => 'Langue';
+
+  @override
+  String get griotAllLanguagesShort => 'Toutes';
+
+  @override
+  String get griotAllLanguages => 'Toutes les langues';
+
+  @override
+  String get griotDuration => 'Durée';
+
+  @override
+  String get griotDurationShort => 'Moins de 3 min';
+
+  @override
+  String get griotDurationMedium => '3 à 10 min';
+
+  @override
+  String get griotDurationLong => 'Plus de 10 min';
+
+  @override
+  String griotShowEpisodes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir $count épisodes',
+      one: 'Voir 1 épisode',
+      zero: 'Aucun épisode',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get griotFilter => 'Filtrer';
+
+  @override
+  String griotSearchSeries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séries',
+      one: '1 série',
+      zero: 'Aucune série',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSearchSummary(String series, String episodes) {
+    return '$series et $episodes';
+  }
+
+  @override
+  String get griotSearchNote =>
+      'La recherche couvre les titres, les séries, les langues et les mots-clés de chaque épisode.';
+
+  @override
+  String get griotSearchEmpty => 'Aucun résultat.';
+
+  @override
+  String get griotSearchClear => 'Effacer la recherche';
+
+  @override
+  String get griotAddedToList => 'Ajouté à Ma liste';
+
+  @override
+  String get griotRemovedFromList => 'Retiré de Ma liste';
+
+  @override
+  String griotShareText(String title, String series) {
+    return '« $title » · $series, sur Griot, les séries Pokou';
+  }
+
+  @override
+  String get griotActionFailed => 'Action impossible pour le moment. Réessaie.';
+
+  @override
+  String griotEpisodeNumber(int number) {
+    return 'Épisode $number';
+  }
+
+  @override
+  String get griotOpenMyList => 'Ouvrir Ma liste';
+
+  @override
+  String get griotMyListEmpty =>
+      'Ta liste est vide. Touche « Ma liste » pendant la lecture d\'un épisode pour l\'y ajouter.';
 }

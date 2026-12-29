@@ -355,7 +355,7 @@ def test_griot_sans_rien_de_publie_n_affiche_rien(client):
     user, _ = _signup(client, "+22890990001", years=30)
     assert client.get("/api/v1/griot/latest", headers=user).json() == {"episode": None}
     body = client.get("/api/v1/griot", headers=user).json()
-    assert body == {"series": [], "episodes": []}
+    assert body["series"] == [] and body["episodes"] == [] and body["continue"] is None
 
     # Un brouillon n'apparaît pas non plus.
     admin, _ = _signup(client, "+22890990002", UserRole.ADMIN)

@@ -1,6 +1,6 @@
 # Conditions générales de vente des modules payants de Pokou
 
-> Dernière mise à jour : 21 décembre 2026.
+> Dernière mise à jour : 28 décembre 2026.
 > Ces conditions s'appliquent à toutes les offres payantes de Pokou. La partie A est commune à toutes les offres. La partie B concerne les utilisateurs, la partie C les pharmacies et les médecins, la partie D les coursiers, la partie E Tinda, et la partie F les organisateurs de Djembé et les magasins de Grocery. Les conditions générales d'utilisation (CGU) s'appliquent aussi.
 
 ## A. Dispositions communes
@@ -11,7 +11,7 @@ Les offres sont vendues par P & Associés, dont les coordonnées figurent à l'a
 
 ### A2. Les offres
 
-- **Pokou certifié** : pour les utilisateurs. 500 FCFA par mois, ou 5 000 FCFA par an (2 mois offerts) ; en Europe, 2,49 € HT par mois ou 24,99 € HT par an ; essai gratuit d'un mois. Paiement : pokou.app ; sur iPhone, App Store : 600 FCFA ou 2,99 € par mois, ou 6 000 FCFA ou 29,99 € par an.
+- **Pokou certifié** : pour les utilisateurs. 590 FCFA HT par mois, ou 5 900 FCFA HT par an (2 mois offerts) ; en Europe, 2,99 € HT par mois ou 29,99 € HT par an ; essai gratuit d'un mois. Paiement : pokou.app ; sur iPhone, App Store : 750 FCFA ou 3,99 € par mois, ou 7 500 FCFA ou 39,99 € par an.
 - **Pokou certifié Pro** : pour les commerçants, les vendeurs professionnels d'Assimé et les organisateurs de Djembé. 3 500 FCFA par mois ou 35 000 FCFA par an ; en Europe, 6,99 € HT par mois ou 69,90 € HT par an. Paiement : PayDunya, par lien de paiement.
 - **Pokou certifié Voyageur** : pour les voyageurs qui vendent leurs kilos sur Tinda. 3 000 FCFA, ou 5,99 € HT en Europe, pour le mois du voyage ; premier mois offert au lancement. Paiement : pokou.app ; sur iPhone, App Store : 3 600 FCFA ou 7,49 €.
 - **Kory Plus** : pour les membres d'une tontine en rotation. 1 500 FCFA par membre, une seule fois par tontine ; en Europe, 16,49 € HT. Paiement : pokou.app ; sur iPhone, App Store : 1 800 FCFA ou 22,49 €.

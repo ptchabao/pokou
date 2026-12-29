@@ -12777,5 +12777,157 @@
     }
   },
   "shareInNoContactInCard": "Cette fiche ne contient aucun numéro : rien à envoyer.",
-  "shareInNoResults": "Aucune discussion ne correspond."
+  "shareInNoResults": "Aucune discussion ne correspond.",
+  "griotSearchHint": "Titre, série, langue…",
+  "griotResumeKicker": "Reprendre",
+  "griotRemainingMinSec": "Encore {minutes} min {seconds}",
+  "@griotRemainingMinSec": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "griotRemainingMin": "Encore {minutes} min",
+  "@griotRemainingMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "griotUpNext": "À regarder ensuite",
+  "griotNewest": "Nouveautés",
+  "griotMyList": "Ma liste",
+  "griotSend": "Envoyer",
+  "griotShare": "Partager",
+  "griotNextEpisode": "Épisode suivant",
+  "griotNextIn": "Dans {seconds} s",
+  "@griotNextIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "griotCancel": "Annuler",
+  "griotSameSeries": "Dans la même série",
+  "griotSeeSeries": "Voir la série",
+  "griotSeen": "Vu",
+  "griotEpisodeInProgress": "{series} · épisode {number} · en cours",
+  "@griotEpisodeInProgress": {
+    "placeholders": {
+      "series": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "griotEpisodesCount": "{count, plural, =1{1 épisode} other{{count} épisodes}}",
+  "@griotEpisodesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "griotSeriesLabel": "Série · {episodes}",
+  "@griotSeriesLabel": {
+    "placeholders": {
+      "episodes": {
+        "type": "String"
+      }
+    }
+  },
+  "griotResumeEpisode": "Reprendre l'épisode {number}",
+  "@griotResumeEpisode": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "griotStartEpisode": "Regarder l'épisode {number}",
+  "@griotStartEpisode": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "griotSeriesNote": "Dans l'ordre des épisodes, la lecture enchaîne le suivant. « Vu » et la reprise suivent ton compte.",
+  "griotSortFilterTitle": "Trier et filtrer",
+  "griotClear": "Effacer",
+  "griotSortBy": "Trier par",
+  "griotSortOrder": "Ordre des épisodes",
+  "griotSortRecent": "Plus récents",
+  "griotSortPopular": "Plus regardés",
+  "griotSortShortest": "Plus courts",
+  "griotLanguage": "Langue",
+  "griotAllLanguagesShort": "Toutes",
+  "griotAllLanguages": "Toutes les langues",
+  "griotDuration": "Durée",
+  "griotDurationShort": "Moins de 3 min",
+  "griotDurationMedium": "3 à 10 min",
+  "griotDurationLong": "Plus de 10 min",
+  "griotShowEpisodes": "{count, plural, =0{Aucun épisode} =1{Voir 1 épisode} other{Voir {count} épisodes}}",
+  "@griotShowEpisodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "griotFilter": "Filtrer",
+  "griotSearchSeries": "{count, plural, =0{Aucune série} =1{1 série} other{{count} séries}}",
+  "@griotSearchSeries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "griotSearchSummary": "{series} et {episodes}",
+  "@griotSearchSummary": {
+    "placeholders": {
+      "series": {
+        "type": "String"
+      },
+      "episodes": {
+        "type": "String"
+      }
+    }
+  },
+  "griotSearchNote": "La recherche couvre les titres, les séries, les langues et les mots-clés de chaque épisode.",
+  "griotSearchEmpty": "Aucun résultat.",
+  "griotSearchClear": "Effacer la recherche",
+  "griotAddedToList": "Ajouté à Ma liste",
+  "griotRemovedFromList": "Retiré de Ma liste",
+  "griotShareText": "« {title} » · {series}, sur Griot, les séries Pokou",
+  "@griotShareText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "series": {
+        "type": "String"
+      }
+    }
+  },
+  "griotActionFailed": "Action impossible pour le moment. Réessaie.",
+  "griotEpisodeNumber": "Épisode {number}",
+  "@griotEpisodeNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "griotOpenMyList": "Ouvrir Ma liste",
+  "griotMyListEmpty": "Ta liste est vide. Touche « Ma liste » pendant la lecture d'un épisode pour l'y ajouter."
 }

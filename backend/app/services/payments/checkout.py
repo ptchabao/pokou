@@ -154,6 +154,10 @@ def start_checkout(db: Session, payment: MarketplacePayment, method: str, user: 
     buyer_currency = country_config(db, country_of_phone(user.phone)).get("currency")
     currency = registry.charge_currency(provider.name, buyer_currency)
     amount = registry.charge_amount(payment.amount, currency)
+    if currency == "EUR" and metadata.get("amount_eur_cents"):
+        # Un prix FIXÉ en euros (Pokou certifié : 2,99 € HT + TVA du pays) :
+        # la carte débite ce montant exact, pas la conversion du franc CFA.
+        amount = int(metadata["amount_eur_cents"])
     success_url, cancel_url = return_urls(payment.id)
     recurrence = recurrence_for(payment) if provider.name == "stripe" else None
     request = CheckoutRequest(

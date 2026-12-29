@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../modules/shared/module_ui.dart';
 import '../data/griot_models.dart';
 import '../data/griot_providers.dart';
+import 'griot_home_v2.dart';
 import 'griot_player_screen.dart';
 import 'griot_widgets.dart';
 
@@ -28,9 +29,24 @@ class _GriotScreenState extends ConsumerState<GriotScreen> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final catalog = ref.watch(griotCatalogProvider);
+    // Griot 2 à 6 (maquette du 28 déc.), derrière l'interrupteur `griot_v2`
+    // de la console ; éteint, Griot 1 tel qu'en production.
+    final v2 = catalog.valueOrNull?.v2 ?? false;
     return ModuleScaffold(
       title: l.griotTitle,
       subtitle: l.griotSubtitle,
+      actions: v2
+          ? [
+              IconButton(
+                key: const Key('griot-open-my-list'),
+                tooltip: l.griotOpenMyList,
+                icon: const Icon(Icons.playlist_play_rounded),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const GriotMyListScreen()),
+                ),
+              ),
+            ]
+          : null,
       child: catalog.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(
@@ -40,6 +56,7 @@ class _GriotScreenState extends ConsumerState<GriotScreen> {
           ),
         ),
         data: (data) {
+          if (data.v2) return GriotHomeV2(catalog: data);
           final episodes = _series == null
               ? data.episodes
               : data.episodes.where((e) => e.seriesId == _series).toList();

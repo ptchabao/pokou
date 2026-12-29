@@ -33358,6 +33358,300 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Aucune discussion ne correspond.'**
   String get shareInNoResults;
+
+  /// No description provided for @griotSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre, série, langue…'**
+  String get griotSearchHint;
+
+  /// No description provided for @griotResumeKicker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get griotResumeKicker;
+
+  /// No description provided for @griotRemainingMinSec.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encore {minutes} min {seconds}'**
+  String griotRemainingMinSec(int minutes, int seconds);
+
+  /// No description provided for @griotRemainingMin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encore {minutes} min'**
+  String griotRemainingMin(int minutes);
+
+  /// No description provided for @griotUpNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'À regarder ensuite'**
+  String get griotUpNext;
+
+  /// No description provided for @griotNewest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveautés'**
+  String get griotNewest;
+
+  /// No description provided for @griotMyList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma liste'**
+  String get griotMyList;
+
+  /// No description provided for @griotSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get griotSend;
+
+  /// No description provided for @griotShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get griotShare;
+
+  /// No description provided for @griotNextEpisode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épisode suivant'**
+  String get griotNextEpisode;
+
+  /// No description provided for @griotNextIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {seconds} s'**
+  String griotNextIn(int seconds);
+
+  /// No description provided for @griotCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get griotCancel;
+
+  /// No description provided for @griotSameSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans la même série'**
+  String get griotSameSeries;
+
+  /// No description provided for @griotSeeSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la série'**
+  String get griotSeeSeries;
+
+  /// No description provided for @griotSeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vu'**
+  String get griotSeen;
+
+  /// No description provided for @griotEpisodeInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{series} · épisode {number} · en cours'**
+  String griotEpisodeInProgress(String series, int number);
+
+  /// No description provided for @griotEpisodesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 épisode} other{{count} épisodes}}'**
+  String griotEpisodesCount(int count);
+
+  /// No description provided for @griotSeriesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série · {episodes}'**
+  String griotSeriesLabel(String episodes);
+
+  /// No description provided for @griotResumeEpisode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre l\'épisode {number}'**
+  String griotResumeEpisode(int number);
+
+  /// No description provided for @griotStartEpisode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Regarder l\'épisode {number}'**
+  String griotStartEpisode(int number);
+
+  /// No description provided for @griotSeriesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans l\'ordre des épisodes, la lecture enchaîne le suivant. « Vu » et la reprise suivent ton compte.'**
+  String get griotSeriesNote;
+
+  /// No description provided for @griotSortFilterTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier et filtrer'**
+  String get griotSortFilterTitle;
+
+  /// No description provided for @griotClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get griotClear;
+
+  /// No description provided for @griotSortBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier par'**
+  String get griotSortBy;
+
+  /// No description provided for @griotSortOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordre des épisodes'**
+  String get griotSortOrder;
+
+  /// No description provided for @griotSortRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus récents'**
+  String get griotSortRecent;
+
+  /// No description provided for @griotSortPopular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus regardés'**
+  String get griotSortPopular;
+
+  /// No description provided for @griotSortShortest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus courts'**
+  String get griotSortShortest;
+
+  /// No description provided for @griotLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get griotLanguage;
+
+  /// No description provided for @griotAllLanguagesShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get griotAllLanguagesShort;
+
+  /// No description provided for @griotAllLanguages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les langues'**
+  String get griotAllLanguages;
+
+  /// No description provided for @griotDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get griotDuration;
+
+  /// No description provided for @griotDurationShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins de 3 min'**
+  String get griotDurationShort;
+
+  /// No description provided for @griotDurationMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 à 10 min'**
+  String get griotDurationMedium;
+
+  /// No description provided for @griotDurationLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de 10 min'**
+  String get griotDurationLong;
+
+  /// No description provided for @griotShowEpisodes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun épisode} =1{Voir 1 épisode} other{Voir {count} épisodes}}'**
+  String griotShowEpisodes(int count);
+
+  /// No description provided for @griotFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrer'**
+  String get griotFilter;
+
+  /// No description provided for @griotSearchSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune série} =1{1 série} other{{count} séries}}'**
+  String griotSearchSeries(int count);
+
+  /// No description provided for @griotSearchSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{series} et {episodes}'**
+  String griotSearchSummary(String series, String episodes);
+
+  /// No description provided for @griotSearchNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La recherche couvre les titres, les séries, les langues et les mots-clés de chaque épisode.'**
+  String get griotSearchNote;
+
+  /// No description provided for @griotSearchEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat.'**
+  String get griotSearchEmpty;
+
+  /// No description provided for @griotSearchClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
+  String get griotSearchClear;
+
+  /// No description provided for @griotAddedToList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté à Ma liste'**
+  String get griotAddedToList;
+
+  /// No description provided for @griotRemovedFromList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré de Ma liste'**
+  String get griotRemovedFromList;
+
+  /// No description provided for @griotShareText.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » · {series}, sur Griot, les séries Pokou'**
+  String griotShareText(String title, String series);
+
+  /// No description provided for @griotActionFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action impossible pour le moment. Réessaie.'**
+  String get griotActionFailed;
+
+  /// No description provided for @griotEpisodeNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épisode {number}'**
+  String griotEpisodeNumber(int number);
+
+  /// No description provided for @griotOpenMyList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir Ma liste'**
+  String get griotOpenMyList;
+
+  /// No description provided for @griotMyListEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta liste est vide. Touche « Ma liste » pendant la lecture d\'un épisode pour l\'y ajouter.'**
+  String get griotMyListEmpty;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

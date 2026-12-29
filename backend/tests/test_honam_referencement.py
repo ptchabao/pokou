@@ -39,7 +39,7 @@ def test_rien_envoye_puis_dossier_en_verification(client):
     empty = client.get(_URL, headers=pharmacist).json()
     assert empty["status"] == "NONE" and empty["has_pharmacy"] is False
     # Les prix de l'écran 2/3 viennent du pays.
-    assert empty["prices_ht"] == {"WETRI": 5000, "EPE": 50000} and empty["vat_rate"] == 0.18
+    assert empty["prices_ht"] == {"WETRI": 5000, "EPE": 50000} and empty["vat_rate"] == 0
     assert empty["review_hours"] == 48
 
     sent = _dossier(client, pharmacist)
