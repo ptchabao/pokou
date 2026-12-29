@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14945,8 +14946,7 @@ class LAr extends L {
       locale: localeName,
       other:
           'تحصل على $count رحلات مجانية عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
-      one:
-          'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
+      one: 'تحصل على رحلة مجانية واحدة عندما يُنهي صديقك أول توصيل له. تُرسل الدعوة فقط لمن بلغوا 18 عامًا فأكثر، في مدينة يعمل فيها Honam.',
     );
     return '$_temp0';
   }
@@ -20208,4 +20208,210 @@ class LAr extends L {
   String watchRepliesMax(int count) {
     return '$count ردود كحد أقصى';
   }
+
+  @override
+  String get griotSearchHint => 'العنوان، السلسلة، اللغة…';
+
+  @override
+  String get griotResumeKicker => 'متابعة المشاهدة';
+
+  @override
+  String griotRemainingMinSec(int minutes, int seconds) {
+    return 'متبقٍ $minutes د $seconds ث';
+  }
+
+  @override
+  String griotRemainingMin(int minutes) {
+    return 'متبقٍ $minutes د';
+  }
+
+  @override
+  String get griotUpNext => 'التالي للمشاهدة';
+
+  @override
+  String get griotNewest => 'الجديد';
+
+  @override
+  String get griotMyList => 'قائمتي';
+
+  @override
+  String get griotSend => 'إرسال';
+
+  @override
+  String get griotShare => 'مشاركة';
+
+  @override
+  String get griotNextEpisode => 'الحلقة التالية';
+
+  @override
+  String griotNextIn(int seconds) {
+    return 'خلال $seconds ث';
+  }
+
+  @override
+  String get griotCancel => 'إلغاء';
+
+  @override
+  String get griotSameSeries => 'في السلسلة نفسها';
+
+  @override
+  String get griotSeeSeries => 'عرض السلسلة';
+
+  @override
+  String get griotSeen => 'تمت المشاهدة';
+
+  @override
+  String griotEpisodeInProgress(String series, int number) {
+    return '$series · الحلقة $number · قيد المشاهدة';
+  }
+
+  @override
+  String griotEpisodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حلقة',
+      many: '$count حلقة',
+      few: '$count حلقات',
+      two: 'حلقتان',
+      one: 'حلقة واحدة',
+      zero: 'لا حلقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSeriesLabel(String episodes) {
+    return 'سلسلة · $episodes';
+  }
+
+  @override
+  String griotResumeEpisode(int number) {
+    return 'متابعة الحلقة $number';
+  }
+
+  @override
+  String griotStartEpisode(int number) {
+    return 'مشاهدة الحلقة $number';
+  }
+
+  @override
+  String get griotSeriesNote =>
+      'بترتيب الحلقات، ينتقل التشغيل إلى الحلقة التالية. «تمت المشاهدة» ومكان التوقف مرتبطان بحسابك.';
+
+  @override
+  String get griotSortFilterTitle => 'الترتيب والتصفية';
+
+  @override
+  String get griotClear => 'مسح';
+
+  @override
+  String get griotSortBy => 'الترتيب حسب';
+
+  @override
+  String get griotSortOrder => 'ترتيب الحلقات';
+
+  @override
+  String get griotSortRecent => 'الأحدث';
+
+  @override
+  String get griotSortPopular => 'الأكثر مشاهدة';
+
+  @override
+  String get griotSortShortest => 'الأقصر';
+
+  @override
+  String get griotLanguage => 'اللغة';
+
+  @override
+  String get griotAllLanguagesShort => 'الكل';
+
+  @override
+  String get griotAllLanguages => 'كل اللغات';
+
+  @override
+  String get griotDuration => 'المدة';
+
+  @override
+  String get griotDurationShort => 'أقل من 3 د';
+
+  @override
+  String get griotDurationMedium => 'من 3 إلى 10 د';
+
+  @override
+  String get griotDurationLong => 'أكثر من 10 د';
+
+  @override
+  String griotShowEpisodes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض $count حلقة',
+      many: 'عرض $count حلقة',
+      few: 'عرض $count حلقات',
+      two: 'عرض حلقتين',
+      one: 'عرض حلقة واحدة',
+      zero: 'لا حلقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get griotFilter => 'تصفية';
+
+  @override
+  String griotSearchSeries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سلسلة',
+      many: '$count سلسلة',
+      few: '$count سلاسل',
+      two: 'سلسلتان',
+      one: 'سلسلة واحدة',
+      zero: 'لا سلاسل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSearchSummary(String series, String episodes) {
+    return '$series و$episodes';
+  }
+
+  @override
+  String get griotSearchNote =>
+      'يشمل البحث العناوين والسلاسل واللغات والكلمات المفتاحية لكل حلقة.';
+
+  @override
+  String get griotSearchEmpty => 'لا توجد نتائج.';
+
+  @override
+  String get griotSearchClear => 'مسح البحث';
+
+  @override
+  String get griotAddedToList => 'أضيفت إلى قائمتي';
+
+  @override
+  String get griotRemovedFromList => 'أزيلت من قائمتي';
+
+  @override
+  String griotShareText(String title, String series) {
+    return '«$title» · $series، على Griot، سلاسل Pokou';
+  }
+
+  @override
+  String get griotActionFailed => 'تعذّر ذلك الآن. حاول مرة أخرى.';
+
+  @override
+  String griotEpisodeNumber(int number) {
+    return 'الحلقة $number';
+  }
+
+  @override
+  String get griotOpenMyList => 'فتح قائمتي';
+
+  @override
+  String get griotMyListEmpty =>
+      'قائمتك فارغة. اضغط «قائمتي» أثناء مشاهدة حلقة لإضافتها.';
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4107,8 +4108,7 @@ class LIt extends L {
       locale: localeName,
       other:
           '$count messaggi trattenuti dalla Modalità Scudo: scorri verso il basso per mostrarli',
-      one:
-          '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
+      one: '1 messaggio trattenuto dalla Modalità Scudo: scorri verso il basso per mostrarlo',
     );
     return '$_temp0';
   }
@@ -15033,8 +15033,7 @@ class LIt extends L {
       locale: localeName,
       other:
           'Ricevi $count corse in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
-      one:
-          'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
+      one: 'Ricevi 1 corsa in omaggio quando il tuo amico completa la prima consegna. L’invito va solo a maggiorenni, in una città dove Honam è aperto.',
     );
     return '$_temp0';
   }
@@ -20394,4 +20393,200 @@ class LIt extends L {
   String watchRepliesMax(int count) {
     return 'Al massimo $count risposte';
   }
+
+  @override
+  String get griotSearchHint => 'Titolo, serie, lingua…';
+
+  @override
+  String get griotResumeKicker => 'Riprendi';
+
+  @override
+  String griotRemainingMinSec(int minutes, int seconds) {
+    return 'Ancora $minutes min $seconds';
+  }
+
+  @override
+  String griotRemainingMin(int minutes) {
+    return 'Ancora $minutes min';
+  }
+
+  @override
+  String get griotUpNext => 'Da guardare dopo';
+
+  @override
+  String get griotNewest => 'Novità';
+
+  @override
+  String get griotMyList => 'La mia lista';
+
+  @override
+  String get griotSend => 'Invia';
+
+  @override
+  String get griotShare => 'Condividi';
+
+  @override
+  String get griotNextEpisode => 'Episodio successivo';
+
+  @override
+  String griotNextIn(int seconds) {
+    return 'Tra $seconds s';
+  }
+
+  @override
+  String get griotCancel => 'Annulla';
+
+  @override
+  String get griotSameSeries => 'Nella stessa serie';
+
+  @override
+  String get griotSeeSeries => 'Vedi la serie';
+
+  @override
+  String get griotSeen => 'Visto';
+
+  @override
+  String griotEpisodeInProgress(String series, int number) {
+    return '$series · episodio $number · in corso';
+  }
+
+  @override
+  String griotEpisodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count episodi',
+      one: '1 episodio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSeriesLabel(String episodes) {
+    return 'Serie · $episodes';
+  }
+
+  @override
+  String griotResumeEpisode(int number) {
+    return 'Riprendi l\'episodio $number';
+  }
+
+  @override
+  String griotStartEpisode(int number) {
+    return 'Guarda l\'episodio $number';
+  }
+
+  @override
+  String get griotSeriesNote =>
+      'Nell\'ordine degli episodi, la riproduzione passa al successivo. «Visto» e il punto in cui eri seguono il tuo account.';
+
+  @override
+  String get griotSortFilterTitle => 'Ordina e filtra';
+
+  @override
+  String get griotClear => 'Cancella';
+
+  @override
+  String get griotSortBy => 'Ordina per';
+
+  @override
+  String get griotSortOrder => 'Ordine degli episodi';
+
+  @override
+  String get griotSortRecent => 'Più recenti';
+
+  @override
+  String get griotSortPopular => 'Più visti';
+
+  @override
+  String get griotSortShortest => 'Più brevi';
+
+  @override
+  String get griotLanguage => 'Lingua';
+
+  @override
+  String get griotAllLanguagesShort => 'Tutte';
+
+  @override
+  String get griotAllLanguages => 'Tutte le lingue';
+
+  @override
+  String get griotDuration => 'Durata';
+
+  @override
+  String get griotDurationShort => 'Meno di 3 min';
+
+  @override
+  String get griotDurationMedium => 'Da 3 a 10 min';
+
+  @override
+  String get griotDurationLong => 'Più di 10 min';
+
+  @override
+  String griotShowEpisodes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vedi $count episodi',
+      one: 'Vedi 1 episodio',
+      zero: 'Nessun episodio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get griotFilter => 'Filtra';
+
+  @override
+  String griotSearchSeries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count serie',
+      one: '1 serie',
+      zero: 'Nessuna serie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String griotSearchSummary(String series, String episodes) {
+    return '$series e $episodes';
+  }
+
+  @override
+  String get griotSearchNote =>
+      'La ricerca copre titoli, serie, lingue e parole chiave di ogni episodio.';
+
+  @override
+  String get griotSearchEmpty => 'Nessun risultato.';
+
+  @override
+  String get griotSearchClear => 'Cancella la ricerca';
+
+  @override
+  String get griotAddedToList => 'Aggiunto alla mia lista';
+
+  @override
+  String get griotRemovedFromList => 'Rimosso dalla mia lista';
+
+  @override
+  String griotShareText(String title, String series) {
+    return '«$title» · $series, su Griot, le serie Pokou';
+  }
+
+  @override
+  String get griotActionFailed => 'Impossibile al momento. Riprova.';
+
+  @override
+  String griotEpisodeNumber(int number) {
+    return 'Episodio $number';
+  }
+
+  @override
+  String get griotOpenMyList => 'Apri la mia lista';
+
+  @override
+  String get griotMyListEmpty =>
+      'La tua lista è vuota. Tocca «La mia lista» mentre guardi un episodio per aggiungerlo.';
 }

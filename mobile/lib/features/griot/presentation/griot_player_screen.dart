@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
@@ -12,9 +14,48 @@ import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/pokou_back_button.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/auth_controller.dart';
+import '../../messaging/presentation/forward_screen.dart';
 import '../../modules/shared/module_ui.dart';
 import '../data/griot_models.dart';
+import '../data/griot_providers.dart';
+import 'griot_series_screen.dart';
 import 'griot_widgets.dart';
+
+/// Le texte qui accompagne un épisode envoyé ou partagé : le titre, la série
+/// et, pour un épisode YouTube, son lien.
+String griotEpisodeShareText(L l, GriotEpisode episode) {
+  final line = l.griotShareText(episode.title, episode.seriesTitle ?? l.griotTitle);
+  final url = episode.youtubeUrl;
+  return url == null ? line : '$line\n$url';
+}
+
+/// « Envoyer » (Griot 6) : l'épisode part dans une discussion Pokou par le
+/// transfert de la messagerie (chiffré comme tout message, 5 discussions au
+/// plus).
+Future<void> griotSendEpisode(
+  BuildContext context,
+  WidgetRef ref,
+  GriotEpisode episode,
+) async {
+  final me = ref.read(authControllerProvider).user?.id;
+  if (me == null) return;
+  await openForwardScreen(
+    context,
+    payload: ForwardPayload(
+      messageType: 'TEXT',
+      text: griotEpisodeShareText(L.of(context), episode),
+    ),
+    myUserId: me,
+  );
+}
+
+/// « Partager » : la feuille de partage du téléphone.
+Future<void> griotShareEpisode(
+  BuildContext context,
+  WidgetRef ref,
+  GriotEpisode episode,
+) => Share.share(griotEpisodeShareText(L.of(context), episode));
 
 /// Le lecteur d'un épisode : la vidéo téléversée depuis la console se lit dans
 /// l'application ; un épisode YouTube s'ouvre dans YouTube (aucune lecture
@@ -31,6 +72,20 @@ class GriotPlayerScreen extends ConsumerStatefulWidget {
 class _GriotPlayerScreenState extends ConsumerState<GriotPlayerScreen> {
   VideoPlayerController? _controller;
   bool _failed = false;
+
+  // ── Griot 2 à 6 (interrupteur `griot_v2`) ──────────────────────────────
+  /// La dernière position envoyée au serveur, en secondes.
+  int _savedSeconds = -1;
+  bool _completed = false;
+  bool? _inList;
+  bool _listBusy = false;
+
+  /// « Épisode suivant · Dans 5 s » à la fin d'une vidéo lue dans l'appli.
+  int? _countdown;
+  Timer? _countdownTimer;
+
+  /// Griot 2 à 6 ouvert ? (catalogue déjà chargé : sinon, Griot 1.)
+  bool get _v2 => ref.read(griotCatalogProvider).valueOrNull?.v2 ?? false;
 
   @override
   void initState() {
@@ -50,18 +105,133 @@ class _GriotPlayerScreenState extends ConsumerState<GriotPlayerScreen> {
         return;
       }
       controller.addListener(() {
-        if (mounted) setState(() {});
+        if (!mounted) return;
+        setState(() {});
+        _track(controller);
       });
+      // Reprise : là où la personne s'était arrêtée (Griot 4).
+      final resumeAt = widget.episode.inProgress
+          ? widget.episode.positionSeconds
+          : 0;
+      if (_v2 && resumeAt > 0) {
+        await controller.seekTo(Duration(seconds: resumeAt));
+      }
       setState(() => _controller = controller);
+      if (_v2) _save(resumeAt);
       await controller.play();
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
   }
 
+  /// Envoie la position toutes les 10 s de lecture, et « Vu » à la fin.
+  void _track(VideoPlayerController controller) {
+    if (!_v2 || _completed || !controller.value.isInitialized) return;
+    final value = controller.value;
+    final seconds = value.position.inSeconds;
+    final total = value.duration.inSeconds;
+    final ended =
+        total > 0 &&
+        value.position >= value.duration - const Duration(milliseconds: 400) &&
+        !value.isPlaying;
+    if (ended) {
+      _completed = true;
+      ref
+          .read(griotRepositoryProvider)
+          .saveProgress(widget.episode.id, completed: true)
+          .then((_) => ref.invalidate(griotCatalogProvider));
+      _startNextCountdown();
+    } else if ((seconds - _savedSeconds).abs() >= 10) {
+      _save(seconds);
+    }
+  }
+
+  void _save(int seconds) {
+    _savedSeconds = seconds;
+    ref
+        .read(griotRepositoryProvider)
+        .saveProgress(widget.episode.id, positionSeconds: seconds);
+  }
+
+  GriotEpisode? _next() {
+    final catalog = ref.read(griotCatalogProvider).valueOrNull;
+    if (catalog == null || !catalog.v2) return null;
+    final current = catalog.episode(widget.episode.id) ?? widget.episode;
+    return catalog.nextInSeries(current);
+  }
+
+  /// À la fin de la vidéo : l'épisode suivant dans 5 s, sauf « Annuler ».
+  void _startNextCountdown() {
+    if (_next() == null) return;
+    setState(() => _countdown = 5);
+    _countdownTimer?.cancel();
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return timer.cancel();
+      final left = (_countdown ?? 0) - 1;
+      if (left <= 0) {
+        timer.cancel();
+        setState(() => _countdown = null);
+        _playNext();
+      } else {
+        setState(() => _countdown = left);
+      }
+    });
+  }
+
+  void _cancelCountdown() {
+    _countdownTimer?.cancel();
+    setState(() => _countdown = null);
+  }
+
+  void _playNext() {
+    final next = _next();
+    if (next == null) return;
+    _countdownTimer?.cancel();
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => GriotPlayerScreen(episode: next)),
+    );
+  }
+
+  Future<void> _toggleMyList(bool current) async {
+    if (_listBusy) return;
+    final l = L.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() {
+      _listBusy = true;
+      _inList = !current;
+    });
+    try {
+      await ref.read(griotRepositoryProvider).setInMyList(widget.episode.id, !current);
+      ref.invalidate(griotCatalogProvider);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(current ? l.griotRemovedFromList : l.griotAddedToList),
+        ),
+      );
+    } catch (_) {
+      if (mounted) setState(() => _inList = current);
+      messenger.showSnackBar(SnackBar(content: Text(l.griotActionFailed)));
+    } finally {
+      if (mounted) setState(() => _listBusy = false);
+    }
+  }
+
   @override
   void dispose() {
-    _controller?.dispose();
+    _countdownTimer?.cancel();
+    final controller = _controller;
+    if (controller != null &&
+        controller.value.isInitialized &&
+        !_completed &&
+        _v2) {
+      final seconds = controller.value.position.inSeconds;
+      if (seconds != _savedSeconds) {
+        ref
+            .read(griotRepositoryProvider)
+            .saveProgress(widget.episode.id, positionSeconds: seconds);
+      }
+    }
+    controller?.dispose();
     super.dispose();
   }
 
@@ -76,6 +246,16 @@ class _GriotPlayerScreenState extends ConsumerState<GriotPlayerScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(L.of(context).griotPlayError)));
+      return;
+    }
+    if (ok && _v2 && !_completed) {
+      // Lu hors de l'application : on ne peut pas suivre la lecture, l'épisode
+      // ouvert compte comme « Vu » (et la reprise passe au suivant).
+      _completed = true;
+      await ref
+          .read(griotRepositoryProvider)
+          .saveProgress(widget.episode.id, completed: true);
+      ref.invalidate(griotCatalogProvider);
     }
   }
 
@@ -94,6 +274,8 @@ class _GriotPlayerScreenState extends ConsumerState<GriotPlayerScreen> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final ep = widget.episode;
+    final catalog = ref.watch(griotCatalogProvider).valueOrNull;
+    final v2 = catalog?.v2 ?? false;
     // Téléphone posé à moitié plié (mode « table ») : la vidéo au-dessus de
     // la charnière, les commandes en dessous.
     if (WindowLayout.of(context).isTabletop) {
@@ -144,9 +326,172 @@ class _GriotPlayerScreenState extends ConsumerState<GriotPlayerScreen> {
               onPressed: _openYoutube,
             ),
           ],
+          if (v2) ..._v2Section(context, catalog!),
         ],
       ),
     );
+  }
+
+  /// Griot · 6 : Ma liste, Envoyer (dans une discussion), Partager ;
+  /// l'épisode suivant ; les autres épisodes de la série.
+  List<Widget> _v2Section(BuildContext context, GriotCatalog catalog) {
+    final l = L.of(context);
+    final current = catalog.episode(widget.episode.id) ?? widget.episode;
+    final inList = _inList ?? current.inMyList;
+    final next = catalog.nextInSeries(current);
+    final others = catalog
+        .seriesEpisodes(current.seriesId)
+        .where((e) => e.id != current.id)
+        .toList();
+    Widget action(Key key, IconData icon, String label, VoidCallback onTap) =>
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: ModuleCard(
+              key: key,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              onTap: onTap,
+              child: Column(
+                children: [
+                  Icon(icon, size: 20),
+                  const SizedBox(height: 4),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+    return [
+      const SizedBox(height: 16),
+      Row(
+        children: [
+          action(
+            const Key('griot-my-list'),
+            inList ? Icons.check : Icons.add,
+            l.griotMyList,
+            () => _toggleMyList(inList),
+          ),
+          action(
+            const Key('griot-send'),
+            Icons.chat_bubble_outline,
+            l.griotSend,
+            () => griotSendEpisode(context, ref, current),
+          ),
+          action(
+            const Key('griot-share'),
+            Icons.share_outlined,
+            l.griotShare,
+            () => griotShareEpisode(context, ref, current),
+          ),
+        ],
+      ),
+      if (next != null) ...[
+        const SizedBox(height: 12),
+        ModuleCard(
+          key: const Key('griot-next-episode'),
+          backgroundColor: const Color(0xFFE3F1F3),
+          padding: const EdgeInsets.all(8),
+          onTap: _playNext,
+          child: Row(
+            children: [
+              GriotThumb(episode: next, width: 72, height: 48),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.griotNextEpisode.toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        letterSpacing: 1,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    Text(
+                      next.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    if (_countdown != null)
+                      Row(
+                        children: [
+                          Text(
+                            l.griotNextIn(_countdown!),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          InkWell(
+                            key: const Key('griot-next-cancel'),
+                            onTap: _cancelCountdown,
+                            child: Text(
+                              l.griotCancel,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+      if (others.isNotEmpty) ...[
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l.griotSameSeries,
+                style: const TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => GriotSeriesScreen(seriesId: current.seriesId),
+                ),
+              ),
+              child: Text(
+                l.griotSeeSeries,
+                style: const TextStyle(
+                  color: griotOcre,
+                  decoration: TextDecoration.underline,
+                  decorationColor: griotOcre,
+                ),
+              ),
+            ),
+          ],
+        ),
+        for (final e in others.take(5))
+          GriotEpisodeTile(
+            episode: e,
+            onTap: () => Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => GriotPlayerScreen(episode: e)),
+            ),
+          ),
+      ],
+    ];
   }
 
   /// La moitié basse du mode « table » : retour, titre, progression, et
