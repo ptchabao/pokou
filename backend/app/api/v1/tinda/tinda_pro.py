@@ -2,8 +2,8 @@
 
 Fermé tant que les modules `tinda` ET `tinda_pro` le sont (404), puis
 réservé au compte qu'un commercial Pokou a ouvert depuis la console : jamais
-de libre inscription. Le transporteur vouvoie-t-il ses clients ? Les textes
-de l'appli le tutoient, comme tous les utilisateurs (cahier, section 13).
+de libre inscription. Les textes tutoient le transporteur, comme la maquette
+(TIN-P1 : « l'espace n'apparaît que sur ton compte »).
 """
 from __future__ import annotations
 
@@ -183,7 +183,7 @@ def weigh(booking_id: int, body: WeighBody, current_user: dict = Depends(get_cur
         raise HTTPException(status_code=409, detail="Ce colis est déjà payé ou clos")
     if not (body.opened_verified and body.no_forbidden):
         raise HTTPException(status_code=422, detail={
-            "code": "checks_required", "message": "Ouvrez et vérifiez le colis avant d'envoyer le montant.",
+            "code": "checks_required", "message": "Ouvre et vérifie le colis avant d’envoyer le montant.",
         })
     _own_media(db, body.photo_media_id, carrier.user_id)
     if offer.price_unit == "M3":

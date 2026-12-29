@@ -20357,4 +20357,1320 @@ class LEs extends L {
   String watchRepliesMax(int count) {
     return '$count respuestas como máximo';
   }
+
+  @override
+  String get tindaAcceptParcel => 'Acepto este paquete';
+
+  @override
+  String get tindaAccepted =>
+      'Paquete aceptado: el remitente paga el peso exacto.';
+
+  @override
+  String get tindaActionFailed => 'No ha funcionado. Inténtalo de nuevo.';
+
+  @override
+  String get tindaAddTicket => 'Añadir mi billete de avión';
+
+  @override
+  String get tindaAirlineAllows => 'Mi aerolínea me permite este equipaje';
+
+  @override
+  String get tindaAlertCreated =>
+      'Alerta creada: te avisaremos en cuanto un viajero publique este trayecto.';
+
+  @override
+  String get tindaAlertPrompt => '¿No hay vuelo en tu fecha? Crea una alerta';
+
+  @override
+  String get tindaAlertPromptSub =>
+      'Te avisamos en cuanto un viajero publique este trayecto';
+
+  @override
+  String get tindaAll => 'Todos';
+
+  @override
+  String tindaAllCount(int n) {
+    return 'Todos · $n';
+  }
+
+  @override
+  String get tindaAlreadyCertified => 'Ya eres Pokou certificado';
+
+  @override
+  String get tindaArrivalHandover => 'Entrega a la llegada';
+
+  @override
+  String get tindaArrivalHandoverHint => 'Lomé, Bè · 20 dic.';
+
+  @override
+  String get tindaArriveBefore => 'Llegada deseada antes del';
+
+  @override
+  String tindaArriveBeforeShort(String a) {
+    return 'Llegada antes del $a';
+  }
+
+  @override
+  String get tindaAtHandover => 'En la entrega';
+
+  @override
+  String tindaAvailableKg(String a) {
+    return 'De $a disponibles.';
+  }
+
+  @override
+  String get tindaBackToOffer => 'Volver a mi oferta';
+
+  @override
+  String get tindaBadgeActive =>
+      'Tu insignia Viajero está activa el mes de tu viaje.';
+
+  @override
+  String get tindaBadgeActiveFlight =>
+      'Pokou certifié Viajero · activo · vuelo verificado';
+
+  @override
+  String get tindaBadgeAwaitingPayment =>
+      'Tu billete está verificado. Tu insignia se activa en cuanto se pague el mes del viaje.';
+
+  @override
+  String get tindaBadgeInactive => 'Pokou certifié Viajero · no activo';
+
+  @override
+  String get tindaBadgeInactiveSub => 'Se activa el mes de tu viaje';
+
+  @override
+  String get tindaBadgeName => 'Pokou certifié Viajero';
+
+  @override
+  String get tindaBadgeSubtitle => 'Tinda · venta de kilos';
+
+  @override
+  String get tindaBadgeTitle => 'Insignia Viajero';
+
+  @override
+  String get tindaBeforePublish => 'Antes de publicar';
+
+  @override
+  String get tindaBoat => 'Barco';
+
+  @override
+  String get tindaBoatDelay => '45 a 60 días';
+
+  @override
+  String get tindaBoatPerM3 => 'Barco · precio por m³';
+
+  @override
+  String get tindaBook => 'Reservar';
+
+  @override
+  String tindaBookAbout(String a) {
+    return 'Reservar · unos $a';
+  }
+
+  @override
+  String tindaBookKilosCta(String a, String b) {
+    return 'Reservar $a · $b';
+  }
+
+  @override
+  String get tindaBookKilosSubtitle => 'Con un viajero de vuelo verificado';
+
+  @override
+  String get tindaBookKilosTitle => 'Reservar kilos';
+
+  @override
+  String get tindaBookTitle => 'Reservar';
+
+  @override
+  String get tindaBooked => 'Está reservado';
+
+  @override
+  String tindaBookedAt(String a) {
+    return 'Reservado con $a';
+  }
+
+  @override
+  String tindaBookedBanner(String a, String b) {
+    return 'Reservado · $a con $b';
+  }
+
+  @override
+  String tindaBookedWith(String a) {
+    return 'Reservado con $a';
+  }
+
+  @override
+  String get tindaC1 => 'Eres responsable de lo que transportas';
+
+  @override
+  String get tindaC1Sub =>
+      'Ante tu aerolínea y las aduanas, a la salida y a la llegada';
+
+  @override
+  String get tindaC2 => 'Abres y revisas cada paquete';
+
+  @override
+  String get tindaC2Sub => 'Rechaza todo paquete cerrado, sellado o dudoso';
+
+  @override
+  String get tindaC3 => 'Ningún objeto prohibido';
+
+  @override
+  String get tindaC3Sub =>
+      'Dinero en efectivo, armas, drogas, productos inflamables, falsificaciones';
+
+  @override
+  String get tindaC4 => 'Tus kilos quedan dentro de tu franquicia';
+
+  @override
+  String get tindaC4Sub => 'El exceso de equipaje corre de tu cuenta';
+
+  @override
+  String get tindaC5 => 'Declaras la mercancía en la aduana';
+
+  @override
+  String get tindaC5Sub =>
+      'Los paquetes para la venta se declaran a la llegada';
+
+  @override
+  String get tindaC6 => 'Entregas cada paquete al destinatario correcto';
+
+  @override
+  String get tindaC6Sub => 'A cambio de su código, nunca a otra persona';
+
+  @override
+  String get tindaC7 => 'Si no viajas, avisas enseguida';
+
+  @override
+  String get tindaC7Sub =>
+      'Tus clientes son reembolsados y tú pagas las tarifas Pokou';
+
+  @override
+  String get tindaCancelTrip => 'Mi viaje no se hace';
+
+  @override
+  String get tindaCancelTripBody =>
+      'Cada cliente es reembolsado por completo. Pagas las comisiones de pago de los reembolsos antes de tu próximo viaje; si se repite, tu insignia se suspende.';
+
+  @override
+  String get tindaCard => 'Tarjeta bancaria';
+
+  @override
+  String get tindaCardSub => 'Visa, Mastercard';
+
+  @override
+  String get tindaCarriers => 'Transportistas';
+
+  @override
+  String get tindaCatClothing => 'Ropa';
+
+  @override
+  String get tindaCatCosmetics => 'Cosméticos';
+
+  @override
+  String get tindaCatElectronics => 'Electrónica';
+
+  @override
+  String get tindaCatFood => 'Alimentación';
+
+  @override
+  String get tindaCatOther => 'Otro';
+
+  @override
+  String get tindaCatShoes => 'Calzado';
+
+  @override
+  String get tindaCertifiedActive =>
+      'Tu insignia Pokou certificado está activa';
+
+  @override
+  String get tindaCertifiedActiveCanBook =>
+      'Tu insignia Pokou certificado está activa: puedes reservar';
+
+  @override
+  String get tindaCertifiedContinues =>
+      'Tu insignia Pokou certificado sigue como antes (nombre verificado, modo prueba).';
+
+  @override
+  String get tindaCertifiedIdentityOk =>
+      'Pokou certificado · activo · identidad verificada';
+
+  @override
+  String get tindaCertifiedInactive => 'Pokou certificado · no activo';
+
+  @override
+  String get tindaCertifiedInactiveSub => 'Tu cuenta aún no tiene la insignia';
+
+  @override
+  String get tindaChecksRequired =>
+      'Marca las dos casillas antes de continuar.';
+
+  @override
+  String get tindaChipPaid => 'Pagado';
+
+  @override
+  String get tindaChipToDeposit => 'Por entregar';
+
+  @override
+  String get tindaChipToPay => 'Por pagar';
+
+  @override
+  String get tindaClearFilters => 'Borrar filtros';
+
+  @override
+  String get tindaCodeScanned => 'Código escaneado';
+
+  @override
+  String get tindaCodeValidated => 'Código de entrega validado';
+
+  @override
+  String get tindaCommission12 => 'Comisión Pokou 12 % sin IVA';
+
+  @override
+  String get tindaCommissionVat => 'IVA sobre la comisión';
+
+  @override
+  String get tindaCommitmentsAccept =>
+      'He leído estos compromisos y los cumplo. Un incumplimiento puede suspender mi insignia Viajero.';
+
+  @override
+  String get tindaCommitmentsIntro =>
+      'Estos paquetes viajan a tu nombre. Lee tus compromisos antes de publicar.';
+
+  @override
+  String get tindaCommitmentsSubtitle => 'Tus compromisos de viajero';
+
+  @override
+  String get tindaContentAndValue => 'Contenido y valor';
+
+  @override
+  String get tindaContentHint => 'Ropa, calzado';
+
+  @override
+  String get tindaContentPhoto =>
+      'Foto del contenido, paquete abierto (modo prueba)';
+
+  @override
+  String get tindaContentPhotoOk => 'Foto tomada, guardada en modo prueba';
+
+  @override
+  String get tindaContest => 'Impugnar el pesaje';
+
+  @override
+  String get tindaContestHint => 'Qué falla';
+
+  @override
+  String get tindaContestSent =>
+      'Impugnación enviada: el soporte decide con la foto fechada.';
+
+  @override
+  String get tindaContinue => 'Continuar';
+
+  @override
+  String get tindaCustomsProvision => 'Provisión de aduana';
+
+  @override
+  String tindaCustomsProvisionBuyer(String a) {
+    return '$a la activó en su oferta. Estimada por categoría, se le paga con el recibo de aduana; la diferencia se te reembolsa o se te pide.';
+  }
+
+  @override
+  String tindaCustomsProvisionTraveler(String a) {
+    return 'Activada en tu oferta: pagada por $a, se te entrega con el recibo.';
+  }
+
+  @override
+  String get tindaCustomsReceipt => 'Recibo de aduana';
+
+  @override
+  String get tindaCustomsSwitchSub =>
+      'Para mercancía a la venta, el remitente la paga; se te entrega con el recibo.';
+
+  @override
+  String tindaDeclared(String a, String b) {
+    return '$a · declarado $b';
+  }
+
+  @override
+  String tindaDeliveryAt(String a) {
+    return 'Entrega en $a';
+  }
+
+  @override
+  String tindaDepositBefore(String a, String b) {
+    return 'Entrega antes del $a · $b';
+  }
+
+  @override
+  String tindaDepositInfo(String a) {
+    return 'En la entrega, $a pesa y fotografía tu paquete. Luego recibes el importe exacto a pagar en Pokou.';
+  }
+
+  @override
+  String tindaDepositLine(String a, String b) {
+    return 'Entregas hasta el $a · llegada hacia el $b';
+  }
+
+  @override
+  String tindaDropBefore(String a) {
+    return 'Entrega tu paquete antes del $a.';
+  }
+
+  @override
+  String get tindaEnterRecipientCode => 'Código del destinatario';
+
+  @override
+  String tindaEscrowCarrier(String a) {
+    return 'El proveedor de pago guarda el dinero y lo entrega a $a a la salida. Si el paquete no sale, se te reembolsa.';
+  }
+
+  @override
+  String tindaEscrowTraveler(String a) {
+    return 'El proveedor de pago guarda el dinero hasta el código dado en $a y luego paga al viajero.';
+  }
+
+  @override
+  String get tindaEstimatedWeight => 'Peso estimado';
+
+  @override
+  String get tindaFillForm => 'Rellena los campos solicitados.';
+
+  @override
+  String get tindaFiltersSubtitle => 'Fecha, peso, transportista';
+
+  @override
+  String get tindaFiltersTitle => 'Buscar un transporte';
+
+  @override
+  String get tindaFinalPriceHint =>
+      'El precio final depende del pesaje en la entrega.';
+
+  @override
+  String get tindaFlightDate => 'Fecha del vuelo';
+
+  @override
+  String tindaFlightLine(String a, String b) {
+    return 'Vuelo del $a · $b disponibles';
+  }
+
+  @override
+  String get tindaFlightNumber => 'Número de vuelo';
+
+  @override
+  String get tindaFrom => 'Salida';
+
+  @override
+  String get tindaGoodsCategory => 'Categoría de la mercancía';
+
+  @override
+  String get tindaGoodsDeclare =>
+      'Mercancía a la venta: la declaro a la llegada';
+
+  @override
+  String get tindaGoodsForSale =>
+      'Mercancía a la venta: se declarará en aduana';
+
+  @override
+  String get tindaHandOver => 'Entregar';
+
+  @override
+  String tindaHandedTo(String a) {
+    return 'Paquete entregado a $a';
+  }
+
+  @override
+  String tindaHandoverAt(String a) {
+    return 'Entrega en $a';
+  }
+
+  @override
+  String get tindaHandoverPlace => 'Entrega de paquetes';
+
+  @override
+  String get tindaHandoverPlaceHint => 'Massy (91)';
+
+  @override
+  String get tindaHandoverUntil => 'Hasta el…';
+
+  @override
+  String tindaHandoverUntilDate(String a) {
+    return 'Hasta el $a';
+  }
+
+  @override
+  String tindaHeldUntilHandover(String a, String b) {
+    return '$a · guardado por el proveedor de pago hasta la entrega · pagado por $b';
+  }
+
+  @override
+  String get tindaHonamDelivery => 'Entrega Honam a domicilio';
+
+  @override
+  String get tindaHonamDeliverySub => 'Pagada a la llegada, según la distancia';
+
+  @override
+  String get tindaHowItWorks => 'Cómo funciona';
+
+  @override
+  String get tindaK1Body =>
+      'Para confiar un paquete a un viajero, tu identidad debe estar verificada.';
+
+  @override
+  String get tindaK1R1 => 'El viajero sabe quién eres';
+
+  @override
+  String get tindaK1R1Sub => 'Nombre verificado por Pokou, como el suyo';
+
+  @override
+  String get tindaK1R2 => 'Tu paquete se revisa delante de ti';
+
+  @override
+  String get tindaK1R2Sub => 'Abierto, pesado y fotografiado en la entrega';
+
+  @override
+  String get tindaK1R3 => 'Tu dinero está protegido';
+
+  @override
+  String get tindaK1R3Sub =>
+      'Se paga al viajero solo en la entrega a la llegada';
+
+  @override
+  String get tindaK1Title => 'Reservado a cuentas certificadas';
+
+  @override
+  String tindaK2bStep1(String a) {
+    return '$a escanea tu código';
+  }
+
+  @override
+  String get tindaK2bStep1Sub => 'Tu reserva se abre en su teléfono';
+
+  @override
+  String get tindaK2bStep2 => 'Abre y pesa tu paquete delante de ti';
+
+  @override
+  String get tindaK2bStep2Sub => 'Foto del contenido, guardada en modo prueba';
+
+  @override
+  String get tindaK2bStep3 => 'Pagas el peso exacto en Pokou';
+
+  @override
+  String tindaK2bStep3Sub(String a) {
+    return 'El proveedor de pago guarda el dinero hasta $a';
+  }
+
+  @override
+  String tindaK2bStep4(String a, String b) {
+    return '$a da su código a $b';
+  }
+
+  @override
+  String tindaK2bStep4Sub(String a) {
+    return '$a cobra en ese momento';
+  }
+
+  @override
+  String get tindaK3Body =>
+      'Para transportar paquetes a cambio de pago, necesitas la insignia Pokou certificado Viajero.';
+
+  @override
+  String get tindaK3R1 => 'Tus clientes saben quién eres';
+
+  @override
+  String get tindaK3R1Sub => 'Nombre y vuelo verificados en tu oferta';
+
+  @override
+  String get tindaK3R2 => 'Ves cada paquete';
+
+  @override
+  String get tindaK3R2Sub =>
+      'Abierto y pesado delante de ti antes de aceptarlo';
+
+  @override
+  String get tindaK3R3 => 'Cobras en la entrega';
+
+  @override
+  String get tindaK3R3Sub =>
+      'Menos 12 % de comisión sin IVA y las comisiones de pago';
+
+  @override
+  String get tindaK3Title => 'Vender tus kilos';
+
+  @override
+  String get tindaK3bBody =>
+      'Para vender tus kilos el mes de tu viaje. Sin compromiso, sin documentos de empresa.';
+
+  @override
+  String get tindaK3bR1 => 'Nombre y vuelo verificados';
+
+  @override
+  String get tindaK3bR1Sub => 'Visibles en tu oferta de kilos';
+
+  @override
+  String get tindaK3bR2 => 'Tus kilos en Tinda';
+
+  @override
+  String get tindaK3bR2Sub => 'Visibles para compradores certificados';
+
+  @override
+  String get tindaK3bR3 => 'Pago protegido';
+
+  @override
+  String get tindaK3bR3Sub => 'Se paga en la entrega, con el código';
+
+  @override
+  String get tindaK3cBody =>
+      'Se añade a tu Pokou certificado el mes de tu viaje y luego se detiene solo.';
+
+  @override
+  String get tindaK3cTitle => 'Añade la insignia Viajero';
+
+  @override
+  String get tindaK4Info =>
+      'Cobras cuando el destinatario te da su código, menos 12 % de comisión sin IVA (2,10 € mínimo por paquete), su IVA y las comisiones de pago. Si no viajas, tus clientes son reembolsados y pagas las tarifas Pokou antes de tu próximo viaje.';
+
+  @override
+  String get tindaK7AdTitle => 'Título del anuncio';
+
+  @override
+  String get tindaK7Body =>
+      'Assimé no acepta anuncios de kilos ni de espacio en el equipaje. En Tinda, cada paquete se abre y se pesa delante de ti, y cobras en la entrega.';
+
+  @override
+  String get tindaK7Cta => 'Vender mis kilos en Tinda';
+
+  @override
+  String get tindaK7Edit => 'Modificar mi anuncio';
+
+  @override
+  String get tindaK7NewAd => 'Nuevo anuncio';
+
+  @override
+  String get tindaK7Subtitle => 'Assimé · anuncios';
+
+  @override
+  String get tindaK7Title => 'Los kilos se venden en Tinda';
+
+  @override
+  String get tindaKgHint => 'kg';
+
+  @override
+  String get tindaKilosBetweenTravelers => 'Venta de kilos entre viajeros';
+
+  @override
+  String get tindaKilosSold => 'Tinda · tus kilos vendidos';
+
+  @override
+  String tindaKilosSummary(String a, String b, String c) {
+    return '$a reservados de $b · $c el kg';
+  }
+
+  @override
+  String get tindaKilosToBook => 'Kilos a reservar';
+
+  @override
+  String get tindaKilosToSell => 'Kilos a vender';
+
+  @override
+  String get tindaLater => 'Más tarde';
+
+  @override
+  String get tindaLoadFailed => 'No se pudo cargar. Revisa tu conexión.';
+
+  @override
+  String get tindaMobileMoney => 'Cuenta Mobile Money';
+
+  @override
+  String get tindaMobileMoneySub => 'T-Money, Flooz, Orange Money, Wave…';
+
+  @override
+  String get tindaMyKilos => 'Mis kilos';
+
+  @override
+  String get tindaMyParcels => 'Mis paquetes';
+
+  @override
+  String get tindaNoForbidden => 'Ningún objeto prohibido';
+
+  @override
+  String get tindaNoOffers => 'Aún no hay ofertas en este trayecto.';
+
+  @override
+  String get tindaNoParcels => 'Aún no hay paquetes.';
+
+  @override
+  String get tindaNotCarrier => 'Pokou pone en contacto: no es transportista.';
+
+  @override
+  String get tindaOnArrival => 'A la llegada';
+
+  @override
+  String get tindaOpenEach => 'Abro y reviso cada paquete antes de aceptarlo';
+
+  @override
+  String tindaPaidBy(String a) {
+    return 'Pagado por $a';
+  }
+
+  @override
+  String get tindaPaidToYou => 'Pagado a ti';
+
+  @override
+  String tindaParcelFor(String a) {
+    return 'Paquete para $a';
+  }
+
+  @override
+  String tindaParcelForName(String a) {
+    return 'Paquete para $a';
+  }
+
+  @override
+  String tindaParcelOf(String a) {
+    return 'Paquete de $a';
+  }
+
+  @override
+  String get tindaParcelWeight => 'Peso de tu paquete';
+
+  @override
+  String get tindaPassengerName => 'Nombre en el billete';
+
+  @override
+  String get tindaPassengerNameHint => 'Como en tu documento de identidad';
+
+  @override
+  String tindaPayCta(String a) {
+    return 'Pagar $a';
+  }
+
+  @override
+  String get tindaPayFailed => 'No se pudo abrir el pago. Inténtalo de nuevo.';
+
+  @override
+  String get tindaPayTitle => 'Pagar el transporte';
+
+  @override
+  String get tindaPayWith => 'Pagar con';
+
+  @override
+  String tindaPayWithAppStore(String a) {
+    return 'Pagarlo con el App Store · $a';
+  }
+
+  @override
+  String get tindaPaymentFees => 'Comisiones de pago';
+
+  @override
+  String tindaPayoutInfo(String a) {
+    return 'Las comisiones de pago dependen del medio elegido por $a. El proveedor de pago te abona el importe.';
+  }
+
+  @override
+  String get tindaPerKg => 'por kg';
+
+  @override
+  String get tindaPerM3 => 'por m³';
+
+  @override
+  String tindaPhotoTaken(String a) {
+    return 'Foto tomada el $a';
+  }
+
+  @override
+  String tindaPickupAgency(String a) {
+    return 'Recogida en la agencia de $a';
+  }
+
+  @override
+  String get tindaPickupShort => 'Recogida en agencia';
+
+  @override
+  String get tindaPlane => 'Avión';
+
+  @override
+  String get tindaPlaneDelay => '7 a 12 días';
+
+  @override
+  String get tindaPlanePerKg => 'Avión · precio por kg';
+
+  @override
+  String get tindaPledgeNoForbidden =>
+      'Mi paquete no contiene objetos prohibidos';
+
+  @override
+  String tindaPledgeOpen(String a) {
+    return 'El paquete queda abierto hasta la entrega a $a';
+  }
+
+  @override
+  String get tindaPlusSub => 'Paquetes al país';
+
+  @override
+  String get tindaPrice => 'Precio';
+
+  @override
+  String tindaPricePerKgHint(String a) {
+    return '$a por kg';
+  }
+
+  @override
+  String tindaPricePerM3Hint(String a) {
+    return '$a por m³';
+  }
+
+  @override
+  String get tindaProAddLine => 'Añadir';
+
+  @override
+  String get tindaProAmountSent => 'Importe enviado al cliente.';
+
+  @override
+  String get tindaProArrivalAbout => 'Llegada hacia';
+
+  @override
+  String get tindaProArrivalAgency => 'Agencia de llegada';
+
+  @override
+  String get tindaProCapacity => 'Capacidad';
+
+  @override
+  String tindaProCardSub(String a) {
+    return 'Pokou certificado Pro · Transporte · $a';
+  }
+
+  @override
+  String get tindaProClientMessage => 'Mensaje a los clientes (opcional)';
+
+  @override
+  String get tindaProClientMessageHint =>
+      'Vuelo salido a las 23:40, llegada el 29.';
+
+  @override
+  String get tindaProCommission => 'Comisión Pokou · 8 % por paquete pagado';
+
+  @override
+  String get tindaProCommissionSub =>
+      'Sin comisiones de pago · se cobra cuando sale el paquete';
+
+  @override
+  String get tindaProDeparture => 'Salida';
+
+  @override
+  String tindaProDepartureOf(String a) {
+    return 'Salida del $a';
+  }
+
+  @override
+  String get tindaProDepositEnd => 'Fin de entregas';
+
+  @override
+  String get tindaProDepositPoint => 'Punto de entrega';
+
+  @override
+  String tindaProDepositedOf(int n, int m) {
+    return '$n paquetes · $m entregados';
+  }
+
+  @override
+  String get tindaProLine => 'Línea';
+
+  @override
+  String get tindaProLines => 'Líneas servidas';
+
+  @override
+  String get tindaProNewDeparture => 'Nueva salida';
+
+  @override
+  String get tindaProNoBooking => 'Sin reservas.';
+
+  @override
+  String get tindaProNoDeparture => 'Ninguna salida publicada.';
+
+  @override
+  String get tindaProNoMoreCalls =>
+      'Se acabaron las llamadas para saber dónde está el paquete: cada uno ve la etapa en Pokou.';
+
+  @override
+  String tindaProNotified(int n) {
+    return '$n clientes avisados.';
+  }
+
+  @override
+  String get tindaProOpenIntro =>
+      'Tinda Pro solo se abre con un comercial de Pokou, para empresas de transporte declaradas. El espacio solo aparece en tu cuenta.';
+
+  @override
+  String get tindaProOpenTitle => 'Abrir Tinda Pro';
+
+  @override
+  String get tindaProOpenedVerified => 'Paquete abierto y contenido revisado';
+
+  @override
+  String tindaProPaidInPokou(String a) {
+    return 'Pagado por $a en Pokou';
+  }
+
+  @override
+  String tindaProParcelCode(String a) {
+    return 'Paquete $a';
+  }
+
+  @override
+  String get tindaProParcelPhoto => 'Foto del paquete (enviada al cliente)';
+
+  @override
+  String get tindaProParcelPhotoOk => 'Foto del paquete · enviada al cliente';
+
+  @override
+  String tindaProParcelsCount(int n) {
+    return '$n paquetes';
+  }
+
+  @override
+  String get tindaProPickParcel => 'Escanea o elige un paquete para pesar.';
+
+  @override
+  String get tindaProPublish => 'Publicar la salida';
+
+  @override
+  String tindaProReservedOf(String a, String b) {
+    return '$a reservados de $b';
+  }
+
+  @override
+  String get tindaProScan => 'Escanear un paquete';
+
+  @override
+  String tindaProScannedAt(String a) {
+    return 'Escaneado en el punto de $a';
+  }
+
+  @override
+  String tindaProSendAmount(String a) {
+    return 'Enviar el importe a $a';
+  }
+
+  @override
+  String get tindaProSpace => 'Espacio Tinda Pro';
+
+  @override
+  String tindaProStageArrived(String a) {
+    return 'Llegado a $a';
+  }
+
+  @override
+  String tindaProStageDeparted(String a) {
+    return 'Salido de $a';
+  }
+
+  @override
+  String tindaProStageDepartedSub(String a) {
+    return 'El pago de los paquetes se entrega a $a';
+  }
+
+  @override
+  String get tindaProStageIntro =>
+      'Elige la etapa alcanzada por la salida. Todos los clientes y destinatarios son avisados a la vez.';
+
+  @override
+  String get tindaProStageReady => 'Listo para recoger en la agencia';
+
+  @override
+  String get tindaProStageReadySub => 'Los destinatarios reciben su código';
+
+  @override
+  String get tindaProUpdateDeparture => 'Actualizar la salida';
+
+  @override
+  String get tindaProUpdateStatus => 'Actualizar el estado';
+
+  @override
+  String get tindaProValidateOpening => 'Validar la apertura';
+
+  @override
+  String get tindaProVolume => 'Volumen';
+
+  @override
+  String get tindaProVolumeHint =>
+      'Precio por m³ del volumen medido en la entrega.';
+
+  @override
+  String get tindaProVolumetric => 'Peso volumétrico (kg, opcional)';
+
+  @override
+  String tindaProWarnClients(int n) {
+    return 'Avisar a los $n clientes';
+  }
+
+  @override
+  String get tindaProWeighingNow => 'Pesaje en curso';
+
+  @override
+  String get tindaProWeightHint =>
+      'Peso real o volumétrico, el mayor de los dos.';
+
+  @override
+  String get tindaProWithRep => 'Con tu comercial de Pokou';
+
+  @override
+  String tindaProWithRepName(String a) {
+    return 'Con $a, tu comercial de Pokou';
+  }
+
+  @override
+  String get tindaPublishKilos => 'Publicar mis kilos';
+
+  @override
+  String get tindaPublished => 'Tus kilos están publicados.';
+
+  @override
+  String tindaRate(String a) {
+    return 'Valorar a $a';
+  }
+
+  @override
+  String tindaReceiptAmount(String a) {
+    return 'Importe del recibo ($a)';
+  }
+
+  @override
+  String get tindaReceiptSent =>
+      'Recibo enviado: la provisión se te entrega tras la verificación.';
+
+  @override
+  String get tindaReceived => 'Para ti';
+
+  @override
+  String get tindaRecipient => 'Destinatario';
+
+  @override
+  String tindaRecipientAt(String a) {
+    return 'Destinatario en $a';
+  }
+
+  @override
+  String tindaRecipientCode(String a) {
+    return 'Código de entrega: $a';
+  }
+
+  @override
+  String get tindaRecipientCodeHint =>
+      'Dalo solo cuando tengas el paquete en la mano.';
+
+  @override
+  String tindaRecipientCodeSender(String a) {
+    return 'Pásaselo a $a: lo da en la entrega, y solo entonces.';
+  }
+
+  @override
+  String get tindaRecipientFollows =>
+      'El destinatario sigue el paquete en Pokou si tiene cuenta.';
+
+  @override
+  String get tindaRecipientName => 'Nombre del destinatario';
+
+  @override
+  String get tindaRecipientPhone => 'Su número (opcional)';
+
+  @override
+  String get tindaRefuseParcel => 'Rechazar el paquete';
+
+  @override
+  String get tindaRefusedAtDeposit => 'Rechazado en la entrega';
+
+  @override
+  String get tindaRefusedAtHandover => 'Rechazado en la entrega';
+
+  @override
+  String tindaReservedKg(String a) {
+    return 'Reservado: $a';
+  }
+
+  @override
+  String tindaReviews(int n) {
+    return '$n opiniones';
+  }
+
+  @override
+  String get tindaScanManual => 'O escribe el código';
+
+  @override
+  String get tindaScanNoCamera => 'Cámara no disponible: escribe el código.';
+
+  @override
+  String get tindaScanParcel => 'Escanear un paquete';
+
+  @override
+  String get tindaScanSubtitle => 'El código TND o TNK del cliente';
+
+  @override
+  String get tindaScanTitle => 'Escanear el código';
+
+  @override
+  String get tindaSeeBadge => 'Ver la insignia Viajero';
+
+  @override
+  String get tindaSeeCertified => 'Ver Pokou certificado';
+
+  @override
+  String get tindaSeeMyParcels => 'Ver mis paquetes';
+
+  @override
+  String get tindaSeeOffers => 'Ver ofertas';
+
+  @override
+  String get tindaSeePayout => 'Ver';
+
+  @override
+  String get tindaSeeTravelers => 'Ver viajeros';
+
+  @override
+  String get tindaSeenAll => 'He visto todo el contenido';
+
+  @override
+  String get tindaSellMyKilos => 'Vender mis kilos';
+
+  @override
+  String get tindaSellPrompt => '¿Viajas? Vende tus kilos';
+
+  @override
+  String get tindaSellPromptSub => 'Con la insignia Pokou certificado Viajero';
+
+  @override
+  String get tindaSend => 'Enviar';
+
+  @override
+  String get tindaSendTicket => 'Enviar mi billete';
+
+  @override
+  String get tindaSent => 'Enviados';
+
+  @override
+  String get tindaShowCodeDeposit => 'Muestra este código en la entrega';
+
+  @override
+  String tindaShowCodeTraveler(String a) {
+    return 'Muestra este código a $a en la entrega';
+  }
+
+  @override
+  String get tindaSortBy => 'Ordenar por';
+
+  @override
+  String get tindaSortDate => 'Fecha del vuelo';
+
+  @override
+  String get tindaSortPrice => 'Precio por kilo';
+
+  @override
+  String get tindaSortRating => 'Valoración';
+
+  @override
+  String get tindaStArrived => 'Llegado';
+
+  @override
+  String get tindaStCancelled => 'Cancelado';
+
+  @override
+  String get tindaStCleared => 'Despachado en aduana';
+
+  @override
+  String get tindaStContested => 'Pesaje impugnado';
+
+  @override
+  String get tindaStDelivered => 'Entregado con el código';
+
+  @override
+  String get tindaStDeparted => 'Salido';
+
+  @override
+  String get tindaStPaid => 'Pagado';
+
+  @override
+  String get tindaStReady => 'Listo para recoger';
+
+  @override
+  String get tindaStRefunded => 'Reembolsado';
+
+  @override
+  String get tindaStRefused => 'Rechazado';
+
+  @override
+  String get tindaStReserved => 'Reservado';
+
+  @override
+  String get tindaStWeighed => 'Entregado y pesado';
+
+  @override
+  String get tindaStartVerification => 'Empezar la verificación';
+
+  @override
+  String get tindaStepActive => 'Tu insignia se activa';
+
+  @override
+  String get tindaStepActiveSub =>
+      'Para el mes del viaje · nada que pagar antes de la validación';
+
+  @override
+  String get tindaStepActiveSubCertified =>
+      'Para el mes del viaje, además de Pokou certificado';
+
+  @override
+  String get tindaStepId => 'Tu documento de identidad';
+
+  @override
+  String get tindaStepIdDone => 'Ya verificado: nada que repetir';
+
+  @override
+  String get tindaStepIdSub => 'Verificado por Pokou, sin selfie';
+
+  @override
+  String get tindaStepTicket => 'Tu billete de avión';
+
+  @override
+  String get tindaStepTicketSub => 'Nombre y fecha del vuelo verificados';
+
+  @override
+  String get tindaSubtitle => 'Enviar un paquete al país';
+
+  @override
+  String get tindaSuspended =>
+      'Tu insignia Viajero está suspendida. Escribe al soporte.';
+
+  @override
+  String get tindaSwap => 'Invertir';
+
+  @override
+  String get tindaTagTraveler => 'Viajero';
+
+  @override
+  String get tindaTagVerified => 'Verificado';
+
+  @override
+  String get tindaThanks => '¡Gracias!';
+
+  @override
+  String get tindaTicketHint =>
+      'El nombre del billete debe coincidir con tu documento. La insignia vale para el mes del vuelo.';
+
+  @override
+  String get tindaTicketPending =>
+      'Tu billete está en verificación. Te avisamos en cuanto esté listo.';
+
+  @override
+  String get tindaTicketPhoto => 'Foto o captura de tu billete';
+
+  @override
+  String get tindaTicketPhotoOk => 'Billete añadido';
+
+  @override
+  String tindaTicketRejected(String a) {
+    return 'No se pudo verificar tu billete: $a';
+  }
+
+  @override
+  String get tindaTicketSent =>
+      'Billete enviado: te avisamos en cuanto se verifique.';
+
+  @override
+  String get tindaTo => 'Llegada';
+
+  @override
+  String tindaToDepositCount(int n) {
+    return 'Por entregar · $n';
+  }
+
+  @override
+  String get tindaToPay => 'A pagar';
+
+  @override
+  String tindaToPayCount(int n) {
+    return 'Por pagar · $n';
+  }
+
+  @override
+  String tindaTrackInfo(String a) {
+    return '$a también sigue el paquete y recibe el código de entrega. Cada etapa se te notifica en Pokou.';
+  }
+
+  @override
+  String get tindaTravelerSubtitle => 'Tinda · viajero';
+
+  @override
+  String get tindaTravelers => 'Viajeros';
+
+  @override
+  String tindaTravelersTitle(String a, String b) {
+    return 'Viajeros · $a → $b';
+  }
+
+  @override
+  String tindaTrips(int n) {
+    return '$n viajes';
+  }
+
+  @override
+  String get tindaUnknownCode => 'Código desconocido para tus salidas.';
+
+  @override
+  String get tindaUploadFailed =>
+      'No se pudo enviar la foto. Inténtalo de nuevo.';
+
+  @override
+  String get tindaValidate => 'Validar';
+
+  @override
+  String get tindaValueCap =>
+      '500 € como máximo por paquete confiado a un viajero.';
+
+  @override
+  String get tindaValueCapError =>
+      'Más de 500 €: usa un transportista Tinda Pro.';
+
+  @override
+  String tindaValueHint(String a) {
+    return 'Valor declarado ($a)';
+  }
+
+  @override
+  String get tindaWarned =>
+      'Aviso: se canceló un viaje. Si se repite, tu insignia Viajero se suspende.';
+
+  @override
+  String get tindaWeighedAtDeposit => 'Pesado en la entrega';
+
+  @override
+  String get tindaWeighedAtHandover =>
+      'Basta una estimación; el paquete se pesa en la entrega.';
+
+  @override
+  String get tindaWeighedAtHandoverShort => 'Pesado en la entrega';
+
+  @override
+  String get tindaWeight => 'Peso';
+
+  @override
+  String get tindaWhatsLeft => 'Lo que queda por hacer';
+
+  @override
+  String get tindaWhoCarries => '¿Quién transporta?';
+
+  @override
+  String get tindaWithCode => 'Con el código de entrega';
+
+  @override
+  String get tindaWrite => 'Escribir';
+
+  @override
+  String tindaWriteTo(String a) {
+    return 'Escribir a $a';
+  }
+
+  @override
+  String get tindaWrongCode => 'Código incorrecto.';
+
+  @override
+  String get tindaYourFlight => 'Tu vuelo';
 }

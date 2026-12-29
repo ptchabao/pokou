@@ -274,7 +274,7 @@ def activate_carrier(body: CarrierBody, current_user: dict = Depends(require_per
     db.flush()
     _audit(db, current_user["user_id"], "tinda_carrier_activate", "tinda_carrier", carrier.id,
            {"company": carrier.company_name, "user_id": user.id})
-    svc.notify(db, [user.id], "Espace Tinda Pro", "Votre espace Tinda Pro est prêt : validez l'ouverture avec votre commercial.",
+    svc.notify(db, [user.id], "Espace Tinda Pro", "Ton espace Tinda Pro est prêt : valide l’ouverture avec ton commercial.",
                route="tinda/pro")
     db.commit()
     return _carrier_row(db, carrier)
