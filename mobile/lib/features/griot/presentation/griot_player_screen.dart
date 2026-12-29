@@ -366,7 +366,21 @@ class _GriotPlayerScreenState extends ConsumerState<GriotPlayerScreen> {
             ),
           ),
         );
+    // GRI-6 : le résumé avec sa langue et ses mots-clés.
+    final tags = [
+      if ((current.language ?? '').trim().isNotEmpty) current.language!.trim(),
+      ...current.keywords,
+      if (current.minutes != null) l.griotMinutes(current.minutes!),
+    ];
     return [
+      if (tags.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Text(
+          tags.join(' · '),
+          key: const Key('griot-episode-tags'),
+          style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+        ),
+      ],
       const SizedBox(height: 16),
       Row(
         children: [
