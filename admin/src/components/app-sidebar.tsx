@@ -25,6 +25,7 @@ import {
   IconSettings2,
   IconShieldLock,
   IconSpeakerphone,
+  IconTruckDelivery,
   IconUsers,
   IconWorld,
 } from "@tabler/icons-react"
@@ -68,6 +69,12 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { title: "Coursiers", url: "/honam/coursiers/" },
       { title: "Dossiers", url: "/honam/dossiers/" },
       { title: "Liste d'attente", url: "/honam/liste-attente/", perm: "honam.manage" },
+    ] },
+    { title: "Honam Livraison", url: "/livraison/", icon: IconTruckDelivery, perm: "livraison.view", items: [
+      { title: "Envois", url: "/livraison/" },
+      { title: "Séquestres", url: "/livraison/sequestres/" },
+      { title: "Versements", url: "/livraison/versements/" },
+      { title: "Incidents", url: "/livraison/incidents/" },
     ] },
     { title: "Assimé", url: "/assime/", icon: IconBuildingStore, perm: "assime.view", items: [
       { title: "Annonces", url: "/assime/" },
