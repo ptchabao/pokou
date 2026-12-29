@@ -24,7 +24,9 @@ import {
   IconSettings,
   IconSettings2,
   IconShieldLock,
+  IconShoppingCart,
   IconSpeakerphone,
+  IconTicket,
   IconUsers,
   IconWorld,
 } from "@tabler/icons-react"
@@ -82,6 +84,8 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { title: "Pièces d'identité", url: "/certified/identites/" },
       { title: "Abonnements", url: "/certified/abonnements/" },
     ] },
+    { title: "Djembé", url: "/djembe/", icon: IconTicket, perm: "djembe.view" },
+    { title: "Grocery", url: "/grocery/", icon: IconShoppingCart, perm: "grocery.view" },
     { title: "Modules", url: "/modules/", icon: IconPuzzle, perm: "modules.manage" },
     { title: "Bannières", url: "/banners/", icon: IconSpeakerphone, perm: "banners.view" },
     { title: "Griot", url: "/griot/", icon: IconMovie, perm: "griot.view" },

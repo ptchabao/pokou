@@ -65,6 +65,8 @@ const PRODUCTION = new Set(["TG", "CI"])
 const MODULE_LABELS: Record<string, string> = {
   discussions: "Discussions", kory: "Kory", kory_plus: "Kory Plus (tontine)", honam: "Honam",
   assime: "Assimé", certified: "Pokou certifié",
+  // Lot 3 : ouverts dans le pays ET par l'interrupteur d'équipe (Modules).
+  djembe: "Djembé (billetterie)", grocery: "Grocery (courses livrées)",
 }
 
 const countryName = (code: string) => {
