@@ -13275,5 +13275,914 @@
   "medecinSpecCardiologist": "Cardiologue",
   "medecinSpecDermatologist": "Dermatologue",
   "medecinSpecEnt": "ORL",
-  "medecinSpecOther": "Autre spécialité"
+  "medecinSpecOther": "Autre spécialité",
+  "tindaAcceptParcel": "J'accepte ce colis",
+  "tindaAccepted": "Colis accepté : l'expéditeur paie le poids exact.",
+  "tindaActionFailed": "Ça n'a pas marché. Réessaie.",
+  "tindaAddTicket": "Ajouter mon billet d'avion",
+  "tindaAirlineAllows": "Ma compagnie m'autorise ces bagages",
+  "tindaAlertCreated": "Alerte créée : tu es prévenu dès qu'un voyageur publie ce trajet.",
+  "tindaAlertPrompt": "Pas de vol à ta date ? Crée une alerte",
+  "tindaAlertPromptSub": "Tu es prévenu dès qu'un voyageur publie ce trajet",
+  "tindaAll": "Tous",
+  "tindaAllCount": "Tous · {n}",
+  "@tindaAllCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaAlreadyCertified": "Tu es déjà Pokou certifié",
+  "tindaArrivalHandover": "Remise à l'arrivée",
+  "tindaArrivalHandoverHint": "Lomé, Bè · le 20 déc.",
+  "tindaArriveBefore": "Arrivée souhaitée avant le",
+  "tindaArriveBeforeShort": "Arrivée avant le {a}",
+  "@tindaArriveBeforeShort": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaAtHandover": "À la remise",
+  "tindaAvailableKg": "Sur {a} disponibles.",
+  "@tindaAvailableKg": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaBackToOffer": "Revenir à mon offre",
+  "tindaBadgeActive": "Ton badge Voyageur est actif pour le mois de ton voyage.",
+  "tindaBadgeActiveFlight": "Pokou certifié Voyageur · actif · vol vérifié",
+  "tindaBadgeAwaitingPayment": "Ton billet est vérifié. Ton badge s'active dès que le mois du voyage est réglé.",
+  "tindaBadgeInactive": "Pokou certifié Voyageur · pas actif",
+  "tindaBadgeInactiveSub": "Il s'active pour le mois de ton voyage",
+  "tindaBadgeName": "Pokou certifié Voyageur",
+  "tindaBadgeSubtitle": "Tinda · vente de kilos",
+  "tindaBadgeTitle": "Badge Voyageur",
+  "tindaBeforePublish": "Avant de publier",
+  "tindaBoat": "Bateau",
+  "tindaBoatDelay": "45 à 60 jours",
+  "tindaBoatPerM3": "Bateau · prix au m³",
+  "tindaBook": "Réserver",
+  "tindaBookAbout": "Réserver · environ {a}",
+  "@tindaBookAbout": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaBookKilosCta": "Réserver {a} · {b}",
+  "@tindaBookKilosCta": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaBookKilosSubtitle": "Chez un voyageur au vol vérifié",
+  "tindaBookKilosTitle": "Réserver des kilos",
+  "tindaBookTitle": "Réserver",
+  "tindaBooked": "C'est réservé",
+  "tindaBookedAt": "Réservé chez {a}",
+  "@tindaBookedAt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaBookedBanner": "C'est réservé · {a} chez {b}",
+  "@tindaBookedBanner": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaBookedWith": "Réservé chez {a}",
+  "@tindaBookedWith": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaC1": "Tu es responsable de ce que tu transportes",
+  "tindaC1Sub": "Devant ta compagnie et les douanes, au départ et à l'arrivée",
+  "tindaC2": "Tu ouvres et vérifies chaque colis",
+  "tindaC2Sub": "Refuse tout colis fermé, scellé ou douteux",
+  "tindaC3": "Aucun objet interdit",
+  "tindaC3Sub": "Argent liquide, armes, drogues, produits inflammables, contrefaçons",
+  "tindaC4": "Tes kilos restent dans ta franchise",
+  "tindaC4Sub": "Un excédent de bagage reste à ta charge",
+  "tindaC5": "Tu déclares la marchandise à la douane",
+  "tindaC5Sub": "Les colis destinés à la vente sont déclarés à l'arrivée",
+  "tindaC6": "Tu remets chaque colis au bon destinataire",
+  "tindaC6Sub": "Contre son code, jamais à quelqu'un d'autre",
+  "tindaC7": "Si tu ne pars pas, tu préviens aussitôt",
+  "tindaC7Sub": "Tes clients sont remboursés, tu règles les frais Pokou",
+  "tindaCancelTrip": "Mon voyage n'a pas lieu",
+  "tindaCancelTripBody": "Chaque client est remboursé en entier. Tu règles les frais de paiement des remboursements avant ton prochain voyage ; si cela se reproduit, ton badge est suspendu.",
+  "tindaCard": "Carte bancaire",
+  "tindaCardSub": "Visa, Mastercard",
+  "tindaCarriers": "Transporteurs",
+  "tindaCatClothing": "Vêtements",
+  "tindaCatCosmetics": "Cosmétiques",
+  "tindaCatElectronics": "Électronique",
+  "tindaCatFood": "Alimentation",
+  "tindaCatOther": "Autre",
+  "tindaCatShoes": "Chaussures",
+  "tindaCertifiedActive": "Ton badge Pokou certifié est actif",
+  "tindaCertifiedActiveCanBook": "Ton badge Pokou certifié est actif : tu peux réserver",
+  "tindaCertifiedContinues": "Ton badge Pokou certifié continue comme avant (nom vérifié, mode preuve).",
+  "tindaCertifiedIdentityOk": "Pokou certifié · actif · identité vérifiée",
+  "tindaCertifiedInactive": "Pokou certifié · pas actif",
+  "tindaCertifiedInactiveSub": "Ton compte n'a pas encore le badge",
+  "tindaChecksRequired": "Coche les deux cases avant de continuer.",
+  "tindaChipPaid": "Payé",
+  "tindaChipToDeposit": "À déposer",
+  "tindaChipToPay": "À payer",
+  "tindaClearFilters": "Effacer les filtres",
+  "tindaCodeScanned": "Code scanné",
+  "tindaCodeValidated": "Code de remise validé",
+  "tindaCommission12": "Commission Pokou 12 % HT",
+  "tindaCommissionVat": "TVA sur la commission",
+  "tindaCommitmentsAccept": "J'ai lu ces engagements et je m'y tiens. Un manquement peut suspendre mon badge Voyageur.",
+  "tindaCommitmentsIntro": "Ces colis voyagent sous ton nom. Lis tes engagements avant de publier ton offre.",
+  "tindaCommitmentsSubtitle": "Tes engagements de voyageur",
+  "tindaContentAndValue": "Contenu et valeur",
+  "tindaContentHint": "Vêtements, chaussures",
+  "tindaContentPhoto": "Photo du contenu, colis ouvert (mode preuve)",
+  "tindaContentPhotoOk": "Photo prise, gardée en mode preuve",
+  "tindaContest": "Contester la pesée",
+  "tindaContestHint": "Ce qui ne va pas",
+  "tindaContestSent": "Contestation envoyée : le support tranche avec la photo datée.",
+  "tindaContinue": "Continuer",
+  "tindaCustomsProvision": "Provision de douane",
+  "tindaCustomsProvisionBuyer": "{a} l'a activée sur son offre. Estimée selon la catégorie, elle lui est versée sur la quittance de la douane ; la différence t'est remboursée ou demandée.",
+  "@tindaCustomsProvisionBuyer": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaCustomsProvisionTraveler": "Activée sur ton offre : versée par {a}, reversée à toi sur la quittance.",
+  "@tindaCustomsProvisionTraveler": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaCustomsReceipt": "Quittance de douane",
+  "tindaCustomsSwitchSub": "Pour une marchandise à vendre, l'expéditeur la verse ; elle t'est reversée sur la quittance.",
+  "tindaDeclared": "{a} · déclaré {b}",
+  "@tindaDeclared": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaDeliveryAt": "Livraison à {a}",
+  "@tindaDeliveryAt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaDepositBefore": "Dépôt avant le {a} · {b}",
+  "@tindaDepositBefore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaDepositInfo": "Au dépôt, {a} pèse et photographie ton colis. Tu reçois ensuite le montant exact à payer dans Pokou.",
+  "@tindaDepositInfo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaDepositLine": "Dépôts jusqu'au {a} · arrivée vers le {b}",
+  "@tindaDepositLine": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaDropBefore": "Dépose ton colis avant le {a}.",
+  "@tindaDropBefore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaEnterRecipientCode": "Code du destinataire",
+  "tindaEscrowCarrier": "Le prestataire de paiement garde l'argent et le verse à {a} au départ. Si le colis ne part pas, tu es remboursé.",
+  "@tindaEscrowCarrier": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaEscrowTraveler": "Le prestataire de paiement garde l'argent jusqu'au code donné à {a}, puis le verse au voyageur.",
+  "@tindaEscrowTraveler": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaEstimatedWeight": "Poids estimé",
+  "tindaFillForm": "Remplis les champs demandés.",
+  "tindaFiltersSubtitle": "Date, poids, transporteur",
+  "tindaFiltersTitle": "Trouver un transport",
+  "tindaFinalPriceHint": "Le prix final dépend de la pesée au dépôt.",
+  "tindaFlightDate": "Date du vol",
+  "tindaFlightLine": "Vol du {a} · {b} disponibles",
+  "@tindaFlightLine": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaFlightNumber": "Numéro du vol",
+  "tindaFrom": "Départ",
+  "tindaGoodsCategory": "Catégorie de la marchandise",
+  "tindaGoodsDeclare": "Marchandise à vendre : je la déclare à l'arrivée",
+  "tindaGoodsForSale": "Marchandise à vendre : elle sera déclarée à la douane",
+  "tindaHandOver": "Remettre",
+  "tindaHandedTo": "Colis remis à {a}",
+  "@tindaHandedTo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaHandoverAt": "Remise à {a}",
+  "@tindaHandoverAt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaHandoverPlace": "Remise des colis",
+  "tindaHandoverPlaceHint": "Massy (91)",
+  "tindaHandoverUntil": "Jusqu'au…",
+  "tindaHandoverUntilDate": "Jusqu'au {a}",
+  "@tindaHandoverUntilDate": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaHeldUntilHandover": "{a} · gardé par le prestataire de paiement jusqu'à la remise · payé par {b}",
+  "@tindaHeldUntilHandover": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaHonamDelivery": "Livraison Honam à domicile",
+  "tindaHonamDeliverySub": "Payée à l'arrivée, selon la distance",
+  "tindaHowItWorks": "Comment ça marche",
+  "tindaK1Body": "Pour confier un colis à un voyageur, ton identité doit être vérifiée.",
+  "tindaK1R1": "Le voyageur sait qui tu es",
+  "tindaK1R1Sub": "Nom vérifié par Pokou, comme le sien",
+  "tindaK1R2": "Ton colis est vérifié devant toi",
+  "tindaK1R2Sub": "Ouvert, pesé et photographié à la remise",
+  "tindaK1R3": "Ton argent est protégé",
+  "tindaK1R3Sub": "Versé au voyageur seulement à la remise à l'arrivée",
+  "tindaK1Title": "Réservé aux comptes certifiés",
+  "tindaK2bStep1": "{a} scanne ton code",
+  "@tindaK2bStep1": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaK2bStep1Sub": "Ta réservation s'ouvre sur son téléphone",
+  "tindaK2bStep2": "Il ouvre et pèse ton colis devant toi",
+  "tindaK2bStep2Sub": "Photo du contenu, gardée en mode preuve",
+  "tindaK2bStep3": "Tu paies le poids exact dans Pokou",
+  "tindaK2bStep3Sub": "Le prestataire de paiement garde l'argent jusqu'à {a}",
+  "@tindaK2bStep3Sub": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaK2bStep4": "{a} donne son code à {b}",
+  "@tindaK2bStep4": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaK2bStep4Sub": "{a} est payé à ce moment-là",
+  "@tindaK2bStep4Sub": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaK3Body": "Pour transporter des colis contre paiement, il te faut le badge Pokou certifié Voyageur.",
+  "tindaK3R1": "Tes clients savent qui tu es",
+  "tindaK3R1Sub": "Nom et vol vérifiés sur ton offre",
+  "tindaK3R2": "Tu vois chaque colis",
+  "tindaK3R2Sub": "Ouvert et pesé devant toi avant de l'accepter",
+  "tindaK3R3": "Tu es payé à la remise",
+  "tindaK3R3Sub": "Moins 12 % de commission HT et les frais de paiement",
+  "tindaK3Title": "Vendre tes kilos",
+  "tindaK3bBody": "Pour vendre tes kilos, le mois de ton voyage. Sans engagement, sans document d'entreprise.",
+  "tindaK3bR1": "Nom et vol vérifiés",
+  "tindaK3bR1Sub": "Affichés sur ton offre de kilos",
+  "tindaK3bR2": "Tes kilos sur Tinda",
+  "tindaK3bR2Sub": "Visibles des acheteurs certifiés",
+  "tindaK3bR3": "Paiement protégé",
+  "tindaK3bR3Sub": "Versé à la remise, avec le code",
+  "tindaK3cBody": "Il s'ajoute à ton Pokou certifié le mois de ton voyage, puis s'arrête seul.",
+  "tindaK3cTitle": "Ajoute le badge Voyageur",
+  "tindaK4Info": "Tu es payé quand le destinataire te donne son code, moins 12 % de commission HT (2,10 € minimum par colis), sa TVA et les frais de paiement. Si tu ne pars pas, tes clients sont remboursés et tu règles les frais Pokou avant ton prochain voyage.",
+  "tindaK7AdTitle": "Titre de l'annonce",
+  "tindaK7Body": "Assimé n'accepte pas les annonces de kilos ou de place dans un bagage. Sur Tinda, chaque colis est ouvert et pesé devant toi, et tu es payé à la remise.",
+  "tindaK7Cta": "Vendre mes kilos sur Tinda",
+  "tindaK7Edit": "Modifier mon annonce",
+  "tindaK7NewAd": "Nouvelle annonce",
+  "tindaK7Subtitle": "Assimé · petites annonces",
+  "tindaK7Title": "Les kilos se vendent sur Tinda",
+  "tindaKgHint": "kg",
+  "tindaKilosBetweenTravelers": "Vente de kilos entre voyageurs",
+  "tindaKilosSold": "Tinda · tes kilos vendus",
+  "tindaKilosSummary": "{a} réservés sur {b} · {c} le kg",
+  "@tindaKilosSummary": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaKilosToBook": "Kilos à réserver",
+  "tindaKilosToSell": "Kilos à vendre",
+  "tindaLater": "Plus tard",
+  "tindaLoadFailed": "Impossible de charger. Vérifie ta connexion.",
+  "tindaMobileMoney": "Compte Mobile Money",
+  "tindaMobileMoneySub": "T-Money, Flooz, Orange Money, Wave…",
+  "tindaMyKilos": "Mes kilos",
+  "tindaMyParcels": "Mes colis",
+  "tindaNoForbidden": "Aucun objet interdit",
+  "tindaNoOffers": "Aucune offre sur ce trajet pour l'instant.",
+  "tindaNoParcels": "Aucun colis pour l'instant.",
+  "tindaNotCarrier": "Pokou met en relation : il n'est pas transporteur.",
+  "tindaOnArrival": "À l'arrivée",
+  "tindaOpenEach": "J'ouvre et je vérifie chaque colis avant de l'accepter",
+  "tindaPaidBy": "Payé par {a}",
+  "@tindaPaidBy": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPaidToYou": "Versé à toi",
+  "tindaParcelFor": "Colis pour {a}",
+  "@tindaParcelFor": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaParcelForName": "Colis pour {a}",
+  "@tindaParcelForName": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaParcelOf": "Colis de {a}",
+  "@tindaParcelOf": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaParcelWeight": "Poids de ton colis",
+  "tindaPassengerName": "Nom sur le billet",
+  "tindaPassengerNameHint": "Comme sur ta pièce d'identité",
+  "tindaPayCta": "Payer {a}",
+  "@tindaPayCta": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPayFailed": "Le paiement n'a pas pu s'ouvrir. Réessaie.",
+  "tindaPayTitle": "Payer le transport",
+  "tindaPayWith": "Payer avec",
+  "tindaPayWithAppStore": "Le régler avec l'App Store · {a}",
+  "@tindaPayWithAppStore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPaymentFees": "Frais de paiement",
+  "tindaPayoutInfo": "Les frais de paiement dépendent du moyen choisi par {a}. Le prestataire de paiement te verse le montant.",
+  "@tindaPayoutInfo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPerKg": "par kg",
+  "tindaPerM3": "par m³",
+  "tindaPhotoTaken": "Photo prise le {a}",
+  "@tindaPhotoTaken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPickupAgency": "Retrait à l'agence de {a}",
+  "@tindaPickupAgency": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPickupShort": "Retrait à l'agence",
+  "tindaPlane": "Avion",
+  "tindaPlaneDelay": "7 à 12 jours",
+  "tindaPlanePerKg": "Avion · prix au kg",
+  "tindaPledgeNoForbidden": "Mon colis ne contient aucun objet interdit",
+  "tindaPledgeOpen": "Le colis reste ouvert jusqu'à la remise à {a}",
+  "@tindaPledgeOpen": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPlusSub": "Colis au pays",
+  "tindaPrice": "Prix",
+  "tindaPricePerKgHint": "{a} par kg",
+  "@tindaPricePerKgHint": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPricePerM3Hint": "{a} par m³",
+  "@tindaPricePerM3Hint": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProAddLine": "Ajouter",
+  "tindaProAmountSent": "Montant envoyé au client.",
+  "tindaProArrivalAbout": "Arrivée vers",
+  "tindaProArrivalAgency": "Agence à l'arrivée",
+  "tindaProCapacity": "Capacité",
+  "tindaProCardSub": "Pokou certifié Pro · Transport · {a}",
+  "@tindaProCardSub": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProClientMessage": "Message aux clients (facultatif)",
+  "tindaProClientMessageHint": "Vol parti à 23 h 40, arrivée le 29.",
+  "tindaProCommission": "Commission Pokou · 8 % par colis payé",
+  "tindaProCommissionSub": "Hors frais de paiement · prélevée quand le colis part",
+  "tindaProDeparture": "Départ",
+  "tindaProDepartureOf": "Départ du {a}",
+  "@tindaProDepartureOf": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProDepositEnd": "Fin des dépôts",
+  "tindaProDepositPoint": "Point de dépôt",
+  "tindaProDepositedOf": "{n} colis · {m} déposés",
+  "@tindaProDepositedOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaProLine": "Ligne",
+  "tindaProLines": "Lignes desservies",
+  "tindaProNewDeparture": "Nouveau départ",
+  "tindaProNoBooking": "Aucune réservation.",
+  "tindaProNoDeparture": "Aucun départ publié.",
+  "tindaProNoMoreCalls": "Fini les appels pour savoir où en est le colis : chacun voit l'étape dans Pokou.",
+  "tindaProNotified": "{n} clients prévenus.",
+  "@tindaProNotified": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaProOpenIntro": "Tinda Pro s'ouvre seulement avec un commercial Pokou, pour les sociétés de transport déclarées. L'espace n'apparaît que sur ton compte.",
+  "tindaProOpenTitle": "Ouvrir Tinda Pro",
+  "tindaProOpenedVerified": "Colis ouvert et contenu vérifié",
+  "tindaProPaidInPokou": "Payé par {a} dans Pokou",
+  "@tindaProPaidInPokou": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProParcelCode": "Colis {a}",
+  "@tindaProParcelCode": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProParcelPhoto": "Photo du colis (envoyée au client)",
+  "tindaProParcelPhotoOk": "Photo du colis · envoyée au client",
+  "tindaProParcelsCount": "{n} colis",
+  "@tindaProParcelsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaProPickParcel": "Scanne ou choisis un colis pour la pesée.",
+  "tindaProPublish": "Publier le départ",
+  "tindaProReservedOf": "{a} réservés sur {b}",
+  "@tindaProReservedOf": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProScan": "Scanner un colis",
+  "tindaProScannedAt": "Scanné au dépôt de {a}",
+  "@tindaProScannedAt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProSendAmount": "Envoyer le montant à {a}",
+  "@tindaProSendAmount": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProSpace": "Espace Tinda Pro",
+  "tindaProStageArrived": "Arrivé à {a}",
+  "@tindaProStageArrived": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProStageDeparted": "Parti de {a}",
+  "@tindaProStageDeparted": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProStageDepartedSub": "Le paiement des colis est versé à {a}",
+  "@tindaProStageDepartedSub": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaProStageIntro": "Choisis l'étape atteinte par le départ. Tous les clients et leurs destinataires sont prévenus en même temps.",
+  "tindaProStageReady": "Prêt au retrait à l'agence",
+  "tindaProStageReadySub": "Les destinataires reçoivent leur code",
+  "tindaProUpdateDeparture": "Mettre à jour le départ",
+  "tindaProUpdateStatus": "Mettre à jour le statut",
+  "tindaProValidateOpening": "Valider l'ouverture",
+  "tindaProVolume": "Volume",
+  "tindaProVolumeHint": "Prix au m³ du volume mesuré au dépôt.",
+  "tindaProVolumetric": "Poids volumétrique (kg, facultatif)",
+  "tindaProWarnClients": "Prévenir les {n} clients",
+  "@tindaProWarnClients": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaProWeighingNow": "Pesée en cours",
+  "tindaProWeightHint": "Poids réel ou volumétrique, le plus élevé des deux.",
+  "tindaProWithRep": "Avec ton commercial Pokou",
+  "tindaProWithRepName": "Avec {a}, ton commercial Pokou",
+  "@tindaProWithRepName": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaPublishKilos": "Publier mes kilos",
+  "tindaPublished": "Tes kilos sont en ligne.",
+  "tindaRate": "Noter {a}",
+  "@tindaRate": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaReceiptAmount": "Montant de la quittance ({a})",
+  "@tindaReceiptAmount": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaReceiptSent": "Quittance envoyée : la provision t'est reversée après vérification.",
+  "tindaReceived": "Pour toi",
+  "tindaRecipient": "Destinataire",
+  "tindaRecipientAt": "Destinataire à {a}",
+  "@tindaRecipientAt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaRecipientCode": "Code de remise : {a}",
+  "@tindaRecipientCode": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaRecipientCodeHint": "Donne-le seulement quand tu as le colis en main.",
+  "tindaRecipientCodeSender": "Transmets-le à {a} : il le donne à la remise, et seulement là.",
+  "@tindaRecipientCodeSender": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaRecipientFollows": "Le destinataire suit le colis dans Pokou s'il y a un compte.",
+  "tindaRecipientName": "Nom du destinataire",
+  "tindaRecipientPhone": "Son numéro (facultatif)",
+  "tindaRefuseParcel": "Refuser le colis",
+  "tindaRefusedAtDeposit": "Refusé au dépôt",
+  "tindaRefusedAtHandover": "Refusé à la remise",
+  "tindaReservedKg": "Réservé : {a}",
+  "@tindaReservedKg": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaReviews": "{n} avis",
+  "@tindaReviews": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaScanManual": "Ou tape le code",
+  "tindaScanNoCamera": "Caméra indisponible : tape le code.",
+  "tindaScanParcel": "Scanner un colis",
+  "tindaScanSubtitle": "Le code TND ou TNK du client",
+  "tindaScanTitle": "Scanner le code",
+  "tindaSeeBadge": "Voir le badge Voyageur",
+  "tindaSeeCertified": "Voir Pokou certifié",
+  "tindaSeeMyParcels": "Voir mes colis",
+  "tindaSeeOffers": "Voir les offres",
+  "tindaSeePayout": "Voir",
+  "tindaSeeTravelers": "Voir les voyageurs",
+  "tindaSeenAll": "J'ai vu tout le contenu",
+  "tindaSellMyKilos": "Vendre mes kilos",
+  "tindaSellPrompt": "Tu voyages ? Vends tes kilos",
+  "tindaSellPromptSub": "Avec le badge Pokou certifié Voyageur",
+  "tindaSend": "Envoyer",
+  "tindaSendTicket": "Envoyer mon billet",
+  "tindaSent": "Envoyés",
+  "tindaShowCodeDeposit": "Montre ce code au dépôt",
+  "tindaShowCodeTraveler": "Montre ce code à {a} à la remise",
+  "@tindaShowCodeTraveler": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaSortBy": "Trier par",
+  "tindaSortDate": "Date du vol",
+  "tindaSortPrice": "Prix au kilo",
+  "tindaSortRating": "Note",
+  "tindaStArrived": "Arrivé",
+  "tindaStCancelled": "Annulé",
+  "tindaStCleared": "Dédouané",
+  "tindaStContested": "Pesée contestée",
+  "tindaStDelivered": "Remis avec le code",
+  "tindaStDeparted": "Parti",
+  "tindaStPaid": "Payé",
+  "tindaStReady": "Prêt au retrait",
+  "tindaStRefunded": "Remboursé",
+  "tindaStRefused": "Refusé",
+  "tindaStReserved": "Réservé",
+  "tindaStWeighed": "Déposé et pesé",
+  "tindaStartVerification": "Commencer la vérification",
+  "tindaStepActive": "Ton badge s'active",
+  "tindaStepActiveSub": "Pour le mois du voyage · rien à régler avant la validation",
+  "tindaStepActiveSubCertified": "Pour le mois du voyage, en plus de Pokou certifié",
+  "tindaStepId": "Ta pièce d'identité",
+  "tindaStepIdDone": "Déjà vérifiée : rien à refaire",
+  "tindaStepIdSub": "Vérifiée par Pokou, sans selfie",
+  "tindaStepTicket": "Ton billet d'avion",
+  "tindaStepTicketSub": "Nom et date du vol vérifiés",
+  "tindaSubtitle": "Envoyer un colis au pays",
+  "tindaSuspended": "Ton badge Voyageur est suspendu. Écris au support.",
+  "tindaSwap": "Inverser",
+  "tindaTagTraveler": "Voyageur",
+  "tindaTagVerified": "Vérifié",
+  "tindaThanks": "Merci !",
+  "tindaTicketHint": "Le nom du billet doit être celui de ta pièce d'identité. Le badge vaut pour le mois du vol.",
+  "tindaTicketPending": "Ton billet est en vérification. Tu es prévenu dès que c'est fait.",
+  "tindaTicketPhoto": "Photo ou capture de ton billet",
+  "tindaTicketPhotoOk": "Billet ajouté",
+  "tindaTicketRejected": "Ton billet n'a pas pu être vérifié : {a}",
+  "@tindaTicketRejected": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaTicketSent": "Billet envoyé : tu es prévenu dès qu'il est vérifié.",
+  "tindaTo": "Arrivée",
+  "tindaToDepositCount": "À déposer · {n}",
+  "@tindaToDepositCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaToPay": "À payer",
+  "tindaToPayCount": "À payer · {n}",
+  "@tindaToPayCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaTrackInfo": "{a} suit le colis lui aussi et reçoit le code de remise. Chaque étape t'est notifiée dans Pokou.",
+  "@tindaTrackInfo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaTravelerSubtitle": "Tinda · voyageur",
+  "tindaTravelers": "Voyageurs",
+  "tindaTravelersTitle": "Voyageurs · {a} → {b}",
+  "@tindaTravelersTitle": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaTrips": "{n} voyages",
+  "@tindaTrips": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tindaUnknownCode": "Code inconnu pour tes départs.",
+  "tindaUploadFailed": "La photo n'a pas pu être envoyée. Réessaie.",
+  "tindaValidate": "Valider",
+  "tindaValueCap": "500 € au plus par colis confié à un voyageur.",
+  "tindaValueCapError": "Plus de 500 € : passe par un transporteur Tinda Pro.",
+  "tindaValueHint": "Valeur déclarée ({a})",
+  "@tindaValueHint": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaWarned": "Avertissement : un voyage a été annulé. Si cela se reproduit, ton badge Voyageur est suspendu.",
+  "tindaWeighedAtDeposit": "Pesé au dépôt",
+  "tindaWeighedAtHandover": "Une estimation suffit ; le colis est pesé à la remise.",
+  "tindaWeighedAtHandoverShort": "Pesé à la remise",
+  "tindaWeight": "Poids",
+  "tindaWhatsLeft": "Ce qu'il reste à faire",
+  "tindaWhoCarries": "Qui transporte ?",
+  "tindaWithCode": "Avec le code de remise",
+  "tindaWrite": "Écrire",
+  "tindaWriteTo": "Écrire à {a}",
+  "@tindaWriteTo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "tindaWrongCode": "Code incorrect.",
+  "tindaYourFlight": "Ton vol"
 }

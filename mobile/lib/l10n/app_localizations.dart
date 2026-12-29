@@ -34684,6 +34684,2244 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Autre spécialité'**
   String get medecinSpecOther;
+
+  /// No description provided for @tindaAcceptParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte ce colis'**
+  String get tindaAcceptParcel;
+
+  /// No description provided for @tindaAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis accepté : l\'expéditeur paie le poids exact.'**
+  String get tindaAccepted;
+
+  /// No description provided for @tindaActionFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça n\'a pas marché. Réessaie.'**
+  String get tindaActionFailed;
+
+  /// No description provided for @tindaAddTicket.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter mon billet d\'avion'**
+  String get tindaAddTicket;
+
+  /// No description provided for @tindaAirlineAllows.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma compagnie m\'autorise ces bagages'**
+  String get tindaAirlineAllows;
+
+  /// No description provided for @tindaAlertCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte créée : tu es prévenu dès qu\'un voyageur publie ce trajet.'**
+  String get tindaAlertCreated;
+
+  /// No description provided for @tindaAlertPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de vol à ta date ? Crée une alerte'**
+  String get tindaAlertPrompt;
+
+  /// No description provided for @tindaAlertPromptSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es prévenu dès qu\'un voyageur publie ce trajet'**
+  String get tindaAlertPromptSub;
+
+  /// No description provided for @tindaAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get tindaAll;
+
+  /// No description provided for @tindaAllCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous · {n}'**
+  String tindaAllCount(int n);
+
+  /// No description provided for @tindaAlreadyCertified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es déjà Pokou certifié'**
+  String get tindaAlreadyCertified;
+
+  /// No description provided for @tindaArrivalHandover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise à l\'arrivée'**
+  String get tindaArrivalHandover;
+
+  /// No description provided for @tindaArrivalHandoverHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lomé, Bè · le 20 déc.'**
+  String get tindaArrivalHandoverHint;
+
+  /// No description provided for @tindaArriveBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée souhaitée avant le'**
+  String get tindaArriveBefore;
+
+  /// No description provided for @tindaArriveBeforeShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée avant le {a}'**
+  String tindaArriveBeforeShort(String a);
+
+  /// No description provided for @tindaAtHandover.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la remise'**
+  String get tindaAtHandover;
+
+  /// No description provided for @tindaAvailableKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur {a} disponibles.'**
+  String tindaAvailableKg(String a);
+
+  /// No description provided for @tindaBackToOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir à mon offre'**
+  String get tindaBackToOffer;
+
+  /// No description provided for @tindaBadgeActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge Voyageur est actif pour le mois de ton voyage.'**
+  String get tindaBadgeActive;
+
+  /// No description provided for @tindaBadgeActiveFlight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Voyageur · actif · vol vérifié'**
+  String get tindaBadgeActiveFlight;
+
+  /// No description provided for @tindaBadgeAwaitingPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton billet est vérifié. Ton badge s\'active dès que le mois du voyage est réglé.'**
+  String get tindaBadgeAwaitingPayment;
+
+  /// No description provided for @tindaBadgeInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Voyageur · pas actif'**
+  String get tindaBadgeInactive;
+
+  /// No description provided for @tindaBadgeInactiveSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il s\'active pour le mois de ton voyage'**
+  String get tindaBadgeInactiveSub;
+
+  /// No description provided for @tindaBadgeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Voyageur'**
+  String get tindaBadgeName;
+
+  /// No description provided for @tindaBadgeSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tinda · vente de kilos'**
+  String get tindaBadgeSubtitle;
+
+  /// No description provided for @tindaBadgeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badge Voyageur'**
+  String get tindaBadgeTitle;
+
+  /// No description provided for @tindaBeforePublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant de publier'**
+  String get tindaBeforePublish;
+
+  /// No description provided for @tindaBoat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bateau'**
+  String get tindaBoat;
+
+  /// No description provided for @tindaBoatDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'45 à 60 jours'**
+  String get tindaBoatDelay;
+
+  /// No description provided for @tindaBoatPerM3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bateau · prix au m³'**
+  String get tindaBoatPerM3;
+
+  /// No description provided for @tindaBook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get tindaBook;
+
+  /// No description provided for @tindaBookAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver · environ {a}'**
+  String tindaBookAbout(String a);
+
+  /// No description provided for @tindaBookKilosCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver {a} · {b}'**
+  String tindaBookKilosCta(String a, String b);
+
+  /// No description provided for @tindaBookKilosSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chez un voyageur au vol vérifié'**
+  String get tindaBookKilosSubtitle;
+
+  /// No description provided for @tindaBookKilosTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver des kilos'**
+  String get tindaBookKilosTitle;
+
+  /// No description provided for @tindaBookTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get tindaBookTitle;
+
+  /// No description provided for @tindaBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est réservé'**
+  String get tindaBooked;
+
+  /// No description provided for @tindaBookedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé chez {a}'**
+  String tindaBookedAt(String a);
+
+  /// No description provided for @tindaBookedBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est réservé · {a} chez {b}'**
+  String tindaBookedBanner(String a, String b);
+
+  /// No description provided for @tindaBookedWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé chez {a}'**
+  String tindaBookedWith(String a);
+
+  /// No description provided for @tindaC1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es responsable de ce que tu transportes'**
+  String get tindaC1;
+
+  /// No description provided for @tindaC1Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devant ta compagnie et les douanes, au départ et à l\'arrivée'**
+  String get tindaC1Sub;
+
+  /// No description provided for @tindaC2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu ouvres et vérifies chaque colis'**
+  String get tindaC2;
+
+  /// No description provided for @tindaC2Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuse tout colis fermé, scellé ou douteux'**
+  String get tindaC2Sub;
+
+  /// No description provided for @tindaC3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun objet interdit'**
+  String get tindaC3;
+
+  /// No description provided for @tindaC3Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argent liquide, armes, drogues, produits inflammables, contrefaçons'**
+  String get tindaC3Sub;
+
+  /// No description provided for @tindaC4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes kilos restent dans ta franchise'**
+  String get tindaC4;
+
+  /// No description provided for @tindaC4Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un excédent de bagage reste à ta charge'**
+  String get tindaC4Sub;
+
+  /// No description provided for @tindaC5.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu déclares la marchandise à la douane'**
+  String get tindaC5;
+
+  /// No description provided for @tindaC5Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les colis destinés à la vente sont déclarés à l\'arrivée'**
+  String get tindaC5Sub;
+
+  /// No description provided for @tindaC6.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu remets chaque colis au bon destinataire'**
+  String get tindaC6;
+
+  /// No description provided for @tindaC6Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contre son code, jamais à quelqu\'un d\'autre'**
+  String get tindaC6Sub;
+
+  /// No description provided for @tindaC7.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si tu ne pars pas, tu préviens aussitôt'**
+  String get tindaC7;
+
+  /// No description provided for @tindaC7Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes clients sont remboursés, tu règles les frais Pokou'**
+  String get tindaC7Sub;
+
+  /// No description provided for @tindaCancelTrip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon voyage n\'a pas lieu'**
+  String get tindaCancelTrip;
+
+  /// No description provided for @tindaCancelTripBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque client est remboursé en entier. Tu règles les frais de paiement des remboursements avant ton prochain voyage ; si cela se reproduit, ton badge est suspendu.'**
+  String get tindaCancelTripBody;
+
+  /// No description provided for @tindaCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte bancaire'**
+  String get tindaCard;
+
+  /// No description provided for @tindaCardSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visa, Mastercard'**
+  String get tindaCardSub;
+
+  /// No description provided for @tindaCarriers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transporteurs'**
+  String get tindaCarriers;
+
+  /// No description provided for @tindaCatClothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vêtements'**
+  String get tindaCatClothing;
+
+  /// No description provided for @tindaCatCosmetics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cosmétiques'**
+  String get tindaCatCosmetics;
+
+  /// No description provided for @tindaCatElectronics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Électronique'**
+  String get tindaCatElectronics;
+
+  /// No description provided for @tindaCatFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alimentation'**
+  String get tindaCatFood;
+
+  /// No description provided for @tindaCatOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get tindaCatOther;
+
+  /// No description provided for @tindaCatShoes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaussures'**
+  String get tindaCatShoes;
+
+  /// No description provided for @tindaCertifiedActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge Pokou certifié est actif'**
+  String get tindaCertifiedActive;
+
+  /// No description provided for @tindaCertifiedActiveCanBook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge Pokou certifié est actif : tu peux réserver'**
+  String get tindaCertifiedActiveCanBook;
+
+  /// No description provided for @tindaCertifiedContinues.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge Pokou certifié continue comme avant (nom vérifié, mode preuve).'**
+  String get tindaCertifiedContinues;
+
+  /// No description provided for @tindaCertifiedIdentityOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié · actif · identité vérifiée'**
+  String get tindaCertifiedIdentityOk;
+
+  /// No description provided for @tindaCertifiedInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié · pas actif'**
+  String get tindaCertifiedInactive;
+
+  /// No description provided for @tindaCertifiedInactiveSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte n\'a pas encore le badge'**
+  String get tindaCertifiedInactiveSub;
+
+  /// No description provided for @tindaChecksRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coche les deux cases avant de continuer.'**
+  String get tindaChecksRequired;
+
+  /// No description provided for @tindaChipPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get tindaChipPaid;
+
+  /// No description provided for @tindaChipToDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'À déposer'**
+  String get tindaChipToDeposit;
+
+  /// No description provided for @tindaChipToPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer'**
+  String get tindaChipToPay;
+
+  /// No description provided for @tindaClearFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer les filtres'**
+  String get tindaClearFilters;
+
+  /// No description provided for @tindaCodeScanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code scanné'**
+  String get tindaCodeScanned;
+
+  /// No description provided for @tindaCodeValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de remise validé'**
+  String get tindaCodeValidated;
+
+  /// No description provided for @tindaCommission12.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission Pokou 12 % HT'**
+  String get tindaCommission12;
+
+  /// No description provided for @tindaCommissionVat.
+  ///
+  /// In fr, this message translates to:
+  /// **'TVA sur la commission'**
+  String get tindaCommissionVat;
+
+  /// No description provided for @tindaCommitmentsAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai lu ces engagements et je m\'y tiens. Un manquement peut suspendre mon badge Voyageur.'**
+  String get tindaCommitmentsAccept;
+
+  /// No description provided for @tindaCommitmentsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces colis voyagent sous ton nom. Lis tes engagements avant de publier ton offre.'**
+  String get tindaCommitmentsIntro;
+
+  /// No description provided for @tindaCommitmentsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes engagements de voyageur'**
+  String get tindaCommitmentsSubtitle;
+
+  /// No description provided for @tindaContentAndValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu et valeur'**
+  String get tindaContentAndValue;
+
+  /// No description provided for @tindaContentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vêtements, chaussures'**
+  String get tindaContentHint;
+
+  /// No description provided for @tindaContentPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo du contenu, colis ouvert (mode preuve)'**
+  String get tindaContentPhoto;
+
+  /// No description provided for @tindaContentPhotoOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo prise, gardée en mode preuve'**
+  String get tindaContentPhotoOk;
+
+  /// No description provided for @tindaContest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contester la pesée'**
+  String get tindaContest;
+
+  /// No description provided for @tindaContestHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui ne va pas'**
+  String get tindaContestHint;
+
+  /// No description provided for @tindaContestSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contestation envoyée : le support tranche avec la photo datée.'**
+  String get tindaContestSent;
+
+  /// No description provided for @tindaContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get tindaContinue;
+
+  /// No description provided for @tindaCustomsProvision.
+  ///
+  /// In fr, this message translates to:
+  /// **'Provision de douane'**
+  String get tindaCustomsProvision;
+
+  /// No description provided for @tindaCustomsProvisionBuyer.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} l\'a activée sur son offre. Estimée selon la catégorie, elle lui est versée sur la quittance de la douane ; la différence t\'est remboursée ou demandée.'**
+  String tindaCustomsProvisionBuyer(String a);
+
+  /// No description provided for @tindaCustomsProvisionTraveler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activée sur ton offre : versée par {a}, reversée à toi sur la quittance.'**
+  String tindaCustomsProvisionTraveler(String a);
+
+  /// No description provided for @tindaCustomsReceipt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quittance de douane'**
+  String get tindaCustomsReceipt;
+
+  /// No description provided for @tindaCustomsSwitchSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour une marchandise à vendre, l\'expéditeur la verse ; elle t\'est reversée sur la quittance.'**
+  String get tindaCustomsSwitchSub;
+
+  /// No description provided for @tindaDeclared.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} · déclaré {b}'**
+  String tindaDeclared(String a, String b);
+
+  /// No description provided for @tindaDeliveryAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison à {a}'**
+  String tindaDeliveryAt(String a);
+
+  /// No description provided for @tindaDepositBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt avant le {a} · {b}'**
+  String tindaDepositBefore(String a, String b);
+
+  /// No description provided for @tindaDepositInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au dépôt, {a} pèse et photographie ton colis. Tu reçois ensuite le montant exact à payer dans Pokou.'**
+  String tindaDepositInfo(String a);
+
+  /// No description provided for @tindaDepositLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôts jusqu\'au {a} · arrivée vers le {b}'**
+  String tindaDepositLine(String a, String b);
+
+  /// No description provided for @tindaDropBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépose ton colis avant le {a}.'**
+  String tindaDropBefore(String a);
+
+  /// No description provided for @tindaEnterRecipientCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code du destinataire'**
+  String get tindaEnterRecipientCode;
+
+  /// No description provided for @tindaEscrowCarrier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prestataire de paiement garde l\'argent et le verse à {a} au départ. Si le colis ne part pas, tu es remboursé.'**
+  String tindaEscrowCarrier(String a);
+
+  /// No description provided for @tindaEscrowTraveler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prestataire de paiement garde l\'argent jusqu\'au code donné à {a}, puis le verse au voyageur.'**
+  String tindaEscrowTraveler(String a);
+
+  /// No description provided for @tindaEstimatedWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids estimé'**
+  String get tindaEstimatedWeight;
+
+  /// No description provided for @tindaFillForm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplis les champs demandés.'**
+  String get tindaFillForm;
+
+  /// No description provided for @tindaFiltersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date, poids, transporteur'**
+  String get tindaFiltersSubtitle;
+
+  /// No description provided for @tindaFiltersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouver un transport'**
+  String get tindaFiltersTitle;
+
+  /// No description provided for @tindaFinalPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prix final dépend de la pesée au dépôt.'**
+  String get tindaFinalPriceHint;
+
+  /// No description provided for @tindaFlightDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date du vol'**
+  String get tindaFlightDate;
+
+  /// No description provided for @tindaFlightLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vol du {a} · {b} disponibles'**
+  String tindaFlightLine(String a, String b);
+
+  /// No description provided for @tindaFlightNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro du vol'**
+  String get tindaFlightNumber;
+
+  /// No description provided for @tindaFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get tindaFrom;
+
+  /// No description provided for @tindaGoodsCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie de la marchandise'**
+  String get tindaGoodsCategory;
+
+  /// No description provided for @tindaGoodsDeclare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marchandise à vendre : je la déclare à l\'arrivée'**
+  String get tindaGoodsDeclare;
+
+  /// No description provided for @tindaGoodsForSale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marchandise à vendre : elle sera déclarée à la douane'**
+  String get tindaGoodsForSale;
+
+  /// No description provided for @tindaHandOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettre'**
+  String get tindaHandOver;
+
+  /// No description provided for @tindaHandedTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis remis à {a}'**
+  String tindaHandedTo(String a);
+
+  /// No description provided for @tindaHandoverAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise à {a}'**
+  String tindaHandoverAt(String a);
+
+  /// No description provided for @tindaHandoverPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise des colis'**
+  String get tindaHandoverPlace;
+
+  /// No description provided for @tindaHandoverPlaceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Massy (91)'**
+  String get tindaHandoverPlaceHint;
+
+  /// No description provided for @tindaHandoverUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'au…'**
+  String get tindaHandoverUntil;
+
+  /// No description provided for @tindaHandoverUntilDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'au {a}'**
+  String tindaHandoverUntilDate(String a);
+
+  /// No description provided for @tindaHeldUntilHandover.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} · gardé par le prestataire de paiement jusqu\'à la remise · payé par {b}'**
+  String tindaHeldUntilHandover(String a, String b);
+
+  /// No description provided for @tindaHonamDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison Honam à domicile'**
+  String get tindaHonamDelivery;
+
+  /// No description provided for @tindaHonamDeliverySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée à l\'arrivée, selon la distance'**
+  String get tindaHonamDeliverySub;
+
+  /// No description provided for @tindaHowItWorks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment ça marche'**
+  String get tindaHowItWorks;
+
+  /// No description provided for @tindaK1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour confier un colis à un voyageur, ton identité doit être vérifiée.'**
+  String get tindaK1Body;
+
+  /// No description provided for @tindaK1R1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le voyageur sait qui tu es'**
+  String get tindaK1R1;
+
+  /// No description provided for @tindaK1R1Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom vérifié par Pokou, comme le sien'**
+  String get tindaK1R1Sub;
+
+  /// No description provided for @tindaK1R2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton colis est vérifié devant toi'**
+  String get tindaK1R2;
+
+  /// No description provided for @tindaK1R2Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvert, pesé et photographié à la remise'**
+  String get tindaK1R2Sub;
+
+  /// No description provided for @tindaK1R3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton argent est protégé'**
+  String get tindaK1R3;
+
+  /// No description provided for @tindaK1R3Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé au voyageur seulement à la remise à l\'arrivée'**
+  String get tindaK1R3Sub;
+
+  /// No description provided for @tindaK1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé aux comptes certifiés'**
+  String get tindaK1Title;
+
+  /// No description provided for @tindaK2bStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} scanne ton code'**
+  String tindaK2bStep1(String a);
+
+  /// No description provided for @tindaK2bStep1Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta réservation s\'ouvre sur son téléphone'**
+  String get tindaK2bStep1Sub;
+
+  /// No description provided for @tindaK2bStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il ouvre et pèse ton colis devant toi'**
+  String get tindaK2bStep2;
+
+  /// No description provided for @tindaK2bStep2Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo du contenu, gardée en mode preuve'**
+  String get tindaK2bStep2Sub;
+
+  /// No description provided for @tindaK2bStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu paies le poids exact dans Pokou'**
+  String get tindaK2bStep3;
+
+  /// No description provided for @tindaK2bStep3Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prestataire de paiement garde l\'argent jusqu\'à {a}'**
+  String tindaK2bStep3Sub(String a);
+
+  /// No description provided for @tindaK2bStep4.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} donne son code à {b}'**
+  String tindaK2bStep4(String a, String b);
+
+  /// No description provided for @tindaK2bStep4Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} est payé à ce moment-là'**
+  String tindaK2bStep4Sub(String a);
+
+  /// No description provided for @tindaK3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour transporter des colis contre paiement, il te faut le badge Pokou certifié Voyageur.'**
+  String get tindaK3Body;
+
+  /// No description provided for @tindaK3R1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes clients savent qui tu es'**
+  String get tindaK3R1;
+
+  /// No description provided for @tindaK3R1Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom et vol vérifiés sur ton offre'**
+  String get tindaK3R1Sub;
+
+  /// No description provided for @tindaK3R2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vois chaque colis'**
+  String get tindaK3R2;
+
+  /// No description provided for @tindaK3R2Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvert et pesé devant toi avant de l\'accepter'**
+  String get tindaK3R2Sub;
+
+  /// No description provided for @tindaK3R3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es payé à la remise'**
+  String get tindaK3R3;
+
+  /// No description provided for @tindaK3R3Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins 12 % de commission HT et les frais de paiement'**
+  String get tindaK3R3Sub;
+
+  /// No description provided for @tindaK3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendre tes kilos'**
+  String get tindaK3Title;
+
+  /// No description provided for @tindaK3bBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour vendre tes kilos, le mois de ton voyage. Sans engagement, sans document d\'entreprise.'**
+  String get tindaK3bBody;
+
+  /// No description provided for @tindaK3bR1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom et vol vérifiés'**
+  String get tindaK3bR1;
+
+  /// No description provided for @tindaK3bR1Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichés sur ton offre de kilos'**
+  String get tindaK3bR1Sub;
+
+  /// No description provided for @tindaK3bR2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes kilos sur Tinda'**
+  String get tindaK3bR2;
+
+  /// No description provided for @tindaK3bR2Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibles des acheteurs certifiés'**
+  String get tindaK3bR2Sub;
+
+  /// No description provided for @tindaK3bR3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement protégé'**
+  String get tindaK3bR3;
+
+  /// No description provided for @tindaK3bR3Sub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé à la remise, avec le code'**
+  String get tindaK3bR3Sub;
+
+  /// No description provided for @tindaK3cBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il s\'ajoute à ton Pokou certifié le mois de ton voyage, puis s\'arrête seul.'**
+  String get tindaK3cBody;
+
+  /// No description provided for @tindaK3cTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute le badge Voyageur'**
+  String get tindaK3cTitle;
+
+  /// No description provided for @tindaK4Info.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es payé quand le destinataire te donne son code, moins 12 % de commission HT (2,10 € minimum par colis), sa TVA et les frais de paiement. Si tu ne pars pas, tes clients sont remboursés et tu règles les frais Pokou avant ton prochain voyage.'**
+  String get tindaK4Info;
+
+  /// No description provided for @tindaK7AdTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre de l\'annonce'**
+  String get tindaK7AdTitle;
+
+  /// No description provided for @tindaK7Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assimé n\'accepte pas les annonces de kilos ou de place dans un bagage. Sur Tinda, chaque colis est ouvert et pesé devant toi, et tu es payé à la remise.'**
+  String get tindaK7Body;
+
+  /// No description provided for @tindaK7Cta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendre mes kilos sur Tinda'**
+  String get tindaK7Cta;
+
+  /// No description provided for @tindaK7Edit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier mon annonce'**
+  String get tindaK7Edit;
+
+  /// No description provided for @tindaK7NewAd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle annonce'**
+  String get tindaK7NewAd;
+
+  /// No description provided for @tindaK7Subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assimé · petites annonces'**
+  String get tindaK7Subtitle;
+
+  /// No description provided for @tindaK7Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les kilos se vendent sur Tinda'**
+  String get tindaK7Title;
+
+  /// No description provided for @tindaKgHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'kg'**
+  String get tindaKgHint;
+
+  /// No description provided for @tindaKilosBetweenTravelers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vente de kilos entre voyageurs'**
+  String get tindaKilosBetweenTravelers;
+
+  /// No description provided for @tindaKilosSold.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tinda · tes kilos vendus'**
+  String get tindaKilosSold;
+
+  /// No description provided for @tindaKilosSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} réservés sur {b} · {c} le kg'**
+  String tindaKilosSummary(String a, String b, String c);
+
+  /// No description provided for @tindaKilosToBook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilos à réserver'**
+  String get tindaKilosToBook;
+
+  /// No description provided for @tindaKilosToSell.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilos à vendre'**
+  String get tindaKilosToSell;
+
+  /// No description provided for @tindaLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get tindaLater;
+
+  /// No description provided for @tindaLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger. Vérifie ta connexion.'**
+  String get tindaLoadFailed;
+
+  /// No description provided for @tindaMobileMoney.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mobile Money'**
+  String get tindaMobileMoney;
+
+  /// No description provided for @tindaMobileMoneySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'T-Money, Flooz, Orange Money, Wave…'**
+  String get tindaMobileMoneySub;
+
+  /// No description provided for @tindaMyKilos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes kilos'**
+  String get tindaMyKilos;
+
+  /// No description provided for @tindaMyParcels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes colis'**
+  String get tindaMyParcels;
+
+  /// No description provided for @tindaNoForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun objet interdit'**
+  String get tindaNoForbidden;
+
+  /// No description provided for @tindaNoOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune offre sur ce trajet pour l\'instant.'**
+  String get tindaNoOffers;
+
+  /// No description provided for @tindaNoParcels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun colis pour l\'instant.'**
+  String get tindaNoParcels;
+
+  /// No description provided for @tindaNotCarrier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou met en relation : il n\'est pas transporteur.'**
+  String get tindaNotCarrier;
+
+  /// No description provided for @tindaOnArrival.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'arrivée'**
+  String get tindaOnArrival;
+
+  /// No description provided for @tindaOpenEach.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ouvre et je vérifie chaque colis avant de l\'accepter'**
+  String get tindaOpenEach;
+
+  /// No description provided for @tindaPaidBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé par {a}'**
+  String tindaPaidBy(String a);
+
+  /// No description provided for @tindaPaidToYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé à toi'**
+  String get tindaPaidToYou;
+
+  /// No description provided for @tindaParcelFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis pour {a}'**
+  String tindaParcelFor(String a);
+
+  /// No description provided for @tindaParcelForName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis pour {a}'**
+  String tindaParcelForName(String a);
+
+  /// No description provided for @tindaParcelOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis de {a}'**
+  String tindaParcelOf(String a);
+
+  /// No description provided for @tindaParcelWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids de ton colis'**
+  String get tindaParcelWeight;
+
+  /// No description provided for @tindaPassengerName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom sur le billet'**
+  String get tindaPassengerName;
+
+  /// No description provided for @tindaPassengerNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comme sur ta pièce d\'identité'**
+  String get tindaPassengerNameHint;
+
+  /// No description provided for @tindaPayCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer {a}'**
+  String tindaPayCta(String a);
+
+  /// No description provided for @tindaPayFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le paiement n\'a pas pu s\'ouvrir. Réessaie.'**
+  String get tindaPayFailed;
+
+  /// No description provided for @tindaPayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer le transport'**
+  String get tindaPayTitle;
+
+  /// No description provided for @tindaPayWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer avec'**
+  String get tindaPayWith;
+
+  /// No description provided for @tindaPayWithAppStore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le régler avec l\'App Store · {a}'**
+  String tindaPayWithAppStore(String a);
+
+  /// No description provided for @tindaPaymentFees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de paiement'**
+  String get tindaPaymentFees;
+
+  /// No description provided for @tindaPayoutInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les frais de paiement dépendent du moyen choisi par {a}. Le prestataire de paiement te verse le montant.'**
+  String tindaPayoutInfo(String a);
+
+  /// No description provided for @tindaPerKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'par kg'**
+  String get tindaPerKg;
+
+  /// No description provided for @tindaPerM3.
+  ///
+  /// In fr, this message translates to:
+  /// **'par m³'**
+  String get tindaPerM3;
+
+  /// No description provided for @tindaPhotoTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo prise le {a}'**
+  String tindaPhotoTaken(String a);
+
+  /// No description provided for @tindaPickupAgency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait à l\'agence de {a}'**
+  String tindaPickupAgency(String a);
+
+  /// No description provided for @tindaPickupShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait à l\'agence'**
+  String get tindaPickupShort;
+
+  /// No description provided for @tindaPlane.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avion'**
+  String get tindaPlane;
+
+  /// No description provided for @tindaPlaneDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 à 12 jours'**
+  String get tindaPlaneDelay;
+
+  /// No description provided for @tindaPlanePerKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avion · prix au kg'**
+  String get tindaPlanePerKg;
+
+  /// No description provided for @tindaPledgeNoForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon colis ne contient aucun objet interdit'**
+  String get tindaPledgeNoForbidden;
+
+  /// No description provided for @tindaPledgeOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le colis reste ouvert jusqu\'à la remise à {a}'**
+  String tindaPledgeOpen(String a);
+
+  /// No description provided for @tindaPlusSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis au pays'**
+  String get tindaPlusSub;
+
+  /// No description provided for @tindaPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get tindaPrice;
+
+  /// No description provided for @tindaPricePerKgHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} par kg'**
+  String tindaPricePerKgHint(String a);
+
+  /// No description provided for @tindaPricePerM3Hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} par m³'**
+  String tindaPricePerM3Hint(String a);
+
+  /// No description provided for @tindaProAddLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get tindaProAddLine;
+
+  /// No description provided for @tindaProAmountSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant envoyé au client.'**
+  String get tindaProAmountSent;
+
+  /// No description provided for @tindaProArrivalAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée vers'**
+  String get tindaProArrivalAbout;
+
+  /// No description provided for @tindaProArrivalAgency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agence à l\'arrivée'**
+  String get tindaProArrivalAgency;
+
+  /// No description provided for @tindaProCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité'**
+  String get tindaProCapacity;
+
+  /// No description provided for @tindaProCardSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Pro · Transport · {a}'**
+  String tindaProCardSub(String a);
+
+  /// No description provided for @tindaProClientMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message aux clients (facultatif)'**
+  String get tindaProClientMessage;
+
+  /// No description provided for @tindaProClientMessageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vol parti à 23 h 40, arrivée le 29.'**
+  String get tindaProClientMessageHint;
+
+  /// No description provided for @tindaProCommission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission Pokou · 8 % par colis payé'**
+  String get tindaProCommission;
+
+  /// No description provided for @tindaProCommissionSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors frais de paiement · prélevée quand le colis part'**
+  String get tindaProCommissionSub;
+
+  /// No description provided for @tindaProDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get tindaProDeparture;
+
+  /// No description provided for @tindaProDepartureOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ du {a}'**
+  String tindaProDepartureOf(String a);
+
+  /// No description provided for @tindaProDepositEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin des dépôts'**
+  String get tindaProDepositEnd;
+
+  /// No description provided for @tindaProDepositPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de dépôt'**
+  String get tindaProDepositPoint;
+
+  /// No description provided for @tindaProDepositedOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} colis · {m} déposés'**
+  String tindaProDepositedOf(int n, int m);
+
+  /// No description provided for @tindaProLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ligne'**
+  String get tindaProLine;
+
+  /// No description provided for @tindaProLines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lignes desservies'**
+  String get tindaProLines;
+
+  /// No description provided for @tindaProNewDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau départ'**
+  String get tindaProNewDeparture;
+
+  /// No description provided for @tindaProNoBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation.'**
+  String get tindaProNoBooking;
+
+  /// No description provided for @tindaProNoDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun départ publié.'**
+  String get tindaProNoDeparture;
+
+  /// No description provided for @tindaProNoMoreCalls.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fini les appels pour savoir où en est le colis : chacun voit l\'étape dans Pokou.'**
+  String get tindaProNoMoreCalls;
+
+  /// No description provided for @tindaProNotified.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} clients prévenus.'**
+  String tindaProNotified(int n);
+
+  /// No description provided for @tindaProOpenIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tinda Pro s\'ouvre seulement avec un commercial Pokou, pour les sociétés de transport déclarées. L\'espace n\'apparaît que sur ton compte.'**
+  String get tindaProOpenIntro;
+
+  /// No description provided for @tindaProOpenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir Tinda Pro'**
+  String get tindaProOpenTitle;
+
+  /// No description provided for @tindaProOpenedVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis ouvert et contenu vérifié'**
+  String get tindaProOpenedVerified;
+
+  /// No description provided for @tindaProPaidInPokou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé par {a} dans Pokou'**
+  String tindaProPaidInPokou(String a);
+
+  /// No description provided for @tindaProParcelCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis {a}'**
+  String tindaProParcelCode(String a);
+
+  /// No description provided for @tindaProParcelPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo du colis (envoyée au client)'**
+  String get tindaProParcelPhoto;
+
+  /// No description provided for @tindaProParcelPhotoOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo du colis · envoyée au client'**
+  String get tindaProParcelPhotoOk;
+
+  /// No description provided for @tindaProParcelsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} colis'**
+  String tindaProParcelsCount(int n);
+
+  /// No description provided for @tindaProPickParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanne ou choisis un colis pour la pesée.'**
+  String get tindaProPickParcel;
+
+  /// No description provided for @tindaProPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier le départ'**
+  String get tindaProPublish;
+
+  /// No description provided for @tindaProReservedOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} réservés sur {b}'**
+  String tindaProReservedOf(String a, String b);
+
+  /// No description provided for @tindaProScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner un colis'**
+  String get tindaProScan;
+
+  /// No description provided for @tindaProScannedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanné au dépôt de {a}'**
+  String tindaProScannedAt(String a);
+
+  /// No description provided for @tindaProSendAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le montant à {a}'**
+  String tindaProSendAmount(String a);
+
+  /// No description provided for @tindaProSpace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace Tinda Pro'**
+  String get tindaProSpace;
+
+  /// No description provided for @tindaProStageArrived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivé à {a}'**
+  String tindaProStageArrived(String a);
+
+  /// No description provided for @tindaProStageDeparted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parti de {a}'**
+  String tindaProStageDeparted(String a);
+
+  /// No description provided for @tindaProStageDepartedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le paiement des colis est versé à {a}'**
+  String tindaProStageDepartedSub(String a);
+
+  /// No description provided for @tindaProStageIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis l\'étape atteinte par le départ. Tous les clients et leurs destinataires sont prévenus en même temps.'**
+  String get tindaProStageIntro;
+
+  /// No description provided for @tindaProStageReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt au retrait à l\'agence'**
+  String get tindaProStageReady;
+
+  /// No description provided for @tindaProStageReadySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les destinataires reçoivent leur code'**
+  String get tindaProStageReadySub;
+
+  /// No description provided for @tindaProUpdateDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour le départ'**
+  String get tindaProUpdateDeparture;
+
+  /// No description provided for @tindaProUpdateStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour le statut'**
+  String get tindaProUpdateStatus;
+
+  /// No description provided for @tindaProValidateOpening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider l\'ouverture'**
+  String get tindaProValidateOpening;
+
+  /// No description provided for @tindaProVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume'**
+  String get tindaProVolume;
+
+  /// No description provided for @tindaProVolumeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix au m³ du volume mesuré au dépôt.'**
+  String get tindaProVolumeHint;
+
+  /// No description provided for @tindaProVolumetric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids volumétrique (kg, facultatif)'**
+  String get tindaProVolumetric;
+
+  /// No description provided for @tindaProWarnClients.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévenir les {n} clients'**
+  String tindaProWarnClients(int n);
+
+  /// No description provided for @tindaProWeighingNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pesée en cours'**
+  String get tindaProWeighingNow;
+
+  /// No description provided for @tindaProWeightHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids réel ou volumétrique, le plus élevé des deux.'**
+  String get tindaProWeightHint;
+
+  /// No description provided for @tindaProWithRep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec ton commercial Pokou'**
+  String get tindaProWithRep;
+
+  /// No description provided for @tindaProWithRepName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec {a}, ton commercial Pokou'**
+  String tindaProWithRepName(String a);
+
+  /// No description provided for @tindaPublishKilos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier mes kilos'**
+  String get tindaPublishKilos;
+
+  /// No description provided for @tindaPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes kilos sont en ligne.'**
+  String get tindaPublished;
+
+  /// No description provided for @tindaRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter {a}'**
+  String tindaRate(String a);
+
+  /// No description provided for @tindaReceiptAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant de la quittance ({a})'**
+  String tindaReceiptAmount(String a);
+
+  /// No description provided for @tindaReceiptSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quittance envoyée : la provision t\'est reversée après vérification.'**
+  String get tindaReceiptSent;
+
+  /// No description provided for @tindaReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour toi'**
+  String get tindaReceived;
+
+  /// No description provided for @tindaRecipient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataire'**
+  String get tindaRecipient;
+
+  /// No description provided for @tindaRecipientAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataire à {a}'**
+  String tindaRecipientAt(String a);
+
+  /// No description provided for @tindaRecipientCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de remise : {a}'**
+  String tindaRecipientCode(String a);
+
+  /// No description provided for @tindaRecipientCodeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donne-le seulement quand tu as le colis en main.'**
+  String get tindaRecipientCodeHint;
+
+  /// No description provided for @tindaRecipientCodeSender.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transmets-le à {a} : il le donne à la remise, et seulement là.'**
+  String tindaRecipientCodeSender(String a);
+
+  /// No description provided for @tindaRecipientFollows.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le destinataire suit le colis dans Pokou s\'il y a un compte.'**
+  String get tindaRecipientFollows;
+
+  /// No description provided for @tindaRecipientName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du destinataire'**
+  String get tindaRecipientName;
+
+  /// No description provided for @tindaRecipientPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son numéro (facultatif)'**
+  String get tindaRecipientPhone;
+
+  /// No description provided for @tindaRefuseParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser le colis'**
+  String get tindaRefuseParcel;
+
+  /// No description provided for @tindaRefusedAtDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé au dépôt'**
+  String get tindaRefusedAtDeposit;
+
+  /// No description provided for @tindaRefusedAtHandover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé à la remise'**
+  String get tindaRefusedAtHandover;
+
+  /// No description provided for @tindaReservedKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé : {a}'**
+  String tindaReservedKg(String a);
+
+  /// No description provided for @tindaReviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} avis'**
+  String tindaReviews(int n);
+
+  /// No description provided for @tindaScanManual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ou tape le code'**
+  String get tindaScanManual;
+
+  /// No description provided for @tindaScanNoCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caméra indisponible : tape le code.'**
+  String get tindaScanNoCamera;
+
+  /// No description provided for @tindaScanParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner un colis'**
+  String get tindaScanParcel;
+
+  /// No description provided for @tindaScanSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code TND ou TNK du client'**
+  String get tindaScanSubtitle;
+
+  /// No description provided for @tindaScanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner le code'**
+  String get tindaScanTitle;
+
+  /// No description provided for @tindaSeeBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le badge Voyageur'**
+  String get tindaSeeBadge;
+
+  /// No description provided for @tindaSeeCertified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir Pokou certifié'**
+  String get tindaSeeCertified;
+
+  /// No description provided for @tindaSeeMyParcels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes colis'**
+  String get tindaSeeMyParcels;
+
+  /// No description provided for @tindaSeeOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les offres'**
+  String get tindaSeeOffers;
+
+  /// No description provided for @tindaSeePayout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get tindaSeePayout;
+
+  /// No description provided for @tindaSeeTravelers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les voyageurs'**
+  String get tindaSeeTravelers;
+
+  /// No description provided for @tindaSeenAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai vu tout le contenu'**
+  String get tindaSeenAll;
+
+  /// No description provided for @tindaSellMyKilos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendre mes kilos'**
+  String get tindaSellMyKilos;
+
+  /// No description provided for @tindaSellPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu voyages ? Vends tes kilos'**
+  String get tindaSellPrompt;
+
+  /// No description provided for @tindaSellPromptSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le badge Pokou certifié Voyageur'**
+  String get tindaSellPromptSub;
+
+  /// No description provided for @tindaSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get tindaSend;
+
+  /// No description provided for @tindaSendTicket.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer mon billet'**
+  String get tindaSendTicket;
+
+  /// No description provided for @tindaSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyés'**
+  String get tindaSent;
+
+  /// No description provided for @tindaShowCodeDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montre ce code au dépôt'**
+  String get tindaShowCodeDeposit;
+
+  /// No description provided for @tindaShowCodeTraveler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montre ce code à {a} à la remise'**
+  String tindaShowCodeTraveler(String a);
+
+  /// No description provided for @tindaSortBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier par'**
+  String get tindaSortBy;
+
+  /// No description provided for @tindaSortDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date du vol'**
+  String get tindaSortDate;
+
+  /// No description provided for @tindaSortPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix au kilo'**
+  String get tindaSortPrice;
+
+  /// No description provided for @tindaSortRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get tindaSortRating;
+
+  /// No description provided for @tindaStArrived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivé'**
+  String get tindaStArrived;
+
+  /// No description provided for @tindaStCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get tindaStCancelled;
+
+  /// No description provided for @tindaStCleared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dédouané'**
+  String get tindaStCleared;
+
+  /// No description provided for @tindaStContested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pesée contestée'**
+  String get tindaStContested;
+
+  /// No description provided for @tindaStDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remis avec le code'**
+  String get tindaStDelivered;
+
+  /// No description provided for @tindaStDeparted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parti'**
+  String get tindaStDeparted;
+
+  /// No description provided for @tindaStPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get tindaStPaid;
+
+  /// No description provided for @tindaStReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt au retrait'**
+  String get tindaStReady;
+
+  /// No description provided for @tindaStRefunded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursé'**
+  String get tindaStRefunded;
+
+  /// No description provided for @tindaStRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get tindaStRefused;
+
+  /// No description provided for @tindaStReserved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé'**
+  String get tindaStReserved;
+
+  /// No description provided for @tindaStWeighed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déposé et pesé'**
+  String get tindaStWeighed;
+
+  /// No description provided for @tindaStartVerification.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer la vérification'**
+  String get tindaStartVerification;
+
+  /// No description provided for @tindaStepActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge s\'active'**
+  String get tindaStepActive;
+
+  /// No description provided for @tindaStepActiveSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour le mois du voyage · rien à régler avant la validation'**
+  String get tindaStepActiveSub;
+
+  /// No description provided for @tindaStepActiveSubCertified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour le mois du voyage, en plus de Pokou certifié'**
+  String get tindaStepActiveSubCertified;
+
+  /// No description provided for @tindaStepId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta pièce d\'identité'**
+  String get tindaStepId;
+
+  /// No description provided for @tindaStepIdDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà vérifiée : rien à refaire'**
+  String get tindaStepIdDone;
+
+  /// No description provided for @tindaStepIdSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiée par Pokou, sans selfie'**
+  String get tindaStepIdSub;
+
+  /// No description provided for @tindaStepTicket.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton billet d\'avion'**
+  String get tindaStepTicket;
+
+  /// No description provided for @tindaStepTicketSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom et date du vol vérifiés'**
+  String get tindaStepTicketSub;
+
+  /// No description provided for @tindaSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer un colis au pays'**
+  String get tindaSubtitle;
+
+  /// No description provided for @tindaSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton badge Voyageur est suspendu. Écris au support.'**
+  String get tindaSuspended;
+
+  /// No description provided for @tindaSwap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inverser'**
+  String get tindaSwap;
+
+  /// No description provided for @tindaTagTraveler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageur'**
+  String get tindaTagTraveler;
+
+  /// No description provided for @tindaTagVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifié'**
+  String get tindaTagVerified;
+
+  /// No description provided for @tindaThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci !'**
+  String get tindaThanks;
+
+  /// No description provided for @tindaTicketHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom du billet doit être celui de ta pièce d\'identité. Le badge vaut pour le mois du vol.'**
+  String get tindaTicketHint;
+
+  /// No description provided for @tindaTicketPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton billet est en vérification. Tu es prévenu dès que c\'est fait.'**
+  String get tindaTicketPending;
+
+  /// No description provided for @tindaTicketPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo ou capture de ton billet'**
+  String get tindaTicketPhoto;
+
+  /// No description provided for @tindaTicketPhotoOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet ajouté'**
+  String get tindaTicketPhotoOk;
+
+  /// No description provided for @tindaTicketRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton billet n\'a pas pu être vérifié : {a}'**
+  String tindaTicketRejected(String a);
+
+  /// No description provided for @tindaTicketSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet envoyé : tu es prévenu dès qu\'il est vérifié.'**
+  String get tindaTicketSent;
+
+  /// No description provided for @tindaTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée'**
+  String get tindaTo;
+
+  /// No description provided for @tindaToDepositCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'À déposer · {n}'**
+  String tindaToDepositCount(int n);
+
+  /// No description provided for @tindaToPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer'**
+  String get tindaToPay;
+
+  /// No description provided for @tindaToPayCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer · {n}'**
+  String tindaToPayCount(int n);
+
+  /// No description provided for @tindaTrackInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'{a} suit le colis lui aussi et reçoit le code de remise. Chaque étape t\'est notifiée dans Pokou.'**
+  String tindaTrackInfo(String a);
+
+  /// No description provided for @tindaTravelerSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tinda · voyageur'**
+  String get tindaTravelerSubtitle;
+
+  /// No description provided for @tindaTravelers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageurs'**
+  String get tindaTravelers;
+
+  /// No description provided for @tindaTravelersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageurs · {a} → {b}'**
+  String tindaTravelersTitle(String a, String b);
+
+  /// No description provided for @tindaTrips.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} voyages'**
+  String tindaTrips(int n);
+
+  /// No description provided for @tindaUnknownCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code inconnu pour tes départs.'**
+  String get tindaUnknownCode;
+
+  /// No description provided for @tindaUploadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La photo n\'a pas pu être envoyée. Réessaie.'**
+  String get tindaUploadFailed;
+
+  /// No description provided for @tindaValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get tindaValidate;
+
+  /// No description provided for @tindaValueCap.
+  ///
+  /// In fr, this message translates to:
+  /// **'500 € au plus par colis confié à un voyageur.'**
+  String get tindaValueCap;
+
+  /// No description provided for @tindaValueCapError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de 500 € : passe par un transporteur Tinda Pro.'**
+  String get tindaValueCapError;
+
+  /// No description provided for @tindaValueHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valeur déclarée ({a})'**
+  String tindaValueHint(String a);
+
+  /// No description provided for @tindaWarned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement : un voyage a été annulé. Si cela se reproduit, ton badge Voyageur est suspendu.'**
+  String get tindaWarned;
+
+  /// No description provided for @tindaWeighedAtDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pesé au dépôt'**
+  String get tindaWeighedAtDeposit;
+
+  /// No description provided for @tindaWeighedAtHandover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une estimation suffit ; le colis est pesé à la remise.'**
+  String get tindaWeighedAtHandover;
+
+  /// No description provided for @tindaWeighedAtHandoverShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pesé à la remise'**
+  String get tindaWeighedAtHandoverShort;
+
+  /// No description provided for @tindaWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids'**
+  String get tindaWeight;
+
+  /// No description provided for @tindaWhatsLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qu\'il reste à faire'**
+  String get tindaWhatsLeft;
+
+  /// No description provided for @tindaWhoCarries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui transporte ?'**
+  String get tindaWhoCarries;
+
+  /// No description provided for @tindaWithCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le code de remise'**
+  String get tindaWithCode;
+
+  /// No description provided for @tindaWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire'**
+  String get tindaWrite;
+
+  /// No description provided for @tindaWriteTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire à {a}'**
+  String tindaWriteTo(String a);
+
+  /// No description provided for @tindaWrongCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code incorrect.'**
+  String get tindaWrongCode;
+
+  /// No description provided for @tindaYourFlight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton vol'**
+  String get tindaYourFlight;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

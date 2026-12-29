@@ -10,6 +10,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../honam/presentation/honam_screen.dart';
 import '../../modules/shared/module_ui.dart';
+import '../../tinda/presentation/tinda_entry.dart';
+import '../../tinda/presentation/tinda_providers.dart';
 import 'assime_sheets.dart';
 import 'product_editor.dart';
 
@@ -81,6 +83,17 @@ class _AssimePreviewScreenState extends ConsumerState<AssimePreviewScreen> {
         await Navigator.of(context).pushReplacement(
           MaterialPageRoute(
             builder: (_) => AssimeForbiddenScreen(title: widget.draft.name),
+          ),
+        );
+        return;
+      }
+      // TIN-K7 : Tinda ouvert, une annonce de kilos y est renvoyée. Fermé,
+      // le refus du lot 1 reste un simple message.
+      if (error.code == 'kilos_refused' &&
+          ref.read(tindaStatusProvider).valueOrNull != null) {
+        await Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+            builder: (_) => TindaAssimeRefusalScreen(title: widget.draft.name),
           ),
         );
         return;

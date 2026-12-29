@@ -37,6 +37,7 @@ import '../../settings/presentation/linked_devices_screen.dart';
 import '../../settings/presentation/notifications_settings_screen.dart';
 import '../../settings/presentation/privacy_settings_screen.dart';
 import '../../settings/presentation/storage_settings_screen.dart';
+import '../../tinda/presentation/tinda_entry.dart';
 import '../../../core/widgets/pokou_icon.dart';
 import '../../messaging/starred/starred_messages.dart';
 
@@ -216,6 +217,9 @@ class MoreScreen extends ConsumerWidget {
         // Rendez-vous 0c · « Espace médecin » : seulement sur un compte ouvert
         // par un commercial Pokou, et quand Honam Médecin est ouvert.
         if (!minor && !lot1) const DoctorSpacePlusCard(),
+        // TIN-0 et TIN-P0 · Tinda, entre Pokou certifié et Win Pokou : rien
+        // tant que le module est fermé (lot 2), ni pour un mineur.
+        if (!minor && !lot1) const TindaPlusCards(),
 
         // COU-28 · Le support a refusé une pièce ou demandé un document : la
         // carte passe en orange et ouvre le dossier à reprendre.

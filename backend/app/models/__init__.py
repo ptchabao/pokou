@@ -272,3 +272,14 @@ from app.models.medecin import (  # noqa: F401,E402
     MedecinDoctor,
     MedecinDoctorPiece,
 )
+from app.models.tinda import (  # noqa: F401,E402
+    TindaAlert,
+    TindaBooking,
+    TindaBookingEvent,
+    TindaCarrier,
+    TindaIncident,
+    TindaOffer,
+    TindaPayout,
+    TindaTravelerBadge,
+    TindaTravelerRecord,
+)

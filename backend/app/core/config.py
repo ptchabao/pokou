@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     apple_bundle_id: str = "com.pokou.pokou"
     iap_product_certified_monthly: str = "com.pokou.certified.monthly"
     iap_product_certified_yearly: str = "com.pokou.certified.yearly"
+    #: Badge Pokou certifié Voyageur (Tinda, IPH-4) : achat non renouvelable.
+    iap_product_tinda_badge: str = "com.pokou.tinda.traveler_badge"
 
     # Security
     secret_key: str = WEAK_DEFAULT_SECRET_KEY

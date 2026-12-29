@@ -33,6 +33,7 @@ ALL = {
     "accounting.view", "accounting.entry", "accounting.validate", "accounting.close", "accounting.settings",
     "projects.view", "projects.manage", "projects.finance",
     "pilotage.view", "pilotage.manage",
+    "tinda.view", "tinda.manage",
 }
 
 #: Ce que chaque permission autorise, regroupé comme dans la console.
@@ -50,6 +51,8 @@ PERMISSION_CATALOG = [
                        ("medecin.manage", "Ouvrir ou désactiver l'agenda d'un médecin, verser des pièces, liens de paiement")]),
     ("Assimé", [("assime.view", "Voir les annonces"), ("assime.manage", "Modérer les annonces")]),
     ("Pokou certifié", [("certified.view", "Voir les dossiers"), ("certified.manage", "Valider ou refuser les dossiers")]),
+    ("Tinda", [("tinda.view", "Voir badges Voyageur, transporteurs, offres, colis, séquestres et incidents"),
+               ("tinda.manage", "Valider les badges, ouvrir les transporteurs, rembourser, verser, suspendre")]),
     ("Contenus", [("banners.view", "Voir les bannières"), ("banners.manage", "Gérer les bannières"),
                   ("modules.manage", "Ouvrir ou fermer les modules"),
                   ("griot.view", "Voir les séries Griot"), ("griot.manage", "Gérer les séries et épisodes Griot")]),
@@ -79,7 +82,7 @@ ROLE_PERMISSIONS = {
         "reports.view", "reports.manage", "kory.view", "honam.view",
         "assime.view", "certified.view", "banners.view", "griot.view", "countries.view",
         "honam.manage", "audit.view", "otp.view", "otp.manage",
-        "medecin.view",
+        "medecin.view", "tinda.view",
     },
     UserRole.AI_OPERATOR: {
         "dashboard.view", "reports.view", "assime.view", "assime.manage",
@@ -89,7 +92,7 @@ ROLE_PERMISSIONS = {
     UserRole.VIEWER: {
         "dashboard.view", "users.view", "kory.view", "honam.view", "reports.view",
         "assime.view", "certified.view", "team.view", "banners.view", "griot.view",
-        "countries.view", "projects.view",
+        "countries.view", "projects.view", "tinda.view",
     },
     UserRole.USER: set(),
 }
