@@ -12707,5 +12707,694 @@
         "type": "int"
       }
     }
-  }
+  },
+  "livraisonAbsentInfo": "Absente ? {name} attend 10 minutes et t'appelle deux fois, puis rapporte l'article. L'aller et le retour restent à ta charge.",
+  "@livraisonAbsentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAbsentRuleAssime": "Après 10 minutes et deux appels, tu peux repartir. Tu es payé pour l'aller et pour le retour, l'article revient à {shop} et {buyer} est remboursée du reste.",
+  "@livraisonAbsentRuleAssime": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAbsentRuleColis": "Après 10 minutes et deux appels, tu peux repartir et rapporter le colis : tu es payé pour la course.",
+  "livraisonAccept": "Accepter",
+  "livraisonAck": "Mon colis ne contient rien d'interdit, et je l'emballe avant l'arrivée du coursier.",
+  "livraisonAfterPickup": "{km} km après le retrait",
+  "@livraisonAfterPickup": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAgreedOnce": "Une seule fois par discussion : l'acheteuse choisit ensuite de se retrouver ou de faire livrer.",
+  "livraisonAgreedPrice": "Prix convenu : {price}",
+  "@livraisonAgreedPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAgreedSellerBoth": "L'acheteuse peut se retrouver avec toi ou faire livrer.",
+  "livraisonAgreedSellerHand": "Remise en main propre : active Honam Livraison dans ton annonce pour proposer la livraison.",
+  "livraisonAllGood": "Tout est conforme",
+  "livraisonAllRidesCount": "Toutes courses confondues",
+  "livraisonAlreadyPaid": "Déjà payée par {payer} : la somme est bloquée et t'est versée quand {recipient} te donne son code.",
+  "@livraisonAlreadyPaid": {
+    "placeholders": {
+      "payer": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAnswerIn30": "Réponds dans 30 secondes",
+  "livraisonArrivedTitle": "Ton article est arrivé",
+  "livraisonArrivesIn": "{name} arrive dans {minutes} min environ",
+  "@livraisonArrivesIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonAskCode": "Code de livraison donné par {name}",
+  "@livraisonAskCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAskPickupCode": "Code de retrait donné par la vendeuse",
+  "livraisonAssimeOrderTitle": "Faire livrer l'article",
+  "livraisonAssimeRefuseInfo": "Article différent de l'annonce ? Refuse-le devant le coursier : tu es remboursée, et la boutique paie la course.",
+  "livraisonAssimeSecure": "Paiement sécurisé : l'argent reste bloqué chez notre prestataire de paiement agréé. {shop} et le coursier sont payés quand tu donnes ton code, après avoir vérifié l'article.",
+  "@livraisonAssimeSecure": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonAtHome": "chez toi",
+  "livraisonAtPickup": "Tu es chez {name}, à {address}. Vérifie avant de partir : une fois le colis récupéré, il est sous ta responsabilité.",
+  "@livraisonAtPickup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonBeforeLeaving": "Avant de partir",
+  "livraisonCall": "Appeler",
+  "livraisonCallDone": "sans réponse",
+  "livraisonCallN": "Appel {n}",
+  "@livraisonCallN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonCallName": "Appeler {name}",
+  "@livraisonCallName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCallToDo": "à passer",
+  "livraisonCancel": "Annuler l'envoi",
+  "livraisonCancelRequest": "Annuler la demande",
+  "livraisonCardAssime": "Livraison · achat Assimé, {title}",
+  "@livraisonCardAssime": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCardFor": "Livraison · colis pour {name}",
+  "@livraisonCardFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCardFrom": "Livraison · colis de {name}",
+  "@livraisonCardFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCheckCourier": "Je vérifie le nom et la photo du coursier dans Pokou.",
+  "livraisonChipAssime": "Honam Livraison · achat Assimé",
+  "livraisonChipColis": "Honam Livraison · colis {size}",
+  "@livraisonChipColis": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonChoose": "Valider",
+  "livraisonChosen": "Choisi",
+  "livraisonCodeOnlyInHand": "Ne demande le code qu'une fois le colis remis en main propre.",
+  "livraisonConfirmPosition": "Confirmer ma position",
+  "livraisonConfirmPositionBody": "Confirme où tu te trouves pour que le coursier te trouve. Seul lui verra ta position, jusqu'à la remise.",
+  "livraisonContentHint": "Vêtements, livres…",
+  "livraisonContinue": "Continuer",
+  "livraisonCourierAtDoor": "{name} est devant chez toi",
+  "@livraisonCourierAtDoor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCourierMayCheck": "Le coursier peut demander à voir le contenu.",
+  "livraisonCourierMyRides": "Mes colis et achats en cours",
+  "livraisonCourierPaidOnCode": "Course terminée : {amount} te sont dus, versés par le prestataire de paiement.",
+  "@livraisonCourierPaidOnCode": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCourierTypesSummary": "Ordonnances, colis, achats · ce mois : {colis} colis, {assime} achats, {total}",
+  "@livraisonCourierTypesSummary": {
+    "placeholders": {
+      "colis": {
+        "type": "int"
+      },
+      "assime": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCourierTypesTitle": "Courses que tu acceptes",
+  "livraisonCourierVerified": "coursier vérifié",
+  "livraisonCourseHeld": "Course déjà payée : {amount} bloqués pour toi, versés quand {name} te donne son code.",
+  "@livraisonCourseHeld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonCourseLabel": "Course",
+  "livraisonCourseTier": "Course · tranche {from} à {to} km",
+  "@livraisonCourseTier": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonCreditRule": "1 crédit par course, 2 au-delà de 10 km.",
+  "livraisonCredits": "{count, plural, =1{1 crédit} other{{count} crédits}}",
+  "@livraisonCredits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonDeclareAbsent": "Déclarer l'absence",
+  "livraisonDeclareAbsentIn": "Déclarer l'absence · dans {time}",
+  "@livraisonDeclareAbsentIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonDeliverIt": "Faire livrer",
+  "livraisonDeliveredTitle": "Colis livré",
+  "livraisonDeliveredTo": "Colis livré à {name}",
+  "@livraisonDeliveredTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonDeliveryTo": "Livraison chez {name}",
+  "@livraisonDeliveryTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonDropoffLine": "Livraison : {name}",
+  "@livraisonDropoffLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonEarningsByType": "{pharmacy} ordonnances · {colis} colis · {assime} achats",
+  "@livraisonEarningsByType": {
+    "placeholders": {
+      "pharmacy": {
+        "type": "int"
+      },
+      "colis": {
+        "type": "int"
+      },
+      "assime": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonEndCancelled": "Envoi annulé. Si tu avais payé, tu es remboursé.",
+  "livraisonEndRefusedDelivery": "L'article a été refusé : il repart à la boutique, l'acheteuse est remboursée.",
+  "livraisonEndRefusedPickup": "Le coursier a refusé le colis au retrait. L'argent retenu t'est remboursé.",
+  "livraisonEndReturned": "Le destinataire était absent : l'article revient au point de retrait, le reste est remboursé.",
+  "livraisonEtaMinutes": "arrivée dans {minutes} min",
+  "@livraisonEtaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonForYouTitle": "Un colis pour toi",
+  "livraisonForbiddenIntro": "Le coursier peut demander à voir le contenu et refuser un colis. Un refus pour contenu interdit compte comme un signalement.",
+  "livraisonForbiddenTitle": "Ce qu'on ne livre pas",
+  "livraisonFromYou": "à {km} km de toi",
+  "@livraisonFromYou": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonGiveCodeNow": "Donne maintenant ton code au coursier.",
+  "livraisonGiveCodeOnlyInHand": "Donne ce code seulement quand le colis est entre tes mains.",
+  "livraisonGivesCodeInHand": "Il le donne au coursier, colis en main",
+  "livraisonHandOnly": "En main propre seulement",
+  "livraisonHandOnlySub": "Rencontre dans un lieu public",
+  "livraisonHandOrDelivery": "En main propre ou par Honam Livraison",
+  "livraisonHandOrDeliverySub": "L'acheteur peut faire livrer, à ses frais",
+  "livraisonHowWasIt": "Comment s'est passée la course ?",
+  "livraisonIncidentBehaviour": "Comportement du coursier",
+  "livraisonIncidentDamaged": "Colis abîmé",
+  "livraisonIncidentLate": "Grand retard",
+  "livraisonIncidentNotDelivered": "Colis non remis",
+  "livraisonIncidentOther": "Autre",
+  "livraisonIncidentSent": "Merci : le support de Pokou s'en occupe.",
+  "livraisonItemLine": "Article, {shop}",
+  "@livraisonItemLine": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonItemReady": "Article prêt",
+  "livraisonKindAssime": "Achat Assimé",
+  "livraisonKindColis": "Colis {size}",
+  "@livraisonKindColis": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonKm": "{km} km",
+  "@livraisonKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonLandmarkHint": "Repère : portail bleu face au kiosque",
+  "livraisonLargeLine": "Grand colis",
+  "livraisonLocating": "Recherche de ta position…",
+  "livraisonMedicineTitle": "Pas de médicaments",
+  "livraisonMedicineWarning": "Médicaments : passe par Honam Pharmacie. Honam Livraison ne transporte pas de médicaments.",
+  "livraisonMeet": "Se retrouver",
+  "livraisonMeetInfo": "En main propre, rien ne change : vous vous retrouvez, sans commission.",
+  "livraisonMonthEarnings": "Gains du mois",
+  "livraisonMyPosition": "Ma position",
+  "livraisonName": "Honam Livraison",
+  "livraisonNewAssimeRide": "Nouvelle course · achat Assimé",
+  "livraisonNewColisRide": "Nouvelle course · colis",
+  "livraisonNewRide": "Nouvelle course",
+  "livraisonNoAnimals": "Animaux vivants",
+  "livraisonNoAnswerTitle": "{name} ne répond pas",
+  "@livraisonNoAnswerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonNoCourier": "Personne n'a accepté en 10 minutes. Réessaie, ou annule sans frais : tu es remboursé.",
+  "livraisonNoFood": "Plats et produits frais",
+  "livraisonNoFoodSub": "Pas dans ce premier lot",
+  "livraisonNoGas": "Gaz et produits inflammables",
+  "livraisonNoGasSub": "Bouteilles de gaz, carburant",
+  "livraisonNoIllegal": "Tout ce que la loi interdit",
+  "livraisonNoIllegalSub": "Objets volés, contrefaçons, contenus pour adultes",
+  "livraisonNoMedicines": "Médicaments",
+  "livraisonNoMedicinesSub": "Seulement par Honam Pharmacie, avec une ordonnance",
+  "livraisonNoPosition": "Position indisponible : autorise la localisation",
+  "livraisonNoValuables": "Argent liquide, bijoux, papiers officiels",
+  "livraisonNoValuablesSub": "Pokou n'assure pas le contenu des colis",
+  "livraisonNoWeapons": "Armes, drogues, produits dangereux",
+  "livraisonNoWeaponsSub": "Gaz, carburant, produits inflammables",
+  "livraisonNothingForbidden": "Rien d'interdit. En cas de doute, demande à voir le contenu.",
+  "livraisonOfferTier": "Tranche {from} à {to} km · {credits, plural, =1{1 crédit} other{{credits} crédits}} de ton pack",
+  "@livraisonOfferTier": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "credits": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonOpenAndCheck": "Ouvre le colis devant lui et vérifie l'article.",
+  "livraisonOpenMaps": "Ouvrir dans les cartes",
+  "livraisonOtherAddress": "Choisir une autre adresse",
+  "livraisonOtherAddressHelp": "Le coursier vient à ta position actuelle ; précise l'adresse ici.",
+  "livraisonPackLine": "Pack {pack} : {left} crédits sur {total}",
+  "@livraisonPackLine": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonPackedWithName": "Je l'ai emballé, avec le nom de {name} dessus.",
+  "@livraisonPackedWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonPaidChip": "Livraison payée · voir",
+  "livraisonPaidHeld": "Payé : l'argent est bloqué jusqu'au code",
+  "livraisonPaidTitle": "Livraison payée",
+  "livraisonPaidTo": "Versée à {name} à la remise du code",
+  "@livraisonPaidTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonPaidToCourierOnCode": "Versé au coursier à la remise du code",
+  "livraisonParcelFor": "Colis pour {name}",
+  "@livraisonParcelFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonParcelTitle": "Ton colis",
+  "livraisonPass": "Passer",
+  "livraisonPayAmount": "Payer {amount}",
+  "@livraisonPayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonPayCard": "Carte bancaire",
+  "livraisonPayMobileMoney": "Compte Mobile Money",
+  "livraisonPayMobileMoneySub": "Flooz, T-Money, Moov Africa…",
+  "livraisonPayerMe": "Moi, maintenant",
+  "livraisonPayerRecipient": "{name}, avant le départ du coursier",
+  "@livraisonPayerRecipient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonPayerRecipientSub": "Il reçoit une demande de paiement",
+  "livraisonPickedUp": "Colis récupéré",
+  "livraisonPickupAt": "Retrait chez {name}",
+  "@livraisonPickupAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonPickupCode": "Code de retrait, à donner au coursier",
+  "livraisonPickupCodeSub": "Il le saisit en prenant l'article : tu as la preuve qu'il l'a reçu.",
+  "livraisonPickupLandmark": "Repère de retrait",
+  "livraisonPickupLandmarkSub": "Visible du coursier seulement",
+  "livraisonPickupLine": "Retrait : {name}",
+  "@livraisonPickupLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonPokouContact": "Autre contact Pokou",
+  "livraisonPositionConfirmed": "Tu as confirmé l'adresse de livraison. Seul le coursier voit ta position, jusqu'à la remise.",
+  "livraisonPositionRecorded": "Tu es devant chez lui ; ta position est enregistrée.",
+  "livraisonProblem": "Un problème avec ce colis ?",
+  "livraisonRatingNote": "La note reste anonyme pour {name}. Trois défauts de livraison suspendent un coursier, comme pour Honam Pharmacie.",
+  "@livraisonRatingNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonReceives": "{name} reçoit",
+  "@livraisonReceives": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonRecipientConfirms": "Il confirme sa position",
+  "livraisonRecipientHasCode": "{name} a le code de livraison",
+  "@livraisonRecipientHasCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonRecipientInfo": "{name} reçoit un message : il confirme où il se trouve et garde le code de livraison. Sans Pokou, il reçoit un SMS.",
+  "@livraisonRecipientInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonRecipientName": "Nom du destinataire",
+  "livraisonRecipientNoAnswer": "{name} ne répond pas",
+  "@livraisonRecipientNoAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonRecipientPhone": "Numéro du destinataire",
+  "livraisonRefuseForbidden": "Contenu interdit",
+  "livraisonRefuseItem": "Refuser l'article",
+  "livraisonRefuseItemBody": "L'article repart à la boutique avec le coursier. Tu es remboursée, et la boutique paie la course.",
+  "livraisonRefuseNotShown": "Refus de montrer le contenu",
+  "livraisonRefusePackaging": "Mal emballé",
+  "livraisonRefuseParcel": "Refuser le colis",
+  "livraisonRefuseParcelBody": "Trop grand, mal emballé, contenu interdit ou refus de montrer le contenu. Le refus ne compte pas comme un défaut pour toi.",
+  "livraisonRefuseTooBig": "Trop grand pour la moto",
+  "livraisonRefuseWithReason": "Refuser avec un motif",
+  "livraisonRelayedCallNote": "Appel relayé par Pokou : ton numéro reste masqué. Ta position n'est plus partagée depuis le retrait.",
+  "livraisonRemiseHandNote": "En main propre, rien ne change : pas de commission, et l'acheteur paie en voyant l'article.",
+  "livraisonRemiseSaved": "Remise enregistrée",
+  "livraisonRemiseSecure": "Avec Honam Livraison, l'acheteur paie à la commande. L'argent reste bloqué chez notre prestataire de paiement agréé et t'est versé dès qu'il donne son code, moins 10 % de commission Pokou et les frais de paiement.",
+  "livraisonRemiseSub": "En main propre, ou aussi par Honam Livraison",
+  "livraisonRemiseTitle": "Remise de l'article",
+  "livraisonReportProblem": "Signaler un problème",
+  "livraisonRetry": "Réessayer",
+  "livraisonReturnBody": "Rapporte l'article chez {name}. Tu es payé pour l'aller et pour le retour.",
+  "@livraisonReturnBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonReturnTitle": "Retour de l'article",
+  "livraisonReturnedButton": "Article rendu",
+  "livraisonRidesYouAccept": "Courses que tu acceptes",
+  "livraisonSave": "Enregistrer",
+  "livraisonSearchingBody": "La course est proposée d'abord au plus proche, il a 30 secondes pour répondre.",
+  "livraisonSearchingHead": "On cherche un coursier",
+  "livraisonSearchingTitle": "Recherche en cours",
+  "livraisonSecureNotice": "Paiement sécurisé : l'argent reste bloqué chez notre prestataire de paiement agréé. Le coursier est payé quand {name} donne son code ; sinon, tu es remboursé.",
+  "@livraisonSecureNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonSecurePayment": "Paiement sécurisé",
+  "livraisonSeeDelivery": "Voir la livraison",
+  "livraisonSellerHeld": "{buyer} a payé. {held} sont bloqués pour toi : tu reçois {receives} dès qu'elle donne son code (le prix moins 10 % de commission, {commission}, et {fees} de frais de paiement).",
+  "@livraisonSellerHeld": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "held": {
+        "type": "String"
+      },
+      "receives": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      },
+      "fees": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonSendRating": "Envoyer la note",
+  "livraisonSendTitle": "Faire livrer un colis",
+  "livraisonSendsYou": "{name} t'envoie un colis {size}",
+  "@livraisonSendsYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonServiceFee": "Frais de service",
+  "livraisonSetAgreedPrice": "Poser le prix convenu",
+  "livraisonSizeLarge": "grand",
+  "livraisonSizeLargeSub": "Carton qui tient sur la moto",
+  "livraisonSizeLargeTitle": "Grand",
+  "livraisonSizeMatches": "La taille correspond : colis {size}, il tient sur la moto.",
+  "@livraisonSizeMatches": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonSizeMedium": "moyen",
+  "livraisonSizeMediumSub": "Sac ou carton à chaussures",
+  "livraisonSizeMediumTitle": "Moyen",
+  "livraisonSizeSmall": "petit",
+  "livraisonSizeSmallSub": "Tient dans une main : enveloppe, téléphone, clés",
+  "livraisonSizeSmallTitle": "Petit",
+  "livraisonStAssigned": "Coursier en route",
+  "livraisonStAwaitingPayment": "À payer",
+  "livraisonStAwaitingRecipient": "Position du destinataire",
+  "livraisonStCancelled": "Annulé",
+  "livraisonStDelivered": "Livré",
+  "livraisonStPickedUp": "En route",
+  "livraisonStRefusedDelivery": "Article refusé",
+  "livraisonStRefusedPickup": "Refusé au retrait",
+  "livraisonStReturned": "Revenu au retrait",
+  "livraisonStReturning": "Retour en cours",
+  "livraisonStSearching": "Recherche d'un coursier",
+  "livraisonStepOf": "Honam Livraison · étape {step} sur {total}",
+  "@livraisonStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "livraisonStepParcel": "Colis",
+  "livraisonStepPayment": "Paiement",
+  "livraisonStepRoute": "Trajet",
+  "livraisonSummaryTitle": "Récapitulatif",
+  "livraisonTenMinutes": "Si personne n'accepte en 10 min, on te propose de réessayer ou d'annuler, sans frais.",
+  "livraisonTileDelivery": "Livraison",
+  "livraisonTileDeliverySub": "Faire livrer un colis",
+  "livraisonTilePharmacy": "Pharmacie",
+  "livraisonTilePharmacySub": "Envoyer une ordonnance",
+  "livraisonTotal": "Total",
+  "livraisonTrackDelivered": "Livré",
+  "livraisonTrackOnTheWay": "En route",
+  "livraisonTrackPaid": "Payé",
+  "livraisonTrackPicked": "Retiré",
+  "livraisonTypeAssime": "Honam Livraison · achats Assimé",
+  "livraisonTypeAssimeSub": "Payés d'avance, versés à la remise du code",
+  "livraisonTypeColis": "Honam Livraison · colis",
+  "livraisonTypeColisSub": "Entre deux personnes, dans ta ville",
+  "livraisonTypeNumber": "Saisir un numéro",
+  "livraisonTypePharmacy": "Honam Pharmacie",
+  "livraisonTypePharmacySub": "Ordonnances, toujours proposées en premier",
+  "livraisonUnderstood": "J'ai compris",
+  "livraisonValidateCode": "Valider le code",
+  "livraisonValuablesNote": "Pour un objet de valeur, remets-le toi-même : Pokou organise le transport mais n'assure pas le contenu.",
+  "livraisonWaitingPositionPokou": "{name} a reçu un message : le prix se fixe dès qu'il confirme où il se trouve.",
+  "@livraisonWaitingPositionPokou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonWaitingPositionSms": "{name} a reçu un SMS avec un lien : le prix se fixe dès qu'il confirme où il se trouve.",
+  "@livraisonWaitingPositionSms": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "livraisonWhatInside": "Ce qu'il contient",
+  "livraisonWherePickup": "Où récupérer le colis ?",
+  "livraisonWhichSize": "Quelle taille ?",
+  "livraisonWhoPays": "Qui paie ?",
+  "livraisonWhoReceives": "À qui le remettre ?",
+  "livraisonYourCodeIfOk": "Ton code, à donner si tout est conforme"
 }

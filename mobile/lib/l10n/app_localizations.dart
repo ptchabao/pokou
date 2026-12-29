@@ -33232,6 +33232,1518 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'{count} réponses au plus'**
   String watchRepliesMax(int count);
+
+  /// No description provided for @livraisonAbsentInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absente ? {name} attend 10 minutes et t\'appelle deux fois, puis rapporte l\'article. L\'aller et le retour restent à ta charge.'**
+  String livraisonAbsentInfo(String name);
+
+  /// No description provided for @livraisonAbsentRuleAssime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après 10 minutes et deux appels, tu peux repartir. Tu es payé pour l\'aller et pour le retour, l\'article revient à {shop} et {buyer} est remboursée du reste.'**
+  String livraisonAbsentRuleAssime(String shop, String buyer);
+
+  /// No description provided for @livraisonAbsentRuleColis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après 10 minutes et deux appels, tu peux repartir et rapporter le colis : tu es payé pour la course.'**
+  String get livraisonAbsentRuleColis;
+
+  /// No description provided for @livraisonAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get livraisonAccept;
+
+  /// No description provided for @livraisonAck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon colis ne contient rien d\'interdit, et je l\'emballe avant l\'arrivée du coursier.'**
+  String get livraisonAck;
+
+  /// No description provided for @livraisonAfterPickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} km après le retrait'**
+  String livraisonAfterPickup(String km);
+
+  /// No description provided for @livraisonAgreedOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule fois par discussion : l\'acheteuse choisit ensuite de se retrouver ou de faire livrer.'**
+  String get livraisonAgreedOnce;
+
+  /// No description provided for @livraisonAgreedPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix convenu : {price}'**
+  String livraisonAgreedPrice(String price);
+
+  /// No description provided for @livraisonAgreedSellerBoth.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'acheteuse peut se retrouver avec toi ou faire livrer.'**
+  String get livraisonAgreedSellerBoth;
+
+  /// No description provided for @livraisonAgreedSellerHand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise en main propre : active Honam Livraison dans ton annonce pour proposer la livraison.'**
+  String get livraisonAgreedSellerHand;
+
+  /// No description provided for @livraisonAllGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est conforme'**
+  String get livraisonAllGood;
+
+  /// No description provided for @livraisonAllRidesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes courses confondues'**
+  String get livraisonAllRidesCount;
+
+  /// No description provided for @livraisonAlreadyPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà payée par {payer} : la somme est bloquée et t\'est versée quand {recipient} te donne son code.'**
+  String livraisonAlreadyPaid(String payer, String recipient);
+
+  /// No description provided for @livraisonAnswerIn30.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponds dans 30 secondes'**
+  String get livraisonAnswerIn30;
+
+  /// No description provided for @livraisonArrivedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton article est arrivé'**
+  String get livraisonArrivedTitle;
+
+  /// No description provided for @livraisonArrivesIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} arrive dans {minutes} min environ'**
+  String livraisonArrivesIn(String name, int minutes);
+
+  /// No description provided for @livraisonAskCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de livraison donné par {name}'**
+  String livraisonAskCode(String name);
+
+  /// No description provided for @livraisonAskPickupCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de retrait donné par la vendeuse'**
+  String get livraisonAskPickupCode;
+
+  /// No description provided for @livraisonAssimeOrderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire livrer l\'article'**
+  String get livraisonAssimeOrderTitle;
+
+  /// No description provided for @livraisonAssimeRefuseInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Article différent de l\'annonce ? Refuse-le devant le coursier : tu es remboursée, et la boutique paie la course.'**
+  String get livraisonAssimeRefuseInfo;
+
+  /// No description provided for @livraisonAssimeSecure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement sécurisé : l\'argent reste bloqué chez notre prestataire de paiement agréé. {shop} et le coursier sont payés quand tu donnes ton code, après avoir vérifié l\'article.'**
+  String livraisonAssimeSecure(String shop);
+
+  /// No description provided for @livraisonAtHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'chez toi'**
+  String get livraisonAtHome;
+
+  /// No description provided for @livraisonAtPickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es chez {name}, à {address}. Vérifie avant de partir : une fois le colis récupéré, il est sous ta responsabilité.'**
+  String livraisonAtPickup(String name, String address);
+
+  /// No description provided for @livraisonBeforeLeaving.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant de partir'**
+  String get livraisonBeforeLeaving;
+
+  /// No description provided for @livraisonCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get livraisonCall;
+
+  /// No description provided for @livraisonCallDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'sans réponse'**
+  String get livraisonCallDone;
+
+  /// No description provided for @livraisonCallN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel {n}'**
+  String livraisonCallN(int n);
+
+  /// No description provided for @livraisonCallName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler {name}'**
+  String livraisonCallName(String name);
+
+  /// No description provided for @livraisonCallToDo.
+  ///
+  /// In fr, this message translates to:
+  /// **'à passer'**
+  String get livraisonCallToDo;
+
+  /// No description provided for @livraisonCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler l\'envoi'**
+  String get livraisonCancel;
+
+  /// No description provided for @livraisonCancelRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la demande'**
+  String get livraisonCancelRequest;
+
+  /// No description provided for @livraisonCardAssime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison · achat Assimé, {title}'**
+  String livraisonCardAssime(String title);
+
+  /// No description provided for @livraisonCardFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison · colis pour {name}'**
+  String livraisonCardFor(String name);
+
+  /// No description provided for @livraisonCardFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison · colis de {name}'**
+  String livraisonCardFrom(String name);
+
+  /// No description provided for @livraisonCheckCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je vérifie le nom et la photo du coursier dans Pokou.'**
+  String get livraisonCheckCourier;
+
+  /// No description provided for @livraisonChipAssime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Livraison · achat Assimé'**
+  String get livraisonChipAssime;
+
+  /// No description provided for @livraisonChipColis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Livraison · colis {size}'**
+  String livraisonChipColis(String size);
+
+  /// No description provided for @livraisonChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get livraisonChoose;
+
+  /// No description provided for @livraisonChosen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisi'**
+  String get livraisonChosen;
+
+  /// No description provided for @livraisonCodeOnlyInHand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne demande le code qu\'une fois le colis remis en main propre.'**
+  String get livraisonCodeOnlyInHand;
+
+  /// No description provided for @livraisonConfirmPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer ma position'**
+  String get livraisonConfirmPosition;
+
+  /// No description provided for @livraisonConfirmPositionBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirme où tu te trouves pour que le coursier te trouve. Seul lui verra ta position, jusqu\'à la remise.'**
+  String get livraisonConfirmPositionBody;
+
+  /// No description provided for @livraisonContentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vêtements, livres…'**
+  String get livraisonContentHint;
+
+  /// No description provided for @livraisonContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get livraisonContinue;
+
+  /// No description provided for @livraisonCourierAtDoor.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est devant chez toi'**
+  String livraisonCourierAtDoor(String name);
+
+  /// No description provided for @livraisonCourierMayCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coursier peut demander à voir le contenu.'**
+  String get livraisonCourierMayCheck;
+
+  /// No description provided for @livraisonCourierMyRides.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes colis et achats en cours'**
+  String get livraisonCourierMyRides;
+
+  /// No description provided for @livraisonCourierPaidOnCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course terminée : {amount} te sont dus, versés par le prestataire de paiement.'**
+  String livraisonCourierPaidOnCode(String amount);
+
+  /// No description provided for @livraisonCourierTypesSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordonnances, colis, achats · ce mois : {colis} colis, {assime} achats, {total}'**
+  String livraisonCourierTypesSummary(int colis, int assime, String total);
+
+  /// No description provided for @livraisonCourierTypesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses que tu acceptes'**
+  String get livraisonCourierTypesTitle;
+
+  /// No description provided for @livraisonCourierVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'coursier vérifié'**
+  String get livraisonCourierVerified;
+
+  /// No description provided for @livraisonCourseHeld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course déjà payée : {amount} bloqués pour toi, versés quand {name} te donne son code.'**
+  String livraisonCourseHeld(String amount, String name);
+
+  /// No description provided for @livraisonCourseLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course'**
+  String get livraisonCourseLabel;
+
+  /// No description provided for @livraisonCourseTier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course · tranche {from} à {to} km'**
+  String livraisonCourseTier(int from, int to);
+
+  /// No description provided for @livraisonCreditRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 crédit par course, 2 au-delà de 10 km.'**
+  String get livraisonCreditRule;
+
+  /// No description provided for @livraisonCredits.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 crédit} other{{count} crédits}}'**
+  String livraisonCredits(int count);
+
+  /// No description provided for @livraisonDeclareAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarer l\'absence'**
+  String get livraisonDeclareAbsent;
+
+  /// No description provided for @livraisonDeclareAbsentIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarer l\'absence · dans {time}'**
+  String livraisonDeclareAbsentIn(String time);
+
+  /// No description provided for @livraisonDeliverIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire livrer'**
+  String get livraisonDeliverIt;
+
+  /// No description provided for @livraisonDeliveredTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis livré'**
+  String get livraisonDeliveredTitle;
+
+  /// No description provided for @livraisonDeliveredTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis livré à {name}'**
+  String livraisonDeliveredTo(String name);
+
+  /// No description provided for @livraisonDeliveryTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison chez {name}'**
+  String livraisonDeliveryTo(String name);
+
+  /// No description provided for @livraisonDropoffLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison : {name}'**
+  String livraisonDropoffLine(String name);
+
+  /// No description provided for @livraisonEarningsByType.
+  ///
+  /// In fr, this message translates to:
+  /// **'{pharmacy} ordonnances · {colis} colis · {assime} achats'**
+  String livraisonEarningsByType(int pharmacy, int colis, int assime);
+
+  /// No description provided for @livraisonEndCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi annulé. Si tu avais payé, tu es remboursé.'**
+  String get livraisonEndCancelled;
+
+  /// No description provided for @livraisonEndRefusedDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'article a été refusé : il repart à la boutique, l\'acheteuse est remboursée.'**
+  String get livraisonEndRefusedDelivery;
+
+  /// No description provided for @livraisonEndRefusedPickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coursier a refusé le colis au retrait. L\'argent retenu t\'est remboursé.'**
+  String get livraisonEndRefusedPickup;
+
+  /// No description provided for @livraisonEndReturned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le destinataire était absent : l\'article revient au point de retrait, le reste est remboursé.'**
+  String get livraisonEndReturned;
+
+  /// No description provided for @livraisonEtaMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'arrivée dans {minutes} min'**
+  String livraisonEtaMinutes(int minutes);
+
+  /// No description provided for @livraisonForYouTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un colis pour toi'**
+  String get livraisonForYouTitle;
+
+  /// No description provided for @livraisonForbiddenIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coursier peut demander à voir le contenu et refuser un colis. Un refus pour contenu interdit compte comme un signalement.'**
+  String get livraisonForbiddenIntro;
+
+  /// No description provided for @livraisonForbiddenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qu\'on ne livre pas'**
+  String get livraisonForbiddenTitle;
+
+  /// No description provided for @livraisonFromYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {km} km de toi'**
+  String livraisonFromYou(String km);
+
+  /// No description provided for @livraisonGiveCodeNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donne maintenant ton code au coursier.'**
+  String get livraisonGiveCodeNow;
+
+  /// No description provided for @livraisonGiveCodeOnlyInHand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donne ce code seulement quand le colis est entre tes mains.'**
+  String get livraisonGiveCodeOnlyInHand;
+
+  /// No description provided for @livraisonGivesCodeInHand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il le donne au coursier, colis en main'**
+  String get livraisonGivesCodeInHand;
+
+  /// No description provided for @livraisonHandOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'En main propre seulement'**
+  String get livraisonHandOnly;
+
+  /// No description provided for @livraisonHandOnlySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rencontre dans un lieu public'**
+  String get livraisonHandOnlySub;
+
+  /// No description provided for @livraisonHandOrDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'En main propre ou par Honam Livraison'**
+  String get livraisonHandOrDelivery;
+
+  /// No description provided for @livraisonHandOrDeliverySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'acheteur peut faire livrer, à ses frais'**
+  String get livraisonHandOrDeliverySub;
+
+  /// No description provided for @livraisonHowWasIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment s\'est passée la course ?'**
+  String get livraisonHowWasIt;
+
+  /// No description provided for @livraisonIncidentBehaviour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comportement du coursier'**
+  String get livraisonIncidentBehaviour;
+
+  /// No description provided for @livraisonIncidentDamaged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis abîmé'**
+  String get livraisonIncidentDamaged;
+
+  /// No description provided for @livraisonIncidentLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand retard'**
+  String get livraisonIncidentLate;
+
+  /// No description provided for @livraisonIncidentNotDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis non remis'**
+  String get livraisonIncidentNotDelivered;
+
+  /// No description provided for @livraisonIncidentOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get livraisonIncidentOther;
+
+  /// No description provided for @livraisonIncidentSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci : le support de Pokou s\'en occupe.'**
+  String get livraisonIncidentSent;
+
+  /// No description provided for @livraisonItemLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Article, {shop}'**
+  String livraisonItemLine(String shop);
+
+  /// No description provided for @livraisonItemReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Article prêt'**
+  String get livraisonItemReady;
+
+  /// No description provided for @livraisonKindAssime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achat Assimé'**
+  String get livraisonKindAssime;
+
+  /// No description provided for @livraisonKindColis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis {size}'**
+  String livraisonKindColis(String size);
+
+  /// No description provided for @livraisonKm.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} km'**
+  String livraisonKm(String km);
+
+  /// No description provided for @livraisonLandmarkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repère : portail bleu face au kiosque'**
+  String get livraisonLandmarkHint;
+
+  /// No description provided for @livraisonLargeLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand colis'**
+  String get livraisonLargeLine;
+
+  /// No description provided for @livraisonLocating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche de ta position…'**
+  String get livraisonLocating;
+
+  /// No description provided for @livraisonMedicineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de médicaments'**
+  String get livraisonMedicineTitle;
+
+  /// No description provided for @livraisonMedicineWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médicaments : passe par Honam Pharmacie. Honam Livraison ne transporte pas de médicaments.'**
+  String get livraisonMedicineWarning;
+
+  /// No description provided for @livraisonMeet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se retrouver'**
+  String get livraisonMeet;
+
+  /// No description provided for @livraisonMeetInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'En main propre, rien ne change : vous vous retrouvez, sans commission.'**
+  String get livraisonMeetInfo;
+
+  /// No description provided for @livraisonMonthEarnings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gains du mois'**
+  String get livraisonMonthEarnings;
+
+  /// No description provided for @livraisonMyPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get livraisonMyPosition;
+
+  /// No description provided for @livraisonName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Livraison'**
+  String get livraisonName;
+
+  /// No description provided for @livraisonNewAssimeRide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle course · achat Assimé'**
+  String get livraisonNewAssimeRide;
+
+  /// No description provided for @livraisonNewColisRide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle course · colis'**
+  String get livraisonNewColisRide;
+
+  /// No description provided for @livraisonNewRide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle course'**
+  String get livraisonNewRide;
+
+  /// No description provided for @livraisonNoAnimals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Animaux vivants'**
+  String get livraisonNoAnimals;
+
+  /// No description provided for @livraisonNoAnswerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ne répond pas'**
+  String livraisonNoAnswerTitle(String name);
+
+  /// No description provided for @livraisonNoCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne n\'a accepté en 10 minutes. Réessaie, ou annule sans frais : tu es remboursé.'**
+  String get livraisonNoCourier;
+
+  /// No description provided for @livraisonNoFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plats et produits frais'**
+  String get livraisonNoFood;
+
+  /// No description provided for @livraisonNoFoodSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas dans ce premier lot'**
+  String get livraisonNoFoodSub;
+
+  /// No description provided for @livraisonNoGas.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gaz et produits inflammables'**
+  String get livraisonNoGas;
+
+  /// No description provided for @livraisonNoGasSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bouteilles de gaz, carburant'**
+  String get livraisonNoGasSub;
+
+  /// No description provided for @livraisonNoIllegal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout ce que la loi interdit'**
+  String get livraisonNoIllegal;
+
+  /// No description provided for @livraisonNoIllegalSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objets volés, contrefaçons, contenus pour adultes'**
+  String get livraisonNoIllegalSub;
+
+  /// No description provided for @livraisonNoMedicines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médicaments'**
+  String get livraisonNoMedicines;
+
+  /// No description provided for @livraisonNoMedicinesSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement par Honam Pharmacie, avec une ordonnance'**
+  String get livraisonNoMedicinesSub;
+
+  /// No description provided for @livraisonNoPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible : autorise la localisation'**
+  String get livraisonNoPosition;
+
+  /// No description provided for @livraisonNoValuables.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argent liquide, bijoux, papiers officiels'**
+  String get livraisonNoValuables;
+
+  /// No description provided for @livraisonNoValuablesSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou n\'assure pas le contenu des colis'**
+  String get livraisonNoValuablesSub;
+
+  /// No description provided for @livraisonNoWeapons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Armes, drogues, produits dangereux'**
+  String get livraisonNoWeapons;
+
+  /// No description provided for @livraisonNoWeaponsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gaz, carburant, produits inflammables'**
+  String get livraisonNoWeaponsSub;
+
+  /// No description provided for @livraisonNothingForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien d\'interdit. En cas de doute, demande à voir le contenu.'**
+  String get livraisonNothingForbidden;
+
+  /// No description provided for @livraisonOfferTier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tranche {from} à {to} km · {credits, plural, =1{1 crédit} other{{credits} crédits}} de ton pack'**
+  String livraisonOfferTier(int from, int to, int credits);
+
+  /// No description provided for @livraisonOpenAndCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre le colis devant lui et vérifie l\'article.'**
+  String get livraisonOpenAndCheck;
+
+  /// No description provided for @livraisonOpenMaps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir dans les cartes'**
+  String get livraisonOpenMaps;
+
+  /// No description provided for @livraisonOtherAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une autre adresse'**
+  String get livraisonOtherAddress;
+
+  /// No description provided for @livraisonOtherAddressHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coursier vient à ta position actuelle ; précise l\'adresse ici.'**
+  String get livraisonOtherAddressHelp;
+
+  /// No description provided for @livraisonPackLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pack {pack} : {left} crédits sur {total}'**
+  String livraisonPackLine(String pack, int left, int total);
+
+  /// No description provided for @livraisonPackedWithName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je l\'ai emballé, avec le nom de {name} dessus.'**
+  String livraisonPackedWithName(String name);
+
+  /// No description provided for @livraisonPaidChip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison payée · voir'**
+  String get livraisonPaidChip;
+
+  /// No description provided for @livraisonPaidHeld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé : l\'argent est bloqué jusqu\'au code'**
+  String get livraisonPaidHeld;
+
+  /// No description provided for @livraisonPaidTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison payée'**
+  String get livraisonPaidTitle;
+
+  /// No description provided for @livraisonPaidTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versée à {name} à la remise du code'**
+  String livraisonPaidTo(String name);
+
+  /// No description provided for @livraisonPaidToCourierOnCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé au coursier à la remise du code'**
+  String get livraisonPaidToCourierOnCode;
+
+  /// No description provided for @livraisonParcelFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis pour {name}'**
+  String livraisonParcelFor(String name);
+
+  /// No description provided for @livraisonParcelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton colis'**
+  String get livraisonParcelTitle;
+
+  /// No description provided for @livraisonPass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get livraisonPass;
+
+  /// No description provided for @livraisonPayAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer {amount}'**
+  String livraisonPayAmount(String amount);
+
+  /// No description provided for @livraisonPayCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte bancaire'**
+  String get livraisonPayCard;
+
+  /// No description provided for @livraisonPayMobileMoney.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mobile Money'**
+  String get livraisonPayMobileMoney;
+
+  /// No description provided for @livraisonPayMobileMoneySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Flooz, T-Money, Moov Africa…'**
+  String get livraisonPayMobileMoneySub;
+
+  /// No description provided for @livraisonPayerMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moi, maintenant'**
+  String get livraisonPayerMe;
+
+  /// No description provided for @livraisonPayerRecipient.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name}, avant le départ du coursier'**
+  String livraisonPayerRecipient(String name);
+
+  /// No description provided for @livraisonPayerRecipientSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il reçoit une demande de paiement'**
+  String get livraisonPayerRecipientSub;
+
+  /// No description provided for @livraisonPickedUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis récupéré'**
+  String get livraisonPickedUp;
+
+  /// No description provided for @livraisonPickupAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait chez {name}'**
+  String livraisonPickupAt(String name);
+
+  /// No description provided for @livraisonPickupCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de retrait, à donner au coursier'**
+  String get livraisonPickupCode;
+
+  /// No description provided for @livraisonPickupCodeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il le saisit en prenant l\'article : tu as la preuve qu\'il l\'a reçu.'**
+  String get livraisonPickupCodeSub;
+
+  /// No description provided for @livraisonPickupLandmark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repère de retrait'**
+  String get livraisonPickupLandmark;
+
+  /// No description provided for @livraisonPickupLandmarkSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible du coursier seulement'**
+  String get livraisonPickupLandmarkSub;
+
+  /// No description provided for @livraisonPickupLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait : {name}'**
+  String livraisonPickupLine(String name);
+
+  /// No description provided for @livraisonPokouContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre contact Pokou'**
+  String get livraisonPokouContact;
+
+  /// No description provided for @livraisonPositionConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as confirmé l\'adresse de livraison. Seul le coursier voit ta position, jusqu\'à la remise.'**
+  String get livraisonPositionConfirmed;
+
+  /// No description provided for @livraisonPositionRecorded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es devant chez lui ; ta position est enregistrée.'**
+  String get livraisonPositionRecorded;
+
+  /// No description provided for @livraisonProblem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un problème avec ce colis ?'**
+  String get livraisonProblem;
+
+  /// No description provided for @livraisonRatingNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La note reste anonyme pour {name}. Trois défauts de livraison suspendent un coursier, comme pour Honam Pharmacie.'**
+  String livraisonRatingNote(String name);
+
+  /// No description provided for @livraisonReceives.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} reçoit'**
+  String livraisonReceives(String name);
+
+  /// No description provided for @livraisonRecipientConfirms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il confirme sa position'**
+  String get livraisonRecipientConfirms;
+
+  /// No description provided for @livraisonRecipientHasCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a le code de livraison'**
+  String livraisonRecipientHasCode(String name);
+
+  /// No description provided for @livraisonRecipientInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} reçoit un message : il confirme où il se trouve et garde le code de livraison. Sans Pokou, il reçoit un SMS.'**
+  String livraisonRecipientInfo(String name);
+
+  /// No description provided for @livraisonRecipientName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du destinataire'**
+  String get livraisonRecipientName;
+
+  /// No description provided for @livraisonRecipientNoAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ne répond pas'**
+  String livraisonRecipientNoAnswer(String name);
+
+  /// No description provided for @livraisonRecipientPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro du destinataire'**
+  String get livraisonRecipientPhone;
+
+  /// No description provided for @livraisonRefuseForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu interdit'**
+  String get livraisonRefuseForbidden;
+
+  /// No description provided for @livraisonRefuseItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser l\'article'**
+  String get livraisonRefuseItem;
+
+  /// No description provided for @livraisonRefuseItemBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'article repart à la boutique avec le coursier. Tu es remboursée, et la boutique paie la course.'**
+  String get livraisonRefuseItemBody;
+
+  /// No description provided for @livraisonRefuseNotShown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refus de montrer le contenu'**
+  String get livraisonRefuseNotShown;
+
+  /// No description provided for @livraisonRefusePackaging.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mal emballé'**
+  String get livraisonRefusePackaging;
+
+  /// No description provided for @livraisonRefuseParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser le colis'**
+  String get livraisonRefuseParcel;
+
+  /// No description provided for @livraisonRefuseParcelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop grand, mal emballé, contenu interdit ou refus de montrer le contenu. Le refus ne compte pas comme un défaut pour toi.'**
+  String get livraisonRefuseParcelBody;
+
+  /// No description provided for @livraisonRefuseTooBig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop grand pour la moto'**
+  String get livraisonRefuseTooBig;
+
+  /// No description provided for @livraisonRefuseWithReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser avec un motif'**
+  String get livraisonRefuseWithReason;
+
+  /// No description provided for @livraisonRelayedCallNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel relayé par Pokou : ton numéro reste masqué. Ta position n\'est plus partagée depuis le retrait.'**
+  String get livraisonRelayedCallNote;
+
+  /// No description provided for @livraisonRemiseHandNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'En main propre, rien ne change : pas de commission, et l\'acheteur paie en voyant l\'article.'**
+  String get livraisonRemiseHandNote;
+
+  /// No description provided for @livraisonRemiseSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise enregistrée'**
+  String get livraisonRemiseSaved;
+
+  /// No description provided for @livraisonRemiseSecure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec Honam Livraison, l\'acheteur paie à la commande. L\'argent reste bloqué chez notre prestataire de paiement agréé et t\'est versé dès qu\'il donne son code, moins 10 % de commission Pokou et les frais de paiement.'**
+  String get livraisonRemiseSecure;
+
+  /// No description provided for @livraisonRemiseSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'En main propre, ou aussi par Honam Livraison'**
+  String get livraisonRemiseSub;
+
+  /// No description provided for @livraisonRemiseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise de l\'article'**
+  String get livraisonRemiseTitle;
+
+  /// No description provided for @livraisonReportProblem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler un problème'**
+  String get livraisonReportProblem;
+
+  /// No description provided for @livraisonRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get livraisonRetry;
+
+  /// No description provided for @livraisonReturnBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapporte l\'article chez {name}. Tu es payé pour l\'aller et pour le retour.'**
+  String livraisonReturnBody(String name);
+
+  /// No description provided for @livraisonReturnTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour de l\'article'**
+  String get livraisonReturnTitle;
+
+  /// No description provided for @livraisonReturnedButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Article rendu'**
+  String get livraisonReturnedButton;
+
+  /// No description provided for @livraisonRidesYouAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses que tu acceptes'**
+  String get livraisonRidesYouAccept;
+
+  /// No description provided for @livraisonSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get livraisonSave;
+
+  /// No description provided for @livraisonSearchingBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La course est proposée d\'abord au plus proche, il a 30 secondes pour répondre.'**
+  String get livraisonSearchingBody;
+
+  /// No description provided for @livraisonSearchingHead.
+  ///
+  /// In fr, this message translates to:
+  /// **'On cherche un coursier'**
+  String get livraisonSearchingHead;
+
+  /// No description provided for @livraisonSearchingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche en cours'**
+  String get livraisonSearchingTitle;
+
+  /// No description provided for @livraisonSecureNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement sécurisé : l\'argent reste bloqué chez notre prestataire de paiement agréé. Le coursier est payé quand {name} donne son code ; sinon, tu es remboursé.'**
+  String livraisonSecureNotice(String name);
+
+  /// No description provided for @livraisonSecurePayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement sécurisé'**
+  String get livraisonSecurePayment;
+
+  /// No description provided for @livraisonSeeDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la livraison'**
+  String get livraisonSeeDelivery;
+
+  /// No description provided for @livraisonSellerHeld.
+  ///
+  /// In fr, this message translates to:
+  /// **'{buyer} a payé. {held} sont bloqués pour toi : tu reçois {receives} dès qu\'elle donne son code (le prix moins 10 % de commission, {commission}, et {fees} de frais de paiement).'**
+  String livraisonSellerHeld(
+    String buyer,
+    String held,
+    String receives,
+    String commission,
+    String fees,
+  );
+
+  /// No description provided for @livraisonSendRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la note'**
+  String get livraisonSendRating;
+
+  /// No description provided for @livraisonSendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire livrer un colis'**
+  String get livraisonSendTitle;
+
+  /// No description provided for @livraisonSendsYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} t\'envoie un colis {size}'**
+  String livraisonSendsYou(String name, String size);
+
+  /// No description provided for @livraisonServiceFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de service'**
+  String get livraisonServiceFee;
+
+  /// No description provided for @livraisonSetAgreedPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poser le prix convenu'**
+  String get livraisonSetAgreedPrice;
+
+  /// No description provided for @livraisonSizeLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'grand'**
+  String get livraisonSizeLarge;
+
+  /// No description provided for @livraisonSizeLargeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carton qui tient sur la moto'**
+  String get livraisonSizeLargeSub;
+
+  /// No description provided for @livraisonSizeLargeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand'**
+  String get livraisonSizeLargeTitle;
+
+  /// No description provided for @livraisonSizeMatches.
+  ///
+  /// In fr, this message translates to:
+  /// **'La taille correspond : colis {size}, il tient sur la moto.'**
+  String livraisonSizeMatches(String size);
+
+  /// No description provided for @livraisonSizeMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'moyen'**
+  String get livraisonSizeMedium;
+
+  /// No description provided for @livraisonSizeMediumSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sac ou carton à chaussures'**
+  String get livraisonSizeMediumSub;
+
+  /// No description provided for @livraisonSizeMediumTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get livraisonSizeMediumTitle;
+
+  /// No description provided for @livraisonSizeSmall.
+  ///
+  /// In fr, this message translates to:
+  /// **'petit'**
+  String get livraisonSizeSmall;
+
+  /// No description provided for @livraisonSizeSmallSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tient dans une main : enveloppe, téléphone, clés'**
+  String get livraisonSizeSmallSub;
+
+  /// No description provided for @livraisonSizeSmallTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petit'**
+  String get livraisonSizeSmallTitle;
+
+  /// No description provided for @livraisonStAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coursier en route'**
+  String get livraisonStAssigned;
+
+  /// No description provided for @livraisonStAwaitingPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer'**
+  String get livraisonStAwaitingPayment;
+
+  /// No description provided for @livraisonStAwaitingRecipient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position du destinataire'**
+  String get livraisonStAwaitingRecipient;
+
+  /// No description provided for @livraisonStCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get livraisonStCancelled;
+
+  /// No description provided for @livraisonStDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livré'**
+  String get livraisonStDelivered;
+
+  /// No description provided for @livraisonStPickedUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'En route'**
+  String get livraisonStPickedUp;
+
+  /// No description provided for @livraisonStRefusedDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Article refusé'**
+  String get livraisonStRefusedDelivery;
+
+  /// No description provided for @livraisonStRefusedPickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé au retrait'**
+  String get livraisonStRefusedPickup;
+
+  /// No description provided for @livraisonStReturned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu au retrait'**
+  String get livraisonStReturned;
+
+  /// No description provided for @livraisonStReturning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour en cours'**
+  String get livraisonStReturning;
+
+  /// No description provided for @livraisonStSearching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche d\'un coursier'**
+  String get livraisonStSearching;
+
+  /// No description provided for @livraisonStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Livraison · étape {step} sur {total}'**
+  String livraisonStepOf(int step, int total);
+
+  /// No description provided for @livraisonStepParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis'**
+  String get livraisonStepParcel;
+
+  /// No description provided for @livraisonStepPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get livraisonStepPayment;
+
+  /// No description provided for @livraisonStepRoute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajet'**
+  String get livraisonStepRoute;
+
+  /// No description provided for @livraisonSummaryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif'**
+  String get livraisonSummaryTitle;
+
+  /// No description provided for @livraisonTenMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si personne n\'accepte en 10 min, on te propose de réessayer ou d\'annuler, sans frais.'**
+  String get livraisonTenMinutes;
+
+  /// No description provided for @livraisonTileDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison'**
+  String get livraisonTileDelivery;
+
+  /// No description provided for @livraisonTileDeliverySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire livrer un colis'**
+  String get livraisonTileDeliverySub;
+
+  /// No description provided for @livraisonTilePharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacie'**
+  String get livraisonTilePharmacy;
+
+  /// No description provided for @livraisonTilePharmacySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer une ordonnance'**
+  String get livraisonTilePharmacySub;
+
+  /// No description provided for @livraisonTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get livraisonTotal;
+
+  /// No description provided for @livraisonTrackDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livré'**
+  String get livraisonTrackDelivered;
+
+  /// No description provided for @livraisonTrackOnTheWay.
+  ///
+  /// In fr, this message translates to:
+  /// **'En route'**
+  String get livraisonTrackOnTheWay;
+
+  /// No description provided for @livraisonTrackPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get livraisonTrackPaid;
+
+  /// No description provided for @livraisonTrackPicked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré'**
+  String get livraisonTrackPicked;
+
+  /// No description provided for @livraisonTypeAssime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Livraison · achats Assimé'**
+  String get livraisonTypeAssime;
+
+  /// No description provided for @livraisonTypeAssimeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payés d\'avance, versés à la remise du code'**
+  String get livraisonTypeAssimeSub;
+
+  /// No description provided for @livraisonTypeColis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Livraison · colis'**
+  String get livraisonTypeColis;
+
+  /// No description provided for @livraisonTypeColisSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre deux personnes, dans ta ville'**
+  String get livraisonTypeColisSub;
+
+  /// No description provided for @livraisonTypeNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisir un numéro'**
+  String get livraisonTypeNumber;
+
+  /// No description provided for @livraisonTypePharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Pharmacie'**
+  String get livraisonTypePharmacy;
+
+  /// No description provided for @livraisonTypePharmacySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordonnances, toujours proposées en premier'**
+  String get livraisonTypePharmacySub;
+
+  /// No description provided for @livraisonUnderstood.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai compris'**
+  String get livraisonUnderstood;
+
+  /// No description provided for @livraisonValidateCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider le code'**
+  String get livraisonValidateCode;
+
+  /// No description provided for @livraisonValuablesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour un objet de valeur, remets-le toi-même : Pokou organise le transport mais n\'assure pas le contenu.'**
+  String get livraisonValuablesNote;
+
+  /// No description provided for @livraisonWaitingPositionPokou.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a reçu un message : le prix se fixe dès qu\'il confirme où il se trouve.'**
+  String livraisonWaitingPositionPokou(String name);
+
+  /// No description provided for @livraisonWaitingPositionSms.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} a reçu un SMS avec un lien : le prix se fixe dès qu\'il confirme où il se trouve.'**
+  String livraisonWaitingPositionSms(String name);
+
+  /// No description provided for @livraisonWhatInside.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qu\'il contient'**
+  String get livraisonWhatInside;
+
+  /// No description provided for @livraisonWherePickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où récupérer le colis ?'**
+  String get livraisonWherePickup;
+
+  /// No description provided for @livraisonWhichSize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle taille ?'**
+  String get livraisonWhichSize;
+
+  /// No description provided for @livraisonWhoPays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui paie ?'**
+  String get livraisonWhoPays;
+
+  /// No description provided for @livraisonWhoReceives.
+  ///
+  /// In fr, this message translates to:
+  /// **'À qui le remettre ?'**
+  String get livraisonWhoReceives;
+
+  /// No description provided for @livraisonYourCodeIfOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton code, à donner si tout est conforme'**
+  String get livraisonYourCodeIfOk;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

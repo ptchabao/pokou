@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/media_image.dart';
 import '../../../core/widgets/pokou_context_menu.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../livraison/presentation/livraison_assime.dart';
 import '../../modules/shared/module_ui.dart';
 import '../data/assime_thread_model.dart';
 import '../data/product_model.dart';
@@ -697,6 +698,8 @@ class _AssimeThreadScreenState extends ConsumerState<AssimeThreadScreen> {
       body: Column(
         children: [
           if (thread != null && thread.isSeller) _sellerActions(l, thread),
+          if (thread != null && thread.isSeller && thread.productAvailable)
+            LivraisonAgreedPriceAction(threadId: thread.id, onDone: _refresh),
           Expanded(child: messages),
           // Assimé 4 : à chaque nouveau fil, les conseils « Avant
           // d'acheter » et les réponses rapides, tant que l'acheteur n'a
@@ -906,6 +909,18 @@ class _MessageTile extends StatelessWidget {
   Widget build(BuildContext context) => switch (message.kind) {
     'handover' => _handover(context),
     'sold' => _sold(context),
+    // Honam Livraison (lot 2) : rendus seulement quand le service est
+    // ouvert ; sinon la bulle de texte, comme avant.
+    'agreed' when message.agreedPrice != null => LivraisonAgreedCard(
+      threadId: thread.id,
+      price: message.agreedPrice!,
+      isBuyer: !thread.isSeller,
+      fallback: _text(context),
+    ),
+    'livraison' => LivraisonThreadCard(
+      shipmentId: message.shipmentId,
+      fallback: _text(context),
+    ),
     _ => _text(context),
   };
 

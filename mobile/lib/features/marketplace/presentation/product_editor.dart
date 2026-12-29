@@ -11,6 +11,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../modules/shared/module_ui.dart';
+import '../../livraison/presentation/livraison_assime.dart'
+    show LivraisonRemiseRow;
 import '../data/product_model.dart';
 import 'assime_publish.dart';
 import 'assime_sheets.dart';
@@ -546,6 +548,10 @@ class ProductEditorState extends ConsumerState<ProductEditor> {
         ),
       ],
     ),
+    // Honam Livraison (lot 2, LIV-10) : la remise de l'article, sur une
+    // annonce déjà publiée, quand le service est ouvert.
+    if (widget.product != null)
+      LivraisonRemiseRow(productId: widget.product!.id),
     // ANN-6 (publier) : un interrupteur « Prix à débattre » ; ANN-22
     // (modifier) : une case « Prix négociable ».
     if (widget.product != null)

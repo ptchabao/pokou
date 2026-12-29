@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14948,8 +14949,7 @@ class LEn extends L {
       locale: localeName,
       other:
           'You get $count free rides when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
-      one:
-          'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
+      one: 'You get 1 free ride when your friend completes their first delivery. The invitation only goes to people aged 18 and over, in a city where Honam is open.',
     );
     return '$_temp0';
   }
@@ -20267,4 +20267,924 @@ class LEn extends L {
   String watchRepliesMax(int count) {
     return '$count replies at most';
   }
+
+  @override
+  String livraisonAbsentInfo(String name) {
+    return 'Not there? $name waits 10 minutes and calls you twice, then takes the item back. The round trip is at your expense.';
+  }
+
+  @override
+  String livraisonAbsentRuleAssime(String shop, String buyer) {
+    return 'After 10 minutes and two calls, you can leave. You\'re paid for both legs, the item goes back to $shop and $buyer is refunded the rest.';
+  }
+
+  @override
+  String get livraisonAbsentRuleColis =>
+      'After 10 minutes and two calls, you can leave and take the parcel back: you\'re paid for the ride.';
+
+  @override
+  String get livraisonAccept => 'Accept';
+
+  @override
+  String get livraisonAck =>
+      'My parcel contains nothing forbidden, and I\'ll pack it before the courier arrives.';
+
+  @override
+  String livraisonAfterPickup(String km) {
+    return '$km km after pickup';
+  }
+
+  @override
+  String get livraisonAgreedOnce =>
+      'Only once per conversation: the buyer then chooses to meet up or have it delivered.';
+
+  @override
+  String livraisonAgreedPrice(String price) {
+    return 'Agreed price: $price';
+  }
+
+  @override
+  String get livraisonAgreedSellerBoth =>
+      'The buyer can meet you or have it delivered.';
+
+  @override
+  String get livraisonAgreedSellerHand =>
+      'Hand-over in person: turn on Honam Delivery in your listing to offer delivery.';
+
+  @override
+  String get livraisonAllGood => 'Everything is right';
+
+  @override
+  String get livraisonAllRidesCount => 'All rides combined';
+
+  @override
+  String livraisonAlreadyPaid(String payer, String recipient) {
+    return 'Already paid by $payer: the amount is held and paid to you when $recipient gives you their code.';
+  }
+
+  @override
+  String get livraisonAnswerIn30 => 'Answer within 30 seconds';
+
+  @override
+  String get livraisonArrivedTitle => 'Your item has arrived';
+
+  @override
+  String livraisonArrivesIn(String name, int minutes) {
+    return '$name arrives in about $minutes min';
+  }
+
+  @override
+  String livraisonAskCode(String name) {
+    return 'Delivery code given by $name';
+  }
+
+  @override
+  String get livraisonAskPickupCode => 'Pickup code given by the seller';
+
+  @override
+  String get livraisonAssimeOrderTitle => 'Have the item delivered';
+
+  @override
+  String get livraisonAssimeRefuseInfo =>
+      'Item different from the listing? Refuse it in front of the courier: you\'re refunded and the shop pays for the ride.';
+
+  @override
+  String livraisonAssimeSecure(String shop) {
+    return 'Secure payment: the money stays held by our licensed payment provider. $shop and the courier are paid when you give your code, after checking the item.';
+  }
+
+  @override
+  String get livraisonAtHome => 'your place';
+
+  @override
+  String livraisonAtPickup(String name, String address) {
+    return 'You\'re at $name\'s, at $address. Check before leaving: once picked up, the parcel is your responsibility.';
+  }
+
+  @override
+  String get livraisonBeforeLeaving => 'Before leaving';
+
+  @override
+  String get livraisonCall => 'Call';
+
+  @override
+  String get livraisonCallDone => 'no answer';
+
+  @override
+  String livraisonCallN(int n) {
+    return 'Call $n';
+  }
+
+  @override
+  String livraisonCallName(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get livraisonCallToDo => 'to make';
+
+  @override
+  String get livraisonCancel => 'Cancel the delivery';
+
+  @override
+  String get livraisonCancelRequest => 'Cancel the request';
+
+  @override
+  String livraisonCardAssime(String title) {
+    return 'Delivery · Assimé purchase, $title';
+  }
+
+  @override
+  String livraisonCardFor(String name) {
+    return 'Delivery · parcel for $name';
+  }
+
+  @override
+  String livraisonCardFrom(String name) {
+    return 'Delivery · parcel from $name';
+  }
+
+  @override
+  String get livraisonCheckCourier =>
+      'I check the courier\'s name and photo in Pokou.';
+
+  @override
+  String get livraisonChipAssime => 'Honam Delivery · Assimé purchase';
+
+  @override
+  String livraisonChipColis(String size) {
+    return 'Honam Delivery · $size parcel';
+  }
+
+  @override
+  String get livraisonChoose => 'Confirm';
+
+  @override
+  String get livraisonChosen => 'Chosen';
+
+  @override
+  String get livraisonCodeOnlyInHand =>
+      'Only ask for the code once the parcel is handed over.';
+
+  @override
+  String get livraisonConfirmPosition => 'Confirm my location';
+
+  @override
+  String get livraisonConfirmPositionBody =>
+      'Confirm where you are so the courier can find you. Only they will see your location, until handover.';
+
+  @override
+  String get livraisonContentHint => 'Clothes, books…';
+
+  @override
+  String get livraisonContinue => 'Continue';
+
+  @override
+  String livraisonCourierAtDoor(String name) {
+    return '$name is at your door';
+  }
+
+  @override
+  String get livraisonCourierMayCheck =>
+      'The courier may ask to see the contents.';
+
+  @override
+  String get livraisonCourierMyRides => 'My current parcels and purchases';
+
+  @override
+  String livraisonCourierPaidOnCode(String amount) {
+    return 'Ride finished: $amount is due to you, paid by the payment provider.';
+  }
+
+  @override
+  String livraisonCourierTypesSummary(int colis, int assime, String total) {
+    return 'Prescriptions, parcels, purchases · this month: $colis parcels, $assime purchases, $total';
+  }
+
+  @override
+  String get livraisonCourierTypesTitle => 'Rides you accept';
+
+  @override
+  String get livraisonCourierVerified => 'verified courier';
+
+  @override
+  String livraisonCourseHeld(String amount, String name) {
+    return 'Ride already paid: $amount held for you, paid when $name gives you their code.';
+  }
+
+  @override
+  String get livraisonCourseLabel => 'Delivery fee';
+
+  @override
+  String livraisonCourseTier(int from, int to) {
+    return 'Delivery · $from to $to km band';
+  }
+
+  @override
+  String get livraisonCreditRule => '1 credit per ride, 2 beyond 10 km.';
+
+  @override
+  String livraisonCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credits',
+      one: '1 credit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livraisonDeclareAbsent => 'Declare absence';
+
+  @override
+  String livraisonDeclareAbsentIn(String time) {
+    return 'Declare absence · in $time';
+  }
+
+  @override
+  String get livraisonDeliverIt => 'Have it delivered';
+
+  @override
+  String get livraisonDeliveredTitle => 'Parcel delivered';
+
+  @override
+  String livraisonDeliveredTo(String name) {
+    return 'Parcel delivered to $name';
+  }
+
+  @override
+  String livraisonDeliveryTo(String name) {
+    return 'Delivery to $name';
+  }
+
+  @override
+  String livraisonDropoffLine(String name) {
+    return 'Delivery: $name';
+  }
+
+  @override
+  String livraisonEarningsByType(int pharmacy, int colis, int assime) {
+    return '$pharmacy prescriptions · $colis parcels · $assime purchases';
+  }
+
+  @override
+  String get livraisonEndCancelled =>
+      'Delivery cancelled. If you had paid, you\'re refunded.';
+
+  @override
+  String get livraisonEndRefusedDelivery =>
+      'The item was refused: it goes back to the shop and the buyer is refunded.';
+
+  @override
+  String get livraisonEndRefusedPickup =>
+      'The courier refused the parcel at pickup. The held money is refunded to you.';
+
+  @override
+  String get livraisonEndReturned =>
+      'The recipient was not there: the item returns to the pickup point and the rest is refunded.';
+
+  @override
+  String livraisonEtaMinutes(int minutes) {
+    return 'arriving in $minutes min';
+  }
+
+  @override
+  String get livraisonForYouTitle => 'A parcel for you';
+
+  @override
+  String get livraisonForbiddenIntro =>
+      'The courier may ask to see the contents and refuse a parcel. A refusal for forbidden contents counts as a report.';
+
+  @override
+  String get livraisonForbiddenTitle => 'What we don\'t deliver';
+
+  @override
+  String livraisonFromYou(String km) {
+    return '$km km from you';
+  }
+
+  @override
+  String get livraisonGiveCodeNow => 'Now give your code to the courier.';
+
+  @override
+  String get livraisonGiveCodeOnlyInHand =>
+      'Give this code only when the parcel is in your hands.';
+
+  @override
+  String get livraisonGivesCodeInHand =>
+      'They give it to the courier, parcel in hand';
+
+  @override
+  String get livraisonHandOnly => 'In person only';
+
+  @override
+  String get livraisonHandOnlySub => 'Meet in a public place';
+
+  @override
+  String get livraisonHandOrDelivery => 'In person or via Honam Delivery';
+
+  @override
+  String get livraisonHandOrDeliverySub =>
+      'The buyer can have it delivered, at their cost';
+
+  @override
+  String get livraisonHowWasIt => 'How was the ride?';
+
+  @override
+  String get livraisonIncidentBehaviour => 'Courier\'s behaviour';
+
+  @override
+  String get livraisonIncidentDamaged => 'Damaged parcel';
+
+  @override
+  String get livraisonIncidentLate => 'Long delay';
+
+  @override
+  String get livraisonIncidentNotDelivered => 'Parcel not delivered';
+
+  @override
+  String get livraisonIncidentOther => 'Other';
+
+  @override
+  String get livraisonIncidentSent => 'Thanks: Pokou support is on it.';
+
+  @override
+  String livraisonItemLine(String shop) {
+    return 'Item, $shop';
+  }
+
+  @override
+  String get livraisonItemReady => 'Item ready';
+
+  @override
+  String get livraisonKindAssime => 'Assimé purchase';
+
+  @override
+  String livraisonKindColis(String size) {
+    return '$size parcel';
+  }
+
+  @override
+  String livraisonKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get livraisonLandmarkHint => 'Landmark: blue gate opposite the kiosk';
+
+  @override
+  String get livraisonLargeLine => 'Large parcel';
+
+  @override
+  String get livraisonLocating => 'Finding your location…';
+
+  @override
+  String get livraisonMedicineTitle => 'No medicines';
+
+  @override
+  String get livraisonMedicineWarning =>
+      'Medicines: use Honam Pharmacy. Honam Delivery does not carry medicines.';
+
+  @override
+  String get livraisonMeet => 'Meet up';
+
+  @override
+  String get livraisonMeetInfo =>
+      'In person, nothing changes: you meet up, no commission.';
+
+  @override
+  String get livraisonMonthEarnings => 'This month\'s earnings';
+
+  @override
+  String get livraisonMyPosition => 'My location';
+
+  @override
+  String get livraisonName => 'Honam Delivery';
+
+  @override
+  String get livraisonNewAssimeRide => 'New ride · Assimé purchase';
+
+  @override
+  String get livraisonNewColisRide => 'New ride · parcel';
+
+  @override
+  String get livraisonNewRide => 'New ride';
+
+  @override
+  String get livraisonNoAnimals => 'Live animals';
+
+  @override
+  String livraisonNoAnswerTitle(String name) {
+    return '$name isn\'t answering';
+  }
+
+  @override
+  String get livraisonNoCourier =>
+      'Nobody accepted within 10 minutes. Try again, or cancel free of charge: you\'ll be refunded.';
+
+  @override
+  String get livraisonNoFood => 'Meals and fresh food';
+
+  @override
+  String get livraisonNoFoodSub => 'Not in this first release';
+
+  @override
+  String get livraisonNoGas => 'Gas and flammable products';
+
+  @override
+  String get livraisonNoGasSub => 'Gas bottles, fuel';
+
+  @override
+  String get livraisonNoIllegal => 'Anything prohibited by law';
+
+  @override
+  String get livraisonNoIllegalSub =>
+      'Stolen goods, counterfeits, adult content';
+
+  @override
+  String get livraisonNoMedicines => 'Medicines';
+
+  @override
+  String get livraisonNoMedicinesSub =>
+      'Only through Honam Pharmacy, with a prescription';
+
+  @override
+  String get livraisonNoPosition =>
+      'Location unavailable: allow location access';
+
+  @override
+  String get livraisonNoValuables => 'Cash, jewellery, official documents';
+
+  @override
+  String get livraisonNoValuablesSub => 'Pokou doesn\'t insure parcel contents';
+
+  @override
+  String get livraisonNoWeapons => 'Weapons, drugs, dangerous goods';
+
+  @override
+  String get livraisonNoWeaponsSub => 'Gas, fuel, flammable products';
+
+  @override
+  String get livraisonNothingForbidden =>
+      'Nothing forbidden. If in doubt, ask to see the contents.';
+
+  @override
+  String livraisonOfferTier(int from, int to, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits credits',
+      one: '1 credit',
+    );
+    return '$from to $to km band · $_temp0 from your pack';
+  }
+
+  @override
+  String get livraisonOpenAndCheck =>
+      'Open the parcel in front of them and check the item.';
+
+  @override
+  String get livraisonOpenMaps => 'Open in maps';
+
+  @override
+  String get livraisonOtherAddress => 'Choose another address';
+
+  @override
+  String get livraisonOtherAddressHelp =>
+      'The courier comes to your current location; give the address here.';
+
+  @override
+  String livraisonPackLine(String pack, int left, int total) {
+    return '$pack pack: $left of $total credits';
+  }
+
+  @override
+  String livraisonPackedWithName(String name) {
+    return 'I\'ve packed it, with $name\'s name on it.';
+  }
+
+  @override
+  String get livraisonPaidChip => 'Delivery paid · view';
+
+  @override
+  String get livraisonPaidHeld => 'Paid: the money is held until the code';
+
+  @override
+  String get livraisonPaidTitle => 'Delivery paid';
+
+  @override
+  String livraisonPaidTo(String name) {
+    return 'Paid to $name when the code was given';
+  }
+
+  @override
+  String get livraisonPaidToCourierOnCode =>
+      'Paid to the courier when the code is given';
+
+  @override
+  String livraisonParcelFor(String name) {
+    return 'Parcel for $name';
+  }
+
+  @override
+  String get livraisonParcelTitle => 'Your parcel';
+
+  @override
+  String get livraisonPass => 'Skip';
+
+  @override
+  String livraisonPayAmount(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get livraisonPayCard => 'Bank card';
+
+  @override
+  String get livraisonPayMobileMoney => 'Mobile Money account';
+
+  @override
+  String get livraisonPayMobileMoneySub => 'Flooz, T-Money, Moov Africa…';
+
+  @override
+  String get livraisonPayerMe => 'Me, now';
+
+  @override
+  String livraisonPayerRecipient(String name) {
+    return '$name, before the courier leaves';
+  }
+
+  @override
+  String get livraisonPayerRecipientSub => 'They receive a payment request';
+
+  @override
+  String get livraisonPickedUp => 'Parcel picked up';
+
+  @override
+  String livraisonPickupAt(String name) {
+    return 'Pickup at $name\'s';
+  }
+
+  @override
+  String get livraisonPickupCode => 'Pickup code, to give to the courier';
+
+  @override
+  String get livraisonPickupCodeSub =>
+      'They enter it when taking the item: you have proof they received it.';
+
+  @override
+  String get livraisonPickupLandmark => 'Pickup landmark';
+
+  @override
+  String get livraisonPickupLandmarkSub => 'Visible to the courier only';
+
+  @override
+  String livraisonPickupLine(String name) {
+    return 'Pickup: $name';
+  }
+
+  @override
+  String get livraisonPokouContact => 'Another Pokou contact';
+
+  @override
+  String get livraisonPositionConfirmed =>
+      'You confirmed the delivery address. Only the courier sees your location, until handover.';
+
+  @override
+  String get livraisonPositionRecorded =>
+      'You\'re at their door; your location is recorded.';
+
+  @override
+  String get livraisonProblem => 'A problem with this parcel?';
+
+  @override
+  String livraisonRatingNote(String name) {
+    return 'The rating stays anonymous for $name. Three delivery failures suspend a courier, as for Honam Pharmacy.';
+  }
+
+  @override
+  String livraisonReceives(String name) {
+    return '$name receives';
+  }
+
+  @override
+  String get livraisonRecipientConfirms => 'They confirm their location';
+
+  @override
+  String livraisonRecipientHasCode(String name) {
+    return '$name has the delivery code';
+  }
+
+  @override
+  String livraisonRecipientInfo(String name) {
+    return '$name gets a message: they confirm where they are and keep the delivery code. Without Pokou, they get a text message.';
+  }
+
+  @override
+  String get livraisonRecipientName => 'Recipient\'s name';
+
+  @override
+  String livraisonRecipientNoAnswer(String name) {
+    return '$name isn\'t answering';
+  }
+
+  @override
+  String get livraisonRecipientPhone => 'Recipient\'s number';
+
+  @override
+  String get livraisonRefuseForbidden => 'Forbidden contents';
+
+  @override
+  String get livraisonRefuseItem => 'Refuse the item';
+
+  @override
+  String get livraisonRefuseItemBody =>
+      'The item goes back to the shop with the courier. You\'re refunded and the shop pays for the ride.';
+
+  @override
+  String get livraisonRefuseNotShown => 'Refused to show the contents';
+
+  @override
+  String get livraisonRefusePackaging => 'Badly packed';
+
+  @override
+  String get livraisonRefuseParcel => 'Refuse the parcel';
+
+  @override
+  String get livraisonRefuseParcelBody =>
+      'Too big, badly packed, forbidden contents or refusal to show them. The refusal doesn\'t count as a failure for you.';
+
+  @override
+  String get livraisonRefuseTooBig => 'Too big for the bike';
+
+  @override
+  String get livraisonRefuseWithReason => 'Refuse with a reason';
+
+  @override
+  String get livraisonRelayedCallNote =>
+      'Call relayed by Pokou: your number stays hidden. Your location is no longer shared since pickup.';
+
+  @override
+  String get livraisonRemiseHandNote =>
+      'In person, nothing changes: no commission, and the buyer pays on seeing the item.';
+
+  @override
+  String get livraisonRemiseSaved => 'Hand-over saved';
+
+  @override
+  String get livraisonRemiseSecure =>
+      'With Honam Delivery, the buyer pays when ordering. The money stays held by our licensed payment provider and is paid to you as soon as they give their code, minus 10% Pokou commission and payment fees.';
+
+  @override
+  String get livraisonRemiseSub => 'In person, or also via Honam Delivery';
+
+  @override
+  String get livraisonRemiseTitle => 'Item hand-over';
+
+  @override
+  String get livraisonReportProblem => 'Report a problem';
+
+  @override
+  String get livraisonRetry => 'Try again';
+
+  @override
+  String livraisonReturnBody(String name) {
+    return 'Take the item back to $name. You\'re paid for both legs.';
+  }
+
+  @override
+  String get livraisonReturnTitle => 'Returning the item';
+
+  @override
+  String get livraisonReturnedButton => 'Item returned';
+
+  @override
+  String get livraisonRidesYouAccept => 'Rides you accept';
+
+  @override
+  String get livraisonSave => 'Save';
+
+  @override
+  String get livraisonSearchingBody =>
+      'The ride is offered to the nearest courier first, who has 30 seconds to answer.';
+
+  @override
+  String get livraisonSearchingHead => 'Looking for a courier';
+
+  @override
+  String get livraisonSearchingTitle => 'Searching';
+
+  @override
+  String livraisonSecureNotice(String name) {
+    return 'Secure payment: the money stays held by our licensed payment provider. The courier is paid when $name gives their code; otherwise you\'re refunded.';
+  }
+
+  @override
+  String get livraisonSecurePayment => 'Secure payment';
+
+  @override
+  String get livraisonSeeDelivery => 'See the delivery';
+
+  @override
+  String livraisonSellerHeld(
+    String buyer,
+    String held,
+    String receives,
+    String commission,
+    String fees,
+  ) {
+    return '$buyer has paid. $held is held for you: you receive $receives as soon as she gives her code (the price minus 10% commission, $commission, and $fees payment fees).';
+  }
+
+  @override
+  String get livraisonSendRating => 'Send rating';
+
+  @override
+  String get livraisonSendTitle => 'Send a parcel';
+
+  @override
+  String livraisonSendsYou(String name, String size) {
+    return '$name is sending you a $size parcel';
+  }
+
+  @override
+  String get livraisonServiceFee => 'Service fee';
+
+  @override
+  String get livraisonSetAgreedPrice => 'Set the agreed price';
+
+  @override
+  String get livraisonSizeLarge => 'large';
+
+  @override
+  String get livraisonSizeLargeSub => 'Box that fits on the motorbike';
+
+  @override
+  String get livraisonSizeLargeTitle => 'Large';
+
+  @override
+  String livraisonSizeMatches(String size) {
+    return 'The size matches: $size parcel, it fits on the bike.';
+  }
+
+  @override
+  String get livraisonSizeMedium => 'medium';
+
+  @override
+  String get livraisonSizeMediumSub => 'Bag or shoebox';
+
+  @override
+  String get livraisonSizeMediumTitle => 'Medium';
+
+  @override
+  String get livraisonSizeSmall => 'small';
+
+  @override
+  String get livraisonSizeSmallSub => 'Fits in one hand: envelope, phone, keys';
+
+  @override
+  String get livraisonSizeSmallTitle => 'Small';
+
+  @override
+  String get livraisonStAssigned => 'Courier on the way';
+
+  @override
+  String get livraisonStAwaitingPayment => 'To pay';
+
+  @override
+  String get livraisonStAwaitingRecipient => 'Recipient\'s location';
+
+  @override
+  String get livraisonStCancelled => 'Cancelled';
+
+  @override
+  String get livraisonStDelivered => 'Delivered';
+
+  @override
+  String get livraisonStPickedUp => 'On the way';
+
+  @override
+  String get livraisonStRefusedDelivery => 'Item refused';
+
+  @override
+  String get livraisonStRefusedPickup => 'Refused at pickup';
+
+  @override
+  String get livraisonStReturned => 'Returned to pickup';
+
+  @override
+  String get livraisonStReturning => 'Returning';
+
+  @override
+  String get livraisonStSearching => 'Finding a courier';
+
+  @override
+  String livraisonStepOf(int step, int total) {
+    return 'Honam Delivery · step $step of $total';
+  }
+
+  @override
+  String get livraisonStepParcel => 'Parcel';
+
+  @override
+  String get livraisonStepPayment => 'Payment';
+
+  @override
+  String get livraisonStepRoute => 'Route';
+
+  @override
+  String get livraisonSummaryTitle => 'Summary';
+
+  @override
+  String get livraisonTenMinutes =>
+      'If nobody accepts within 10 min, you can try again or cancel, free of charge.';
+
+  @override
+  String get livraisonTileDelivery => 'Delivery';
+
+  @override
+  String get livraisonTileDeliverySub => 'Send a parcel';
+
+  @override
+  String get livraisonTilePharmacy => 'Pharmacy';
+
+  @override
+  String get livraisonTilePharmacySub => 'Send a prescription';
+
+  @override
+  String get livraisonTotal => 'Total';
+
+  @override
+  String get livraisonTrackDelivered => 'Delivered';
+
+  @override
+  String get livraisonTrackOnTheWay => 'On the way';
+
+  @override
+  String get livraisonTrackPaid => 'Paid';
+
+  @override
+  String get livraisonTrackPicked => 'Picked up';
+
+  @override
+  String get livraisonTypeAssime => 'Honam Delivery · Assimé purchases';
+
+  @override
+  String get livraisonTypeAssimeSub =>
+      'Paid in advance, paid out when the code is given';
+
+  @override
+  String get livraisonTypeColis => 'Honam Delivery · parcels';
+
+  @override
+  String get livraisonTypeColisSub => 'Between two people, in your city';
+
+  @override
+  String get livraisonTypeNumber => 'Enter a number';
+
+  @override
+  String get livraisonTypePharmacy => 'Honam Pharmacy';
+
+  @override
+  String get livraisonTypePharmacySub => 'Prescriptions, always offered first';
+
+  @override
+  String get livraisonUnderstood => 'Got it';
+
+  @override
+  String get livraisonValidateCode => 'Validate code';
+
+  @override
+  String get livraisonValuablesNote =>
+      'For a valuable item, hand it over yourself: Pokou arranges transport but doesn\'t insure the contents.';
+
+  @override
+  String livraisonWaitingPositionPokou(String name) {
+    return '$name got a message: the price is set as soon as they confirm where they are.';
+  }
+
+  @override
+  String livraisonWaitingPositionSms(String name) {
+    return '$name got a text with a link: the price is set as soon as they confirm where they are.';
+  }
+
+  @override
+  String get livraisonWhatInside => 'What\'s inside';
+
+  @override
+  String get livraisonWherePickup => 'Where should the parcel be collected?';
+
+  @override
+  String get livraisonWhichSize => 'What size?';
+
+  @override
+  String get livraisonWhoPays => 'Who pays?';
+
+  @override
+  String get livraisonWhoReceives => 'Who should receive it?';
+
+  @override
+  String get livraisonYourCodeIfOk =>
+      'Your code, to give if everything is right';
 }

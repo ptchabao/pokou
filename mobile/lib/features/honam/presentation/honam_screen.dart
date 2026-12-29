@@ -11,6 +11,9 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../home/presentation/pokou_page_header.dart';
 import '../../kory/presentation/kory_controller.dart' show formatFcfa;
+import '../../livraison/presentation/livraison_controller.dart'
+    show livraisonShipmentsProvider;
+import '../../livraison/presentation/livraison_honam.dart';
 import '../data/honam_models.dart';
 import 'courier_join_screen.dart' show CourierOfferPrompt;
 import 'honam_controller.dart';
@@ -61,6 +64,7 @@ class _HonamScreenState extends ConsumerState<HonamScreen> {
           ref.invalidate(honamOrdersProvider);
           ref.invalidate(honamNearbyProvider);
           ref.invalidate(honamEmergencyProvider);
+          ref.invalidate(livraisonShipmentsProvider);
         },
         child: ListView(
           padding: const EdgeInsets.only(bottom: 120),
@@ -88,10 +92,15 @@ class _HonamScreenState extends ConsumerState<HonamScreen> {
                 ),
               ],
             ),
+            // Lot 2 (APP-4) : les tuiles Pharmacie, Médecin, Livraison, seulement
+            // si un service du lot 2 est ouvert ; sinon l'en-tête du lot 1.
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
-              child: _SendHero(onSend: _openSend),
+              child: HonamServiceTiles.shown(ref)
+                  ? HonamServiceTiles(onPharmacy: _openSend)
+                  : _SendHero(onSend: _openSend),
             ),
+            const LivraisonCurrentCards(),
             // Maquette Coursiers 0 : le bandeau de l'offre coursier.
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
