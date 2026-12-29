@@ -176,6 +176,11 @@ def _ticket_json(db: Session, ticket: DjembeTicket, *, with_secret: bool) -> dic
     if with_secret and ticket.status == "VALID":
         data["secret"] = ticket.secret
         data["window_seconds"] = rules.WINDOW_SECONDS
+    # Spectacle reporté : l'acheteur qui détient le billet peut demander le
+    # remboursement de sa commande jusqu'à 7 jours avant la nouvelle date.
+    if order and show and order.buyer_id == ticket.holder_id and order.status == "PAID" \
+            and rules.refund_allowed_after_postponement(show, datetime.utcnow()):
+        data["refund_order_id"] = order.id
     return data
 
 

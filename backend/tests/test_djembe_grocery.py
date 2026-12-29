@@ -461,6 +461,10 @@ def test_djembe_regles_code():
     assert not djembe_rules.code_matches(djembe_rules.new_secret(), parsed, now)
     assert djembe_rules.parse_code("pas un code") is None
     assert djembe_rules.commission_for(2_080_000) == 166_400
+    # Le même vecteur que le test de l'application (djembe_code_test.dart) :
+    # le téléphone et le serveur calculent le même code, en UTC.
+    assert djembe_rules.otp("ab" * 32, 42, 1000) == "d25bb8be68b9"
+    assert djembe_rules.window_at(datetime(1970, 1, 1, 8, 20)) == 1000
 
 
 def test_djembe_places_limitees(client):

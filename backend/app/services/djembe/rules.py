@@ -17,7 +17,7 @@ import hmac
 import re
 import secrets
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Optional
 
@@ -59,6 +59,11 @@ def new_secret() -> str:
 
 
 def window_at(at: datetime) -> int:
+    """La fenêtre de 30 s. Une date sans fuseau est en UTC (comme toutes
+    les dates en base) — jamais l'heure locale du serveur, qui décalerait
+    les codes de ceux calculés par le téléphone."""
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
     return int(at.timestamp()) // WINDOW_SECONDS
 
 
