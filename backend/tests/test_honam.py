@@ -326,7 +326,7 @@ def test_registre_coursier_et_pack_superieur(client):
     # Packs non cumulables ; le supérieur coûte la différence.
     assert client.post("/api/v1/honam/courier/pack", json={"pack": "ABLAVI"}, headers=courier_headers).status_code == 409
     upgrade = pay("pack", {"pack": "POKOU_VI"})
-    assert upgrade["amount"] == round((900 - 500) * 1.18)
+    assert upgrade["amount"] == 900 - 500  # aucune TVA au Togo (28 déc.)
     me = client.get("/api/v1/honam/courier/me", headers=courier_headers).json()
     assert me["status"] == "MEMBER" and me["current_pack"] == "POKOU_VI"
     assert me["rides_left"] == 5 + 10  # essai + pack de 10 (5 achetées + 5 de différence)
