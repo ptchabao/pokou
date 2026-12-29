@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   IconActivityHeartbeat,
+  IconMailForward,
   IconBriefcase,
   IconBuildingStore,
   IconScale,
@@ -47,6 +48,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   { group: "Communauté", items: [
     { title: "Utilisateurs", url: "/users/", icon: IconUsers, perm: "users.view" },
     { title: "Codes de connexion", url: "/codes/", icon: IconDeviceMobileMessage, perm: "otp.view" },
+    { title: "Inscriptions du site", url: "/inscriptions/", icon: IconMailForward, perm: "users.view" },
     { title: "Signalements", url: "/reports/", icon: IconFlag, perm: "reports.view", items: [
       { title: "À traiter", url: "/reports/" },
       { title: "Sanctionnés", url: "/reports/sanctionnes/" },
