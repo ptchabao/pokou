@@ -33232,6 +33232,1446 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'{count} réponses au plus'**
   String watchRepliesMax(int count);
+
+  /// No description provided for @djembeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Djembé'**
+  String get djembeTitle;
+
+  /// No description provided for @djembeSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spectacles, concerts, festivals'**
+  String get djembeSubtitle;
+
+  /// No description provided for @djembeFromPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'D\'après ta position'**
+  String get djembeFromPosition;
+
+  /// No description provided for @djembeChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get djembeChange;
+
+  /// No description provided for @djembeAllCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les villes'**
+  String get djembeAllCities;
+
+  /// No description provided for @djembeSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un artiste, un lieu, un spectacle'**
+  String get djembeSearchHint;
+
+  /// No description provided for @djembeThisWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine'**
+  String get djembeThisWeek;
+
+  /// No description provided for @djembeCatConcert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Concerts'**
+  String get djembeCatConcert;
+
+  /// No description provided for @djembeCatHumour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Humour'**
+  String get djembeCatHumour;
+
+  /// No description provided for @djembeCatTheatre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Théâtre'**
+  String get djembeCatTheatre;
+
+  /// No description provided for @djembeCatFestival.
+  ///
+  /// In fr, this message translates to:
+  /// **'Festivals'**
+  String get djembeCatFestival;
+
+  /// No description provided for @djembeCatOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres'**
+  String get djembeCatOther;
+
+  /// No description provided for @djembeFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dès {amount}'**
+  String djembeFrom(String amount);
+
+  /// No description provided for @djembeFreeBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit, sur réservation'**
+  String get djembeFreeBooking;
+
+  /// No description provided for @djembeOrganizersCertified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque organisateur est un compte Pokou certifié Pro.'**
+  String get djembeOrganizersCertified;
+
+  /// No description provided for @djembeEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spectacle pour l\'instant'**
+  String get djembeEmpty;
+
+  /// No description provided for @djembeEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les spectacles de ta ville apparaîtront ici.'**
+  String get djembeEmptyBody;
+
+  /// No description provided for @djembeMyTickets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes billets'**
+  String get djembeMyTickets;
+
+  /// No description provided for @djembeYourTickets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes billets'**
+  String get djembeYourTickets;
+
+  /// No description provided for @djembeCertifiedPro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Pro'**
+  String get djembeCertifiedPro;
+
+  /// No description provided for @djembeTicketCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de billets'**
+  String get djembeTicketCount;
+
+  /// No description provided for @djembePriceIsPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prix affiché est le prix payé, sans frais en plus.'**
+  String get djembePriceIsPaid;
+
+  /// No description provided for @djembeBuyCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 billet} other{{count} billets}} · {amount}'**
+  String djembeBuyCta(int count, String amount);
+
+  /// No description provided for @djembeSoldOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complet'**
+  String get djembeSoldOut;
+
+  /// No description provided for @djembeSalesClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billetterie fermée'**
+  String get djembeSalesClosed;
+
+  /// No description provided for @djembePostponed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reporté au {date}'**
+  String djembePostponed(String date);
+
+  /// No description provided for @djembeCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spectacle annulé'**
+  String get djembeCancelled;
+
+  /// No description provided for @djembeRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} places'**
+  String djembeRemaining(int count);
+
+  /// No description provided for @djembePayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer tes billets'**
+  String get djembePayTitle;
+
+  /// No description provided for @djembeToPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer'**
+  String get djembeToPay;
+
+  /// No description provided for @djembeForWhom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour qui ?'**
+  String get djembeForWhom;
+
+  /// No description provided for @djembeForMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour moi'**
+  String get djembeForMe;
+
+  /// No description provided for @djembeForMeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les billets arrivent dans Mes billets'**
+  String get djembeForMeHint;
+
+  /// No description provided for @djembeGift.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offrir à un proche'**
+  String get djembeGift;
+
+  /// No description provided for @djembeGiftHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il reçoit les billets dans Pokou, à son nom'**
+  String get djembeGiftHint;
+
+  /// No description provided for @djembeChooseContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir le proche'**
+  String get djembeChooseContact;
+
+  /// No description provided for @djembePayWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer avec'**
+  String get djembePayWith;
+
+  /// No description provided for @djembeMobileMoney.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mobile Money'**
+  String get djembeMobileMoney;
+
+  /// No description provided for @djembeMobileMoneyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le compte rattaché à ton profil'**
+  String get djembeMobileMoneyHint;
+
+  /// No description provided for @djembeCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte bancaire'**
+  String get djembeCard;
+
+  /// No description provided for @djembeCardHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aussi depuis l\'étranger'**
+  String get djembeCardHint;
+
+  /// No description provided for @djembeEscrowNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prestataire de paiement garde l\'argent jusqu\'au spectacle. S\'il est annulé, tu es remboursé en entier.'**
+  String get djembeEscrowNote;
+
+  /// No description provided for @djembePayCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer {amount}'**
+  String djembePayCta(String amount);
+
+  /// No description provided for @djembeBookCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get djembeBookCta;
+
+  /// No description provided for @djembeBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billets réservés : ils sont dans Mes billets.'**
+  String get djembeBooked;
+
+  /// No description provided for @djembePaymentPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement en cours. Tes billets arrivent dès sa confirmation.'**
+  String get djembePaymentPending;
+
+  /// No description provided for @djembeTicketOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet {seq} sur {count} · {category}'**
+  String djembeTicketOf(int seq, int count, String category);
+
+  /// No description provided for @djembeCodeChanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code change toutes les 30 secondes'**
+  String get djembeCodeChanges;
+
+  /// No description provided for @djembeDoors.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · portes à {time}'**
+  String djembeDoors(String date, String time);
+
+  /// No description provided for @djembeScreenshotNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une capture d\'écran ne passe pas à l\'entrée : le code n\'est valable que dans Pokou.'**
+  String get djembeScreenshotNote;
+
+  /// No description provided for @djembeGiveTicket.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner ce billet à un contact'**
+  String get djembeGiveTicket;
+
+  /// No description provided for @djembeGiveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il le reçoit à son nom, gratuitement ; ta revente hors Pokou est interdite'**
+  String get djembeGiveHint;
+
+  /// No description provided for @djembeGiven.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet donné.'**
+  String get djembeGiven;
+
+  /// No description provided for @djembeReceivedFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçu en cadeau'**
+  String get djembeReceivedFrom;
+
+  /// No description provided for @djembeTicketUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet utilisé'**
+  String get djembeTicketUsed;
+
+  /// No description provided for @djembeTicketCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet annulé : tu es remboursé'**
+  String get djembeTicketCancelled;
+
+  /// No description provided for @djembeNoTickets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun billet'**
+  String get djembeNoTickets;
+
+  /// No description provided for @djembeNoTicketsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes billets apparaîtront ici, même sans réseau.'**
+  String get djembeNoTicketsBody;
+
+  /// No description provided for @djembeRequestRefund.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander le remboursement'**
+  String get djembeRequestRefund;
+
+  /// No description provided for @djembeRefundRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursement demandé.'**
+  String get djembeRefundRequested;
+
+  /// No description provided for @djembeOrganizerSpace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace organisateur · Djembé'**
+  String get djembeOrganizerSpace;
+
+  /// No description provided for @djembeOrganizerOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Pro · espace ouvert par ton commercial'**
+  String get djembeOrganizerOpened;
+
+  /// No description provided for @djembeSold.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} billets vendus'**
+  String djembeSold(int count);
+
+  /// No description provided for @djembeOutOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'sur {count}'**
+  String djembeOutOf(int count);
+
+  /// No description provided for @djembeSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ventes'**
+  String get djembeSales;
+
+  /// No description provided for @djembeCommission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commission Pokou 8 %'**
+  String get djembeCommission;
+
+  /// No description provided for @djembePaymentFees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de paiement'**
+  String get djembePaymentFees;
+
+  /// No description provided for @djembePaidAfter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé après le spectacle'**
+  String get djembePaidAfter;
+
+  /// No description provided for @djembePayoutNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prestataire de paiement te verse le montant 48 h après le spectacle. Si tu l\'annules, chaque acheteur est remboursé en entier, et tu dois quand même les 8 % et les frais des remboursements.'**
+  String get djembePayoutNote;
+
+  /// No description provided for @djembeFirstYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'au {date} : seulement la commission. Ensuite, Pokou certifié Pro les mois où ta billetterie est ouverte.'**
+  String djembeFirstYear(String date);
+
+  /// No description provided for @djembeOwed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu dois {amount} après une annulation : pas de nouvelle billetterie avant règlement.'**
+  String djembeOwed(String amount);
+
+  /// No description provided for @djembeCreateShow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un spectacle'**
+  String get djembeCreateShow;
+
+  /// No description provided for @djembeShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get djembeShare;
+
+  /// No description provided for @djembeControlEntries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôler les entrées'**
+  String get djembeControlEntries;
+
+  /// No description provided for @djembeCancelShow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le spectacle'**
+  String get djembeCancelShow;
+
+  /// No description provided for @djembeCancelReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi annules-tu ?'**
+  String get djembeCancelReason;
+
+  /// No description provided for @djembeConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer'**
+  String get djembeConfirm;
+
+  /// No description provided for @djembeNoShowsYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spectacle : créez le premier.'**
+  String get djembeNoShowsYet;
+
+  /// No description provided for @djembeFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre du spectacle'**
+  String get djembeFieldTitle;
+
+  /// No description provided for @djembeFieldArtist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Artiste'**
+  String get djembeFieldArtist;
+
+  /// No description provided for @djembeFieldVenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get djembeFieldVenue;
+
+  /// No description provided for @djembeFieldCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get djembeFieldCity;
+
+  /// No description provided for @djembeFieldDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date et heure'**
+  String get djembeFieldDate;
+
+  /// No description provided for @djembeFieldType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genre'**
+  String get djembeFieldType;
+
+  /// No description provided for @djembeFieldCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie (Standard, VIP…)'**
+  String get djembeFieldCategory;
+
+  /// No description provided for @djembeFieldPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix en FCFA (0 = gratuit)'**
+  String get djembeFieldPrice;
+
+  /// No description provided for @djembeFieldCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Places'**
+  String get djembeFieldCapacity;
+
+  /// No description provided for @djembeAddCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une catégorie'**
+  String get djembeAddCategory;
+
+  /// No description provided for @djembeOpenBoxOffice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la billetterie'**
+  String get djembeOpenBoxOffice;
+
+  /// No description provided for @djembeFillAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplis le titre, le lieu, la ville, la date et au moins une catégorie.'**
+  String get djembeFillAll;
+
+  /// No description provided for @djembeFreeCommission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit sur réservation : sans commission.'**
+  String get djembeFreeCommission;
+
+  /// No description provided for @djembeControlTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle des entrées'**
+  String get djembeControlTitle;
+
+  /// No description provided for @djembeGateDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Porte 1'**
+  String get djembeGateDefault;
+
+  /// No description provided for @djembeAimCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vise le code du billet'**
+  String get djembeAimCode;
+
+  /// No description provided for @djembeValid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet valide'**
+  String get djembeValid;
+
+  /// No description provided for @djembeAlreadyUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Billet déjà utilisé'**
+  String get djembeAlreadyUsed;
+
+  /// No description provided for @djembeAlreadyUsedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé, entré à {time} par {gate}'**
+  String djembeAlreadyUsedAt(String time, String gate);
+
+  /// No description provided for @djembeInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code refusé'**
+  String get djembeInvalid;
+
+  /// No description provided for @djembeInvalidHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capture d\'écran, autre spectacle ou billet donné entre-temps.'**
+  String get djembeInvalidHint;
+
+  /// No description provided for @djembeEntries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrées'**
+  String get djembeEntries;
+
+  /// No description provided for @djembeEntriesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{entered} sur {total}'**
+  String djembeEntriesCount(int entered, int total);
+
+  /// No description provided for @djembeOfflineNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marche aussi sans réseau : la liste des billets se charge avant l\'ouverture des portes.'**
+  String get djembeOfflineNote;
+
+  /// No description provided for @djembeLoadList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Charger la liste des billets'**
+  String get djembeLoadList;
+
+  /// No description provided for @djembeListNotYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'La liste se charge à partir de 24 h avant le spectacle.'**
+  String get djembeListNotYet;
+
+  /// No description provided for @djembePendingSync.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 entrée à envoyer} other{{count} entrées à envoyer}}'**
+  String djembePendingSync(int count);
+
+  /// No description provided for @djembeSyncNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get djembeSyncNow;
+
+  /// No description provided for @djembeEntryValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'{time} · entrée validée'**
+  String djembeEntryValidated(String time);
+
+  /// No description provided for @djembeEntryRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'{time} · refusé'**
+  String djembeEntryRefused(String time);
+
+  /// No description provided for @djembeTypeCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisir le code'**
+  String get djembeTypeCode;
+
+  /// No description provided for @djembeOrganizerEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace organisateur'**
+  String get djembeOrganizerEntry;
+
+  /// No description provided for @djembeOrganizerEntryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ventes, versement et contrôle des entrées'**
+  String get djembeOrganizerEntryHint;
+
+  /// No description provided for @djembeNoContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contact Pokou dans ton carnet.'**
+  String get djembeNoContacts;
+
+  /// No description provided for @groceryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grocery'**
+  String get groceryTitle;
+
+  /// No description provided for @grocerySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes courses, livrées par Win Pokou'**
+  String get grocerySubtitle;
+
+  /// No description provided for @groceryStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoie ta liste au magasin'**
+  String get groceryStep1;
+
+  /// No description provided for @groceryStep1b.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrite, en photo ou en message vocal'**
+  String get groceryStep1b;
+
+  /// No description provided for @groceryStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il te répond avec le montant'**
+  String get groceryStep2;
+
+  /// No description provided for @groceryStep2b.
+  ///
+  /// In fr, this message translates to:
+  /// **'Et ce qui manque, ou un équivalent'**
+  String get groceryStep2b;
+
+  /// No description provided for @groceryStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu paies dans Pokou'**
+  String get groceryStep3;
+
+  /// No description provided for @groceryStep3b.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mobile Money ou carte'**
+  String get groceryStep3b;
+
+  /// No description provided for @groceryStep4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un coursier Win Pokou livre'**
+  String get groceryStep4;
+
+  /// No description provided for @groceryStep4b.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chez toi, ou chez un proche'**
+  String get groceryStep4b;
+
+  /// No description provided for @groceryStores.
+  ///
+  /// In fr, this message translates to:
+  /// **'Magasins partenaires'**
+  String get groceryStores;
+
+  /// No description provided for @groceryStoresIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Magasins partenaires à {city}'**
+  String groceryStoresIn(String city);
+
+  /// No description provided for @groceryRespondsIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{area} · répond en {minutes} min'**
+  String groceryRespondsIn(String area, int minutes);
+
+  /// No description provided for @groceryMyList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma liste'**
+  String get groceryMyList;
+
+  /// No description provided for @groceryNoCatalog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de catalogue : c\'est le magasin qui te dit ce qu\'il a et à quel prix. Pokou ne touche pas à tes courses, il s\'occupe de la livraison.'**
+  String get groceryNoCatalog;
+
+  /// No description provided for @groceryNoStores.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun magasin partenaire ici pour l\'instant'**
+  String get groceryNoStores;
+
+  /// No description provided for @groceryMyOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes courses'**
+  String get groceryMyOrders;
+
+  /// No description provided for @groceryNoOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune commande'**
+  String get groceryNoOrders;
+
+  /// No description provided for @groceryYourList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta liste'**
+  String get groceryYourList;
+
+  /// No description provided for @groceryFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour {name}'**
+  String groceryFor(String name);
+
+  /// No description provided for @groceryListHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Riz parfumé 5 kg\nHuile végétale 1 L × 2…'**
+  String get groceryListHint;
+
+  /// No description provided for @groceryPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de ma liste'**
+  String get groceryPhoto;
+
+  /// No description provided for @groceryVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message vocal'**
+  String get groceryVoice;
+
+  /// No description provided for @groceryVoiceStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter l\'enregistrement'**
+  String get groceryVoiceStop;
+
+  /// No description provided for @groceryAttached.
+  ///
+  /// In fr, this message translates to:
+  /// **'jointe'**
+  String get groceryAttached;
+
+  /// No description provided for @groceryDeliverTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrer à'**
+  String get groceryDeliverTo;
+
+  /// No description provided for @groceryMyPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get groceryMyPosition;
+
+  /// No description provided for @groceryOtherAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une autre adresse'**
+  String get groceryOtherAddress;
+
+  /// No description provided for @groceryRelative.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un proche'**
+  String get groceryRelative;
+
+  /// No description provided for @groceryRecipientName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du proche'**
+  String get groceryRecipientName;
+
+  /// No description provided for @groceryRecipientPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son numéro'**
+  String get groceryRecipientPhone;
+
+  /// No description provided for @groceryAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse ou repère'**
+  String get groceryAddress;
+
+  /// No description provided for @grocerySlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créneau'**
+  String get grocerySlot;
+
+  /// No description provided for @grocerySlotHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui, 17 h à 18 h'**
+  String get grocerySlotHint;
+
+  /// No description provided for @groceryEquivalent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter un équivalent'**
+  String get groceryEquivalent;
+
+  /// No description provided for @groceryEquivalentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un produit manque, le magasin en propose un autre'**
+  String get groceryEquivalentHint;
+
+  /// No description provided for @grocerySendTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à {store}'**
+  String grocerySendTo(String store);
+
+  /// No description provided for @grocerySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste envoyée : le magasin te répond ici.'**
+  String get grocerySent;
+
+  /// No description provided for @groceryWaitingAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le magasin prépare sa réponse'**
+  String get groceryWaitingAnswer;
+
+  /// No description provided for @groceryAnswerFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse de {store}'**
+  String groceryAnswerFrom(String store);
+
+  /// No description provided for @groceryAnswerValid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçue à {time} · valable 1 h'**
+  String groceryAnswerValid(String time);
+
+  /// No description provided for @groceryStepSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée'**
+  String get groceryStepSent;
+
+  /// No description provided for @groceryStepAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse'**
+  String get groceryStepAnswer;
+
+  /// No description provided for @groceryStepPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée'**
+  String get groceryStepPaid;
+
+  /// No description provided for @groceryStepReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prête'**
+  String get groceryStepReady;
+
+  /// No description provided for @groceryStepOnWay.
+  ///
+  /// In fr, this message translates to:
+  /// **'En route'**
+  String get groceryStepOnWay;
+
+  /// No description provided for @groceryStepDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée'**
+  String get groceryStepDelivered;
+
+  /// No description provided for @groceryEquivalentTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équivalent'**
+  String get groceryEquivalentTag;
+
+  /// No description provided for @groceryMissingTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus en rayon'**
+  String get groceryMissingTag;
+
+  /// No description provided for @groceryItemOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible'**
+  String get groceryItemOk;
+
+  /// No description provided for @groceryGroceries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses · {kg} kg'**
+  String groceryGroceries(String kg);
+
+  /// No description provided for @groceryGroceriesStore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses · {store}'**
+  String groceryGroceriesStore(String store);
+
+  /// No description provided for @groceryCourse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course Win Pokou'**
+  String get groceryCourse;
+
+  /// No description provided for @groceryCourseHeavy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course, panier de plus de 10 kg'**
+  String get groceryCourseHeavy;
+
+  /// No description provided for @groceryHeavy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Panier de plus de 10 kg'**
+  String get groceryHeavy;
+
+  /// No description provided for @groceryVeryHeavy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Panier de plus de 25 kg (voiture)'**
+  String get groceryVeryHeavy;
+
+  /// No description provided for @groceryServiceFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de service'**
+  String get groceryServiceFee;
+
+  /// No description provided for @groceryTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total à payer'**
+  String get groceryTotal;
+
+  /// No description provided for @groceryEscrowNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu paies dans Pokou ; le prestataire de paiement garde l\'argent jusqu\'à la livraison.'**
+  String get groceryEscrowNote;
+
+  /// No description provided for @groceryRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get groceryRefuse;
+
+  /// No description provided for @groceryExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réponse a expiré : renvoie ta liste.'**
+  String get groceryExpired;
+
+  /// No description provided for @groceryPayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer tes courses'**
+  String get groceryPayTitle;
+
+  /// No description provided for @groceryPaymentPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement en cours. Le magasin prépare dès sa confirmation.'**
+  String get groceryPaymentPending;
+
+  /// No description provided for @groceryDeliveredTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livré à {name} · {address}'**
+  String groceryDeliveredTo(String name, String address);
+
+  /// No description provided for @groceryCodeHolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'le destinataire reçoit le code'**
+  String get groceryCodeHolder;
+
+  /// No description provided for @groceryPayEscrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prestataire de paiement garde l\'argent. Quand le destinataire donne son code, il paie le coursier et le magasin. Si la livraison n\'a pas lieu, tu es remboursé.'**
+  String get groceryPayEscrow;
+
+  /// No description provided for @groceryTrackTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses de {store}'**
+  String groceryTrackTitle(String store);
+
+  /// No description provided for @groceryCourierOnWay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} s\'occupe de tes courses'**
+  String groceryCourierOnWay(String name);
+
+  /// No description provided for @groceryDeliveryCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de livraison'**
+  String get groceryDeliveryCode;
+
+  /// No description provided for @groceryCodeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le destinataire le donne au coursier quand les courses sont entre ses mains.'**
+  String get groceryCodeNote;
+
+  /// No description provided for @groceryPaidNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as payé {amount} dans Pokou. Le prestataire garde l\'argent : il paie le magasin et le coursier quand le destinataire donne son code.'**
+  String groceryPaidNote(String amount);
+
+  /// No description provided for @groceryFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison ratée : tu es remboursé en entier.'**
+  String get groceryFailed;
+
+  /// No description provided for @groceryCancelledStore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande annulée.'**
+  String get groceryCancelledStore;
+
+  /// No description provided for @groceryStoreSpace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes et livraisons · espace magasin'**
+  String get groceryStoreSpace;
+
+  /// No description provided for @groceryStoreOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partenaire Pokou · espace ouvert par ton commercial'**
+  String get groceryStoreOpened;
+
+  /// No description provided for @groceryStoreEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace magasin'**
+  String get groceryStoreEntry;
+
+  /// No description provided for @groceryStoreEntryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes des clients, livraisons et versements'**
+  String get groceryStoreEntryHint;
+
+  /// No description provided for @groceryNewLists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelles listes'**
+  String get groceryNewLists;
+
+  /// No description provided for @groceryNothingNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien pour l\'instant.'**
+  String get groceryNothingNew;
+
+  /// No description provided for @groceryTagNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get groceryTagNew;
+
+  /// No description provided for @groceryToDeliver.
+  ///
+  /// In fr, this message translates to:
+  /// **'À livrer'**
+  String get groceryToDeliver;
+
+  /// No description provided for @groceryCourierComing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coursier en route'**
+  String get groceryCourierComing;
+
+  /// No description provided for @groceryMarkReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prête'**
+  String get groceryMarkReady;
+
+  /// No description provided for @groceryDeliveredAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée à {time} · code donné'**
+  String groceryDeliveredAt(String time);
+
+  /// No description provided for @groceryPayouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versements'**
+  String get groceryPayouts;
+
+  /// No description provided for @groceryTonightPayout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versement de ce soir'**
+  String get groceryTonightPayout;
+
+  /// No description provided for @groceryOrdersDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 commande livrée} other{{count} commandes livrées}}'**
+  String groceryOrdersDelivered(int count);
+
+  /// No description provided for @groceryNothingToPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu n\'as rien à payer : le prestataire verse la course au coursier, et tes ventes arrivent en un versement par jour.'**
+  String get groceryNothingToPay;
+
+  /// No description provided for @groceryAnswerWithAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre avec le montant'**
+  String get groceryAnswerWithAmount;
+
+  /// No description provided for @groceryItemName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit'**
+  String get groceryItemName;
+
+  /// No description provided for @groceryItemDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité'**
+  String get groceryItemDetail;
+
+  /// No description provided for @groceryItemPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get groceryItemPrice;
+
+  /// No description provided for @groceryAddItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un produit'**
+  String get groceryAddItem;
+
+  /// No description provided for @groceryWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids du panier (kg)'**
+  String get groceryWeight;
+
+  /// No description provided for @groceryNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un mot pour le client'**
+  String get groceryNote;
+
+  /// No description provided for @grocerySendAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la réponse'**
+  String get grocerySendAnswer;
+
+  /// No description provided for @groceryAnswerIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indique au moins un prix et le poids du panier.'**
+  String get groceryAnswerIncomplete;
+
+  /// No description provided for @groceryAnswerNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou ajoute la course, le supplément de panier lourd et 200 FCFA de frais de service. Ta réponse est valable 1 h.'**
+  String get groceryAnswerNote;
+
+  /// No description provided for @groceryPaidTonight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé ce soir à 20 h'**
+  String get groceryPaidTonight;
+
+  /// No description provided for @groceryOnAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur ton compte {account}'**
+  String groceryOnAccount(String account);
+
+  /// No description provided for @grocerySalesDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ventes livrées · {count} commandes'**
+  String grocerySalesDelivered(int count);
+
+  /// No description provided for @groceryPokouFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Forfait Pokou · {count} × 200 FCFA'**
+  String groceryPokouFee(int count);
+
+  /// No description provided for @groceryPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé'**
+  String get groceryPaid;
+
+  /// No description provided for @groceryDayOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes de la journée'**
+  String get groceryDayOrders;
+
+  /// No description provided for @groceryPayoutNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque soir, le prestataire de paiement te verse les commandes livrées dans la journée. Les courses sont payées aux coursiers à part. Le forfait Pokou et les frais sont déjà retirés : aucune facture à régler.'**
+  String get groceryPayoutNote;
+
+  /// No description provided for @groceryRidesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses Grocery'**
+  String get groceryRidesTitle;
+
+  /// No description provided for @groceryNoRides.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune course Grocery pour l\'instant'**
+  String get groceryNoRides;
+
+  /// No description provided for @groceryMyRides.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes courses Grocery'**
+  String get groceryMyRides;
+
+  /// No description provided for @groceryCourierCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Courses Grocery} =1{1 course Grocery} other{{count} courses Grocery}}'**
+  String groceryCourierCard(int count);
+
+  /// No description provided for @groceryNewRide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle course · réponds dans 30 secondes'**
+  String get groceryNewRide;
+
+  /// No description provided for @groceryRideCredits.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 crédit} other{{count} crédits}}'**
+  String groceryRideCredits(int count);
+
+  /// No description provided for @groceryRideTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grocery · courses de {kg} kg'**
+  String groceryRideTag(String kg);
+
+  /// No description provided for @groceryPickupAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait : {store}'**
+  String groceryPickupAt(String store);
+
+  /// No description provided for @groceryDeliverAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison : {name}, {address}'**
+  String groceryDeliverAt(String name, String address);
+
+  /// No description provided for @groceryHeavyNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de 10 kg : moto avec coffre ou voiture, avec un supplément ; plus de 25 kg : voiture seulement. Le prestataire te verse la course dès que le destinataire donne son code.'**
+  String get groceryHeavyNote;
+
+  /// No description provided for @groceryPass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get groceryPass;
+
+  /// No description provided for @groceryAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get groceryAccept;
+
+  /// No description provided for @groceryPickedUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai les courses'**
+  String get groceryPickedUp;
+
+  /// No description provided for @groceryEnterCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code du destinataire'**
+  String get groceryEnterCode;
+
+  /// No description provided for @groceryDeliver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la remise'**
+  String get groceryDeliver;
+
+  /// No description provided for @groceryFail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison impossible'**
+  String get groceryFail;
+
+  /// No description provided for @pharmaTabletBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Pharmacie'**
+  String get pharmaTabletBrand;
+
+  /// No description provided for @pharmaTabletCouriers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coursiers'**
+  String get pharmaTabletCouriers;
+
+  /// No description provided for @pharmaTabletOpenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacie ouverte'**
+  String get pharmaTabletOpenTitle;
+
+  /// No description provided for @pharmaTabletOpenBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les patients proches vous voient'**
+  String get pharmaTabletOpenBody;
+
+  /// No description provided for @pharmaTabletHiddenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacie non visible'**
+  String get pharmaTabletHiddenTitle;
+
+  /// No description provided for @pharmaTabletSelect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une commande'**
+  String get pharmaTabletSelect;
+
+  /// No description provided for @pharmaTabletSelectBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son détail s\'affiche ici, à côté de la liste.'**
+  String get pharmaTabletSelectBody;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

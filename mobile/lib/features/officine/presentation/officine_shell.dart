@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/layout/wide_page_frame.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/soft_icon_button.dart';
 import '../../../l10n/app_localizations.dart';
@@ -13,6 +14,7 @@ import 'officine_controller.dart';
 import 'officine_history_tab.dart';
 import 'officine_orders_tab.dart';
 import 'officine_subscription_tab.dart';
+import 'officine_tablet_shell.dart';
 import 'officine_ui.dart';
 
 /// L'espace officine sur téléphone (maquettes Honam, sections 1, 2 et 25).
@@ -39,6 +41,13 @@ class _OfficineShellState extends ConsumerState<OfficineShell> {
     final l = L.of(context);
     final async = ref.watch(officineMeProvider);
     final me = async.valueOrNull;
+
+    // Espace pharmacie sur tablette (maquette section 40) : derrière
+    // l'interrupteur `pharmacie_tablette`, sur une fenêtre à deux colonnes.
+    // Sinon, la coquille du téléphone, inchangée.
+    if (me != null && officineUsesTabletLayout(context, ref)) {
+      return FullBleedPage(child: OfficineTabletShell(me: me));
+    }
 
     final Widget body;
     if (me != null) {

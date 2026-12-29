@@ -22,6 +22,8 @@ import '../../contacts/data/contact_model.dart';
 import '../../contacts/presentation/contacts_controller.dart';
 import '../../messaging/presentation/messaging_controller.dart';
 import '../data/courier_invite_message.dart';
+import '../../grocery/presentation/grocery_partner_screens.dart'
+    show GroceryCourierCard;
 import '../data/honam_models.dart';
 import 'courier_join_screen.dart';
 import 'courier_pack_widgets.dart';
@@ -610,6 +612,8 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
             CourierLocationBeacon(orderIds: active),
+            // Grocery (lot 3) : ses courses, si le service est ouvert.
+            const GroceryCourierCard(),
             if (status.unacknowledgedDefault case final d?) ...[
               KoryNotice(
                 tone: KoryTone.danger,
