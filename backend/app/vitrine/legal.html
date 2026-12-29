@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITRE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="assets/img/logos/symbole.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logos/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/polices.css">
+<style>
+:root{--creme:#FFF7EC;--beige:#F2E5D5;--sable:#E4D3BF;--terra:#A65527;--terra7:#8A4520;--terra1:#F5DCCB;--ebene:#1A1615;--surface:#2A2320;--taupe:#6B5E57;--taupe-clair:#B8AAA0;--or:#D4AF37}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--ebene);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--terra7);text-underline-offset:2px}
+a:hover{color:#5E2713}
+a:focus-visible,summary:focus-visible,button:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+.evitement{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--ebene);padding:10px 16px;border-radius:12px;z-index:10;font-weight:600}
+.evitement:focus{left:16px}
+.conteneur{max-width:1200px;margin:0 auto;padding-left:clamp(20px,4%,48px);padding-right:clamp(20px,4%,48px)}
+header.site{border-bottom:1px solid var(--sable);background:var(--creme)}
+.barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+.barre .logo img{display:block;height:28px;width:auto}
+.onglets{display:flex;flex-wrap:wrap;gap:6px}
+.onglets a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ebene);text-decoration:none;font-size:15px;font-weight:500}
+.onglets a:hover{background:var(--beige)}
+.onglets a[aria-current="page"]{background:var(--terra);color:#fff;font-weight:600}
+.entete{background:var(--beige)}
+.entete .conteneur{padding-top:52px;padding-bottom:44px;display:flex;flex-direction:column;gap:12px}
+.surtitre{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra7)}
+h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:20ch;text-wrap:balance}
+.date{margin:0;color:var(--taupe);font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--terra);background:transparent;color:var(--terra7);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.bouton:hover{background:var(--terra1)}
+.brouillon{display:flex;gap:12px;align-items:flex-start;max-width:72ch;margin-top:8px;padding:14px 18px;border-radius:16px;background:#FBF0D9;color:#8A5A00;font-size:15px;line-height:1.5}
+.brouillon[hidden]{display:none}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:80px}
+@media (min-width:1000px){.page{grid-template-columns:290px minmax(0,1fr);gap:56px}.sommaire{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}}
+.sommaire details{background:#fff;border:1px solid var(--sable);border-radius:20px;padding:6px 8px}
+.sommaire summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;font-weight:700;font-size:15px}
+.sommaire summary::-webkit-details-marker{display:none}
+.sommaire summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--terra7);border-bottom:2px solid var(--terra7);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.sommaire details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.sommaire ol{list-style:none;margin:0;padding:0 4px 8px}
+.sommaire ol ol{padding:0 0 4px 14px}
+.sommaire li a{display:block;padding:7px 10px;border-radius:10px;color:var(--ebene);text-decoration:none;font-size:14px;line-height:1.35}
+.sommaire li a:hover{background:var(--beige)}
+.sommaire li a.actif{background:var(--terra1);color:var(--terra7);font-weight:600}
+article{max-width:72ch;min-width:0}
+article>p:first-child{margin-top:0}
+.intro p{font-size:18px;margin:0 0 14px}
+article h2{font-size:clamp(22px,2.4vw,27px);line-height:1.2;letter-spacing:-.015em;font-weight:800;margin:44px 0 12px;padding-top:28px;border-top:1px solid var(--sable)}
+article h3{font-size:19px;line-height:1.3;font-weight:700;margin:28px 0 8px}
+article p{margin:0 0 14px}
+article ul,article ol{margin:0 0 16px;padding-left:1.3em}
+article li{margin:6px 0}
+article li::marker{color:var(--terra)}
+article strong{font-weight:700}
+.essentiel{margin:8px 0 8px;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--sable)}
+.essentiel h2{margin:0 0 8px;padding:0;border:0;font-size:20px;color:var(--terra7)}
+.essentiel ul{margin:0}
+.table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--sable);border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.45}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--sable)}
+thead th{border-top:0;background:var(--beige);font-weight:700}
+tbody tr:nth-child(even){background:#FFFBF5}
+mark.a-completer{background:#FBF0D9;color:#8A5A00;border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.haut{display:inline-block;margin-top:32px;font-weight:600}
+footer.site{background:var(--ebene);color:var(--creme)}
+footer.site .conteneur{padding-top:48px;padding-bottom:36px;display:flex;flex-direction:column;gap:28px}
+.colonnes{display:flex;flex-wrap:wrap;gap:32px 56px}
+.colonnes nav,.colonnes div{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.colonnes .titre{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E8A57C}
+footer.site a{color:var(--creme);text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+.mentions{margin:0;padding-top:22px;border-top:1px solid var(--surface);font-size:13px;line-height:1.6;color:var(--taupe-clair)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.5}
+  header.site .onglets,.actions,.brouillon,.sommaire,.haut,footer.site .colonnes,.evitement{display:none!important}
+  .entete{background:#fff} .entete .conteneur{padding:0 0 12pt}
+  .page{display:block;padding:0} article{max-width:none}
+  a{color:inherit;text-decoration:none}
+  footer.site{background:#fff;color:#000} .mentions{color:#000;border-color:#ccc}
+  .table-wrap{overflow:visible;border-color:#ccc} table{min-width:0}
+  article h2{break-after:avoid;border-color:#ccc} tr,li{break-inside:avoid}
+  mark.a-completer{background:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<!--email_off-->
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="site">
+<div class="conteneur barre">
+<a class="logo" href="index.html" aria-label="Pokou, retour à l'accueil"><img src="assets/img/logos/pokou-terracotta.png" alt="Pokou" width="116" height="28"></a>
+<nav class="onglets" aria-label="Documents légaux">
+{{ONGLETS}}</nav>
+</div>
+</header>
+<main>
+<div class="entete">
+<div class="conteneur">
+<span class="surtitre">Informations légales</span>
+<h1>{{H1}}</h1>
+<p class="date">{{DATE}}</p>
+<div class="brouillon" id="brouillon" role="note" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span id="brouillon-texte"></span></div>
+<div class="actions"><button type="button" class="bouton" data-imprimer><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Imprimer ou enregistrer en PDF</button></div>
+</div>
+</div>
+<div class="conteneur page">
+<aside class="sommaire" aria-label="Sommaire">
+<details id="sommaire" open>
+<summary>Sommaire</summary>
+{{SOMMAIRE}}</details>
+</aside>
+<article id="contenu">
+{{CONTENU}}
+<a class="haut" href="#contenu">Revenir en haut</a>
+</article>
+</div>
+</main>
+<footer class="site">
+<div class="conteneur">
+<div class="colonnes">
+<nav aria-label="Documents légaux">
+<span class="titre">Documents</span>
+<a href="cgu.html">Conditions générales d'utilisation</a>
+<a href="cgv.html">Conditions générales de vente</a>
+<a href="confidentialite.html">Politique de confidentialité</a>
+</nav>
+<div>
+<span class="titre">Nous écrire</span>
+<a href="mailto:contact@pokou.app">contact@pokou.app</a>
+<a href="mailto:hotline@pokou.app">hotline@pokou.app · service client</a>
+<a href="mailto:legalite@pokou.app">legalite@pokou.app · données personnelles</a>
+</div>
+<div>
+<span class="titre">Pokou</span>
+<a href="index.html">pokou.app</a>
+</div>
+</div>
+<p class="mentions">Pokou est édité par P&nbsp;&amp;&nbsp;Associés, SARL au capital de 2&#8239;000&#8239;000&nbsp;FCFA, RCCM Lomé TG-LFW-01-2026-B12-00635, immeuble La Marmite du Terroir, quartier Totsi, Lomé, Togo. © 2026 Pokou · Nos racines. Nos liens. Notre avenir.</p>
+</div>
+</footer>
+<!--/email_off-->
+<script>
+(function(){
+  var n = document.querySelectorAll('mark.a-completer').length;
+  if (n > 0) {
+    var b = document.getElementById('brouillon');
+    document.getElementById('brouillon-texte').textContent =
+      'Version de travail : ' + n + (n > 1 ? ' passages surlignés restent' : ' passage surligné reste') + ' à compléter avant la mise en ligne.';
+    b.hidden = false;
+  }
+  var imprimer = document.querySelector('[data-imprimer]');
+  if (imprimer) imprimer.addEventListener('click', function(){ window.print(); });
+  var d = document.getElementById('sommaire');
+  var mq = window.matchMedia('(min-width: 1000px)');
+  function regler(){ d.open = mq.matches; }
+  regler();
+  if (mq.addEventListener) mq.addEventListener('change', regler);
+  d.addEventListener('click', function(e){
+    if (e.target.tagName === 'A' && !mq.matches) d.open = false;
+  });
+  var liens = Array.prototype.slice.call(document.querySelectorAll('.sommaire a'));
+  var cibles = liens.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(en){
+        if (en.isIntersecting) {
+          liens.forEach(function(a){ a.classList.toggle('actif', a.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    cibles.forEach(function(c){ if (c) io.observe(c); });
+  }
+})();
+</script>
+</body>
+</html>

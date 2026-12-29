@@ -61,7 +61,7 @@ def _header(active: str) -> str:
       </nav>
       <div class="nav__end">
         <a class="nav__link" href="{OFFICINE_URL}">Espace pharmacie</a>
-        <a class="btn btn--dark btn--sm" href="/#telecharger">Télécharger</a>
+        <a class="btn btn--dark btn--sm" href="/#inscription">Télécharger</a>
       </div>
     </div>
   </header>"""
@@ -77,7 +77,7 @@ _FOOTER = f"""
       <nav aria-label="Pokou"><h4>Pokou</h4><a href="/#discussions">Discussions</a><a href="/kory">Kory</a><a href="/#honam">Honam</a><a href="/#assime">Assimé</a></nav>
       <nav aria-label="Rejoindre"><h4>Rejoindre</h4><a href="/officine">Inscrire ma pharmacie</a><a href="/livreur">Devenir livreur</a><a href="{OFFICINE_URL}">Espace pharmacie</a></nav>
       <nav aria-label="Aide"><h4>Aide</h4><a href="mailto:support@pokou.app">support@pokou.app</a></nav>
-      <nav aria-label="Légal"><h4>Légal</h4><a href="/conditions">Conditions d'utilisation</a><a href="/ventes">Conditions de vente</a><a href="/confidentialite">Confidentialité</a></nav>
+      <nav aria-label="Légal"><h4>Légal</h4><a href="/cgu.html">Conditions d'utilisation</a><a href="/cgv.html">Conditions de vente</a><a href="/confidentialite.html">Confidentialité</a></nav>
     </div>
     <div class="wrap foot__bottom">
       <span>© 2026 Pokou</span>

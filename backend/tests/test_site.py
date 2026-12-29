@@ -11,8 +11,9 @@ def test_the_site_is_served_on_pokou_app():
     response = client.get("/", headers={"host": "pokou.app"})
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
-    assert "Pokou" in response.text and "/site/site.css" in response.text
-    assert "script-src 'none'" in response.headers["content-security-policy"]
+    # La page d'accueil de la maquette pokou-site (app/vitrine/) : voir test_site_v2.py.
+    assert "Pokou" in response.text and 'href="assets/css/pokou.css"' in response.text
+    assert "script-src 'self'" in response.headers["content-security-policy"]
 
 
 def test_the_api_root_is_unchanged_on_api_host():
@@ -57,7 +58,7 @@ def test_privacy_policy_page_is_complete():
 
 def test_terms_page():
     response = client.get("/conditions", headers={"host": "pokou.app"})
-    assert response.status_code == 200 and "Conditions d'utilisation" in response.text
+    assert response.status_code == 200 and "Conditions générales d’utilisation de Pokou" in response.text
 
 
 def test_sales_conditions_page():
@@ -104,7 +105,7 @@ def test_seo_files_and_logo():
     assert ico.status_code == 200 and ico.headers["content-type"] == "image/x-icon"
     assert client.get("/site/img/favicon.svg").headers["content-type"] == "image/svg+xml"
     home = client.get("/", headers={"host": "pokou.app"}).text
-    assert 'rel="canonical" href="https://pokou.app/"' in home and "pokou-logotype.svg" in home
-    assert '"@type": "MobileApplication"' in home
+    assert 'rel="canonical" href="https://pokou.app/"' in home and "pokou-terracotta.png" in home
+    assert '"@type":"Organization"' in home
     kory = client.get("/kory", headers={"host": "pokou.app"}).text
     assert '"@type": "FAQPage"' in kory and 'href="https://pokou.app/kory"' in kory
