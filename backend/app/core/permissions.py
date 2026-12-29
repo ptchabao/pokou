@@ -32,6 +32,7 @@ ALL = {
     "accounting.view", "accounting.entry", "accounting.validate", "accounting.close", "accounting.settings",
     "projects.view", "projects.manage", "projects.finance",
     "pilotage.view", "pilotage.manage",
+    "livraison.view", "livraison.manage", "livraison.payouts",
 }
 
 #: Ce que chaque permission autorise, regroupé comme dans la console.
@@ -45,6 +46,9 @@ PERMISSION_CATALOG = [
     ("Signalements", [("reports.view", "Voir les signalements"), ("reports.manage", "Traiter les signalements")]),
     ("Kory", [("kory.view", "Voir les collectes"), ("kory.manage", "Geler, intervenir sur une collecte")]),
     ("Honam", [("honam.view", "Voir officines, commandes, coursiers"), ("honam.manage", "Valider officines et coursiers, intervenir")]),
+    ("Honam Livraison", [("livraison.view", "Voir les envois, séquestres, versements et incidents"),
+                         ("livraison.manage", "Rembourser un envoi, traiter un incident, compter un défaut"),
+                         ("livraison.payouts", "Marquer un versement comme fait (référence du virement)")]),
     ("Assimé", [("assime.view", "Voir les annonces"), ("assime.manage", "Modérer les annonces")]),
     ("Pokou certifié", [("certified.view", "Voir les dossiers"), ("certified.manage", "Valider ou refuser les dossiers")]),
     ("Contenus", [("banners.view", "Voir les bannières"), ("banners.manage", "Gérer les bannières"),
@@ -76,6 +80,7 @@ ROLE_PERMISSIONS = {
         "reports.view", "reports.manage", "kory.view", "honam.view",
         "assime.view", "certified.view", "banners.view", "griot.view", "countries.view",
         "honam.manage", "audit.view", "otp.view", "otp.manage",
+        "livraison.view", "livraison.manage",
     },
     UserRole.AI_OPERATOR: {
         "dashboard.view", "reports.view", "assime.view", "assime.manage",
@@ -85,7 +90,7 @@ ROLE_PERMISSIONS = {
     UserRole.VIEWER: {
         "dashboard.view", "users.view", "kory.view", "honam.view", "reports.view",
         "assime.view", "certified.view", "team.view", "banners.view", "griot.view",
-        "countries.view", "projects.view",
+        "countries.view", "projects.view", "livraison.view",
     },
     UserRole.USER: set(),
 }

@@ -171,6 +171,12 @@ def _message_json(db: Session, thread: AssimeThread, message: AssimeMessage, me:
         if handover is not None and status == "PENDING" and me == thread.buyer_id and handover.code:
             data["code"] = handover.code
             data["expires_at"] = handover.expires_at.isoformat()
+    elif message.kind == "agreed":
+        # Honam Livraison (LIV-11) : le prix convenu, posé une fois par la
+        # vendeuse ; la carte « Se retrouver » / « Faire livrer » en découle.
+        data["agreed_price"] = payload.get("price")
+    elif message.kind == "livraison":
+        data["shipment_id"] = payload.get("shipment_id")
     elif message.kind == "sold":
         data["final_price"] = payload.get("final_price")
         if me == thread.buyer_id:

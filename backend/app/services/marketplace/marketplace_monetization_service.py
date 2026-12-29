@@ -178,6 +178,8 @@ TEST_MODE_KINDS = frozenset({
     "CERTIFIED_SUBSCRIPTION",
     # Kory Plus : les frais d'ouverture d'une tontine.
     "KORY_PLUS_FEE",
+    # Honam Livraison : course, frais et article, retenus jusqu'au code.
+    "HONAM_LIVRAISON",
 })
 
 
@@ -244,6 +246,9 @@ _MODULE_PAYMENT_KINDS = {
     # Kory Plus : les frais d'ouverture d'une tontine. Le seul argent que
     # Pokou encaisse dans Kory — les mises, elles, vont de wallet à wallet.
     "KORY_PLUS_FEE": "app.api.v1.kory.kory",
+    # Honam Livraison : un paiement de bien ou de service réel, retenu en
+    # séquestre jusqu'au code du destinataire (jamais un droit numérique).
+    "HONAM_LIVRAISON": "app.api.v1.honam.livraison",
 }
 
 

@@ -28,6 +28,10 @@ admin_router = APIRouter(prefix="/admin/modules", tags=["Admin modules"])
 
 _TEAM_ROLES = [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.AI_OPERATOR]
 
+#: Les services des lots 2 et 3 (Honam Livraison…) : un interrupteur de
+#: l'équipe dans la console, jamais une extension de la galerie.
+SERVICE_CATEGORY = "SERVICE"
+
 #: Au-delà, « Populaires » ne veut plus rien dire — tout y serait.
 _POPULAR_LIMIT = 6
 
@@ -87,7 +91,7 @@ async def list_modules(
     user_id = current_user["user_id"]
     modules = (
         db.query(AppModule)
-        .filter(AppModule.is_enabled.is_(True))
+        .filter(AppModule.is_enabled.is_(True), AppModule.category != SERVICE_CATEGORY)
         .order_by(AppModule.position, AppModule.name)
         .all()
     )
@@ -124,7 +128,9 @@ async def list_modules(
 
 def _enabled_module(db: Session, slug: str) -> AppModule:
     module = db.query(AppModule).filter(AppModule.slug == slug).first()
-    if not module or not module.is_enabled:
+    # Un service (Honam Livraison…) ne s'active pas personne par personne :
+    # il s'ouvre par l'équipe et par pays, hors de la galerie.
+    if not module or not module.is_enabled or module.category == SERVICE_CATEGORY:
         # Même réponse pour « n'existe pas » et « fermé par l'équipe » : un
         # 403 distinct révélerait l'existence d'un module non publié.
         raise HTTPException(status_code=404, detail="Module introuvable")
