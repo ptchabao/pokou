@@ -368,3 +368,35 @@ def test_inscription_stores_no_ip(client):
     assert [c.name for c in SiteInscription.__table__.columns] == ["id", "email", "source", "created_at"]
     assert not any("198.51.100.23" in key for key in otp_guard._local)
     assert any(key.startswith("site-inscription-h:") for key in otp_guard._local)
+
+
+def test_console_reads_and_exports_the_inscriptions(client):
+    from datetime import datetime
+
+    from app.models import AuditLog, User, UserRole
+    from tests.helpers import console_bearer
+
+    for email, source in (("ama@exemple.com", "accueil"), ("=cmd@exemple.com", "pharmacie"),
+                          ("ama@exemple.com", "coursier")):
+        assert client.post("/api/inscription", json={"email": email, "source": source}).status_code == 200
+    db = Session()
+    admin = User(phone="+22890800990", full_name="Équipe", is_active=True, role=UserRole.ADMIN,
+                 terms_accepted_at=datetime.utcnow())
+    db.add(admin)
+    db.commit()
+    headers = console_bearer(Session, admin.id)
+    db.close()
+    summary = client.get("/api/v1/admin/site-inscriptions/summary", headers=headers).json()
+    assert summary["by_source"] == {"accueil": 1, "bandeau": 0, "pharmacie": 1, "coursier": 1}
+    assert summary["total"] == 3 and summary["distinct_emails"] == 2
+    listed = client.get("/api/v1/admin/site-inscriptions?source=coursier", headers=headers).json()
+    assert listed["total"] == 1 and listed["items"][0]["email"] == "ama@exemple.com"
+    export = client.get("/api/v1/admin/site-inscriptions/export.csv", headers=headers)
+    assert export.status_code == 200 and export.headers["content-type"].startswith("text/csv")
+    text = export.content.decode("utf-8-sig")
+    assert text.splitlines()[0] == "email;source;date_utc" and len(text.splitlines()) == 4
+    assert "'=cmd@exemple.com;pharmacie" in text
+    db = Session()
+    assert db.query(AuditLog).filter(AuditLog.action == "site_inscriptions_export").count() == 1
+    db.close()
+    assert client.get("/api/v1/admin/site-inscriptions").status_code in (401, 403)
