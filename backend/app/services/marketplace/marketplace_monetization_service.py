@@ -228,6 +228,9 @@ _MODULE_PAYMENT_KINDS = {
     "HONAM_CREDIT": "app.api.v1.honam.honam",
     "HONAM_COURIER_MEMBERSHIP": "app.api.v1.honam.honam",
     "HONAM_COURIER_PACK": "app.api.v1.honam.honam",
+    # Honam Médecin : l'abonnement à l'agenda, payé par le lien que le
+    # commercial envoie (CGV C10) — jamais dans l'appli.
+    "MEDECIN_AGENDA_SUB": "app.api.v1.medecin.medecin",
     "SPARK_PLUS": "app.api.v1.spark.spark",
     "SPARK_LIKERS": "app.api.v1.spark.spark",
     "SPARK_BOOST": "app.api.v1.spark.spark",

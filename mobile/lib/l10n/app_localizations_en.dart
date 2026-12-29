@@ -20582,4 +20582,616 @@ class LEn extends L {
   @override
   String get griotMyListEmpty =>
       'Your list is empty. Tap “My list” while watching an episode to add it.';
+
+  @override
+  String get medecinServiceName => 'Honam Doctor';
+
+  @override
+  String get medecinHonamDoctors => 'Honam · doctors';
+
+  @override
+  String get medecinHomeTitle => 'Honam · Doctors';
+
+  @override
+  String get medecinBookTitle => 'Book an appointment';
+
+  @override
+  String get medecinPrescription => 'Prescription';
+
+  @override
+  String medecinHomeNext(String day, String time) {
+    return 'Appointment $day · $time';
+  }
+
+  @override
+  String get medecinSearchHint => 'Doctor, specialty or area';
+
+  @override
+  String get medecinAroundMe => 'Near me';
+
+  @override
+  String get medecinTapSlot => 'Tap a time slot to book it.';
+
+  @override
+  String get medecinNoDoctor => 'No doctor found here yet.';
+
+  @override
+  String get medecinNoSlotSoon => 'No free slot in the next 14 days.';
+
+  @override
+  String get medecinNoSlotThatDay => 'No free slot that day.';
+
+  @override
+  String medecinSlotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free',
+      one: '1 free',
+      zero: 'full',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medecinDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get medecinLoadFailed => 'Couldn\'t load. Check your connection.';
+
+  @override
+  String get medecinActionFailed => 'That didn\'t work. Try again.';
+
+  @override
+  String get medecinSlotTaken =>
+      'This slot is no longer free. Pick another one.';
+
+  @override
+  String get medecinTooLate =>
+      'Less than 2 hours before the appointment, call the practice.';
+
+  @override
+  String medecinConsultationPaid(String price) {
+    return 'Consultation: $price, paid at the practice';
+  }
+
+  @override
+  String get medecinOnlineClosed =>
+      'This practice isn\'t taking online bookings right now. Call it directly.';
+
+  @override
+  String get medecinMoveChoose => 'Pick another time slot';
+
+  @override
+  String get medecinMoveTitle => 'Move the appointment?';
+
+  @override
+  String medecinMoveBody(String when) {
+    return 'New appointment: $when. The doctor will be notified.';
+  }
+
+  @override
+  String get medecinMoved => 'Appointment moved. The doctor has been notified.';
+
+  @override
+  String get medecinConfirmTitle => 'Confirm';
+
+  @override
+  String get medecinConfirmButton => 'Confirm the appointment';
+
+  @override
+  String get medecinForWhom => 'For whom?';
+
+  @override
+  String get medecinForMe => 'Me';
+
+  @override
+  String get medecinForRelative => 'A relative';
+
+  @override
+  String get medecinRelativeName => 'Your relative\'s name';
+
+  @override
+  String get medecinRelativeNameNeeded => 'Enter your relative\'s name.';
+
+  @override
+  String get medecinCabinetSees =>
+      'The practice only sees your name and number. Reminder the day before and 2 hours before. No payment in Pokou: the consultation is paid at the practice.';
+
+  @override
+  String get medecinConsentTitle => 'Your consent before booking';
+
+  @override
+  String get medecinConsentBody =>
+      'A doctor\'s appointment may reveal information about your health. Pokou only shares with the practice what the appointment needs: your name (or your relative\'s), your number, the day and time. No reason for the visit, no medical record. Appointments are deleted after the period set in the privacy policy. You can withdraw your consent at any time; appointments already booked remain.';
+
+  @override
+  String get medecinConsentAccept => 'I agree and book';
+
+  @override
+  String get medecinAppointmentTitle => 'Appointment';
+
+  @override
+  String get medecinBooked => 'It\'s booked';
+
+  @override
+  String get medecinReminders => 'Reminders';
+
+  @override
+  String get medecinRemindersWhen => 'The day before and 2 hours before';
+
+  @override
+  String get medecinDirections => 'Directions';
+
+  @override
+  String get medecinChangeRule =>
+      'You can move or cancel up to 2 hours before, from \"My appointments\".';
+
+  @override
+  String get medecinAddToCalendar => 'Add to my calendar';
+
+  @override
+  String get medecinSeeMyAppointments => 'See my appointments';
+
+  @override
+  String medecinCalendarTitle(String doctor) {
+    return 'Appointment · $doctor';
+  }
+
+  @override
+  String get medecinMyAppointments => 'My appointments';
+
+  @override
+  String get medecinUpcoming => 'Upcoming';
+
+  @override
+  String get medecinPast => 'Past';
+
+  @override
+  String get medecinNoUpcoming => 'No upcoming appointment.';
+
+  @override
+  String get medecinStatusBooked => 'Booked';
+
+  @override
+  String get medecinStatusCancelledByYou => 'Cancelled by you';
+
+  @override
+  String get medecinStatusCancelledByPatient => 'Cancelled by the patient';
+
+  @override
+  String get medecinStatusCancelledByCabinet => 'Cancelled by the practice';
+
+  @override
+  String get medecinStatusNoShow => 'No-show';
+
+  @override
+  String medecinForName(String name) {
+    return 'for $name';
+  }
+
+  @override
+  String get medecinMove => 'Move';
+
+  @override
+  String get medecinCancelAction => 'Cancel';
+
+  @override
+  String get medecinKeep => 'Keep';
+
+  @override
+  String get medecinCancelTitle => 'Cancel the appointment?';
+
+  @override
+  String get medecinCancelBody =>
+      'The slot becomes free again and the doctor is notified.';
+
+  @override
+  String get medecinCancelled => 'Appointment cancelled.';
+
+  @override
+  String get medecinBookAgain => 'Book again';
+
+  @override
+  String medecinInProgressTitle(String doctor) {
+    return 'Doctor · $doctor';
+  }
+
+  @override
+  String get medecinTilePharmacy => 'Pharmacy';
+
+  @override
+  String get medecinTilePharmacySub => 'Send a prescription';
+
+  @override
+  String get medecinTileDoctor => 'Doctor';
+
+  @override
+  String get medecinTileDoctorSub => 'Book an appointment';
+
+  @override
+  String get medecinTileDelivery => 'Delivery';
+
+  @override
+  String get medecinTileDeliverySub => 'Have a parcel delivered';
+
+  @override
+  String get medecinAgendaToday => 'My schedule · today';
+
+  @override
+  String get medecinOpen => 'Open';
+
+  @override
+  String get medecinNoNextToday => 'No more appointments today';
+
+  @override
+  String medecinNextAt(String time, String name) {
+    return 'Next: $time · $name';
+  }
+
+  @override
+  String get medecinPatient => 'Patient';
+
+  @override
+  String get medecinLoading => 'Loading…';
+
+  @override
+  String medecinAppointmentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count appointments',
+      one: '1 appointment',
+      zero: 'no appointments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medecinFreeSlotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free slots',
+      one: '1 free slot',
+      zero: 'no free slots',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medecinNewOnlineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new on Pokou',
+      one: '1 new on Pokou',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medecinSpaceTitle => 'Doctor space';
+
+  @override
+  String get medecinSpaceSub => 'Pokou certified Pro · Health · your schedule';
+
+  @override
+  String get medecinMyAgenda => 'My schedule';
+
+  @override
+  String medecinSubOffered(String date) {
+    return 'Your schedule is free until $date.';
+  }
+
+  @override
+  String medecinSubActive(String date) {
+    return 'Subscription active until $date.';
+  }
+
+  @override
+  String get medecinSubLate =>
+      'Your subscription is overdue: your Pokou sales rep will send you the payment link.';
+
+  @override
+  String get medecinOpenAgendaTitle => 'Open my schedule';
+
+  @override
+  String medecinWithCommercial(String name) {
+    return 'With $name, your Pokou sales rep';
+  }
+
+  @override
+  String get medecinOpenAgendaIntro =>
+      'Your Pokou sales rep opens your schedule with you, at your practice. The doctor space only appears on verified accounts.';
+
+  @override
+  String get medecinOrdreNumber => 'Medical council registration number';
+
+  @override
+  String medecinOrdreSeen(String name) {
+    return 'Council card seen by $name · Pokou certified Pro · Health';
+  }
+
+  @override
+  String get medecinSpecialtyLabel => 'Specialty';
+
+  @override
+  String get medecinCabinetAddress => 'Practice address';
+
+  @override
+  String get medecinConsultationPrice => 'Consultation price';
+
+  @override
+  String get medecinPriceHelp => 'Shown to patients, paid at the practice.';
+
+  @override
+  String get medecinHoursTitle => 'My hours';
+
+  @override
+  String get medecinDaysAndHours => 'Days and hours';
+
+  @override
+  String get medecinClosed => 'Closed';
+
+  @override
+  String get medecinAddRange => 'Add a time range';
+
+  @override
+  String get medecinOnlineBooking => 'Online booking';
+
+  @override
+  String get medecinSlotDuration => 'Consultation length';
+
+  @override
+  String medecinMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get medecinBookUntil => 'Book until';
+
+  @override
+  String get medecinCutoffNone => 'Right up to the time';
+
+  @override
+  String medecinCutoffHours(int hours) {
+    return '$hours h before';
+  }
+
+  @override
+  String medecinCutoffMinutes(int minutes) {
+    return '$minutes min before';
+  }
+
+  @override
+  String get medecinHoursSaved => 'Hours saved.';
+
+  @override
+  String get medecinHoursInvalid =>
+      'Check your hours: some ranges overlap or are empty.';
+
+  @override
+  String get medecinMonday => 'Monday';
+
+  @override
+  String get medecinTuesday => 'Tuesday';
+
+  @override
+  String get medecinWednesday => 'Wednesday';
+
+  @override
+  String get medecinThursday => 'Thursday';
+
+  @override
+  String get medecinFriday => 'Friday';
+
+  @override
+  String get medecinSaturday => 'Saturday';
+
+  @override
+  String get medecinSunday => 'Sunday';
+
+  @override
+  String get medecinAddAbsence => 'Add an absence';
+
+  @override
+  String get medecinAbsenceHelp =>
+      'Leave, training: slots close and patients already booked are notified.';
+
+  @override
+  String get medecinAbsenceLabel => 'Reason for absence (only you see it)';
+
+  @override
+  String medecinAbsenceCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Absence saved: $count patients notified.',
+      one: 'Absence saved: 1 patient notified.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medecinBlockMoment => 'Block a time';
+
+  @override
+  String get medecinBlockHelp =>
+      'Home visit, meeting: this time can no longer be booked online.';
+
+  @override
+  String get medecinBlockLabel => 'What you want to see in your schedule';
+
+  @override
+  String get medecinBlockSaved => 'Time blocked.';
+
+  @override
+  String get medecinBlockConflict =>
+      'An appointment is booked at that time: move or cancel it first.';
+
+  @override
+  String get medecinFrom => 'From';
+
+  @override
+  String get medecinTo => 'To';
+
+  @override
+  String get medecinUnblockTitle => 'Free up this time?';
+
+  @override
+  String get medecinUnblock => 'Free up';
+
+  @override
+  String get medecinAddAppointment => 'Add an appointment';
+
+  @override
+  String get medecinAppointmentAdded => 'Appointment added.';
+
+  @override
+  String get medecinPatientName => 'Patient\'s name';
+
+  @override
+  String get medecinPatientPhoneOptional => 'Number (optional)';
+
+  @override
+  String get medecinPickDate => 'Pick a day';
+
+  @override
+  String get medecinPreviousWeek => 'Previous week';
+
+  @override
+  String get medecinNextWeek => 'Next week';
+
+  @override
+  String get medecinClosedDay => 'Practice closed that day.';
+
+  @override
+  String get medecinFree => 'Free';
+
+  @override
+  String get medecinBookableOnline => 'Bookable online';
+
+  @override
+  String get medecinNotBookable => 'No longer bookable online';
+
+  @override
+  String get medecinBlocked => 'Blocked';
+
+  @override
+  String get medecinBlockedSub => 'Blocked time';
+
+  @override
+  String get medecinTakenByPhone => 'Booked by phone';
+
+  @override
+  String get medecinBookedOnPokou => 'Booked on Pokou';
+
+  @override
+  String get medecinBookedOnPokouNew => 'Booked on Pokou · new';
+
+  @override
+  String get medecinBookedFirstVisit => 'Booked on Pokou · first visit';
+
+  @override
+  String get medecinWrite => 'Write';
+
+  @override
+  String get medecinWriteSub => 'In a Pokou chat';
+
+  @override
+  String get medecinCall => 'Call';
+
+  @override
+  String get medecinCallSub => 'Through Pokou, without seeing their number';
+
+  @override
+  String medecinMoveSub(String name) {
+    return '$name is notified of the new time';
+  }
+
+  @override
+  String medecinCancelSub(String name) {
+    return '$name is notified right away';
+  }
+
+  @override
+  String get medecinDoctorCancelBody =>
+      'The patient is notified right away and can book another slot.';
+
+  @override
+  String get medecinAbsent => 'No-show';
+
+  @override
+  String get medecinAbsentSub => 'To mark after the appointment time';
+
+  @override
+  String get medecinEachChangeSent =>
+      'Every change is sent to the patient by Pokou. No medical data in Pokou.';
+
+  @override
+  String get medecinPatientWarned => 'Done: the patient has been notified.';
+
+  @override
+  String medecinWeekOf(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get medecinPickAppointment => 'Tap an appointment to see it here.';
+
+  @override
+  String get medecinMenuAgenda => 'Schedule';
+
+  @override
+  String get medecinMenuAppointments => 'Appointments';
+
+  @override
+  String get medecinMenuAccount => 'Account';
+
+  @override
+  String get medecinOnlineOpen => 'Online booking open';
+
+  @override
+  String get medecinOnlineClosedShort => 'Online booking closed';
+
+  @override
+  String medecinUntilCutoff(int hours) {
+    return 'Up to $hours h before the slot';
+  }
+
+  @override
+  String get medecinLegendPokou => 'Pokou';
+
+  @override
+  String get medecinLegendPhone => 'Phone';
+
+  @override
+  String get medecinSpecGeneralist => 'General practitioner';
+
+  @override
+  String get medecinSpecPediatrician => 'Pediatrician';
+
+  @override
+  String get medecinSpecGynecologist => 'Gynecologist';
+
+  @override
+  String get medecinSpecDentist => 'Dentist';
+
+  @override
+  String get medecinSpecOphthalmologist => 'Ophthalmologist';
+
+  @override
+  String get medecinSpecCardiologist => 'Cardiologist';
+
+  @override
+  String get medecinSpecDermatologist => 'Dermatologist';
+
+  @override
+  String get medecinSpecEnt => 'ENT';
+
+  @override
+  String get medecinSpecOther => 'Other specialty';
 }

@@ -19,3 +19,15 @@ router = APIRouter(prefix="/config", tags=["Pokou configuration"])
 def my_country(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
     user = db.query(User).filter(User.id == current_user["user_id"]).first()
     return country_config(db, country_of_phone(user.phone if user else None))
+
+
+@router.get("/services")
+def open_services(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Les services des lots 2 et 3 ouverts pour ce compte (`honam_medecin`,
+    `honam_livraison`…) : ouverts par l'équipe ET permis dans son pays.
+    L'application ne montre rien d'un service absent de cette liste — ni
+    tuile, ni écran, ni « bientôt »."""
+    from app.services.modules.service_switch import open_services as services_for
+
+    user = db.query(User).filter(User.id == current_user["user_id"]).first()
+    return {"open": services_for(db, user.phone if user else None)}

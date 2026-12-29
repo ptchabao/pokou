@@ -11,6 +11,8 @@ import '../../auth/presentation/auth_controller.dart';
 import '../../groups/presentation/group_conversation_screen.dart';
 import '../../home/presentation/certified_pro_screen.dart';
 import '../../home/presentation/certified_screen.dart';
+import '../../honam/medecin/presentation/doctor_space_screens.dart';
+import '../../honam/medecin/presentation/medecin_patient_screens.dart';
 import '../../honam/presentation/honam_order_screen.dart';
 import '../../kory/presentation/kory_pot_screen.dart';
 import '../../marketplace/presentation/assime_sale_screens.dart';
@@ -93,6 +95,12 @@ void openServiceRoute(
   } else if (parts.length == 3 && parts[0] == 'honam' && parts[1] == 'order') {
     final id = int.tryParse(parts[2]);
     if (id != null) screen = HonamOrderScreen(orderId: id);
+  } else if (route == 'medecin/rdv') {
+    // Honam Médecin : un rappel ou un changement du cabinet.
+    screen = const MedecinAppointmentsScreen();
+  } else if (route == 'medecin/agenda') {
+    // L'espace médecin : réservation, déplacement, annulation d'un patient.
+    screen = const DoctorSpaceScreen();
   } else if (route == 'support/tickets') {
     // Réponse du support : « Mes demandes », où elle se lit.
     screen = const SupportContactScreen();

@@ -21,6 +21,7 @@ import '../../calls/presentation/call_log_screen.dart';
 import '../../honam/presentation/courier_screen.dart';
 import '../../honam/presentation/dossier_screens.dart';
 import '../../honam/presentation/honam_controller.dart';
+import '../../honam/medecin/presentation/medecin_entry_widgets.dart';
 import '../../marketplace/presentation/marketplace_screen.dart';
 import '../../modules/presentation/modules_screen.dart';
 import '../../modules/shared/module_ui.dart';
@@ -211,6 +212,10 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
           ),
+
+        // Rendez-vous 0c · « Espace médecin » : seulement sur un compte ouvert
+        // par un commercial Pokou, et quand Honam Médecin est ouvert.
+        if (!minor && !lot1) const DoctorSpacePlusCard(),
 
         // COU-28 · Le support a refusé une pièce ou demandé un document : la
         // carte passe en orange et ouvre le dossier à reprendre.

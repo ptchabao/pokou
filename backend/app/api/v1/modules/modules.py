@@ -22,6 +22,7 @@ from app.core.database import get_db
 from app.models import AppModule, UserModuleActivation, UserRole
 from app.core.audit import AuditLogger
 from app.core.security import get_current_user
+from app.services.modules.service_switch import SERVICE_CATEGORY
 
 router = APIRouter(prefix="/modules", tags=["Pokou modules"])
 admin_router = APIRouter(prefix="/admin/modules", tags=["Admin modules"])
@@ -88,6 +89,9 @@ async def list_modules(
     modules = (
         db.query(AppModule)
         .filter(AppModule.is_enabled.is_(True))
+        # Les services (Honam Médecin…) ont leur ligne pour l'interrupteur
+        # de l'équipe, mais ne s'« activent » pas pour soi : hors galerie.
+        .filter(AppModule.category != SERVICE_CATEGORY)
         .order_by(AppModule.position, AppModule.name)
         .all()
     )
@@ -124,7 +128,7 @@ async def list_modules(
 
 def _enabled_module(db: Session, slug: str) -> AppModule:
     module = db.query(AppModule).filter(AppModule.slug == slug).first()
-    if not module or not module.is_enabled:
+    if not module or not module.is_enabled or module.category == SERVICE_CATEGORY:
         # Même réponse pour « n'existe pas » et « fermé par l'équipe » : un
         # 403 distinct révélerait l'existence d'un module non publié.
         raise HTTPException(status_code=404, detail="Module introuvable")

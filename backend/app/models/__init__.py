@@ -265,3 +265,10 @@ from app.models.parental import (  # noqa: F401,E402
     ParentalAlert,
 )
 from app.models.site_inscription import SiteInscription  # noqa: F401,E402
+from app.models.medecin import (  # noqa: F401,E402
+    MedecinAppointment,
+    MedecinBlock,
+    MedecinConsent,
+    MedecinDoctor,
+    MedecinDoctorPiece,
+)

@@ -33652,6 +33652,1038 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Ta liste est vide. Touche « Ma liste » pendant la lecture d\'un épisode pour l\'y ajouter.'**
   String get griotMyListEmpty;
+
+  /// No description provided for @medecinServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam Médecin'**
+  String get medecinServiceName;
+
+  /// No description provided for @medecinHonamDoctors.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam · médecins'**
+  String get medecinHonamDoctors;
+
+  /// No description provided for @medecinHomeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Honam · Médecins'**
+  String get medecinHomeTitle;
+
+  /// No description provided for @medecinBookTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre rendez-vous'**
+  String get medecinBookTitle;
+
+  /// No description provided for @medecinPrescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordonnance'**
+  String get medecinPrescription;
+
+  /// No description provided for @medecinHomeNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous {day} · {time}'**
+  String medecinHomeNext(String day, String time);
+
+  /// No description provided for @medecinSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médecin, spécialité ou quartier'**
+  String get medecinSearchHint;
+
+  /// No description provided for @medecinAroundMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autour de moi'**
+  String get medecinAroundMe;
+
+  /// No description provided for @medecinTapSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche un créneau pour le réserver.'**
+  String get medecinTapSlot;
+
+  /// No description provided for @medecinNoDoctor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun médecin trouvé ici pour l\'instant.'**
+  String get medecinNoDoctor;
+
+  /// No description provided for @medecinNoSlotSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de créneau libre dans les 14 prochains jours.'**
+  String get medecinNoSlotSoon;
+
+  /// No description provided for @medecinNoSlotThatDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de créneau libre ce jour-là.'**
+  String get medecinNoSlotThatDay;
+
+  /// No description provided for @medecinSlotsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{complet} =1{1 libre} other{{count} libres}}'**
+  String medecinSlotsCount(int count);
+
+  /// No description provided for @medecinDistanceKm.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} km'**
+  String medecinDistanceKm(String km);
+
+  /// No description provided for @medecinLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger. Vérifie ta connexion.'**
+  String get medecinLoadFailed;
+
+  /// No description provided for @medecinActionFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça n\'a pas marché. Réessaie.'**
+  String get medecinActionFailed;
+
+  /// No description provided for @medecinSlotTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce créneau n\'est plus libre. Choisis-en un autre.'**
+  String get medecinSlotTaken;
+
+  /// No description provided for @medecinTooLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À moins de 2 h du rendez-vous, appelle le cabinet.'**
+  String get medecinTooLate;
+
+  /// No description provided for @medecinConsultationPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation : {price}, payée au cabinet'**
+  String medecinConsultationPaid(String price);
+
+  /// No description provided for @medecinOnlineClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce cabinet ne prend pas de rendez-vous en ligne pour l\'instant. Appelle-le directement.'**
+  String get medecinOnlineClosed;
+
+  /// No description provided for @medecinMoveChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un autre créneau'**
+  String get medecinMoveChoose;
+
+  /// No description provided for @medecinMoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer le rendez-vous ?'**
+  String get medecinMoveTitle;
+
+  /// No description provided for @medecinMoveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau rendez-vous : {when}. Le médecin est prévenu.'**
+  String medecinMoveBody(String when);
+
+  /// No description provided for @medecinMoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous déplacé. Le médecin est prévenu.'**
+  String get medecinMoved;
+
+  /// No description provided for @medecinConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer'**
+  String get medecinConfirmTitle;
+
+  /// No description provided for @medecinConfirmButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le rendez-vous'**
+  String get medecinConfirmButton;
+
+  /// No description provided for @medecinForWhom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour qui ?'**
+  String get medecinForWhom;
+
+  /// No description provided for @medecinForMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moi'**
+  String get medecinForMe;
+
+  /// No description provided for @medecinForRelative.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un proche'**
+  String get medecinForRelative;
+
+  /// No description provided for @medecinRelativeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de ton proche'**
+  String get medecinRelativeName;
+
+  /// No description provided for @medecinRelativeNameNeeded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris le nom de ton proche.'**
+  String get medecinRelativeNameNeeded;
+
+  /// No description provided for @medecinCabinetSees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le cabinet voit seulement ton nom et ton numéro. Rappel la veille et 2 h avant. Aucun paiement dans Pokou : la consultation se paie au cabinet.'**
+  String get medecinCabinetSees;
+
+  /// No description provided for @medecinConsentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton accord avant de réserver'**
+  String get medecinConsentTitle;
+
+  /// No description provided for @medecinConsentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un rendez-vous chez un médecin peut révéler une information sur ta santé. Pokou transmet au cabinet seulement ce qui sert au rendez-vous : ton nom (ou celui de ton proche), ton numéro, le jour et l\'heure. Aucun motif, aucun dossier médical. Les rendez-vous sont effacés après la durée prévue par la politique de confidentialité. Tu peux retirer ton accord à tout moment ; tes rendez-vous déjà pris restent.'**
+  String get medecinConsentBody;
+
+  /// No description provided for @medecinConsentAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte et je réserve'**
+  String get medecinConsentAccept;
+
+  /// No description provided for @medecinAppointmentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get medecinAppointmentTitle;
+
+  /// No description provided for @medecinBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est réservé'**
+  String get medecinBooked;
+
+  /// No description provided for @medecinReminders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels'**
+  String get medecinReminders;
+
+  /// No description provided for @medecinRemindersWhen.
+  ///
+  /// In fr, this message translates to:
+  /// **'La veille et 2 h avant'**
+  String get medecinRemindersWhen;
+
+  /// No description provided for @medecinDirections.
+  ///
+  /// In fr, this message translates to:
+  /// **'Itinéraire'**
+  String get medecinDirections;
+
+  /// No description provided for @medecinChangeRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu peux déplacer ou annuler jusqu\'à 2 h avant, depuis « Mes rendez-vous ».'**
+  String get medecinChangeRule;
+
+  /// No description provided for @medecinAddToCalendar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à mon calendrier'**
+  String get medecinAddToCalendar;
+
+  /// No description provided for @medecinSeeMyAppointments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes rendez-vous'**
+  String get medecinSeeMyAppointments;
+
+  /// No description provided for @medecinCalendarTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous · {doctor}'**
+  String medecinCalendarTitle(String doctor);
+
+  /// No description provided for @medecinMyAppointments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes rendez-vous'**
+  String get medecinMyAppointments;
+
+  /// No description provided for @medecinUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get medecinUpcoming;
+
+  /// No description provided for @medecinPast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passés'**
+  String get medecinPast;
+
+  /// No description provided for @medecinNoUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rendez-vous à venir.'**
+  String get medecinNoUpcoming;
+
+  /// No description provided for @medecinStatusBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé'**
+  String get medecinStatusBooked;
+
+  /// No description provided for @medecinStatusCancelledByYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé par toi'**
+  String get medecinStatusCancelledByYou;
+
+  /// No description provided for @medecinStatusCancelledByPatient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé par le patient'**
+  String get medecinStatusCancelledByPatient;
+
+  /// No description provided for @medecinStatusCancelledByCabinet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé par le cabinet'**
+  String get medecinStatusCancelledByCabinet;
+
+  /// No description provided for @medecinStatusNoShow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get medecinStatusNoShow;
+
+  /// No description provided for @medecinForName.
+  ///
+  /// In fr, this message translates to:
+  /// **'pour {name}'**
+  String medecinForName(String name);
+
+  /// No description provided for @medecinMove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer'**
+  String get medecinMove;
+
+  /// No description provided for @medecinCancelAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get medecinCancelAction;
+
+  /// No description provided for @medecinKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder'**
+  String get medecinKeep;
+
+  /// No description provided for @medecinCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le rendez-vous ?'**
+  String get medecinCancelTitle;
+
+  /// No description provided for @medecinCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le créneau redevient libre et le médecin est prévenu.'**
+  String get medecinCancelBody;
+
+  /// No description provided for @medecinCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous annulé.'**
+  String get medecinCancelled;
+
+  /// No description provided for @medecinBookAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get medecinBookAgain;
+
+  /// No description provided for @medecinInProgressTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médecin · {doctor}'**
+  String medecinInProgressTitle(String doctor);
+
+  /// No description provided for @medecinTilePharmacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacie'**
+  String get medecinTilePharmacy;
+
+  /// No description provided for @medecinTilePharmacySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer une ordonnance'**
+  String get medecinTilePharmacySub;
+
+  /// No description provided for @medecinTileDoctor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médecin'**
+  String get medecinTileDoctor;
+
+  /// No description provided for @medecinTileDoctorSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre un rendez-vous'**
+  String get medecinTileDoctorSub;
+
+  /// No description provided for @medecinTileDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison'**
+  String get medecinTileDelivery;
+
+  /// No description provided for @medecinTileDeliverySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire livrer un colis'**
+  String get medecinTileDeliverySub;
+
+  /// No description provided for @medecinAgendaToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon agenda · aujourd\'hui'**
+  String get medecinAgendaToday;
+
+  /// No description provided for @medecinOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get medecinOpen;
+
+  /// No description provided for @medecinNoNextToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de rendez-vous aujourd\'hui'**
+  String get medecinNoNextToday;
+
+  /// No description provided for @medecinNextAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochain : {time} · {name}'**
+  String medecinNextAt(String time, String name);
+
+  /// No description provided for @medecinPatient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Patient'**
+  String get medecinPatient;
+
+  /// No description provided for @medecinLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement…'**
+  String get medecinLoading;
+
+  /// No description provided for @medecinAppointmentsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun rendez-vous} =1{1 rendez-vous} other{{count} rendez-vous}}'**
+  String medecinAppointmentsCount(int count);
+
+  /// No description provided for @medecinFreeSlotsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun créneau libre} =1{1 créneau libre} other{{count} créneaux libres}}'**
+  String medecinFreeSlotsCount(int count);
+
+  /// No description provided for @medecinNewOnlineCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 nouveau sur Pokou} other{{count} nouveaux sur Pokou}}'**
+  String medecinNewOnlineCount(int count);
+
+  /// No description provided for @medecinSpaceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace médecin'**
+  String get medecinSpaceTitle;
+
+  /// No description provided for @medecinSpaceSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou certifié Pro · Santé · ton agenda'**
+  String get medecinSpaceSub;
+
+  /// No description provided for @medecinMyAgenda.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon agenda'**
+  String get medecinMyAgenda;
+
+  /// No description provided for @medecinSubOffered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton agenda est offert jusqu\'au {date}.'**
+  String medecinSubOffered(String date);
+
+  /// No description provided for @medecinSubActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement actif jusqu\'au {date}.'**
+  String medecinSubActive(String date);
+
+  /// No description provided for @medecinSubLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton abonnement est en retard : ton commercial Pokou t\'envoie le lien de paiement.'**
+  String get medecinSubLate;
+
+  /// No description provided for @medecinOpenAgendaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir mon agenda'**
+  String get medecinOpenAgendaTitle;
+
+  /// No description provided for @medecinWithCommercial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec {name}, ton commercial Pokou'**
+  String medecinWithCommercial(String name);
+
+  /// No description provided for @medecinOpenAgendaIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton commercial Pokou ouvre ton agenda avec toi, au cabinet. L\'espace médecin n\'apparaît que sur les comptes vérifiés.'**
+  String get medecinOpenAgendaIntro;
+
+  /// No description provided for @medecinOrdreNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro d\'inscription à l\'Ordre'**
+  String get medecinOrdreNumber;
+
+  /// No description provided for @medecinOrdreSeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte de l\'Ordre vue par {name} · Pokou certifié Pro · Santé'**
+  String medecinOrdreSeen(String name);
+
+  /// No description provided for @medecinSpecialtyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spécialité'**
+  String get medecinSpecialtyLabel;
+
+  /// No description provided for @medecinCabinetAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse du cabinet'**
+  String get medecinCabinetAddress;
+
+  /// No description provided for @medecinConsultationPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de la consultation'**
+  String get medecinConsultationPrice;
+
+  /// No description provided for @medecinPriceHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiché aux patients, payé au cabinet.'**
+  String get medecinPriceHelp;
+
+  /// No description provided for @medecinHoursTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes horaires'**
+  String get medecinHoursTitle;
+
+  /// No description provided for @medecinDaysAndHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours et heures'**
+  String get medecinDaysAndHours;
+
+  /// No description provided for @medecinClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermé'**
+  String get medecinClosed;
+
+  /// No description provided for @medecinAddRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une plage'**
+  String get medecinAddRange;
+
+  /// No description provided for @medecinOnlineBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation en ligne'**
+  String get medecinOnlineBooking;
+
+  /// No description provided for @medecinSlotDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée d\'une consultation'**
+  String get medecinSlotDuration;
+
+  /// No description provided for @medecinMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String medecinMinutes(int minutes);
+
+  /// No description provided for @medecinBookUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver jusqu\'à'**
+  String get medecinBookUntil;
+
+  /// No description provided for @medecinCutoffNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'heure même'**
+  String get medecinCutoffNone;
+
+  /// No description provided for @medecinCutoffHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h avant'**
+  String medecinCutoffHours(int hours);
+
+  /// No description provided for @medecinCutoffMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min avant'**
+  String medecinCutoffMinutes(int minutes);
+
+  /// No description provided for @medecinHoursSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires enregistrés.'**
+  String get medecinHoursSaved;
+
+  /// No description provided for @medecinHoursInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifie tes horaires : des plages se chevauchent ou sont vides.'**
+  String get medecinHoursInvalid;
+
+  /// No description provided for @medecinMonday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lundi'**
+  String get medecinMonday;
+
+  /// No description provided for @medecinTuesday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mardi'**
+  String get medecinTuesday;
+
+  /// No description provided for @medecinWednesday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mercredi'**
+  String get medecinWednesday;
+
+  /// No description provided for @medecinThursday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeudi'**
+  String get medecinThursday;
+
+  /// No description provided for @medecinFriday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendredi'**
+  String get medecinFriday;
+
+  /// No description provided for @medecinSaturday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Samedi'**
+  String get medecinSaturday;
+
+  /// No description provided for @medecinSunday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dimanche'**
+  String get medecinSunday;
+
+  /// No description provided for @medecinAddAbsence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une absence'**
+  String get medecinAddAbsence;
+
+  /// No description provided for @medecinAbsenceHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Congés, formation : les créneaux se ferment et les patients déjà réservés sont prévenus.'**
+  String get medecinAbsenceHelp;
+
+  /// No description provided for @medecinAbsenceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif de l\'absence (pour toi seul)'**
+  String get medecinAbsenceLabel;
+
+  /// No description provided for @medecinAbsenceCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Absence enregistrée : 1 patient prévenu.} other{Absence enregistrée : {count} patients prévenus.}}'**
+  String medecinAbsenceCancelled(int count);
+
+  /// No description provided for @medecinBlockMoment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer un moment'**
+  String get medecinBlockMoment;
+
+  /// No description provided for @medecinBlockHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visite à domicile, réunion : ce moment ne se réserve plus en ligne.'**
+  String get medecinBlockHelp;
+
+  /// No description provided for @medecinBlockLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que tu veux lire dans ton agenda'**
+  String get medecinBlockLabel;
+
+  /// No description provided for @medecinBlockSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moment bloqué.'**
+  String get medecinBlockSaved;
+
+  /// No description provided for @medecinBlockConflict.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un rendez-vous est pris à ce moment : déplace-le ou annule-le d\'abord.'**
+  String get medecinBlockConflict;
+
+  /// No description provided for @medecinFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du'**
+  String get medecinFrom;
+
+  /// No description provided for @medecinTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au'**
+  String get medecinTo;
+
+  /// No description provided for @medecinUnblockTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libérer ce moment ?'**
+  String get medecinUnblockTitle;
+
+  /// No description provided for @medecinUnblock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libérer'**
+  String get medecinUnblock;
+
+  /// No description provided for @medecinAddAppointment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un rendez-vous'**
+  String get medecinAddAppointment;
+
+  /// No description provided for @medecinAppointmentAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous ajouté.'**
+  String get medecinAppointmentAdded;
+
+  /// No description provided for @medecinPatientName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du patient'**
+  String get medecinPatientName;
+
+  /// No description provided for @medecinPatientPhoneOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro (facultatif)'**
+  String get medecinPatientPhoneOptional;
+
+  /// No description provided for @medecinPickDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un jour'**
+  String get medecinPickDate;
+
+  /// No description provided for @medecinPreviousWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine précédente'**
+  String get medecinPreviousWeek;
+
+  /// No description provided for @medecinNextWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine suivante'**
+  String get medecinNextWeek;
+
+  /// No description provided for @medecinClosedDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cabinet fermé ce jour-là.'**
+  String get medecinClosedDay;
+
+  /// No description provided for @medecinFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libre'**
+  String get medecinFree;
+
+  /// No description provided for @medecinBookableOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservable en ligne'**
+  String get medecinBookableOnline;
+
+  /// No description provided for @medecinNotBookable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus réservable en ligne'**
+  String get medecinNotBookable;
+
+  /// No description provided for @medecinBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloqué'**
+  String get medecinBlocked;
+
+  /// No description provided for @medecinBlockedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moment bloqué'**
+  String get medecinBlockedSub;
+
+  /// No description provided for @medecinTakenByPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pris par téléphone'**
+  String get medecinTakenByPhone;
+
+  /// No description provided for @medecinBookedOnPokou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé sur Pokou'**
+  String get medecinBookedOnPokou;
+
+  /// No description provided for @medecinBookedOnPokouNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé sur Pokou · nouveau'**
+  String get medecinBookedOnPokouNew;
+
+  /// No description provided for @medecinBookedFirstVisit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservé sur Pokou · première visite'**
+  String get medecinBookedFirstVisit;
+
+  /// No description provided for @medecinWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire'**
+  String get medecinWrite;
+
+  /// No description provided for @medecinWriteSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans une discussion Pokou'**
+  String get medecinWriteSub;
+
+  /// No description provided for @medecinCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get medecinCall;
+
+  /// No description provided for @medecinCallSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par Pokou, sans voir son numéro'**
+  String get medecinCallSub;
+
+  /// No description provided for @medecinMoveSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est prévenu du nouveau créneau'**
+  String medecinMoveSub(String name);
+
+  /// No description provided for @medecinCancelSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est prévenu tout de suite'**
+  String medecinCancelSub(String name);
+
+  /// No description provided for @medecinDoctorCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le patient est prévenu tout de suite et peut reprendre un créneau.'**
+  String get medecinDoctorCancelBody;
+
+  /// No description provided for @medecinAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absent'**
+  String get medecinAbsent;
+
+  /// No description provided for @medecinAbsentSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'À marquer après l\'heure du rendez-vous'**
+  String get medecinAbsentSub;
+
+  /// No description provided for @medecinEachChangeSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque changement est envoyé au patient par Pokou. Aucune donnée médicale dans Pokou.'**
+  String get medecinEachChangeSent;
+
+  /// No description provided for @medecinPatientWarned.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est fait : le patient est prévenu.'**
+  String get medecinPatientWarned;
+
+  /// No description provided for @medecinWeekOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine du {date}'**
+  String medecinWeekOf(String date);
+
+  /// No description provided for @medecinPickAppointment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche un rendez-vous pour le voir ici.'**
+  String get medecinPickAppointment;
+
+  /// No description provided for @medecinMenuAgenda.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agenda'**
+  String get medecinMenuAgenda;
+
+  /// No description provided for @medecinMenuAppointments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get medecinMenuAppointments;
+
+  /// No description provided for @medecinMenuAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get medecinMenuAccount;
+
+  /// No description provided for @medecinOnlineOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation en ligne ouverte'**
+  String get medecinOnlineOpen;
+
+  /// No description provided for @medecinOnlineClosedShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation en ligne fermée'**
+  String get medecinOnlineClosedShort;
+
+  /// No description provided for @medecinUntilCutoff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'à {hours} h avant le créneau'**
+  String medecinUntilCutoff(int hours);
+
+  /// No description provided for @medecinLegendPokou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pokou'**
+  String get medecinLegendPokou;
+
+  /// No description provided for @medecinLegendPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get medecinLegendPhone;
+
+  /// No description provided for @medecinSpecGeneralist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médecin généraliste'**
+  String get medecinSpecGeneralist;
+
+  /// No description provided for @medecinSpecPediatrician.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pédiatre'**
+  String get medecinSpecPediatrician;
+
+  /// No description provided for @medecinSpecGynecologist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gynécologue'**
+  String get medecinSpecGynecologist;
+
+  /// No description provided for @medecinSpecDentist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dentiste'**
+  String get medecinSpecDentist;
+
+  /// No description provided for @medecinSpecOphthalmologist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ophtalmologue'**
+  String get medecinSpecOphthalmologist;
+
+  /// No description provided for @medecinSpecCardiologist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cardiologue'**
+  String get medecinSpecCardiologist;
+
+  /// No description provided for @medecinSpecDermatologist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dermatologue'**
+  String get medecinSpecDermatologist;
+
+  /// No description provided for @medecinSpecEnt.
+  ///
+  /// In fr, this message translates to:
+  /// **'ORL'**
+  String get medecinSpecEnt;
+
+  /// No description provided for @medecinSpecOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre spécialité'**
+  String get medecinSpecOther;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
