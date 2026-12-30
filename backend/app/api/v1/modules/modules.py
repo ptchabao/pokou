@@ -29,10 +29,6 @@ admin_router = APIRouter(prefix="/admin/modules", tags=["Admin modules"])
 
 _TEAM_ROLES = [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.AI_OPERATOR]
 
-#: Les services des lots 2 et 3 (Honam Livraison…) : un interrupteur de
-#: l'équipe dans la console, jamais une extension de la galerie.
-SERVICE_CATEGORY = "SERVICE"
-
 #: Au-delà, « Populaires » ne veut plus rien dire — tout y serait.
 _POPULAR_LIMIT = 6
 

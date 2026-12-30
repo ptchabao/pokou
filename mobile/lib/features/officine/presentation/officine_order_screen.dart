@@ -18,11 +18,20 @@ Future<void> openOfficineOrder(
   BuildContext context,
   int orderId, {
   bool refund = false,
-}) => Navigator.of(context).push(
-  MaterialPageRoute(
-    builder: (_) => OfficineOrderScreen(orderId: orderId, refund: refund),
-  ),
-);
+}) {
+  // Sur tablette (espace pharmacie large) : la commande s'affiche dans la
+  // colonne de droite.
+  final pane = OfficinePaneScope.maybeOf(context);
+  if (pane != null && !refund) {
+    pane.onSelectOrder(orderId);
+    return Future.value();
+  }
+  return Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => OfficineOrderScreen(orderId: orderId, refund: refund),
+    ),
+  );
+}
 
 /// Une action de l'officine sur la commande ; `true` si le serveur l'a
 /// acceptée. L'erreur est déjà montrée à l'écran.

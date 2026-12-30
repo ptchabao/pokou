@@ -182,6 +182,9 @@ TEST_MODE_KINDS = frozenset({
     "TINDA_SHIPMENT",
     # Honam Livraison : course, frais et article, retenus jusqu'au code.
     "HONAM_LIVRAISON",
+    # Djembé et Grocery (lot 3) : billets et courses, pour les testeurs.
+    "DJEMBE_TICKETS",
+    "GROCERY_ORDER",
 })
 
 
@@ -258,6 +261,10 @@ _MODULE_PAYMENT_KINDS = {
     # Honam Livraison : un paiement de bien ou de service réel, retenu en
     # séquestre jusqu'au code du destinataire (jamais un droit numérique).
     "HONAM_LIVRAISON": "app.api.v1.honam.livraison",
+    # Lot 3 (chantier 28E) : des biens et services réels, payés dans
+    # l'application ; l'argent part au SÉQUESTRE (registre), jamais à Pokou.
+    "DJEMBE_TICKETS": "app.api.v1.djembe.djembe",
+    "GROCERY_ORDER": "app.api.v1.grocery.grocery",
 }
 
 

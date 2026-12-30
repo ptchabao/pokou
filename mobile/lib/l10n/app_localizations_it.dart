@@ -23565,4 +23565,862 @@ class LIt extends L {
   @override
   String get livraisonYourCodeIfOk =>
       'Il tuo codice, da dare se tutto è conforme';
+
+  @override
+  String get djembeTitle => 'Djembé';
+
+  @override
+  String get djembeSubtitle => 'Spettacoli, concerti, festival';
+
+  @override
+  String get djembeFromPosition => 'In base alla tua posizione';
+
+  @override
+  String get djembeChange => 'Cambia';
+
+  @override
+  String get djembeAllCities => 'Tutte le città';
+
+  @override
+  String get djembeSearchHint => 'Un artista, un luogo, uno spettacolo';
+
+  @override
+  String get djembeThisWeek => 'Questa settimana';
+
+  @override
+  String get djembeCatConcert => 'Concerti';
+
+  @override
+  String get djembeCatHumour => 'Comicità';
+
+  @override
+  String get djembeCatTheatre => 'Teatro';
+
+  @override
+  String get djembeCatFestival => 'Festival';
+
+  @override
+  String get djembeCatOther => 'Altro';
+
+  @override
+  String djembeFrom(String amount) {
+    return 'Da $amount';
+  }
+
+  @override
+  String get djembeFreeBooking => 'Gratuito, su prenotazione';
+
+  @override
+  String get djembeOrganizersCertified =>
+      'Ogni organizzatore è un account Pokou certificato Pro.';
+
+  @override
+  String get djembeEmpty => 'Nessuno spettacolo per ora';
+
+  @override
+  String get djembeEmptyBody =>
+      'Gli spettacoli della tua città appariranno qui.';
+
+  @override
+  String get djembeMyTickets => 'I miei biglietti';
+
+  @override
+  String get djembeYourTickets => 'I tuoi biglietti';
+
+  @override
+  String get djembeCertifiedPro => 'Pokou certificato Pro';
+
+  @override
+  String get djembeTicketCount => 'Numero di biglietti';
+
+  @override
+  String get djembePriceIsPaid =>
+      'Il prezzo indicato è il prezzo pagato, senza costi aggiuntivi.';
+
+  @override
+  String djembeBuyCta(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count biglietti',
+      one: '1 biglietto',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String get djembeSoldOut => 'Esaurito';
+
+  @override
+  String get djembeSalesClosed => 'Biglietteria chiusa';
+
+  @override
+  String djembePostponed(String date) {
+    return 'Rinviato al $date';
+  }
+
+  @override
+  String get djembeCancelled => 'Spettacolo annullato';
+
+  @override
+  String djembeRemaining(int count) {
+    return '$count posti';
+  }
+
+  @override
+  String get djembePayTitle => 'Paga i tuoi biglietti';
+
+  @override
+  String get djembeToPay => 'Da pagare';
+
+  @override
+  String get djembeForWhom => 'Per chi?';
+
+  @override
+  String get djembeForMe => 'Per me';
+
+  @override
+  String get djembeForMeHint => 'I biglietti arrivano in I miei biglietti';
+
+  @override
+  String get djembeGift => 'Regala a una persona cara';
+
+  @override
+  String get djembeGiftHint => 'Riceve i biglietti su Pokou, a suo nome';
+
+  @override
+  String get djembeChooseContact => 'Scegli la persona';
+
+  @override
+  String get djembePayWith => 'Paga con';
+
+  @override
+  String get djembeMobileMoney => 'Conto Mobile Money';
+
+  @override
+  String get djembeMobileMoneyHint => 'Il conto collegato al tuo profilo';
+
+  @override
+  String get djembeCard => 'Carta bancaria';
+
+  @override
+  String get djembeCardHint => 'Anche dall\'estero';
+
+  @override
+  String get djembeEscrowNote =>
+      'Il fornitore di pagamento trattiene il denaro fino allo spettacolo. Se viene annullato, sei rimborsato per intero.';
+
+  @override
+  String djembePayCta(String amount) {
+    return 'Paga $amount';
+  }
+
+  @override
+  String get djembeBookCta => 'Prenota';
+
+  @override
+  String get djembeBooked => 'Biglietti prenotati: sono in I miei biglietti.';
+
+  @override
+  String get djembePaymentPending =>
+      'Pagamento in corso. I biglietti arrivano appena confermato.';
+
+  @override
+  String djembeTicketOf(int seq, int count, String category) {
+    return 'Biglietto $seq di $count · $category';
+  }
+
+  @override
+  String get djembeCodeChanges => 'Il codice cambia ogni 30 secondi';
+
+  @override
+  String djembeDoors(String date, String time) {
+    return '$date · apertura porte alle $time';
+  }
+
+  @override
+  String get djembeScreenshotNote =>
+      'Uno screenshot non vale all\'ingresso: il codice è valido solo in Pokou.';
+
+  @override
+  String get djembeGiveTicket => 'Dai questo biglietto a un contatto';
+
+  @override
+  String get djembeGiveHint =>
+      'Lo riceve a suo nome, gratis; la rivendita fuori da Pokou è vietata';
+
+  @override
+  String get djembeGiven => 'Biglietto dato.';
+
+  @override
+  String get djembeReceivedFrom => 'Ricevuto in regalo';
+
+  @override
+  String get djembeTicketUsed => 'Biglietto usato';
+
+  @override
+  String get djembeTicketCancelled => 'Biglietto annullato: sei rimborsato';
+
+  @override
+  String get djembeNoTickets => 'Nessun biglietto';
+
+  @override
+  String get djembeNoTicketsBody =>
+      'I tuoi biglietti appariranno qui, anche offline.';
+
+  @override
+  String get djembeRequestRefund => 'Chiedi il rimborso';
+
+  @override
+  String get djembeRefundRequested => 'Rimborso richiesto.';
+
+  @override
+  String get djembeOrganizerSpace => 'Spazio organizzatore · Djembé';
+
+  @override
+  String get djembeOrganizerOpened =>
+      'Pokou certificato Pro · spazio aperto dal tuo commerciale';
+
+  @override
+  String djembeSold(int count) {
+    return '$count biglietti venduti';
+  }
+
+  @override
+  String djembeOutOf(int count) {
+    return 'su $count';
+  }
+
+  @override
+  String get djembeSales => 'Vendite';
+
+  @override
+  String get djembeCommission => 'Commissione Pokou 8%';
+
+  @override
+  String get djembePaymentFees => 'Costi di pagamento';
+
+  @override
+  String get djembePaidAfter => 'Versato dopo lo spettacolo';
+
+  @override
+  String get djembePayoutNote =>
+      'Il fornitore di pagamento ti versa l\'importo 48 h dopo lo spettacolo. Se lo annulli, ogni acquirente è rimborsato per intero e devi comunque l\'8% e i costi dei rimborsi.';
+
+  @override
+  String djembeFirstYear(String date) {
+    return 'Fino al $date: solo la commissione. Poi Pokou certificato Pro nei mesi di biglietteria aperta.';
+  }
+
+  @override
+  String djembeOwed(String amount) {
+    return 'Devi $amount dopo un annullamento: nessuna nuova biglietteria prima del pagamento.';
+  }
+
+  @override
+  String get djembeCreateShow => 'Crea uno spettacolo';
+
+  @override
+  String get djembeShare => 'Condividi';
+
+  @override
+  String get djembeControlEntries => 'Controlla gli ingressi';
+
+  @override
+  String get djembeCancelShow => 'Annulla lo spettacolo';
+
+  @override
+  String get djembeCancelReason => 'Perché annulli?';
+
+  @override
+  String get djembeConfirm => 'Conferma';
+
+  @override
+  String get djembeNoShowsYet => 'Nessuno spettacolo: crea il primo.';
+
+  @override
+  String get djembeFieldTitle => 'Titolo dello spettacolo';
+
+  @override
+  String get djembeFieldArtist => 'Artista';
+
+  @override
+  String get djembeFieldVenue => 'Luogo';
+
+  @override
+  String get djembeFieldCity => 'Città';
+
+  @override
+  String get djembeFieldDate => 'Data e ora';
+
+  @override
+  String get djembeFieldType => 'Genere';
+
+  @override
+  String get djembeFieldCategory => 'Categoria (Standard, VIP…)';
+
+  @override
+  String get djembeFieldPrice => 'Prezzo in FCFA (0 = gratuito)';
+
+  @override
+  String get djembeFieldCapacity => 'Posti';
+
+  @override
+  String get djembeAddCategory => 'Aggiungi una categoria';
+
+  @override
+  String get djembeOpenBoxOffice => 'Apri la biglietteria';
+
+  @override
+  String get djembeFillAll =>
+      'Compila titolo, luogo, città, data e almeno una categoria.';
+
+  @override
+  String get djembeFreeCommission =>
+      'Gratuito su prenotazione: senza commissione.';
+
+  @override
+  String get djembeControlTitle => 'Controllo ingressi';
+
+  @override
+  String get djembeGateDefault => 'Porta 1';
+
+  @override
+  String get djembeAimCode => 'Inquadra il codice del biglietto';
+
+  @override
+  String get djembeValid => 'Biglietto valido';
+
+  @override
+  String get djembeAlreadyUsed => 'Biglietto già usato';
+
+  @override
+  String djembeAlreadyUsedAt(String time, String gate) {
+    return 'Rifiutato, entrato alle $time da $gate';
+  }
+
+  @override
+  String get djembeInvalid => 'Codice rifiutato';
+
+  @override
+  String get djembeInvalidHint =>
+      'Screenshot, altro spettacolo o biglietto ceduto nel frattempo.';
+
+  @override
+  String get djembeEntries => 'Ingressi';
+
+  @override
+  String djembeEntriesCount(int entered, int total) {
+    return '$entered su $total';
+  }
+
+  @override
+  String get djembeOfflineNote =>
+      'Funziona anche offline: l\'elenco dei biglietti si carica prima dell\'apertura.';
+
+  @override
+  String get djembeLoadList => 'Carica l\'elenco dei biglietti';
+
+  @override
+  String get djembeListNotYet =>
+      'L\'elenco si carica da 24 h prima dello spettacolo.';
+
+  @override
+  String djembePendingSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingressi da inviare',
+      one: '1 ingresso da inviare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get djembeSyncNow => 'Invia';
+
+  @override
+  String djembeEntryValidated(String time) {
+    return '$time · ingresso convalidato';
+  }
+
+  @override
+  String djembeEntryRefused(String time) {
+    return '$time · rifiutato';
+  }
+
+  @override
+  String get djembeTypeCode => 'Inserisci il codice';
+
+  @override
+  String get djembeOrganizerEntry => 'Spazio organizzatore';
+
+  @override
+  String get djembeOrganizerEntryHint =>
+      'Vendite, versamento e controllo ingressi';
+
+  @override
+  String get djembeNoContacts => 'Nessun contatto Pokou in rubrica.';
+
+  @override
+  String get groceryTitle => 'Grocery';
+
+  @override
+  String get grocerySubtitle => 'La tua spesa, consegnata da Win Pokou';
+
+  @override
+  String get groceryStep1 => 'Invia la tua lista al negozio';
+
+  @override
+  String get groceryStep1b => 'Scritta, in foto o con un messaggio vocale';
+
+  @override
+  String get groceryStep2 => 'Ti risponde con l\'importo';
+
+  @override
+  String get groceryStep2b => 'E cosa manca, o un equivalente';
+
+  @override
+  String get groceryStep3 => 'Paghi su Pokou';
+
+  @override
+  String get groceryStep3b => 'Conto Mobile Money o carta';
+
+  @override
+  String get groceryStep4 => 'Un corriere Win Pokou consegna';
+
+  @override
+  String get groceryStep4b => 'A casa tua, o da una persona cara';
+
+  @override
+  String get groceryStores => 'Negozi partner';
+
+  @override
+  String groceryStoresIn(String city) {
+    return 'Negozi partner a $city';
+  }
+
+  @override
+  String groceryRespondsIn(String area, int minutes) {
+    return '$area · risponde in $minutes min';
+  }
+
+  @override
+  String get groceryMyList => 'La mia lista';
+
+  @override
+  String get groceryNoCatalog =>
+      'Nessun catalogo: è il negozio a dirti cosa ha e a che prezzo. Pokou non tocca la tua spesa, si occupa della consegna.';
+
+  @override
+  String get groceryNoStores => 'Nessun negozio partner qui per ora';
+
+  @override
+  String get groceryMyOrders => 'La mia spesa';
+
+  @override
+  String get groceryNoOrders => 'Nessun ordine';
+
+  @override
+  String get groceryYourList => 'La tua lista';
+
+  @override
+  String groceryFor(String name) {
+    return 'Per $name';
+  }
+
+  @override
+  String get groceryListHint => 'Riso profumato 5 kg\nOlio vegetale 1 L × 2…';
+
+  @override
+  String get groceryPhoto => 'Foto della mia lista';
+
+  @override
+  String get groceryVoice => 'Messaggio vocale';
+
+  @override
+  String get groceryVoiceStop => 'Interrompi la registrazione';
+
+  @override
+  String get groceryAttached => 'allegata';
+
+  @override
+  String get groceryDeliverTo => 'Consegna a';
+
+  @override
+  String get groceryMyPosition => 'La mia posizione';
+
+  @override
+  String get groceryOtherAddress => 'Un altro indirizzo';
+
+  @override
+  String get groceryRelative => 'Una persona cara';
+
+  @override
+  String get groceryRecipientName => 'Nome della persona';
+
+  @override
+  String get groceryRecipientPhone => 'Il suo numero';
+
+  @override
+  String get groceryAddress => 'Indirizzo o punto di riferimento';
+
+  @override
+  String get grocerySlot => 'Fascia oraria';
+
+  @override
+  String get grocerySlotHint => 'Oggi, dalle 17 alle 18';
+
+  @override
+  String get groceryEquivalent => 'Accetta un equivalente';
+
+  @override
+  String get groceryEquivalentHint =>
+      'Se manca un prodotto, il negozio ne propone un altro';
+
+  @override
+  String grocerySendTo(String store) {
+    return 'Invia a $store';
+  }
+
+  @override
+  String get grocerySent => 'Lista inviata: il negozio ti risponde qui.';
+
+  @override
+  String get groceryWaitingAnswer => 'Il negozio prepara la risposta';
+
+  @override
+  String groceryAnswerFrom(String store) {
+    return 'Risposta di $store';
+  }
+
+  @override
+  String groceryAnswerValid(String time) {
+    return 'Ricevuta alle $time · valida 1 h';
+  }
+
+  @override
+  String get groceryStepSent => 'Inviata';
+
+  @override
+  String get groceryStepAnswer => 'Risposta';
+
+  @override
+  String get groceryStepPaid => 'Pagata';
+
+  @override
+  String get groceryStepReady => 'Pronta';
+
+  @override
+  String get groceryStepOnWay => 'In arrivo';
+
+  @override
+  String get groceryStepDelivered => 'Consegnata';
+
+  @override
+  String get groceryEquivalentTag => 'Equivalente';
+
+  @override
+  String get groceryMissingTag => 'Esaurito';
+
+  @override
+  String get groceryItemOk => 'Disponibile';
+
+  @override
+  String groceryGroceries(String kg) {
+    return 'Spesa · $kg kg';
+  }
+
+  @override
+  String groceryGroceriesStore(String store) {
+    return 'Spesa · $store';
+  }
+
+  @override
+  String get groceryCourse => 'Consegna Win Pokou';
+
+  @override
+  String get groceryCourseHeavy => 'Consegna, carrello oltre 10 kg';
+
+  @override
+  String get groceryHeavy => 'Carrello oltre 10 kg';
+
+  @override
+  String get groceryVeryHeavy => 'Carrello oltre 25 kg (auto)';
+
+  @override
+  String get groceryServiceFee => 'Costi di servizio';
+
+  @override
+  String get groceryTotal => 'Totale da pagare';
+
+  @override
+  String get groceryEscrowNote =>
+      'Paghi su Pokou; il fornitore di pagamento trattiene il denaro fino alla consegna.';
+
+  @override
+  String get groceryRefuse => 'Rifiuta';
+
+  @override
+  String get groceryExpired => 'La risposta è scaduta: rinvia la tua lista.';
+
+  @override
+  String get groceryPayTitle => 'Paga la tua spesa';
+
+  @override
+  String get groceryPaymentPending =>
+      'Pagamento in corso. Il negozio prepara appena confermato.';
+
+  @override
+  String groceryDeliveredTo(String name, String address) {
+    return 'Consegnato a $name · $address';
+  }
+
+  @override
+  String get groceryCodeHolder => 'il destinatario riceve il codice';
+
+  @override
+  String get groceryPayEscrow =>
+      'Il fornitore di pagamento trattiene il denaro. Quando il destinatario dà il suo codice, paga il corriere e il negozio. Se la consegna non avviene, sei rimborsato.';
+
+  @override
+  String groceryTrackTitle(String store) {
+    return 'Spesa da $store';
+  }
+
+  @override
+  String groceryCourierOnWay(String name) {
+    return '$name si occupa della tua spesa';
+  }
+
+  @override
+  String get groceryDeliveryCode => 'Codice di consegna';
+
+  @override
+  String get groceryCodeNote =>
+      'Il destinatario lo dà al corriere quando ha la spesa in mano.';
+
+  @override
+  String groceryPaidNote(String amount) {
+    return 'Hai pagato $amount su Pokou. Il fornitore trattiene il denaro: paga il negozio e il corriere quando il destinatario dà il suo codice.';
+  }
+
+  @override
+  String get groceryFailed =>
+      'Consegna non riuscita: sei rimborsato per intero.';
+
+  @override
+  String get groceryCancelledStore => 'Ordine annullato.';
+
+  @override
+  String get groceryStoreSpace => 'Liste e consegne · spazio negozio';
+
+  @override
+  String get groceryStoreOpened =>
+      'Partner Pokou · spazio aperto dal tuo commerciale';
+
+  @override
+  String get groceryStoreEntry => 'Spazio negozio';
+
+  @override
+  String get groceryStoreEntryHint =>
+      'Liste dei clienti, consegne e versamenti';
+
+  @override
+  String get groceryNewLists => 'Nuove liste';
+
+  @override
+  String get groceryNothingNew => 'Niente per ora.';
+
+  @override
+  String get groceryTagNew => 'Nuova';
+
+  @override
+  String get groceryToDeliver => 'Da consegnare';
+
+  @override
+  String get groceryCourierComing => 'Corriere in arrivo';
+
+  @override
+  String get groceryMarkReady => 'Pronta';
+
+  @override
+  String groceryDeliveredAt(String time) {
+    return 'Consegnata alle $time · codice dato';
+  }
+
+  @override
+  String get groceryPayouts => 'Versamenti';
+
+  @override
+  String get groceryTonightPayout => 'Versamento di stasera';
+
+  @override
+  String groceryOrdersDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ordini consegnati',
+      one: '1 ordine consegnato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groceryNothingToPay =>
+      'Non hai nulla da pagare: il fornitore paga il corriere e le tue vendite arrivano in un versamento al giorno.';
+
+  @override
+  String get groceryAnswerWithAmount => 'Rispondi con l\'importo';
+
+  @override
+  String get groceryItemName => 'Prodotto';
+
+  @override
+  String get groceryItemDetail => 'Quantità';
+
+  @override
+  String get groceryItemPrice => 'Prezzo';
+
+  @override
+  String get groceryAddItem => 'Aggiungi un prodotto';
+
+  @override
+  String get groceryWeight => 'Peso del carrello (kg)';
+
+  @override
+  String get groceryNote => 'Una nota per il cliente';
+
+  @override
+  String get grocerySendAnswer => 'Invia la risposta';
+
+  @override
+  String get groceryAnswerIncomplete =>
+      'Indica almeno un prezzo e il peso del carrello.';
+
+  @override
+  String get groceryAnswerNote =>
+      'Pokou aggiunge la consegna, il supplemento per carrello pesante e 200 FCFA di costi di servizio. La tua risposta vale 1 h.';
+
+  @override
+  String get groceryPaidTonight => 'Versato stasera alle 20';
+
+  @override
+  String groceryOnAccount(String account) {
+    return 'Sul tuo conto $account';
+  }
+
+  @override
+  String grocerySalesDelivered(int count) {
+    return 'Vendite consegnate · $count ordini';
+  }
+
+  @override
+  String groceryPokouFee(int count) {
+    return 'Forfait Pokou · $count × 200 FCFA';
+  }
+
+  @override
+  String get groceryPaid => 'Versato';
+
+  @override
+  String get groceryDayOrders => 'Ordini della giornata';
+
+  @override
+  String get groceryPayoutNote =>
+      'Ogni sera il fornitore di pagamento ti versa gli ordini consegnati in giornata. I corrieri sono pagati a parte. Il forfait Pokou e i costi sono già detratti: nessuna fattura da pagare.';
+
+  @override
+  String get groceryRidesTitle => 'Consegne Grocery';
+
+  @override
+  String get groceryNoRides => 'Nessuna consegna Grocery per ora';
+
+  @override
+  String get groceryMyRides => 'Le mie consegne Grocery';
+
+  @override
+  String groceryCourierCard(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count consegne Grocery',
+      one: '1 consegna Grocery',
+      zero: 'Consegne Grocery',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groceryNewRide => 'Nuova consegna · rispondi entro 30 secondi';
+
+  @override
+  String groceryRideCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count crediti',
+      one: '1 credito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryRideTag(String kg) {
+    return 'Grocery · spesa di $kg kg';
+  }
+
+  @override
+  String groceryPickupAt(String store) {
+    return 'Ritiro: $store';
+  }
+
+  @override
+  String groceryDeliverAt(String name, String address) {
+    return 'Consegna: $name, $address';
+  }
+
+  @override
+  String get groceryHeavyNote =>
+      'Oltre 10 kg: moto con bauletto o auto, con supplemento; oltre 25 kg: solo auto. Il fornitore ti paga appena il destinatario dà il suo codice.';
+
+  @override
+  String get groceryPass => 'Passa';
+
+  @override
+  String get groceryAccept => 'Accetta';
+
+  @override
+  String get groceryPickedUp => 'Ho la spesa';
+
+  @override
+  String get groceryEnterCode => 'Codice del destinatario';
+
+  @override
+  String get groceryDeliver => 'Conferma la consegna';
+
+  @override
+  String get groceryFail => 'Consegna impossibile';
+
+  @override
+  String get pharmaTabletBrand => 'Honam Farmacia';
+
+  @override
+  String get pharmaTabletCouriers => 'Corrieri';
+
+  @override
+  String get pharmaTabletOpenTitle => 'Farmacia aperta';
+
+  @override
+  String get pharmaTabletOpenBody => 'I pazienti vicini la vedono';
+
+  @override
+  String get pharmaTabletHiddenTitle => 'Farmacia non visibile';
+
+  @override
+  String get pharmaTabletSelect => 'Scelga un ordine';
+
+  @override
+  String get pharmaTabletSelectBody =>
+      'Il dettaglio appare qui, accanto all\'elenco.';
 }

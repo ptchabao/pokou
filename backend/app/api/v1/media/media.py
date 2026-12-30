@@ -101,6 +101,18 @@ def _can_access(db: Session, asset: MediaAsset, user_id: int) -> bool:
             PharmacyStaff.pharmacy_id.in_(pharmacy_ids), PharmacyStaff.user_id == user_id
         ).first() is not None
 
+    # Liste de courses Grocery (photo ou message vocal) : le magasin à qui
+    # elle est envoyée, et lui seul (ni le coursier ni un autre magasin).
+    from app.models.grocery import GroceryOrder, GroceryStore
+
+    grocery = db.query(GroceryOrder.store_id).filter(
+        (GroceryOrder.list_photo_media_id == asset.id) | (GroceryOrder.list_voice_media_id == asset.id)
+    ).all()
+    if grocery:
+        return db.query(GroceryStore.id).filter(
+            GroceryStore.id.in_([row[0] for row in grocery]), GroceryStore.owner_id == user_id
+        ).first() is not None
+
     # Les pièces d'un dossier Pokou Business (registre du commerce, pièce
     # d'identité du représentant) : l'équipe qui l'examine, et personne
     # d'autre — même règle que les dossiers vendeur.

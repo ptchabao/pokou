@@ -105,6 +105,18 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   medecin_piece_add: "Médecin : pièce versée au dossier",
   medecin_payment_link: "Médecin : lien de paiement créé",
   medecin_payment_record: "Médecin : paiement enregistré",
+  djembe_organizer_open: "Djembé : espace organisateur ouvert",
+  djembe_organizer_update: "Djembé : organisateur modifié",
+  djembe_show_authorities: "Djembé : annulation imposée par les autorités",
+  djembe_payout: "Djembé : versement à l'organisateur",
+  djembe_refund: "Djembé : remboursement tracé",
+  djembe_charge_settle: "Djembé : somme due réglée",
+  grocery_store_open: "Grocery : espace magasin ouvert",
+  grocery_store_update: "Grocery : magasin modifié",
+  grocery_order_fail: "Grocery : livraison ratée",
+  grocery_store_payout: "Grocery : versement du soir au magasin",
+  grocery_courier_paid: "Grocery : course versée au coursier",
+  grocery_refund: "Grocery : remboursement tracé",
 }
 
 export const AUDIT_TYPES: Record<string, string> = {
@@ -130,4 +142,10 @@ export const AUDIT_TYPES: Record<string, string> = {
   griot_episode: "Épisode Griot",
   app_module: "Module",
   audit_log: "Journal",
+  djembe_organizer: "Organisateur Djembé",
+  djembe_show: "Spectacle Djembé",
+  djembe_order: "Billets Djembé",
+  djembe_charge: "Somme due Djembé",
+  grocery_store: "Magasin Grocery",
+  grocery_order: "Commande Grocery",
 }

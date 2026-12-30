@@ -35,6 +35,8 @@ from app.api.v1.media import media, stickers, status, status_rewrap
 from app.api.v1.honam import honam
 from app.api.v1.medecin import admin_medecin, medecin
 from app.api.v1.honam import livraison as honam_livraison
+from app.api.v1.djembe import djembe
+from app.api.v1.grocery import grocery
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
@@ -63,6 +65,9 @@ _GATES = {
     # Honam Médecin : réservé aux 18 ans et plus, comme Honam.
     id(medecin.router): _ADULT,
     id(honam_livraison.router): _ADULT,
+    # Lot 3 (chantier 28E) : Djembé et Grocery, fermés jusqu'à 18 ans.
+    id(djembe.router): _ADULT,
+    id(grocery.router): _ADULT,
     id(marketplace.router): _ADULT,
     id(assime_handover.router): _ADULT,
     id(assime_threads.router): _ADULT,
@@ -162,6 +167,10 @@ for router in (
     admin_medecin.router,
     honam_livraison.router,
     admin_livraison.router,
+    djembe.router,
+    djembe.admin_router,
+    grocery.router,
+    grocery.admin_router,
     support.router,
     support.admin_router,
     # L'espace Pro d'abord : `/tinda/pro/...` est plus précis que

@@ -23622,4 +23622,860 @@ class LRu extends L {
   @override
   String get livraisonYourCodeIfOk =>
       'Твой код — назови его, если всё в порядке';
+
+  @override
+  String get djembeTitle => 'Джембе';
+
+  @override
+  String get djembeSubtitle => 'Спектакли, концерты, фестивали';
+
+  @override
+  String get djembeFromPosition => 'По твоему местоположению';
+
+  @override
+  String get djembeChange => 'Изменить';
+
+  @override
+  String get djembeAllCities => 'Все города';
+
+  @override
+  String get djembeSearchHint => 'Артист, место, спектакль';
+
+  @override
+  String get djembeThisWeek => 'На этой неделе';
+
+  @override
+  String get djembeCatConcert => 'Концерты';
+
+  @override
+  String get djembeCatHumour => 'Юмор';
+
+  @override
+  String get djembeCatTheatre => 'Театр';
+
+  @override
+  String get djembeCatFestival => 'Фестивали';
+
+  @override
+  String get djembeCatOther => 'Другое';
+
+  @override
+  String djembeFrom(String amount) {
+    return 'От $amount';
+  }
+
+  @override
+  String get djembeFreeBooking => 'Бесплатно, по записи';
+
+  @override
+  String get djembeOrganizersCertified =>
+      'Каждый организатор — аккаунт Pokou certifié Pro.';
+
+  @override
+  String get djembeEmpty => 'Пока нет спектаклей';
+
+  @override
+  String get djembeEmptyBody => 'Здесь появятся спектакли твоего города.';
+
+  @override
+  String get djembeMyTickets => 'Мои билеты';
+
+  @override
+  String get djembeYourTickets => 'Твои билеты';
+
+  @override
+  String get djembeCertifiedPro => 'Pokou certifié Pro';
+
+  @override
+  String get djembeTicketCount => 'Количество билетов';
+
+  @override
+  String get djembePriceIsPaid =>
+      'Указанная цена — это цена оплаты, без доплат.';
+
+  @override
+  String djembeBuyCta(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count билета',
+      many: '$count билетов',
+      few: '$count билета',
+      one: '1 билет',
+    );
+    return '$_temp0 · $amount';
+  }
+
+  @override
+  String get djembeSoldOut => 'Мест нет';
+
+  @override
+  String get djembeSalesClosed => 'Продажа закрыта';
+
+  @override
+  String djembePostponed(String date) {
+    return 'Перенесено на $date';
+  }
+
+  @override
+  String get djembeCancelled => 'Спектакль отменён';
+
+  @override
+  String djembeRemaining(int count) {
+    return 'Мест: $count';
+  }
+
+  @override
+  String get djembePayTitle => 'Оплатить билеты';
+
+  @override
+  String get djembeToPay => 'К оплате';
+
+  @override
+  String get djembeForWhom => 'Для кого?';
+
+  @override
+  String get djembeForMe => 'Для меня';
+
+  @override
+  String get djembeForMeHint => 'Билеты появятся в разделе «Мои билеты»';
+
+  @override
+  String get djembeGift => 'Подарить близкому';
+
+  @override
+  String get djembeGiftHint => 'Он получит билеты в Pokou на своё имя';
+
+  @override
+  String get djembeChooseContact => 'Выбрать близкого';
+
+  @override
+  String get djembePayWith => 'Оплатить через';
+
+  @override
+  String get djembeMobileMoney => 'Счёт Mobile Money';
+
+  @override
+  String get djembeMobileMoneyHint => 'Счёт, привязанный к твоему профилю';
+
+  @override
+  String get djembeCard => 'Банковская карта';
+
+  @override
+  String get djembeCardHint => 'В том числе из-за границы';
+
+  @override
+  String get djembeEscrowNote =>
+      'Платёжный провайдер держит деньги до спектакля. Если он отменён, тебе вернут всю сумму.';
+
+  @override
+  String djembePayCta(String amount) {
+    return 'Оплатить $amount';
+  }
+
+  @override
+  String get djembeBookCta => 'Забронировать';
+
+  @override
+  String get djembeBooked =>
+      'Билеты забронированы: они в разделе «Мои билеты».';
+
+  @override
+  String get djembePaymentPending =>
+      'Оплата выполняется. Билеты придут сразу после подтверждения.';
+
+  @override
+  String djembeTicketOf(int seq, int count, String category) {
+    return 'Билет $seq из $count · $category';
+  }
+
+  @override
+  String get djembeCodeChanges => 'Код меняется каждые 30 секунд';
+
+  @override
+  String djembeDoors(String date, String time) {
+    return '$date · вход с $time';
+  }
+
+  @override
+  String get djembeScreenshotNote =>
+      'Скриншот на входе не пройдёт: код действует только в Pokou.';
+
+  @override
+  String get djembeGiveTicket => 'Отдать этот билет контакту';
+
+  @override
+  String get djembeGiveHint =>
+      'Он получит его на своё имя бесплатно; перепродажа вне Pokou запрещена';
+
+  @override
+  String get djembeGiven => 'Билет передан.';
+
+  @override
+  String get djembeReceivedFrom => 'Получен в подарок';
+
+  @override
+  String get djembeTicketUsed => 'Билет использован';
+
+  @override
+  String get djembeTicketCancelled => 'Билет отменён: деньги вернут';
+
+  @override
+  String get djembeNoTickets => 'Нет билетов';
+
+  @override
+  String get djembeNoTicketsBody =>
+      'Твои билеты появятся здесь, даже без сети.';
+
+  @override
+  String get djembeRequestRefund => 'Запросить возврат';
+
+  @override
+  String get djembeRefundRequested => 'Возврат запрошен.';
+
+  @override
+  String get djembeOrganizerSpace => 'Кабинет организатора · Джембе';
+
+  @override
+  String get djembeOrganizerOpened =>
+      'Pokou certifié Pro · кабинет открыт твоим менеджером';
+
+  @override
+  String djembeSold(int count) {
+    return 'Продано билетов: $count';
+  }
+
+  @override
+  String djembeOutOf(int count) {
+    return 'из $count';
+  }
+
+  @override
+  String get djembeSales => 'Продажи';
+
+  @override
+  String get djembeCommission => 'Комиссия Pokou 8 %';
+
+  @override
+  String get djembePaymentFees => 'Платёжные сборы';
+
+  @override
+  String get djembePaidAfter => 'Выплата после спектакля';
+
+  @override
+  String get djembePayoutNote =>
+      'Платёжный провайдер перечислит сумму через 48 ч после спектакля. Если ты его отменишь, всем покупателям вернут деньги полностью, а ты всё равно должен 8 % и сборы за возвраты.';
+
+  @override
+  String djembeFirstYear(String date) {
+    return 'До $date: только комиссия. Затем Pokou certifié Pro в месяцы, когда открыта продажа.';
+  }
+
+  @override
+  String djembeOwed(String amount) {
+    return 'Ты должен $amount после отмены: новая продажа откроется после оплаты.';
+  }
+
+  @override
+  String get djembeCreateShow => 'Создать спектакль';
+
+  @override
+  String get djembeShare => 'Поделиться';
+
+  @override
+  String get djembeControlEntries => 'Контроль входа';
+
+  @override
+  String get djembeCancelShow => 'Отменить спектакль';
+
+  @override
+  String get djembeCancelReason => 'Почему ты отменяешь?';
+
+  @override
+  String get djembeConfirm => 'Подтвердить';
+
+  @override
+  String get djembeNoShowsYet => 'Спектаклей нет: создай первый.';
+
+  @override
+  String get djembeFieldTitle => 'Название спектакля';
+
+  @override
+  String get djembeFieldArtist => 'Артист';
+
+  @override
+  String get djembeFieldVenue => 'Место';
+
+  @override
+  String get djembeFieldCity => 'Город';
+
+  @override
+  String get djembeFieldDate => 'Дата и время';
+
+  @override
+  String get djembeFieldType => 'Жанр';
+
+  @override
+  String get djembeFieldCategory => 'Категория (Стандарт, VIP…)';
+
+  @override
+  String get djembeFieldPrice => 'Цена в FCFA (0 = бесплатно)';
+
+  @override
+  String get djembeFieldCapacity => 'Мест';
+
+  @override
+  String get djembeAddCategory => 'Добавить категорию';
+
+  @override
+  String get djembeOpenBoxOffice => 'Открыть продажу';
+
+  @override
+  String get djembeFillAll =>
+      'Заполни название, место, город, дату и хотя бы одну категорию.';
+
+  @override
+  String get djembeFreeCommission => 'Бесплатно по записи: без комиссии.';
+
+  @override
+  String get djembeControlTitle => 'Контроль входа';
+
+  @override
+  String get djembeGateDefault => 'Вход 1';
+
+  @override
+  String get djembeAimCode => 'Наведи камеру на код билета';
+
+  @override
+  String get djembeValid => 'Билет действителен';
+
+  @override
+  String get djembeAlreadyUsed => 'Билет уже использован';
+
+  @override
+  String djembeAlreadyUsedAt(String time, String gate) {
+    return 'Отказ: вход в $time через $gate';
+  }
+
+  @override
+  String get djembeInvalid => 'Код отклонён';
+
+  @override
+  String get djembeInvalidHint =>
+      'Скриншот, другой спектакль или билет передан.';
+
+  @override
+  String get djembeEntries => 'Вход';
+
+  @override
+  String djembeEntriesCount(int entered, int total) {
+    return '$entered из $total';
+  }
+
+  @override
+  String get djembeOfflineNote =>
+      'Работает и без сети: список билетов загружается до открытия входа.';
+
+  @override
+  String get djembeLoadList => 'Загрузить список билетов';
+
+  @override
+  String get djembeListNotYet => 'Список загружается за 24 ч до спектакля.';
+
+  @override
+  String djembePendingSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Входов к отправке: $count',
+      one: '1 вход к отправке',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get djembeSyncNow => 'Отправить';
+
+  @override
+  String djembeEntryValidated(String time) {
+    return '$time · вход подтверждён';
+  }
+
+  @override
+  String djembeEntryRefused(String time) {
+    return '$time · отказ';
+  }
+
+  @override
+  String get djembeTypeCode => 'Ввести код';
+
+  @override
+  String get djembeOrganizerEntry => 'Кабинет организатора';
+
+  @override
+  String get djembeOrganizerEntryHint => 'Продажи, выплаты и контроль входа';
+
+  @override
+  String get djembeNoContacts => 'В твоей книге нет контактов Pokou.';
+
+  @override
+  String get groceryTitle => 'Grocery';
+
+  @override
+  String get grocerySubtitle => 'Твои покупки с доставкой Win Pokou';
+
+  @override
+  String get groceryStep1 => 'Отправь список в магазин';
+
+  @override
+  String get groceryStep1b => 'Текстом, фото или голосовым сообщением';
+
+  @override
+  String get groceryStep2 => 'Он ответит суммой';
+
+  @override
+  String get groceryStep2b => 'И что отсутствует, или замену';
+
+  @override
+  String get groceryStep3 => 'Ты платишь в Pokou';
+
+  @override
+  String get groceryStep3b => 'Счёт Mobile Money или карта';
+
+  @override
+  String get groceryStep4 => 'Курьер Win Pokou доставит';
+
+  @override
+  String get groceryStep4b => 'Тебе или близкому';
+
+  @override
+  String get groceryStores => 'Магазины-партнёры';
+
+  @override
+  String groceryStoresIn(String city) {
+    return 'Магазины-партнёры: $city';
+  }
+
+  @override
+  String groceryRespondsIn(String area, int minutes) {
+    return '$area · ответ за $minutes мин';
+  }
+
+  @override
+  String get groceryMyList => 'Мой список';
+
+  @override
+  String get groceryNoCatalog =>
+      'Без каталога: магазин сам скажет, что есть и почём. Pokou не трогает покупки, он занимается доставкой.';
+
+  @override
+  String get groceryNoStores => 'Здесь пока нет магазинов-партнёров';
+
+  @override
+  String get groceryMyOrders => 'Мои покупки';
+
+  @override
+  String get groceryNoOrders => 'Нет заказов';
+
+  @override
+  String get groceryYourList => 'Твой список';
+
+  @override
+  String groceryFor(String name) {
+    return 'Для: $name';
+  }
+
+  @override
+  String get groceryListHint =>
+      'Ароматный рис 5 кг\nРастительное масло 1 л × 2…';
+
+  @override
+  String get groceryPhoto => 'Фото списка';
+
+  @override
+  String get groceryVoice => 'Голосовое сообщение';
+
+  @override
+  String get groceryVoiceStop => 'Остановить запись';
+
+  @override
+  String get groceryAttached => 'прикреплено';
+
+  @override
+  String get groceryDeliverTo => 'Доставить';
+
+  @override
+  String get groceryMyPosition => 'Моё местоположение';
+
+  @override
+  String get groceryOtherAddress => 'Другой адрес';
+
+  @override
+  String get groceryRelative => 'Близкому';
+
+  @override
+  String get groceryRecipientName => 'Имя близкого';
+
+  @override
+  String get groceryRecipientPhone => 'Его номер';
+
+  @override
+  String get groceryAddress => 'Адрес или ориентир';
+
+  @override
+  String get grocerySlot => 'Время доставки';
+
+  @override
+  String get grocerySlotHint => 'Сегодня, с 17 до 18';
+
+  @override
+  String get groceryEquivalent => 'Принять замену';
+
+  @override
+  String get groceryEquivalentHint =>
+      'Если товара нет, магазин предложит другой';
+
+  @override
+  String grocerySendTo(String store) {
+    return 'Отправить в $store';
+  }
+
+  @override
+  String get grocerySent => 'Список отправлен: магазин ответит здесь.';
+
+  @override
+  String get groceryWaitingAnswer => 'Магазин готовит ответ';
+
+  @override
+  String groceryAnswerFrom(String store) {
+    return 'Ответ: $store';
+  }
+
+  @override
+  String groceryAnswerValid(String time) {
+    return 'Получен в $time · действует 1 ч';
+  }
+
+  @override
+  String get groceryStepSent => 'Отправлен';
+
+  @override
+  String get groceryStepAnswer => 'Ответ';
+
+  @override
+  String get groceryStepPaid => 'Оплачен';
+
+  @override
+  String get groceryStepReady => 'Готов';
+
+  @override
+  String get groceryStepOnWay => 'В пути';
+
+  @override
+  String get groceryStepDelivered => 'Доставлен';
+
+  @override
+  String get groceryEquivalentTag => 'Замена';
+
+  @override
+  String get groceryMissingTag => 'Нет в наличии';
+
+  @override
+  String get groceryItemOk => 'Есть';
+
+  @override
+  String groceryGroceries(String kg) {
+    return 'Покупки · $kg кг';
+  }
+
+  @override
+  String groceryGroceriesStore(String store) {
+    return 'Покупки · $store';
+  }
+
+  @override
+  String get groceryCourse => 'Доставка Win Pokou';
+
+  @override
+  String get groceryCourseHeavy => 'Доставка, корзина более 10 кг';
+
+  @override
+  String get groceryHeavy => 'Корзина более 10 кг';
+
+  @override
+  String get groceryVeryHeavy => 'Корзина более 25 кг (автомобиль)';
+
+  @override
+  String get groceryServiceFee => 'Сервисный сбор';
+
+  @override
+  String get groceryTotal => 'Итого к оплате';
+
+  @override
+  String get groceryEscrowNote =>
+      'Ты платишь в Pokou; платёжный провайдер держит деньги до доставки.';
+
+  @override
+  String get groceryRefuse => 'Отказаться';
+
+  @override
+  String get groceryExpired => 'Ответ устарел: отправь список заново.';
+
+  @override
+  String get groceryPayTitle => 'Оплатить покупки';
+
+  @override
+  String get groceryPaymentPending =>
+      'Оплата выполняется. Магазин начнёт сборку после подтверждения.';
+
+  @override
+  String groceryDeliveredTo(String name, String address) {
+    return 'Доставка: $name · $address';
+  }
+
+  @override
+  String get groceryCodeHolder => 'получатель получает код';
+
+  @override
+  String get groceryPayEscrow =>
+      'Платёжный провайдер держит деньги. Когда получатель назовёт код, он заплатит курьеру и магазину. Если доставка не состоится, деньги вернут.';
+
+  @override
+  String groceryTrackTitle(String store) {
+    return 'Покупки: $store';
+  }
+
+  @override
+  String groceryCourierOnWay(String name) {
+    return '$name занимается твоими покупками';
+  }
+
+  @override
+  String get groceryDeliveryCode => 'Код доставки';
+
+  @override
+  String get groceryCodeNote =>
+      'Получатель называет его курьеру, когда покупки у него в руках.';
+
+  @override
+  String groceryPaidNote(String amount) {
+    return 'Ты заплатил $amount в Pokou. Провайдер держит деньги и заплатит магазину и курьеру, когда получатель назовёт код.';
+  }
+
+  @override
+  String get groceryFailed => 'Доставка не удалась: деньги вернут полностью.';
+
+  @override
+  String get groceryCancelledStore => 'Заказ отменён.';
+
+  @override
+  String get groceryStoreSpace => 'Списки и доставки · кабинет магазина';
+
+  @override
+  String get groceryStoreOpened =>
+      'Партнёр Pokou · кабинет открыт твоим менеджером';
+
+  @override
+  String get groceryStoreEntry => 'Кабинет магазина';
+
+  @override
+  String get groceryStoreEntryHint => 'Списки клиентов, доставки и выплаты';
+
+  @override
+  String get groceryNewLists => 'Новые списки';
+
+  @override
+  String get groceryNothingNew => 'Пока ничего.';
+
+  @override
+  String get groceryTagNew => 'Новый';
+
+  @override
+  String get groceryToDeliver => 'К доставке';
+
+  @override
+  String get groceryCourierComing => 'Курьер в пути';
+
+  @override
+  String get groceryMarkReady => 'Готово';
+
+  @override
+  String groceryDeliveredAt(String time) {
+    return 'Доставлен в $time · код назван';
+  }
+
+  @override
+  String get groceryPayouts => 'Выплаты';
+
+  @override
+  String get groceryTonightPayout => 'Выплата сегодня вечером';
+
+  @override
+  String groceryOrdersDelivered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Доставлено заказов: $count',
+      one: '1 заказ доставлен',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groceryNothingToPay =>
+      'Тебе ничего не нужно платить: провайдер заплатит курьеру, а продажи придут одной выплатой в день.';
+
+  @override
+  String get groceryAnswerWithAmount => 'Ответить суммой';
+
+  @override
+  String get groceryItemName => 'Товар';
+
+  @override
+  String get groceryItemDetail => 'Количество';
+
+  @override
+  String get groceryItemPrice => 'Цена';
+
+  @override
+  String get groceryAddItem => 'Добавить товар';
+
+  @override
+  String get groceryWeight => 'Вес корзины (кг)';
+
+  @override
+  String get groceryNote => 'Сообщение клиенту';
+
+  @override
+  String get grocerySendAnswer => 'Отправить ответ';
+
+  @override
+  String get groceryAnswerIncomplete =>
+      'Укажи хотя бы одну цену и вес корзины.';
+
+  @override
+  String get groceryAnswerNote =>
+      'Pokou добавит доставку, доплату за тяжёлую корзину и сервисный сбор 200 FCFA. Ответ действует 1 ч.';
+
+  @override
+  String get groceryPaidTonight => 'Выплата сегодня в 20:00';
+
+  @override
+  String groceryOnAccount(String account) {
+    return 'На твой счёт $account';
+  }
+
+  @override
+  String grocerySalesDelivered(int count) {
+    return 'Доставленные продажи · заказов: $count';
+  }
+
+  @override
+  String groceryPokouFee(int count) {
+    return 'Сбор Pokou · $count × 200 FCFA';
+  }
+
+  @override
+  String get groceryPaid => 'Выплачено';
+
+  @override
+  String get groceryDayOrders => 'Заказы за день';
+
+  @override
+  String get groceryPayoutNote =>
+      'Каждый вечер платёжный провайдер перечисляет тебе заказы, доставленные за день. Курьерам платят отдельно. Сбор Pokou и комиссии уже вычтены: счетов к оплате нет.';
+
+  @override
+  String get groceryRidesTitle => 'Доставки Grocery';
+
+  @override
+  String get groceryNoRides => 'Пока нет доставок Grocery';
+
+  @override
+  String get groceryMyRides => 'Мои доставки Grocery';
+
+  @override
+  String groceryCourierCard(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Доставок Grocery: $count',
+      one: '1 доставка Grocery',
+      zero: 'Доставки Grocery',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groceryNewRide => 'Новая доставка · ответь за 30 секунд';
+
+  @override
+  String groceryRideCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кредитов: $count',
+      one: '1 кредит',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryRideTag(String kg) {
+    return 'Grocery · покупки $kg кг';
+  }
+
+  @override
+  String groceryPickupAt(String store) {
+    return 'Забрать: $store';
+  }
+
+  @override
+  String groceryDeliverAt(String name, String address) {
+    return 'Доставка: $name, $address';
+  }
+
+  @override
+  String get groceryHeavyNote =>
+      'Более 10 кг: мотоцикл с кофром или автомобиль, с доплатой; более 25 кг: только автомобиль. Провайдер заплатит, как только получатель назовёт код.';
+
+  @override
+  String get groceryPass => 'Пропустить';
+
+  @override
+  String get groceryAccept => 'Принять';
+
+  @override
+  String get groceryPickedUp => 'Покупки у меня';
+
+  @override
+  String get groceryEnterCode => 'Код получателя';
+
+  @override
+  String get groceryDeliver => 'Подтвердить передачу';
+
+  @override
+  String get groceryFail => 'Доставка невозможна';
+
+  @override
+  String get pharmaTabletBrand => 'Honam Аптека';
+
+  @override
+  String get pharmaTabletCouriers => 'Курьеры';
+
+  @override
+  String get pharmaTabletOpenTitle => 'Аптека открыта';
+
+  @override
+  String get pharmaTabletOpenBody => 'Пациенты поблизости вас видят';
+
+  @override
+  String get pharmaTabletHiddenTitle => 'Аптека не видна';
+
+  @override
+  String get pharmaTabletSelect => 'Выберите заказ';
+
+  @override
+  String get pharmaTabletSelectBody =>
+      'Подробности появятся здесь, рядом со списком.';
 }

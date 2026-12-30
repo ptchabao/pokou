@@ -291,3 +291,19 @@ from app.models.tinda import (  # noqa: F401,E402
     TindaTravelerBadge,
     TindaTravelerRecord,
 )
+# Lot 3 (chantier 28E) : Djembé et Grocery.
+from app.models.djembe import (  # noqa: F401,E402
+    DjembeOrganizer,
+    DjembeShow,
+    DjembeTicketCategory,
+    DjembeOrder,
+    DjembeTicket,
+    DjembeEntry,
+    DjembePayout,
+    DjembeCharge,
+)
+from app.models.grocery import (  # noqa: F401,E402
+    GroceryStore,
+    GroceryOrder,
+    GroceryStorePayout,
+)

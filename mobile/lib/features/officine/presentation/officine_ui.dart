@@ -156,6 +156,28 @@ class OfficineStepBar extends StatelessWidget {
 /// Un écran poussé de l'espace officine : le retour, un titre, une ligne
 /// de contexte, la frise si on la donne, puis le contenu ; et en bas,
 /// épinglés, le geste principal et son alternative discrète.
+/// L'espace pharmacie sur tablette (chantier 28E, maquette section 40) :
+/// posé au-dessus de chaque colonne de la mise en page large. Ouvrir une
+/// commande la CHOISIT (elle s'affiche à droite) au lieu de pousser un
+/// écran ; le bouton retour d'un écran ne ferme que ce qui a été ouvert
+/// dans la colonne. Absent sur téléphone : rien ne change.
+class OfficinePaneScope extends InheritedWidget {
+  const OfficinePaneScope({
+    super.key,
+    required this.onSelectOrder,
+    required super.child,
+  });
+
+  final ValueChanged<int> onSelectOrder;
+
+  static OfficinePaneScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<OfficinePaneScope>();
+
+  @override
+  bool updateShouldNotify(OfficinePaneScope oldWidget) =>
+      onSelectOrder != oldWidget.onSelectOrder;
+}
+
 class OfficinePage extends StatelessWidget {
   const OfficinePage({
     super.key,
@@ -204,7 +226,15 @@ class OfficinePage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 4, 12, 10),
               child: Row(
                 children: [
-                  const PokouBackButton(),
+                  OfficinePaneScope.maybeOf(context) == null
+                      ? const PokouBackButton()
+                      // Dans une colonne de la tablette : le retour ne
+                      // ferme que ce qui a été ouvert DANS la colonne.
+                      : Navigator.of(context).canPop()
+                      ? BackButton(
+                          onPressed: () => Navigator.of(context).maybePop(),
+                        )
+                      : const SizedBox(width: 4),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(

@@ -108,7 +108,7 @@ def _stored_codes(db: Session) -> dict[str, SystemSetting]:
 
 
 def _effective(db: Session, code: str) -> dict[str, Any]:
-    config = country_config(db, code)
+    config = country_config(db, code, apply_switches=False)
     config.pop("country", None)
     return config
 

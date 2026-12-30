@@ -13,6 +13,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/contact_avatar.dart';
 import '../../../core/widgets/pokou_bottom_nav.dart';
 import '../../../core/widgets/pokou_tab_page.dart';
+import 'plus_services.dart';
 import 'pokou_page_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -220,6 +221,9 @@ class MoreScreen extends ConsumerWidget {
         // TIN-0 et TIN-P0 · Tinda, entre Pokou certifié et Win Pokou : rien
         // tant que le module est fermé (lot 2), ni pour un mineur.
         if (!minor && !lot1) const TindaPlusCards(),
+        // Djembé · 0 (DJE-0) : les services du lot 3 et leurs espaces pros,
+        // seulement quand ils sont ouverts (rien sinon), jamais aux mineurs.
+        if (!minor && !lot1) const PlusServices(),
 
         // COU-28 · Le support a refusé une pièce ou demandé un document : la
         // carte passe en orange et ouvre le dossier à reprendre.

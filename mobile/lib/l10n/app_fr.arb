@@ -14873,5 +14873,538 @@
   "livraisonWhichSize": "Quelle taille ?",
   "livraisonWhoPays": "Qui paie ?",
   "livraisonWhoReceives": "À qui le remettre ?",
-  "livraisonYourCodeIfOk": "Ton code, à donner si tout est conforme"
+  "livraisonYourCodeIfOk": "Ton code, à donner si tout est conforme",
+  "djembeTitle": "Djembé",
+  "djembeSubtitle": "Spectacles, concerts, festivals",
+  "djembeFromPosition": "D'après ta position",
+  "djembeChange": "Changer",
+  "djembeAllCities": "Toutes les villes",
+  "djembeSearchHint": "Un artiste, un lieu, un spectacle",
+  "djembeThisWeek": "Cette semaine",
+  "djembeCatConcert": "Concerts",
+  "djembeCatHumour": "Humour",
+  "djembeCatTheatre": "Théâtre",
+  "djembeCatFestival": "Festivals",
+  "djembeCatOther": "Autres",
+  "djembeFrom": "Dès {amount}",
+  "@djembeFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeFreeBooking": "Gratuit, sur réservation",
+  "djembeOrganizersCertified": "Chaque organisateur est un compte Pokou certifié Pro.",
+  "djembeEmpty": "Aucun spectacle pour l'instant",
+  "djembeEmptyBody": "Les spectacles de ta ville apparaîtront ici.",
+  "djembeMyTickets": "Mes billets",
+  "djembeYourTickets": "Tes billets",
+  "djembeCertifiedPro": "Pokou certifié Pro",
+  "djembeTicketCount": "Nombre de billets",
+  "djembePriceIsPaid": "Le prix affiché est le prix payé, sans frais en plus.",
+  "djembeBuyCta": "{count, plural, =1{1 billet} other{{count} billets}} · {amount}",
+  "@djembeBuyCta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeSoldOut": "Complet",
+  "djembeSalesClosed": "Billetterie fermée",
+  "djembePostponed": "Reporté au {date}",
+  "@djembePostponed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeCancelled": "Spectacle annulé",
+  "djembeRemaining": "{count} places",
+  "@djembeRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "djembePayTitle": "Payer tes billets",
+  "djembeToPay": "À payer",
+  "djembeForWhom": "Pour qui ?",
+  "djembeForMe": "Pour moi",
+  "djembeForMeHint": "Les billets arrivent dans Mes billets",
+  "djembeGift": "Offrir à un proche",
+  "djembeGiftHint": "Il reçoit les billets dans Pokou, à son nom",
+  "djembeChooseContact": "Choisir le proche",
+  "djembePayWith": "Payer avec",
+  "djembeMobileMoney": "Compte Mobile Money",
+  "djembeMobileMoneyHint": "Le compte rattaché à ton profil",
+  "djembeCard": "Carte bancaire",
+  "djembeCardHint": "Aussi depuis l'étranger",
+  "djembeEscrowNote": "Le prestataire de paiement garde l'argent jusqu'au spectacle. S'il est annulé, tu es remboursé en entier.",
+  "djembePayCta": "Payer {amount}",
+  "@djembePayCta": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeBookCta": "Réserver",
+  "djembeBooked": "Billets réservés : ils sont dans Mes billets.",
+  "djembePaymentPending": "Paiement en cours. Tes billets arrivent dès sa confirmation.",
+  "djembeTicketOf": "Billet {seq} sur {count} · {category}",
+  "@djembeTicketOf": {
+    "placeholders": {
+      "seq": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeCodeChanges": "Le code change toutes les 30 secondes",
+  "djembeDoors": "{date} · portes à {time}",
+  "@djembeDoors": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeScreenshotNote": "Une capture d'écran ne passe pas à l'entrée : le code n'est valable que dans Pokou.",
+  "djembeGiveTicket": "Donner ce billet à un contact",
+  "djembeGiveHint": "Il le reçoit à son nom, gratuitement ; ta revente hors Pokou est interdite",
+  "djembeGiven": "Billet donné.",
+  "djembeReceivedFrom": "Reçu en cadeau",
+  "djembeTicketUsed": "Billet utilisé",
+  "djembeTicketCancelled": "Billet annulé : tu es remboursé",
+  "djembeNoTickets": "Aucun billet",
+  "djembeNoTicketsBody": "Tes billets apparaîtront ici, même sans réseau.",
+  "djembeRequestRefund": "Demander le remboursement",
+  "djembeRefundRequested": "Remboursement demandé.",
+  "djembeOrganizerSpace": "Espace organisateur · Djembé",
+  "djembeOrganizerOpened": "Pokou certifié Pro · espace ouvert par ton commercial",
+  "djembeSold": "{count} billets vendus",
+  "@djembeSold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "djembeOutOf": "sur {count}",
+  "@djembeOutOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "djembeSales": "Ventes",
+  "djembeCommission": "Commission Pokou 8 %",
+  "djembePaymentFees": "Frais de paiement",
+  "djembePaidAfter": "Versé après le spectacle",
+  "djembePayoutNote": "Le prestataire de paiement te verse le montant 48 h après le spectacle. Si tu l'annules, chaque acheteur est remboursé en entier, et tu dois quand même les 8 % et les frais des remboursements.",
+  "djembeFirstYear": "Jusqu'au {date} : seulement la commission. Ensuite, Pokou certifié Pro les mois où ta billetterie est ouverte.",
+  "@djembeFirstYear": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeOwed": "Tu dois {amount} après une annulation : pas de nouvelle billetterie avant règlement.",
+  "@djembeOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeCreateShow": "Créer un spectacle",
+  "djembeShare": "Partager",
+  "djembeControlEntries": "Contrôler les entrées",
+  "djembeCancelShow": "Annuler le spectacle",
+  "djembeCancelReason": "Pourquoi annules-tu ?",
+  "djembeConfirm": "Confirmer",
+  "djembeNoShowsYet": "Aucun spectacle : créez le premier.",
+  "djembeFieldTitle": "Titre du spectacle",
+  "djembeFieldArtist": "Artiste",
+  "djembeFieldVenue": "Lieu",
+  "djembeFieldCity": "Ville",
+  "djembeFieldDate": "Date et heure",
+  "djembeFieldType": "Genre",
+  "djembeFieldCategory": "Catégorie (Standard, VIP…)",
+  "djembeFieldPrice": "Prix en FCFA (0 = gratuit)",
+  "djembeFieldCapacity": "Places",
+  "djembeAddCategory": "Ajouter une catégorie",
+  "djembeOpenBoxOffice": "Ouvrir la billetterie",
+  "djembeFillAll": "Remplis le titre, le lieu, la ville, la date et au moins une catégorie.",
+  "djembeFreeCommission": "Gratuit sur réservation : sans commission.",
+  "djembeControlTitle": "Contrôle des entrées",
+  "djembeGateDefault": "Porte 1",
+  "djembeAimCode": "Vise le code du billet",
+  "djembeValid": "Billet valide",
+  "djembeAlreadyUsed": "Billet déjà utilisé",
+  "djembeAlreadyUsedAt": "Refusé, entré à {time} par {gate}",
+  "@djembeAlreadyUsedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "gate": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeInvalid": "Code refusé",
+  "djembeInvalidHint": "Capture d'écran, autre spectacle ou billet donné entre-temps.",
+  "djembeEntries": "Entrées",
+  "djembeEntriesCount": "{entered} sur {total}",
+  "@djembeEntriesCount": {
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "djembeOfflineNote": "Marche aussi sans réseau : la liste des billets se charge avant l'ouverture des portes.",
+  "djembeLoadList": "Charger la liste des billets",
+  "djembeListNotYet": "La liste se charge à partir de 24 h avant le spectacle.",
+  "djembePendingSync": "{count, plural, =1{1 entrée à envoyer} other{{count} entrées à envoyer}}",
+  "@djembePendingSync": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "djembeSyncNow": "Envoyer",
+  "djembeEntryValidated": "{time} · entrée validée",
+  "@djembeEntryValidated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeEntryRefused": "{time} · refusé",
+  "@djembeEntryRefused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "djembeTypeCode": "Saisir le code",
+  "djembeOrganizerEntry": "Espace organisateur",
+  "djembeOrganizerEntryHint": "Ventes, versement et contrôle des entrées",
+  "djembeNoContacts": "Aucun contact Pokou dans ton carnet.",
+  "groceryTitle": "Grocery",
+  "grocerySubtitle": "Tes courses, livrées par Win Pokou",
+  "groceryStep1": "Envoie ta liste au magasin",
+  "groceryStep1b": "Écrite, en photo ou en message vocal",
+  "groceryStep2": "Il te répond avec le montant",
+  "groceryStep2b": "Et ce qui manque, ou un équivalent",
+  "groceryStep3": "Tu paies dans Pokou",
+  "groceryStep3b": "Compte Mobile Money ou carte",
+  "groceryStep4": "Un coursier Win Pokou livre",
+  "groceryStep4b": "Chez toi, ou chez un proche",
+  "groceryStores": "Magasins partenaires",
+  "groceryStoresIn": "Magasins partenaires à {city}",
+  "@groceryStoresIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryRespondsIn": "{area} · répond en {minutes} min",
+  "@groceryRespondsIn": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryMyList": "Ma liste",
+  "groceryNoCatalog": "Pas de catalogue : c'est le magasin qui te dit ce qu'il a et à quel prix. Pokou ne touche pas à tes courses, il s'occupe de la livraison.",
+  "groceryNoStores": "Aucun magasin partenaire ici pour l'instant",
+  "groceryMyOrders": "Mes courses",
+  "groceryNoOrders": "Aucune commande",
+  "groceryYourList": "Ta liste",
+  "groceryFor": "Pour {name}",
+  "@groceryFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryListHint": "Riz parfumé 5 kg\nHuile végétale 1 L × 2…",
+  "groceryPhoto": "Photo de ma liste",
+  "groceryVoice": "Message vocal",
+  "groceryVoiceStop": "Arrêter l'enregistrement",
+  "groceryAttached": "jointe",
+  "groceryDeliverTo": "Livrer à",
+  "groceryMyPosition": "Ma position",
+  "groceryOtherAddress": "Une autre adresse",
+  "groceryRelative": "Un proche",
+  "groceryRecipientName": "Nom du proche",
+  "groceryRecipientPhone": "Son numéro",
+  "groceryAddress": "Adresse ou repère",
+  "grocerySlot": "Créneau",
+  "grocerySlotHint": "Aujourd'hui, 17 h à 18 h",
+  "groceryEquivalent": "Accepter un équivalent",
+  "groceryEquivalentHint": "Si un produit manque, le magasin en propose un autre",
+  "grocerySendTo": "Envoyer à {store}",
+  "@grocerySendTo": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "grocerySent": "Liste envoyée : le magasin te répond ici.",
+  "groceryWaitingAnswer": "Le magasin prépare sa réponse",
+  "groceryAnswerFrom": "Réponse de {store}",
+  "@groceryAnswerFrom": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryAnswerValid": "Reçue à {time} · valable 1 h",
+  "@groceryAnswerValid": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryStepSent": "Envoyée",
+  "groceryStepAnswer": "Réponse",
+  "groceryStepPaid": "Payée",
+  "groceryStepReady": "Prête",
+  "groceryStepOnWay": "En route",
+  "groceryStepDelivered": "Livrée",
+  "groceryEquivalentTag": "Équivalent",
+  "groceryMissingTag": "Plus en rayon",
+  "groceryItemOk": "Disponible",
+  "groceryGroceries": "Courses · {kg} kg",
+  "@groceryGroceries": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryGroceriesStore": "Courses · {store}",
+  "@groceryGroceriesStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryCourse": "Course Win Pokou",
+  "groceryCourseHeavy": "Course, panier de plus de 10 kg",
+  "groceryHeavy": "Panier de plus de 10 kg",
+  "groceryVeryHeavy": "Panier de plus de 25 kg (voiture)",
+  "groceryServiceFee": "Frais de service",
+  "groceryTotal": "Total à payer",
+  "groceryEscrowNote": "Tu paies dans Pokou ; le prestataire de paiement garde l'argent jusqu'à la livraison.",
+  "groceryRefuse": "Refuser",
+  "groceryExpired": "La réponse a expiré : renvoie ta liste.",
+  "groceryPayTitle": "Payer tes courses",
+  "groceryPaymentPending": "Paiement en cours. Le magasin prépare dès sa confirmation.",
+  "groceryDeliveredTo": "Livré à {name} · {address}",
+  "@groceryDeliveredTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryCodeHolder": "le destinataire reçoit le code",
+  "groceryPayEscrow": "Le prestataire de paiement garde l'argent. Quand le destinataire donne son code, il paie le coursier et le magasin. Si la livraison n'a pas lieu, tu es remboursé.",
+  "groceryTrackTitle": "Courses de {store}",
+  "@groceryTrackTitle": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryCourierOnWay": "{name} s'occupe de tes courses",
+  "@groceryCourierOnWay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryDeliveryCode": "Code de livraison",
+  "groceryCodeNote": "Le destinataire le donne au coursier quand les courses sont entre ses mains.",
+  "groceryPaidNote": "Tu as payé {amount} dans Pokou. Le prestataire garde l'argent : il paie le magasin et le coursier quand le destinataire donne son code.",
+  "@groceryPaidNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryFailed": "Livraison ratée : tu es remboursé en entier.",
+  "groceryCancelledStore": "Commande annulée.",
+  "groceryStoreSpace": "Listes et livraisons · espace magasin",
+  "groceryStoreOpened": "Partenaire Pokou · espace ouvert par ton commercial",
+  "groceryStoreEntry": "Espace magasin",
+  "groceryStoreEntryHint": "Listes des clients, livraisons et versements",
+  "groceryNewLists": "Nouvelles listes",
+  "groceryNothingNew": "Rien pour l'instant.",
+  "groceryTagNew": "Nouvelle",
+  "groceryToDeliver": "À livrer",
+  "groceryCourierComing": "Coursier en route",
+  "groceryMarkReady": "Prête",
+  "groceryDeliveredAt": "Livrée à {time} · code donné",
+  "@groceryDeliveredAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryPayouts": "Versements",
+  "groceryTonightPayout": "Versement de ce soir",
+  "groceryOrdersDelivered": "{count, plural, =1{1 commande livrée} other{{count} commandes livrées}}",
+  "@groceryOrdersDelivered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryNothingToPay": "Tu n'as rien à payer : le prestataire verse la course au coursier, et tes ventes arrivent en un versement par jour.",
+  "groceryAnswerWithAmount": "Répondre avec le montant",
+  "groceryItemName": "Produit",
+  "groceryItemDetail": "Quantité",
+  "groceryItemPrice": "Prix",
+  "groceryAddItem": "Ajouter un produit",
+  "groceryWeight": "Poids du panier (kg)",
+  "groceryNote": "Un mot pour le client",
+  "grocerySendAnswer": "Envoyer la réponse",
+  "groceryAnswerIncomplete": "Indique au moins un prix et le poids du panier.",
+  "groceryAnswerNote": "Pokou ajoute la course, le supplément de panier lourd et 200 FCFA de frais de service. Ta réponse est valable 1 h.",
+  "groceryPaidTonight": "Versé ce soir à 20 h",
+  "groceryOnAccount": "Sur ton compte {account}",
+  "@groceryOnAccount": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "grocerySalesDelivered": "Ventes livrées · {count} commandes",
+  "@grocerySalesDelivered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryPokouFee": "Forfait Pokou · {count} × 200 FCFA",
+  "@groceryPokouFee": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryPaid": "Versé",
+  "groceryDayOrders": "Commandes de la journée",
+  "groceryPayoutNote": "Chaque soir, le prestataire de paiement te verse les commandes livrées dans la journée. Les courses sont payées aux coursiers à part. Le forfait Pokou et les frais sont déjà retirés : aucune facture à régler.",
+  "groceryRidesTitle": "Courses Grocery",
+  "groceryNoRides": "Aucune course Grocery pour l'instant",
+  "groceryMyRides": "Mes courses Grocery",
+  "groceryCourierCard": "{count, plural, =0{Courses Grocery} =1{1 course Grocery} other{{count} courses Grocery}}",
+  "@groceryCourierCard": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryNewRide": "Nouvelle course · réponds dans 30 secondes",
+  "groceryRideCredits": "{count, plural, =1{1 crédit} other{{count} crédits}}",
+  "@groceryRideCredits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryRideTag": "Grocery · courses de {kg} kg",
+  "@groceryRideTag": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryPickupAt": "Retrait : {store}",
+  "@groceryPickupAt": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryDeliverAt": "Livraison : {name}, {address}",
+  "@groceryDeliverAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "groceryHeavyNote": "Plus de 10 kg : moto avec coffre ou voiture, avec un supplément ; plus de 25 kg : voiture seulement. Le prestataire te verse la course dès que le destinataire donne son code.",
+  "groceryPass": "Passer",
+  "groceryAccept": "Accepter",
+  "groceryPickedUp": "J'ai les courses",
+  "groceryEnterCode": "Code du destinataire",
+  "groceryDeliver": "Valider la remise",
+  "groceryFail": "Livraison impossible",
+  "pharmaTabletBrand": "Honam Pharmacie",
+  "pharmaTabletCouriers": "Coursiers",
+  "pharmaTabletOpenTitle": "Pharmacie ouverte",
+  "pharmaTabletOpenBody": "Les patients proches vous voient",
+  "pharmaTabletHiddenTitle": "Pharmacie non visible",
+  "pharmaTabletSelect": "Choisissez une commande",
+  "pharmaTabletSelectBody": "Son détail s'affiche ici, à côté de la liste."
 }

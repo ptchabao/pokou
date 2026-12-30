@@ -66,6 +66,8 @@ const MODULE_LABELS: Record<string, string> = {
   discussions: "Discussions", kory: "Kory", kory_plus: "Kory Plus (tontine)", honam: "Honam",
   assime: "Assimé", certified: "Pokou certifié",
   honam_livraison: "Honam Livraison (lot 2, aussi dans Modules)",
+  // Lot 3 : ouverts dans le pays ET par l'interrupteur d'équipe (Modules).
+  djembe: "Djembé (billetterie)", grocery: "Grocery (courses livrées)",
 }
 
 const countryName = (code: string) => {
