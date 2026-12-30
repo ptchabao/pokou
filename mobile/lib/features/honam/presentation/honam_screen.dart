@@ -11,6 +11,9 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../home/presentation/pokou_page_header.dart';
 import '../../kory/presentation/kory_controller.dart' show formatFcfa;
+import '../../livraison/presentation/livraison_controller.dart'
+    show livraisonShipmentsProvider;
+import '../../livraison/presentation/livraison_honam.dart';
 import '../data/honam_models.dart';
 import '../medecin/data/medecin_models.dart';
 import '../medecin/presentation/medecin_entry_widgets.dart';
@@ -65,6 +68,7 @@ class _HonamScreenState extends ConsumerState<HonamScreen> {
           ref.invalidate(honamNearbyProvider);
           ref.invalidate(honamEmergencyProvider);
           ref.invalidate(myAppointmentsProvider);
+          ref.invalidate(livraisonShipmentsProvider);
         },
         child: ListView(
           padding: const EdgeInsets.only(bottom: 120),
@@ -117,6 +121,7 @@ class _HonamScreenState extends ConsumerState<HonamScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                   child: MedecinInProgressRow(appointment: appointment),
                 ),
+            const LivraisonCurrentCards(),
             // Maquette Coursiers 0 : le bandeau de l'offre coursier.
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 12, 16, 0),

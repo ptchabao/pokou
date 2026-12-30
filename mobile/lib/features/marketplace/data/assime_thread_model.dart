@@ -131,6 +131,8 @@ class AssimeThreadMessage {
     this.expiresAt,
     this.finalPrice,
     this.reviewed,
+    this.agreedPrice,
+    this.shipmentId,
   });
 
   final int id;
@@ -149,6 +151,11 @@ class AssimeThreadMessage {
   /// Pour l'acheteur, sur l'étape `sold` : a-t-il déjà noté le vendeur ?
   final bool? reviewed;
 
+  /// Honam Livraison (lot 2) : `agreed` (prix convenu) et `livraison`
+  /// (livraison payée). Absents tant que le service est fermé.
+  final int? agreedPrice;
+  final int? shipmentId;
+
   factory AssimeThreadMessage.fromJson(Map<String, dynamic> json) =>
       AssimeThreadMessage(
         id: json['id'] as int,
@@ -162,6 +169,8 @@ class AssimeThreadMessage {
         expiresAt: tryParseServerTime(json['expires_at']),
         finalPrice: json['final_price'] as int?,
         reviewed: json['reviewed'] as bool?,
+        agreedPrice: json['agreed_price'] as int?,
+        shipmentId: json['shipment_id'] as int?,
       );
 }
 

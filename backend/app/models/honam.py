@@ -396,6 +396,9 @@ class CourierLedgerEntry(Base):
     rides = Column(Integer, nullable=False)
     pack = Column(String(10), nullable=True)
     order_id = Column(Integer, ForeignKey("honam_orders.id", ondelete="SET NULL"), nullable=True)
+    #: Honam Livraison (lot 2) : la course d'un colis ou d'un achat Assimé
+    #: (`livraison_shipments.id`) ; `order_id` reste celui d'Honam Pharmacie.
+    shipment_id = Column(Integer, nullable=True, index=True)
     payment_id = Column(Integer, nullable=True)
     #: Fin de validité du pack auquel la ligne appartient.
     period_end = Column(DateTime, nullable=True)
@@ -411,6 +414,9 @@ class CourierDefault(Base):
     courier_id = Column(Integer, ForeignKey("honam_couriers.id", ondelete="CASCADE"), nullable=False, index=True)
     order_id = Column(Integer, ForeignKey("honam_orders.id", ondelete="SET NULL"), nullable=True)
     pharmacy_id = Column(Integer, ForeignKey("honam_pharmacies.id", ondelete="SET NULL"), nullable=True)
+    #: Défaut sur une course Honam Livraison (WIN-05 : les défauts comptent
+    #: toutes courses confondues).
+    shipment_id = Column(Integer, nullable=True, index=True)
     #: Ce qu'a écrit l'officine.
     reason = Column(String(255), nullable=False)
     #: CONFIRMED | CONTESTED | CANCELLED (contestation acceptée par le support)

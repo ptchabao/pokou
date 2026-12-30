@@ -196,6 +196,14 @@ from app.models.honam import (  # noqa: F401
     CourierOfferDismissal,
     HonamDossierItem,
 )
+from app.models.livraison import (  # noqa: F401
+    LivraisonShipment,
+    LivraisonEvent,
+    LivraisonPayout,
+    LivraisonIncident,
+    LivraisonCourierPrefs,
+    LivraisonProductOption,
+)
 from app.models.baba import (  # noqa: F401
     BabaMessage,
 )

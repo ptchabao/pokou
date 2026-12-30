@@ -21,7 +21,7 @@ from app.services.settings_service import get_setting
 from app.utils.phone import country_for_e164
 
 #: Les modules connus. Un module absent du réglage d'un pays y est fermé.
-MODULES = ("discussions", "kory", "kory_plus", "honam", "assime", "certified")
+MODULES = ("discussions", "kory", "kory_plus", "honam", "assime", "certified", "honam_livraison")
 
 _DEFAULTS: dict[str, dict[str, Any]] = {
     "TG": {
@@ -47,7 +47,9 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "honam_cities": ["Lomé"],
         #: Frais d'ouverture d'une tontine Kory Plus, HT, par membre, une fois.
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
+        #: Honam Livraison (lot 2) : prévu dans le pays, mais fermé tant que
+        #: le module `honam_livraison` de l'équipe (page Modules) l'est.
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified", "honam_livraison"],
     },
     "CI": {
         "currency": "XOF",
@@ -65,7 +67,9 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "emergency_numbers": {},
         "honam_cities": ["Abidjan"],
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
+        #: Honam Livraison (lot 2) : prévu dans le pays, mais fermé tant que
+        #: le module `honam_livraison` de l'équipe (page Modules) l'est.
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified", "honam_livraison"],
     },
     # ── PAYS DE TEST ──────────────────────────────────────────────────────
     # La France n'est PAS un pays de lancement : elle sert aux testeurs qui
@@ -101,7 +105,9 @@ _DEFAULTS: dict[str, dict[str, Any]] = {
         "emergency_numbers": {},
         "honam_cities": ["Paris", "Lyon", "Marseille", "Toulouse", "Lille", "Bordeaux", "Nantes", "Strasbourg"],
         "kory_plus_fee_ht": 1000,
-        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified"],
+        #: Honam Livraison (lot 2) : prévu dans le pays, mais fermé tant que
+        #: le module `honam_livraison` de l'équipe (page Modules) l'est.
+        "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "certified", "honam_livraison"],
     },
 }
 

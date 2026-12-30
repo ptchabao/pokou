@@ -22431,4 +22431,911 @@ class LAr extends L {
 
   @override
   String get tindaYourFlight => 'رحلتك';
+
+  @override
+  String livraisonAbsentInfo(String name) {
+    return 'غائبة؟ ينتظر $name 10 دقائق ويتصل بك مرتين، ثم يعيد السلعة. يبقى الذهاب والإياب على حسابك.';
+  }
+
+  @override
+  String livraisonAbsentRuleAssime(String shop, String buyer) {
+    return 'بعد 10 دقائق ومكالمتين يمكنك المغادرة. يُدفع لك الذهاب والإياب، وتعود السلعة إلى $shop ويُعاد الباقي إلى $buyer.';
+  }
+
+  @override
+  String get livraisonAbsentRuleColis =>
+      'بعد 10 دقائق ومكالمتين، يمكنك المغادرة وإعادة الطرد: يُدفع لك ثمن الرحلة.';
+
+  @override
+  String get livraisonAccept => 'اقبل';
+
+  @override
+  String get livraisonAck =>
+      'طردي لا يحتوي على أي شيء ممنوع، وسأغلّفه قبل وصول المندوب.';
+
+  @override
+  String livraisonAfterPickup(String km) {
+    return '$km كم بعد الاستلام';
+  }
+
+  @override
+  String get livraisonAgreedOnce =>
+      'مرة واحدة لكل محادثة: تختار المشترية بعدها اللقاء أو التوصيل.';
+
+  @override
+  String livraisonAgreedPrice(String price) {
+    return 'السعر المتفق عليه: $price';
+  }
+
+  @override
+  String get livraisonAgreedSellerBoth => 'يمكن للمشترية لقاؤك أو طلب التوصيل.';
+
+  @override
+  String get livraisonAgreedSellerHand =>
+      'التسليم يدًا بيد: فعّل هونام للتوصيل في إعلانك لعرض التوصيل.';
+
+  @override
+  String get livraisonAllGood => 'كل شيء مطابق';
+
+  @override
+  String get livraisonAllRidesCount => 'جميع الرحلات مجتمعة';
+
+  @override
+  String livraisonAlreadyPaid(String payer, String recipient) {
+    return 'مدفوعة مسبقًا من $payer: المبلغ محجوز ويُدفع لك عندما يعطيك $recipient رمزه.';
+  }
+
+  @override
+  String get livraisonAnswerIn30 => 'أجب خلال 30 ثانية';
+
+  @override
+  String get livraisonArrivedTitle => 'وصلت سلعتك';
+
+  @override
+  String livraisonArrivesIn(String name, int minutes) {
+    return 'يصل $name خلال $minutes دقيقة تقريبًا';
+  }
+
+  @override
+  String livraisonAskCode(String name) {
+    return 'رمز التسليم من $name';
+  }
+
+  @override
+  String get livraisonAskPickupCode => 'رمز الاستلام من البائعة';
+
+  @override
+  String get livraisonAssimeOrderTitle => 'اطلب توصيل السلعة';
+
+  @override
+  String get livraisonAssimeRefuseInfo =>
+      'السلعة مختلفة عن الإعلان؟ ارفضها أمام المندوب: يُعاد إليك المبلغ ويدفع المتجر ثمن الرحلة.';
+
+  @override
+  String livraisonAssimeSecure(String shop) {
+    return 'دفع آمن: يبقى المال محجوزًا لدى مزوّد الدفع المعتمد. يُدفع لـ$shop وللمندوب عندما تعطي رمزك بعد التحقق من السلعة.';
+  }
+
+  @override
+  String get livraisonAtHome => 'عندك';
+
+  @override
+  String livraisonAtPickup(String name, String address) {
+    return 'أنت عند $name في $address. تحقق قبل المغادرة: بعد استلام الطرد يصبح مسؤوليتك.';
+  }
+
+  @override
+  String get livraisonBeforeLeaving => 'قبل المغادرة';
+
+  @override
+  String get livraisonCall => 'اتصل';
+
+  @override
+  String get livraisonCallDone => 'بلا رد';
+
+  @override
+  String livraisonCallN(int n) {
+    return 'المكالمة $n';
+  }
+
+  @override
+  String livraisonCallName(String name) {
+    return 'اتصل بـ$name';
+  }
+
+  @override
+  String get livraisonCallToDo => 'للإجراء';
+
+  @override
+  String get livraisonCancel => 'ألغِ الإرسال';
+
+  @override
+  String get livraisonCancelRequest => 'ألغِ الطلب';
+
+  @override
+  String livraisonCardAssime(String title) {
+    return 'التوصيل · شراء من Assimé، $title';
+  }
+
+  @override
+  String livraisonCardFor(String name) {
+    return 'التوصيل · طرد إلى $name';
+  }
+
+  @override
+  String livraisonCardFrom(String name) {
+    return 'التوصيل · طرد من $name';
+  }
+
+  @override
+  String get livraisonCheckCourier => 'أتحقق من اسم المندوب وصورته في Pokou.';
+
+  @override
+  String get livraisonChipAssime => 'هونام للتوصيل · شراء من Assimé';
+
+  @override
+  String livraisonChipColis(String size) {
+    return 'هونام للتوصيل · طرد $size';
+  }
+
+  @override
+  String get livraisonChoose => 'تأكيد';
+
+  @override
+  String get livraisonChosen => 'تم الاختيار';
+
+  @override
+  String get livraisonCodeOnlyInHand =>
+      'لا تطلب الرمز إلا بعد تسليم الطرد يدًا بيد.';
+
+  @override
+  String get livraisonConfirmPosition => 'أكّد موقعي';
+
+  @override
+  String get livraisonConfirmPositionBody =>
+      'أكّد مكانك ليجدك المندوب. هو وحده سيرى موقعك حتى التسليم.';
+
+  @override
+  String get livraisonContentHint => 'ملابس، كتب…';
+
+  @override
+  String get livraisonContinue => 'متابعة';
+
+  @override
+  String livraisonCourierAtDoor(String name) {
+    return '$name أمام بابك';
+  }
+
+  @override
+  String get livraisonCourierMayCheck => 'يمكن للمندوب أن يطلب رؤية المحتوى.';
+
+  @override
+  String get livraisonCourierMyRides => 'طرودي ومشترياتي الحالية';
+
+  @override
+  String livraisonCourierPaidOnCode(String amount) {
+    return 'انتهت الرحلة: لك $amount يدفعها مزوّد الدفع.';
+  }
+
+  @override
+  String livraisonCourierTypesSummary(int colis, int assime, String total) {
+    return 'وصفات وطرود ومشتريات · هذا الشهر: $colis طرود، $assime مشتريات، $total';
+  }
+
+  @override
+  String get livraisonCourierTypesTitle => 'الرحلات التي تقبلها';
+
+  @override
+  String get livraisonCourierVerified => 'مندوب موثّق';
+
+  @override
+  String livraisonCourseHeld(String amount, String name) {
+    return 'الرحلة مدفوعة مسبقًا: $amount محجوزة لك، تُدفع عندما يعطيك $name رمزه.';
+  }
+
+  @override
+  String get livraisonCourseLabel => 'الرحلة';
+
+  @override
+  String livraisonCourseTier(int from, int to) {
+    return 'الرحلة · شريحة $from إلى $to كم';
+  }
+
+  @override
+  String get livraisonCreditRule => 'رصيد واحد لكل رحلة، واثنان لما بعد 10 كم.';
+
+  @override
+  String livraisonCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أرصدة',
+      one: 'رصيد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livraisonDeclareAbsent => 'صرّح بالغياب';
+
+  @override
+  String livraisonDeclareAbsentIn(String time) {
+    return 'صرّح بالغياب · خلال $time';
+  }
+
+  @override
+  String get livraisonDeliverIt => 'اطلب التوصيل';
+
+  @override
+  String get livraisonDeliveredTitle => 'تم تسليم الطرد';
+
+  @override
+  String livraisonDeliveredTo(String name) {
+    return 'تم تسليم الطرد إلى $name';
+  }
+
+  @override
+  String livraisonDeliveryTo(String name) {
+    return 'التسليم إلى $name';
+  }
+
+  @override
+  String livraisonDropoffLine(String name) {
+    return 'التسليم: $name';
+  }
+
+  @override
+  String livraisonEarningsByType(int pharmacy, int colis, int assime) {
+    return '$pharmacy وصفات · $colis طرود · $assime مشتريات';
+  }
+
+  @override
+  String get livraisonEndCancelled =>
+      'أُلغي الإرسال. إذا كنت قد دفعت، يُعاد إليك المبلغ.';
+
+  @override
+  String get livraisonEndRefusedDelivery =>
+      'رُفضت السلعة: تعود إلى المتجر ويُعاد المبلغ للمشترية.';
+
+  @override
+  String get livraisonEndRefusedPickup =>
+      'رفض المندوب الطرد عند الاستلام. يُعاد إليك المال المحجوز.';
+
+  @override
+  String get livraisonEndReturned =>
+      'كان المستلم غائبًا: تعود السلعة إلى نقطة الاستلام ويُعاد الباقي.';
+
+  @override
+  String livraisonEtaMinutes(int minutes) {
+    return 'الوصول خلال $minutes دقيقة';
+  }
+
+  @override
+  String get livraisonForYouTitle => 'طرد لك';
+
+  @override
+  String get livraisonForbiddenIntro =>
+      'يمكن للمندوب طلب رؤية المحتوى ورفض الطرد. الرفض بسبب محتوى ممنوع يُحتسب بلاغًا.';
+
+  @override
+  String get livraisonForbiddenTitle => 'ما لا نوصله';
+
+  @override
+  String livraisonFromYou(String km) {
+    return 'على بعد $km كم منك';
+  }
+
+  @override
+  String get livraisonGiveCodeNow => 'أعطِ الآن رمزك للمندوب.';
+
+  @override
+  String get livraisonGiveCodeOnlyInHand =>
+      'أعطِ هذا الرمز فقط عندما يكون الطرد بين يديك.';
+
+  @override
+  String get livraisonGivesCodeInHand => 'يعطيه للمندوب والطرد في يده';
+
+  @override
+  String get livraisonHandOnly => 'يدًا بيد فقط';
+
+  @override
+  String get livraisonHandOnlySub => 'لقاء في مكان عام';
+
+  @override
+  String get livraisonHandOrDelivery => 'يدًا بيد أو عبر هونام للتوصيل';
+
+  @override
+  String get livraisonHandOrDeliverySub => 'يمكن للمشتري طلب التوصيل على نفقته';
+
+  @override
+  String get livraisonHowWasIt => 'كيف كانت الرحلة؟';
+
+  @override
+  String get livraisonIncidentBehaviour => 'سلوك المندوب';
+
+  @override
+  String get livraisonIncidentDamaged => 'طرد تالف';
+
+  @override
+  String get livraisonIncidentLate => 'تأخير كبير';
+
+  @override
+  String get livraisonIncidentNotDelivered => 'لم يُسلَّم الطرد';
+
+  @override
+  String get livraisonIncidentOther => 'أخرى';
+
+  @override
+  String get livraisonIncidentSent => 'شكرًا: يتولى دعم Pokou الأمر.';
+
+  @override
+  String livraisonItemLine(String shop) {
+    return 'السلعة، $shop';
+  }
+
+  @override
+  String get livraisonItemReady => 'السلعة جاهزة';
+
+  @override
+  String get livraisonKindAssime => 'شراء من Assimé';
+
+  @override
+  String livraisonKindColis(String size) {
+    return 'طرد $size';
+  }
+
+  @override
+  String livraisonKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get livraisonLandmarkHint =>
+      'علامة مميزة: البوابة الزرقاء مقابل الكشك';
+
+  @override
+  String get livraisonLargeLine => 'طرد كبير';
+
+  @override
+  String get livraisonLocating => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get livraisonMedicineTitle => 'لا أدوية';
+
+  @override
+  String get livraisonMedicineWarning =>
+      'الأدوية: استخدم هونام صيدلية. هونام للتوصيل لا ينقل الأدوية.';
+
+  @override
+  String get livraisonMeet => 'نلتقي';
+
+  @override
+  String get livraisonMeetInfo => 'يدًا بيد لا يتغير شيء: تلتقيان دون عمولة.';
+
+  @override
+  String get livraisonMonthEarnings => 'أرباح الشهر';
+
+  @override
+  String get livraisonMyPosition => 'موقعي';
+
+  @override
+  String get livraisonName => 'هونام للتوصيل';
+
+  @override
+  String get livraisonNewAssimeRide => 'رحلة جديدة · شراء من Assimé';
+
+  @override
+  String get livraisonNewColisRide => 'رحلة جديدة · طرد';
+
+  @override
+  String get livraisonNewRide => 'رحلة جديدة';
+
+  @override
+  String get livraisonNoAnimals => 'الحيوانات الحية';
+
+  @override
+  String livraisonNoAnswerTitle(String name) {
+    return '$name لا يجيب';
+  }
+
+  @override
+  String get livraisonNoCourier =>
+      'لم يقبل أحد خلال 10 دقائق. أعد المحاولة أو ألغِ مجانًا: سيُعاد إليك المبلغ.';
+
+  @override
+  String get livraisonNoFood => 'الوجبات والمنتجات الطازجة';
+
+  @override
+  String get livraisonNoFoodSub => 'ليست في هذه المرحلة الأولى';
+
+  @override
+  String get livraisonNoGas => 'الغاز والمواد القابلة للاشتعال';
+
+  @override
+  String get livraisonNoGasSub => 'قوارير الغاز والوقود';
+
+  @override
+  String get livraisonNoIllegal => 'كل ما يمنعه القانون';
+
+  @override
+  String get livraisonNoIllegalSub => 'المسروقات والمقلدات والمحتوى للبالغين';
+
+  @override
+  String get livraisonNoMedicines => 'الأدوية';
+
+  @override
+  String get livraisonNoMedicinesSub => 'فقط عبر هونام صيدلية وبوصفة طبية';
+
+  @override
+  String get livraisonNoPosition => 'الموقع غير متاح: اسمح بتحديد الموقع';
+
+  @override
+  String get livraisonNoValuables => 'النقود والمجوهرات والوثائق الرسمية';
+
+  @override
+  String get livraisonNoValuablesSub => 'Pokou لا يؤمّن محتوى الطرود';
+
+  @override
+  String get livraisonNoWeapons => 'الأسلحة والمخدرات والمواد الخطرة';
+
+  @override
+  String get livraisonNoWeaponsSub => 'الغاز والوقود والمواد القابلة للاشتعال';
+
+  @override
+  String get livraisonNothingForbidden =>
+      'لا شيء ممنوع. عند الشك، اطلب رؤية المحتوى.';
+
+  @override
+  String livraisonOfferTier(int from, int to, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits أرصدة',
+      one: 'رصيد واحد',
+    );
+    return 'شريحة $from إلى $to كم · $_temp0 من باقتك';
+  }
+
+  @override
+  String get livraisonOpenAndCheck => 'افتح الطرد أمامه وتحقق من السلعة.';
+
+  @override
+  String get livraisonOpenMaps => 'افتح في الخرائط';
+
+  @override
+  String get livraisonOtherAddress => 'اختر عنوانًا آخر';
+
+  @override
+  String get livraisonOtherAddressHelp =>
+      'يأتي المندوب إلى موقعك الحالي؛ حدّد العنوان هنا.';
+
+  @override
+  String livraisonPackLine(String pack, int left, int total) {
+    return 'باقة $pack: $left من $total أرصدة';
+  }
+
+  @override
+  String livraisonPackedWithName(String name) {
+    return 'لقد غلّفتها واسم $name عليها.';
+  }
+
+  @override
+  String get livraisonPaidChip => 'تم دفع التوصيل · عرض';
+
+  @override
+  String get livraisonPaidHeld => 'تم الدفع: المال محجوز حتى الرمز';
+
+  @override
+  String get livraisonPaidTitle => 'تم دفع التوصيل';
+
+  @override
+  String livraisonPaidTo(String name) {
+    return 'دُفعت إلى $name عند تقديم الرمز';
+  }
+
+  @override
+  String get livraisonPaidToCourierOnCode => 'يُدفع للمندوب عند تقديم الرمز';
+
+  @override
+  String livraisonParcelFor(String name) {
+    return 'طرد إلى $name';
+  }
+
+  @override
+  String get livraisonParcelTitle => 'طردك';
+
+  @override
+  String get livraisonPass => 'تخطَّ';
+
+  @override
+  String livraisonPayAmount(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String get livraisonPayCard => 'بطاقة بنكية';
+
+  @override
+  String get livraisonPayMobileMoney => 'حساب Mobile Money';
+
+  @override
+  String get livraisonPayMobileMoneySub => 'Flooz وT-Money وMoov Africa…';
+
+  @override
+  String get livraisonPayerMe => 'أنا، الآن';
+
+  @override
+  String livraisonPayerRecipient(String name) {
+    return '$name، قبل انطلاق المندوب';
+  }
+
+  @override
+  String get livraisonPayerRecipientSub => 'يتلقى طلب دفع';
+
+  @override
+  String get livraisonPickedUp => 'تم استلام الطرد';
+
+  @override
+  String livraisonPickupAt(String name) {
+    return 'الاستلام عند $name';
+  }
+
+  @override
+  String get livraisonPickupCode => 'رمز الاستلام، أعطه للمندوب';
+
+  @override
+  String get livraisonPickupCodeSub =>
+      'يدخله عند أخذ السلعة: لديك دليل على استلامه لها.';
+
+  @override
+  String get livraisonPickupLandmark => 'علامة الاستلام';
+
+  @override
+  String get livraisonPickupLandmarkSub => 'يراها المندوب فقط';
+
+  @override
+  String livraisonPickupLine(String name) {
+    return 'الاستلام: $name';
+  }
+
+  @override
+  String get livraisonPokouContact => 'جهة اتصال أخرى على Pokou';
+
+  @override
+  String get livraisonPositionConfirmed =>
+      'لقد أكدت عنوان التسليم. لا يرى موقعك إلا المندوب حتى التسليم.';
+
+  @override
+  String get livraisonPositionRecorded => 'أنت أمام بابه؛ تم تسجيل موقعك.';
+
+  @override
+  String get livraisonProblem => 'مشكلة في هذا الطرد؟';
+
+  @override
+  String livraisonRatingNote(String name) {
+    return 'يبقى التقييم مجهولًا بالنسبة لـ$name. ثلاثة إخفاقات في التوصيل توقف المندوب، كما في هونام صيدلية.';
+  }
+
+  @override
+  String livraisonReceives(String name) {
+    return 'يتلقى $name';
+  }
+
+  @override
+  String get livraisonRecipientConfirms => 'يؤكد موقعه';
+
+  @override
+  String livraisonRecipientHasCode(String name) {
+    return 'لدى $name رمز التسليم';
+  }
+
+  @override
+  String livraisonRecipientInfo(String name) {
+    return 'يتلقى $name رسالة: يؤكد مكانه ويحتفظ برمز التسليم. بدون Pokou يتلقى رسالة نصية.';
+  }
+
+  @override
+  String get livraisonRecipientName => 'اسم المستلم';
+
+  @override
+  String livraisonRecipientNoAnswer(String name) {
+    return '$name لا يجيب';
+  }
+
+  @override
+  String get livraisonRecipientPhone => 'رقم المستلم';
+
+  @override
+  String get livraisonRefuseForbidden => 'محتوى ممنوع';
+
+  @override
+  String get livraisonRefuseItem => 'ارفض السلعة';
+
+  @override
+  String get livraisonRefuseItemBody =>
+      'تعود السلعة إلى المتجر مع المندوب. يُعاد إليك المبلغ ويدفع المتجر ثمن الرحلة.';
+
+  @override
+  String get livraisonRefuseNotShown => 'رفض إظهار المحتوى';
+
+  @override
+  String get livraisonRefusePackaging => 'سيئ التغليف';
+
+  @override
+  String get livraisonRefuseParcel => 'ارفض الطرد';
+
+  @override
+  String get livraisonRefuseParcelBody =>
+      'كبير جدًا أو سيئ التغليف أو محتوى ممنوع أو رفض إظهار المحتوى. لا يُحتسب الرفض إخفاقًا عليك.';
+
+  @override
+  String get livraisonRefuseTooBig => 'كبير جدًا على الدراجة';
+
+  @override
+  String get livraisonRefuseWithReason => 'ارفض مع ذكر السبب';
+
+  @override
+  String get livraisonRelayedCallNote =>
+      'مكالمة عبر Pokou: يبقى رقمك مخفيًا. لم يعد موقعك مشتركًا منذ الاستلام.';
+
+  @override
+  String get livraisonRemiseHandNote =>
+      'يدًا بيد لا يتغير شيء: لا عمولة، ويدفع المشتري عند رؤية السلعة.';
+
+  @override
+  String get livraisonRemiseSaved => 'تم حفظ طريقة التسليم';
+
+  @override
+  String get livraisonRemiseSecure =>
+      'مع هونام للتوصيل يدفع المشتري عند الطلب. يبقى المال محجوزًا لدى مزوّد الدفع المعتمد ويُدفع لك بمجرد أن يعطي رمزه، ناقص عمولة Pokou 10% ورسوم الدفع.';
+
+  @override
+  String get livraisonRemiseSub => 'يدًا بيد، أو أيضًا عبر هونام للتوصيل';
+
+  @override
+  String get livraisonRemiseTitle => 'تسليم السلعة';
+
+  @override
+  String get livraisonReportProblem => 'أبلغ عن مشكلة';
+
+  @override
+  String get livraisonRetry => 'أعد المحاولة';
+
+  @override
+  String livraisonReturnBody(String name) {
+    return 'أعد السلعة إلى $name. يُدفع لك الذهاب والإياب.';
+  }
+
+  @override
+  String get livraisonReturnTitle => 'إرجاع السلعة';
+
+  @override
+  String get livraisonReturnedButton => 'تمت إعادة السلعة';
+
+  @override
+  String get livraisonRidesYouAccept => 'الرحلات التي تقبلها';
+
+  @override
+  String get livraisonSave => 'حفظ';
+
+  @override
+  String get livraisonSearchingBody =>
+      'تُعرض الرحلة أولًا على الأقرب، ولديه 30 ثانية للرد.';
+
+  @override
+  String get livraisonSearchingHead => 'نبحث عن مندوب';
+
+  @override
+  String get livraisonSearchingTitle => 'جارٍ البحث';
+
+  @override
+  String livraisonSecureNotice(String name) {
+    return 'دفع آمن: يبقى المال محجوزًا لدى مزوّد الدفع المعتمد. يُدفع للمندوب عندما يعطي $name رمزه؛ وإلا يُعاد إليك المبلغ.';
+  }
+
+  @override
+  String get livraisonSecurePayment => 'دفع آمن';
+
+  @override
+  String get livraisonSeeDelivery => 'عرض التوصيل';
+
+  @override
+  String livraisonSellerHeld(
+    String buyer,
+    String held,
+    String receives,
+    String commission,
+    String fees,
+  ) {
+    return 'دفعت $buyer. $held محجوزة لك: تتلقى $receives بمجرد أن تعطي رمزها (السعر ناقص عمولة 10%، $commission، و$fees رسوم دفع).';
+  }
+
+  @override
+  String get livraisonSendRating => 'أرسل التقييم';
+
+  @override
+  String get livraisonSendTitle => 'أرسل طردًا';
+
+  @override
+  String livraisonSendsYou(String name, String size) {
+    return 'يرسل لك $name طردًا $size';
+  }
+
+  @override
+  String get livraisonServiceFee => 'رسوم الخدمة';
+
+  @override
+  String get livraisonSetAgreedPrice => 'حدّد السعر المتفق عليه';
+
+  @override
+  String get livraisonSizeLarge => 'كبير';
+
+  @override
+  String get livraisonSizeLargeSub => 'كرتونة تتسع على الدراجة النارية';
+
+  @override
+  String get livraisonSizeLargeTitle => 'كبير';
+
+  @override
+  String livraisonSizeMatches(String size) {
+    return 'الحجم مطابق: طرد $size، يتسع على الدراجة.';
+  }
+
+  @override
+  String get livraisonSizeMedium => 'متوسط';
+
+  @override
+  String get livraisonSizeMediumSub => 'حقيبة أو علبة أحذية';
+
+  @override
+  String get livraisonSizeMediumTitle => 'متوسط';
+
+  @override
+  String get livraisonSizeSmall => 'صغير';
+
+  @override
+  String get livraisonSizeSmallSub => 'يتسع في يد واحدة: ظرف، هاتف، مفاتيح';
+
+  @override
+  String get livraisonSizeSmallTitle => 'صغير';
+
+  @override
+  String get livraisonStAssigned => 'المندوب في الطريق';
+
+  @override
+  String get livraisonStAwaitingPayment => 'بانتظار الدفع';
+
+  @override
+  String get livraisonStAwaitingRecipient => 'موقع المستلم';
+
+  @override
+  String get livraisonStCancelled => 'أُلغي';
+
+  @override
+  String get livraisonStDelivered => 'تم التسليم';
+
+  @override
+  String get livraisonStPickedUp => 'في الطريق';
+
+  @override
+  String get livraisonStRefusedDelivery => 'رُفضت السلعة';
+
+  @override
+  String get livraisonStRefusedPickup => 'رُفض عند الاستلام';
+
+  @override
+  String get livraisonStReturned => 'أُعيد إلى نقطة الاستلام';
+
+  @override
+  String get livraisonStReturning => 'جارٍ الإرجاع';
+
+  @override
+  String get livraisonStSearching => 'البحث عن مندوب';
+
+  @override
+  String livraisonStepOf(int step, int total) {
+    return 'هونام للتوصيل · الخطوة $step من $total';
+  }
+
+  @override
+  String get livraisonStepParcel => 'الطرد';
+
+  @override
+  String get livraisonStepPayment => 'الدفع';
+
+  @override
+  String get livraisonStepRoute => 'المسار';
+
+  @override
+  String get livraisonSummaryTitle => 'الملخص';
+
+  @override
+  String get livraisonTenMinutes =>
+      'إذا لم يقبل أحد خلال 10 دقائق، يمكنك إعادة المحاولة أو الإلغاء مجانًا.';
+
+  @override
+  String get livraisonTileDelivery => 'التوصيل';
+
+  @override
+  String get livraisonTileDeliverySub => 'أرسل طردًا';
+
+  @override
+  String get livraisonTilePharmacy => 'الصيدلية';
+
+  @override
+  String get livraisonTilePharmacySub => 'أرسل وصفة طبية';
+
+  @override
+  String get livraisonTotal => 'المجموع';
+
+  @override
+  String get livraisonTrackDelivered => 'تم التسليم';
+
+  @override
+  String get livraisonTrackOnTheWay => 'في الطريق';
+
+  @override
+  String get livraisonTrackPaid => 'مدفوع';
+
+  @override
+  String get livraisonTrackPicked => 'تم الاستلام';
+
+  @override
+  String get livraisonTypeAssime => 'هونام للتوصيل · مشتريات Assimé';
+
+  @override
+  String get livraisonTypeAssimeSub => 'مدفوعة مسبقًا، تُصرف عند تقديم الرمز';
+
+  @override
+  String get livraisonTypeColis => 'هونام للتوصيل · طرود';
+
+  @override
+  String get livraisonTypeColisSub => 'بين شخصين في مدينتك';
+
+  @override
+  String get livraisonTypeNumber => 'أدخل رقمًا';
+
+  @override
+  String get livraisonTypePharmacy => 'هونام صيدلية';
+
+  @override
+  String get livraisonTypePharmacySub => 'الوصفات، تُعرض دائمًا أولًا';
+
+  @override
+  String get livraisonUnderstood => 'فهمت';
+
+  @override
+  String get livraisonValidateCode => 'تحقق من الرمز';
+
+  @override
+  String get livraisonValuablesNote =>
+      'للأشياء الثمينة، سلّمها بنفسك: Pokou ينظم النقل لكنه لا يؤمّن المحتوى.';
+
+  @override
+  String livraisonWaitingPositionPokou(String name) {
+    return 'تلقى $name رسالة: يُحدَّد السعر بمجرد أن يؤكد مكانه.';
+  }
+
+  @override
+  String livraisonWaitingPositionSms(String name) {
+    return 'تلقى $name رسالة نصية برابط: يُحدَّد السعر بمجرد أن يؤكد مكانه.';
+  }
+
+  @override
+  String get livraisonWhatInside => 'ما بداخله';
+
+  @override
+  String get livraisonWherePickup => 'من أين يُستلم الطرد؟';
+
+  @override
+  String get livraisonWhichSize => 'ما الحجم؟';
+
+  @override
+  String get livraisonWhoPays => 'من يدفع؟';
+
+  @override
+  String get livraisonWhoReceives => 'لمن يُسلَّم؟';
+
+  @override
+  String get livraisonYourCodeIfOk => 'رمزك، أعطه إذا كان كل شيء مطابقًا';
 }

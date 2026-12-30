@@ -180,6 +180,8 @@ TEST_MODE_KINDS = frozenset({
     "KORY_PLUS_FEE",
     # Tinda (lot 2, fermé par défaut) : le transport d'un colis.
     "TINDA_SHIPMENT",
+    # Honam Livraison : course, frais et article, retenus jusqu'au code.
+    "HONAM_LIVRAISON",
 })
 
 
@@ -253,6 +255,9 @@ _MODULE_PAYMENT_KINDS = {
     # confirmation) et le badge Voyageur réglé sur pokou.app.
     "TINDA_SHIPMENT": "app.api.v1.tinda.tinda",
     "TINDA_TRAVELER_BADGE": "app.api.v1.tinda.tinda",
+    # Honam Livraison : un paiement de bien ou de service réel, retenu en
+    # séquestre jusqu'au code du destinataire (jamais un droit numérique).
+    "HONAM_LIVRAISON": "app.api.v1.honam.livraison",
 }
 
 

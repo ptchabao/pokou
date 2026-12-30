@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokou/features/livraison/presentation/livraison_controller.dart';
 import 'package:pokou/core/country/service_modules.dart';
 import 'package:pokou/features/honam/medecin/data/medecin_models.dart';
 import 'package:pokou/features/honam/medecin/presentation/medecin_entry_widgets.dart';
@@ -134,7 +135,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Pharmacie'), findsOneWidget);
       expect(find.text('Médecin'), findsOneWidget);
-      // Livraison : module fermé et aucune entrée fournie.
+      // Livraison : module fermé.
       expect(find.text('Livraison'), findsNothing);
 
       await tester.pumpWidget(
@@ -153,12 +154,13 @@ void main() {
     testWidgets('la tuile Livraison suit le module honam_livraison', (
       tester,
     ) async {
-      honamLivraisonEntry = (_) {};
-      addTearDown(() => honamLivraisonEntry = null);
       await tester.pumpWidget(
         ProviderScope(
           key: UniqueKey(),
-          overrides: _open(services: const {'honam_livraison'}),
+          overrides: [
+            ..._open(services: const {}),
+            livraisonOpenProvider.overrideWithValue(true),
+          ],
           child: localizedHarness(
             HonamServiceTiles(pharmacyOpen: true, onPharmacy: () {}),
           ),

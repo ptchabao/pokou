@@ -22698,4 +22698,928 @@ class LRu extends L {
 
   @override
   String get tindaYourFlight => 'Твой рейс';
+
+  @override
+  String livraisonAbsentInfo(String name) {
+    return 'Тебя нет? $name ждёт 10 минут и звонит дважды, затем увозит товар обратно. Дорога туда и обратно за твой счёт.';
+  }
+
+  @override
+  String livraisonAbsentRuleAssime(String shop, String buyer) {
+    return 'Через 10 минут и два звонка можешь уехать. Тебе оплатят дорогу туда и обратно, товар вернётся в $shop, а $buyer вернут остаток.';
+  }
+
+  @override
+  String get livraisonAbsentRuleColis =>
+      'Через 10 минут и два звонка можешь уехать и вернуть посылку: поездку тебе оплатят.';
+
+  @override
+  String get livraisonAccept => 'Принять';
+
+  @override
+  String get livraisonAck =>
+      'В моей посылке нет ничего запрещённого, и я упакую её до приезда курьера.';
+
+  @override
+  String livraisonAfterPickup(String km) {
+    return '$km км после забора';
+  }
+
+  @override
+  String get livraisonAgreedOnce =>
+      'Один раз за переписку: затем покупательница выберет встречу или доставку.';
+
+  @override
+  String livraisonAgreedPrice(String price) {
+    return 'Согласованная цена: $price';
+  }
+
+  @override
+  String get livraisonAgreedSellerBoth =>
+      'Покупательница может встретиться с тобой или заказать доставку.';
+
+  @override
+  String get livraisonAgreedSellerHand =>
+      'Передача лично: включи Honam Доставка в объявлении, чтобы предложить доставку.';
+
+  @override
+  String get livraisonAllGood => 'Всё в порядке';
+
+  @override
+  String get livraisonAllRidesCount => 'По всем поездкам';
+
+  @override
+  String livraisonAlreadyPaid(String payer, String recipient) {
+    return 'Уже оплачено $payer: сумма удерживается и будет выплачена тебе, когда $recipient назовёт код.';
+  }
+
+  @override
+  String get livraisonAnswerIn30 => 'Ответь в течение 30 секунд';
+
+  @override
+  String get livraisonArrivedTitle => 'Твой товар прибыл';
+
+  @override
+  String livraisonArrivesIn(String name, int minutes) {
+    return '$name приедет примерно через $minutes мин';
+  }
+
+  @override
+  String livraisonAskCode(String name) {
+    return 'Код доставки от $name';
+  }
+
+  @override
+  String get livraisonAskPickupCode => 'Код выдачи от продавца';
+
+  @override
+  String get livraisonAssimeOrderTitle => 'Заказать доставку товара';
+
+  @override
+  String get livraisonAssimeRefuseInfo =>
+      'Товар не соответствует объявлению? Откажись при курьере: тебе вернут деньги, а поездку оплатит магазин.';
+
+  @override
+  String livraisonAssimeSecure(String shop) {
+    return 'Безопасная оплата: деньги удерживаются у нашего лицензированного провайдера. $shop и курьер получат оплату, когда ты назовёшь код после проверки товара.';
+  }
+
+  @override
+  String get livraisonAtHome => 'у тебя';
+
+  @override
+  String livraisonAtPickup(String name, String address) {
+    return 'Ты у $name, $address. Проверь перед выездом: после забора посылка под твоей ответственностью.';
+  }
+
+  @override
+  String get livraisonBeforeLeaving => 'Перед выездом';
+
+  @override
+  String get livraisonCall => 'Позвонить';
+
+  @override
+  String get livraisonCallDone => 'без ответа';
+
+  @override
+  String livraisonCallN(int n) {
+    return 'Звонок $n';
+  }
+
+  @override
+  String livraisonCallName(String name) {
+    return 'Позвонить $name';
+  }
+
+  @override
+  String get livraisonCallToDo => 'сделать';
+
+  @override
+  String get livraisonCancel => 'Отменить отправку';
+
+  @override
+  String get livraisonCancelRequest => 'Отменить запрос';
+
+  @override
+  String livraisonCardAssime(String title) {
+    return 'Доставка · покупка Assimé, $title';
+  }
+
+  @override
+  String livraisonCardFor(String name) {
+    return 'Доставка · посылка для $name';
+  }
+
+  @override
+  String livraisonCardFrom(String name) {
+    return 'Доставка · посылка от $name';
+  }
+
+  @override
+  String get livraisonCheckCourier => 'Я сверяю имя и фото курьера в Pokou.';
+
+  @override
+  String get livraisonChipAssime => 'Honam Доставка · покупка Assimé';
+
+  @override
+  String livraisonChipColis(String size) {
+    return 'Honam Доставка · посылка ($size)';
+  }
+
+  @override
+  String get livraisonChoose => 'Подтвердить';
+
+  @override
+  String get livraisonChosen => 'Выбран';
+
+  @override
+  String get livraisonCodeOnlyInHand =>
+      'Проси код только после передачи посылки в руки.';
+
+  @override
+  String get livraisonConfirmPosition => 'Подтвердить местоположение';
+
+  @override
+  String get livraisonConfirmPositionBody =>
+      'Подтверди, где ты находишься, чтобы курьер тебя нашёл. Только он увидит твоё местоположение, до передачи.';
+
+  @override
+  String get livraisonContentHint => 'Одежда, книги…';
+
+  @override
+  String get livraisonContinue => 'Продолжить';
+
+  @override
+  String livraisonCourierAtDoor(String name) {
+    return '$name у твоей двери';
+  }
+
+  @override
+  String get livraisonCourierMayCheck =>
+      'Курьер может попросить показать содержимое.';
+
+  @override
+  String get livraisonCourierMyRides => 'Мои текущие посылки и покупки';
+
+  @override
+  String livraisonCourierPaidOnCode(String amount) {
+    return 'Поездка завершена: тебе причитается $amount, выплата через платёжного провайдера.';
+  }
+
+  @override
+  String livraisonCourierTypesSummary(int colis, int assime, String total) {
+    return 'Рецепты, посылки, покупки · в этом месяце: посылок $colis, покупок $assime, $total';
+  }
+
+  @override
+  String get livraisonCourierTypesTitle => 'Поездки, которые ты принимаешь';
+
+  @override
+  String get livraisonCourierVerified => 'проверенный курьер';
+
+  @override
+  String livraisonCourseHeld(String amount, String name) {
+    return 'Поездка уже оплачена: $amount удерживаются для тебя и будут выплачены, когда $name назовёт код.';
+  }
+
+  @override
+  String get livraisonCourseLabel => 'Поездка';
+
+  @override
+  String livraisonCourseTier(int from, int to) {
+    return 'Поездка · от $from до $to км';
+  }
+
+  @override
+  String get livraisonCreditRule => '1 кредит за поездку, 2 — дальше 10 км.';
+
+  @override
+  String livraisonCredits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кредитов',
+      few: '$count кредита',
+      one: '1 кредит',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livraisonDeclareAbsent => 'Отметить отсутствие';
+
+  @override
+  String livraisonDeclareAbsentIn(String time) {
+    return 'Отметить отсутствие · через $time';
+  }
+
+  @override
+  String get livraisonDeliverIt => 'Заказать доставку';
+
+  @override
+  String get livraisonDeliveredTitle => 'Посылка доставлена';
+
+  @override
+  String livraisonDeliveredTo(String name) {
+    return 'Посылка доставлена $name';
+  }
+
+  @override
+  String livraisonDeliveryTo(String name) {
+    return 'Доставка для $name';
+  }
+
+  @override
+  String livraisonDropoffLine(String name) {
+    return 'Доставка: $name';
+  }
+
+  @override
+  String livraisonEarningsByType(int pharmacy, int colis, int assime) {
+    return 'Рецептов $pharmacy · посылок $colis · покупок $assime';
+  }
+
+  @override
+  String get livraisonEndCancelled =>
+      'Отправка отменена. Если ты уже заплатил, деньги вернут.';
+
+  @override
+  String get livraisonEndRefusedDelivery =>
+      'От товара отказались: он вернётся в магазин, покупательнице вернут деньги.';
+
+  @override
+  String get livraisonEndRefusedPickup =>
+      'Курьер отказался от посылки при заборе. Удержанные деньги вернут тебе.';
+
+  @override
+  String get livraisonEndReturned =>
+      'Получателя не было: товар возвращается в пункт забора, остаток вернут.';
+
+  @override
+  String livraisonEtaMinutes(int minutes) {
+    return 'прибытие через $minutes мин';
+  }
+
+  @override
+  String get livraisonForYouTitle => 'Посылка для тебя';
+
+  @override
+  String get livraisonForbiddenIntro =>
+      'Курьер может попросить показать содержимое и отказаться от посылки. Отказ из-за запрещённого содержимого считается жалобой.';
+
+  @override
+  String get livraisonForbiddenTitle => 'Что мы не доставляем';
+
+  @override
+  String livraisonFromYou(String km) {
+    return 'в $km км от тебя';
+  }
+
+  @override
+  String get livraisonGiveCodeNow => 'Теперь назови код курьеру.';
+
+  @override
+  String get livraisonGiveCodeOnlyInHand =>
+      'Называй этот код, только когда посылка у тебя в руках.';
+
+  @override
+  String get livraisonGivesCodeInHand =>
+      'Получатель назовёт его курьеру, держа посылку в руках';
+
+  @override
+  String get livraisonHandOnly => 'Только лично';
+
+  @override
+  String get livraisonHandOnlySub => 'Встреча в общественном месте';
+
+  @override
+  String get livraisonHandOrDelivery => 'Лично или через Honam Доставка';
+
+  @override
+  String get livraisonHandOrDeliverySub =>
+      'Покупатель может заказать доставку за свой счёт';
+
+  @override
+  String get livraisonHowWasIt => 'Как прошла доставка?';
+
+  @override
+  String get livraisonIncidentBehaviour => 'Поведение курьера';
+
+  @override
+  String get livraisonIncidentDamaged => 'Посылка повреждена';
+
+  @override
+  String get livraisonIncidentLate => 'Сильная задержка';
+
+  @override
+  String get livraisonIncidentNotDelivered => 'Посылка не передана';
+
+  @override
+  String get livraisonIncidentOther => 'Другое';
+
+  @override
+  String get livraisonIncidentSent => 'Спасибо: поддержка Pokou займётся этим.';
+
+  @override
+  String livraisonItemLine(String shop) {
+    return 'Товар, $shop';
+  }
+
+  @override
+  String get livraisonItemReady => 'Товар готов';
+
+  @override
+  String get livraisonKindAssime => 'Покупка Assimé';
+
+  @override
+  String livraisonKindColis(String size) {
+    return 'Посылка ($size)';
+  }
+
+  @override
+  String livraisonKm(String km) {
+    return '$km км';
+  }
+
+  @override
+  String get livraisonLandmarkHint => 'Ориентир: синие ворота напротив киоска';
+
+  @override
+  String get livraisonLargeLine => 'Большая посылка';
+
+  @override
+  String get livraisonLocating => 'Определяем твоё местоположение…';
+
+  @override
+  String get livraisonMedicineTitle => 'Никаких лекарств';
+
+  @override
+  String get livraisonMedicineWarning =>
+      'Лекарства: пользуйся Honam Аптека. Honam Доставка не перевозит лекарства.';
+
+  @override
+  String get livraisonMeet => 'Встретиться';
+
+  @override
+  String get livraisonMeetInfo =>
+      'При личной встрече ничего не меняется: встречаетесь, без комиссии.';
+
+  @override
+  String get livraisonMonthEarnings => 'Заработок за месяц';
+
+  @override
+  String get livraisonMyPosition => 'Моё местоположение';
+
+  @override
+  String get livraisonName => 'Honam Доставка';
+
+  @override
+  String get livraisonNewAssimeRide => 'Новая поездка · покупка Assimé';
+
+  @override
+  String get livraisonNewColisRide => 'Новая поездка · посылка';
+
+  @override
+  String get livraisonNewRide => 'Новая поездка';
+
+  @override
+  String get livraisonNoAnimals => 'Живые животные';
+
+  @override
+  String livraisonNoAnswerTitle(String name) {
+    return '$name не отвечает';
+  }
+
+  @override
+  String get livraisonNoCourier =>
+      'За 10 минут никто не согласился. Повтори или отмени бесплатно: деньги вернут.';
+
+  @override
+  String get livraisonNoFood => 'Готовые блюда и свежие продукты';
+
+  @override
+  String get livraisonNoFoodSub => 'Не в этой первой версии';
+
+  @override
+  String get livraisonNoGas => 'Газ и легковоспламеняющиеся вещества';
+
+  @override
+  String get livraisonNoGasSub => 'Газовые баллоны, топливо';
+
+  @override
+  String get livraisonNoIllegal => 'Всё, что запрещено законом';
+
+  @override
+  String get livraisonNoIllegalSub =>
+      'Краденое, подделки, материалы для взрослых';
+
+  @override
+  String get livraisonNoMedicines => 'Лекарства';
+
+  @override
+  String get livraisonNoMedicinesSub => 'Только через Honam Аптека, по рецепту';
+
+  @override
+  String get livraisonNoPosition =>
+      'Местоположение недоступно: разреши доступ к геолокации';
+
+  @override
+  String get livraisonNoValuables =>
+      'Наличные, украшения, официальные документы';
+
+  @override
+  String get livraisonNoValuablesSub => 'Pokou не страхует содержимое посылок';
+
+  @override
+  String get livraisonNoWeapons => 'Оружие, наркотики, опасные вещества';
+
+  @override
+  String get livraisonNoWeaponsSub =>
+      'Газ, топливо, легковоспламеняющиеся вещества';
+
+  @override
+  String get livraisonNothingForbidden =>
+      'Ничего запрещённого. Если сомневаешься, попроси показать содержимое.';
+
+  @override
+  String livraisonOfferTier(int from, int to, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits кредитов',
+      few: '$credits кредита',
+      one: '1 кредит',
+    );
+    return 'От $from до $to км · $_temp0 из пакета';
+  }
+
+  @override
+  String get livraisonOpenAndCheck => 'Открой посылку при нём и проверь товар.';
+
+  @override
+  String get livraisonOpenMaps => 'Открыть на карте';
+
+  @override
+  String get livraisonOtherAddress => 'Выбрать другой адрес';
+
+  @override
+  String get livraisonOtherAddressHelp =>
+      'Курьер приедет к твоему текущему местоположению; уточни адрес здесь.';
+
+  @override
+  String livraisonPackLine(String pack, int left, int total) {
+    return 'Пакет $pack: $left из $total кредитов';
+  }
+
+  @override
+  String livraisonPackedWithName(String name) {
+    return 'Я упаковал(а) его и написал(а) имя $name.';
+  }
+
+  @override
+  String get livraisonPaidChip => 'Доставка оплачена · смотреть';
+
+  @override
+  String get livraisonPaidHeld => 'Оплачено: деньги удерживаются до кода';
+
+  @override
+  String get livraisonPaidTitle => 'Доставка оплачена';
+
+  @override
+  String livraisonPaidTo(String name) {
+    return 'Перечислено $name после ввода кода';
+  }
+
+  @override
+  String get livraisonPaidToCourierOnCode =>
+      'Перечисляется курьеру после ввода кода';
+
+  @override
+  String livraisonParcelFor(String name) {
+    return 'Посылка для $name';
+  }
+
+  @override
+  String get livraisonParcelTitle => 'Твоя посылка';
+
+  @override
+  String get livraisonPass => 'Пропустить';
+
+  @override
+  String livraisonPayAmount(String amount) {
+    return 'Оплатить $amount';
+  }
+
+  @override
+  String get livraisonPayCard => 'Банковская карта';
+
+  @override
+  String get livraisonPayMobileMoney => 'Счёт Mobile Money';
+
+  @override
+  String get livraisonPayMobileMoneySub => 'Flooz, T-Money, Moov Africa…';
+
+  @override
+  String get livraisonPayerMe => 'Я, сейчас';
+
+  @override
+  String livraisonPayerRecipient(String name) {
+    return '$name, до выезда курьера';
+  }
+
+  @override
+  String get livraisonPayerRecipientSub =>
+      'Получатель получит запрос на оплату';
+
+  @override
+  String get livraisonPickedUp => 'Посылка забрана';
+
+  @override
+  String livraisonPickupAt(String name) {
+    return 'Забор у $name';
+  }
+
+  @override
+  String get livraisonPickupCode => 'Код выдачи — назови его курьеру';
+
+  @override
+  String get livraisonPickupCodeSub =>
+      'Курьер вводит его, забирая товар: это доказательство передачи.';
+
+  @override
+  String get livraisonPickupLandmark => 'Ориентир для забора';
+
+  @override
+  String get livraisonPickupLandmarkSub => 'Виден только курьеру';
+
+  @override
+  String livraisonPickupLine(String name) {
+    return 'Забор: $name';
+  }
+
+  @override
+  String get livraisonPokouContact => 'Другой контакт Pokou';
+
+  @override
+  String get livraisonPositionConfirmed =>
+      'Ты подтвердил адрес доставки. Твоё местоположение видит только курьер, до передачи.';
+
+  @override
+  String get livraisonPositionRecorded =>
+      'Ты у двери; твоё местоположение записано.';
+
+  @override
+  String get livraisonProblem => 'Проблема с этой посылкой?';
+
+  @override
+  String livraisonRatingNote(String name) {
+    return 'Оценка анонимна для $name. Три нарушения доставки приостанавливают курьера, как в Honam Аптека.';
+  }
+
+  @override
+  String livraisonReceives(String name) {
+    return '$name получит';
+  }
+
+  @override
+  String get livraisonRecipientConfirms =>
+      'Получатель подтверждает своё местоположение';
+
+  @override
+  String livraisonRecipientHasCode(String name) {
+    return 'У $name есть код доставки';
+  }
+
+  @override
+  String livraisonRecipientInfo(String name) {
+    return '$name получит сообщение: подтвердит, где находится, и сохранит код доставки. Без Pokou получит SMS.';
+  }
+
+  @override
+  String get livraisonRecipientName => 'Имя получателя';
+
+  @override
+  String livraisonRecipientNoAnswer(String name) {
+    return '$name не отвечает';
+  }
+
+  @override
+  String get livraisonRecipientPhone => 'Номер получателя';
+
+  @override
+  String get livraisonRefuseForbidden => 'Запрещённое содержимое';
+
+  @override
+  String get livraisonRefuseItem => 'Отказаться от товара';
+
+  @override
+  String get livraisonRefuseItemBody =>
+      'Товар вернётся в магазин с курьером. Тебе вернут деньги, а поездку оплатит магазин.';
+
+  @override
+  String get livraisonRefuseNotShown => 'Отказ показать содержимое';
+
+  @override
+  String get livraisonRefusePackaging => 'Плохо упакована';
+
+  @override
+  String get livraisonRefuseParcel => 'Отказаться от посылки';
+
+  @override
+  String get livraisonRefuseParcelBody =>
+      'Слишком большая, плохо упакована, запрещённое содержимое или отказ его показать. Отказ не засчитывается тебе как нарушение.';
+
+  @override
+  String get livraisonRefuseTooBig => 'Слишком большая для мотоцикла';
+
+  @override
+  String get livraisonRefuseWithReason => 'Отказаться с причиной';
+
+  @override
+  String get livraisonRelayedCallNote =>
+      'Звонок через Pokou: твой номер скрыт. После забора посылки твоё местоположение больше не передаётся.';
+
+  @override
+  String get livraisonRemiseHandNote =>
+      'При личной передаче ничего не меняется: без комиссии, покупатель платит, увидев товар.';
+
+  @override
+  String get livraisonRemiseSaved => 'Способ передачи сохранён';
+
+  @override
+  String get livraisonRemiseSecure =>
+      'С Honam Доставка покупатель платит при заказе. Деньги удерживаются у нашего лицензированного провайдера и перечисляются тебе, как только он назовёт код, за вычетом 10 % комиссии Pokou и платёжных сборов.';
+
+  @override
+  String get livraisonRemiseSub => 'Лично или также через Honam Доставка';
+
+  @override
+  String get livraisonRemiseTitle => 'Передача товара';
+
+  @override
+  String get livraisonReportProblem => 'Сообщить о проблеме';
+
+  @override
+  String get livraisonRetry => 'Повторить';
+
+  @override
+  String livraisonReturnBody(String name) {
+    return 'Верни товар $name. Тебе оплатят дорогу туда и обратно.';
+  }
+
+  @override
+  String get livraisonReturnTitle => 'Возврат товара';
+
+  @override
+  String get livraisonReturnedButton => 'Товар возвращён';
+
+  @override
+  String get livraisonRidesYouAccept => 'Поездки, которые ты принимаешь';
+
+  @override
+  String get livraisonSave => 'Сохранить';
+
+  @override
+  String get livraisonSearchingBody =>
+      'Сначала поездку предлагают ближайшему курьеру, у него 30 секунд на ответ.';
+
+  @override
+  String get livraisonSearchingHead => 'Ищем курьера';
+
+  @override
+  String get livraisonSearchingTitle => 'Идёт поиск';
+
+  @override
+  String livraisonSecureNotice(String name) {
+    return 'Безопасная оплата: деньги удерживаются у нашего лицензированного платёжного провайдера. Курьер получит оплату, когда $name назовёт код; иначе тебе вернут деньги.';
+  }
+
+  @override
+  String get livraisonSecurePayment => 'Безопасная оплата';
+
+  @override
+  String get livraisonSeeDelivery => 'Посмотреть доставку';
+
+  @override
+  String livraisonSellerHeld(
+    String buyer,
+    String held,
+    String receives,
+    String commission,
+    String fees,
+  ) {
+    return '$buyer оплатила. $held удерживаются для тебя: ты получишь $receives, как только она назовёт код (цена минус 10 % комиссии, $commission, и $fees платёжных сборов).';
+  }
+
+  @override
+  String get livraisonSendRating => 'Отправить оценку';
+
+  @override
+  String get livraisonSendTitle => 'Отправить посылку';
+
+  @override
+  String livraisonSendsYou(String name, String size) {
+    return '$name отправляет тебе посылку ($size)';
+  }
+
+  @override
+  String get livraisonServiceFee => 'Сервисный сбор';
+
+  @override
+  String get livraisonSetAgreedPrice => 'Указать согласованную цену';
+
+  @override
+  String get livraisonSizeLarge => 'большая';
+
+  @override
+  String get livraisonSizeLargeSub => 'Коробка, которая помещается на мотоцикл';
+
+  @override
+  String get livraisonSizeLargeTitle => 'Большая';
+
+  @override
+  String livraisonSizeMatches(String size) {
+    return 'Размер совпадает: посылка ($size) помещается на мотоцикл.';
+  }
+
+  @override
+  String get livraisonSizeMedium => 'средняя';
+
+  @override
+  String get livraisonSizeMediumSub => 'Сумка или обувная коробка';
+
+  @override
+  String get livraisonSizeMediumTitle => 'Средняя';
+
+  @override
+  String get livraisonSizeSmall => 'маленькая';
+
+  @override
+  String get livraisonSizeSmallSub =>
+      'Помещается в руке: конверт, телефон, ключи';
+
+  @override
+  String get livraisonSizeSmallTitle => 'Маленькая';
+
+  @override
+  String get livraisonStAssigned => 'Курьер едет';
+
+  @override
+  String get livraisonStAwaitingPayment => 'К оплате';
+
+  @override
+  String get livraisonStAwaitingRecipient => 'Местоположение получателя';
+
+  @override
+  String get livraisonStCancelled => 'Отменено';
+
+  @override
+  String get livraisonStDelivered => 'Доставлено';
+
+  @override
+  String get livraisonStPickedUp => 'В пути';
+
+  @override
+  String get livraisonStRefusedDelivery => 'От товара отказались';
+
+  @override
+  String get livraisonStRefusedPickup => 'Отказ при заборе';
+
+  @override
+  String get livraisonStReturned => 'Возвращено';
+
+  @override
+  String get livraisonStReturning => 'Возврат';
+
+  @override
+  String get livraisonStSearching => 'Поиск курьера';
+
+  @override
+  String livraisonStepOf(int step, int total) {
+    return 'Honam Доставка · шаг $step из $total';
+  }
+
+  @override
+  String get livraisonStepParcel => 'Посылка';
+
+  @override
+  String get livraisonStepPayment => 'Оплата';
+
+  @override
+  String get livraisonStepRoute => 'Маршрут';
+
+  @override
+  String get livraisonSummaryTitle => 'Сводка';
+
+  @override
+  String get livraisonTenMinutes =>
+      'Если никто не согласится за 10 минут, можно повторить или отменить бесплатно.';
+
+  @override
+  String get livraisonTileDelivery => 'Доставка';
+
+  @override
+  String get livraisonTileDeliverySub => 'Отправить посылку';
+
+  @override
+  String get livraisonTilePharmacy => 'Аптека';
+
+  @override
+  String get livraisonTilePharmacySub => 'Отправить рецепт';
+
+  @override
+  String get livraisonTotal => 'Итого';
+
+  @override
+  String get livraisonTrackDelivered => 'Доставлено';
+
+  @override
+  String get livraisonTrackOnTheWay => 'В пути';
+
+  @override
+  String get livraisonTrackPaid => 'Оплачено';
+
+  @override
+  String get livraisonTrackPicked => 'Забрано';
+
+  @override
+  String get livraisonTypeAssime => 'Honam Доставка · покупки Assimé';
+
+  @override
+  String get livraisonTypeAssimeSub =>
+      'Оплачены заранее, выплата после ввода кода';
+
+  @override
+  String get livraisonTypeColis => 'Honam Доставка · посылки';
+
+  @override
+  String get livraisonTypeColisSub => 'Между двумя людьми, в твоём городе';
+
+  @override
+  String get livraisonTypeNumber => 'Ввести номер';
+
+  @override
+  String get livraisonTypePharmacy => 'Honam Аптека';
+
+  @override
+  String get livraisonTypePharmacySub => 'Рецепты, всегда предлагаются первыми';
+
+  @override
+  String get livraisonUnderstood => 'Понятно';
+
+  @override
+  String get livraisonValidateCode => 'Подтвердить код';
+
+  @override
+  String get livraisonValuablesNote =>
+      'Ценную вещь передай сам: Pokou организует перевозку, но не страхует содержимое.';
+
+  @override
+  String livraisonWaitingPositionPokou(String name) {
+    return '$name получил сообщение: цена определится, как только он подтвердит, где находится.';
+  }
+
+  @override
+  String livraisonWaitingPositionSms(String name) {
+    return '$name получил SMS со ссылкой: цена определится, как только он подтвердит, где находится.';
+  }
+
+  @override
+  String get livraisonWhatInside => 'Что внутри';
+
+  @override
+  String get livraisonWherePickup => 'Где забрать посылку?';
+
+  @override
+  String get livraisonWhichSize => 'Какой размер?';
+
+  @override
+  String get livraisonWhoPays => 'Кто платит?';
+
+  @override
+  String get livraisonWhoReceives => 'Кому передать?';
+
+  @override
+  String get livraisonYourCodeIfOk =>
+      'Твой код — назови его, если всё в порядке';
 }

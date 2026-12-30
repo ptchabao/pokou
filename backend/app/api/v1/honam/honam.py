@@ -2479,6 +2479,13 @@ def available_rides(
         or (o.dispatch_started_at or o.updated_at) < priority_cutoff
     ][:50]
     open_rides.sort(key=lambda o: (o.pharmacy_id not in attached_to, o.updated_at))
+    # Honam Livraison (lot 2, LIV-15) : le coursier choisit ses types de
+    # courses. Sans choix enregistré (et tant que le module est fermé), il
+    # reçoit les ordonnances comme avant.
+    from app.services.livraison import rules as livraison_rules
+
+    if livraison_rules.module_enabled(db) and not livraison_rules.accepts(db, courier, "PHARMACIE"):
+        open_rides = []
     mine = db.query(HonamOrder).filter(
         HonamOrder.courier_id == user.id, HonamOrder.status.in_(("READY", "IN_DELIVERY", "DELIVERED")),
     ).order_by(HonamOrder.updated_at.desc()).limit(50).all()

@@ -1,29 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/country/service_modules.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/widgets/pokou_icon.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../livraison/presentation/livraison_controller.dart'
+    show livraisonOpenProvider;
+import '../../../livraison/presentation/livraison_send_screen.dart';
 import '../data/medecin_models.dart';
 import 'doctor_space_screens.dart';
 import 'medecin_patient_screens.dart';
 import 'medecin_providers.dart';
 import 'medecin_ui.dart';
 
-/// Ce qu'ouvre la tuile Livraison de l'onglet Honam. Le chantier Honam
-/// Livraison la renseigne ; tant qu'elle est vide, ou que le module
-/// `honam_livraison` est fermé, la tuile n'apparaît pas.
-void Function(BuildContext context)? honamLivraisonEntry;
-
 /// Rendez-vous · 0b / Honam Livraison · 1 : les trois services de l'onglet
 /// Honam. Chaque tuile n'apparaît que si son service est ouvert ; sans
 /// Médecin ni Livraison, l'onglet reste celui du lot 1.
 bool honamShowsServiceTiles(WidgetRef ref) =>
-    ref.watch(medecinOpenProvider) ||
-    (ref.watch(serviceOpenProvider(ServiceModule.livraison)) &&
-        honamLivraisonEntry != null);
+    ref.watch(medecinOpenProvider) || ref.watch(livraisonOpenProvider);
 
 class HonamServiceTiles extends ConsumerWidget {
   const HonamServiceTiles({
@@ -39,9 +34,7 @@ class HonamServiceTiles extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
     final medecin = ref.watch(medecinOpenProvider);
-    final livraison =
-        ref.watch(serviceOpenProvider(ServiceModule.livraison)) &&
-        honamLivraisonEntry != null;
+    final livraison = ref.watch(livraisonOpenProvider);
     final tiles = <Widget>[
       if (pharmacyOpen)
         _Tile(
@@ -65,7 +58,9 @@ class HonamServiceTiles extends ConsumerWidget {
           icon: Icons.inventory_2_outlined,
           title: l.medecinTileDelivery,
           subtitle: l.medecinTileDeliverySub,
-          onTap: () => honamLivraisonEntry?.call(context),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const LivraisonSendScreen()),
+          ),
         ),
     ];
     return Row(

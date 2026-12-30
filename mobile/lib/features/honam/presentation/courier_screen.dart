@@ -23,6 +23,8 @@ import '../../contacts/presentation/contacts_controller.dart';
 import '../../messaging/presentation/messaging_controller.dart';
 import '../data/courier_invite_message.dart';
 import '../data/honam_models.dart';
+import '../../livraison/presentation/livraison_courier.dart'
+    show LivraisonCourierSection;
 import 'courier_join_screen.dart';
 import 'courier_pack_widgets.dart';
 import 'courier_ride_screens.dart';
@@ -823,6 +825,9 @@ class _CourierModeState extends ConsumerState<_CourierMode> {
                   ),
                 ),
             ],
+            // Honam Livraison (lot 2) : colis et achats Assimé, après les
+            // ordonnances (WIN-02). Rien quand le service est fermé.
+            LivraisonCourierSection(status: status, ended: ended),
           ],
         ),
       ),

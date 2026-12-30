@@ -17,6 +17,7 @@ from app.api.v1.admin import admin as admin_space
 from app.api.v1.admin import admin_config, admin_otp, admin_payments, admin_pilotage, admin_site_inscriptions
 from app.api.v1.admin import accounting as accounting_admin, accounting_ops as accounting_ops_admin
 from app.api.v1.admin import admin_services
+from app.api.v1.admin import admin_livraison
 from app.api.v1.admin import projects as admin_projects
 from app.api.v1.auth import auth, devices, e2ee
 from app.api.v1.business import bot_api, business
@@ -33,6 +34,7 @@ from app.api.v1.marketplace import threads as assime_threads
 from app.api.v1.media import media, stickers, status, status_rewrap
 from app.api.v1.honam import honam
 from app.api.v1.medecin import admin_medecin, medecin
+from app.api.v1.honam import livraison as honam_livraison
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
@@ -60,6 +62,7 @@ _GATES = {
     id(honam.router): _ADULT,
     # Honam Médecin : réservé aux 18 ans et plus, comme Honam.
     id(medecin.router): _ADULT,
+    id(honam_livraison.router): _ADULT,
     id(marketplace.router): _ADULT,
     id(assime_handover.router): _ADULT,
     id(assime_threads.router): _ADULT,
@@ -157,6 +160,8 @@ for router in (
     honam.admin_router,
     medecin.router,
     admin_medecin.router,
+    honam_livraison.router,
+    admin_livraison.router,
     support.router,
     support.admin_router,
     # L'espace Pro d'abord : `/tinda/pro/...` est plus précis que
@@ -182,6 +187,8 @@ public_router.include_router(suppression.router)
 # La page de paiement du site (pokou.app/paiement) : servie sous chaque nom.
 public_router.include_router(site_payment.router)
 public_router.include_router(pokoumoji.router)
+# Honam Livraison : le lien SMS du destinataire sans Pokou (HLV-01).
+public_router.include_router(honam_livraison.public_router)
 # Aussi sous /api/v1, pour que l'application les lise avec son client habituel.
 public_router.include_router(legal.router)
 public_router.include_router(site.router)
