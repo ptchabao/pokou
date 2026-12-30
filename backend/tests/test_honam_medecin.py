@@ -135,15 +135,19 @@ def test_sans_ligne_de_module_le_service_est_ferme(client):
     assert "honam_medecin" not in client.get("/api/v1/config/services", headers=headers).json()["open"]
 
 
-def test_module_ouvert_en_afrique_seulement(client):
+def test_module_ouvert_dans_tous_les_pays_sans_agenda_en_europe(client):
+    """Depuis le 30 déc. 2026, le service s'ouvre aux patients de tous les
+    pays ; les agendas restent hors d'Europe (hébergement HDS)."""
     _module()
     togo, _ = _person("+22890001111")
     france, _ = _person("+33612345678")
-    assert client.get("/api/v1/medecin/status", headers=togo).status_code == 200
-    assert client.get("/api/v1/config/services", headers=togo).json()["open"] == ["honam_medecin"]
-    # Europe : pas de Honam Médecin au lancement (hébergement HDS).
-    assert client.get("/api/v1/medecin/status", headers=france).status_code == 404
-    assert client.get("/api/v1/config/services", headers=france).json()["open"] == []
+    for headers in (togo, france):
+        assert client.get("/api/v1/medecin/status", headers=headers).status_code == 200
+        assert "honam_medecin" in client.get("/api/v1/config/services", headers=headers).json()["open"]
+    from app.services.modules.service_switch import MEDECIN_COUNTRIES
+
+    assert "TG" in MEDECIN_COUNTRIES and "NG" in MEDECIN_COUNTRIES
+    assert "FR" not in MEDECIN_COUNTRIES and "DE" not in MEDECIN_COUNTRIES
 
 
 def test_la_galerie_des_modules_ne_montre_pas_le_service(client):

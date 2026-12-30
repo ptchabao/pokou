@@ -161,8 +161,10 @@ _FALLBACK: dict[str, Any] = {
     "discover_video_url": "https://youtu.be/Xv4O_RhYu1k?si=mat71UGwS5tZ0lxS",
     #: La même application partout : Kory, Honam et Assimé sont ouverts par
     #: défaut dans tous les pays. Pokou certifié reste réservé aux pays où
-    #: la vérification d'identité est en place.
-    "modules": ["discussions", "kory", "kory_plus", "honam", "assime"],
+    #: la vérification d'identité est en place. Depuis le 30 déc. 2026
+    #: (décision du propriétaire), Honam Livraison, Djembé et Grocery le sont
+    #: aussi : leur interrupteur d'équipe (Modules) décide seul.
+    "modules": ["discussions", "kory", "kory_plus", "honam", "assime", "honam_livraison", "djembe", "grocery"],
 }
 
 

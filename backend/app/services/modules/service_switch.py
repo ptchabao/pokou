@@ -21,16 +21,21 @@ from sqlalchemy.orm import Session
 
 from app.core.countries import country_of_phone
 from app.models import AppModule, User
-from app.services.honam.rules import CEDEAO, CEMAC, HONAM_COUNTRIES
+from app.services.honam.rules import CEDEAO, CEMAC
 
 #: La catégorie des lignes `app_modules` qui sont des services : la galerie
 #: des modules ne les montre pas (on n'« active » pas Honam Médecin pour soi).
 SERVICE_CATEGORY = "SERVICE"
 
-#: Honam Médecin : Afrique seulement. Pas d'agenda en Europe au lancement —
-#: l'hébergement des données de santé y exige une certification HDS
-#: (cahier v4.0, sections 11.13 et 20 ; CGV C10).
-MEDECIN_COUNTRIES = frozenset(CEDEAO + CEMAC)
+#: Honam Médecin : les AGENDAS des médecins, partout sauf en Europe — y
+#: héberger des données de santé exige une certification HDS, que notre
+#: hébergeur n'a pas (cahier v4.0, sections 11.13 et 20 ; CGV C10). Les
+#: patients, eux, réservent depuis n'importe quel pays (30 déc. 2026,
+#: décision du propriétaire : services ouverts dans tous les pays).
+from app.core.countries import EU_VAT_RATES, world  # noqa: E402
+
+EUROPE_HDS = frozenset(EU_VAT_RATES) | frozenset({"GB", "CH", "NO", "IS", "LI", "MC", "AD", "SM", "VA"})
+MEDECIN_COUNTRIES = frozenset(code for code in world() if code not in EUROPE_HDS) | frozenset(CEDEAO + CEMAC)
 
 #: Les pays où chaque service est permis (`None` : partout).
 #:
@@ -39,8 +44,8 @@ MEDECIN_COUNTRIES = frozenset(CEDEAO + CEMAC)
 #: ouvert. Le chantier Honam Livraison en est propriétaire (ligne en base,
 #: pays, écrans) ; tant que sa ligne n'existe pas, il est fermé.
 SERVICE_COUNTRIES: dict[str, Optional[frozenset]] = {
-    "honam_medecin": MEDECIN_COUNTRIES,
-    "honam_livraison": HONAM_COUNTRIES,
+    "honam_medecin": None,
+    "honam_livraison": None,
 }
 
 

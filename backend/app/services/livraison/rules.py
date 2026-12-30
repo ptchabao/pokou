@@ -165,7 +165,9 @@ def is_service_country(db: Session, country: Optional[str]) -> bool:
     code = (country or "").upper()
     if not code or not country_open(db, code):
         return False
-    return code in TIERS or bool(country_config(db, code).get("test_only"))
+    # Ouvert dans tous les pays (30 déc. 2026) : un pays sans tarifs propres
+    # suit ceux du Togo (DEFAULT_TIERS) jusqu'à ce qu'on lui en donne.
+    return True
 
 
 def pick_service_country(db: Session, *candidates: Optional[str]) -> Optional[str]:
