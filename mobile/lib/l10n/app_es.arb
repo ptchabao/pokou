@@ -7299,5 +7299,40 @@
   "pharmaTabletHiddenTitle": "Farmacia no visible",
   "pharmaTabletSelect": "Elija un pedido",
   "pharmaTabletSelectBody": "Su detalle aparece aquí, junto a la lista.",
-  "tindaRateStar": "{count, plural, =1{1 estrella} other{{count} estrellas}}"
+  "tindaRateStar": "{count, plural, =1{1 estrella} other{{count} estrellas}}",
+  "mapsItinerary": "Ruta",
+  "mapsCall": "Llamar",
+  "mapsMessage": "Mensaje",
+  "mapsDistance": "{distance} km",
+  "@mapsDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsDistanceDuration": "{distance} km · {minutes} min",
+  "@mapsDistanceDuration": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mapsAsTheCrowFlies": "en línea recta",
+  "mapsNextPickup": "próxima parada: recogida",
+  "mapsNextDropoff": "próxima parada: entrega",
+  "mapsCourier": "Repartidor",
+  "mapsPickup": "Punto de recogida",
+  "mapsDropoff": "Punto de entrega",
+  "mapsDirectionsFailed": "No se pudo abrir Google Maps",
+  "mapsPlaceSearchTitle": "Buscar una dirección",
+  "mapsPlaceSearchHint": "Barrio, calle, referencia…",
+  "mapsPlaceNone": "No se encontró ningún lugar. Prueba con un barrio o una referencia.",
+  "mapsPlaceFailed": "No se puede encontrar este lugar ahora. Vuelve a intentarlo.",
+  "mapsSearchAddress": "Buscar la dirección",
+  "mapsCourierComesToAddress": "El repartidor vendrá a esta dirección."
 }

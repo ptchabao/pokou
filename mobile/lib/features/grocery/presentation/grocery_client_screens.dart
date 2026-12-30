@@ -8,6 +8,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 
+import '../../../core/maps/maps_repository.dart';
+import '../../../core/maps/place_search_sheet.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
@@ -204,6 +206,24 @@ class GroceryListScreen extends ConsumerStatefulWidget {
 class _GroceryListScreenState extends ConsumerState<GroceryListScreen> {
   final _list = TextEditingController();
   final _address = TextEditingController();
+  double? _deliveryLat;
+  double? _deliveryLng;
+
+  Future<void> _searchAddress() async {
+    final place = await showPlaceSearchSheet(
+      context,
+      initialText: _address.text.trim().isEmpty ? null : _address.text.trim(),
+    );
+    if (place == null || !mounted) return;
+    setState(() {
+      _address.text = place.address?.isNotEmpty == true
+          ? place.address!
+          : place.label;
+      _deliveryLat = place.lat;
+      _deliveryLng = place.lng;
+    });
+  }
+
   final _slot = TextEditingController();
   final _recipientName = TextEditingController();
   final _recipientPhone = TextEditingController();
@@ -305,6 +325,8 @@ class _GroceryListScreenState extends ConsumerState<GroceryListScreen> {
           'recipient_phone': _contact?.phone ?? _recipientPhone.text.trim(),
         },
         'delivery_address': _address.text.trim(),
+        'delivery_latitude': ?_deliveryLat,
+        'delivery_longitude': ?_deliveryLng,
         if (_slot.text.trim().isNotEmpty) 'slot_label': _slot.text.trim(),
       });
       HapticFeedback.lightImpact();
@@ -436,7 +458,30 @@ class _GroceryListScreenState extends ConsumerState<GroceryListScreen> {
           ],
           const SizedBox(height: 10),
         ],
-        TextField(controller: _address, decoration: deco(l.groceryAddress)),
+        TextField(
+          controller: _address,
+          onChanged: (_) {
+            // Retapée à la main : la position choisie ne vaut plus.
+            if (_deliveryLat != null) {
+              setState(() => _deliveryLat = _deliveryLng = null);
+            }
+          },
+          decoration: deco(l.groceryAddress).copyWith(
+            // Google Maps réglé dans la console : chercher l'adresse et sa
+            // position (le point de remise du coursier).
+            suffixIcon:
+                (ref.watch(mapsConfigProvider).valueOrNull?.places ?? false)
+                ? IconButton(
+                    key: const ValueKey('grocery-search-address'),
+                    tooltip: l.mapsSearchAddress,
+                    icon: Icon(
+                      _deliveryLat == null ? Icons.search : Icons.place,
+                    ),
+                    onPressed: _searchAddress,
+                  )
+                : null,
+          ),
+        ),
         const SizedBox(height: 10),
         TextField(
           controller: _slot,

@@ -24196,4 +24196,63 @@ class LAr extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mapsItinerary => 'الاتجاهات';
+
+  @override
+  String get mapsCall => 'اتصال';
+
+  @override
+  String get mapsMessage => 'رسالة';
+
+  @override
+  String mapsDistance(String distance) {
+    return '$distance كم';
+  }
+
+  @override
+  String mapsDistanceDuration(String distance, int minutes) {
+    return '$distance كم · $minutes د';
+  }
+
+  @override
+  String get mapsAsTheCrowFlies => 'في خط مستقيم';
+
+  @override
+  String get mapsNextPickup => 'المحطة التالية: الاستلام';
+
+  @override
+  String get mapsNextDropoff => 'المحطة التالية: التسليم';
+
+  @override
+  String get mapsCourier => 'المندوب';
+
+  @override
+  String get mapsPickup => 'نقطة الاستلام';
+
+  @override
+  String get mapsDropoff => 'نقطة التسليم';
+
+  @override
+  String get mapsDirectionsFailed => 'تعذّر فتح خرائط Google';
+
+  @override
+  String get mapsPlaceSearchTitle => 'ابحث عن عنوان';
+
+  @override
+  String get mapsPlaceSearchHint => 'الحي، الشارع، معلم…';
+
+  @override
+  String get mapsPlaceNone => 'لم يُعثر على أي مكان. جرّب حيًّا أو معلمًا.';
+
+  @override
+  String get mapsPlaceFailed =>
+      'تعذّر العثور على هذا المكان الآن. حاول مجددًا.';
+
+  @override
+  String get mapsSearchAddress => 'ابحث عن العنوان';
+
+  @override
+  String get mapsCourierComesToAddress => 'سيأتي المندوب إلى هذا العنوان.';
 }

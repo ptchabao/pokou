@@ -5,9 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/api/api_exceptions.dart';
+import '../../../core/maps/courier_ride_map.dart';
+import '../../../core/maps/maps_models.dart';
+import '../../../core/maps/maps_repository.dart';
 import '../../../core/providers.dart';
 import '../../../core/router/app_router.dart' show rootNavigatorKey;
 import '../../../core/theme/app_colors.dart';
@@ -694,6 +698,43 @@ class _CourierDeliveryScreenState extends ConsumerState<CourierDeliveryScreen> {
             text: l.courierPositionShared(patient),
           ),
           const SizedBox(height: 12),
+          // La carte Google Maps de la course (tracé, distance, durée,
+          // Itinéraire, Appeler, Message) : seulement quand la console a
+          // réglé Google Maps ; sinon l'écran reste celui d'aujourd'hui.
+          CourierRideMapCard(
+            key: ValueKey('honam-ride-map-${order.id}-${order.status}'),
+            ride: RideRef('honam', order.id),
+            requireGoogle: true,
+            fallbackDestination: picked
+                ? (order.deliveryLatitude == null
+                      ? null
+                      : LatLng(
+                          order.deliveryLatitude!,
+                          order.deliveryLongitude!,
+                        ))
+                : (order.pharmacy?.latitude == null
+                      ? null
+                      : LatLng(
+                          order.pharmacy!.latitude!,
+                          order.pharmacy!.longitude!,
+                        )),
+            onCall: order.patientUserId == null
+                ? null
+                : () => honamRelayedCall(context, ref, order.patientUserId!),
+            onMessage: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => HonamOrderMessagesScreen(
+                  orderId: order.id,
+                  title: patient,
+                  channel: 'livraison',
+                  myRole: 'COURIER',
+                  heading: l.courierWriteToPatient(patient),
+                ),
+              ),
+            ),
+          ),
+          if (ref.watch(mapsConfigProvider).valueOrNull?.google ?? false)
+            const SizedBox(height: 12),
           KoryCard(
             padding: EdgeInsets.zero,
             child: Column(
@@ -1260,9 +1301,15 @@ class CourierTile extends StatelessWidget {
 /// cours, et seulement pendant. Rien n'est envoyé hors course, et le serveur
 /// efface la dernière position à la remise.
 class CourierLocationBeacon extends ConsumerStatefulWidget {
-  const CourierLocationBeacon({super.key, required this.orderIds});
+  const CourierLocationBeacon({super.key, required this.orderIds, this.send});
 
   final List<int> orderIds;
+
+  /// L'envoi d'une position pour une course ; par défaut celui d'Honam
+  /// Pharmacie. Honam Livraison passe le sien (même rythme, même règle :
+  /// seulement pendant la course, écran ouvert).
+  final Future<void> Function(WidgetRef ref, int id, double lat, double lng)?
+  send;
 
   @override
   ConsumerState<CourierLocationBeacon> createState() =>
@@ -1315,6 +1362,11 @@ class _CourierLocationBeaconState extends ConsumerState<CourierLocationBeacon> {
       );
       final repository = ref.read(honamRepositoryProvider);
       for (final id in widget.orderIds) {
+        final send = widget.send;
+        if (send != null) {
+          await send(ref, id, position.latitude, position.longitude);
+          continue;
+        }
         await repository.sendLocation(
           id,
           position.latitude,

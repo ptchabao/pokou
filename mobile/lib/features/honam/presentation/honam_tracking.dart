@@ -3,7 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:latlong2/latlong.dart';
 
+import '../../../core/maps/maps_models.dart';
+import '../../../core/maps/maps_repository.dart';
+import '../../../core/maps/ride_map.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../calls/presentation/call_controller.dart';
@@ -410,6 +414,19 @@ class HonamMapScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: AppColors.textSecondary),
                     ),
+                  )
+                : (ref.watch(mapsConfigProvider).valueOrNull?.google ?? false)
+                // Google Maps réglé dans la console : le tracé de la route
+                // jusqu'au coursier ; sinon la carte d'aujourd'hui.
+                ? RideMapView(
+                    ride: RideRef('honam', order.id),
+                    courierPosition: LatLng(
+                      tracking.latitude!,
+                      tracking.longitude!,
+                    ),
+                    height: 300,
+                    bare: true,
+                    showSummary: false,
                   )
                 : HonamRouteMap(tracking: tracking),
           ),

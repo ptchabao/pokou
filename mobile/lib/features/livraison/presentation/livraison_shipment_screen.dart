@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../core/api/api_exceptions.dart';
+import '../../../core/maps/maps_models.dart';
+import '../../../core/maps/ride_map.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../honam/presentation/honam_controller.dart' show openPayment;
@@ -884,6 +887,31 @@ class _LivraisonShipmentScreenState
   Widget _courierCard(L l, Shipment s) {
     final c = s.courier;
     if (c == null) return const SizedBox.shrink();
+    final card = _courierPersonCard(l, s, c);
+    // Pendant la course, la carte du suivi : la position du coursier et le
+    // tracé jusqu'à toi (Google Maps si la console l'a réglé, sinon
+    // OpenStreetMap et ligne droite). Ce que chacun voit est décidé par le
+    // serveur : l'expéditeur ne voit jamais l'adresse du destinataire.
+    if (s.courierLat == null ||
+        !const {'ASSIGNED', 'PICKED_UP'}.contains(s.status)) {
+      return card;
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        card,
+        const SizedBox(height: 10),
+        RideMapView(
+          key: ValueKey('livraison-tracking-map-${s.id}-${s.status}'),
+          ride: RideRef('livraison', s.id),
+          courierPosition: LatLng(s.courierLat!, s.courierLng!),
+          height: 200,
+        ),
+      ],
+    );
+  }
+
+  Widget _courierPersonCard(L l, Shipment s, LivraisonCourier c) {
     return KoryCard(
       child: KoryPersonRow(
         name: c.name ?? '',

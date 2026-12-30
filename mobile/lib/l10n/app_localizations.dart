@@ -39880,6 +39880,114 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{1 étoile} other{{count} étoiles}}'**
   String tindaRateStar(int count);
+
+  /// No description provided for @mapsItinerary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Itinéraire'**
+  String get mapsItinerary;
+
+  /// No description provided for @mapsCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get mapsCall;
+
+  /// No description provided for @mapsMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message'**
+  String get mapsMessage;
+
+  /// No description provided for @mapsDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'{distance} km'**
+  String mapsDistance(String distance);
+
+  /// No description provided for @mapsDistanceDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'{distance} km · {minutes} min'**
+  String mapsDistanceDuration(String distance, int minutes);
+
+  /// No description provided for @mapsAsTheCrowFlies.
+  ///
+  /// In fr, this message translates to:
+  /// **'à vol d\'oiseau'**
+  String get mapsAsTheCrowFlies;
+
+  /// No description provided for @mapsNextPickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'prochaine étape : le retrait'**
+  String get mapsNextPickup;
+
+  /// No description provided for @mapsNextDropoff.
+  ///
+  /// In fr, this message translates to:
+  /// **'prochaine étape : la remise'**
+  String get mapsNextDropoff;
+
+  /// No description provided for @mapsCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coursier'**
+  String get mapsCourier;
+
+  /// No description provided for @mapsPickup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de retrait'**
+  String get mapsPickup;
+
+  /// No description provided for @mapsDropoff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de remise'**
+  String get mapsDropoff;
+
+  /// No description provided for @mapsDirectionsFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir Google Maps'**
+  String get mapsDirectionsFailed;
+
+  /// No description provided for @mapsPlaceSearchTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher une adresse'**
+  String get mapsPlaceSearchTitle;
+
+  /// No description provided for @mapsPlaceSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quartier, rue, repère…'**
+  String get mapsPlaceSearchHint;
+
+  /// No description provided for @mapsPlaceNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun lieu trouvé. Essaie un quartier ou un repère.'**
+  String get mapsPlaceNone;
+
+  /// No description provided for @mapsPlaceFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce lieu est introuvable pour le moment. Réessaie.'**
+  String get mapsPlaceFailed;
+
+  /// No description provided for @mapsSearchAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher l\'adresse'**
+  String get mapsSearchAddress;
+
+  /// No description provided for @mapsCourierComesToAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coursier viendra à cette adresse.'**
+  String get mapsCourierComesToAddress;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

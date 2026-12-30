@@ -7355,5 +7355,40 @@
   "pharmaTabletHiddenTitle": "Pharmacy not visible",
   "pharmaTabletSelect": "Choose an order",
   "pharmaTabletSelectBody": "Its details appear here, next to the list.",
-  "tindaRateStar": "{count, plural, =1{1 star} other{{count} stars}}"
+  "tindaRateStar": "{count, plural, =1{1 star} other{{count} stars}}",
+  "mapsItinerary": "Directions",
+  "mapsCall": "Call",
+  "mapsMessage": "Message",
+  "mapsDistance": "{distance} km",
+  "@mapsDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsDistanceDuration": "{distance} km · {minutes} min",
+  "@mapsDistanceDuration": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mapsAsTheCrowFlies": "as the crow flies",
+  "mapsNextPickup": "next stop: pickup",
+  "mapsNextDropoff": "next stop: drop-off",
+  "mapsCourier": "Courier",
+  "mapsPickup": "Pickup point",
+  "mapsDropoff": "Drop-off point",
+  "mapsDirectionsFailed": "Couldn't open Google Maps",
+  "mapsPlaceSearchTitle": "Search for an address",
+  "mapsPlaceSearchHint": "Neighbourhood, street, landmark…",
+  "mapsPlaceNone": "No place found. Try a neighbourhood or a landmark.",
+  "mapsPlaceFailed": "This place can't be found right now. Try again.",
+  "mapsSearchAddress": "Search the address",
+  "mapsCourierComesToAddress": "The courier will come to this address."
 }
