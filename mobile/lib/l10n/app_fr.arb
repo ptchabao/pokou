@@ -12952,7 +12952,7 @@
   "medecinNoDoctor": "Aucun médecin trouvé ici pour l'instant.",
   "medecinNoSlotSoon": "Pas de créneau libre dans les 14 prochains jours.",
   "medecinNoSlotThatDay": "Pas de créneau libre ce jour-là.",
-  "medecinSlotsCount": "{count, plural, =0{complet} =1{1 libre} other{{count} libres}}",
+  "medecinSlotsCount": "{count, plural, =0{aucun créneau libre} =1{1 libre} other{{count} libres}}",
   "@medecinSlotsCount": {
     "placeholders": {
       "count": {
@@ -15406,5 +15406,14 @@
   "pharmaTabletOpenBody": "Les patients proches vous voient",
   "pharmaTabletHiddenTitle": "Pharmacie non visible",
   "pharmaTabletSelect": "Choisissez une commande",
-  "pharmaTabletSelectBody": "Son détail s'affiche ici, à côté de la liste."
+  "pharmaTabletSelectBody": "Son détail s'affiche ici, à côté de la liste.",
+  "tindaRateStar": "{count, plural, =1{1 étoile} other{{count} étoiles}}",
+  "@tindaRateStar": {
+    "description": "Libellé accessible d'une étoile de notation (Tinda)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

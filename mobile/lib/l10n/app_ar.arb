@@ -6275,7 +6275,7 @@
   "medecinNoDoctor": "لا يوجد طبيب هنا حاليًا.",
   "medecinNoSlotSoon": "لا توجد مواعيد متاحة خلال 14 يومًا القادمة.",
   "medecinNoSlotThatDay": "لا توجد مواعيد متاحة في هذا اليوم.",
-  "medecinSlotsCount": "{count, plural, =0{ممتلئ} other{متاح: {count}}}",
+  "medecinSlotsCount": "{count, plural, =0{لا مواعيد متاحة} other{متاح: {count}}}",
   "medecinDistanceKm": "{km} كم",
   "medecinLoadFailed": "تعذّر التحميل. تحقّق من اتصالك.",
   "medecinActionFailed": "لم ينجح ذلك. حاول مرة أخرى.",
@@ -7298,5 +7298,6 @@
   "pharmaTabletOpenBody": "يراكم المرضى القريبون",
   "pharmaTabletHiddenTitle": "الصيدلية غير مرئية",
   "pharmaTabletSelect": "اختاروا طلباً",
-  "pharmaTabletSelectBody": "تظهر تفاصيله هنا، بجانب القائمة."
+  "pharmaTabletSelectBody": "تظهر تفاصيله هنا، بجانب القائمة.",
+  "tindaRateStar": "{count, plural, =1{نجمة واحدة} other{{count} نجوم}}"
 }

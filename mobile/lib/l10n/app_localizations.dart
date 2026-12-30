@@ -33728,7 +33728,7 @@ abstract class L {
   /// No description provided for @medecinSlotsCount.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =0{complet} =1{1 libre} other{{count} libres}}'**
+  /// **'{count, plural, =0{aucun créneau libre} =1{1 libre} other{{count} libres}}'**
   String medecinSlotsCount(int count);
 
   /// No description provided for @medecinDistanceKm.
@@ -39874,6 +39874,12 @@ abstract class L {
   /// In fr, this message translates to:
   /// **'Son détail s\'affiche ici, à côté de la liste.'**
   String get pharmaTabletSelectBody;
+
+  /// Libellé accessible d'une étoile de notation (Tinda)
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 étoile} other{{count} étoiles}}'**
+  String tindaRateStar(int count);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -6275,7 +6275,7 @@
   "medecinNoDoctor": "Здесь пока нет врачей.",
   "medecinNoSlotSoon": "Нет свободного времени в ближайшие 14 дней.",
   "medecinNoSlotThatDay": "В этот день нет свободного времени.",
-  "medecinSlotsCount": "{count, plural, =0{занято} other{свободно: {count}}}",
+  "medecinSlotsCount": "{count, plural, =0{нет свободных мест} other{свободно: {count}}}",
   "medecinDistanceKm": "{km} км",
   "medecinLoadFailed": "Не удалось загрузить. Проверь подключение.",
   "medecinActionFailed": "Не получилось. Попробуй ещё раз.",
@@ -7298,5 +7298,6 @@
   "pharmaTabletOpenBody": "Пациенты поблизости вас видят",
   "pharmaTabletHiddenTitle": "Аптека не видна",
   "pharmaTabletSelect": "Выберите заказ",
-  "pharmaTabletSelectBody": "Подробности появятся здесь, рядом со списком."
+  "pharmaTabletSelectBody": "Подробности появятся здесь, рядом со списком.",
+  "tindaRateStar": "{count, plural, =1{1 звезда} few{{count} звезды} many{{count} звёзд} other{{count} звезды}}"
 }

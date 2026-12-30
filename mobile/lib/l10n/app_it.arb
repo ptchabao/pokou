@@ -6275,7 +6275,7 @@
   "medecinNoDoctor": "Nessun medico trovato qui per ora.",
   "medecinNoSlotSoon": "Nessun orario libero nei prossimi 14 giorni.",
   "medecinNoSlotThatDay": "Nessun orario libero quel giorno.",
-  "medecinSlotsCount": "{count, plural, =0{completo} =1{1 libero} other{{count} liberi}}",
+  "medecinSlotsCount": "{count, plural, =0{nessuno slot libero} =1{1 libero} other{{count} liberi}}",
   "medecinDistanceKm": "{km} km",
   "medecinLoadFailed": "Impossibile caricare. Controlla la connessione.",
   "medecinActionFailed": "Non ha funzionato. Riprova.",
@@ -7298,5 +7298,6 @@
   "pharmaTabletOpenBody": "I pazienti vicini la vedono",
   "pharmaTabletHiddenTitle": "Farmacia non visibile",
   "pharmaTabletSelect": "Scelga un ordine",
-  "pharmaTabletSelectBody": "Il dettaglio appare qui, accanto all'elenco."
+  "pharmaTabletSelectBody": "Il dettaglio appare qui, accanto all'elenco.",
+  "tindaRateStar": "{count, plural, =1{1 stella} other{{count} stelle}}"
 }

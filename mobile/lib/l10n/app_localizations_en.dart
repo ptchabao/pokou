@@ -20628,7 +20628,7 @@ class LEn extends L {
       locale: localeName,
       other: '$count free',
       one: '1 free',
-      zero: 'full',
+      zero: 'no free slot',
     );
     return '$_temp0';
   }
@@ -24277,4 +24277,15 @@ class LEn extends L {
   @override
   String get pharmaTabletSelectBody =>
       'Its details appear here, next to the list.';
+
+  @override
+  String tindaRateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
 }

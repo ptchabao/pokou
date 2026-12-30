@@ -20743,7 +20743,7 @@ class LFr extends L {
       locale: localeName,
       other: '$count libres',
       one: '1 libre',
-      zero: 'complet',
+      zero: 'aucun créneau libre',
     );
     return '$_temp0';
   }
@@ -24404,4 +24404,15 @@ class LFr extends L {
   @override
   String get pharmaTabletSelectBody =>
       'Son détail s\'affiche ici, à côté de la liste.';
+
+  @override
+  String tindaRateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étoiles',
+      one: '1 étoile',
+    );
+    return '$_temp0';
+  }
 }

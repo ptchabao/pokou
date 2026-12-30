@@ -20756,7 +20756,7 @@ class LIt extends L {
       locale: localeName,
       other: '$count liberi',
       one: '1 libero',
-      zero: 'completo',
+      zero: 'nessuno slot libero',
     );
     return '$_temp0';
   }
@@ -24423,4 +24423,15 @@ class LIt extends L {
   @override
   String get pharmaTabletSelectBody =>
       'Il dettaglio appare qui, accanto all\'elenco.';
+
+  @override
+  String tindaRateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stelle',
+      one: '1 stella',
+    );
+    return '$_temp0';
+  }
 }

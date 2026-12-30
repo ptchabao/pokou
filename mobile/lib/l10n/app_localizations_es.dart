@@ -20720,7 +20720,7 @@ class LEs extends L {
       locale: localeName,
       other: '$count libres',
       one: '1 libre',
-      zero: 'completo',
+      zero: 'ningún hueco libre',
     );
     return '$_temp0';
   }
@@ -24385,4 +24385,15 @@ class LEs extends L {
   @override
   String get pharmaTabletSelectBody =>
       'Su detalle aparece aquí, junto a la lista.';
+
+  @override
+  String tindaRateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estrellas',
+      one: '1 estrella',
+    );
+    return '$_temp0';
+  }
 }

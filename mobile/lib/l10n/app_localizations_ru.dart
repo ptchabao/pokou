@@ -20826,7 +20826,7 @@ class LRu extends L {
       count,
       locale: localeName,
       other: 'свободно: $count',
-      zero: 'занято',
+      zero: 'нет свободных мест',
     );
     return '$_temp0';
   }
@@ -24478,4 +24478,17 @@ class LRu extends L {
   @override
   String get pharmaTabletSelectBody =>
       'Подробности появятся здесь, рядом со списком.';
+
+  @override
+  String tindaRateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count звезды',
+      many: '$count звёзд',
+      few: '$count звезды',
+      one: '1 звезда',
+    );
+    return '$_temp0';
+  }
 }

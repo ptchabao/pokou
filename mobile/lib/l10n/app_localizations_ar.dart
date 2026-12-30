@@ -20588,7 +20588,7 @@ class LAr extends L {
       count,
       locale: localeName,
       other: 'متاح: $count',
-      zero: 'ممتلئ',
+      zero: 'لا مواعيد متاحة',
     );
     return '$_temp0';
   }
@@ -24185,4 +24185,15 @@ class LAr extends L {
 
   @override
   String get pharmaTabletSelectBody => 'تظهر تفاصيله هنا، بجانب القائمة.';
+
+  @override
+  String tindaRateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجوم',
+      one: 'نجمة واحدة',
+    );
+    return '$_temp0';
+  }
 }

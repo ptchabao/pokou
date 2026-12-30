@@ -861,6 +861,7 @@ class TindaTrackScreen extends ConsumerWidget {
                 children: [
                   for (var s = 1; s <= 5; s++)
                     IconButton(
+                      tooltip: l.tindaRateStar(s),
                       icon: const Icon(Icons.star_border, color: tindaTeal),
                       onPressed: () async {
                         await ref.read(tindaRepositoryProvider).rate(b.id, s);

@@ -6331,7 +6331,7 @@
   "medecinNoDoctor": "No doctor found here yet.",
   "medecinNoSlotSoon": "No free slot in the next 14 days.",
   "medecinNoSlotThatDay": "No free slot that day.",
-  "medecinSlotsCount": "{count, plural, =0{full} =1{1 free} other{{count} free}}",
+  "medecinSlotsCount": "{count, plural, =0{no free slot} =1{1 free} other{{count} free}}",
   "medecinDistanceKm": "{km} km",
   "medecinLoadFailed": "Couldn't load. Check your connection.",
   "medecinActionFailed": "That didn't work. Try again.",
@@ -7354,5 +7354,6 @@
   "pharmaTabletOpenBody": "Nearby patients can see you",
   "pharmaTabletHiddenTitle": "Pharmacy not visible",
   "pharmaTabletSelect": "Choose an order",
-  "pharmaTabletSelectBody": "Its details appear here, next to the list."
+  "pharmaTabletSelectBody": "Its details appear here, next to the list.",
+  "tindaRateStar": "{count, plural, =1{1 star} other{{count} stars}}"
 }
