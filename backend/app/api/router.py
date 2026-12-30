@@ -18,6 +18,7 @@ from app.api.v1.admin import admin_config, admin_otp, admin_payments, admin_pilo
 from app.api.v1.admin import accounting as accounting_admin, accounting_ops as accounting_ops_admin
 from app.api.v1.admin import admin_services
 from app.api.v1.admin import admin_livraison
+from app.api.v1.admin import admin_maps
 from app.api.v1.admin import projects as admin_projects
 from app.api.v1.auth import auth, devices, e2ee
 from app.api.v1.business import bot_api, business
@@ -37,6 +38,7 @@ from app.api.v1.medecin import admin_medecin, medecin
 from app.api.v1.honam import livraison as honam_livraison
 from app.api.v1.djembe import djembe
 from app.api.v1.grocery import grocery
+from app.api.v1.maps import maps
 from app.api.v1.kory import kory
 from app.api.v1.messaging import broadcasts, conversations, events, groups, link_preview, messages, polls, presence, receipts, sync, ws
 from app.api.v1.payments import webhooks as payment_webhooks
@@ -68,6 +70,8 @@ _GATES = {
     # Lot 3 (chantier 28E) : Djembé et Grocery, fermés jusqu'à 18 ans.
     id(djembe.router): _ADULT,
     id(grocery.router): _ADULT,
+    # Cartes et itinéraires des courses (Honam, Livraison, Grocery : 18 ans).
+    id(maps.router): _ADULT,
     id(marketplace.router): _ADULT,
     id(assime_handover.router): _ADULT,
     id(assime_threads.router): _ADULT,
@@ -171,6 +175,8 @@ for router in (
     djembe.admin_router,
     grocery.router,
     grocery.admin_router,
+    maps.router,
+    admin_maps.router,
     support.router,
     support.admin_router,
     # L'espace Pro d'abord : `/tinda/pro/...` est plus précis que

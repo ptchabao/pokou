@@ -307,3 +307,5 @@ from app.models.grocery import (  # noqa: F401,E402
     GroceryOrder,
     GroceryStorePayout,
 )
+# Google Maps : compteurs du jour (migration 0070).
+from app.models.maps import MapsUsage  # noqa: F401,E402

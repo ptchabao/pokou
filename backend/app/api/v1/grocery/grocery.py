@@ -180,6 +180,15 @@ def _order_json(db: Session, order: GroceryOrder, viewer: str) -> dict:
         data["list_text"] = None
         data["answer_items"] = []
         data["recipient_phone"] = order.recipient_phone if order.status == "IN_DELIVERY" else None
+        # Pendant SA course seulement (acceptée, pas encore livrée) : le
+        # point de remise pour la carte, et le compte à joindre par l'appel
+        # relayé de Pokou (jamais son numéro).
+        on_ride = order.courier_id is not None and order.status in ("READY", "IN_DELIVERY")
+        data["delivery_latitude"] = order.delivery_latitude if on_ride else None
+        data["delivery_longitude"] = order.delivery_longitude if on_ride else None
+        data["contact_user_id"] = (
+            (order.recipient_user_id if order.deliver_to == "CONTACT" else order.client_id) if on_ride else None
+        )
     if viewer == "admin":
         data["client_id"] = order.client_id
         data["courier_payout_status"] = order.courier_payout_status

@@ -114,7 +114,7 @@ Nous ne vendons ni ne louons tes données. Elles ne sont partagées qu'avec les 
 - Les participants d'une collecte Kory. Ils voient les noms des participants, [les engagements et les contributions confirmées].
 - La pharmacie et le coursier, chacun pour sa part de la commande (voir l'article 4).
 - Les utilisateurs d'Assimé. Une annonce est visible par [tous les utilisateurs, ou ceux de ta zone], avec ton nom affiché, ton quartier et, si tu as Pokou certifié Pro, ton badge.
-- Nos prestataires techniques, liés par contrat, qui n'utilisent tes données que pour nous rendre service : hébergement : Contabo GmbH, Munich, Allemagne [région du serveur à confirmer] ; envoi des codes SMS : Twilio, Inc., San Francisco, États-Unis ; notifications : [Firebase Cloud Messaging, Google, à confirmer] ; intelligence artificielle de Baba : [nom] ; paiement des offres payantes : PayDunya, Dakar, Sénégal (Mobile Money) ; Stripe (carte bancaire) ; suivi des erreurs : [nom].
+- Nos prestataires techniques, liés par contrat, qui n'utilisent tes données que pour nous rendre service : hébergement : Contabo GmbH, Munich, Allemagne [région du serveur à confirmer] ; envoi des codes SMS : Twilio, Inc., San Francisco, États-Unis ; notifications : [Firebase Cloud Messaging, Google, à confirmer] ; intelligence artificielle de Baba : [nom] ; paiement des offres payantes : PayDunya, Dakar, Sénégal (Mobile Money) ; Stripe (carte bancaire) ; cartes et itinéraires : Google LLC, Mountain View, États-Unis (Google Maps : seulement les coordonnées des étapes d'une course et le texte d'une adresse que tu tapes, jamais ton nom ni ton numéro) ; suivi des erreurs : [nom].
 - Apple et Google, pour les achats faits dans leurs stores, selon leurs propres politiques.
 - Les autorités, seulement sur demande fondée sur la loi.
 
@@ -122,7 +122,7 @@ Si Pokou est un jour rachetée ou fusionnée, tu en seras informé avant que tes
 
 ## 6. Où sont stockées tes données
 
-Tes données sont hébergées chez Contabo, [dans l'Union européenne, à confirmer selon la région du serveur]. Quand elles sont envoyées hors du Togo ou de la Côte d'Ivoire, c'est seulement vers un pays qui assure une protection suffisante, ou avec des garanties adaptées, après les démarches prévues auprès de l'IPDCP au Togo et de l'ARTCI en Côte d'Ivoire. Pays concernés : [le pays du serveur Contabo] et les États-Unis, d'où Twilio envoie les codes SMS. Contabo et Twilio traitent ces données pour notre compte, dans le cadre d'un accord de traitement des données.
+Tes données sont hébergées chez Contabo, [dans l'Union européenne, à confirmer selon la région du serveur]. Quand elles sont envoyées hors du Togo ou de la Côte d'Ivoire, c'est seulement vers un pays qui assure une protection suffisante, ou avec des garanties adaptées, après les démarches prévues auprès de l'IPDCP au Togo et de l'ARTCI en Côte d'Ivoire. Pays concernés : [le pays du serveur Contabo] et les États-Unis, d'où Twilio envoie les codes SMS et où Google calcule les cartes et les itinéraires. Contabo et Twilio traitent ces données pour notre compte, dans le cadre d'un accord de traitement des données.
 
 ## 7. Combien de temps nous les gardons
 
