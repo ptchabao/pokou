@@ -45,6 +45,8 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   mahizu_pilotage_settings_update: "Pilotage Mahizu : réglages modifiés",
   mahizu_pilotage_connection_test: "Pilotage Mahizu : test de connexion",
   mahizu_pilotage_push: "Pilotage Mahizu : envoi manuel",
+  google_maps_settings_update: "Google Maps : réglages modifiés",
+  google_maps_test: "Google Maps : test des clés",
   mahizu_signal_handled: "Pilotage Mahizu : alerte traitée",
   mahizu_signals_replay: "Pilotage Mahizu : relecture des alertes",
   otp_export: "Codes de connexion : export CSV",

@@ -21,6 +21,7 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "otp.manage": "Débloquer un numéro (codes de connexion)",
   "pilotage.view": "Voir le pilotage Mahizu (envois, alertes)",
   "pilotage.manage": "Régler Mahizu, envoyer, traiter les alertes",
+  "maps.manage": "Régler Google Maps (clés, interrupteur, plafonds) et tester les clés",
   "djembe.view": "Voir Djembé (organisateurs, spectacles, séquestre, versements)",
   "djembe.manage": "Ouvrir un espace organisateur, verser, rembourser, régler les sommes dues",
   "grocery.view": "Voir Grocery (magasins, commandes, séquestre, versements)",
