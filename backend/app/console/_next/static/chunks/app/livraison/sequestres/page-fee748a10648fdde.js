@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[1639],{75268:(e,s,r)=>{"use strict";r.r(s),r.d(s,{default:()=>n});var t=r(95155),u=r(49153);function n(){return(0,t.jsx)(u.P,{tab:"sequestres"})}},79688:(e,s,r)=>{Promise.resolve().then(r.bind(r,75268))}},e=>{e.O(0,[3128,4041,2400,4386,6745,5980,4471,8441,1255,7358],()=>e(e.s=79688)),_N_E=e.O()}]);

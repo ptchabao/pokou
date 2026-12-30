@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[3700],{3677:(e,s,r)=>{"use strict";r.r(s),r.d(s,{default:()=>u});var t=r(95155),n=r(94115);function u(){return(0,t.jsx)(n.Z,{tab:"doctors"})}},44233:(e,s,r)=>{Promise.resolve().then(r.bind(r,3677))}},e=>{e.O(0,[3128,4041,2400,4386,6745,5980,2377,8441,1255,7358],()=>e(e.s=44233)),_N_E=e.O()}]);

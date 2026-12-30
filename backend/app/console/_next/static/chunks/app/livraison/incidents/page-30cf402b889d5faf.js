@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[5658],{35425:(e,s,n)=>{Promise.resolve().then(n.bind(n,36767))},36767:(e,s,n)=>{"use strict";n.r(s),n.d(s,{default:()=>u});var t=n(95155),r=n(49153);function u(){return(0,t.jsx)(r.P,{tab:"incidents"})}}},e=>{e.O(0,[3128,4041,2400,4386,6745,5980,4471,8441,1255,7358],()=>e(e.s=35425)),_N_E=e.O()}]);
