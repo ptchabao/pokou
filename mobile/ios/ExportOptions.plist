@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>method</key><string>app-store-connect</string>
+  <key>teamID</key><string>4B989CG3Q4</string>
+  <key>signingStyle</key><string>manual</string>
+  <key>signingCertificate</key><string>Apple Distribution</string>
+  <key>provisioningProfiles</key><dict>
+    <key>com.pokou.pokou</key><string>Pokou App Store</string>
+    <key>com.pokou.pokou.watchkitapp</key><string>Pokou Watch App Store</string>
+    <key>com.pokou.pokou.ShareExtension</key><string>Pokou ShareExtension App Store</string>
+  </dict>
+  <key>uploadSymbols</key><true/>
+</dict></plist>

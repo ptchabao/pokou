@@ -53,7 +53,10 @@ BUILD_DIR="$POKOU_DIR/build-production"
 SYMBOLS_DIR="$BUILD_DIR/symbols-ios-v${VERSION_NAME}"
 mkdir -p "$SYMBOLS_DIR"
 
+# Profils App Store de chaque cible (app, montre, extension de partage) :
+# sans eux, l'export échoue sur « Pokou Watch.app requires a provisioning profile ».
 flutter build ipa --release \
+  --export-options-plist=ios/ExportOptions.plist \
   --obfuscate --split-debug-info="$SYMBOLS_DIR"
 
 cp build/ios/ipa/*.ipa "$BUILD_DIR/pokou-v${VERSION_NAME}+${VERSION_CODE}.ipa"
