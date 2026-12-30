@@ -152,4 +152,11 @@ class LivraisonRepository {
     Map<String, dynamic>? body,
   }) async =>
       _map(await _api.post('$_base/courier/rides/$id/$action', body: body));
+
+  /// La position du coursier pendant SA course (une seule, écrasée,
+  /// effacée à la remise) : le suivi côté client.
+  Future<void> sendLocation(int id, double lat, double lng) => _api.post(
+    '$_base/courier/rides/$id/location',
+    body: {'latitude': lat, 'longitude': lng},
+  );
 }

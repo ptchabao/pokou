@@ -24434,4 +24434,65 @@ class LIt extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mapsItinerary => 'Percorso';
+
+  @override
+  String get mapsCall => 'Chiama';
+
+  @override
+  String get mapsMessage => 'Messaggio';
+
+  @override
+  String mapsDistance(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String mapsDistanceDuration(String distance, int minutes) {
+    return '$distance km · $minutes min';
+  }
+
+  @override
+  String get mapsAsTheCrowFlies => 'in linea d\'aria';
+
+  @override
+  String get mapsNextPickup => 'prossima tappa: ritiro';
+
+  @override
+  String get mapsNextDropoff => 'prossima tappa: consegna';
+
+  @override
+  String get mapsCourier => 'Corriere';
+
+  @override
+  String get mapsPickup => 'Punto di ritiro';
+
+  @override
+  String get mapsDropoff => 'Punto di consegna';
+
+  @override
+  String get mapsDirectionsFailed => 'Impossibile aprire Google Maps';
+
+  @override
+  String get mapsPlaceSearchTitle => 'Cerca un indirizzo';
+
+  @override
+  String get mapsPlaceSearchHint => 'Quartiere, via, punto di riferimento…';
+
+  @override
+  String get mapsPlaceNone =>
+      'Nessun luogo trovato. Prova un quartiere o un punto di riferimento.';
+
+  @override
+  String get mapsPlaceFailed =>
+      'Al momento questo luogo non si trova. Riprova.';
+
+  @override
+  String get mapsSearchAddress => 'Cerca l\'indirizzo';
+
+  @override
+  String get mapsCourierComesToAddress =>
+      'Il corriere verrà a questo indirizzo.';
 }

@@ -21,7 +21,7 @@ import re
 # `token`, `access_token`, `refresh_token`, `api_key`, `password`… suivis de
 # leur valeur jusqu'au prochain séparateur de query.
 _SECRET_PARAM = re.compile(
-    r"(?i)\b((?:access_|refresh_)?token|ticket|api[_-]?key|secret|password)=[^&\s\"']+"
+    r"(?i)\b((?:access_|refresh_)?token|ticket|api[_-]?key|key|secret|password)=[^&\s\"']+"
 )
 
 

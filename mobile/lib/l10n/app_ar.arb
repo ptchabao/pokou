@@ -7299,5 +7299,40 @@
   "pharmaTabletHiddenTitle": "الصيدلية غير مرئية",
   "pharmaTabletSelect": "اختاروا طلباً",
   "pharmaTabletSelectBody": "تظهر تفاصيله هنا، بجانب القائمة.",
-  "tindaRateStar": "{count, plural, =1{نجمة واحدة} other{{count} نجوم}}"
+  "tindaRateStar": "{count, plural, =1{نجمة واحدة} other{{count} نجوم}}",
+  "mapsItinerary": "الاتجاهات",
+  "mapsCall": "اتصال",
+  "mapsMessage": "رسالة",
+  "mapsDistance": "{distance} كم",
+  "@mapsDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsDistanceDuration": "{distance} كم · {minutes} د",
+  "@mapsDistanceDuration": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mapsAsTheCrowFlies": "في خط مستقيم",
+  "mapsNextPickup": "المحطة التالية: الاستلام",
+  "mapsNextDropoff": "المحطة التالية: التسليم",
+  "mapsCourier": "المندوب",
+  "mapsPickup": "نقطة الاستلام",
+  "mapsDropoff": "نقطة التسليم",
+  "mapsDirectionsFailed": "تعذّر فتح خرائط Google",
+  "mapsPlaceSearchTitle": "ابحث عن عنوان",
+  "mapsPlaceSearchHint": "الحي، الشارع، معلم…",
+  "mapsPlaceNone": "لم يُعثر على أي مكان. جرّب حيًّا أو معلمًا.",
+  "mapsPlaceFailed": "تعذّر العثور على هذا المكان الآن. حاول مجددًا.",
+  "mapsSearchAddress": "ابحث عن العنوان",
+  "mapsCourierComesToAddress": "سيأتي المندوب إلى هذا العنوان."
 }

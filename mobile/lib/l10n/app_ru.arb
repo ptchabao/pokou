@@ -7299,5 +7299,40 @@
   "pharmaTabletHiddenTitle": "Аптека не видна",
   "pharmaTabletSelect": "Выберите заказ",
   "pharmaTabletSelectBody": "Подробности появятся здесь, рядом со списком.",
-  "tindaRateStar": "{count, plural, =1{1 звезда} few{{count} звезды} many{{count} звёзд} other{{count} звезды}}"
+  "tindaRateStar": "{count, plural, =1{1 звезда} few{{count} звезды} many{{count} звёзд} other{{count} звезды}}",
+  "mapsItinerary": "Маршрут",
+  "mapsCall": "Позвонить",
+  "mapsMessage": "Сообщение",
+  "mapsDistance": "{distance} км",
+  "@mapsDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsDistanceDuration": "{distance} км · {minutes} мин",
+  "@mapsDistanceDuration": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mapsAsTheCrowFlies": "по прямой",
+  "mapsNextPickup": "следующий этап: забрать заказ",
+  "mapsNextDropoff": "следующий этап: вручение",
+  "mapsCourier": "Курьер",
+  "mapsPickup": "Точка получения",
+  "mapsDropoff": "Точка вручения",
+  "mapsDirectionsFailed": "Не удалось открыть Google Maps",
+  "mapsPlaceSearchTitle": "Найти адрес",
+  "mapsPlaceSearchHint": "Район, улица, ориентир…",
+  "mapsPlaceNone": "Ничего не найдено. Попробуй район или ориентир.",
+  "mapsPlaceFailed": "Сейчас это место не найти. Попробуй ещё раз.",
+  "mapsSearchAddress": "Найти адрес",
+  "mapsCourierComesToAddress": "Курьер приедет по этому адресу."
 }

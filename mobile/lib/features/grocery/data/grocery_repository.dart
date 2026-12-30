@@ -103,9 +103,22 @@ class GroceryOrder {
     this.hasPhoto = false,
     this.hasVoice = false,
     this.acceptEquivalents = true,
+    this.deliveryLat,
+    this.deliveryLng,
+    this.contactUserId,
+    this.storeLat,
+    this.storeLng,
   });
 
   final bool acceptEquivalents;
+
+  /// Pour le coursier, pendant SA course seulement : le point de remise et
+  /// le compte à joindre par l'appel relayé de Pokou (jamais un numéro).
+  final double? deliveryLat;
+  final double? deliveryLng;
+  final int? contactUserId;
+  final double? storeLat;
+  final double? storeLng;
 
   final int id;
   final String reference;
@@ -177,6 +190,11 @@ class GroceryOrder {
     hasPhoto: json['list_photo_media_id'] != null,
     hasVoice: json['list_voice_media_id'] != null,
     acceptEquivalents: json['accept_equivalents'] != false,
+    deliveryLat: (json['delivery_latitude'] as num?)?.toDouble(),
+    deliveryLng: (json['delivery_longitude'] as num?)?.toDouble(),
+    contactUserId: _intOrNull(json['contact_user_id']),
+    storeLat: (json['store_latitude'] as num?)?.toDouble(),
+    storeLng: (json['store_longitude'] as num?)?.toDouble(),
   );
 }
 

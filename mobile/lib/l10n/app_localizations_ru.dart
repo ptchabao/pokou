@@ -24491,4 +24491,62 @@ class LRu extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mapsItinerary => 'Маршрут';
+
+  @override
+  String get mapsCall => 'Позвонить';
+
+  @override
+  String get mapsMessage => 'Сообщение';
+
+  @override
+  String mapsDistance(String distance) {
+    return '$distance км';
+  }
+
+  @override
+  String mapsDistanceDuration(String distance, int minutes) {
+    return '$distance км · $minutes мин';
+  }
+
+  @override
+  String get mapsAsTheCrowFlies => 'по прямой';
+
+  @override
+  String get mapsNextPickup => 'следующий этап: забрать заказ';
+
+  @override
+  String get mapsNextDropoff => 'следующий этап: вручение';
+
+  @override
+  String get mapsCourier => 'Курьер';
+
+  @override
+  String get mapsPickup => 'Точка получения';
+
+  @override
+  String get mapsDropoff => 'Точка вручения';
+
+  @override
+  String get mapsDirectionsFailed => 'Не удалось открыть Google Maps';
+
+  @override
+  String get mapsPlaceSearchTitle => 'Найти адрес';
+
+  @override
+  String get mapsPlaceSearchHint => 'Район, улица, ориентир…';
+
+  @override
+  String get mapsPlaceNone => 'Ничего не найдено. Попробуй район или ориентир.';
+
+  @override
+  String get mapsPlaceFailed => 'Сейчас это место не найти. Попробуй ещё раз.';
+
+  @override
+  String get mapsSearchAddress => 'Найти адрес';
+
+  @override
+  String get mapsCourierComesToAddress => 'Курьер приедет по этому адресу.';
 }

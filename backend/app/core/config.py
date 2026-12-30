@@ -216,6 +216,15 @@ class Settings(BaseSettings):
     mahizu_pilotage_webhook_secret: str = ""
     mahizu_pilotage_base_url: str = "https://mahizu.com/api/v1"
 
+    # ── Google Maps (cartes, itinéraires et lieux des courses) : REPLI des
+    # réglages de la console (page « Google Maps »), voir services/maps.
+    # La clé serveur (Routes, Places, Géocodage, création des sessions de
+    # tuiles) ne quitte jamais le serveur ; la clé des tuiles, facultative,
+    # est donnée aux applis et doit être restreinte à la Map Tiles API.
+    # Sans clé : les cartes actuelles (OpenStreetMap, ligne droite).
+    google_maps_api_key: str = ""
+    google_maps_tiles_key: str = ""
+
     # Domaine public des invitations et liens profonds, servi par l'API.
     public_link_base_url: str = "https://deep.pokou.app"
 

@@ -24288,4 +24288,65 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mapsItinerary => 'Directions';
+
+  @override
+  String get mapsCall => 'Call';
+
+  @override
+  String get mapsMessage => 'Message';
+
+  @override
+  String mapsDistance(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String mapsDistanceDuration(String distance, int minutes) {
+    return '$distance km · $minutes min';
+  }
+
+  @override
+  String get mapsAsTheCrowFlies => 'as the crow flies';
+
+  @override
+  String get mapsNextPickup => 'next stop: pickup';
+
+  @override
+  String get mapsNextDropoff => 'next stop: drop-off';
+
+  @override
+  String get mapsCourier => 'Courier';
+
+  @override
+  String get mapsPickup => 'Pickup point';
+
+  @override
+  String get mapsDropoff => 'Drop-off point';
+
+  @override
+  String get mapsDirectionsFailed => 'Couldn\'t open Google Maps';
+
+  @override
+  String get mapsPlaceSearchTitle => 'Search for an address';
+
+  @override
+  String get mapsPlaceSearchHint => 'Neighbourhood, street, landmark…';
+
+  @override
+  String get mapsPlaceNone =>
+      'No place found. Try a neighbourhood or a landmark.';
+
+  @override
+  String get mapsPlaceFailed =>
+      'This place can\'t be found right now. Try again.';
+
+  @override
+  String get mapsSearchAddress => 'Search the address';
+
+  @override
+  String get mapsCourierComesToAddress =>
+      'The courier will come to this address.';
 }

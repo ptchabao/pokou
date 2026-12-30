@@ -3,9 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/maps/maps_models.dart';
+import '../../../core/maps/maps_repository.dart';
+import '../../../core/maps/place_search_sheet.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
@@ -158,13 +162,39 @@ class _HonamSendScreenState extends ConsumerState<HonamSendScreen> {
 
   Future<void> _useOtherAddress({bool change = false}) async {
     if (_other && !change) return;
-    final place = await showPokouSheet<HonamPlace>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: AppRadius.bottomSheet),
-      builder: (_) => const _PlaceSheet(),
-    );
+    // Google Maps réglé dans la console : propositions au fil de la frappe
+    // (Places API par notre serveur). Sinon, la recherche d'aujourd'hui.
+    final maps = await ref
+        .read(mapsConfigProvider.future)
+        .timeout(const Duration(seconds: 4), onTimeout: () => MapsConfig.off);
+    if (!mounted) return;
+    final HonamPlace? place;
+    if (maps.places) {
+      final picked = await showPlaceSearchSheet(
+        context,
+        near: _position == null
+            ? null
+            : LatLng(_position!.latitude, _position!.longitude),
+      );
+      place = picked == null
+          ? null
+          : HonamPlace(
+              label: picked.label,
+              lat: picked.lat,
+              lng: picked.lng,
+              countryCode: picked.countryCode,
+            );
+    } else {
+      place = await showPokouSheet<HonamPlace>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: AppColors.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.bottomSheet,
+        ),
+        builder: (_) => const _PlaceSheet(),
+      );
+    }
     if (place == null || !mounted) return;
     setState(() {
       _place = place;

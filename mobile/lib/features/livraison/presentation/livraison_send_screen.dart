@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
+import '../../../core/maps/maps_repository.dart';
+import '../../../core/maps/place_search_sheet.dart';
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
@@ -30,6 +33,7 @@ class _LivraisonSendScreenState extends ConsumerState<LivraisonSendScreen> {
   double? _lng;
   bool _locating = false;
   bool _otherAddress = false;
+  bool _placePicked = false;
   final _address = TextEditingController();
   final _landmark = TextEditingController();
   final _content = TextEditingController();
@@ -60,6 +64,23 @@ class _LivraisonSendScreenState extends ConsumerState<LivraisonSendScreen> {
       _locating = false;
       _lat = here?.latitude;
       _lng = here?.longitude;
+    });
+  }
+
+  Future<void> _searchAddress() async {
+    final place = await showPlaceSearchSheet(
+      context,
+      near: _lat == null ? null : LatLng(_lat!, _lng!),
+      initialText: _address.text.trim().isEmpty ? null : _address.text.trim(),
+    );
+    if (place == null || !mounted) return;
+    setState(() {
+      _address.text = place.address?.isNotEmpty == true
+          ? place.address!
+          : place.label;
+      _lat = place.lat;
+      _lng = place.lng;
+      _placePicked = true;
     });
   }
 
@@ -247,7 +268,20 @@ class _LivraisonSendScreenState extends ConsumerState<LivraisonSendScreen> {
         maxLength: 200,
         decoration: InputDecoration(
           labelText: l.livraisonOtherAddress,
-          helperText: l.livraisonOtherAddressHelp,
+          helperText: _placePicked
+              ? l.mapsCourierComesToAddress
+              : l.livraisonOtherAddressHelp,
+          // Google Maps réglé dans la console : chercher l'adresse (et sa
+          // position, qui devient le point de retrait).
+          suffixIcon:
+              (ref.watch(mapsConfigProvider).valueOrNull?.places ?? false)
+              ? IconButton(
+                  key: const ValueKey('livraison-search-address'),
+                  tooltip: l.mapsSearchAddress,
+                  icon: const Icon(Icons.search),
+                  onPressed: _searchAddress,
+                )
+              : null,
         ),
       )
     else

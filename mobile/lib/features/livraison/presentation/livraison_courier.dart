@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../core/api/api_exceptions.dart';
+import '../../../core/maps/courier_ride_map.dart';
+import '../../../core/maps/maps_models.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../honam/data/honam_models.dart';
-import '../../honam/presentation/courier_ride_screens.dart' show openInMaps;
+import '../../honam/presentation/courier_ride_screens.dart'
+    show CourierLocationBeacon, openInMaps;
 import '../../honam/presentation/honam_controller.dart'
     show courierStatusProvider;
 import '../../honam/presentation/honam_send_screen.dart' show currentPosition;
@@ -729,6 +733,7 @@ class _LivraisonRideScreenState extends ConsumerState<LivraisonRideScreen> {
                   icon: const Icon(Icons.map_outlined),
                   label: Text(l.livraisonOpenMaps),
                 ),
+              _rideMap(s),
               KorySection(l.livraisonBeforeLeaving),
               CheckboxListTile(
                 value: _sizeOk,
@@ -829,6 +834,8 @@ class _LivraisonRideScreenState extends ConsumerState<LivraisonRideScreen> {
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
+              _rideMap(s),
+              const SizedBox(height: 8),
               if (s.dropoffLat != null)
                 KoryCard(
                   padding: EdgeInsets.zero,
@@ -879,6 +886,7 @@ class _LivraisonRideScreenState extends ConsumerState<LivraisonRideScreen> {
                   icon: const Icon(Icons.map_outlined),
                   label: Text(l.livraisonOpenMaps),
                 ),
+              _rideMap(s),
             ],
           ),
         );
@@ -907,6 +915,47 @@ class _LivraisonRideScreenState extends ConsumerState<LivraisonRideScreen> {
           ),
         );
     }
+  }
+
+  /// La carte de la course : le coursier, le retrait puis la remise, le
+  /// tracé (Google Maps si la console l'a réglé, sinon OpenStreetMap et
+  /// ligne droite), « Itinéraire » et l'appel relayé par Pokou. Écran
+  /// ouvert, pendant la course, la position part toutes les 15 s pour le
+  /// suivi côté client (même règle que Honam Pharmacie).
+  Widget _rideMap(Shipment s) {
+    final pickup = s.pickupLat == null
+        ? null
+        : LatLng(s.pickupLat!, s.pickupLng!);
+    final dropoff = s.dropoffLat == null
+        ? null
+        : LatLng(s.dropoffLat!, s.dropoffLng!);
+    final toDropoff = s.status == 'PICKED_UP';
+    final contact = toDropoff
+        ? s.recipientUserId
+        : (s.isAssime ? s.sellerUserId : s.senderUserId);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (s.status == 'ASSIGNED' || s.status == 'PICKED_UP')
+            CourierLocationBeacon(
+              orderIds: [s.id],
+              send: (ref, id, lat, lng) => ref
+                  .read(livraisonRepositoryProvider)
+                  .sendLocation(id, lat, lng),
+            ),
+          CourierRideMapCard(
+            key: ValueKey('livraison-ride-map-${s.id}-${s.status}'),
+            ride: RideRef('livraison', s.id),
+            fallbackDestination: toDropoff ? dropoff : pickup,
+            onCall: contact == null
+                ? null
+                : () => honamRelayedCall(context, ref, contact),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _absentPage(L l, Shipment s, DateTime started) {

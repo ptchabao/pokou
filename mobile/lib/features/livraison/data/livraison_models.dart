@@ -123,6 +123,8 @@ class Shipment {
     this.recipientUserId,
     this.sellerUserId,
     this.senderUserId,
+    this.courierLat,
+    this.courierLng,
     this.refusalReason,
     this.pickedUpAt,
     this.deliveredAt,
@@ -181,6 +183,11 @@ class Shipment {
   final int? recipientUserId;
   final int? sellerUserId;
   final int? senderUserId;
+
+  /// La position du coursier pendant la course (suivi côté client), telle
+  /// que son téléphone l'envoie ; null avant et après.
+  final double? courierLat;
+  final double? courierLng;
   final String? refusalReason;
   final DateTime? pickedUpAt;
   final DateTime? deliveredAt;
@@ -261,6 +268,10 @@ class Shipment {
       pickupLng: (json['pickup_longitude'] as num?)?.toDouble(),
       dropoffLat: (json['dropoff_latitude'] as num?)?.toDouble(),
       dropoffLng: (json['dropoff_longitude'] as num?)?.toDouble(),
+      courierLat: ((json['courier_position'] as Map?)?['latitude'] as num?)
+          ?.toDouble(),
+      courierLng: ((json['courier_position'] as Map?)?['longitude'] as num?)
+          ?.toDouble(),
       absentStartedAt: _date(json['absent_started_at']),
       absentCalls: _int(json['absent_calls']),
       absentCanDeclare: json['absent_can_declare'] as bool? ?? false,

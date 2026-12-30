@@ -24396,4 +24396,65 @@ class LEs extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get mapsItinerary => 'Ruta';
+
+  @override
+  String get mapsCall => 'Llamar';
+
+  @override
+  String get mapsMessage => 'Mensaje';
+
+  @override
+  String mapsDistance(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String mapsDistanceDuration(String distance, int minutes) {
+    return '$distance km · $minutes min';
+  }
+
+  @override
+  String get mapsAsTheCrowFlies => 'en línea recta';
+
+  @override
+  String get mapsNextPickup => 'próxima parada: recogida';
+
+  @override
+  String get mapsNextDropoff => 'próxima parada: entrega';
+
+  @override
+  String get mapsCourier => 'Repartidor';
+
+  @override
+  String get mapsPickup => 'Punto de recogida';
+
+  @override
+  String get mapsDropoff => 'Punto de entrega';
+
+  @override
+  String get mapsDirectionsFailed => 'No se pudo abrir Google Maps';
+
+  @override
+  String get mapsPlaceSearchTitle => 'Buscar una dirección';
+
+  @override
+  String get mapsPlaceSearchHint => 'Barrio, calle, referencia…';
+
+  @override
+  String get mapsPlaceNone =>
+      'No se encontró ningún lugar. Prueba con un barrio o una referencia.';
+
+  @override
+  String get mapsPlaceFailed =>
+      'No se puede encontrar este lugar ahora. Vuelve a intentarlo.';
+
+  @override
+  String get mapsSearchAddress => 'Buscar la dirección';
+
+  @override
+  String get mapsCourierComesToAddress =>
+      'El repartidor vendrá a esta dirección.';
 }

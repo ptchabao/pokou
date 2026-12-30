@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../core/country/country_config.dart';
+import '../../../core/maps/courier_ride_map.dart';
+import '../../../core/maps/maps_models.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../djembe/presentation/djembe_ui.dart';
+import '../../honam/presentation/honam_tracking.dart' show honamRelayedCall;
 import '../../honam/presentation/honam_ui.dart';
 import '../../modules/shared/module_ui.dart';
 import '../../officine/presentation/officine_ui.dart';
@@ -680,6 +684,33 @@ class _GroceryCourierRidesScreenState
                     style: const TextStyle(fontSize: 13),
                   ),
                   const SizedBox(height: 8),
+                  // La carte de la course (retrait puis remise, tracé,
+                  // Itinéraire, appel relayé), pendant la course seulement.
+                  if (ride.status == 'READY' ||
+                      ride.status == 'IN_DELIVERY') ...[
+                    CourierRideMapCard(
+                      key: ValueKey(
+                        'grocery-ride-map-${ride.id}-${ride.status}',
+                      ),
+                      ride: RideRef('grocery', ride.id),
+                      height: 180,
+                      fallbackDestination: ride.status == 'IN_DELIVERY'
+                          ? (ride.deliveryLat == null
+                                ? null
+                                : LatLng(ride.deliveryLat!, ride.deliveryLng!))
+                          : (ride.storeLat == null
+                                ? null
+                                : LatLng(ride.storeLat!, ride.storeLng!)),
+                      onCall: ride.contactUserId == null
+                          ? null
+                          : () => honamRelayedCall(
+                              context,
+                              ref,
+                              ride.contactUserId!,
+                            ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   if (ride.status == 'READY')
                     HonamPrimaryButton(
                       label: l.groceryPickedUp,
