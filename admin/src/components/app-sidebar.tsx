@@ -154,8 +154,8 @@ export const NAV: { group: string; items: NavItem[] }[] = [
 const norm = (p?: string | null) => (p ?? "/").replace(/\/?$/, "/")
 
 /** Bloc profil en tête de barre (« sidebar-user » de Viho) : avatar rond à
- *  bordure teintée, pastille, nom, rôle et deux compteurs tirés du compte. */
-function SidebarUser({ pages }: { pages: number }) {
+ *  bordure teintée, pastille, nom et rôle. */
+function SidebarUser() {
   const { me } = useAuth()
   const initials = (me?.full_name ?? "P")
     .split(" ")
@@ -176,16 +176,6 @@ function SidebarUser({ pages }: { pages: number }) {
       </div>
       <h6 className="mt-[18px] truncate text-[14px] font-semibold">{name}</h6>
       <p className="mb-0 truncate text-[13px] text-[#999]">{me?.email ?? me?.phone ?? "Console d’administration"}</p>
-      <ul className="mt-[15px] flex justify-around">
-        <li className="relative">
-          <span className="font-semibold tracking-[0.05em]">{pages}</span>
-          <p className="-mb-[5px] text-[12px] text-[#999]">Pages</p>
-        </li>
-        <li className="relative before:absolute before:top-[15px] before:-left-[14px] before:h-[15px] before:w-0.5 before:bg-border">
-          <span className="font-semibold tracking-[0.05em]">{me?.permissions.length ?? 0}</span>
-          <p className="-mb-[5px] text-[12px] text-[#999]">Droits</p>
-        </li>
-      </ul>
     </div>
   )
 }
@@ -245,10 +235,9 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { setOpenMobile } = useSidebar()
   React.useEffect(() => setOpenMobile(false), [pathname, setOpenMobile])
   const sections = NAV.map((s) => ({ ...s, items: s.items.filter((i) => can(i.perm)) })).filter((s) => s.items.length > 0)
-  const pages = sections.reduce((n, s) => n + s.items.length, 0)
   return (
     <Sidebar collapsible="offcanvas" className="top-(--header-h) h-[calc(100svh-var(--header-h))]! border-r! bg-sidebar" {...props}>
-      <SidebarUser pages={pages} />
+      <SidebarUser />
       <nav className="min-h-0 flex-1 overflow-y-auto pb-[15px] [scrollbar-width:thin]">
         <ul>
           {sections.map((section) => (
