@@ -1,0 +1,74 @@
+# Déploiement continu : quand la CI réussit sur main, Kubero redémarre
+# l'API de production, qui récupère le nouveau code, applique les migrations
+# Alembic au démarrage, puis on vérifie qu'elle répond.
+#
+# Secrets à créer dans GitHub (Settings › Secrets and variables › Actions) :
+#   KUBERO_URL       https://kubero.169.58.195.18.sslip.io
+#   KUBERO_USER      utilisateur Kubero
+#   KUBERO_PASSWORD  son mot de passe
+# Sans eux, le déploiement est sauté (la CI reste verte).
+name: Déploiement
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Production (Kubero)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      KUBERO_URL: ${{ secrets.KUBERO_URL }}
+      KUBERO_USER: ${{ secrets.KUBERO_USER }}
+      KUBERO_PASSWORD: ${{ secrets.KUBERO_PASSWORD }}
+    steps:
+      - name: Secrets présents ?
+        id: check
+        run: |
+          if [ -z "$KUBERO_URL" ] || [ -z "$KUBERO_PASSWORD" ]; then
+            echo "Secrets Kubero absents : déploiement sauté."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Redémarrer l'API (Kubero)
+        if: steps.check.outputs.skip != '1'
+        run: |
+          set -euo pipefail
+          # Le certificat de Kubero (sslip.io) est valide ; -k n'est pas utilisé.
+          TOKEN=$(curl -fsS -X POST "$KUBERO_URL/api/auth/login" \
+            -H 'Content-Type: application/json' \
+            -d "$(jq -n --arg u "${KUBERO_USER:-admin}" --arg p "$KUBERO_PASSWORD" '{username:$u,password:$p}')" \
+            | jq -r .access_token)
+          test -n "$TOKEN" && test "$TOKEN" != null
+          echo "::add-mask::$TOKEN"
+          curl -fsS "$KUBERO_URL/api/apps/pokou/production/pokou-api/restart" -H "Authorization: Bearer $TOKEN" >/dev/null
+          echo "Redémarrage demandé pour ${GITHUB_SHA::8}."
+
+      - name: Attendre que la nouvelle version réponde
+        if: steps.check.outputs.skip != '1'
+        run: |
+          # Les anciens pods répondent pendant la bascule : on attend une
+          # minute, puis trois réponses 200 de suite sur l'API et le site.
+          sleep 60
+          ok=0
+          for i in $(seq 1 60); do
+            a=$(curl -s -o /dev/null -w '%{http_code}' https://api.pokou.app/health || true)
+            b=$(curl -s -o /dev/null -w '%{http_code}' https://extranet.pokou.app/console/ || true)
+            if [ "$a" = 200 ] && [ "$b" = 200 ]; then ok=$((ok+1)); [ $ok -ge 3 ] && { echo "En ligne."; exit 0; }; else ok=0; fi
+            sleep 15
+          done
+          echo "L'API ne répond pas après 15 minutes (dernier code : $a / $b)."; exit 1
