@@ -126,13 +126,43 @@ def start(db: Session, phone: str, channel: str = "sms", locale: str = "fr", rec
         if receipt is not None:
             receipt["error"] = _describe(exc)[:255]
         return False
+    try:
+        body = response.json()
+    except Exception:  # noqa: BLE001
+        body = {}
+    # Le canal RÉELLEMENT utilisé : Verify se rabat sans prévenir sur le SMS
+    # quand il ne peut pas envoyer par WhatsApp (modèles pas encore approuvés
+    # par Meta, par exemple). Le code partirait alors par un SMS que personne
+    # n'a demandé — et que Moov ne livre pas au Togo (2 janv. 2027).
+    attempts = body.get("send_code_attempts") or []
+    sent_on = (attempts[-1].get("channel") if attempts else None) or body.get("channel") or channel
+    if channel == "whatsapp" and sent_on != "whatsapp":
+        logger.warning("[Verify] WhatsApp indisponible pour %s : Verify s'est rabattu sur %s, envoi annulé", _e164(phone), sent_on)
+        cancel(db, phone)
+        if receipt is not None:
+            receipt["error"] = f"WhatsApp indisponible chez Verify (repli {sent_on} annulé)"
+        return False
     logger.info("[Verify] Code envoyé par Twilio Verify à %s (canal %s)", _e164(phone), channel)
     if receipt is not None:
-        try:
-            receipt["sid"] = response.json().get("sid")
-        except Exception:  # noqa: BLE001
-            pass
+        receipt["sid"] = body.get("sid")
+        receipt["channel"] = sent_on
     return True
+
+
+def cancel(db: Session, phone: str) -> None:
+    """Annule la vérification en cours pour ce numéro (sans lever)."""
+    sid = service_sid(db)
+    if not sid:
+        return
+    try:
+        httpx.post(
+            f"{VERIFY_BASE}/Services/{sid}/Verifications/{_e164(phone)}",
+            data={"Status": "canceled"},
+            auth=_auth(),
+            timeout=10,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("[Verify] Annulation impossible pour %s — %s", _e164(phone), _describe(exc))
 
 
 def check(db: Session, phone: str, code: str) -> Optional[bool]:

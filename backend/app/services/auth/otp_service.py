@@ -298,7 +298,11 @@ def generate_and_send_otp(db: Session, raw_phone: str, channel: str = "both", pu
         verify_channel = channel if channel in ("whatsapp", "call") else "sms"
         receipt: dict = {}
         started = twilio_verify.start(db, phone, verify_channel, receipt=receipt)
-        if not started and verify_channel == "whatsapp" and not whatsapp_service.available():
+        # Indicatifs « SMS POKOU » (+228) : pas de repli par le SMS de Verify,
+        # que les opérateurs n'y livrent pas ; le code Pokou part plus bas par
+        # l'expéditeur POKOU.
+        if (not started and verify_channel == "whatsapp" and not whatsapp_service.available()
+                and not _direct_sms(db, phone)):
             # WhatsApp n'est branché ni chez Verify ni ailleurs : le renvoi
             # « par WhatsApp » repart par SMS au lieu de créer un code que
             # personne ne recevrait (et qui deviendrait le seul accepté).

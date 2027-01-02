@@ -182,11 +182,61 @@ def test_sans_whatsapp_le_renvoi_whatsapp_repart_par_sms_verify(client, monkeypa
 
     with patch.object(twilio_verify.httpx, "post", side_effect=post), \
          patch.object(otp_service.sms_service, "send_sms") as sms:
-        assert _request(client, "+22890700010", channel="whatsapp").status_code == 200
+        assert _request(client, "+2250700700010", channel="whatsapp").status_code == 200
         sms.assert_not_called()
-        assert fake.started == [("+22890700010", "sms")]
-        ok = client.post("/api/v1/auth/phone/verify-otp", json={"phone": "+22890700010", "code": "424242"})
+        assert fake.started == [("+2250700700010", "sms")]
+        ok = client.post("/api/v1/auth/phone/verify-otp", json={"phone": "+2250700700010", "code": "424242"})
     assert ok.status_code == 200, ok.text
+
+
+def test_au_togo_sans_whatsapp_le_code_part_par_l_expediteur_pokou(client, monkeypatch):
+    """+228 : pas de repli par le SMS de Verify, que Moov ne livre pas. Le
+    code Pokou part par l'expéditeur SMS POKOU (2 janv. 2027)."""
+    from app.services.notifications import whatsapp_service
+
+    monkeypatch.setattr(whatsapp_service, "available", lambda: False)
+    monkeypatch.setattr(otp_service.sms_service, "twilio_configured", lambda: True)
+    fake = FakeTwilio()
+    real_post = fake.post
+
+    def post(url, data=None, auth=None, timeout=None):
+        if url.endswith("/Verifications") and data["Channel"] == "whatsapp":
+            return fake._resp(400, {"code": 60223, "message": "Delivery channel disabled: WHATSAPP"})
+        return real_post(url, data=data, auth=auth, timeout=timeout)
+
+    with patch.object(twilio_verify.httpx, "post", side_effect=post), \
+         patch.object(otp_service.sms_service, "send_sms", return_value=True) as sms:
+        assert _request(client, "+22890700012", channel="whatsapp").status_code == 200
+    assert fake.started == []
+    sms.assert_called_once()
+
+
+def test_un_repli_silencieux_de_verify_vers_le_sms_est_annule(client, monkeypatch):
+    """Verify accepte « whatsapp » mais envoie en réalité par SMS (modèles
+    WhatsApp pas encore approuvés) : l'envoi est annulé, et au Togo le code
+    part par l'expéditeur POKOU."""
+    from app.services.notifications import whatsapp_service
+
+    monkeypatch.setattr(whatsapp_service, "available", lambda: False)
+    monkeypatch.setattr(otp_service.sms_service, "twilio_configured", lambda: True)
+    fake = FakeTwilio()
+    canceled = []
+    real_post = fake.post
+
+    def post(url, data=None, auth=None, timeout=None):
+        if url.endswith("/Verifications") and data["Channel"] == "whatsapp":
+            return fake._resp(201, {"status": "pending", "channel": "whatsapp",
+                                    "send_code_attempts": [{"channel": "sms"}]})
+        if "/Verifications/" in url and data.get("Status") == "canceled":
+            canceled.append(url.rsplit("/", 1)[-1])
+            return fake._resp(200, {"status": "canceled"})
+        return real_post(url, data=data, auth=auth, timeout=timeout)
+
+    with patch.object(twilio_verify.httpx, "post", side_effect=post), \
+         patch.object(otp_service.sms_service, "send_sms", return_value=True) as sms:
+        assert _request(client, "+22890700013", channel="whatsapp").status_code == 200
+    assert canceled == ["+22890700013"]
+    sms.assert_called_once()
 
 
 def test_le_sms_d_une_demande_precedente_passe_encore_apres_un_renvoi(client):
