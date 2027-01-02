@@ -283,7 +283,10 @@ class Settings(BaseSettings):
     groq_temperature: float = 0.1
 
     # Passerelle WhatsApp (second canal des codes de connexion)
-    whatsapp_service_url: str = "http://localhost:4000"
+    # Passerelle WhatsApp auto-hébergée : vide par défaut. Une adresse par
+    # défaut (localhost:4000, inexistante) faisait croire à une voie WhatsApp :
+    # le code « par WhatsApp » partait dans le vide, sans repli SMS (2 janv. 2027).
+    whatsapp_service_url: str = ""
     whatsapp_service_timeout_seconds: float = 30.0
 
     # Twilio : canal principal des SMS de code (voir sms_service), et

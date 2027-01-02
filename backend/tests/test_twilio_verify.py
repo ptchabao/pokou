@@ -324,3 +324,11 @@ def test_hors_togo_le_sms_reste_chez_verify(client):
         assert _request(client, "+33612345678").status_code == 200
     assert fake.started == [("+33612345678", "sms")]
     sms.assert_not_called()
+
+
+def test_aucune_passerelle_whatsapp_par_defaut():
+    """Sans configuration, aucune voie WhatsApp n'est annoncée : sinon le
+    code « par WhatsApp » part vers une passerelle inexistante, sans repli."""
+    from app.core.config import Settings
+
+    assert Settings.model_fields["whatsapp_service_url"].default == ""
